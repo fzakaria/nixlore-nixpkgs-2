@@ -1,43 +1,72 @@
-From: "jsravn" <jsravn@users.noreply.github.com>
+From: "James Ravn" <james@r-vn.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubebuilder: 3.2.0 -> 3.3.0
-Date: Fri, 04 Feb 2022 10:41:43 +0000
-Message-ID: <158106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubebuilder: 3.2.0 -> 3.3.0
+Date: Fri, 04 Feb 2022 10:41:44 +0000
+Message-ID: <158106.patch.3a1dc9400b8e@nixpkgs.nixlore.dev>
+In-Reply-To: <158106@nixpkgs.nixlore.dev>
+References: <158106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158106/commits/3a1dc9400b8e63aec9e43267e6765ecddec9157d
 X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kubebuilder to 3.3.0.
-
-###### Motivation for this change
-
-Bump to latest release: https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v3.3.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update kubebuilder to 3.3.0. Use go 1.17 since kubebuilder 3.3.0 now
+requires it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158106
-base-commit: dc794522a5f426c99f1cfee4fea6cdd54385b274
+ .../networking/cluster/kubebuilder/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubebuilder/default.nix b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+index 02c1c834781a..7ee92fcbbda4 100644
+--- a/pkgs/applications/networking/cluster/kubebuilder/default.nix
++++ b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+@@ -1,30 +1,30 @@
+ { lib
+-, buildGoModule
++, buildGo117Module
+ , fetchFromGitHub
+ , makeWrapper
+ , git
+-, go
++, go_1_17
+ , gnumake
+ }:
+ 
+-buildGoModule rec {
++buildGo117Module rec {
+   pname = "kubebuilder";
+-  version = "3.2.0";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = "kubebuilder";
+     rev = "v${version}";
+-    sha256 = "sha256-V/g2RHnZPa/9hkVG5WVXmbx6hnJAwUEyyUX/Q3OR2DM=";
++    sha256 = "sha256-xLeS0vfYuLEdzuou67ViduaBf62+Yqk+scaCCK+Xetk=";
+   };
+-  vendorSha256 = "sha256-bTCLuAo5xXNoafjGpjKLKlKVKB29PEFwdPu9+qjvufs=";
++  vendorSha256 = "sha256-zE/y9FAoUZBmWiUMWbc66CwkK0h7SEXzfZY3KkjtQ0A=";
+ 
+   subPackages = ["cmd"];
+ 
+   ldflags = [
+     "-X main.kubeBuilderVersion=v${version}"
+-    "-X main.goos=${go.GOOS}"
+-    "-X main.goarch=${go.GOARCH}"
++    "-X main.goos=${go_1_17.GOOS}"
++    "-X main.goarch=${go_1_17.GOARCH}"
+     "-X main.gitCommit=v${version}"
+     "-X main.buildDate=v${version}"
+   ];
+@@ -34,7 +34,7 @@ buildGoModule rec {
+   postInstall = ''
+     mv $out/bin/cmd $out/bin/kubebuilder
+     wrapProgram $out/bin/kubebuilder \
+-      --prefix PATH : ${lib.makeBinPath [ go gnumake ]}
++      --prefix PATH : ${lib.makeBinPath [ go_1_17 gnumake ]}
+   '';
+ 
+   allowGoReference = true;
