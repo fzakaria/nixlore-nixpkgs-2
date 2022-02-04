@@ -1,38 +1,178 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_libinput:_1.19.1_=E2=86=92_1.19.3?=
-Date: Fri, 04 Feb 2022 05:39:04 +0000
-Message-ID: <158080.patch.58fb597c43a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] libinput: Clean up
+Date: Fri, 04 Feb 2022 05:39:05 +0000
+Message-ID: <158080.patch.2144f37d365c@nixpkgs.nixlore.dev>
 In-Reply-To: <158080@nixpkgs.nixlore.dev>
 References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/58fb597c43a9bfd4f128ed640cb9c46f232105e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080/commits/2144f37d365c36ed5b35d3f96c56969bc5becc11
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/wayland-devel/2021-October/042003.html
-https://lists.x.org/archives/wayland-devel/2021-December/042068.html
+- format with nixpkgs-fmt
+- use more conventional attribute ordering
+- remove non-existent file from patchShebang args
+- remove unnecessary if from sphinx-build binding (Nix is lazy so we do not need to null it when not used)
 ---
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libinput/default.nix            | 95 +++++++++++++------
+ 1 file changed, 65 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 54843486e137..924237d58fbe 100644
+index 924237d58fbe..d34d50b19e3d 100644
 --- a/pkgs/development/libraries/libinput/default.nix
 +++ b/pkgs/development/libraries/libinput/default.nix
-@@ -23,11 +23,11 @@ in
+@@ -1,47 +1,70 @@
+-{ lib, stdenv, fetchurl, pkg-config, meson, ninja
+-, libevdev, mtdev, udev, libwacom
+-, documentationSupport ? false, doxygen, graphviz # Documentation
+-, eventGUISupport ? false, cairo, glib, gtk3 # GUI event viewer support
+-, testsSupport ? false, check, valgrind, python3
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, meson
++, ninja
++, libevdev
++, mtdev
++, udev
++, libwacom
++, documentationSupport ? false
++, doxygen
++, graphviz
++, eventGUISupport ? false
++, cairo
++, glib
++, gtk3
++, testsSupport ? false
++, check
++, valgrind
++, python3
+ , nixosTests
+ }:
+ 
+ let
+   mkFlag = optSet: flag: "-D${flag}=${lib.boolToString optSet}";
+ 
+-  sphinx-build = if documentationSupport then
+-    python3.pkgs.sphinx.overrideAttrs (super: {
+-      propagatedBuildInputs = super.propagatedBuildInputs ++ (with python3.pkgs; [ recommonmark sphinx_rtd_theme ]);
++  sphinx-build =
++    python3.pkgs.sphinx.overrideAttrs (attrs: {
++      propagatedBuildInputs =
++        attrs.propagatedBuildInputs
++        ++ (with python3.pkgs; [
++          recommonmark
++          sphinx_rtd_theme
++        ]);
+ 
+-      postFixup = super.postFixup or "" + ''
++      postFixup = attrs.postFixup or "" + ''
+         # Do not propagate Python
+         rm $out/nix-support/propagated-build-inputs
+       '';
+-    })
+-  else null;
++    });
+ in
  
  stdenv.mkDerivation rec {
    pname = "libinput";
--  version = "1.19.1";
-+  version = "1.19.3";
+   version = "1.19.3";
  
++  outputs = [ "bin" "out" "dev" ];
++
    src = fetchurl {
      url = "https://www.freedesktop.org/software/libinput/libinput-${version}.tar.xz";
--    sha256 = "sha256-C9z1sXg7c3hUt68coi32e8Nqb+fJz6cfAekUn5IgRG0=";
-+    sha256 = "sha256-PK54zN4Z19Dzh+WLxzTU0Xq19kJvVKnotyjJCxe6oGg=";
+     sha256 = "sha256-PK54zN4Z19Dzh+WLxzTU0Xq19kJvVKnotyjJCxe6oGg=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+-  outputs = [ "bin" "out" "dev" ];
+-
+-  mesonFlags = [
+-    (mkFlag documentationSupport "documentation")
+-    (mkFlag eventGUISupport "debug-gui")
+-    (mkFlag testsSupport "tests")
+-    "--sysconfdir=/etc"
+-    "--libexecdir=${placeholder "bin"}/libexec"
++  patches = [
++    ./udev-absolute-path.patch
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config meson ninja ]
+-    ++ lib.optionals documentationSupport [ doxygen graphviz sphinx-build ];
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++  ] ++ lib.optionals documentationSupport [
++    doxygen
++    graphviz
++    sphinx-build
++  ];
+ 
+   buildInputs = [
+     libevdev
+@@ -53,20 +76,34 @@ stdenv.mkDerivation rec {
+       pyyaml
+       setuptools
+     ]))
+-  ] ++ lib.optionals eventGUISupport [ cairo glib gtk3 ];
++  ] ++ lib.optionals eventGUISupport [
++    # GUI event viewer
++    cairo
++    glib
++    gtk3
++  ];
++
++  propagatedBuildInputs = [
++    udev
++  ];
+ 
+   checkInputs = [
+     check
+     valgrind
+   ];
+ 
+-  propagatedBuildInputs = [ udev ];
++  mesonFlags = [
++    (mkFlag documentationSupport "documentation")
++    (mkFlag eventGUISupport "debug-gui")
++    (mkFlag testsSupport "tests")
++    "--sysconfdir=/etc"
++    "--libexecdir=${placeholder "bin"}/libexec"
++  ];
+ 
+-  patches = [ ./udev-absolute-path.patch ];
++  doCheck = testsSupport && stdenv.hostPlatform == stdenv.buildPlatform;
+ 
+   postPatch = ''
+     patchShebangs \
+-      tools/helper-copy-and-exec-from-tmp.sh \
+       test/symbols-leak-test \
+       test/check-leftover-udev-rules.sh \
+       test/helper-copy-and-exec-from-tmp.sh
+@@ -75,17 +112,15 @@ stdenv.mkDerivation rec {
+     sed -i "/install_subdir('libinput', install_dir : dir_etc)/d" meson.build
+   '';
+ 
+-  doCheck = testsSupport && stdenv.hostPlatform == stdenv.buildPlatform;
+-
+   passthru.tests = {
+     libinput-module = nixosTests.libinput;
+   };
+ 
+   meta = with lib; {
+     description = "Handles input devices in Wayland compositors and provides a generic X.Org input driver";
+-    homepage    = "https://www.freedesktop.org/wiki/Software/libinput/";
+-    license     = licenses.mit;
+-    platforms   = platforms.unix;
++    homepage = "https://www.freedesktop.org/wiki/Software/libinput/";
++    license = licenses.mit;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ codyopel ];
+   };
+ }
