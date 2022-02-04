@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nginx: fix http3 configuration
-Date: Fri, 04 Feb 2022 17:21:04 +0000
-Message-ID: <146917.rc799664179@nixpkgs.nixlore.dev>
-In-Reply-To: <146917.patch.2aebe58b02a2@nixpkgs.nixlore.dev>
-References: <146917@nixpkgs.nixlore.dev> <146917.patch.2aebe58b02a2@nixpkgs.nixlore.dev>
+Date: Fri, 04 Feb 2022 18:32:05 +0000
+Message-ID: <146917.rc799714755@nixpkgs.nixlore.dev>
+In-Reply-To: <146917.rc799664179@nixpkgs.nixlore.dev>
+References: <146917@nixpkgs.nixlore.dev> <146917.rc799664179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r799664179
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r799714755
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          + optionalString vhost.default "default_server "
 > +          + optionalString vhost.http3Reuseport "reuseport"
 
-`reuseport` isn't http3 specific, why don't we enable ability to set `reuseport` for all http protocols?
+For other http protocols , reuseport can be set like this:
+```
+services.nginx.virtualHosts."example.local".listen.*.extraParameters = [ "reuseport" ];
+```
+For the http3 protocol, this parameter is required and must be specified once.
