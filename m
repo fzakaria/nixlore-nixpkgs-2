@@ -1,15 +1,15 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Split7fire" <Split7fire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: fix cross compile
-Date: Wed, 02 Feb 2022 00:55:51 +0000
-Message-ID: <152556.c1027469465@nixpkgs.nixlore.dev>
-In-Reply-To: <152556@nixpkgs.nixlore.dev>
-References: <152556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hardware/hackrf: new module
+Date: Fri, 04 Feb 2022 04:06:47 +0000
+Message-ID: <152770.c1029616038@nixpkgs.nixlore.dev>
+In-Reply-To: <152770@nixpkgs.nixlore.dev>
+References: <152770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152556#issuecomment-1027469465
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152770#issuecomment-1029616038
+X-GitHub-Login: Split7fire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm that `fish` can cross-compile to `aarch64-multiplatform` using this PR.
+Any chance to backport this to 21.11?
