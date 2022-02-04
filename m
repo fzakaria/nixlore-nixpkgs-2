@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obconf: Re-init at unstable-2015-02-13
-Date: Fri, 04 Feb 2022 11:47:02 +0000
-Message-ID: <157868.merged.1643975222@nixpkgs.nixlore.dev>
-In-Reply-To: <157868@nixpkgs.nixlore.dev>
-References: <157868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Modprobe options in stage-1
+Date: Fri, 04 Feb 2022 13:18:18 +0000
+Message-ID: <157839.c1029978262@nixpkgs.nixlore.dev>
+In-Reply-To: <157839@nixpkgs.nixlore.dev>
+References: <157839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157868
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157839#issuecomment-1029978262
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f6c77039669e14d35310db5cd540ed40fe09e3.
+They are in our default kernel configurations, but what about custom kernel configurations?
