@@ -1,15 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlroots: 0.15.0 -> 0.15.1
-Date: Fri, 04 Feb 2022 20:48:05 +0000
-Message-ID: <158112.merged.1644007685@nixpkgs.nixlore.dev>
-In-Reply-To: <158112@nixpkgs.nixlore.dev>
-References: <158112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 6.0.1 -> 7.0.0
+Date: Fri, 04 Feb 2022 20:59:17 +0000
+Message-ID: <158157.rc799806898@nixpkgs.nixlore.dev>
+In-Reply-To: <158157.rc799797424@nixpkgs.nixlore.dev>
+References: <158157@nixpkgs.nixlore.dev> <158157.rc799797424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158112
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158157#discussion_r799806898
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61326af4a8ef46ca385a84523257bca6b3c15dd3.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -156,6 +165,10 @@ stdenv.mkDerivation rec {
+>      "-DARROW_COMPUTE=ON"
+>      "-DARROW_CSV=ON"
+>      "-DARROW_DATASET=ON"
+> +    "-DARROW_ENGINE=${if enableEngine then "ON" else "OFF"}"
+> +    "-DARROW_FILESYSTEM=${if enableFilesystem then "ON" else "OFF"}"
+> +    "-DARROW_FLIGHT_SQL=${if enableFlightSql then "ON" else "OFF"}"
+> +    "-DARROW_IPC=${if enableIpc then "ON" else "OFF"}"
+
+Yes, the generic override interface already provides all the flexibility.
