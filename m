@@ -1,15 +1,15 @@
-From: "stackshadow" <stackshadow@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] gocyclo: 2015-02-08 -> 0.4.0
-Date: Fri, 04 Feb 2022 21:30:54 +0000
-Message-ID: <158009.c1030364729@nixpkgs.nixlore.dev>
-In-Reply-To: <158009@nixpkgs.nixlore.dev>
-References: <158009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 97.0.4692.99 -> 98.0.4758.80
+Date: Fri, 04 Feb 2022 21:45:13 +0000
+Message-ID: <158035.merged.1644011113@nixpkgs.nixlore.dev>
+In-Reply-To: <158035@nixpkgs.nixlore.dev>
+References: <158035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158009#issuecomment-1030364729
-X-GitHub-Login: stackshadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158035
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will not be easy, but i can check it on some of my repos. I will use the old version and compare the output to the new version and will check if they differ
+Merged into master as fea66ceb88d36de5cda64ba9920519b3cb44ff5a.
