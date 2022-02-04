@@ -1,50 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mannp" <mannp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.responses: 0.17.0 -> 0.18.0
-Date: Fri, 04 Feb 2022 17:56:46 +0000
-Message-ID: <158149.patch.81b7e7c98ed8@nixpkgs.nixlore.dev>
-In-Reply-To: <158149@nixpkgs.nixlore.dev>
-References: <158149@nixpkgs.nixlore.dev>
+Subject: Request < tauon > package update from 6.7.1 to 7.01
+Date: Fri, 04 Feb 2022 17:59:45 +0000
+Message-ID: <158150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158149/commits/81b7e7c98ed8afc87294fa4d0138ad28354169fd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158150
+X-GitHub-Login: mannp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/responses/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Hi, hope I have completed the correct fields!
 
-diff --git a/pkgs/development/python-modules/responses/default.nix b/pkgs/development/python-modules/responses/default.nix
-index 86e37419c72d..95861bda181c 100644
---- a/pkgs/development/python-modules/responses/default.nix
-+++ b/pkgs/development/python-modules/responses/default.nix
-@@ -5,25 +5,23 @@
- , pytestCheckHook
- , pythonOlder
- , requests
--, six
- , urllib3
- }:
- 
- buildPythonPackage rec {
-   pname = "responses";
--  version = "0.17.0";
-+  version = "0.18.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7GdeCA0Gv40fteWmih5c0N9GsJx4IwMV9lCvXkA2vsc=";
-+    hash = "sha256-OAytTBwdyULl6KjqrgtNTt9wj08BDbi3vPr60fzSVP8=";
-   };
- 
-   propagatedBuildInputs = [
-     requests
--    six
-     urllib3
-   ];
- 
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+
+[tauon](https://search.nixos.org/packages?channel=unstable&show=tauon&from=0&size=50&sort=relevance&type=packages&query=tauon)
+The Linux desktop music player from the future
+
+    Name: tauonVersion: 6.7.1Licenses: [GNU General Public License v3.0](https://spdx.org/licenses/GPL-3.0.html)[Homepage](https://tauonmusicbox.rocks/)[Source](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/tauon/default.nix#L104)
+
+nix-env -iA nixos.tauon
+
+current version: 6.7.1
+desired version: 7.0.1
+
+###### Notify maintainers
+
+HI @SuperSandro2000 any update to tauon if you have time, would be greatly appreciated :)
+
+I also do not get a tauon icon showing up in gnome 4.x.x and have to exec from the command line instead...wondered if this was by design :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158150
