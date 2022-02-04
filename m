@@ -1,40 +1,45 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport: 8.1.1 -> 8.1.3
-Date: Fri, 04 Feb 2022 15:57:58 +0000
-Message-ID: <158136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport: 8.1.1 -> 8.1.3
+Date: Fri, 04 Feb 2022 15:57:59 +0000
+Message-ID: <158136.patch.10121401308a@nixpkgs.nixlore.dev>
+In-Reply-To: <158136@nixpkgs.nixlore.dev>
+References: <158136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158136/commits/10121401308af773649274c7865d78c8dc31fc22
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-this version contains fixes for previously broken `kubectl exec ..` and [many more](https://github.com/gravitational/teleport/releases/tag/v8.1.3)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158136
-base-commit: 993bc8bd772e9182d4a8644e78308eb4ece4cd74
+ pkgs/servers/teleport/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index 69d542f4d9c8..bed1c4112c0f 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -16,9 +16,9 @@ let
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    sha256 = "sha256-/Dn2X1VMQI1OYHmvNDlAjrLI64DFxmVmS3PeEKLFVjQ=";
++    sha256 = "sha256-ir2NMNIjSpv7l6dVNHczARg6b+doFofinsJy1smEC7o=";
+   };
+-  version = "8.1.1";
++  version = "8.1.3";
+ 
+   roleTester = rustPlatform.buildRustPackage {
+     name = "teleport-roletester";
+@@ -39,8 +39,8 @@ let
+   webassets = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "webassets";
+-    rev = "36ba49bb58dd6933d5ed5c9599e86d2b6c828137";
+-    sha256 = "sha256-XgH+IjTsaJUdM54Y+L8Rf/bt6y0vB4t8IcRES2EG70s=";
++    rev = "ea3c67c941c56cfb6c228612e88100df09fb6f9c";
++    sha256 = "sha256-oKvDXkxA73IJOi+ciBFVLkYcmeRUsTC+3rcYf64vDoY=";
+   };
+ in
+ buildGo117Module rec {
