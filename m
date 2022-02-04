@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.14.1 -> 0.14.2
-Date: Fri, 04 Feb 2022 07:30:26 +0000
-Message-ID: <158039.c1029724252@nixpkgs.nixlore.dev>
-In-Reply-To: <158039@nixpkgs.nixlore.dev>
-References: <158039@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_495.46_=E2=86=92_510.47.03?=
+Date: Fri, 04 Feb 2022 07:30:47 +0000
+Message-ID: <157747.c1029724406@nixpkgs.nixlore.dev>
+In-Reply-To: <157747@nixpkgs.nixlore.dev>
+References: <157747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158039#issuecomment-1029724252
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157747#issuecomment-1029724406
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also update sha256 and test the update again? :crying_cat_face:
+@michaeladler, afaik there is no more recent beta driver available (at least not the day I checked this PR)
