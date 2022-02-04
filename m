@@ -1,15 +1,21 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoPatchelfHook contains unused code intended for optimisation
-Date: Thu, 03 Feb 2022 18:52:53 +0000
-Message-ID: <148547.c1029298008@nixpkgs.nixlore.dev>
-In-Reply-To: <148547@nixpkgs.nixlore.dev>
-References: <148547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.@uppy/companion: init at 3.1.1
+Date: Fri, 04 Feb 2022 16:37:25 +0000
+Message-ID: <148330.c1030153731@nixpkgs.nixlore.dev>
+In-Reply-To: <148330@nixpkgs.nixlore.dev>
+References: <148330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148547#issuecomment-1029298008
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148330#issuecomment-1030153731
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, didn't see this so far. The patch back then definitely increased the performance for me noticeable and it definitely fixes a quadratic issue whenever something is added to the cache. But that doesn't mean that the code is free of quadratic runtime issues. My PR possibly fixed only one of several issues.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
