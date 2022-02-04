@@ -1,15 +1,15 @@
 From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Swaylock not getting through pam check, when installed through home-manager
-Date: Fri, 04 Feb 2022 19:03:44 +0000
-Message-ID: <158025.closed.1644001424@nixpkgs.nixlore.dev>
+Date: Fri, 04 Feb 2022 19:03:57 +0000
+Message-ID: <158025.c1030268585@nixpkgs.nixlore.dev>
 In-Reply-To: <158025@nixpkgs.nixlore.dev>
 References: <158025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025#issuecomment-1030268585
 X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Missclick...
