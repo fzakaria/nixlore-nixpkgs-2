@@ -1,21 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2022.2.1 -> 2022.2.2
-Date: Fri, 04 Feb 2022 22:55:25 +0000
-Message-ID: <158161.c1030413437@nixpkgs.nixlore.dev>
-In-Reply-To: <158161@nixpkgs.nixlore.dev>
-References: <158161@nixpkgs.nixlore.dev>
+Subject: electron,google-chrome: Ozone/Wayland is broken
+Date: Fri, 04 Feb 2022 22:56:08 +0000
+Message-ID: <158175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158161#issuecomment-1030413437
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158175
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ nom-build -A home-assistant-component-tests.energy -A home-assistant-component-tests.websocket_api
-/nix/store/n5d3v4s0f8c7mh1kwpyccrv57ja204s2-homeassistant-test-energy-2022.2.2
-/nix/store/pcxmgqrcncsiglfnhx6kr906xa0pmmx9-homeassistant-test-websocket_api-2022.2.2
-```
+Electron: Broken since 16.0.6 (or 16.0.5): https://github.com/NixOS/nixpkgs/commit/e06082eda06ee586de17e0a060e8cd0eddd20c69
+- Segfaults at startup (also tested via the not yet packaged version 17.0.0).
+- **Actionable:** The packaging might need improvements for Ozone/Wayland support (s. Google Chrome changes - e.g. libglvnd, pciutils, and the changes for Vulkan).
+- Relevant upstream issue for Electron 16: https://github.com/electron/electron/issues/32436
 
-Those two are working for me. Possibly flaky?
+Google Chrome: Broken since M98(?).
+- Software rendering still works (and hardware rendering might be fixable via flags or Nixpkgs packaging changes).
+- TODO: Paste the logs (could be GPU driver dependent)
+
+This issue lacks information but I decided to open it anyway to track those regressions. Any help would be welcome.
+
+cc @Synthetica9 (https://github.com/NixOS/nixpkgs/issues/156352)
+cc @travisbhartwell @manveru @prusnak (Electron maintainers)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158175
