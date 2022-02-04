@@ -1,17 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86_input_wacom: 0.40.0 -> 0.99.1
-Date: Fri, 04 Feb 2022 18:57:51 +0000
-Message-ID: <157941.c1030264273@nixpkgs.nixlore.dev>
-In-Reply-To: <157941@nixpkgs.nixlore.dev>
-References: <157941@nixpkgs.nixlore.dev>
+Subject: Re: Swaylock not getting through pam check, when installed through home-manager
+Date: Fri, 04 Feb 2022 19:00:19 +0000
+Message-ID: <158025.c1030265992@nixpkgs.nixlore.dev>
+In-Reply-To: <158025@nixpkgs.nixlore.dev>
+References: <158025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157941#issuecomment-1030264273
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025#issuecomment-1030265992
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is 0.99.1 a pre-release of 1.0 ([linuxwacom/xf86-input-wacom#221](https://github.com/linuxwacom/xf86-input-wacom/issues/221))? Not familiar with this package...
-
-It probably is, but it wasn't marked as pre-release so I assume it isn't (?)...
+Nope that was unrelated build failure... Sadly `nix-bisect --failure-line` is also broken... 🙃
