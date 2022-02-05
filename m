@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] love: 0.10.2 -> 11.4
-Date: Sat, 05 Feb 2022 02:04:25 +0000
-Message-ID: <156572.r873748002@nixpkgs.nixlore.dev>
-In-Reply-To: <156572@nixpkgs.nixlore.dev>
-References: <156572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-normalize: 1.22.4 -> 1.22.5
+Date: Sat, 05 Feb 2022 02:04:48 +0000
+Message-ID: <156905.r873748054@nixpkgs.nixlore.dev>
+In-Reply-To: <156905@nixpkgs.nixlore.dev>
+References: <156905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156572#pullrequestreview-873748002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156905#pullrequestreview-873748054
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 156572 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Result of nixpkgs-review pr 156905 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- _90secondportraits
-- love (love_0_10)
-- mrrescue
-- orthorobot
-- sienna
+- ffmpeg-normalize
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
