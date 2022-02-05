@@ -1,50 +1,42 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesurvey: 3.23.7+201006 -> 3.27.33+220125
-Date: Sat, 05 Feb 2022 00:00:33 +0000
-Message-ID: <158179.patch.99207ad01ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <158179@nixpkgs.nixlore.dev>
-References: <158179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtiff: add patch for CVE-2022-22844
+Date: Sat, 05 Feb 2022 00:00:39 +0000
+Message-ID: <158180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158179/commits/99207ad01ef23f0defec7987e85a1ce356a05999
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158180
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53be4bd13cb8f25ab93a92d1373ad66178e9aec6)
----
- pkgs/servers/limesurvey/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2022-22844
 
-diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
-index e71ff33e2f9d..d74e1a0fab64 100644
---- a/pkgs/servers/limesurvey/default.nix
-+++ b/pkgs/servers/limesurvey/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "limesurvey";
--  version = "3.23.7+201006";
-+  version = "3.27.33+220125";
- 
-   src = fetchFromGitHub {
-     owner = "LimeSurvey";
-     repo = "LimeSurvey";
-     rev = version;
--    sha256 = "19p978p0flknsg3iqlrrbr76qsk5ha2a84nxywqsvjrjvqrh5jrc";
-+    sha256 = "sha256-iwTsn+glh8fwt1IaH9iDKDhEAnx1s1zvv1dmsdzUk8g=";
-   };
- 
-   phpConfig = writeText "config.php" ''
-@@ -37,10 +37,5 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.limesurvey.org";
-     maintainers = with maintainers; [offline];
-     platforms = with platforms; unix;
--    knownVulnerabilities = [
--      # https://github.com/LimeSurvey/LimeSurvey/blob/3.x-LTS/docs/release_notes.txt
--      "Unauthorized access to statistics of a survey with certain permission configurations"
--      "Persistent XSS in browse response"
--    ];
-   };
- }
+Tested an asan build against the provided test input and this fixes the issue for me.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158180
+base-commit: f48c4bb72d1d2e4e045b0583e6e9e92a7eea1a02
