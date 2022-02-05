@@ -1,15 +1,15 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ng: disable broken "slow_write_pdf" tests
-Date: Sat, 05 Feb 2022 07:52:52 +0000
-Message-ID: <158118.c1030571806@nixpkgs.nixlore.dev>
-In-Reply-To: <158118@nixpkgs.nixlore.dev>
-References: <158118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kermit: init at 3.5
+Date: Sat, 05 Feb 2022 07:59:46 +0000
+Message-ID: <158181.c1030572507@nixpkgs.nixlore.dev>
+In-Reply-To: <158181@nixpkgs.nixlore.dev>
+References: <158181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158118#issuecomment-1030571806
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158181#issuecomment-1030572507
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to get the fixes from #158111.
+Result of `nixpkgs-review pr 158181` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
