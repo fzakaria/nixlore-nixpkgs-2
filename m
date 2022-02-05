@@ -1,40 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioshelly: 1.0.8 -> 1.0.9
-Date: Sat, 05 Feb 2022 23:11:12 +0000
-Message-ID: <158295.patch.15e587c7ccf3@nixpkgs.nixlore.dev>
-In-Reply-To: <158295@nixpkgs.nixlore.dev>
-References: <158295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf2odt: use resholvePackage
+Date: Sat, 05 Feb 2022 23:11:39 +0000
+Message-ID: <158296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158295/commits/15e587c7ccf3d7dac5b596a8e1b0e4303b11a97a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158296
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@peterhoeg opening this as a draft to start a conversation.
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index d227f34192f0..f2bd2f0d36de 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "1.0.8";
-+  version = "1.0.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = version;
--    sha256 = "0l6qhgpzg082zk9134w2psnzkzf5zr0jyvrkxnhhz5lx9q5k94pc";
-+    hash = "sha256-XGmhLc64efQ1eIgCYN1Wkp4sPXvYXlR7/9WF5cWZyys=";
-   };
- 
-   propagatedBuildInputs = [
+This PR repackages pdf2odt with resholve, a tool I develop to improve Shell packaging in Nixpkgs. resholve identifies unspecified dependencies, and rewrites external invocations to absolute paths so that end-users of Shell projects don't need to manually add dependencies to their system/user packages.
+
+I'm hoping to get to a simple yes/no on whether you're okay with the change (and confirmation that it isn't breaking any of your own uses, if you have some?), so I'm happy to field any questions you have to help you decide.
+
+(If we move forward, I'm happy to pick at any style/format/organization complaints you have :)
+
+For a little additional context, I posted [a gist of the ~built script](https://gist.github.com/abathur/a3ae3ceeb0b9d3f8d6b2741b3b10ee61)
+
+---
+
+###### Motivation for this change
+
+Convert pdf2odt to use `resholvePackage`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158296
+base-commit: 191026b9cf7e9ea6f69a81a8994ed3b952914671
