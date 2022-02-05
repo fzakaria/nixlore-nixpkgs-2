@@ -1,49 +1,40 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] foot: 1.10.3 -> 1.11.0
-Date: Sat, 05 Feb 2022 17:18:25 +0000
-Message-ID: <158263.patch.29555537d207@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fuzzel: 1.6.5 -> 1.7.0
+Date: Sat, 05 Feb 2022 17:18:26 +0000
+Message-ID: <158263.patch.ddcb876d51c8@nixpkgs.nixlore.dev>
 In-Reply-To: <158263@nixpkgs.nixlore.dev>
 References: <158263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158263/commits/29555537d2076618dbb0ed3bd0db80a38b443eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158263/commits/ddcb876d51c8acfbabfaf9bda2279ec20d73dbf4
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/dnkl/foot/releases/tag/1.11.0
+https://codeberg.org/dnkl/fuzzel/releases/tag/1.7.0
 ---
- pkgs/applications/terminal-emulators/foot/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/fuzzel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
-index 591b16ee8226..41154cc1034f 100644
---- a/pkgs/applications/terminal-emulators/foot/default.nix
-+++ b/pkgs/applications/terminal-emulators/foot/default.nix
-@@ -27,7 +27,7 @@
- }:
+diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+index dbc66458a315..5668006dfd3f 100644
+--- a/pkgs/applications/misc/fuzzel/default.nix
++++ b/pkgs/applications/misc/fuzzel/default.nix
+@@ -23,14 +23,14 @@
  
- let
--  version = "1.10.3";
-+  version = "1.11.0";
+ stdenv.mkDerivation rec {
+   pname = "fuzzel";
+-  version = "1.6.5";
++  version = "1.7.0";
  
-   # build stimuli file for PGO build and the script to generate it
-   # independently of the foot's build, so we can cache the result
-@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitea {
+     domain = "codeberg.org";
      owner = "dnkl";
-     repo = pname;
+     repo = "fuzzel";
      rev = version;
--    sha256 = "13v6xqaw3xn1x84dn4gnkiimcsllb19mrbvcdj2fnm8klnrys3gs";
-+    sha256 = "1d9bk8lhmw5lc8k0mw80g0vbwgxyh3gw5c7ppy3sir07s9y0y0fn";
+-    sha256 = "SWt46YSXI6Dsv0ed3H4sN8kbEzQDL4U6jxFSbMyspJ0=";
++    sha256 = "1261gwxiky37pvzmmbrpml1psa22kkglb141ybj1fbnwg6j7jvlf";
    };
  
-   depsBuildBuild = [
-@@ -163,6 +163,7 @@ stdenv.mkDerivation rec {
-     # make sure there is _some_ profiling data on all binaries
-     ./footclient --version
-     ./foot --version
-+    ./tests/test-config
-     # generate pgo data of wayland independent code
-     ./pgo ${stimuliFile} ${stimuliFile} ${stimuliFile}
-     meson configure -Db_pgo=use
+   nativeBuildInputs = [
