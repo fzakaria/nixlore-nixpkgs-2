@@ -1,65 +1,102 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jaxlib-bin: 0.1.71 -> 0.1.75
-Date: Sat, 05 Feb 2022 00:50:56 +0000
-Message-ID: <158186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jaxlib-bin: 0.1.71 -> 0.1.75
+Date: Sat, 05 Feb 2022 00:50:57 +0000
+Message-ID: <158186.patch.d6e277169532@nixpkgs.nixlore.dev>
+In-Reply-To: <158186@nixpkgs.nixlore.dev>
+References: <158186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158186/commits/d6e277169532cc2491af7335585a0773f45fae01
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the jaxlib-bin package. Additionally include the new cuDNN dependency.
-
-Without cuDNN code like
-```python
-import jax.numpy as jnp
-from flax import linen as nn
-from jax import random
-
-model = nn.Conv(features=1, kernel_size=(3, 3), strides=(1, 1))
-params = model.init(random.PRNGKey(123), jnp.zeros((1, 32, 32, 3)))
-```
-throws an error:
-```
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/skainswo/dev/research/lottery/convbug.py", line 11, in <module>
-    params = model.init(random.PRNGKey(123), jnp.zeros((1, 32, 32, 3)))
-  File "/nix/store/ys9bmmwpdqf3vlgxjvfy770qdk4dcf1n-python3.9-flax-0.3.6/lib/python3.9/site-packages/flax/linen/linear.py", line 282, in __call__
-    y = lax.conv_general_dilated(
-RuntimeError: UNKNOWN: Failed to determine best cudnn convolution algorithm for:
-%cudnn-conv = (f32[1,32,32,1]{2,1,3,0}, u8[0]{0}) custom-call(f32[1,32,32,3]{2,1,3,0} %copy.3, f32[3,3,3,1]{1,0,2,3} %copy.4), window={size=3x3 pad=1_1x1_1}, dim_labels=b01f_01io->b01f, custom_call_target="__cudnn$convForward", metadata={op_type="conv_general_dilated" op_name="jit(conv_general_dilated)/conv_general_dilated[\n  batch_group_count=1\n  dimension_numbers=ConvDimensionNumbers(lhs_spec=(0, 3, 1, 2), rhs_spec=(3, 2, 0, 1), out_spec=(0, 3, 1, 2))\n  feature_group_count=1\n  lhs_dilation=(1, 1)\n  lhs_shape=(1, 32, 32, 3)\n  padding=((1, 1), (1, 1))\n  precision=None\n  preferred_element_type=None\n  rhs_dilation=(1, 1)\n  rhs_shape=(3, 3, 3, 1)\n  window_strides=(1, 1)\n]" source_file="/nix/store/ys9bmmwpdqf3vlgxjvfy770qdk4dcf1n-python3.9-flax-0.3.6/lib/python3.9/site-packages/flax/linen/linear.py" source_line=282}, backend_config="{\"conv_result_scale\":1,\"activation_mode\":\"0\",\"side_input_scale\":0}"
-
-Original error: UNIMPLEMENTED: DNN library is not found.
-```
-See the full log here: https://gist.github.com/samuela/781206bcd1c84404f1c713e453cf574a
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158186
-base-commit: 58e445a1b566f088a657d5eabc1bcbeacb734ea5
+ .../development/python-modules/jaxlib/bin.nix | 25 ++++++++++++++-----
+ pkgs/top-level/python-packages.nix            |  6 ++++-
+ 2 files changed, 24 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+index f597eeacfced..52e673eb3624 100644
+--- a/pkgs/development/python-modules/jaxlib/bin.nix
++++ b/pkgs/development/python-modules/jaxlib/bin.nix
+@@ -16,19 +16,23 @@
+ { addOpenGLRunpath, autoPatchelfHook, buildPythonPackage, config
+ , fetchurl, isPy39, lib, stdenv
+ # propagatedBuildInputs
+-, absl-py, flatbuffers, scipy, cudatoolkit_11
++, absl-py, flatbuffers, scipy, cudatoolkit_11, cudnn
+ # Options:
+ , cudaSupport ? config.cudaSupport or false
+ }:
+ 
++# Note that these values are tied to the specific version of the GPU wheel that
++# we fetch. When updating, try to go for the latest possible versions that are
++# still compatible with the cudatoolkit and cudnn versions available in nixpkgs.
+ assert cudaSupport -> lib.versionAtLeast cudatoolkit_11.version "11.1";
++assert cudaSupport -> lib.versionAtLeast cudnn.version "8.0.5";
+ 
+ let
+   device = if cudaSupport then "gpu" else "cpu";
+ in
+ buildPythonPackage rec {
+   pname = "jaxlib";
+-  version = "0.1.71";
++  version = "0.1.75";
+   format = "wheel";
+ 
+   # At the time of writing (8/19/21), there are releases for 3.7-3.9. Supporting
+@@ -36,14 +40,23 @@ buildPythonPackage rec {
+   # version.
+   disabled = !isPy39;
+ 
++  # Find new releases at https://storage.googleapis.com/jax-releases.
+   src = {
+     cpu = fetchurl {
+       url = "https://storage.googleapis.com/jax-releases/nocuda/jaxlib-${version}-cp39-none-manylinux2010_x86_64.whl";
+-      sha256 = "sha256:0rqhs6qabydizlv5d3rb20dbv6612rr7dqfniy9r6h4kazdinsn6";
++      sha256 = "1davmx9dvai8dq3h5ac82634gjhv6l46kq6baajrxjqczbp0w7m6";
+     };
+     gpu = fetchurl {
+-      url = "https://storage.googleapis.com/jax-releases/cuda111/jaxlib-${version}+cuda111-cp39-none-manylinux2010_x86_64.whl";
+-      sha256 = "sha256:065kyzjsk9m84d138p99iymdiiicm1qz8a3iwxz8rspl43rwrw89";
++      # Note that there's also a release targeting cuDNN 8.2, but unfortunately
++      # we don't yet have that packaged at the time of writing (02/03/2022).
++      # Check pkgs/development/libraries/science/math/cudnn/default.nix for more
++      # details.
++      url = "https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn805-cp39-none-manylinux2010_x86_64.whl";
++      sha256 = "1mk618lq1q5x0dc3xbid8bim59l9j6l47xq232gdbn401ykrid7r";
++
++      # This is what the cuDNN 8.2 download looks like for future reference:
++      # url = "https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn82-cp39-none-manylinux2010_x86_64.whl";
++      # sha256 = "000mnm2masm3sx3haddcmgw43j4gxa3m4fcm14p9nb8dnncjkgpb";
+     };
+   }.${device};
+ 
+@@ -71,7 +84,7 @@ buildPythonPackage rec {
+       rpath=$(patchelf --print-rpath $file)
+       # For some reason `makeLibraryPath` on `cudatoolkit_11` maps to
+       # <cudatoolkit_11.lib>/lib which is different from <cudatoolkit_11>/lib.
+-      patchelf --set-rpath "$rpath:${cudatoolkit_11}/lib:${lib.makeLibraryPath [ cudatoolkit_11.lib ]}" $file
++      patchelf --set-rpath "$rpath:${cudatoolkit_11}/lib:${lib.makeLibraryPath [ cudatoolkit_11.lib cudnn ]}" $file
+     done
+   '';
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 830695faf131..b2d29109bfd7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4139,7 +4139,11 @@ in {
+ 
+   jax = callPackage ../development/python-modules/jax { };
+ 
+-  jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix { };
++  jaxlib-bin = callPackage ../development/python-modules/jaxlib/bin.nix {
++    cudaSupport = pkgs.config.cudaSupport or false;
++    cudatoolkit_11 = tensorflow_compat_cudatoolkit;
++    cudnn = tensorflow_compat_cudnn;
++  };
+ 
+   jaxlib-build = callPackage ../development/python-modules/jaxlib {
+     # Some platforms don't have `cudaSupport` defined, hence the need for 'or false'.
