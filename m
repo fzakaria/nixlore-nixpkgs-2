@@ -1,29 +1,21 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lottieconverter: mark as broken on darwin
-Date: Sat, 05 Feb 2022 22:34:15 +0000
-Message-ID: <158291.patch.5748efa102ff@nixpkgs.nixlore.dev>
-In-Reply-To: <158291@nixpkgs.nixlore.dev>
-References: <158291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: Add pyzmq as dependency to gr-zeromq
+Date: Sat, 05 Feb 2022 22:36:33 +0000
+Message-ID: <158070.c1030709455@nixpkgs.nixlore.dev>
+In-Reply-To: <158070@nixpkgs.nixlore.dev>
+References: <158070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158291/commits/5748efa102ffdc978f824b19a21a15b200383986
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158070#issuecomment-1030709455
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lottieconverter/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+@doronbehar, I'm just now discovering something now that I presume you already knew (as the context makes your prior comment make a great deal more sense to me).
 
-diff --git a/pkgs/tools/misc/lottieconverter/default.nix b/pkgs/tools/misc/lottieconverter/default.nix
-index aae27cb652eb..ad2721c36e3a 100644
---- a/pkgs/tools/misc/lottieconverter/default.nix
-+++ b/pkgs/tools/misc/lottieconverter/default.nix
-@@ -29,5 +29,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21Plus;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ CRTified ];
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/lottieconverter.x86_64-darwin
-   };
- }
+pyzmq is listed as a mandatory dependency in the upstream Debian packaging: https://github.com/gnuradio/gnuradio/blob/maint-3.10/.packaging/debian/control#L59
+
+...but not listed at all in the upstream Fedora packaging at https://github.com/gnuradio/gnuradio/blob/maint-3.10/.packaging/fedora/gnuradio.spec (at least as of present date).
+
+This smells to me like a bug in upstream's Fedora packaging, but I'm trying to get an explicit response as to whether one or the other is canonically correct.
