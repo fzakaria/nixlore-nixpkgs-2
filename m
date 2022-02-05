@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users: Fix type error
-Date: Sat, 05 Feb 2022 21:55:25 +0000
-Message-ID: <158281.merged.1644098125@nixpkgs.nixlore.dev>
-In-Reply-To: <158281@nixpkgs.nixlore.dev>
-References: <158281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pygit2: 1.7.2 -> 1.8.0
+Date: Sat, 05 Feb 2022 21:56:46 +0000
+Message-ID: <158252.merged.1644098206@nixpkgs.nixlore.dev>
+In-Reply-To: <158252@nixpkgs.nixlore.dev>
+References: <158252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158281
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158252
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e89b723331494b6d32ece71b71774e7ab7e170b.
+Merged into master as 322eada95ec91aaeb3fc68a835b15634db97928d.
