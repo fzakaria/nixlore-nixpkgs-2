@@ -1,43 +1,32 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shairport-sync: fixup airplay support in snapserver
-Date: Sat, 05 Feb 2022 04:24:42 +0000
-Message-ID: <158198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shairport-sync: fixup airplay support in snapserver
+Date: Sat, 05 Feb 2022 04:24:43 +0000
+Message-ID: <158198.patch.de410e3bbaaf@nixpkgs.nixlore.dev>
+In-Reply-To: <158198@nixpkgs.nixlore.dev>
+References: <158198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158198/commits/de410e3bbaaf12bf0a5627ada4ce12d25cd1d2b5
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the aircast support in snapserver which requires coverart support.
-
-I'm enabling that by default since I believe this does not bring any additional dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158198
-base-commit: 9f697d60e4d9f08eacf549502528bfaed859d33b
+ pkgs/servers/shairport-sync/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+index ed3c0dcc7f9d..06b61e6e3175 100644
+--- a/pkgs/servers/shairport-sync/default.nix
++++ b/pkgs/servers/shairport-sync/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-alsa" "--with-pipe" "--with-pa" "--with-stdout"
+-    "--with-avahi" "--with-ssl=openssl" "--with-soxr"
++    "--with-avahi" "--with-ssl=openssl" "--with-soxr" "--with-metadata"
+     "--without-configfiles"
+     "--sysconfdir=/etc"
+   ];
