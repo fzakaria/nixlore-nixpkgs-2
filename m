@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Darwin Application Launcher creation expression
-Date: Sat, 05 Feb 2022 20:32:24 +0000
-Message-ID: <131891.rc800097326@nixpkgs.nixlore.dev>
+Date: Sat, 05 Feb 2022 21:07:12 +0000
+Message-ID: <131891.rc800100005@nixpkgs.nixlore.dev>
 In-Reply-To: <131891.rc800057185@nixpkgs.nixlore.dev>
 References: <131891@nixpkgs.nixlore.dev> <131891.rc800057185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r800097326
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r800100005
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    cat > "$out/Applications/${name}.app/Contents/Info.plist" <<EOF
 
-If I understand correctly, anything we want to reuse in between setup hooks goes to stdenv's setup.sh.
+Maybe that's a suitable place. Though make-darwin-application isn't a setup hook and sourcing setup.sh from there seems a bit weird.
