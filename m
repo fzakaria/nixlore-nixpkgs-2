@@ -1,47 +1,46 @@
-From: "Alexander Nortung" <alex_nortung@live.dk>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emojipick: etc
-Date: Sat, 05 Feb 2022 01:01:52 +0000
-Message-ID: <158187.patch.32683db80d13@nixpkgs.nixlore.dev>
-In-Reply-To: <158187@nixpkgs.nixlore.dev>
-References: <158187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib-bin: 0.1.71 -> 0.1.75
+Date: Sat, 05 Feb 2022 01:19:27 +0000
+Message-ID: <158186.c1030486912@nixpkgs.nixlore.dev>
+In-Reply-To: <158186@nixpkgs.nixlore.dev>
+References: <158186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158187/commits/32683db80d132a6c43e500ff1c9df93a6cc0e6ec
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158186#issuecomment-1030486912
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clean up
----
- pkgs/applications/misc/emojipick/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+I'm getting really weird behavior with jaxlib in combination with tensorflow-datasets. Consider `convbug.py`,
+```python
+import jax.numpy as jnp
+from flax import linen as nn
+from jax import random
 
-diff --git a/pkgs/applications/misc/emojipick/default.nix b/pkgs/applications/misc/emojipick/default.nix
-index d77e5877cdf3..9c28c98bf047 100644
---- a/pkgs/applications/misc/emojipick/default.nix
-+++ b/pkgs/applications/misc/emojipick/default.nix
-@@ -33,7 +33,7 @@ stdenvNoCC.mkDerivation {
- 
-   # Patch configuration
-   # notify-send has to be patched in a bash file
--  postPatch = with lib.strings; ''
-+  postPatch = ''
-     substituteInPlace emojipick \
-       --replace "use_rofi=0" "use_rofi=${boolToInt emojipick-use-rofi}" \
-       --replace "copy_to_clipboard=1" "copy_to_clipboard=${boolToInt emojipick-copy-to-clipboard}" \
-@@ -41,12 +41,11 @@ stdenvNoCC.mkDerivation {
-       --replace "print_emoji=1" "print_emoji=${boolToInt emojipick-print-emoji}" \
-       --replace "font_family='\"Noto Color Emoji\"'" "font_family='\"${emojipick-font-family}\"'" \
-       --replace 'font_size="18"' 'font_size="${emojipick-font-size}"' \
--      ${optionalString emojipick-use-rofi "--replace 'rofi ' '${rofi}/bin/rofi '"} \
-+      ${lib.optionalString emojipick-use-rofi "--replace 'rofi ' '${rofi}/bin/rofi '"} \
-       --replace notify-send ${libnotify}/bin/notify-send
--
-   '';
- 
--  buildInputs = with lib.lists; [
-+  buildInputs = [
-     python3
-     xclip
-     libnotify
+model = nn.Conv(features=1, kernel_size=(3, 3), strides=(1, 1))
+params = model.init(random.PRNGKey(123), jnp.zeros((1, 32, 32, 3)))
+```
+Running this works just fine. But now consider a slight variation:
+```python
+import jax.numpy as jnp
+import tensorflow_datasets as tfds
+from flax import linen as nn
+from jax import random
+
+# See https://github.com/tensorflow/tensorflow/issues/53831.
+train_ds = tfds.load("cifar10", split="train", as_supervised=True)
+
+model = nn.Conv(features=1, kernel_size=(3, 3), strides=(1, 1))
+params = model.init(random.PRNGKey(123), jnp.zeros((1, 32, 32, 3)))
+```
+This fails to find cuDNN! 
+```
+Original error: UNIMPLEMENTED: DNN library is not found.
+```
+Here's my shell.nix: https://gist.github.com/samuela/319059b88a46a994b4c10dfa718f379e. You can reproduce by running:
+```
+❯ nix-shell shell.nix --run "TF_CPP_MIN_LOG_LEVEL=0 python convbug.py"
+```
+
+Anyone have any idea why tensorflow-datasets could be messing up the `dlopen` resolution in jaxlib? We use `patchelf` to rewrite the RPATH in jaxlib... So I don't understand how TF could be screwing this up?
