@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.17.1 -> 0.17.2
-Date: Sat, 05 Feb 2022 00:07:03 +0000
-Message-ID: <158095.merged.1644019623@nixpkgs.nixlore.dev>
-In-Reply-To: <158095@nixpkgs.nixlore.dev>
-References: <158095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch, opensnitch-ui: 1.4.3 -> 1.5.0
+Date: Sat, 05 Feb 2022 00:07:47 +0000
+Message-ID: <158164.c1030449659@nixpkgs.nixlore.dev>
+In-Reply-To: <158164@nixpkgs.nixlore.dev>
+References: <158164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158095
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158164#issuecomment-1030449659
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 438ec49e5238f615169490b87737f691e0acf461.
+@onny: I wasn't sure how to migrate your `go-mod.patch`; but it also didn't seem necessary to get the package built and working?  Happy to tweak this if someone can tell me how to modify the patch.
