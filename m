@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] haskell: Make haskellPackages.callPackage overridable
-Date: Mon, 03 Jan 2022 20:34:49 +0000
-Message-ID: <90271.c1004343065@nixpkgs.nixlore.dev>
-In-Reply-To: <90271@nixpkgs.nixlore.dev>
-References: <90271@nixpkgs.nixlore.dev>
+Subject: Re: p11-kit binaries are in p11-kit.dev
+Date: Sat, 05 Feb 2022 18:18:25 +0000
+Message-ID: <90156.closed.1644085105@nixpkgs.nixlore.dev>
+In-Reply-To: <90156@nixpkgs.nixlore.dev>
+References: <90156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271#issuecomment-1004343065
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90156
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
