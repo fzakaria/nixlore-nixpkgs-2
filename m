@@ -1,183 +1,115 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] abseil-cpp: init 20211102.0
-Date: Sat, 05 Feb 2022 21:30:47 +0000
-Message-ID: <158280.patch.83ae8cfe09b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] webrtc-audio-processing: init 1.0
+Date: Sat, 05 Feb 2022 21:30:48 +0000
+Message-ID: <158280.patch.9c5dc152b922@nixpkgs.nixlore.dev>
 In-Reply-To: <158280@nixpkgs.nixlore.dev>
 References: <158280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280/commits/83ae8cfe09b76786460fbdee456ae44cbae4b392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280/commits/9c5dc152b9226df963fe261fb2f74667b9975562
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/abseil-cpp/202103.nix           | 45 +++++++++++++++++++
- .../libraries/abseil-cpp/202111.nix           | 36 +++++++++++++++
- .../libraries/abseil-cpp/default.nix          | 45 -------------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 4 files changed, 84 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/development/libraries/abseil-cpp/202103.nix
- create mode 100644 pkgs/development/libraries/abseil-cpp/202111.nix
- delete mode 100644 pkgs/development/libraries/abseil-cpp/default.nix
+ .../libraries/webrtc-audio-processing/0.3.nix | 26 +++++++++++++++++
+ .../webrtc-audio-processing/default.nix       | 29 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  5 +++-
+ 3 files changed, 52 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/libraries/webrtc-audio-processing/0.3.nix
 
-diff --git a/pkgs/development/libraries/abseil-cpp/202103.nix b/pkgs/development/libraries/abseil-cpp/202103.nix
+diff --git a/pkgs/development/libraries/webrtc-audio-processing/0.3.nix b/pkgs/development/libraries/webrtc-audio-processing/0.3.nix
 new file mode 100644
-index 000000000000..d2a1f389324c
+index 000000000000..1ce3c2d9fa8b
 --- /dev/null
-+++ b/pkgs/development/libraries/abseil-cpp/202103.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, static ? stdenv.hostPlatform.isStatic
-+, cxxStandard ? null
-+}:
++++ b/pkgs/development/libraries/webrtc-audio-processing/0.3.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchurl, darwin }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "abseil-cpp";
-+  version = "20210324.2";
++  pname = "webrtc-audio-processing";
++  version = "0.3.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "abseil";
-+    repo = "abseil-cpp";
-+    rev = version;
-+    sha256 = "sha256-fcxPhuI2eL/fnd6nT11p8DpUNwGNaXZmd03yOiZcOT0=";
++  src = fetchurl {
++    url = "https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/webrtc-audio-processing-${version}.tar.xz";
++    sha256 = "1gsx7k77blfy171b6g3m0k0s0072v6jcawhmx1kjs9w5zlwdkzd0";
 +  };
 +
-+  patches = [
-+    # Use CMAKE_INSTALL_FULL_{LIBDIR,INCLUDEDIR}
-+    # https://github.com/abseil/abseil-cpp/pull/963
-+    (fetchpatch {
-+      url = "https://github.com/abseil/abseil-cpp/commit/5bfa70c75e621c5d5ec095c8c4c0c050dcb2957e.patch";
-+      sha256 = "0nhjxqfxpi2pkfinnqvd5m4npf9l1kg39mjx9l3087ajhadaywl5";
-+    })
-+  ];
++  patches = [ ./enable-riscv.patch ];
 +
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-+  ] ++ lib.optionals (cxxStandard != null) [
-+    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
-+  ];
++  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices ]);
 +
-+  nativeBuildInputs = [ cmake ];
++  patchPhase = lib.optionalString stdenv.hostPlatform.isMusl ''
++    substituteInPlace webrtc/base/checks.cc --replace 'defined(__UCLIBC__)' 1
++  '';
 +
 +  meta = with lib; {
-+    description = "An open-source collection of C++ code designed to augment the C++ standard library";
-+    homepage = "https://abseil.io/";
-+    license = licenses.asl20;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.andersk ];
++    homepage = "http://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
++    description = "A more Linux packaging friendly copy of the AudioProcessing module from the WebRTC project";
++    license = licenses.bsd3;
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/libraries/abseil-cpp/202111.nix b/pkgs/development/libraries/abseil-cpp/202111.nix
-new file mode 100644
-index 000000000000..d40ca0bd4ab2
---- /dev/null
-+++ b/pkgs/development/libraries/abseil-cpp/202111.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, cmake
-+, static ? stdenv.hostPlatform.isStatic
-+, cxxStandard ? null
+diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
+index 1ce3c2d9fa8b..7ec54eac80b0 100644
+--- a/pkgs/development/libraries/webrtc-audio-processing/default.nix
++++ b/pkgs/development/libraries/webrtc-audio-processing/default.nix
+@@ -1,19 +1,34 @@
+-{ lib, stdenv, fetchurl, darwin }:
++{ lib, stdenv, fetchurl
++, darwin
++, abseil-cpp_202111
++, meson
++, ninja
 +}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "abseil-cpp";
-+  version = "20211102.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "abseil";
-+    repo = "abseil-cpp";
-+    rev = version;
-+    sha256 = "sha256-sSXT6D4JSrk3dA7kVaxfKkzOMBpqXQb0WbMYWG+nGwk=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-+  ] ++ lib.optionals (cxxStandard != null) [
-+    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
+ 
+ stdenv.mkDerivation rec {
+   pname = "webrtc-audio-processing";
+-  version = "0.3.1";
++  version = "1.0";
+ 
+   src = fetchurl {
+-    url = "https://freedesktop.org/software/pulseaudio/webrtc-audio-processing/webrtc-audio-processing-${version}.tar.xz";
+-    sha256 = "1gsx7k77blfy171b6g3m0k0s0072v6jcawhmx1kjs9w5zlwdkzd0";
++    url = "https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/archive/v1.0/webrtc-audio-processing-v${version}.tar.gz";
++    sha256 = "sha256-dqRy1OfOG9TX2cgCD8cowU44zVanns/nPYZrilPfuiU=";
+   };
+ 
+-  patches = [ ./enable-riscv.patch ];
++  nativeBuildInputs = [
++    meson
++    ninja
 +  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    description = "An open-source collection of C++ code designed to augment the C++ standard library";
-+    homepage = "https://abseil.io/";
-+    license = licenses.asl20;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.andersk ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
-deleted file mode 100644
-index 2ade512de310..000000000000
---- a/pkgs/development/libraries/abseil-cpp/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, fetchpatch
--, cmake
--, static ? stdenv.hostPlatform.isStatic
--, cxxStandard ? null
--}:
--
--stdenv.mkDerivation rec {
--  pname = "abseil-cpp";
--  version = "20210324.2";
--
--  src = fetchFromGitHub {
--    owner = "abseil";
--    repo = "abseil-cpp";
--    rev = version;
--    sha256 = "0g9rbhk3mwjdfxk7cscd04vm8fphd5flz9yykpgvyy1nwa34zk3x";
--  };
--
--  patches = [
--    # Use CMAKE_INSTALL_FULL_{LIBDIR,INCLUDEDIR}
--    # https://github.com/abseil/abseil-cpp/pull/963
--    (fetchpatch {
--      url = "https://github.com/abseil/abseil-cpp/commit/5bfa70c75e621c5d5ec095c8c4c0c050dcb2957e.patch";
--      sha256 = "0nhjxqfxpi2pkfinnqvd5m4npf9l1kg39mjx9l3087ajhadaywl5";
--    })
--  ];
--
--  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
--  ] ++ lib.optionals (cxxStandard != null) [
--    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
--  ];
--
--  nativeBuildInputs = [ cmake ];
--
--  meta = with lib; {
--    description = "An open-source collection of C++ code designed to augment the C++ standard library";
--    homepage = "https://abseil.io/";
--    license = licenses.asl20;
--    platforms = platforms.all;
--    maintainers = [ maintainers.andersk ];
--  };
--}
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices ]);
++  buildInputs = [
++    abseil-cpp_202111
++  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices ]);
+ 
+-  patchPhase = lib.optionalString stdenv.hostPlatform.isMusl ''
++  patchPhase = ''
++    # this is just incorrect upstream
++    # see https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/issues/4
++    substituteInPlace meson.build \
++      --replace "absl_flags_registry" "absl_flags_reflection"
++    '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+     substituteInPlace webrtc/base/checks.cc --replace 'defined(__UCLIBC__)' 1
+   '';
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cdd3089daebd..4692524da345 100644
+index 4692524da345..5744b803a307 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15808,7 +15808,9 @@ with pkgs;
+@@ -20400,7 +20400,10 @@ with pkgs;
  
-   aalib = callPackage ../development/libraries/aalib { };
+   websocketpp = callPackage ../development/libraries/websocket++ { };
  
--  abseil-cpp = callPackage ../development/libraries/abseil-cpp { };
-+  abseil-cpp_202111 = callPackage ../development/libraries/abseil-cpp/202111.nix { };
-+  abseil-cpp_202103 = callPackage ../development/libraries/abseil-cpp/202103.nix { };
-+  abseil-cpp = abseil-cpp_202103;
+-  webrtc-audio-processing = callPackage ../development/libraries/webrtc-audio-processing { };
++  webrtc-audio-processing_1 = callPackage ../development/libraries/webrtc-audio-processing { };
++  webrtc-audio-processing_0_3 = callPackage ../development/libraries/webrtc-audio-processing/0.3.nix { };
++  # bump when majoring of packages have updated
++  webrtc-audio-processing = webrtc-audio-processing_0_3;
  
-   accountsservice = callPackage ../development/libraries/accountsservice { };
+   wildmidi = callPackage ../development/libraries/wildmidi { };
  
