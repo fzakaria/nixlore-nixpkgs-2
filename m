@@ -1,42 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.garminconnect: 0.1.13 -> 0.1.44
-Date: Sat, 05 Feb 2022 22:52:31 +0000
-Message-ID: <158293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.garminconnect-ha: add format
+Date: Sat, 05 Feb 2022 22:52:32 +0000
+Message-ID: <158293.patch.5b8a3958aa44@nixpkgs.nixlore.dev>
+In-Reply-To: <158293@nixpkgs.nixlore.dev>
+References: <158293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158293/commits/5b8a3958aa441e87b3939c1f613acb16cba280be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/cyberjunky/python-garminconnect/releases/tag/0.1.44
-
-Rename from `garminconnect-ha`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158293
-base-commit: 27ed7a5470fe9e9f99e38028aa67150a14ee89e5
+ .../python-modules/garminconnect-ha/default.nix      | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/garminconnect-ha/default.nix b/pkgs/development/python-modules/garminconnect-ha/default.nix
+index c88af9b230e1..8a7633baba64 100644
+--- a/pkgs/development/python-modules/garminconnect-ha/default.nix
++++ b/pkgs/development/python-modules/garminconnect-ha/default.nix
+@@ -2,12 +2,16 @@
+ , buildPythonPackage
+ , cloudscraper
+ , fetchFromGitHub
++, pythonOlder
+ , requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "garminconnect-ha";
+   version = "0.1.13";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "cyberjunky";
+@@ -21,13 +25,15 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
+-  # Project has no tests
++  # Module has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "garminconnect_ha" ];
++  pythonImportsCheck = [
++    "garminconnect_ha"
++  ];
+ 
+   meta = with lib; {
+-    description = "Minimal Garmin Connect Python 3 API wrapper for Home Assistant";
++    description = "Garmin Connect Python API wrapper for Home Assistant";
+     homepage = "https://github.com/cyberjunky/python-garminconnect-ha";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
