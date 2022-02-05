@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK31: 3.1.4 -> 3.1.5
-Date: Sat, 05 Feb 2022 14:30:14 +0000
-Message-ID: <157848.merged.1644071414@nixpkgs.nixlore.dev>
-In-Reply-To: <157848@nixpkgs.nixlore.dev>
-References: <157848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] gocyclo: 2015-02-08 -> 0.4.0
+Date: Sat, 05 Feb 2022 14:31:36 +0000
+Message-ID: <158009.r873938310@nixpkgs.nixlore.dev>
+In-Reply-To: <158009@nixpkgs.nixlore.dev>
+References: <158009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157848
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158009#pullrequestreview-873938310
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c50e232145dcb810ec5da387da2ff4a433482176.
+Approved.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
