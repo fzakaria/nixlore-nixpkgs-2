@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jamesdsp: init at 2.3
-Date: Fri, 04 Feb 2022 23:21:00 +0000
-Message-ID: <154158.c1030424704@nixpkgs.nixlore.dev>
-In-Reply-To: <154158@nixpkgs.nixlore.dev>
-References: <154158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: init at 1.10.6
+Date: Sat, 05 Feb 2022 16:47:53 +0000
+Message-ID: <154477.c1030657399@nixpkgs.nixlore.dev>
+In-Reply-To: <154477@nixpkgs.nixlore.dev>
+References: <154477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158#issuecomment-1030424704
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154477#issuecomment-1030657399
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glibmm-2.4` refers to ABI version. And yeah, it needs to be found using `pkg-config`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-As mentioned on matrix, you will want to patch https://github.com/Audio4Linux/JDSP4Linux/blob/66b7cb5340ed85b09a5ae6e6b7f0bf379b8d8ada/src/src.pro#L177, ideally send a PR like https://github.com/jamulussoftware/jamulus/pull/247 upstream.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/713
