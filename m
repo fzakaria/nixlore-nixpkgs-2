@@ -1,15 +1,16 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 10.3.2 -> 10.4.0
-Date: Wed, 02 Feb 2022 23:09:41 +0000
-Message-ID: <149264.merged.1643843381@nixpkgs.nixlore.dev>
-In-Reply-To: <149264@nixpkgs.nixlore.dev>
-References: <149264@nixpkgs.nixlore.dev>
+Subject: Re: libadwaita: 1.0.0.alpha.3 -> 1.0.0.beta.1
+Date: Sat, 05 Feb 2022 15:47:51 +0000
+Message-ID: <149254.c1030647831@nixpkgs.nixlore.dev>
+In-Reply-To: <149254@nixpkgs.nixlore.dev>
+References: <149254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149264
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/149254#issuecomment-1030647831
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b17727a78dcc32f349cbf26d3cf1a276af59c12.
+https://nixpk.gs/pr-tracker.html?pr=153235
+1.0.1 should be available in nixos-unstable for a while.
