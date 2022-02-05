@@ -1,48 +1,40 @@
-From: "nigelgbanks" <nigelgbanks@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove oxalica as the maintainer at her request
-Date: Sat, 05 Feb 2022 23:25:46 +0000
-Message-ID: <158299.patch.621a8e23886b@nixpkgs.nixlore.dev>
-In-Reply-To: <158299@nixpkgs.nixlore.dev>
-References: <158299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php: Update extensions and packages
+Date: Sat, 05 Feb 2022 23:26:47 +0000
+Message-ID: <158098.rc800108257@nixpkgs.nixlore.dev>
+In-Reply-To: <158098.rc800106136@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev> <158098.rc800106136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158299/commits/621a8e23886ba19cbd4099613c952022703e8c52
-X-GitHub-Login: nigelgbanks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#discussion_r800108257
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added myself as the maintainer for now.
----
- maintainers/maintainer-list.nix                     | 6 ++++++
- pkgs/misc/vscode-extensions/vscode-lldb/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
+> @@ -1,40 +1,31 @@
+> [...]
+> -  ];
+> +  dontUnpack = true;
+>  
+> -  buildPhase = ''
+> -    composer dump-autoload
+> -    box build
+> -  '';
+> +  nativeBuildInputs = [ makeWrapper ];
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4eeffa46472f..ca162d3ddba7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13842,4 +13842,10 @@
-     github = "AmeerTaweel";
-     githubId = 20538273;
-   };
-+  nigelgbanks = {
-+    name = "Nigel Banks";
-+    email = "nigel.g.banks@gmail.com";
-+    github = "nigelgbanks";
-+    githubId = 487373;
-+  };
- }
-diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-index 725c3b8fc15c..7f20d0e71912 100644
---- a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-+++ b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-@@ -98,7 +98,7 @@ in stdenv.mkDerivation {
-     description = "A native debugger extension for VSCode based on LLDB";
-     homepage = "https://github.com/vadimcn/vscode-lldb";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ oxalica ];
-+    maintainers = with maintainers; [ nigelgbanks ];
-     platforms = platforms.all;
-   };
- }
+I mostly do not agree and I will make my point, perhaps this is something I don't understand yet.
+
+First, I don't think that these PHP projects should be packaged in Nix. I was surprised to see that they were available at first.
+Why? They are available through `composer` and as a `phar`.
+
+Second, let's say that we decide to bundle this package in Nix, then I don't think it's up to us to build it.
+There is a phar provided by the vendor, we should use it.
+
+Third, the issue you're mentioning is in your project, not in Nix, so, maybe we should mitigate and fix the issue you had in your package.
+
+Last but not least, in order to unify and simplify things, it's always nice to have the same building procedure for all projects.
+Then, if we decide to build this PHP project, then we should also decide to do it for all the others that are in nixpkgs (phpstan, psalm, etc etc).
+
+Anyway. I'm in this community since not so long ago so my voice would not weight in the balance, but this is what I think as a PHP developer.
