@@ -1,15 +1,23 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.zen-mode-nvim, vimPlugins.material-nvim: init
-Date: Sat, 05 Feb 2022 17:54:14 +0000
-Message-ID: <158222.merged.1644083654@nixpkgs.nixlore.dev>
-In-Reply-To: <158222@nixpkgs.nixlore.dev>
-References: <158222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: improve overridability; set plugin dir through the environment
+Date: Sat, 05 Feb 2022 17:57:22 +0000
+Message-ID: <158246.rc800083347@nixpkgs.nixlore.dev>
+In-Reply-To: <158246.patch.c0bd479d7799@nixpkgs.nixlore.dev>
+References: <158246@nixpkgs.nixlore.dev> <158246.patch.c0bd479d7799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158246#discussion_r800083347
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68f15fdce840c8475beb5e84788d01d3010d4353.
+> diff --git a/pkgs/applications/misc/zathura/wrapper.nix b/pkgs/applications/misc/zathura/wrapper.nix
+> @@ -11,7 +11,7 @@ symlinkJoin {
+>    in ''
+>      makeWrapper ${zathura_core.bin}/bin/zathura $out/bin/zathura \
+>        --prefix PATH ":" "${lib.makeBinPath [ file ]}" \
+> -      --add-flags --plugins-dir="$out/lib/zathura"
+> +      --set ZATHURA_PLUGINS_PATH "$out/lib/zathura"
+
+I wonder if I wouldn't use --prefix instead to let the possibility to override it.
