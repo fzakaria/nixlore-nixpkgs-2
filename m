@@ -1,21 +1,27 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: Add pyzmq as dependency to gr-zeromq
-Date: Sat, 05 Feb 2022 22:36:33 +0000
-Message-ID: <158070.c1030709455@nixpkgs.nixlore.dev>
-In-Reply-To: <158070@nixpkgs.nixlore.dev>
-References: <158070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php: Update extensions and packages
+Date: Sat, 05 Feb 2022 22:39:04 +0000
+Message-ID: <158098.rc800106136@nixpkgs.nixlore.dev>
+In-Reply-To: <158098.patch.58dc187fcdaf@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev> <158098.patch.58dc187fcdaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158070#issuecomment-1030709455
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#discussion_r800106136
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar, I'm just now discovering something now that I presume you already knew (as the context makes your prior comment make a great deal more sense to me).
+> diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
+> @@ -1,40 +1,31 @@
+> [...]
+> -  ];
+> +  dontUnpack = true;
+>  
+> -  buildPhase = ''
+> -    composer dump-autoload
+> -    box build
+> -  '';
+> +  nativeBuildInputs = [ makeWrapper ];
 
-pyzmq is listed as a mandatory dependency in the upstream Debian packaging: https://github.com/gnuradio/gnuradio/blob/maint-3.10/.packaging/debian/control#L59
-
-...but not listed at all in the upstream Fedora packaging at https://github.com/gnuradio/gnuradio/blob/maint-3.10/.packaging/fedora/gnuradio.spec (at least as of present date).
-
-This smells to me like a bug in upstream's Fedora packaging, but I'm trying to get an explicit response as to whether one or the other is canonically correct.
+I prefer building from source here since it is more flexible (allows patching), as well as allows us to bypass issues like https://github.com/fossar/nix-phps/pull/47#issuecomment-960304075
