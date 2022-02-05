@@ -1,40 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.advantage-air: 0.2.5 -> 0.2.6
-Date: Sat, 05 Feb 2022 23:05:54 +0000
-Message-ID: <158294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.advantage-air: 0.2.5 -> 0.2.6
+Date: Sat, 05 Feb 2022 23:05:55 +0000
+Message-ID: <158294.patch.b2a5437da774@nixpkgs.nixlore.dev>
+In-Reply-To: <158294@nixpkgs.nixlore.dev>
+References: <158294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158294/commits/b2a5437da7745a318354be294bee41972aef115e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158294
-base-commit: 191026b9cf7e9ea6f69a81a8994ed3b952914671
+ .../python-modules/advantage-air/default.nix  | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/advantage-air/default.nix b/pkgs/development/python-modules/advantage-air/default.nix
+index 5ce9d196c4c1..b720a4e4cc26 100644
+--- a/pkgs/development/python-modules/advantage-air/default.nix
++++ b/pkgs/development/python-modules/advantage-air/default.nix
+@@ -1,21 +1,33 @@
+-{ aiohttp, buildPythonPackage, fetchPypi, lib, pythonOlder }:
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+-  pname = "advantage_air";
+-  version = "0.2.5";
++  pname = "advantage-air";
++  version = "0.2.6";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+-    inherit version pname;
+-    sha256 = "sha256-38csg1Cvpz4dkRCwlNc8+af7aJ5xDrZO1D8cCaBlePA=";
++    pname = "advantage_air";
++    inherit version;
++    hash = "sha256-n7Vl5fLEpkAEi4NrsoJlwwdaGcxnXURLdGN0etHgmOE=";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  propagatedBuildInputs = [
++    aiohttp
++  ];
+ 
+   # No tests
+   doCheck = false;
+-  pythonImportsCheck = [ "advantage_air" ];
++
++  pythonImportsCheck = [
++    "advantage_air"
++  ];
+ 
+   meta = with lib; {
+     description = "API helper for Advantage Air's MyAir and e-zone API";
