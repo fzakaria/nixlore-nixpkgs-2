@@ -1,41 +1,201 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] findimagedupes: make as separate package
-Date: Sat, 05 Feb 2022 23:13:56 +0000
-Message-ID: <158297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] findimagedupes: make as separate package
+Date: Sat, 05 Feb 2022 23:13:57 +0000
+Message-ID: <158297.patch.44c6f10cc6dc@nixpkgs.nixlore.dev>
+In-Reply-To: <158297@nixpkgs.nixlore.dev>
+References: <158297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158297/commits/44c6f10cc6dcef58f66f046b43fc8e8f31baa546
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-followup to #144306
-i am against having a symlink, because the merge was 4 days ago, and it simply does not make any sense having this as perl module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158297
-base-commit: 191026b9cf7e9ea6f69a81a8994ed3b952914671
+ .../perl-modules/findimagedupes/default.nix   | 70 -------------------
+ .../tools/graphics/findimagedupes/default.nix | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/perl-packages.nix              |  2 -
+ 4 files changed, 72 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/development/perl-modules/findimagedupes/default.nix
+ create mode 100644 pkgs/tools/graphics/findimagedupes/default.nix
+
+diff --git a/pkgs/development/perl-modules/findimagedupes/default.nix b/pkgs/development/perl-modules/findimagedupes/default.nix
+deleted file mode 100644
+index 19a80434be1e..000000000000
+--- a/pkgs/development/perl-modules/findimagedupes/default.nix
++++ /dev/null
+@@ -1,70 +0,0 @@
+-{ lib, stdenv, fetchurl, makeWrapper, perl, perlPackages, installShellFiles }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "findimagedupes";
+-  version = "2.19.1";
+-
+-  # fetching this from GitHub does not contain the correct version number
+-  src = fetchurl {
+-    url = "http://www.jhnc.org/findimagedupes/findimagedupes-${version}.tar.gz";
+-    sha256 = "sha256-5NBPoXNZays5wzpQYar4uZZb0P/zB7fdecE+SjkJjcI=";
+-  };
+-
+-  # Work around the "unpacker appears to have produced no directories"
+-  setSourceRoot = "sourceRoot=$(pwd)";
+-
+-  nativeBuildInputs = [ makeWrapper installShellFiles ];
+-
+-  buildInputs = [ perl ] ++ (with perlPackages; [
+-    DBFile
+-    FileMimeInfo
+-    FileBaseDir
+-    #GraphicsMagick
+-    ImageMagick
+-    Inline
+-    InlineC
+-    ParseRecDescent
+-  ]);
+-
+-  # use /tmp as a storage
+-  # replace GraphicsMagick with ImageMagick, because perl bindings are not yet available
+-  postPatch = ''
+-    substituteInPlace findimagedupes \
+-      --replace "DIRECTORY => '/usr/local/lib/findimagedupes';" "DIRECTORY => '/tmp';" \
+-      --replace "Graphics::Magick" "Image::Magick"
+-  '';
+-
+-  buildPhase = "
+-    runHook preBuild
+-    ${perl}/bin/pod2man findimagedupes > findimagedupes.1
+-    runHook postBuild
+-  ";
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -D -m 755 findimagedupes $out/bin/findimagedupes
+-    installManPage findimagedupes.1
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    wrapProgram "$out/bin/findimagedupes" \
+-      --prefix PERL5LIB : "${with perlPackages; makePerlPath [
+-        DBFile
+-        FileMimeInfo
+-        FileBaseDir
+-        #GraphicsMagick
+-        ImageMagick
+-        Inline
+-        InlineC
+-        ParseRecDescent
+-      ]}"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://www.jhnc.org/findimagedupes/";
+-    description = "Finds visually similar or duplicate images";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ stunkymonkey ];
+-  };
+-}
+diff --git a/pkgs/tools/graphics/findimagedupes/default.nix b/pkgs/tools/graphics/findimagedupes/default.nix
+new file mode 100644
+index 000000000000..19a80434be1e
+--- /dev/null
++++ b/pkgs/tools/graphics/findimagedupes/default.nix
+@@ -0,0 +1,70 @@
++{ lib, stdenv, fetchurl, makeWrapper, perl, perlPackages, installShellFiles }:
++
++stdenv.mkDerivation rec {
++  pname = "findimagedupes";
++  version = "2.19.1";
++
++  # fetching this from GitHub does not contain the correct version number
++  src = fetchurl {
++    url = "http://www.jhnc.org/findimagedupes/findimagedupes-${version}.tar.gz";
++    sha256 = "sha256-5NBPoXNZays5wzpQYar4uZZb0P/zB7fdecE+SjkJjcI=";
++  };
++
++  # Work around the "unpacker appears to have produced no directories"
++  setSourceRoot = "sourceRoot=$(pwd)";
++
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
++
++  buildInputs = [ perl ] ++ (with perlPackages; [
++    DBFile
++    FileMimeInfo
++    FileBaseDir
++    #GraphicsMagick
++    ImageMagick
++    Inline
++    InlineC
++    ParseRecDescent
++  ]);
++
++  # use /tmp as a storage
++  # replace GraphicsMagick with ImageMagick, because perl bindings are not yet available
++  postPatch = ''
++    substituteInPlace findimagedupes \
++      --replace "DIRECTORY => '/usr/local/lib/findimagedupes';" "DIRECTORY => '/tmp';" \
++      --replace "Graphics::Magick" "Image::Magick"
++  '';
++
++  buildPhase = "
++    runHook preBuild
++    ${perl}/bin/pod2man findimagedupes > findimagedupes.1
++    runHook postBuild
++  ";
++
++  installPhase = ''
++    runHook preInstall
++    install -D -m 755 findimagedupes $out/bin/findimagedupes
++    installManPage findimagedupes.1
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram "$out/bin/findimagedupes" \
++      --prefix PERL5LIB : "${with perlPackages; makePerlPath [
++        DBFile
++        FileMimeInfo
++        FileBaseDir
++        #GraphicsMagick
++        ImageMagick
++        Inline
++        InlineC
++        ParseRecDescent
++      ]}"
++  '';
++
++  meta = with lib; {
++    homepage = "http://www.jhnc.org/findimagedupes/";
++    description = "Finds visually similar or duplicate images";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ stunkymonkey ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e1fb8216d4b..85dc7aa3d126 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3048,6 +3048,8 @@ with pkgs;
+ 
+   facedetect = callPackage ../tools/graphics/facedetect { };
+ 
++  findimagedupes = callPackage ../tools/graphics/findimagedupes { };
++
+   facter = callPackage ../tools/system/facter { };
+ 
+   fasd = callPackage ../tools/misc/fasd { };
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 11cf419b6240..85a7f7b19886 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8982,8 +8982,6 @@ let
+     buildInputs = [ TestPod ];
+   };
+ 
+-  findimagedupes = callPackage ../development/perl-modules/findimagedupes { };
+-
+   FindLib = buildPerlPackage {
+     pname = "Find-Lib";
+     version = "1.04";
