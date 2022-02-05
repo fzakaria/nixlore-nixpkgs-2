@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.787 -> 2.0.793
-Date: Sat, 05 Feb 2022 22:27:18 +0000
-Message-ID: <158288.c1030708833@nixpkgs.nixlore.dev>
-In-Reply-To: <158288@nixpkgs.nixlore.dev>
-References: <158288@nixpkgs.nixlore.dev>
+Subject: Re: luaPackages.vicious: Missing Dependencies
+Date: Sat, 05 Feb 2022 22:30:56 +0000
+Message-ID: <158245.c1030709120@nixpkgs.nixlore.dev>
+In-Reply-To: <158245@nixpkgs.nixlore.dev>
+References: <158245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158288#issuecomment-1030708833
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158245#issuecomment-1030709120
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- checkov
+thanks for your bug report, is adding `alsa-utils` to either system or user packages enough for the widget to work properly?
