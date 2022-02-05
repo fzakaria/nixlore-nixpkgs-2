@@ -1,39 +1,45 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gst_all_1.gst-plugins-bad: disable isac, avoid webrtc_1
-Date: Sat, 05 Feb 2022 21:30:52 +0000
-Message-ID: <158280.patch.ae0fabab9981@nixpkgs.nixlore.dev>
-In-Reply-To: <158280@nixpkgs.nixlore.dev>
-References: <158280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/users: Fix type error
+Date: Sat, 05 Feb 2022 21:40:21 +0000
+Message-ID: <158281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280/commits/ae0fabab998160aab14602d1fbaa7c83a7b59340
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158281
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 8cea6205cf57..e575173d7257 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -129,7 +129,7 @@ stdenv.mkDerivation rec {
-     libass
-     libkate
-     webrtc-audio-processing # required by webrtcdsp
--    webrtc-audio-processing_1 # required by isac
-+    #webrtc-audio-processing_1 # required by isac
-     libbs2b
-     libmodplug
-     libmicrodns
-@@ -258,6 +258,7 @@ stdenv.mkDerivation rec {
-     "-Dwasapi2=disabled" # not packaged in nixpkgs as of writing / no Windows support
-     "-Dwpe=disabled" # required `wpe-webkit` library not packaged in nixpkgs as of writing
-     "-Dzxing=disabled" # required `zxing-cpp` library not packaged in nixpkgs as of writing
-+    "-Disac=disabled" # depends on `webrtc-audio-coding-1` not compatible with 0.3
-     "-Dgs=disabled" # depends on `google-cloud-cpp`
-     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
-     "-Dopenaptx=disabled" # depends on older version of `libopenaptx` due to licensing conflict https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad/-/merge_requests/2235
+Fixes what seems to be a programming error that went undetected by me and @pasqui23
+
+Will merge asap.
+
+Fixes #158279 introduced in https://github.com/NixOS/nixpkgs/pull/73106
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158281
+base-commit: b6558a0aec6df60543a9fd2e88780e22bbd0c894
