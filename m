@@ -1,15 +1,27 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.4.8 -> 3.5.2
-Date: Sat, 05 Feb 2022 02:28:08 +0000
-Message-ID: <158191.c1030503210@nixpkgs.nixlore.dev>
-In-Reply-To: <158191@nixpkgs.nixlore.dev>
-References: <158191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyee: 8.2.2 -> 9.0.4
+Date: Sat, 05 Feb 2022 02:29:24 +0000
+Message-ID: <158190.r873750975@nixpkgs.nixlore.dev>
+In-Reply-To: <158190@nixpkgs.nixlore.dev>
+References: <158190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191#issuecomment-1030503210
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158190#pullrequestreview-873750975
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on `x86_64-linux` with `abseil-cpp` updated to the latest version, but there is [the issue](https://github.com/NixOS/nixpkgs/pull/146581)
+Changes requested.
+
+regressions
+
+```
+https://github.com/NixOS/nixpkgs/pull/158190
+
+6 packages failed to build:
+python310Packages.pyppeteer python310Packages.webthing python39Packages.pyppeteer python39Packages.webthing theharvester urlwatch
+
+2 packages built:
+python310Packages.pyee python39Packages.pyee
+```
