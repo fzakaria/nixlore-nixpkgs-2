@@ -1,15 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sssd + AD/LDAP stopped working after update to 21.11 or unstable due to misconfigured SASL
-Date: Sat, 05 Feb 2022 00:32:51 +0000
-Message-ID: <157803.c1030463486@nixpkgs.nixlore.dev>
-In-Reply-To: <157803@nixpkgs.nixlore.dev>
-References: <157803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ent-go: init 0.10.0
+Date: Sat, 05 Feb 2022 01:12:53 +0000
+Message-ID: <157728.merged.1644023573@nixpkgs.nixlore.dev>
+In-Reply-To: <157728@nixpkgs.nixlore.dev>
+References: <157728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157803#issuecomment-1030463486
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157728
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uzytkownik any chance you can try using the patch from the PR and confirm it works?
+Merged into master as baca640798571218743fca3cd665194b3af9d16b.
