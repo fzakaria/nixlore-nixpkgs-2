@@ -1,17 +1,21 @@
-From: "JCapucho" <JCapucho@users.noreply.github.com>
+From: "mihnea-s" <mihnea-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime: usb blaster support
-Date: Sat, 05 Feb 2022 11:38:59 +0000
-Message-ID: <156843.c1030605920@nixpkgs.nixlore.dev>
-In-Reply-To: <156843@nixpkgs.nixlore.dev>
-References: <156843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redux: init at 1.2.2
+Date: Sat, 05 Feb 2022 11:39:37 +0000
+Message-ID: <156733.c1030606007@nixpkgs.nixlore.dev>
+In-Reply-To: <156733@nixpkgs.nixlore.dev>
+References: <156733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156843#issuecomment-1030605920
-X-GitHub-Login: JCapucho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156733#issuecomment-1030606007
+X-GitHub-Login: mihnea-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I thought I left a comment earlier saying I wouldn't get to reviewing until this weekend. Sorry for the long silence!
+> When running nixpkgs-review on this (so the default trail version), no binaries got installed. Only `vst2/RenoiseRedux.vst2` is there. Is that expected? I'm not that familair with the project, but from what i can tell from screenshots it looks like a gui program.
 
-No problem, thanks for reviewing it
+Yes, that is expected. VST Instruments aren't (usually) meant to be played on their own, instead they are packaged as shared objects (in this case vst2/RenoiseRedux.vst2/renoise_redux.so) which are loaded by DAWs to produce sound.
+
+> Apologies for being a bit pedantic about this sweat_smile
+
+No problem. Hope everything is good now :)
