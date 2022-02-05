@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pueue: 1.0.4 -> 1.0.6
-Date: Sat, 05 Feb 2022 18:28:50 +0000
-Message-ID: <157944.merged.1644085730@nixpkgs.nixlore.dev>
-In-Reply-To: <157944@nixpkgs.nixlore.dev>
-References: <157944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_himalaya:_0.5.1_=E2=86=92_0.5.4?=
+Date: Sat, 05 Feb 2022 18:55:10 +0000
+Message-ID: <157971.r873960955@nixpkgs.nixlore.dev>
+In-Reply-To: <157971@nixpkgs.nixlore.dev>
+References: <157971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157944
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157971#pullrequestreview-873960955
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00089fcaf076fad6146df8e398fbb77f17e48fa5.
+Approved.
+
+```
+2 packages built:
+himalaya vimPlugins.himalaya-vim
+```
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
