@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-basic-release-checks.nix: print errors
-Date: Sat, 05 Feb 2022 19:24:41 +0000
-Message-ID: <158242.c1030684777@nixpkgs.nixlore.dev>
-In-Reply-To: <158242@nixpkgs.nixlore.dev>
-References: <158242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add jonringer for all backport PRs
+Date: Sat, 05 Feb 2022 19:26:04 +0000
+Message-ID: <158267.r873963322@nixpkgs.nixlore.dev>
+In-Reply-To: <158267@nixpkgs.nixlore.dev>
+References: <158267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158242#issuecomment-1030684777
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158267#pullrequestreview-873963322
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Very good idea.  Thanks a lot.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
