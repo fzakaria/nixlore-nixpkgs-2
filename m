@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 1.0.8 -> 1.0.9
-Date: Sat, 05 Feb 2022 23:16:33 +0000
-Message-ID: <158295.c1030712866@nixpkgs.nixlore.dev>
-In-Reply-To: <158295@nixpkgs.nixlore.dev>
-References: <158295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.textfsm: 1.1.2 -> 1.1.3
+Date: Sat, 05 Feb 2022 23:17:10 +0000
+Message-ID: <158292.merged.1644103030@nixpkgs.nixlore.dev>
+In-Reply-To: <158292@nixpkgs.nixlore.dev>
+References: <158292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158295#issuecomment-1030712866
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158292
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.shelly
-- python310Packages.aioshelly
-- python39Packages.aioshelly
+Merged into master as 96be039c76de42263f9d12570a8a2481743d6fa4.
