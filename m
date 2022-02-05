@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nginx: fix http3 configuration
-Date: Fri, 04 Feb 2022 18:32:05 +0000
-Message-ID: <146917.rc799714755@nixpkgs.nixlore.dev>
+Date: Sat, 05 Feb 2022 13:16:24 +0000
+Message-ID: <146917.rc800056820@nixpkgs.nixlore.dev>
 In-Reply-To: <146917.rc799664179@nixpkgs.nixlore.dev>
 References: <146917@nixpkgs.nixlore.dev> <146917.rc799664179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r799714755
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r800056820
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,44 @@ Content-Transfer-Encoding: 8bit
 > +          + optionalString vhost.default "default_server "
 > +          + optionalString vhost.http3Reuseport "reuseport"
 
-For other http protocols , reuseport can be set like this:
+> services.nginx.virtualHosts."example.local".listen.*.extraParameters = [ "reuseport" ];
+
+I just think it's more reasonable to write 
+
 ```
-services.nginx.virtualHosts."example.local".listen.*.extraParameters = [ "reuseport" ];
+services.nginx.virtualHosts."example.local" = {
+  addSSL = true;
+  reuseport = true;
+};
 ```
-For the http3 protocol, this parameter is required and must be specified once.
+
+Instead of
+```
+services.nginx.virtualHosts."example.local" = {
+  addSSL = true;
+  listen = [
+    {
+        addr = "0.0.0.0";
+        port = 443;
+        ssl = true;
+        extraParameters = [ "ssl" "http2" "reuseport" ];
+    }
+    {
+        addr = "[::0];
+        port = 443;
+        ssl = true;
+        extraParameters = [ "ssl" "http2" "reuseport" ];
+    }
+    {
+        addr = "0.0.0.0";
+        port = 80;
+        extraParameters = [ "reuseport" ];
+    }
+    {
+        addr = "[::0];
+        port = 80;
+        extraParameters = [ "reuseport" ];
+    }
+  ];
+};
+```
