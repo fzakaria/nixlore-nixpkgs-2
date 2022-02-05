@@ -1,26 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh2md: init at 2.0.0
-Date: Sat, 05 Feb 2022 02:15:33 +0000
-Message-ID: <158152.rc799926365@nixpkgs.nixlore.dev>
-In-Reply-To: <158152.patch.8b619ce24d9b@nixpkgs.nixlore.dev>
-References: <158152@nixpkgs.nixlore.dev> <158152.patch.8b619ce24d9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.databricks-cli: 0.16.2 -> 0.16.4
+Date: Sat, 05 Feb 2022 02:18:26 +0000
+Message-ID: <158129.r873749720@nixpkgs.nixlore.dev>
+In-Reply-To: <158129@nixpkgs.nixlore.dev>
+References: <158129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158152#discussion_r799926365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158129#pullrequestreview-873749720
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3169,6 +3169,8 @@ with pkgs;
->  
->    ghidra-bin = callPackage ../tools/security/ghidra { };
->  
-> +  gh2md = python3Packages.callPackage ../tools/backup/gh2md { };
+Approved.
 
-```suggestion
-  gh2md = callPackage ../tools/backup/gh2md { };
-```
+LGTM
 
-using callPackage from sub-package sets is discouraged
+Result of nixpkgs-review pr 158129 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- mlflow-server
+- python310Packages.databricks-cli
+- python310Packages.mlflow
+- python39Packages.databricks-cli
+- python39Packages.mlflow
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
