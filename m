@@ -1,21 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Thu, 03 Feb 2022 18:48:43 +0000
-Message-ID: <133431.c1029294681@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] foomatic-db ppd files
+Date: Sat, 05 Feb 2022 16:46:05 +0000
+Message-ID: <133537.c1030657116@nixpkgs.nixlore.dev>
+In-Reply-To: <133537@nixpkgs.nixlore.dev>
+References: <133537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-1029294681
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#issuecomment-1030657116
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps I missed something, but why don't we use hydra.nixos.org anymore?
+Branch updated:
 
-As of late, official hydra seems to be getting more work than it can handle. I would like to reserve it's capacity for release channels and staging workflows.
-
-PR specific jobsets which are mostly just for regression finding can be done anywhere. Having the builds pushed to `cache.nixos.org` is a nice plus, but only really relevant during the lifetime of a PR.
-
-committers/contributors are free to add themselves for ssh access: https://github.com/jonringer/server-configuration#ringers-server
+* updated `foomatic-db` to version `2022-01-27`
+* rebased onto fresh `nixos-unstable`
