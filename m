@@ -1,21 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: switch to ffmpeg_5
-Date: Sat, 05 Feb 2022 08:59:34 +0000
-Message-ID: <156705.c1030583039@nixpkgs.nixlore.dev>
-In-Reply-To: <156705@nixpkgs.nixlore.dev>
-References: <156705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus-prime: usb blaster support
+Date: Sat, 05 Feb 2022 09:10:12 +0000
+Message-ID: <156843.rc800037737@nixpkgs.nixlore.dev>
+In-Reply-To: <156843.patch.ba9b26144e0f@nixpkgs.nixlore.dev>
+References: <156843@nixpkgs.nixlore.dev> <156843.patch.ba9b26144e0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156705#issuecomment-1030583039
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156843#discussion_r800037737
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it broke at least `mplayer`, `gst_all_1.gst-libav`, `ffmpegthumbnailer` and `openjfx15` in `staging` and `staging-next`. Failure example: https://hydra.nixos.org/build/166554514
+> diff --git a/pkgs/os-specific/linux/usb-blaster-udev-rules/usb-blaster.rules b/pkgs/os-specific/linux/usb-blaster-udev-rules/usb-blaster.rules
+> @@ -0,0 +1,8 @@
+> +# USB-Blaster
+> +ATTRS{idVendor}=="09fb", ATTRS{idProduct}=="6001", MODE="666", TAG+="uaccess"
+> +ATTRS{idVendor}=="09fb", ATTRS{idProduct}=="6002", MODE="666", TAG+="uaccess"
 
-```
-../../../plugins/av/audiodecoder.c:719:15: error: implicit declaration of function 'avcodec_decode_audio4'; did you mean 'avcodec_decode_subtitle2'? [-Werror=implicit-function-declaration]
-  719 |     num_dec = avcodec_decode_audio4(base->context, base->frame, &got_frame, &decoder->packet);
-      |               ^~~~~~~~~~~~~~~~~~~~~
-```
+I don't think we want `MODE="666"`. This would give every process the ability to access the device (even for example daemons like `dhcpcd` that have no business looking at it).
+
+I think `TAG+="uaccess"` alone should be sufficient if you want to give the logged-in user access to the device, but documentation is sparse about this. Could you try that out? I don't have access to my USB-Blaster until Monday.
