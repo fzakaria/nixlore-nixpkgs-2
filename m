@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: backport device discovery fix
-Date: Sat, 05 Feb 2022 18:57:19 +0000
-Message-ID: <152227.c1030680286@nixpkgs.nixlore.dev>
-In-Reply-To: <152227@nixpkgs.nixlore.dev>
-References: <152227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mudlet: Update package and revert breaking change
+Date: Sat, 05 Feb 2022 23:42:23 +0000
+Message-ID: <152258.c1030714990@nixpkgs.nixlore.dev>
+In-Reply-To: <152258@nixpkgs.nixlore.dev>
+References: <152258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152227#issuecomment-1030680286
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152258#issuecomment-1030714990
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I suppose I could change this to target 21.11 instead.
+@pstn let's add a comment on how to properly test the package, so that problems like these won't occur in the future.
