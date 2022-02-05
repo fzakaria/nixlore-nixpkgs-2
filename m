@@ -1,41 +1,23 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdbm: 1.20 -> 1.23
-Date: Sat, 05 Feb 2022 10:24:01 +0000
-Message-ID: <158225.patch.18b9acd0b4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <158225@nixpkgs.nixlore.dev>
-References: <158225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncstdlib: 3.10.2 -> 3.10.3
+Date: Sat, 05 Feb 2022 10:26:41 +0000
+Message-ID: <158223.c1030595965@nixpkgs.nixlore.dev>
+In-Reply-To: <158223@nixpkgs.nixlore.dev>
+References: <158223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158225/commits/18b9acd0b4abd20ba5b483da7275153cfcc3fa16
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158223#issuecomment-1030595965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See release announcements:
+Result of `nixpkgs-review pr 158223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- 1.21: https://lists.gnu.org/archive/html/info-gnu/2021-09/msg00001.html
-- 1.22: https://lists.gnu.org/archive/html/info-gnu/2021-10/msg00006.html
-- 1.23: https://lists.gnu.org/archive/html/info-gnu/2022-02/msg00004.html
----
- pkgs/development/libraries/gdbm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
-index 83df37f236be..e1a3def0ba42 100644
---- a/pkgs/development/libraries/gdbm/default.nix
-+++ b/pkgs/development/libraries/gdbm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gdbm";
--  version = "1.20";
-+  version = "1.23";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gdbm/${pname}-${version}.tar.gz";
--    sha256 = "sha256-OurAVkizSCoQotqYa586OAoprWUL6AuYF6Q1+4EUopI=";
-+    sha256 = "sha256-dLEIHSH/8TrkvXwW5dblBKTCb3zeHcoNljpIQXS7ys0=";
-   };
- 
-   doCheck = true; # not cross;
+- home-assistant-component-tests.denonavr
+- python310Packages.asyncstdlib
+- python310Packages.denonavr
+- python39Packages.asyncstdlib
+- python39Packages.denonavr
