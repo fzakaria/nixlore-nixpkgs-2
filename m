@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pontos: 22.2.0 -> 22.2.1
-Date: Sat, 05 Feb 2022 22:54:54 +0000
-Message-ID: <158239.merged.1644101694@nixpkgs.nixlore.dev>
-In-Reply-To: <158239@nixpkgs.nixlore.dev>
-References: <158239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyaussiebb: 0.0.9 -> 0.0.11
+Date: Sat, 05 Feb 2022 22:59:06 +0000
+Message-ID: <158285.merged.1644101946@nixpkgs.nixlore.dev>
+In-Reply-To: <158285@nixpkgs.nixlore.dev>
+References: <158285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158239
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158285
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d89eed6160d26f91df9db2c9694934e9e7f2e63a.
+Merged into master as 191026b9cf7e9ea6f69a81a8994ed3b952914671.
