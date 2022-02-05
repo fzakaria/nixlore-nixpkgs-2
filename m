@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxc: 5.2.0 -> 5.2.2
-Date: Sat, 05 Feb 2022 10:38:00 +0000
-Message-ID: <157993.c1030597547@nixpkgs.nixlore.dev>
-In-Reply-To: <157993@nixpkgs.nixlore.dev>
-References: <157993@nixpkgs.nixlore.dev>
+Subject: Re: nixos/connman: error in definition for option systemd.services.connman-vpn.before
+Date: Sat, 05 Feb 2022 11:10:58 +0000
+Message-ID: <158006.c1030602328@nixpkgs.nixlore.dev>
+In-Reply-To: <158006@nixpkgs.nixlore.dev>
+References: <158006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157993#issuecomment-1030597547
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158006#issuecomment-1030602328
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm Yes, you can remove it from the black list. This package is now suitable for automatic updates.
+Caused by  #152372.
