@@ -1,49 +1,93 @@
 From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ffmpegthumbnailer: 2.2.2 -> unstable-2021-09-02
-Date: Sat, 05 Feb 2022 11:09:55 +0000
-Message-ID: <158226.patch.3bdf4058beb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mplayer: 1.4 -> unstable-2022-02-03
+Date: Sat, 05 Feb 2022 11:09:56 +0000
+Message-ID: <158226.patch.a68b05fa32f2@nixpkgs.nixlore.dev>
 In-Reply-To: <158226@nixpkgs.nixlore.dev>
 References: <158226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158226/commits/3bdf4058beb6a4852ac2db34907cc2b10df98749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158226/commits/a68b05fa32f2ffd9b705c22d96dfcf25d1cb03e5
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for FFmpeg 5 compatibility. Upstream hasn't tagged a release
-since 2019.
+Needed for FFmpeg 5.0 compatibility. Last release was in 2019.
 ---
- .../libraries/ffmpegthumbnailer/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/video/mplayer/default.nix   | 14 +++++-------
+ .../mplayer/svn-r38199-ffmpeg44fix.patch      | 22 -------------------
+ 2 files changed, 6 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/applications/video/mplayer/svn-r38199-ffmpeg44fix.patch
 
-diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-index 812da34061be..9bfee290871f 100644
---- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-+++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-@@ -1,19 +1,19 @@
--{ fetchFromGitHub, lib, stdenv, ffmpeg_4, cmake, libpng, pkg-config, libjpeg
-+{ fetchFromGitHub, lib, stdenv, ffmpeg, cmake, libpng, pkg-config, libjpeg
- }:
+diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
+index 1715ce4a6a17..0c435bfbe158 100644
+--- a/pkgs/applications/video/mplayer/default.nix
++++ b/pkgs/applications/video/mplayer/default.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, stdenv, fetchurl, pkg-config, freetype, yasm, ffmpeg
++{ config, lib, stdenv, fetchurl, fetchsvn, pkg-config, freetype, yasm, ffmpeg
+ , aalibSupport ? true, aalib ? null
+ , fontconfigSupport ? true, fontconfig ? null, freefont_ttf ? null
+ , fribidiSupport ? true, fribidi ? null
+@@ -93,11 +93,12 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "ffmpegthumbnailer";
--  version = "2.2.2";
-+  version = "unstable-2021-09-02";
+   pname = "mplayer";
+-  version = "1.4";
++  version = "unstable-2022-02-03";
  
-   src = fetchFromGitHub {
-     owner = "dirkvdb";
-     repo = "ffmpegthumbnailer";
--    rev = version;
--    sha256 = "1bakbr714j7yxdal1f5iq0gcl4cxggbbgj227ihdh5kvygqlwich";
-+    rev = "d92e191dd793b12cee0a0f685f5a8d8252988399";
-+    sha256 = "1ysfq3g74b8ivivrdpfi4vm23d3cyc3rfla5i6y8q9aycis9xv6q";
+-  src = fetchurl {
+-    url = "http://www.mplayerhq.hu/MPlayer/releases/MPlayer-${version}.tar.xz";
+-    sha256 = "0j5mflr0wnklxsvnpmxvk704hscyn2785hvvihj2i3a7b3anwnc2";
++  src = fetchsvn {
++    url = "svn://svn.mplayerhq.hu/mplayer/trunk";
++    rev = "38331";
++    sha256 = "1vpic8i6zvg0zsy50vhm45ysqag561bpn9jycfbvvwl9ji7l55zi";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ ffmpeg_4 libpng libjpeg ];
-+  buildInputs = [ ffmpeg libpng libjpeg ];
-   cmakeFlags = [ "-DENABLE_THUMBNAILER=ON" ];
+   prePatch = ''
+@@ -106,8 +107,6 @@ stdenv.mkDerivation rec {
+     rm -rf ffmpeg
+   '';
  
-   meta = with lib;  {
+-  patches = [ ./svn-r38199-ffmpeg44fix.patch ];
+-
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ pkg-config yasm ];
+   buildInputs = with lib;
+@@ -163,7 +162,6 @@ stdenv.mkDerivation rec {
+     (if pulseSupport then "--enable-pulse" else "--disable-pulse")
+     (if v4lSupport then "--enable-v4l2 --enable-tv-v4l2" else "--disable-v4l2 --disable-tv-v4l2")
+     "--disable-xanim"
+-    "--disable-ivtv"
+     "--disable-xvid --disable-xvid-lavc"
+     "--disable-ossaudio"
+     "--disable-ffmpeg_a"
+diff --git a/pkgs/applications/video/mplayer/svn-r38199-ffmpeg44fix.patch b/pkgs/applications/video/mplayer/svn-r38199-ffmpeg44fix.patch
+deleted file mode 100644
+index 4137989fcb54..000000000000
+--- a/pkgs/applications/video/mplayer/svn-r38199-ffmpeg44fix.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-Index: libmpcodecs/ad_spdif.c
+-===================================================================
+-diff --git a/libmpcodecs/ad_spdif.c b/libmpcodecs/ad_spdif.c
+---- a/libmpcodecs/ad_spdif.c	(revision 38198)
+-+++ b/libmpcodecs/ad_spdif.c	(revision 38199)
+-@@ -298,14 +298,8 @@
+-         if (spdif_ctx->header_written)
+-             av_write_trailer(lavf_ctx);
+-         av_freep(&lavf_ctx->pb);
+--        if (lavf_ctx->streams) {
+--            av_freep(&lavf_ctx->streams[0]->codec);
+--            av_freep(&lavf_ctx->streams[0]->info);
+--            av_freep(&lavf_ctx->streams[0]);
+--        }
+--        av_freep(&lavf_ctx->streams);
+--        av_freep(&lavf_ctx->priv_data);
+-+        avformat_free_context(lavf_ctx);
+-+        lavf_ctx = NULL;
+-     }
+--    av_freep(&lavf_ctx);
+-     av_freep(&spdif_ctx);
+- }
