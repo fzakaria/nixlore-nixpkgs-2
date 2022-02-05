@@ -1,23 +1,19 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: fix conditional, undefined variable
-Date: Thu, 03 Feb 2022 14:10:36 +0000
-Message-ID: <132688.rc798600713@nixpkgs.nixlore.dev>
-In-Reply-To: <132688.rc762057658@nixpkgs.nixlore.dev>
-References: <132688@nixpkgs.nixlore.dev> <132688.rc762057658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix libnvidia-container when running x-server on intel
+Date: Sat, 05 Feb 2022 12:30:31 +0000
+Message-ID: <132655.c1030614026@nixpkgs.nixlore.dev>
+In-Reply-To: <132655@nixpkgs.nixlore.dev>
+References: <132655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132688#discussion_r798600713
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655#issuecomment-1030614026
+X-GitHub-Login: moritzschaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -241,7 +242,7 @@ def main() -> None:
->              if os.readlink(system_dir(*gen)) == args.default_config:
->                  write_loader_conf(*gen)
->          except OSError as e:
-> -            print("ignoring profile '{}' in the list of boot entries because of the following error:\n{}".format(profile, e), file=sys.stderr)
-> +            print("ignoring profile '{}' in the list of boot entries because of the following error:\n{}".format(gen[0] if gen[0] else "system", e), file=sys.stderr)
+So I see two options:
+1. Add the links to `systemd.tmpfiles.rules` in libnvidia-container (downside: need to add dependency for nvidia_x11)
+2. Modify video/nvidia.nix to run (some of) its configuration code, even though nvidia is not configured as video driver (`config.services.xserver.videoDrivers`).
 
-Related to #155054
+I prefer option 1, but can implement anything you recommend
