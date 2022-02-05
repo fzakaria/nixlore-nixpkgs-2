@@ -1,13 +1,13 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rmfakecloud: init package and module
-Date: Sat, 05 Feb 2022 12:12:33 +0000
-Message-ID: <156113.rc800051757@nixpkgs.nixlore.dev>
+Date: Sat, 05 Feb 2022 12:14:21 +0000
+Message-ID: <156113.rc800051865@nixpkgs.nixlore.dev>
 In-Reply-To: <156113.rc799979268@nixpkgs.nixlore.dev>
 References: <156113@nixpkgs.nixlore.dev> <156113.rc799979268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113#discussion_r800051757
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156113#discussion_r800051865
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    # skip including the JS SPA, which is difficult to build
 
-Thanks! I think this should be made in a separate subsequent PR to this one.
+Definitely agree there, this is already great -- no reason to hold this PR back :)
+I'll be happy to submit the UI if it turns out it's useful, I actually haven't even looked at it yet...
