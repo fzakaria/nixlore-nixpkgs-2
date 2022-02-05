@@ -1,67 +1,45 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python39Packages.types-typed-ast: init 1.4.4
-Date: Sat, 05 Feb 2022 23:56:50 +0000
-Message-ID: <158305.patch.cb1996ed496b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.types-typed-ast: 1.4.4 -> 1.5.0
+Date: Sat, 05 Feb 2022 23:56:51 +0000
+Message-ID: <158305.patch.ad6f8749c4d1@nixpkgs.nixlore.dev>
 In-Reply-To: <158305@nixpkgs.nixlore.dev>
 References: <158305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158305/commits/cb1996ed496b0a8a4021f11e3380076e1c107022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158305/commits/ad6f8749c4d18cfdae6e669299c9276ef1da9126
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: @jnetod @veehaitch @nbraud
-(cherry picked from commit 5f2f409a2649da5b011ae8e490fe023657384bcb)
+(cherry picked from commit 8bd7e5c1624ef006786aa763892778c027d25266)
 ---
- .../types-typed-ast/default.nix               | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-typed-ast/default.nix
+ pkgs/development/python-modules/types-typed-ast/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/types-typed-ast/default.nix b/pkgs/development/python-modules/types-typed-ast/default.nix
-new file mode 100644
-index 000000000000..2ba006b578c4
---- /dev/null
+index 2ba006b578c4..7c2c7f66a246 100644
+--- a/pkgs/development/python-modules/types-typed-ast/default.nix
 +++ b/pkgs/development/python-modules/types-typed-ast/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-typed-ast";
-+  version = "1.4.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ffa0471e0ba19c4ea0cba0436d660871b5f5215854ea9ead3cb5b60f525af75a";
-+  };
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "typed_ast-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for typed-ast";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ superherointj veehaitch ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4eae99f0d7b5..326c2d45799e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9613,6 +9613,8 @@ in {
+@@ -5,11 +5,11 @@
  
-   types-toml = callPackage ../development/python-modules/types-toml { };
+ buildPythonPackage rec {
+   pname = "types-typed-ast";
+-  version = "1.4.4";
++  version = "1.5.0";
  
-+  types-typed-ast = callPackage ../development/python-modules/types-typed-ast { };
-+
-   typesentry = callPackage ../development/python-modules/typesentry { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ffa0471e0ba19c4ea0cba0436d660871b5f5215854ea9ead3cb5b60f525af75a";
++    sha256 = "sha256-2Op5y/vFIL6Nm8jeSHL0SzQtvbwJFmfi8hsDu9eWkVA=";
+   };
  
-   typesystem = callPackage ../development/python-modules/typesystem { };
+   # Module doesn't have tests
+@@ -21,6 +21,6 @@ buildPythonPackage rec {
+     description = "Typing stubs for typed-ast";
+     homepage = "https://github.com/python/typeshed";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ superherointj veehaitch ];
++    maintainers = with maintainers; [ SuperSandro2000 veehaitch ];
+   };
+ }
