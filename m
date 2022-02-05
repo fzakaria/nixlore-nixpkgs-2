@@ -1,41 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rokuecp: 0.12.0 -> 0.13.1
-Date: Sat, 05 Feb 2022 23:42:21 +0000
-Message-ID: <158302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rokuecp: 0.12.0 -> 0.13.1
+Date: Sat, 05 Feb 2022 23:42:22 +0000
+Message-ID: <158302.patch.3da79e116a75@nixpkgs.nixlore.dev>
+In-Reply-To: <158302@nixpkgs.nixlore.dev>
+References: <158302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158302/commits/3da79e116a75d132c1a77ac3d02463d50f23c675
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ctalkington/python-rokuecp/releases/tag/0.13.0
-https://github.com/ctalkington/python-rokuecp/releases/tag/0.13.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158302
-base-commit: f7df6263647a3fac7162bc1239cdb064ac5a85d8
+ .../python-modules/rokuecp/default.nix        | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rokuecp/default.nix b/pkgs/development/python-modules/rokuecp/default.nix
+index 9f102c5c924c..c350f1df7d3c 100644
+--- a/pkgs/development/python-modules/rokuecp/default.nix
++++ b/pkgs/development/python-modules/rokuecp/default.nix
+@@ -1,9 +1,12 @@
+ { lib
+ , aiohttp
+ , aresponses
++, awesomeversion
++, backoff
+ , buildPythonPackage
+ , cachetools
+ , fetchFromGitHub
++, poetry
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+@@ -13,22 +16,29 @@
+ 
+ buildPythonPackage rec {
+   pname = "rokuecp";
+-  version = "0.12.0";
+-  format = "setuptools";
++  version = "0.13.1";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "ctalkington";
+     repo = "python-rokuecp";
+     rev = version;
+-    sha256 = "1pqiba4zgx7knm1k53p6w6b9a81dalqfq2agdyrz3734nhl6gx1h";
++    hash = "sha256-6bHEg7bpqldLDr3UX42GUg7kIDHVxtnVnrFr8CvTJU4=";
+   };
+ 
++  nativeBuildInputs = [
++    # Requires poetry not poetry-core
++    poetry
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
++    backoff
+     cachetools
+     xmltodict
++    awesomeversion
+     yarl
+   ];
+ 
+@@ -38,6 +48,11 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov" ""
++  '';
++
+   disabledTests = [
+     # https://github.com/ctalkington/python-rokuecp/issues/249
+     "test_resolve_hostname"
