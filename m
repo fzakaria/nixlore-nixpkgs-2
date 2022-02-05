@@ -1,40 +1,15 @@
-From: "Pasquale" <p3dimaria@hotmail.it>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/users: fixing rebase snafu
-Date: Sat, 05 Feb 2022 21:41:59 +0000
-Message-ID: <158283.patch.bee6a91193b4@nixpkgs.nixlore.dev>
-In-Reply-To: <158283@nixpkgs.nixlore.dev>
-References: <158283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] glibc: 2.33-108 -> 2.33-117
+Date: Sat, 05 Feb 2022 21:45:08 +0000
+Message-ID: <158265.c1030704140@nixpkgs.nixlore.dev>
+In-Reply-To: <158265@nixpkgs.nixlore.dev>
+References: <158265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158283/commits/bee6a91193b4bab24293934a4b7303efe30f05a8
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158265#issuecomment-1030704140
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/users-groups.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 23e1d39b594f..ddc2ea4b02c4 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -625,7 +625,7 @@ in {
-         # The check does not apply when users.disableLoginPossibilityAssertion
-         # The check does not apply when users.mutableUsers
-         assertion = !cfg.mutableUsers -> !cfg.allowNoPasswordLogin ->
--          any id (mapAttrsToList (name: cfg:
-+          any id ((mapAttrsToList (name: cfg:
-             (name == "root"
-              || cfg.group == "wheel"
-              || elem "wheel" cfg.extraGroups)
-@@ -637,7 +637,7 @@ in {
-              || cfg.openssh.authorizedKeys.keyFiles != [])
-           ) cfg.users) ++ [
-             config.security.googleOsLogin.enable
--          ];
-+          ]);
-         message = ''
-           Neither the root account nor any wheel user has a password or SSH authorized key.
-           You must set one to prevent being locked out of your system.
+Result of `nixpkgs-review pr 158265` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
