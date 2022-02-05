@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: add note for Flake usage
-Date: Fri, 04 Feb 2022 16:44:10 +0000
-Message-ID: <145714.c1030159200@nixpkgs.nixlore.dev>
-In-Reply-To: <145714@nixpkgs.nixlore.dev>
-References: <145714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.4.1 -> 3.5.0
+Date: Sat, 05 Feb 2022 03:30:44 +0000
+Message-ID: <145837.c1030513026@nixpkgs.nixlore.dev>
+In-Reply-To: <145837@nixpkgs.nixlore.dev>
+References: <145837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145714#issuecomment-1030159200
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145837#issuecomment-1030513026
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #158139 for `release-21.11`.
+@PawelLipski https://r.ryantm.com/log/updatescript/git-machete/2022-01-23.log
