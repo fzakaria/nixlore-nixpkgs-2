@@ -1,24 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 6.0.1 -> 7.0.0
-Date: Sat, 05 Feb 2022 20:28:57 +0000
-Message-ID: <158157.rc800096992@nixpkgs.nixlore.dev>
-In-Reply-To: <158157.rc799886958@nixpkgs.nixlore.dev>
-References: <158157@nixpkgs.nixlore.dev> <158157.rc799886958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adax-local: 0.1.3 -> 0.1.4
+Date: Sat, 05 Feb 2022 20:29:07 +0000
+Message-ID: <158250.r873967777@nixpkgs.nixlore.dev>
+In-Reply-To: <158250@nixpkgs.nixlore.dev>
+References: <158250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158157#discussion_r800096992
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158250#pullrequestreview-873967777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -156,6 +159,10 @@ stdenv.mkDerivation rec {
->      "-DARROW_COMPUTE=ON"
->      "-DARROW_CSV=ON"
->      "-DARROW_DATASET=ON"
-> +    "-DARROW_ENGINE=ON"
-> +    "-DARROW_FILESYSTEM=ON"
-> +    "-DARROW_FLIGHT_SQL=ON"
+Approved.
 
-Still needs fixing!
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
