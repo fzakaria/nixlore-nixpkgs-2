@@ -1,43 +1,42 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polkadot: 0.9.14 -> 0.9.16
-Date: Sat, 05 Feb 2022 09:40:13 +0000
-Message-ID: <158224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polkadot: 0.9.14 -> 0.9.16
+Date: Sat, 05 Feb 2022 09:40:14 +0000
+Message-ID: <158224.patch.e12f6d2117d1@nixpkgs.nixlore.dev>
+In-Reply-To: <158224@nixpkgs.nixlore.dev>
+References: <158224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158224/commits/e12f6d2117d11f76c3201927fa589ae0c44e61a9
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-Closes #154683.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158224
-base-commit: 415bdaa0ffe7e512b3ddd7de7586a307f1cc361d
+ pkgs/applications/blockchains/polkadot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+index eddc2cd8a21e..122d59c8c036 100644
+--- a/pkgs/applications/blockchains/polkadot/default.nix
++++ b/pkgs/applications/blockchains/polkadot/default.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "polkadot";
+-  version = "0.9.14";
++  version = "0.9.16";
+ 
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "polkadot";
+     rev = "v${version}";
+-    sha256 = "sha256-SCi+hpdMUTX1NLF1RUce0d/2G19sVfJ5IsmM1xcAUKo=";
++    sha256 = "sha256-TgpQ+nRKkbyQcCwecnhgF70FI+rlDuTy7XHUNhvYy64=";
+   };
+ 
+-  cargoSha256 = "sha256-ZcIsbMI96qX0LLJXmkCRS9g40ccZOH/upPbAA7XEZIw=";
++  cargoSha256 = "sha256-PIORMTzQbMdlrKwuF4MiGrLlg2nQpgLRsaHHeiCbqrg=";
+ 
+   nativeBuildInputs = [ clang ];
+ 
