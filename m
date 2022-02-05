@@ -1,157 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aresponses: 2.1.4 -> 2.1.5
-Date: Sat, 05 Feb 2022 03:16:14 +0000
-Message-ID: <158087.r873773008@nixpkgs.nixlore.dev>
-In-Reply-To: <158087@nixpkgs.nixlore.dev>
-References: <158087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 3.4.8 -> 3.5.2
+Date: Sat, 05 Feb 2022 03:18:39 +0000
+Message-ID: <158191.r873778066@nixpkgs.nixlore.dev>
+In-Reply-To: <158191@nixpkgs.nixlore.dev>
+References: <158191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158087#pullrequestreview-873773008
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191#pullrequestreview-873778066
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-
-Result of nixpkgs-review pr 158087 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  135 packages built:
-
-- home-assistant-component-tests.adguard
-- home-assistant-component-tests.airvisual
-- home-assistant-component-tests.ambee
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.bsblan
-- home-assistant-component-tests.directv
-- home-assistant-component-tests.elgato
-- home-assistant-component-tests.flo
-- home-assistant-component-tests.flunearyou
-- home-assistant-component-tests.gdacs
-- home-assistant-component-tests.geonetnz_quakes
-- home-assistant-component-tests.geonetnz_volcano
-- home-assistant-component-tests.github
-- home-assistant-component-tests.ipp
-- home-assistant-component-tests.iqvia
-- home-assistant-component-tests.launch_library
-- home-assistant-component-tests.modern_forms
-- home-assistant-component-tests.notion
-- home-assistant-component-tests.nsw_rural_fire_service_feed
-- home-assistant-component-tests.open_meteo
-- home-assistant-component-tests.openuv
-- home-assistant-component-tests.pvoutput
-- home-assistant-component-tests.rainmachine
-- home-assistant-component-tests.rdw
-- home-assistant-component-tests.recollect_waste
-- home-assistant-component-tests.ridwell
-- home-assistant-component-tests.roku
-- home-assistant-component-tests.seventeentrack
-- home-assistant-component-tests.simplisafe
-- home-assistant-component-tests.smarttub
-- home-assistant-component-tests.sonarr
-- home-assistant-component-tests.tailscale
-- home-assistant-component-tests.tesla_wall_connector
-- home-assistant-component-tests.tile
-- home-assistant-component-tests.traccar
-- home-assistant-component-tests.twentemilieu
-- home-assistant-component-tests.uptimerobot
-- home-assistant-component-tests.version
-- home-assistant-component-tests.watttime
-- home-assistant-component-tests.wled
-- home-assistant-component-tests.xbox
-- python310Packages.adguardhome
-- python310Packages.aio-geojson-client
-- python310Packages.aio-geojson-geonetnz-quakes
-- python310Packages.aio-geojson-geonetnz-volcano
-- python310Packages.aio-geojson-nsw-rfs-incidents
-- python310Packages.aio-georss-client
-- python310Packages.aio-georss-gdacs
-- python310Packages.aioambient
-- python310Packages.aioflo
-- python310Packages.aiogithubapi
-- python310Packages.aiomodernforms
-- python310Packages.aionotion
-- python310Packages.aiorecollect
-- python310Packages.aioridwell
-- python310Packages.aiowatttime
-- python310Packages.ambee
-- python310Packages.aresponses
-- python310Packages.bsblan
-- python310Packages.directv
-- python310Packages.elgato
-- python310Packages.omnikinverter
-- python310Packages.open-meteo
-- python310Packages.pvo
-- python310Packages.py17track
-- python310Packages.pyaftership
-- python310Packages.pyairvisual
-- python310Packages.pyflunearyou
-- python310Packages.pyhaversion
-- python310Packages.pyipp
-- python310Packages.pyiqvia
-- python310Packages.pylaunches
-- python310Packages.pyopenuv
-- python310Packages.pytautulli
-- python310Packages.python-smarttub
-- python310Packages.pytile
-- python310Packages.pytraccar
-- python310Packages.pyuptimerobot
-- python310Packages.regenmaschine
-- python310Packages.rokuecp
-- python310Packages.simplisafe-python
-- python310Packages.sonarr
-- python310Packages.tailscale
-- python310Packages.tesla-wall-connector
-- python310Packages.twentemilieu
-- python310Packages.vehicle
-- python310Packages.wled
-- python310Packages.xbox-webapi
-- python39Packages.adguardhome
-- python39Packages.aio-geojson-client
-- python39Packages.aio-geojson-geonetnz-quakes
-- python39Packages.aio-geojson-geonetnz-volcano
-- python39Packages.aio-geojson-nsw-rfs-incidents
-- python39Packages.aio-georss-client
-- python39Packages.aio-georss-gdacs
-- python39Packages.aioambient
-- python39Packages.aioflo
-- python39Packages.aiogithubapi
-- python39Packages.aiomodernforms
-- python39Packages.aionotion
-- python39Packages.aiorecollect
-- python39Packages.aioridwell
-- python39Packages.aiowatttime
-- python39Packages.ambee
-- python39Packages.aresponses
-- python39Packages.bsblan
-- python39Packages.directv
-- python39Packages.elgato
-- python39Packages.omnikinverter
-- python39Packages.open-meteo
-- python39Packages.pvo
-- python39Packages.py17track
-- python39Packages.pyaftership
-- python39Packages.pyairvisual
-- python39Packages.pyflunearyou
-- python39Packages.pyhaversion
-- python39Packages.pyipp
-- python39Packages.pyiqvia
-- python39Packages.pylaunches
-- python39Packages.pyopenuv
-- python39Packages.pytautulli
-- python39Packages.python-smarttub
-- python39Packages.pytile
-- python39Packages.pytraccar
-- python39Packages.pyuptimerobot
-- python39Packages.regenmaschine
-- python39Packages.rokuecp
-- python39Packages.simplisafe-python
-- python39Packages.sonarr
-- python39Packages.tailscale
-- python39Packages.tesla-wall-connector
-- python39Packages.twentemilieu
-- python39Packages.vehicle
-- python39Packages.wled
-- python39Packages.xbox-webapi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Upgrading abseil-cpp is known to break other packages, as it doesn’t have a stable ABI: #100827, #107846, #110323, #113796, #118022, #146581, #154160. If you need a newer version, we’ll need to provide multiple versions in parallel.
