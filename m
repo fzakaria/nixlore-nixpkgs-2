@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Split7fire" <Split7fire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2022-02-03 -> 2022-02-05
-Date: Sat, 05 Feb 2022 16:03:12 +0000
-Message-ID: <158233.merged.1644076992@nixpkgs.nixlore.dev>
-In-Reply-To: <158233@nixpkgs.nixlore.dev>
-References: <158233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/hardware/hackrf: new module
+Date: Sat, 05 Feb 2022 16:04:32 +0000
+Message-ID: <158097.c1030650654@nixpkgs.nixlore.dev>
+In-Reply-To: <158097@nixpkgs.nixlore.dev>
+References: <158097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158233
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158097#issuecomment-1030650654
+X-GitHub-Login: Split7fire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e262e9c4bb7c27859eafdb0f736484ef3b85a2.
+> @Split7fire could you test this? `nixos-rebuild -I nixpkgs=https://github.com/nixos/nixpkgs/tarball/backport-152770-to-release-21.11 test`
+
+My Hackrf went on work, so full test will be on Monday. By now, I have built it and it seems to contain hackrf_* utilities.
