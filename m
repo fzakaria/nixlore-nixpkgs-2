@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware-horizon-client: 2106.1 -> 2111
-Date: Fri, 04 Feb 2022 17:24:09 +0000
-Message-ID: <149713.c1030194631@nixpkgs.nixlore.dev>
-In-Reply-To: <149713@nixpkgs.nixlore.dev>
-References: <149713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: pipe ninja output through cat in hooks
+Date: Sat, 05 Feb 2022 10:50:44 +0000
+Message-ID: <149810.c1030599299@nixpkgs.nixlore.dev>
+In-Reply-To: <149810@nixpkgs.nixlore.dev>
+References: <149810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149713#issuecomment-1030194631
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149810#issuecomment-1030599299
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+alternative solution:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/439
+```sh
+export TERM=dumb
+ninja
+```
