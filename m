@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "m4dc4p" <m4dc4p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjfx17: init at 17.0.0.1+1
-Date: Fri, 04 Feb 2022 21:03:47 +0000
-Message-ID: <155746.c1030347343@nixpkgs.nixlore.dev>
-In-Reply-To: <155746@nixpkgs.nixlore.dev>
-References: <155746@nixpkgs.nixlore.dev>
+Subject: Re: Unexpected dependencies when building docker image
+Date: Sat, 05 Feb 2022 01:33:52 +0000
+Message-ID: <155924.c1030490522@nixpkgs.nixlore.dev>
+In-Reply-To: <155924@nixpkgs.nixlore.dev>
+References: <155924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155746#issuecomment-1030347343
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155924#issuecomment-1030490522
+X-GitHub-Login: m4dc4p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything missing here? I need this to properly fix cryptomator in nixpkgs.
+@torgeirsh I also found this issue re-appears if the library uses & imports any data files (by importing the cabal-generated `Paths_<package>` module).
