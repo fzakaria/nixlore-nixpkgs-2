@@ -1,16 +1,15 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Source Sans Por font package renamed font breaking all referenes to it
-Date: Sat, 05 Feb 2022 10:30:59 +0000
-Message-ID: <157972.c1030596513@nixpkgs.nixlore.dev>
-In-Reply-To: <157972@nixpkgs.nixlore.dev>
-References: <157972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 5.2.0 -> 5.2.2
+Date: Sat, 05 Feb 2022 10:38:00 +0000
+Message-ID: <157993.c1030597547@nixpkgs.nixlore.dev>
+In-Reply-To: <157993@nixpkgs.nixlore.dev>
+References: <157993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157972#issuecomment-1030596513
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157993#issuecomment-1030597547
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you andersk that explains a lot! I guess then it makes sense to also install the older version?
-Edit: or provide it as a separate package.
+@ryantm Yes, you can remove it from the black list. This package is now suitable for automatic updates.
