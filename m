@@ -1,23 +1,15 @@
-From: "D4Delta" <D4Delta@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: NVENC transcoding does not work
-Date: Thu, 03 Feb 2022 18:32:06 +0000
-Message-ID: <152008.c1029281497@nixpkgs.nixlore.dev>
-In-Reply-To: <152008@nixpkgs.nixlore.dev>
-References: <152008@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon greeter crashes since NixOS 21.11 upgrade
+Date: Sat, 05 Feb 2022 15:42:22 +0000
+Message-ID: <151609.c1030646928@nixpkgs.nixlore.dev>
+In-Reply-To: <151609@nixpkgs.nixlore.dev>
+References: <151609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152008#issuecomment-1029281497
-X-GitHub-Login: D4Delta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151609#issuecomment-1030646928
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, for everyone waiting for this to be fixed ~upstream~, add this in your `configuration.nix` to fix NVDEC and NVENC:
-
-```
-systemd.services."jellyfin".serviceConfig = {
-  DeviceAllow = pkgs.lib.mkForce [ "char-drm rw" "char-nvidia-frontend rw" "char-nvidia-uvm rw" ];
-  PrivateDevices = pkgs.lib.mkForce true;
-  RestrictAddressFamilies = pkgs.lib.mkForce [ "AF_UNIX" "AF_NETLINK" "AF_INET" "AF_INET6" ];
-};
-```
+The revert should hit both nixos-unstable and nixos-21.11 for a while.
