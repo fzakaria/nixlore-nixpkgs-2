@@ -1,12 +1,12 @@
 From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.zen-mode-nvim: init at 2021-11-07
-Date: Sat, 05 Feb 2022 09:35:38 +0000
-Message-ID: <158222.patch.19703f0eda6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.material-nvim: init at 2022-02-04
+Date: Sat, 05 Feb 2022 09:35:39 +0000
+Message-ID: <158222.patch.7ee4842601dc@nixpkgs.nixlore.dev>
 In-Reply-To: <158222@nixpkgs.nixlore.dev>
 References: <158222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158222/commits/19703f0eda6da449fe5eb0066d9f12eeb8137587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158222/commits/7ee4842601dc74bf60b671e08f204f44854e3812
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 573d20b288e1..db0f995be1ff 100644
+index db0f995be1ff..d55ab087cbd2 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -11712,6 +11712,18 @@ final: prev:
-     meta.homepage = "https://github.com/KabbAmine/zeavim.vim/";
+@@ -3513,6 +3513,18 @@ final: prev:
+     meta.homepage = "https://github.com/Valloric/MatchTagAlways/";
    };
  
-+  zen-mode-nvim = buildVimPluginFrom2Nix {
-+    pname = "zen-mode.nvim";
-+    version = "2021-11-07";
++  material-nvim = buildVimPluginFrom2Nix {
++    pname = "material.nvim";
++    version = "2022-02-04";
 +    src = fetchFromGitHub {
-+      owner = "folke";
-+      repo = "zen-mode.nvim";
-+      rev = "f1cc53d32b49cf962fb89a2eb0a31b85bb270f7c";
-+      sha256 = "1fxkrny1xk69w8rlmz4x5msvqb8i8xvvl9csndpplxhkn8wzirdp";
++      owner = "marko-cerovac";
++      repo = "material.nvim";
++      rev = "e57df0a28e3cec66f4c4287aca4324ad4c8bf278";
++      sha256 = "066mk7vqc77d3zv4nx98mrfjr6gc4fwslwj2111gr0576s6xpqjx";
 +    };
-+    meta.homepage = "https://github.com/folke/zen-mode.nvim/";
++    meta.homepage = "https://github.com/marko-cerovac/material.nvim/";
 +  };
 +
-   zenburn = buildVimPluginFrom2Nix {
-     pname = "zenburn";
-     version = "2021-09-15";
+   mattn-calendar-vim = buildVimPluginFrom2Nix {
+     pname = "mattn-calendar-vim";
+     version = "2021-09-13";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 32d030f1255b..c1184eb65b0e 100644
+index c1184eb65b0e..f4985c892f03 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -180,6 +180,7 @@ folke/tokyonight.nvim
- folke/trouble.nvim
- folke/twilight.nvim
- folke/which-key.nvim
-+folke/zen-mode.nvim
- FooSoft/vim-argwrap
- freitass/todo.txt-vim
- frigoeu/psc-ide-vim
+@@ -455,6 +455,7 @@ MarcWeber/vim-addon-sql
+ MarcWeber/vim-addon-syntax-checker
+ MarcWeber/vim-addon-toggle-buffer
+ MarcWeber/vim-addon-xdebug
++marko-cerovac/material.nvim
+ markonm/traces.vim
+ martinda/Jenkinsfile-vim-syntax
+ MattesGroeger/vim-bookmarks
