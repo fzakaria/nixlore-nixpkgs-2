@@ -1,88 +1,45 @@
 From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tauon: 6.7.1 -> 7.0.1
-Date: Sat, 05 Feb 2022 18:49:31 +0000
-Message-ID: <158266.patch.c53d2b9c3ee4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tauon: install desktop file and icon
+Date: Sat, 05 Feb 2022 18:49:32 +0000
+Message-ID: <158266.patch.a52aae6868d4@nixpkgs.nixlore.dev>
 In-Reply-To: <158266@nixpkgs.nixlore.dev>
 References: <158266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158266/commits/c53d2b9c3ee491bfbbf70eaa784c74a7ec046e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158266/commits/a52aae6868d4a1d1e5447aa45de6562bfc71b903
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/tauon/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/tauon/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index 8213aeb5fe50..e43e87840e00 100644
+index e43e87840e00..5e7f5c7cce2c 100644
 --- a/pkgs/applications/audio/tauon/default.nix
 +++ b/pkgs/applications/audio/tauon/default.nix
-@@ -5,6 +5,7 @@
- , python3Packages
- , ffmpeg
- , flac
-+, librsvg
- , gobject-introspection
- , gtk3
- , libnotify
-@@ -20,23 +21,22 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tauon";
--  version = "6.7.1";
-+  version = "7.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "TauonMusicBox";
-     rev = "v${version}";
--    sha256 = "1hm82yfq7q2akrrvff3vmwrd3bz34d2dk8jzhnizhnhar6xc6fzp";
-+    sha256 = "sha256-Sw9w6vFXk2Cx7LdfMsou9IDheVckdusc0iGWkVsVtCQ=";
-   };
- 
-   postPatch = ''
-     substituteInPlace tauon.py \
-       --replace 'install_mode = False' 'install_mode = True' \
--      --replace 'install_directory = os.path.dirname(__file__)' 'install_directory = "${placeholder "out"}/share/tauon"'
-+      --replace 'install_directory = os.path.dirname(os.path.abspath(__file__))' 'install_directory = "${placeholder "out"}/share/tauon"'
- 
-     substituteInPlace t_modules/t_main.py \
-       --replace 'install_mode = False' 'install_mode = True' \
--      --replace 'install_directory = sys.path[0]' 'install_directory = "${placeholder "out"}/share/tauon"' \
-       --replace 'libopenmpt.so' '${lib.getLib libopenmpt}/lib/libopenmpt.so' \
+@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
        --replace 'lib/libphazor.so' '../../lib/libphazor.so'
  
-@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     libnotify
-     libopenmpt
-+    librsvg
-     libsamplerate
-     libvorbis
-     mpg123
-@@ -70,11 +71,14 @@ stdenv.mkDerivation rec {
-   ];
+     patchShebangs compile-phazor.sh
++
++    substituteInPlace extra/tauonmb.desktop --replace 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+   '';
  
-   pythonPath = with python3Packages; [
-+    beautifulsoup4
-+    gst-python
-     dbus-python
-     isounidecode
-     musicbrainzngs
-     mutagen
-     pillow
-+    plexapi
-     pulsectl
-     pycairo
-     pylast
-@@ -83,6 +87,7 @@ stdenv.mkDerivation rec {
-     pysdl2
-     requests
-     send2trash
-+    setproctitle
-   ] ++ lib.optional withDiscordRPC pypresence;
+   postBuild = ''
+@@ -103,7 +105,12 @@ stdenv.mkDerivation rec {
+     cp -r assets input.txt t_modules theme $out/share/tauon
  
-   makeWrapperArgs = [
+     wrapPythonPrograms
+-  '';
++
++    mkdir -p $out/share/applications
++    install -Dm755 extra/tauonmb.desktop $out/share/applications/tauonmb.desktop
++    mkdir -p $out/share/icons/hicolor/scalable/apps
++    install -Dm644 extra/tauonmb{,-symbolic}.svg $out/share/icons/hicolor/scalable/apps
++'';
+ 
+   meta = with lib; {
+     description = "The Linux desktop music player from the future";
