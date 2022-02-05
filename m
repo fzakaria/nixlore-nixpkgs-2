@@ -1,25 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydevccu: 0.1.1 -> 0.1.2
-Date: Sat, 05 Feb 2022 02:08:26 +0000
-Message-ID: <157237.r873748524@nixpkgs.nixlore.dev>
-In-Reply-To: <157237@nixpkgs.nixlore.dev>
-References: <157237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylandpp: 0.2.8 -> 0.2.9
+Date: Sat, 05 Feb 2022 06:43:48 +0000
+Message-ID: <157467.r873907659@nixpkgs.nixlore.dev>
+In-Reply-To: <157467@nixpkgs.nixlore.dev>
+References: <157467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157237#pullrequestreview-873748524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157467#pullrequestreview-873907659
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regression in only downstream:
+Approved.
 
-```
-https://github.com/NixOS/nixpkgs/pull/157237
+LGTM
 
-2 packages failed to build:
-python310Packages.hahomematic python39Packages.hahomematic
+Result of nixpkgs-review pr 157467 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-2 packages built:
-python310Packages.pydevccu python39Packages.pydevccu
-```
+- kodi-wayland
+- waylandpp
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
