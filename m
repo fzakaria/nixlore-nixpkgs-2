@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pitch-black: init at unstable-2019-07-23
-Date: Sun, 06 Feb 2022 18:36:03 +0000
-Message-ID: <156622.c1030889164@nixpkgs.nixlore.dev>
-In-Reply-To: <156622@nixpkgs.nixlore.dev>
-References: <156622@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystal:_1.2.2_=E2=86=92_1.3.2?=
+Date: Sun, 06 Feb 2022 20:28:48 +0000
+Message-ID: <156882.c1030907991@nixpkgs.nixlore.dev>
+In-Reply-To: <156882@nixpkgs.nixlore.dev>
+References: <156882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156622#issuecomment-1030889164
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156882#issuecomment-1030907991
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/714
+Please resolve the merge conflict.
