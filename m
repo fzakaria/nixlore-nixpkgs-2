@@ -1,28 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
-Date: Sun, 06 Feb 2022 19:04:30 +0000
-Message-ID: <157959.c1030893572@nixpkgs.nixlore.dev>
-In-Reply-To: <157959@nixpkgs.nixlore.dev>
-References: <157959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
+Date: Sun, 06 Feb 2022 19:06:33 +0000
+Message-ID: <158034.c1030894005@nixpkgs.nixlore.dev>
+In-Reply-To: <158034@nixpkgs.nixlore.dev>
+References: <158034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1030893572
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#issuecomment-1030894005
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is not like moving an attribute somewhere else, this is removing a **still working** package, which users may depend on.
+> I'm not sure that creating a top-level module `wordlist` is the way to go. Maybe it's best scoped under one of the existing ones, perhaps `environment`.
 
-I have tried to compile lilyterm without python2 dependency. Nonetheless, It is not working (because GTK2 dependency).
-"Still working" does not apply here.
+Sounds good to me.
 
-> It isn't fair to say that in unstable everything goes. Or else we might as well randomize attribute names every few weeks to keep users on their toes.
-
-As far as I remember it does not apply because, well, there is a policy to make them have the same name.
-
-> If there had been a warning/grace period for a full release, maintainers could have taken a look, and in this particular instance, fix the packaging.
-
-Technically the maintainers were called; however by any reason Profpatsch was not called or did not notice.
-
-Indeed I removed evilvte by myself, because it was old and unmaintained and with security breaches.
+The force push is not quite ready yet.  There's still a major problem with disambiguating between strings and paths.  I am trying to work it out.  So I've converted this to a draft.
