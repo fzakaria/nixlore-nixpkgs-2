@@ -1,27 +1,29 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.sway: add swaylock test
-Date: Sun, 06 Feb 2022 23:09:42 +0000
-Message-ID: <158027.rc800246382@nixpkgs.nixlore.dev>
-In-Reply-To: <158027.patch.abcf236f3644@nixpkgs.nixlore.dev>
-References: <158027@nixpkgs.nixlore.dev> <158027.patch.abcf236f3644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: init at 25.5.1
+Date: Sun, 06 Feb 2022 23:53:47 +0000
+Message-ID: <157921.rc800251514@nixpkgs.nixlore.dev>
+In-Reply-To: <157921.patch.21b809d3d2ee@nixpkgs.nixlore.dev>
+References: <157921@nixpkgs.nixlore.dev> <157921.patch.21b809d3d2ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158027#discussion_r800246382
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157921#discussion_r800251514
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
-> @@ -121,8 +123,15 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+> diff --git a/pkgs/games/itch-setup/default.nix b/pkgs/games/itch-setup/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
->      machine.screenshot("sway_exit")
->  
-> +    swaymsg("exec swaylock")
-> +    machine.wait_until_succeeds("pgrep -x swaylock")
-> +    machine.sleep(3)
-> +    machine.send_chars("${nodes.machine.config.users.users.alice.password}")
-> +    machine.send_key("ret")
-> +    machine.wait_until_fails("pgrep -x swaylock")
+> +    hash = "sha256-bcJKqhgZK42Irx12BIvbTDMb/DHEOEXljetlDokF7x8=";
+> +    executable = true;
+> +  };
+> +
+> +in
+> +(writeShellScriptBin pname ''exec ${steam-run}/bin/steam-run ${src} "$@"'') // {
+> +
+> +  passthru = { inherit pname version src; };
 
-Does this mean we need to wait 15 minutes (the default timeout) for this to fail?
+```suggestion
+```
+That is done by default.
