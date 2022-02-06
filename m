@@ -1,83 +1,113 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] deisctl: remove
-Date: Sun, 06 Feb 2022 23:03:22 +0000
-Message-ID: <158412.patch.e4a4ada2304d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] encryptr: remove
+Date: Sun, 06 Feb 2022 23:03:23 +0000
+Message-ID: <158412.patch.d123c65548bd@nixpkgs.nixlore.dev>
 In-Reply-To: <158412@nixpkgs.nixlore.dev>
 References: <158412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158412/commits/e4a4ada2304d5b0eeeae29d96053176949fa665c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158412/commits/d123c65548bd77b3c4a40aa4b9962c9228636d70
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream repo is archived and the PaaS service is closed
+Encryptr has reached end-of-life as of March 4th, 2021
+https://spideroak.support/hc/en-us/articles/115003945666
 ---
- pkgs/development/tools/deisctl/default.nix | 30 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/development/tools/deisctl/default.nix
+ pkgs/tools/security/encryptr/default.nix | 57 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  4 --
+ 3 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/tools/security/encryptr/default.nix
 
-diff --git a/pkgs/development/tools/deisctl/default.nix b/pkgs/development/tools/deisctl/default.nix
+diff --git a/pkgs/tools/security/encryptr/default.nix b/pkgs/tools/security/encryptr/default.nix
 deleted file mode 100644
-index 67245a5ebbe7..000000000000
---- a/pkgs/development/tools/deisctl/default.nix
+index 92d783dd5fdf..000000000000
+--- a/pkgs/tools/security/encryptr/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
+@@ -1,57 +0,0 @@
+-{ stdenv, lib, fetchurl, glib, nss, nspr, gconf, fontconfig, freetype
+-, pango , cairo, libX11 , libXi, libXcursor, libXext, libXfixes
+-, libXrender, libXcomposite , alsa-lib, libXdamage, libXtst, libXrandr
+-, expat, libcap, systemd , dbus, gtk2 , gdk-pixbuf, libnotify
+-}:
 -
--buildGoPackage rec {
--  pname = "deis";
--  version = "1.13.3";
--  rev = "v${version}";
+-let
+-  arch = if stdenv.hostPlatform.system == "x86_64-linux" then "amd"
+-    else if stdenv.hostPlatform.system == "i686-linux" then "i386"
+-    else throw "Encryptr for ${stdenv.hostPlatform.system} not supported!";
 -
--  goPackagePath = "github.com/deis/deis";
--  subPackages = [ "deisctl" ];
+-  sha256 = if stdenv.hostPlatform.system == "x86_64-linux" then "1j3g467g7ar86hpnh6q9mf7mh2h4ia94mwhk1283zh739s2g53q2"
+-    else if stdenv.hostPlatform.system == "i686-linux" then "02j9hg9b1jlv25q1sjfhv8d46mii33f94dj0ccn83z9z18q4y2cm"
+-    else throw "Encryptr for ${stdenv.hostPlatform.system} not supported!";
 -
--  src = fetchFromGitHub {
--    inherit rev;
--    owner = "deis";
--    repo = "deis";
--    sha256 = "15q44jyjms8fdmly0z4sn4ymf1dx6cmdavgixjixdj2wbjw0yi2p";
+-in stdenv.mkDerivation rec {
+-  pname = "encryptr";
+-  version = "2.0.0";
+-
+-  src = fetchurl {
+-    url = "https://spideroak.com/dist/encryptr/signed/linux/targz/encryptr-${version}_${arch}.tar.gz";
+-    inherit sha256;
 -  };
 -
--  preBuild = ''
--    export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace
+-  dontBuild = true;
+-
+-  rpath = lib.makeLibraryPath [
+-    glib nss nspr gconf fontconfig freetype pango cairo libX11 libXi
+-    libXcursor libXext libXfixes libXrender libXcomposite alsa-lib
+-    libXdamage libXtst libXrandr expat libcap dbus gtk2 gdk-pixbuf
+-    libnotify stdenv.cc.cc
+-  ];
+-
+-  installPhase = ''
+-    mkdir -pv $out/bin $out/lib
+-    cp -v {encryptr-bin,icudtl.dat,nw.pak} $out/bin
+-    mv -v $out/bin/encryptr{-bin,}
+-    cp -v lib* $out/lib
+-    ln -sv ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.0
+-
+-    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-             --set-rpath $out/lib:${rpath} \
+-             $out/bin/encryptr
 -  '';
 -
+-  # If stripping, node-webkit does not find
+-  # its application and shows a generic page
+-  dontStrip = true;
+-
 -  meta = with lib; {
--    homepage = "https://deis.io";
--    description = "A command-line utility used to provision and operate a Deis cluster";
--    license = licenses.asl20;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [
--    ];
+-    homepage = "https://spideroak.com/solutions/encryptr";
+-    description = "Free, private and secure password management tool and e-wallet";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ guillaumekoenig ];
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4d745afe72a6..acdc3e97b9fb 100644
+index acdc3e97b9fb..a8b9193ccea8 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -206,6 +206,7 @@ mapAliases ({
-   deepin = throw "deepin was a work in progress and it has been canceled and removed https://github.com/NixOS/nixpkgs/issues/94870"; # added 2020-08-31
-   deepspeech = throw "deepspeech was removed in favor of stt. https://github.com/NixOS/nixpkgs/issues/119496"; # added 2021-05-05
-   deis = throw "deis was removed ; the service does not exist anymore"; # added 2022-02-06
-+  deisctl = throw "deisctl was removed ; the service does not exist anymore"; # added 2022-02-06
-   deltachat-electron = deltachat-desktop; # added 2021-07-18
-   deluge-1_x = throw ''
-     Deluge 1.x (deluge-1_x) is no longer supported.
+@@ -253,6 +253,7 @@ mapAliases ({
+   emacsWithPackages = emacs.pkgs.withPackages; # added 2020-12-18
+   emacsPackages = emacs.pkgs; # added 2020-12-18
+   enblendenfuse = enblend-enfuse; # 2015-09-30
++  encryptr = throw "encryptr was removed because it reached end of life"; # added 2022-02-06
+   envelope = throw "envelope has been removed from nixpkgs, as it was unmaintained."; # added 2021-08-05
+   epoxy = libepoxy; # 2021-11-11
+   esniper = throw "esniper has been removed because upstream no longer maintains it (and it no longer works)"; # added 2021-04-12
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fbe363f2d921..954b39a27f7b 100644
+index 954b39a27f7b..eea71364cd17 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2810,8 +2810,6 @@ with pkgs;
+@@ -1751,10 +1751,6 @@ with pkgs;
  
-   dehydrated = callPackage ../tools/admin/dehydrated { };
+   emplace = callPackage ../tools/package-management/emplace { };
  
--  deisctl = callPackage ../development/tools/deisctl {};
+-  encryptr = callPackage ../tools/security/encryptr {
+-    gconf = gnome2.GConf;
+-  };
 -
-   deja-dup = callPackage ../applications/backup/deja-dup { };
+   enchive = callPackage ../tools/security/enchive { };
  
-   dejsonlz4 = callPackage ../tools/compression/dejsonlz4 { };
+   enjarify = callPackage ../tools/misc/enjarify { };
