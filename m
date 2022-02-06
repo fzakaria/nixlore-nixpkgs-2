@@ -1,12 +1,12 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] gpgstats: remove
-Date: Sun, 06 Feb 2022 23:03:24 +0000
-Message-ID: <158412.patch.ecb6d96c40ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] idrisPackages.protobuf: remove
+Date: Sun, 06 Feb 2022 23:03:25 +0000
+Message-ID: <158412.patch.f483c9edfc45@nixpkgs.nixlore.dev>
 In-Reply-To: <158412@nixpkgs.nixlore.dev>
 References: <158412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158412/commits/ecb6d96c40addda2741e1e50ba6fd931467b39b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158412/commits/f483c9edfc4515df5f57e4b032e529886f257c18
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Upstream does not exist anymore
 ---
- pkgs/tools/security/gpgstats/default.nix | 33 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  2 --
- 3 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/tools/security/gpgstats/default.nix
+ pkgs/development/idris-modules/default.nix  |  2 +-
+ pkgs/development/idris-modules/protobuf.nix | 25 ---------------------
+ 2 files changed, 1 insertion(+), 26 deletions(-)
+ delete mode 100644 pkgs/development/idris-modules/protobuf.nix
 
-diff --git a/pkgs/tools/security/gpgstats/default.nix b/pkgs/tools/security/gpgstats/default.nix
+diff --git a/pkgs/development/idris-modules/default.nix b/pkgs/development/idris-modules/default.nix
+index d6fb1ac78bd6..781533694f22 100644
+--- a/pkgs/development/idris-modules/default.nix
++++ b/pkgs/development/idris-modules/default.nix
+@@ -145,7 +145,7 @@
+ 
+     posix = callPackage ./posix.nix {};
+ 
+-    protobuf = callPackage ./protobuf.nix {};
++    protobuf = throw "idrisPackages.protobuf has been removed: abandoned by upstream"; # added 2022-02-06
+ 
+     quantities = callPackage ./quantities.nix {};
+ 
+diff --git a/pkgs/development/idris-modules/protobuf.nix b/pkgs/development/idris-modules/protobuf.nix
 deleted file mode 100644
-index f6f6d3678109..000000000000
---- a/pkgs/tools/security/gpgstats/default.nix
+index ebfc3c275082..000000000000
+--- a/pkgs/development/idris-modules/protobuf.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib, stdenv, fetchurl, ncurses, gpgme }:
+@@ -1,25 +0,0 @@
+-{ build-idris-package
+-, fetchFromGitHub
+-, lightyear
+-, lib
+-}:
+-build-idris-package  {
+-  name = "protobuf";
+-  version = "2017-08-12";
 -
--stdenv.mkDerivation rec {
--  pname = "gpgstats";
--  version = "0.5";
+-  idrisDeps = [ lightyear ];
 -
--  src = fetchurl {
--    url = "https://www.vanheusden.com/gpgstats/${pname}-${version}.tgz";
--    sha256 = "1n3njqhjwgfllcxs0xmk89dzgirrpfpfzkj71kqyvq97gc1wbcxy";
+-  src = fetchFromGitHub {
+-    owner = "artagnon";
+-    repo = "idris-protobuf";
+-    rev = "c21212534639518453d16ae1b0f07d94464ff8eb";
+-    sha256 = "0n5w7bdbxqca3b7hzg95md01mx4sfvl9fi82xjm0hzds33akmn05";
 -  };
 -
--  buildInputs = [ ncurses gpgme ];
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp gpgstats $out/bin
--  '';
--
--  NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.is64bit)
--    "-D_FILE_OFFSET_BITS=64 -DLARGEFILE_SOURCE=1";
--
--  meta = with lib; {
--    description = "Calculates statistics on the keys in your gpg key-ring";
--    longDescription = ''
--    GPGstats calculates statistics on the keys in your key-ring.
--    '';
--    homepage = "http://www.vanheusden.com/gpgstats/";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ davidak ];
--    platforms = platforms.unix;
+-  meta = {
+-    description = "A partial implementation of Protocol Buffers in Idris";
+-    homepage = "https://github.com/artagnon/idris-protobuf";
+-    license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.brainrape ];
 -  };
 -}
--
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a8b9193ccea8..affd8f4e8e50 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -376,6 +376,7 @@ mapAliases ({
-   google-musicmanager = throw "google-musicmanager has been removed because Google Play Music was discontinued"; # added 2021-03-07
-   googleAuthenticator = google-authenticator; # added 2016-10-16
-   googleearth = throw "the non-pro version of Google Earth was removed because it was discontinued and downloading it isn't possible anymore"; # added 2022-01-22
-+  gpgstats = throw "gpgstats has been removed: upstream is gone"; # added 2022-02-06
-   grantlee5 = libsForQt5.grantlee;  # added 2015-12-19
-   graalvm8 = throw "graalvm8-ce has been removed by upstream."; # added 2021-10-19
-   graalvm8-ce = throw "graalvm8-ce has been removed by upstream."; # added 2021-10-19
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eea71364cd17..fd7e43367984 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17090,8 +17090,6 @@ with pkgs;
- 
-   pgweb = callPackage ../development/tools/database/pgweb { };
- 
--  gpgstats = callPackage ../tools/security/gpgstats { };
--
-   gpshell = callPackage ../development/tools/misc/gpshell { };
- 
-   grantlee = callPackage ../development/libraries/grantlee { };
