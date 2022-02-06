@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectd-data: we only need collectd.src - not collectd.out
-Date: Sun, 06 Feb 2022 13:14:42 +0000
-Message-ID: <157931.c1030830335@nixpkgs.nixlore.dev>
-In-Reply-To: <157931@nixpkgs.nixlore.dev>
-References: <157931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.geoip2: init at 3.3
+Date: Sun, 06 Feb 2022 13:25:41 +0000
+Message-ID: <157699.merged.1644153941@nixpkgs.nixlore.dev>
+In-Reply-To: <157699@nixpkgs.nixlore.dev>
+References: <157699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157931#issuecomment-1030830335
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157699
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #158352 for `release-21.11`.
+Merged into master as 0a6388d7b6905a944ec5b7708ef72f3de812b467.
