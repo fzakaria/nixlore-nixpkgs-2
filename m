@@ -1,27 +1,27 @@
 From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixosTests.nixos-test-driver: init
-Date: Sun, 06 Feb 2022 09:22:20 +0000
-Message-ID: <157161.rc800151208@nixpkgs.nixlore.dev>
-In-Reply-To: <157161.patch.d69c7985529a@nixpkgs.nixlore.dev>
-References: <157161@nixpkgs.nixlore.dev> <157161.patch.d69c7985529a@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 09:43:27 +0000
+Message-ID: <157161.rc800153854@nixpkgs.nixlore.dev>
+In-Reply-To: <157161.patch.773ef3690c2e@nixpkgs.nixlore.dev>
+References: <157161@nixpkgs.nixlore.dev> <157161.patch.773ef3690c2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r800151208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r800153854
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -804,23 +807,26 @@ def screen_matches(last: bool) -> bool:
+> diff --git a/nixos/tests/nixos-test-driver/tty.py b/nixos/tests/nixos-test-driver/tty.py
+> @@ -0,0 +1,26 @@
 > [...]
-> -                    self.sleep(1)
-> -                    continue
-> -                console.seek(0)
-> -                matches = re.search(regex, console.read())
-> -                if matches is not None:
-> -                    return
-> +                    return False
-> +                # TODO: call run_callbacks() here
+> +    machine.wait_until_tty_matches(1, re.escape(test_string), timeout=10)
+> +    machine.send_key("ctrl-d")
+> +
+> +with subtest("wait_for_console_text"):
+> +    with subtest("failure"), no_sleep(), must_raise("action timed out"):
+> +        machine.wait_for_console_text("foobar", timeout=10)
+> +
+> +#     with subtest("success"):
 
-I suspect this is for future work
+Why is this commented out?
