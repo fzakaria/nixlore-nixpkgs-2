@@ -1,27 +1,23 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Darwin Application Launcher creation expression
-Date: Sat, 05 Feb 2022 21:14:00 +0000
-Message-ID: <131891.rc800100542@nixpkgs.nixlore.dev>
-In-Reply-To: <131891.rc800057185@nixpkgs.nixlore.dev>
-References: <131891@nixpkgs.nixlore.dev> <131891.rc800057185@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 00:43:02 +0000
+Message-ID: <131891.rc800111164@nixpkgs.nixlore.dev>
+In-Reply-To: <131891.patch.850fc57f56d9@nixpkgs.nixlore.dev>
+References: <131891@nixpkgs.nixlore.dev> <131891.patch.850fc57f56d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r800100542
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#discussion_r800111164
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/generate-darwin-launcher.sh b/pkgs/build-support/setup-hooks/generate-darwin-launcher.sh
-> @@ -0,0 +1,90 @@
-> [...]
-> +    mkdir -p "$out/Applications/${name}.app/Contents/MacOS"
-> +    mkdir -p "$out/Applications/${name}.app/Contents/Resources"
-> +
-> +    if [ -n "$iconFile" ]; then
-> +        png2icns "$out/Applications/${name}.app/Contents/Resources/icon.icns" "$iconFile";
-> +    fi
-> +
-> +    cat > "$out/Applications/${name}.app/Contents/Info.plist" <<EOF
+> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+> @@ -37,7 +38,7 @@ mkYarnPackage rec {
+>      sha256 = pinData.desktopYarnHash;
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  nativeBuildInputs = [ makeWrapper generateDarwinLauncher ];
 
-Makes sense. Although, do we want to put something platform specific in stdenv's setup.sh? (I haven't looked but I'm presuming that all platforms use the same setup.sh)
+I expect `generateDarwinLauncher` to only be added on darwin.
