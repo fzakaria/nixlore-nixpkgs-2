@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland packages pkgconfig file in both -bin and -dev
-Date: Sun, 06 Feb 2022 15:17:00 +0000
-Message-ID: <157926.c1030852765@nixpkgs.nixlore.dev>
-In-Reply-To: <157926@nixpkgs.nixlore.dev>
-References: <157926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karate: init at 1.2.0
+Date: Sun, 06 Feb 2022 16:15:30 +0000
+Message-ID: <158007.c1030864500@nixpkgs.nixlore.dev>
+In-Reply-To: <158007@nixpkgs.nixlore.dev>
+References: <158007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157926#issuecomment-1030852765
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158007#issuecomment-1030864500
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://en.wikipedia.org/wiki/Minimal_working_example ;)
+Why not `mkDerivation` with `meta`?
