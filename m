@@ -1,17 +1,27 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] seafile-server: 8.0.7 -> 8.0.8
-Date: Sun, 06 Feb 2022 18:20:27 +0000
-Message-ID: <158383.r874070205@nixpkgs.nixlore.dev>
-In-Reply-To: <158383@nixpkgs.nixlore.dev>
-References: <158383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging-next] wip: gst_all_1.*: fix builds
+Date: Sun, 06 Feb 2022 18:26:01 +0000
+Message-ID: <158280.rc800216461@nixpkgs.nixlore.dev>
+In-Reply-To: <158280.patch.83ae8cfe09b7@nixpkgs.nixlore.dev>
+References: <158280@nixpkgs.nixlore.dev> <158280.patch.83ae8cfe09b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158383#pullrequestreview-874070205
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280#discussion_r800216461
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
+> @@ -9,24 +9,15 @@
+> [...]
+> -    sha256 = "0g9rbhk3mwjdfxk7cscd04vm8fphd5flz9yykpgvyy1nwa34zk3x";
+> +    sha256 = "sha256-sSXT6D4JSrk3dA7kVaxfKkzOMBpqXQb0WbMYWG+nGwk=";
+>    };
+>  
+> -  patches = [
+> -    # Use CMAKE_INSTALL_FULL_{LIBDIR,INCLUDEDIR}
+> -    # https://github.com/abseil/abseil-cpp/pull/963
+> -    (fetchpatch {
 
-Reviewed-by: greizgh <greizgh@users.noreply.github.com>
+`fetchpatch` should be removed form attributes.
