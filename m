@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mat2: fix nautilus-extension
-Date: Sat, 05 Feb 2022 23:26:15 +0000
-Message-ID: <157544.c1030713650@nixpkgs.nixlore.dev>
-In-Reply-To: <157544@nixpkgs.nixlore.dev>
-References: <157544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mx-puppet-discord: fix and update
+Date: Sun, 06 Feb 2022 11:29:34 +0000
+Message-ID: <157327.c1030813335@nixpkgs.nixlore.dev>
+In-Reply-To: <157327@nixpkgs.nixlore.dev>
+References: <157327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157544#issuecomment-1030713650
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157327#issuecomment-1030813335
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @dotlambda
+Thanks!
