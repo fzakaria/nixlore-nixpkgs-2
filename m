@@ -1,15 +1,15 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treesitter grammars: on darwin should use .so suffix
-Date: Sun, 06 Feb 2022 20:21:25 +0000
-Message-ID: <158261.c1030906830@nixpkgs.nixlore.dev>
-In-Reply-To: <158261@nixpkgs.nixlore.dev>
-References: <158261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asysocks: 0.1.6 -> 0.1.7
+Date: Sun, 06 Feb 2022 20:22:17 +0000
+Message-ID: <158378.merged.1644178937@nixpkgs.nixlore.dev>
+In-Reply-To: <158378@nixpkgs.nixlore.dev>
+References: <158378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158261#issuecomment-1030906830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158378
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158261` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 896d734942c634394d36e15651336426e4e23103.
