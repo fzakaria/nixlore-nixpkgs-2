@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] firejail: 0.9.66 -> 0.9.68
-Date: Sun, 06 Feb 2022 15:40:40 +0000
-Message-ID: <158362.merged.1644162040@nixpkgs.nixlore.dev>
-In-Reply-To: <158362@nixpkgs.nixlore.dev>
-References: <158362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fakeroot: 1.23 -> 1.27
+Date: Sun, 06 Feb 2022 15:41:27 +0000
+Message-ID: <158311.c1030857767@nixpkgs.nixlore.dev>
+In-Reply-To: <158311@nixpkgs.nixlore.dev>
+References: <158311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158362
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158311#issuecomment-1030857767
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 02dc562a03fdf0609a4fb68d12e5b68635253b40.
+Could you rebase? That will get you a `passthru.tests` test case as well. I merged that today, unaware of your PR until I browsed the PR list.
