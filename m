@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Sun, 06 Feb 2022 21:35:11 +0000
-Message-ID: <136166.rc800236160@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 21:38:55 +0000
+Message-ID: <136166.rc800236540@nixpkgs.nixlore.dev>
 In-Reply-To: <136166.rc791245689@nixpkgs.nixlore.dev>
 References: <136166@nixpkgs.nixlore.dev> <136166.rc791245689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800236160
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800236540
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SDL2 = customSDL2;
 > +      };
 
-You mean if pipewire doesn't need SDL?
+Yes, That way around \^\^.
