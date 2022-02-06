@@ -1,31 +1,54 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/45] greetd: update homepage
-Date: Sun, 06 Feb 2022 14:03:12 +0000
-Message-ID: <158358.patch.d4b72e98039f@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/45] guile-xcb: update homepage and source
+Date: Sun, 06 Feb 2022 14:03:13 +0000
+Message-ID: <158358.patch.9d292907414d@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/d4b72e98039f319a5580cf8d3a82e5360e08d67b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/9d292907414d11fcb011a1323981136d3ac5ca59
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/greetd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/guile-modules/guile-xcb/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/greetd/default.nix b/pkgs/os-specific/linux/greetd/default.nix
-index cfde703cd674..744b43f6f8aa 100644
---- a/pkgs/os-specific/linux/greetd/default.nix
-+++ b/pkgs/os-specific/linux/greetd/default.nix
-@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
-       that makes no assumptions about what you want to launch.
-       Comes with agreety, a simple, text-based greeter.
-     '';
--    homepage = "https://kl.wtf/projects/greetd/";
-+    homepage = "https://sr.ht/~kennylevinsen/greetd/";
+diff --git a/pkgs/development/guile-modules/guile-xcb/default.nix b/pkgs/development/guile-modules/guile-xcb/default.nix
+index 72066313ecaa..ba66635be50c 100644
+--- a/pkgs/development/guile-modules/guile-xcb/default.nix
++++ b/pkgs/development/guile-modules/guile-xcb/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , guile
+ , pkg-config
+ , texinfo
+@@ -10,9 +10,11 @@ stdenv.mkDerivation rec {
+   pname = "guile-xcb";
+   version = "1.3";
+ 
+-  src = fetchurl {
+-    url = "http://www.markwitmer.com/dist/${pname}-${version}.tar.gz";
+-    hash = "sha256-iYR6AYSTgUsURAEJTWcdHlc0f8LzEftAIsfonBteuxE=";
++  src = fetchFromGitHub {
++    owner = "mwitmer";
++    repo = pname;
++    rev = version;
++    hash = "sha256-8iaYil2wiqnu9p7Gj93GE5akta1A0zqyApRwHct5RSs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,7 +31,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "http://www.markwitmer.com/guile-xcb/guile-xcb.html";
++    homepage = "https://github.com/mwitmer/guile-xcb";
+     description = "XCB bindings for Guile";
      license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ luc65r ];
-     platforms = platforms.linux;
+     maintainers = with maintainers; [ vyp ];
