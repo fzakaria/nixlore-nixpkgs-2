@@ -1,51 +1,25 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: With nix options changes, first substituter is always cache.nixos.org
-Date: Sun, 06 Feb 2022 13:53:58 +0000
-Message-ID: <158356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: add patch for CVE-2022-22844
+Date: Sun, 06 Feb 2022 13:58:01 +0000
+Message-ID: <158180.c1030837759@nixpkgs.nixlore.dev>
+In-Reply-To: <158180@nixpkgs.nixlore.dev>
+References: <158180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158356
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158180#issuecomment-1030837759
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Backport failed for `staging-21.11`, because it was unable to cherry-pick the commit(s).
 
-It seems with the move from `nix.binaryCaches` to `nix.settings.substituters`, the first substitutes server is always `https://cache.nixos.org` which defeats the use of a local caching server. 
-
-`/etc/nix/nix.conf` with `nix.settings.substituters = [ "http://10.42.42.150/" "https://cache.nixos.org" ];`
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-21.11
+git worktree add -d .worktree/backport-158180-to-staging-21.11 origin/staging-21.11
+cd .worktree/backport-158180-to-staging-21.11
+git checkout -b backport-158180-to-staging-21.11
+ancref=$(git merge-base f48c4bb72d1d2e4e045b0583e6e9e92a7eea1a02 0f049646e6584cc8580a0b1e13390e0d06a86639)
+git cherry-pick -x $ancref..0f049646e6584cc8580a0b1e13390e0d06a86639
 ```
-substituters = https://cache.nixos.org/ http://10.42.42.150/ https://cache.nixos.org
-```
-
-If I use mkForce to force a value with `nix.settings.substituters = pkgs.lib.mkForce [ "http://10.42.42.150/" "https://cache.nixos.org" ];` I get the following `/etc/nix/nix.conf`
-```
-substituters = http://10.42.42.150/ https://cache.nixos.org
-```
-
-### Steps To Reproduce
-
-Define a custom substituter `nix.settings.substituters = [ "http://10.42.42.150/" ];` , check `grep ^substituters /etc/nix/nix.conf`, you will have `https://cache.nixos.org` first in the list.
-
-
-### Expected behavior
-
-It seems `https://cache.nixos.org` is always merged first in the list, it should be merged after the user defined value.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.12-xanmod1-tt, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158356
