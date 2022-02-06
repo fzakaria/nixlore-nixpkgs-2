@@ -1,15 +1,20 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 202 -> 203
-Date: Sun, 06 Feb 2022 13:12:47 +0000
-Message-ID: <158277.merged.1644153167@nixpkgs.nixlore.dev>
-In-Reply-To: <158277@nixpkgs.nixlore.dev>
-References: <158277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] collectd-data: we only need collectd.src - not collectd.out
+Date: Sun, 06 Feb 2022 13:14:40 +0000
+Message-ID: <158352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158277
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158352
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 690d086b064a3f3d88561c61c0993ac77a255b11.
+Bot-based backport to `release-21.11`, triggered by a label in #157931.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158352
+base-commit: df4f1f7cc3fc5eb4c5a24adb0a6df889863c9d62
