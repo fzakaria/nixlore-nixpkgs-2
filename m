@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mudlet: Update package and revert breaking change
-Date: Sat, 05 Feb 2022 23:42:23 +0000
-Message-ID: <152258.c1030714990@nixpkgs.nixlore.dev>
-In-Reply-To: <152258@nixpkgs.nixlore.dev>
-References: <152258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: backport device discovery fix
+Date: Sun, 06 Feb 2022 09:26:20 +0000
+Message-ID: <152227.c1030784685@nixpkgs.nixlore.dev>
+In-Reply-To: <152227@nixpkgs.nixlore.dev>
+References: <152227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152258#issuecomment-1030714990
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152227#issuecomment-1030784685
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pstn let's add a comment on how to properly test the package, so that problems like these won't occur in the future.
+Yes.  I see 1.20 in `staging-next` already.
