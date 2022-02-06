@@ -1,20 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: 2.8.0 -> 2.10.0
-Date: Sun, 06 Feb 2022 23:10:57 +0000
-Message-ID: <158400.c1030935747@nixpkgs.nixlore.dev>
-In-Reply-To: <158400@nixpkgs.nixlore.dev>
-References: <158400@nixpkgs.nixlore.dev>
+Subject: Re: dot in attribute names in services.ipfs.extraConfig
+Date: Sun, 06 Feb 2022 23:11:36 +0000
+Message-ID: <158308.closed.1644189096@nixpkgs.nixlore.dev>
+In-Reply-To: <158308@nixpkgs.nixlore.dev>
+References: <158308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158400#issuecomment-1030935747
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158308
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- flutter (flutterPackages.stable)
-- hover
+Closed.
