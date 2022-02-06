@@ -1,22 +1,30 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixosTests.nixos-test-driver: init
-Date: Sun, 06 Feb 2022 09:45:09 +0000
-Message-ID: <157161.rc800154034@nixpkgs.nixlore.dev>
-In-Reply-To: <157161.patch.773ef3690c2e@nixpkgs.nixlore.dev>
-References: <157161@nixpkgs.nixlore.dev> <157161.patch.773ef3690c2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btdu: init at 0.3.1
+Date: Sun, 06 Feb 2022 12:25:25 +0000
+Message-ID: <157197.rc800172506@nixpkgs.nixlore.dev>
+In-Reply-To: <157197.patch.df600977da19@nixpkgs.nixlore.dev>
+References: <157197@nixpkgs.nixlore.dev> <157197.patch.df600977da19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r800154034
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157197#discussion_r800172506
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/ocr.py b/nixos/tests/nixos-test-driver/ocr.py
-> @@ -0,0 +1,4 @@
-> +machine.wait_for_x()
-> +machine.succeed("xterm >&2 &")
-> +machine.wait_for_text("root@", timeout=10)
-> +# assert "root@" in machine.get_screen_text_variants()
+> diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    '';
+> +
+> +
+> +    meta = with lib; {
+> +      description = "Sampling disk usage profiler for btrfs";
+> +      homepage = "https://github.com/CyberShadow/btdu";
+> +      license = licenses.gpl2Only;
+> +      platforms = platforms.all;
 
-Why is this commented out?
+```suggestion
+      platforms = platforms.linux;
+```
+as btrfs is linux specific
