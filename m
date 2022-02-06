@@ -1,15 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-x11: add 'latest' alias
-Date: Sun, 06 Feb 2022 11:02:25 +0000
-Message-ID: <158092.c1030808924@nixpkgs.nixlore.dev>
-In-Reply-To: <158092@nixpkgs.nixlore.dev>
-References: <158092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add jonringer for all backport PRs
+Date: Sun, 06 Feb 2022 11:04:38 +0000
+Message-ID: <158267.r874023601@nixpkgs.nixlore.dev>
+In-Reply-To: <158267@nixpkgs.nixlore.dev>
+References: <158267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158092#issuecomment-1030808924
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158267#pullrequestreview-874023601
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well this is certainly a non-trivial package. I could offer to maintain it together with you. Certainly better than having no maintainer at all :)
+Approved.
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
