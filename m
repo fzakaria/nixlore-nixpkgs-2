@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: 0.3.6 -> 0.4.0
-Date: Sun, 06 Feb 2022 21:56:35 +0000
-Message-ID: <158287.merged.1644184595@nixpkgs.nixlore.dev>
-In-Reply-To: <158287@nixpkgs.nixlore.dev>
-References: <158287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cl-wordle: init at 0.1.2
+Date: Sun, 06 Feb 2022 21:58:01 +0000
+Message-ID: <158389.c1030922894@nixpkgs.nixlore.dev>
+In-Reply-To: <158389@nixpkgs.nixlore.dev>
+References: <158389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158287
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158389#issuecomment-1030922894
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cda4084518db305120c215cba7f70ae982d633b7.
+Result of `nixpkgs-review pr 158389` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cl-wordle
