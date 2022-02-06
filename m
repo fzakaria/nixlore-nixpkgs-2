@@ -1,26 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Remove some dead packages
-Date: Sun, 06 Feb 2022 23:10:52 +0000
-Message-ID: <158412.rc800246541@nixpkgs.nixlore.dev>
-In-Reply-To: <158412.patch.0ca215ac9549@nixpkgs.nixlore.dev>
-References: <158412@nixpkgs.nixlore.dev> <158412.patch.0ca215ac9549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: 2.8.0 -> 2.10.0
+Date: Sun, 06 Feb 2022 23:10:57 +0000
+Message-ID: <158400.c1030935747@nixpkgs.nixlore.dev>
+In-Reply-To: <158400@nixpkgs.nixlore.dev>
+References: <158400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158412#discussion_r800246541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158400#issuecomment-1030935747
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -408,6 +415,7 @@ mapAliases ({
->    icedtea8_web = adoptopenjdk-icedtea-web; # added 2019-08-21
->    icedtea_web = adoptopenjdk-icedtea-web; # added 2019-08-21
->    idea = jetbrains; # added 2017-04-03
-> +  idrisPackages.protobuf = throw "idrisPackages.protobuf has been removed: abandoned by upstream"; # added 2022-02-06
+Result of `nixpkgs-review pr 158400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This wont work and overrides idrisPackages to only contain protobuf. This need to be moved to where idrisPackages is declared.
+  2 packages built:
 
-```suggestion
-  idrisPackages.protobuf = throw "idrisPackages.protobuf has been removed because abandoned by upstream"; # added 2022-02-06
-```
+- flutter (flutterPackages.stable)
+- hover
