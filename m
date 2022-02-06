@@ -1,17 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: remove unused option `managePlugins`
-Date: Sun, 06 Feb 2022 19:41:07 +0000
-Message-ID: <158384.r874077299@nixpkgs.nixlore.dev>
-In-Reply-To: <158384@nixpkgs.nixlore.dev>
-References: <158384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] instaloader: init at 4.8.4
+Date: Sun, 06 Feb 2022 19:51:00 +0000
+Message-ID: <158127.rc800225340@nixpkgs.nixlore.dev>
+In-Reply-To: <158127.rc800200996@nixpkgs.nixlore.dev>
+References: <158127@nixpkgs.nixlore.dev> <158127.rc800200996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158384#pullrequestreview-874077299
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158127#discussion_r800225340
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/instaloader/default.nix b/pkgs/tools/misc/instaloader/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  disabled = pythonOlder "3.6";
+> +
+> +  propagatedBuildInputs = [ requests ];
+> +
+> +  # No tests implemented
+> +  doCheck = false;
+> +  pythonImportsCheck = [ "requests" ];
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Yes, sure. Thanks!
