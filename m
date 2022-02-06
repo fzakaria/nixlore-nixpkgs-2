@@ -1,35 +1,31 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/45] horst: update homepage
-Date: Sun, 06 Feb 2022 14:03:17 +0000
-Message-ID: <158358.patch.42ac817c5f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/45] hybridreverb2: update homepage
+Date: Sun, 06 Feb 2022 14:03:18 +0000
+Message-ID: <158358.patch.a4ca166bb67d@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/42ac817c5f954cbbe3ff658ddea5e4036ca74bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/a4ca166bb67dd28e9d252f9e5346c58ebceb7d6d
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and use SPDX 3.0 license identifier
 ---
- pkgs/tools/networking/horst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/hybridreverb2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/horst/default.nix b/pkgs/tools/networking/horst/default.nix
-index 331738be5329..5e4568914d84 100644
---- a/pkgs/tools/networking/horst/default.nix
-+++ b/pkgs/tools/networking/horst/default.nix
-@@ -34,9 +34,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/audio/hybridreverb2/default.nix b/pkgs/applications/audio/hybridreverb2/default.nix
+index d281ec11c7d1..707deeb1a013 100644
+--- a/pkgs/applications/audio/hybridreverb2/default.nix
++++ b/pkgs/applications/audio/hybridreverb2/default.nix
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+   '';
  
    meta = with lib; {
-     description = "Small and lightweight IEEE802.11 wireless LAN analyzer with a text interface";
--    homepage = "http://br1.einfach.org/tech/horst/";
-+    homepage = "https://github.com/br101/horst";
-     maintainers = [ maintainers.fpletz ];
--    license = licenses.gpl3;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
- }
+-    homepage = "http://www2.ika.ruhr-uni-bochum.de/HybridReverb2";
++    homepage = "https://github.com/jpcima/HybridReverb2";
+     description = "Reverb effect using hybrid impulse convolution";
+     license = licenses.gpl2Plus;
+     maintainers = [ maintainers.magnetophon ];
