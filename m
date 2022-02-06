@@ -1,34 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] haskell-language-server: default to statically linking haskell deps
-Date: Sun, 06 Feb 2022 22:57:38 +0000
-Message-ID: <158410.patch.ea5e44283349@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] Merge master into haskell-updates
+Date: Sun, 06 Feb 2022 22:57:39 +0000
+Message-ID: <158410.patch.5c325c71b3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <158410@nixpkgs.nixlore.dev>
 References: <158410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158410/commits/ea5e442833495d5ebef2a81ba3d5933e5fe880d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158410/commits/5c325c71b3e25328ef916fc2fd87910a087e49ce
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This means we don't use the system linker by default, but decreases
-closure size significantly, as we no longer reference every supported
-version GHC.
----
- .../tools/haskell/haskell-language-server/withWrapper.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index ff1f4323cead..511412ef155c 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , supportedGhcVersions ? [ "884" "8107" "902" ]
-     ++ lib.optionals (!stdenv.hostPlatform.isAarch64) [ "921" ]
--, dynamic ? true
-+, dynamic ? false
- , haskellPackages
- , haskell
- }:
+[nixlore: commit 5c325c71b3e25328ef916fc2fd87910a087e49ce is a merge and has no patch of its own.]
