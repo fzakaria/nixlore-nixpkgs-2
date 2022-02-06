@@ -1,15 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rxvt-unicode-emoji: variant of rxvt-unicode with emoji support
-Date: Sun, 06 Feb 2022 22:27:34 +0000
-Message-ID: <157283.merged.1644186454@nixpkgs.nixlore.dev>
-In-Reply-To: <157283@nixpkgs.nixlore.dev>
-References: <157283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-facebook: 2022-01-10 -> 0.3.3
+Date: Sun, 06 Feb 2022 23:13:21 +0000
+Message-ID: <157405.c1030936243@nixpkgs.nixlore.dev>
+In-Reply-To: <157405@nixpkgs.nixlore.dev>
+References: <157405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157283
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157405#issuecomment-1030936243
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 029d5b0bc535241193a601f8498ea3fb5290f720.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
