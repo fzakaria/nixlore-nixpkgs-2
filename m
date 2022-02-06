@@ -1,12 +1,12 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/45] hisat2: update homepage
-Date: Sun, 06 Feb 2022 14:03:16 +0000
-Message-ID: <158358.patch.2ddcc2b369b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/45] horst: update homepage
+Date: Sun, 06 Feb 2022 14:03:17 +0000
+Message-ID: <158358.patch.42ac817c5f95@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/2ddcc2b369b93796d2e4c85ba58f626eb7b34d11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/42ac817c5f954cbbe3ff658ddea5e4036ca74bfa
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 and use SPDX 3.0 license identifier
 ---
- pkgs/applications/science/biology/hisat2/default.nix | 4 ++--
+ pkgs/tools/networking/horst/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/hisat2/default.nix b/pkgs/applications/science/biology/hisat2/default.nix
-index ab8e26f92a0d..67c39031b773 100644
---- a/pkgs/applications/science/biology/hisat2/default.nix
-+++ b/pkgs/applications/science/biology/hisat2/default.nix
-@@ -37,8 +37,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/networking/horst/default.nix b/pkgs/tools/networking/horst/default.nix
+index 331738be5329..5e4568914d84 100644
+--- a/pkgs/tools/networking/horst/default.nix
++++ b/pkgs/tools/networking/horst/default.nix
+@@ -34,9 +34,9 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
-     description = "Graph based aligner";
+     description = "Small and lightweight IEEE802.11 wireless LAN analyzer with a text interface";
+-    homepage = "http://br1.einfach.org/tech/horst/";
++    homepage = "https://github.com/br101/horst";
+     maintainers = [ maintainers.fpletz ];
 -    license = licenses.gpl3;
--    homepage = "https://ccb.jhu.edu/software/hisat2/index.shtml";
-+    license = licenses.gpl3Plus;
-+    homepage = "https://daehwankimlab.github.io/hisat2/";
-     maintainers = with maintainers; [ jbedo ];
-     platforms = [ "x86_64-linux" "i686-linux" ];
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
    };
+ }
