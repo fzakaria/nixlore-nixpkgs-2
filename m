@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: init module
-Date: Sun, 06 Feb 2022 19:29:46 +0000
-Message-ID: <158321.rc800223091@nixpkgs.nixlore.dev>
-In-Reply-To: <158321.patch.4e6d5b46b270@nixpkgs.nixlore.dev>
-References: <158321@nixpkgs.nixlore.dev> <158321.patch.4e6d5b46b270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picom: 8.2 -> 9, picom-next: unstable-2021-11-19 -> unstable-2022-02-05
+Date: Sun, 06 Feb 2022 19:32:11 +0000
+Message-ID: <158386.c1030898511@nixpkgs.nixlore.dev>
+In-Reply-To: <158386@nixpkgs.nixlore.dev>
+References: <158386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158321#discussion_r800223091
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158386#issuecomment-1030898511
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/easyeffects.nix b/nixos/modules/services/desktops/pipewire/easyeffects.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +{
-> +  meta.maintainers = with lib.maintainers; [ starcraft66 ];
-> +
-> +  options = {
-> +    services.pipewire.easyeffects = {
-> +      enable = lib.mkEnableOption "Audio effects for PipeWire applications.";
-> +
-> +      package = lib.mkOption {
+So initially I had issues with it crashing with `Failed to get GLX context`
 
-This is a leaf package so you can easily just use overlay to change the derivation.
+Rolling back to v8.2 also didn't work too well. Restarting on v9 fresh worked fine though
+
+I've also been doing a lot of meddling with my nvidia prime settings this weekend so I'd appreciate some other testers trying it out :)
+
+
+not tried picom-next
