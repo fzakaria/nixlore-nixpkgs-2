@@ -1,31 +1,34 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/45] sourcehut.dispatchsrht: update homepage
-Date: Sun, 06 Feb 2022 14:02:44 +0000
-Message-ID: <158358.patch.653a4d4a98db@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/45] docbook-xsl: update homepage
+Date: Sun, 06 Feb 2022 14:02:45 +0000
+Message-ID: <158358.patch.a543246db03f@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/653a4d4a98db26236ed1a0d07227efc5f586e982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/a543246db03f5620d0f1ee0d911f0cf33d568bca
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and add license information
 ---
- pkgs/applications/version-management/sourcehut/dispatch.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/dispatch.nix b/pkgs/applications/version-management/sourcehut/dispatch.nix
-index 18e105aea4bf..a2da28404ac9 100644
---- a/pkgs/applications/version-management/sourcehut/dispatch.nix
-+++ b/pkgs/applications/version-management/sourcehut/dispatch.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "dispatchsrht" ];
+diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
+index 28737253af5e..735dfdb4f81b 100644
+--- a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
++++ b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
+@@ -63,8 +63,9 @@ let
+         '';
  
-   meta = with lib; {
--    homepage = "https://dispatch.sr.ht/~sircmpwn/dispatch.sr.ht";
-+    homepage = "https://git.sr.ht/~sircmpwn/dispatch.sr.ht";
-     description = "Task dispatcher and service integration tool for the sr.ht network";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ eadwu ];
+       meta = {
+-        homepage = "http://wiki.docbook.org/topic/DocBookXslStylesheets";
++        homepage = "https://github.com/docbook/wiki/wiki/DocBookXslStylesheets";
+         description = "XSL stylesheets for transforming DocBook documents into HTML and various other formats";
++        license = lib.licenses.mit;
+         maintainers = [ lib.maintainers.eelco ];
+         platforms = lib.platforms.all;
+       };
