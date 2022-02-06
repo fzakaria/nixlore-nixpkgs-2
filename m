@@ -1,31 +1,30 @@
-From: "Nathaniel Griswold" <nwg@nan.sh>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] irssi_fish: update for changes made to irssi src
-Date: Sun, 06 Feb 2022 09:50:44 +0000
-Message-ID: <158339.patch.51d95fc72a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <158339@nixpkgs.nixlore.dev>
-References: <158339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncssh: 2.8.1 -> 2.9.0
+Date: Sun, 06 Feb 2022 09:57:08 +0000
+Message-ID: <158337.c1030798497@nixpkgs.nixlore.dev>
+In-Reply-To: <158337@nixpkgs.nixlore.dev>
+References: <158337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158339/commits/51d95fc72a4d73f0864f1db1dcbdea1a1ecfbfd0
-X-GitHub-Login: nwg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158337#issuecomment-1030798497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/irssi/fish/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 158337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/irc/irssi/fish/default.nix b/pkgs/applications/networking/irc/irssi/fish/default.nix
-index df59ddec6a90..a3ee4e4ab9c7 100644
---- a/pkgs/applications/networking/irc/irssi/fish/default.nix
-+++ b/pkgs/applications/networking/irc/irssi/fish/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   preConfigure = ''
--    tar xf ${irssi.src}
-+    cp -a "${irssi.src}" "./${irssi.name}"
-     configureFlags="$configureFlags --with-irssi-source=`pwd`/${irssi.name}"
- 
-     ./regen.sh
+  4 packages failed to build:
+
+- dvc
+- dvc-with-remotes
+- python310Packages.scmrepo
+- python39Packages.scmrepo
+
+  5 packages built:
+
+- home-assistant-component-tests.asuswrt
+- python310Packages.aioasuswrt
+- python310Packages.asyncssh
+- python39Packages.aioasuswrt
+- python39Packages.asyncssh
