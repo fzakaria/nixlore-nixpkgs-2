@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord fails to launch under firejail
-Date: Sun, 06 Feb 2022 14:56:04 +0000
-Message-ID: <153430.closed.1644159364@nixpkgs.nixlore.dev>
-In-Reply-To: <153430@nixpkgs.nixlore.dev>
-References: <153430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/mtp: init
+Date: Sun, 06 Feb 2022 18:05:58 +0000
+Message-ID: <153470.c1030883765@nixpkgs.nixlore.dev>
+In-Reply-To: <153470@nixpkgs.nixlore.dev>
+References: <153470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153430
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153470#issuecomment-1030883765
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This can be merged once Qemu v7.0.0 is released.
