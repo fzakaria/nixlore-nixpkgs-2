@@ -1,43 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocsigen_server: fix install
-Date: Sun, 06 Feb 2022 21:51:40 +0000
-Message-ID: <158404.patch.b17d3aa3c946@nixpkgs.nixlore.dev>
-In-Reply-To: <158404@nixpkgs.nixlore.dev>
-References: <158404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xboxdrv: bump scons
+Date: Sun, 06 Feb 2022 21:52:32 +0000
+Message-ID: <158405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158404/commits/b17d3aa3c946b104632966725cc96deda6c989a9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158405
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0a3ceae856f031aaef075e322d72263eb1939ae)
----
- pkgs/development/ocaml-modules/ocsigen-server/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-index 96a66874c759..67ec458a122d 100644
---- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-@@ -37,7 +37,7 @@ buildDunePackage rec {
-     ocaml_pcre xml-light
-   ];
- 
--  configureFlags = [ "--root $(out)" "--prefix /" ];
-+  configureFlags = [ "--root $(out)" "--prefix /" "--temproot ''" ];
- 
-   dontAddPrefix = true;
-   dontAddStaticConfigureFlags = true;
-@@ -47,6 +47,10 @@ buildDunePackage rec {
-     make -C src confs
-   '';
- 
-+  postInstall = ''
-+    make install.files
-+  '';
-+
-   postFixup =
-   ''
-   rm -rf $out/var/run
+Scons 3 uses python2 by default on nix, bumping scons removes the python2 dependency.
+#148779
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+Xboxdrvctl did not work before.
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158405
+base-commit: 4b84bcfc19b4c090a6d1db534c8e7843154f7dc9
