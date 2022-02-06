@@ -1,22 +1,31 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Sun, 06 Feb 2022 11:45:58 +0000
-Message-ID: <143134.rc800167359@nixpkgs.nixlore.dev>
-In-Reply-To: <143134.rc800099438@nixpkgs.nixlore.dev>
-References: <143134@nixpkgs.nixlore.dev> <143134.rc800099438@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 17:11:38 +0000
+Message-ID: <143134.rc800208040@nixpkgs.nixlore.dev>
+In-Reply-To: <143134.patch.305573f8a6c9@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev> <143134.patch.305573f8a6c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r800167359
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r800208040
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -333,6 +333,7 @@
->    ./services/databases/hbase.nix
->    ./services/databases/influxdb.nix
->    ./services/databases/influxdb2.nix
-> +  ./services/databases/kanidm.nix
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -0,0 +1,335 @@
+> [...]
+> +          bindaddress = lib.mkOption {
+> +            description = "Address/port combination the webserver binds to.";
+> +            example = "[::1]:8443";
+> +            type = lib.types.str;
+> +          };
+> +          ldapbindaddress = lib.mkOption {
+> +            description = "Address/port combination the emulated ldap server binds to.";
+> +            example = "[::1]:389";
 
-True, I moved it in my PR
+```suggestion
+            example = "[::1]:636";
+```
+
+Let's use LDAPS as an example instead.
