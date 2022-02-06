@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Improve library docs
-Date: Sun, 06 Feb 2022 18:18:45 +0000
-Message-ID: <157336.c1030886168@nixpkgs.nixlore.dev>
-In-Reply-To: <157336@nixpkgs.nixlore.dev>
-References: <157336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artim-dark: init at unstable-2021-12-29
+Date: Sun, 06 Feb 2022 18:36:03 +0000
+Message-ID: <157436.c1030889161@nixpkgs.nixlore.dev>
+In-Reply-To: <157436@nixpkgs.nixlore.dev>
+References: <157436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157336#issuecomment-1030886168
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157436#issuecomment-1030889161
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/714
