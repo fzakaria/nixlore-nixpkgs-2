@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xknx: 0.19.1 -> 0.19.2
-Date: Sun, 06 Feb 2022 17:46:54 +0000
-Message-ID: <155950.c1030880479@nixpkgs.nixlore.dev>
-In-Reply-To: <155950@nixpkgs.nixlore.dev>
-References: <155950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-server: 8.0.7 -> 8.0.8
+Date: Sun, 06 Feb 2022 18:03:09 +0000
+Message-ID: <155927.merged.1644170589@nixpkgs.nixlore.dev>
+In-Reply-To: <155927@nixpkgs.nixlore.dev>
+References: <155927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155950#issuecomment-1030880479
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155927
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 155950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.knx
-- python310Packages.xknx
-- python39Packages.xknx
+Merged into master as 081c70645abbc7568de6aec677f7c769ca67fdf4.
