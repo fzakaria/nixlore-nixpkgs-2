@@ -1,15 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: Create option for virtio-keyboard device
-Date: Sun, 06 Feb 2022 15:37:00 +0000
-Message-ID: <158327.merged.1644161820@nixpkgs.nixlore.dev>
-In-Reply-To: <158327@nixpkgs.nixlore.dev>
-References: <158327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-21.11] Linux kernels 2022-02-05
+Date: Sun, 06 Feb 2022 15:37:53 +0000
+Message-ID: <158363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158327
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158363
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 189f73465b9b1c7534e28e327283c4cdd34ddf41.
+Bot-based backport to `release-21.11`, triggered by a label in #158237.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158363
+base-commit: 811af3aa01df7303ae11a4e4cfcc7f2f6568b61c
