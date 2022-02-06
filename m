@@ -1,41 +1,58 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kermit: 3.5 -> 3.7
-Date: Sun, 06 Feb 2022 01:08:55 +0000
-Message-ID: <158312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kermit: 3.5 -> 3.7
+Date: Sun, 06 Feb 2022 01:08:56 +0000
+Message-ID: <158312.patch.0846c455ef4a@nixpkgs.nixlore.dev>
+In-Reply-To: <158312@nixpkgs.nixlore.dev>
+References: <158312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158312/commits/0846c455ef4a17067eec5b0e960fdfeca661444f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Now with manpage and desktop files!
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158312
-base-commit: 288d13bc7e444ea1e8f4edb1235989872cf317dd
+ .../terminal-emulators/kermit-terminal/default.nix  | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kermit-terminal/default.nix b/pkgs/applications/terminal-emulators/kermit-terminal/default.nix
+index c9672389d3cc..8a5a78564149 100644
+--- a/pkgs/applications/terminal-emulators/kermit-terminal/default.nix
++++ b/pkgs/applications/terminal-emulators/kermit-terminal/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , gtk3
+ , pcre
+@@ -11,24 +10,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kermit";
+-  version = "3.5";
++  version = "3.7";
+ 
+   src = fetchFromGitHub {
+     name = "${pname}-${version}-src";
+     owner = "orhun";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-bdy2iPUV3flZrf4otuw40Xn1t/82H7ayjr7yzHLPo74=";
++    hash = "sha256-O5jpiQ+aaOTPst4/Z+H5e7ylA8CNBevqNoH50p4uEA4=";
+   };
+ 
+-  patches = [
+-    # Manpage installation. Remove it when next release arrives
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/orhun/kermit/pull/21.patch";
+-      hash = "sha256-mcsKQNEPgJOWFmOxKii2en2CwpUbT6tO2/YAlRSUL2A=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
