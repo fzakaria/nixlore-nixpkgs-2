@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: 1.2.3 -> 1.2.6
-Date: Sun, 06 Feb 2022 22:49:18 +0000
-Message-ID: <157932.r874094155@nixpkgs.nixlore.dev>
-In-Reply-To: <157932@nixpkgs.nixlore.dev>
-References: <157932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
+Date: Sun, 06 Feb 2022 22:56:08 +0000
+Message-ID: <157583.merged.1644188168@nixpkgs.nixlore.dev>
+In-Reply-To: <157583@nixpkgs.nixlore.dev>
+References: <157583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157932#pullrequestreview-874094155
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157583
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `nixosTests.nomad` passes.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 85c69cb188b67e95a36863d300eb8445801f0c6e.
