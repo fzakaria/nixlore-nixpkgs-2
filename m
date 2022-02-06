@@ -1,50 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] remove unfree HDCP blob from arm-trusted-firmware, closes #148890
-Date: Sun, 06 Feb 2022 00:42:05 +0000
-Message-ID: <158310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] remove unfree HDCP blob from arm-trusted-firmware, closes #148890
+Date: Sun, 06 Feb 2022 00:42:06 +0000
+Message-ID: <158310.patch.bb0a925a767b@nixpkgs.nixlore.dev>
+In-Reply-To: <158310@nixpkgs.nixlore.dev>
+References: <158310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158310/commits/bb0a925a767b247a473adcbf8ebcbf0262ccb5ee
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see https://github.com/NixOS/nixpkgs/issues/148890 for an explanation of the problem.
-
-I am submitting TWO PRs to close this issue; you may merge either one of them (it is not necessary to merge both)
-
 This patch comes from https://gitlab.com/vicencb/kevinboot/-/blob/master/atf.patch
 
 I have been running firmware with this patch on my daily driver rk3399
 laptop for the past four months.
-
-###### Motivation for this change
-
-Please see https://github.com/NixOS/nixpkgs/issues/148890 for an explanation of the problem.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158310
-base-commit: 91e0ecf1f103170237df3628c2c46cfe75212867
+ pkgs/misc/arm-trusted-firmware/default.nix    |  2 +
+ .../remove-hdcp-blob.patch                    | 47 +++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/misc/arm-trusted-firmware/remove-hdcp-blob.patch
+
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index d0b0ae118443..0c4ce33f4d80 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -20,6 +20,8 @@ let
+       sha256 = "sha256-qT9DdTvMcUrvRzgmVf2qmKB+Rb1WOB4p1rM+fsewGcg=";
+     };
+ 
++    patches = [ ./remove-hdcp-blob.patch ];
++
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+     # For Cortex-M0 firmware in RK3399
+diff --git a/pkgs/misc/arm-trusted-firmware/remove-hdcp-blob.patch b/pkgs/misc/arm-trusted-firmware/remove-hdcp-blob.patch
+new file mode 100644
+index 000000000000..7f99fbdcabfd
+--- /dev/null
++++ b/pkgs/misc/arm-trusted-firmware/remove-hdcp-blob.patch
+@@ -0,0 +1,47 @@
++diff --git a/plat/rockchip/rk3399/drivers/dp/cdn_dp.c b/plat/rockchip/rk3399/drivers/dp/cdn_dp.c
++index a8773f4f6..8e28c4830 100644
++--- a/plat/rockchip/rk3399/drivers/dp/cdn_dp.c
+++++ b/plat/rockchip/rk3399/drivers/dp/cdn_dp.c
++@@ -13,17 +13,6 @@
++ 
++ #include <cdn_dp.h>
++ 
++-__asm__(
++-	".pushsection .text.hdcp_handler, \"ax\", %progbits\n"
++-	".global hdcp_handler\n"
++-	".balign 4\n"
++-	"hdcp_handler:\n"
++-	".incbin \"" HDCPFW "\"\n"
++-	".type hdcp_handler, %function\n"
++-	".size hdcp_handler, .- hdcp_handler\n"
++-	".popsection\n"
++-);
++-
++ static uint64_t *hdcp_key_pdata;
++ static struct cdn_dp_hdcp_key_1x key;
++ 
++@@ -38,7 +27,7 @@ uint64_t dp_hdcp_ctrl(uint64_t type)
++ 		return 0;
++ 	case HDCP_KEY_DATA_START_DECRYPT:
++ 		if (hdcp_key_pdata == (uint64_t *)(&key + 1))
++-			return hdcp_handler(&key);
+++			return PSCI_E_DISABLED;
++ 		else
++ 			return PSCI_E_INVALID_PARAMS;
++ 		assert(0); /* Unreachable */
++diff --git a/plat/rockchip/rk3399/platform.mk b/plat/rockchip/rk3399/platform.mk
++index a658fb286..5edb6a25b 100644
++--- a/plat/rockchip/rk3399/platform.mk
+++++ b/plat/rockchip/rk3399/platform.mk
++@@ -88,11 +88,6 @@ $(eval $(call add_define_val,RK3399M0PMUFW,\"$(RK3399M0PMUFW)\"))
++ ifdef PLAT_RK_DP_HDCP
++ BL31_SOURCES	+= ${RK_PLAT_SOC}/drivers/dp/cdn_dp.c
++ 
++-HDCPFW=${RK_PLAT_SOC}/drivers/dp/hdcp.bin
++-$(eval $(call add_define_val,HDCPFW,\"$(HDCPFW)\"))
++-
++-${BUILD_PLAT}/bl31/cdn_dp.o: CCACHE_EXTRAFILES=$(HDCPFW)
++-${RK_PLAT_SOC}/drivers/dp/cdn_dp.c: $(HDCPFW)
++ endif
++ 
++ # CCACHE_EXTRAFILES is needed because ccache doesn't handle .incbin
