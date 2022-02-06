@@ -1,23 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lookatme: init at 2.3.2
-Date: Sun, 06 Feb 2022 14:17:46 +0000
-Message-ID: <158323.rc800186203@nixpkgs.nixlore.dev>
-In-Reply-To: <158323.patch.6f2cabd82c82@nixpkgs.nixlore.dev>
-References: <158323@nixpkgs.nixlore.dev> <158323.patch.6f2cabd82c82@nixpkgs.nixlore.dev>
+Subject: Re: Request < tauon > package update from 6.7.1 to 7.01
+Date: Sun, 06 Feb 2022 14:18:03 +0000
+Message-ID: <158150.c1030841632@nixpkgs.nixlore.dev>
+In-Reply-To: <158150@nixpkgs.nixlore.dev>
+References: <158150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158323#discussion_r800186203
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158150#issuecomment-1030841632
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34751,4 +34751,6 @@ with pkgs;
->    honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
->  
->    honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
-> +
-> +  lookatme = callPackage ../tools/misc/lookatme {};
+It mostly works but I have a mixed-DPI setup and running with the X11 backend in Xwayland is notoriously blurry on scaled monitors which is a bit annoying. The native wayland backend in SDL does not have that problem but SDL also does not handle DPI changes in any way so when moving between screens with different scaling factors, first the viewport goes out of sync with window size and once it relayouts itself it does not rescale for the new DPI.
 
-I didn't spot this before, all-packages is sorted alphabetically and not which package is the newest
+I reported the replaygain issue and that indeed got fixed in a matter of hours.
+
+I usually just fetch and build PRs manually but yes, from a glance at the docs `nixpkgs-review` seems to do all that in one command.
