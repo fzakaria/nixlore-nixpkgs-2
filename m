@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: init at 1.10.6
-Date: Sat, 05 Feb 2022 16:47:53 +0000
-Message-ID: <154477.c1030657399@nixpkgs.nixlore.dev>
-In-Reply-To: <154477@nixpkgs.nixlore.dev>
-References: <154477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jamesdsp: init at 2.3
+Date: Sun, 06 Feb 2022 16:55:04 +0000
+Message-ID: <154158.c1030871217@nixpkgs.nixlore.dev>
+In-Reply-To: <154158@nixpkgs.nixlore.dev>
+References: <154158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154477#issuecomment-1030657399
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158#issuecomment-1030871217
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/713
+@corrados can you help me even with the latest patch it still refuses to build with the same error message and the same Makefile produced
