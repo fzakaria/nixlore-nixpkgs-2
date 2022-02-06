@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-lsp-server: fix aarch64-darwin
-Date: Sun, 06 Feb 2022 19:12:37 +0000
-Message-ID: <152798.merged.1644174757@nixpkgs.nixlore.dev>
-In-Reply-To: <152798@nixpkgs.nixlore.dev>
-References: <152798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_17-bin: add support for aarch64-darwin
+Date: Sun, 06 Feb 2022 21:59:49 +0000
+Message-ID: <152840.c1030923154@nixpkgs.nixlore.dev>
+In-Reply-To: <152840@nixpkgs.nixlore.dev>
+References: <152840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152798
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152840#issuecomment-1030923154
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f82f47911969949d090d28daa5680df3b551c7f.
+@siraben Upstream still hasn't moved aarch64-linux out of tier 3 AFAIK, so I think the PR is stalled until there's some update on that front. If someone would like to champion this PR regardless of the upstream status, I'd support it but I don't know that I personally would trust running Julia on aarch64-darwin until its support status is changed.
