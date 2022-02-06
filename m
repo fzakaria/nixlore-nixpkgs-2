@@ -1,19 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Darwin Application Launcher creation expression
-Date: Sun, 06 Feb 2022 21:25:20 +0000
-Message-ID: <131891.r874085949@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 21:47:07 +0000
+Message-ID: <131891.c1030921230@nixpkgs.nixlore.dev>
 In-Reply-To: <131891@nixpkgs.nixlore.dev>
 References: <131891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#pullrequestreview-874085949
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131891#issuecomment-1030921230
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@uri-canva great.  Thanks for taking a look! No problem r.e. merging, I don't have commit access yet anyway.
 
-Thanks for the explanation, makes sense to me. Please wait for the others to finish reviewing before merging.
-
-Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>
+I've just rebased to avoid the merge conflict and changed some of the terminology (Apple refer to these as *bundles* rather than launchers).
