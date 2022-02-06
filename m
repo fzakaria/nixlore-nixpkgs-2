@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [staging-next] wip: gst_all_1.*: fix builds
-Date: Sun, 06 Feb 2022 18:26:01 +0000
-Message-ID: <158280.rc800216461@nixpkgs.nixlore.dev>
-In-Reply-To: <158280.patch.83ae8cfe09b7@nixpkgs.nixlore.dev>
-References: <158280@nixpkgs.nixlore.dev> <158280.patch.83ae8cfe09b7@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 18:26:57 +0000
+Message-ID: <158280.rc800216549@nixpkgs.nixlore.dev>
+In-Reply-To: <158280.rc800216461@nixpkgs.nixlore.dev>
+References: <158280@nixpkgs.nixlore.dev> <158280.rc800216461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280#discussion_r800216461
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280#discussion_r800216549
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    # https://github.com/abseil/abseil-cpp/pull/963
 > -    (fetchpatch {
 
-`fetchpatch` should be removed form attributes.
+I actually need to restore the old version.
+
+Dont remember which package, but other packages aren't api compatible with it
