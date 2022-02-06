@@ -1,35 +1,31 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/45] fdtools: fixe homepage URL
-Date: Sun, 06 Feb 2022 14:03:01 +0000
-Message-ID: <158358.patch.31683fe55dc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/45] flann: update homepage
+Date: Sun, 06 Feb 2022 14:03:02 +0000
+Message-ID: <158358.patch.8b4979c7505d@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/31683fe55dc96b0f947e155dd2e0d1efcdb6cd81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/8b4979c7505dc5d7f9c7c16ed689a5c55ee55272
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and use SPDX 3.0 license identifier
 ---
- pkgs/tools/misc/fdtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/flann/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/fdtools/default.nix b/pkgs/tools/misc/fdtools/default.nix
-index f55c7f6d3b39..0815ae04d623 100644
---- a/pkgs/tools/misc/fdtools/default.nix
-+++ b/pkgs/tools/misc/fdtools/default.nix
-@@ -78,9 +78,9 @@ in stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/development/libraries/flann/default.nix b/pkgs/development/libraries/flann/default.nix
+index 283c815b199b..c294aec893a5 100644
+--- a/pkgs/development/libraries/flann/default.nix
++++ b/pkgs/development/libraries/flann/default.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals enablePython [ python3 ];
  
    meta = {
--    homepage = "https://code.dogmap.org./fdtools/";
-+    homepage = "https://code.dogmap.org/fdtools/";
-     description = "A set of utilities for working with file descriptors";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.Profpatsch ];
-   };
+-    homepage = "http://people.cs.ubc.ca/~mariusm/flann/";
++    homepage = "https://github.com/flann-lib/flann";
+     license = lib.licenses.bsd3;
+     description = "Fast approximate nearest neighbor searches in high dimensional spaces";
+     maintainers = with lib.maintainers; [viric];
