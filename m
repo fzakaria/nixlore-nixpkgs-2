@@ -1,38 +1,41 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "seghers" <seghers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctags: rename name to pname&version
-Date: Sun, 06 Feb 2022 20:45:57 +0000
-Message-ID: <158396.patch.436c3f888d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <158396@nixpkgs.nixlore.dev>
-References: <158396@nixpkgs.nixlore.dev>
+Subject: mailutils: 3.12 -> 3.14
+Date: Sun, 06 Feb 2022 20:48:31 +0000
+Message-ID: <158397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158396/commits/436c3f888d4e80a0e6b1e3dbeeff2bf97b446104
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158397
+X-GitHub-Login: seghers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/ctags/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/development/tools/misc/ctags/default.nix b/pkgs/development/tools/misc/ctags/default.nix
-index fde7307b27dc..dc6ee4815238 100644
---- a/pkgs/development/tools/misc/ctags/default.nix
-+++ b/pkgs/development/tools/misc/ctags/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchsvn, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  name = "ctags-${revision}";
--  revision = "816";
-+  pname = "ctags";
-+  version = "816";
- 
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/ctags/code/trunk";
--    rev = revision;
-+    rev = version;
-     sha256 = "0jmbkrmscbl64j71qffcc39x005jrmphx8kirs1g2ws44wil39hf";
-   };
- 
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: mailutils
+
+current version: 3.12
+desired version: 3.14
+
+###### Notify maintainers
+
+maintainers:
+@orivej
+@vrthra
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+I think smartd requires a more recent version to mail.
+```
+2021-10-23: There is a security issue if smartd is used conjunction with GNU mailutils < 3.13. See ticket [#1535](https://www.smartmontools.org/ticket/1535) for details and various possible fixes.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158397
