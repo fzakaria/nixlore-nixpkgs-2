@@ -1,15 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytradfri: 8.0.1 -> 9.0.0
-Date: Sun, 06 Feb 2022 20:20:03 +0000
-Message-ID: <158303.merged.1644178803@nixpkgs.nixlore.dev>
-In-Reply-To: <158303@nixpkgs.nixlore.dev>
-References: <158303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asysocks: 0.1.6 -> 0.1.7
+Date: Sun, 06 Feb 2022 20:20:45 +0000
+Message-ID: <158378.c1030906720@nixpkgs.nixlore.dev>
+In-Reply-To: <158378@nixpkgs.nixlore.dev>
+References: <158378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158303
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158378#issuecomment-1030906720
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03c27d129e48476f0d14943d77efaacf40331f1c.
+Result of `nixpkgs-review pr 158378` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- python310Packages.aiosmb
+- python310Packages.asysocks
+- python310Packages.lsassy
+- python310Packages.minikerberos
+- python310Packages.msldap
+- python310Packages.pypykatz
+- python310Packages.winsspi
+- python39Packages.aiosmb
+- python39Packages.asysocks
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.pypykatz
+- python39Packages.winsspi
