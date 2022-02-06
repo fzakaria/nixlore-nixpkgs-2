@@ -1,31 +1,54 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/45] gpt2tc: update homepage
-Date: Sun, 06 Feb 2022 14:03:10 +0000
-Message-ID: <158358.patch.77bd06325725@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/45] gravit: update homepage and source URLs
+Date: Sun, 06 Feb 2022 14:03:11 +0000
+Message-ID: <158358.patch.d968838c904b@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/77bd06325725a2c8ab2b008110783783ff058763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/d968838c904ba3e04413b69861b398b1af01bdb2
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and use SPDX 3.0 license identifier
 ---
- pkgs/tools/text/gpt2tc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../science/astronomy/gravit/default.nix           | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/text/gpt2tc/default.nix b/pkgs/tools/text/gpt2tc/default.nix
-index 3714a4185485..4d6ac33d61d9 100644
---- a/pkgs/tools/text/gpt2tc/default.nix
-+++ b/pkgs/tools/text/gpt2tc/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/astronomy/gravit/default.nix b/pkgs/applications/science/astronomy/gravit/default.nix
+index d557f32bb6da..fb5cce02bdb4 100644
+--- a/pkgs/applications/science/astronomy/gravit/default.nix
++++ b/pkgs/applications/science/astronomy/gravit/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, SDL, SDL_ttf, SDL_image, libSM, libICE, libGLU, libGL, libpng, lua5, autoconf, automake }:
++{ lib, stdenv, fetchFromGitHub, SDL, SDL_ttf, SDL_image, libSM, libICE, libGLU, libGL, libpng, lua5, autoconf, automake }:
  
-   meta = with lib; {
-     description = "Text completion and compression using GPT-2";
--    homepage = "https://bellard.org/nncp/gpt2tc.html";
-+    homepage = "https://bellard.org/libnc/gpt2tc.html";
-     license = licenses.unfree;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ anna328p ];
+ stdenv.mkDerivation rec {
+   pname = "gravit";
+   version = "0.5.1";
+ 
+-  src = fetchurl {
+-    url = "https://gravit.slowchop.com/media/downloads/gravit-${version}.tgz";
+-    sha256 = "14vf7zj2bgrl96wsl3f1knsggc8h9624354ajzd72l46y09x5ky7";
++  src = fetchFromGitHub {
++    owner = "gak";
++    repo = pname;
++    rev = version;
++    hash = "sha256-JuqnLLD5+Ec8kQI0SK98V1O6TTbGM6+yKn5KCHe85eM=";
+   };
+ 
+   buildInputs = [ libGLU libGL SDL SDL_ttf SDL_image lua5 libpng libSM libICE ];
+@@ -23,9 +25,9 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = {
+-    homepage = "https://gravit.slowchop.com";
++    homepage = "https://github.com/gak/gravit";
+     description = "Beautiful OpenGL-based gravity simulator";
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl2Plus;
+ 
+     longDescription = ''
+       Gravit is a gravity simulator which runs under Linux, Windows and
