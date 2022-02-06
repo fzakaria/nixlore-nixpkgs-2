@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] screen: 4.8.0 -> 4.9.0
-Date: Sun, 06 Feb 2022 20:50:46 +0000
-Message-ID: <158019.merged.1644180646@nixpkgs.nixlore.dev>
-In-Reply-To: <158019@nixpkgs.nixlore.dev>
-References: <158019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] odoo: 15.0.20211029 -> 15.0.20220126
+Date: Sun, 06 Feb 2022 20:51:01 +0000
+Message-ID: <157689.c1030911777@nixpkgs.nixlore.dev>
+In-Reply-To: <157689@nixpkgs.nixlore.dev>
+References: <157689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158019
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157689#issuecomment-1030911777
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f6b5cb05fce7ae4ecb4d372a61112d57004bb8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/i-want-the-python-multi-version-packaging-system-to-be-formally-standardized-by-an-rfc/17537/1
