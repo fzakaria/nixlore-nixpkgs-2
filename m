@@ -1,40 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asyncssh: 2.8.1 -> 2.9.0
-Date: Sun, 06 Feb 2022 09:22:48 +0000
-Message-ID: <158337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asyncssh: 2.8.1 -> 2.9.0
+Date: Sun, 06 Feb 2022 09:22:49 +0000
+Message-ID: <158337.patch.2f0ea039ff4a@nixpkgs.nixlore.dev>
+In-Reply-To: <158337@nixpkgs.nixlore.dev>
+References: <158337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158337/commits/2f0ea039ff4aec1532d021b9483fd36be95de0c3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://asyncssh.readthedocs.io/en/latest/changes.html#release-2-9-0-23-jan-2022
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158337
-base-commit: bb96e481b317c770281c1bfd9e6face9bfe0888f
+ .../python-modules/asyncssh/default.nix       | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index 7cdfbb66b26b..2db70c162d26 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -1,31 +1,32 @@
+ { lib
++, bcrypt
+ , buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+ , cryptography
+-, bcrypt
+-, gssapi
++, fetchPypi
+ , fido2
++, gssapi
+ , libnacl
+ , libsodium
+ , nettle
+-, python-pkcs11
+-, pyopenssl
+-, openssl
+ , openssh
++, openssl
++, pyopenssl
+ , pytestCheckHook
++, python-pkcs11
++, pythonOlder
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "asyncssh";
+-  version = "2.8.1";
++  version = "2.9.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0648eba58d72653755f28e26c9bd83147d9652c1f2f5e87fbf5a87d7f8fbf83a";
++    sha256 = "sha256-PMM32AZhlGVFW/GH6KkeP1dUI3GBhOI4+a6MQcTzOvE=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -36,8 +37,9 @@ buildPythonPackage rec {
+     libnacl
+     libsodium
+     nettle
+-    python-pkcs11
+     pyopenssl
++    python-pkcs11
++    typing-extensions
+   ];
+ 
+   checkInputs = [
+@@ -66,6 +68,8 @@ buildPythonPackage rec {
+     "TestSKAuthCTAP2"
+     # Requires network access
+     "test_connect_timeout_exceeded"
++    # Fails in the sandbox
++    "test_forward_remote"
+   ];
+ 
+   pythonImportsCheck = [
