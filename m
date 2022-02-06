@@ -1,27 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "electricalArt" <electricalArt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptopp: add an option to build with OpenMP
-Date: Sun, 06 Feb 2022 16:14:06 +0000
-Message-ID: <158367.c1030864181@nixpkgs.nixlore.dev>
-In-Reply-To: <158367@nixpkgs.nixlore.dev>
-References: <158367@nixpkgs.nixlore.dev>
+Subject: Windscribe
+Date: Sun, 06 Feb 2022 16:53:24 +0000
+Message-ID: <158368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158367#issuecomment-1030864181
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158368
+X-GitHub-Login: electricalArt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building on Linux with GCC and CLang, with and without OpenMP.
+**Project description**
+Windscribe is a commercial VPN service provider with applications for Windows, macOS, Linux, Android, and iOS with support for routers and other platforms via custom configurations. Windscribe is based in Canada.
+
+**Metadata**
+
+* homepage URL: https://windscribe.com/
+* source URL: https://github.com/Windscribe/desktop-v2
+* license: gpl2.0
+* platforms: linux, macos, unix, windows, android, ios, ...
 
 ---
-
-Quick nipkgs-review with default build:
-
-```session
-1 package marked as broken and skipped:
-amuleDaemon
-
-6 packages built:
-amule amuleGui cryptopp megacmd megasync rockbox_utility
-```
+GitHub: https://github.com/NixOS/nixpkgs/issues/158368
