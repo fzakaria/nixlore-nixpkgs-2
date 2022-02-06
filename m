@@ -1,41 +1,52 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipaexfont: 003.01 -> 004.01
-Date: Sun, 06 Feb 2022 11:20:47 +0000
-Message-ID: <158344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipaexfont: 003.01 -> 004.01
+Date: Sun, 06 Feb 2022 11:20:48 +0000
+Message-ID: <158344.patch.8c77a3fc029b@nixpkgs.nixlore.dev>
+In-Reply-To: <158344@nixpkgs.nixlore.dev>
+References: <158344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158344/commits/8c77a3fc029b6a07f5feb2d0c8be47fcca0e5074
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update font and homepage
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+and update homepage
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158344
-base-commit: 379d9afd49eb0c42b520d5bea3692c85ea9b5137
+ pkgs/data/fonts/ipaexfont/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/fonts/ipaexfont/default.nix b/pkgs/data/fonts/ipaexfont/default.nix
+index cafd3c16fd4d..5223bc499d5c 100644
+--- a/pkgs/data/fonts/ipaexfont/default.nix
++++ b/pkgs/data/fonts/ipaexfont/default.nix
+@@ -1,16 +1,16 @@
+ { lib, fetchzip }:
+ 
+ fetchzip {
+-  name = "ipaexfont-003.01";
++  name = "ipaexfont-004.01";
+ 
+-  url = "https://web.archive.org/web/20160616003021/http://dl.ipafont.ipa.go.jp/IPAexfont/IPAexfont00301.zip";
++  url = "https://moji.or.jp/wp-content/ipafont/IPAexfont/IPAexfont00401.zip";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts
+     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "02a6sj990cnig5lq0m54nmbmfkr3s57jpxl9fiyzrjmigvd1qmhj";
++  sha256 = "0wp369kri33kb1mmiq4lpl9i4xnacw9fj63ycmkmlkq64s8qnjnx";
+ 
+   meta = with lib; {
+     description = "Japanese font package with Mincho and Gothic fonts";
+@@ -21,7 +21,7 @@ fetchzip {
+ 
+       This is the successor to the IPA fonts.
+     '';
+-    homepage = "http://ipafont.ipa.go.jp/";
++    homepage = "https://moji.or.jp/ipafont/";
+     license = licenses.ipa;
+     maintainers = with maintainers; [ gebner ];
+   };
