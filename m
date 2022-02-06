@@ -1,15 +1,27 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ungoogled-chromium: inherit upstream's build flags
-Date: Sun, 06 Feb 2022 13:36:24 +0000
-Message-ID: <158270.c1030834027@nixpkgs.nixlore.dev>
-In-Reply-To: <158270@nixpkgs.nixlore.dev>
-References: <158270@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 13:38:44 +0000
+Message-ID: <158270.rc800181425@nixpkgs.nixlore.dev>
+In-Reply-To: <158270.patch.1122130c6f5b@nixpkgs.nixlore.dev>
+References: <158270@nixpkgs.nixlore.dev> <158270.patch.1122130c6f5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158270#issuecomment-1030834027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158270#discussion_r800181425
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuelgrf is `enable_nacl_nonsfi` the only problem (I haven't checked it yet)? If so it would be good if you (or I) could open a dedicated PR with just that change to quickly fix the build (that should happen ASAP if we don't revert the update). This PR proposes a more involved changes that'll likely require more time to get right.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -287,25 +287,9 @@ let
+> [...]
+> -      google_default_client_secret = "";
+> -      safe_browsing_mode = 0;
+> -      use_official_google_api_keys = false;
+> -      use_unofficial_version_number = false;
+> -    } // (extraAttrs.gnFlags or {}));
+> +    })
+> +    + " " + optionalString ungoogled (readFile "${ungoogler}/flags.gn")
+> +    + " " + mkGnFlags (extraAttrs.gnFlags or {});
+
+Just a quick heads-up: Using strings looks like a bad idea. This was an attribute set and it should remain one (e.g., important for overriding).
