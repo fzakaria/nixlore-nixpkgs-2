@@ -1,21 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tmp: Fix format of /tmp mount options
-Date: Sun, 06 Feb 2022 15:42:09 +0000
-Message-ID: <157512.r874053890@nixpkgs.nixlore.dev>
-In-Reply-To: <157512@nixpkgs.nixlore.dev>
-References: <157512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] smarty3: 3.1.39 -> 3.1.44
+Date: Sun, 06 Feb 2022 15:53:50 +0000
+Message-ID: <157461.merged.1644162830@nixpkgs.nixlore.dev>
+In-Reply-To: <157461@nixpkgs.nixlore.dev>
+References: <157461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157512#pullrequestreview-874053890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157461
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Though I wonder if we should better address this (also) on a more general level by flattening the list even if anyone (including user config) specifies a list in similar NixOS options.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into release-21.11 as 02084815434c840b914b281aa0c95f7fdae8a773.
