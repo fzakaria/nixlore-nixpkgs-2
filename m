@@ -1,44 +1,44 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "Max Hausch" <github@hausch.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mininet: Fix path to telnet
-Date: Sun, 06 Feb 2022 10:59:11 +0000
-Message-ID: <158341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mininet: Fix path to telnet and update to python3
+Date: Sun, 06 Feb 2022 10:59:12 +0000
+Message-ID: <158341.patch.7c2b52b8e490@nixpkgs.nixlore.dev>
+In-Reply-To: <158341@nixpkgs.nixlore.dev>
+References: <158341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158341/commits/7c2b52b8e49022b0f28f1bff7996b1341faff525
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is no `telnet` attribute in the all-packages.nix (anymore?).
-The `inetutils` package contains telnet.
-
-Python 2 is deprecated, therefore switching to python 3.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158341
-base-commit: d6bbb5be6b852c4f3fefaa219b70d9f04501019c
+ nixos/modules/programs/mininet.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/mininet.nix b/nixos/modules/programs/mininet.nix
+index 6e90e7669ac6..cfc91a703655 100644
+--- a/nixos/modules/programs/mininet.nix
++++ b/nixos/modules/programs/mininet.nix
+@@ -11,10 +11,10 @@ let
+     iperf ethtool iproute2 socat
+   ];
+ 
+-  pyEnv = pkgs.python.withPackages(ps: [ ps.mininet-python ]);
++  pyEnv = pkgs.python3.withPackages(ps: [ ps.mininet-python ]);
+ 
+   mnexecWrapped = pkgs.runCommand "mnexec-wrapper"
+-    { buildInputs = [ pkgs.makeWrapper pkgs.pythonPackages.wrapPython ]; }
++    { buildInputs = [ pkgs.makeWrapper pkgs.python3Packages.wrapPython ]; }
+     ''
+       makeWrapper ${pkgs.mininet}/bin/mnexec \
+         $out/bin/mnexec \
+@@ -24,7 +24,7 @@ let
+ 
+       # mn errors out without a telnet binary
+       # pkgs.telnet brings an undesired ifconfig into PATH see #43105
+-      ln -s ${pkgs.telnet}/bin/telnet $out/bin/telnet
++      ln -s ${pkgs.inetutils}/bin/telnet $out/bin/telnet
+     '';
+ in
+ {
