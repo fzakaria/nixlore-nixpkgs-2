@@ -1,23 +1,36 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsMacport: fix aarch64-darwin
-Date: Sun, 06 Feb 2022 19:14:32 +0000
-Message-ID: <147603.rc800221553@nixpkgs.nixlore.dev>
-In-Reply-To: <147603.rc759616569@nixpkgs.nixlore.dev>
-References: <147603@nixpkgs.nixlore.dev> <147603.rc759616569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpd, game-music-emu: fix aarch64-darwin build
+Date: Sun, 06 Feb 2022 19:29:13 +0000
+Message-ID: <147646.c1030898044@nixpkgs.nixlore.dev>
+In-Reply-To: <147646@nixpkgs.nixlore.dev>
+References: <147646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147603#discussion_r800221553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147646#issuecomment-1030898044
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
-> @@ -33,17 +33,19 @@ stdenv.mkDerivation rec {
->    buildInputs = [ ncurses libxml2 gnutls texinfo gettext jansson
->      AppKit Carbon Cocoa IOKit OSAKit Quartz QuartzCore WebKit
->      ImageCaptureCore GSS ImageIO   # may be optional
-> -  ];
-> +  ] ++ lib.optionals stdenv.isAarch64 [ UniformTypeIdentifiers sigtool ];
+Result of `nixpkgs-review pr 147646` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@Kloenk please move this into nativeBuildInputs.
+  3 packages marked as broken and skipped:
+
+- corrscope
+- olive-editor
+- python39Packages.tensorflow-datasets
+
+  1 package failed to build:
+
+- handbrake
+
+  8 packages built:
+
+- arcan.ffmpeg
+- game-music-emu
+- manim
+- mpd
+- mpd-small
+- python310Packages.pydub
+- python39Packages.pydub
+- restream
