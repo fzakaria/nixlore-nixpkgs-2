@@ -1,15 +1,15 @@
-From: "NelsonJeppesen" <NelsonJeppesen@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty-themes: init at unstable-2022-01-01
-Date: Sat, 05 Feb 2022 17:12:20 +0000
-Message-ID: <153505.c1030662075@nixpkgs.nixlore.dev>
-In-Reply-To: <153505@nixpkgs.nixlore.dev>
-References: <153505@nixpkgs.nixlore.dev>
+Subject: Re: Discord fails to launch under firejail
+Date: Sun, 06 Feb 2022 06:35:36 +0000
+Message-ID: <153430.c1030762035@nixpkgs.nixlore.dev>
+In-Reply-To: <153430@nixpkgs.nixlore.dev>
+References: <153430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153505#issuecomment-1030662075
-X-GitHub-Login: NelsonJeppesen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153430#issuecomment-1030762035
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped version to last commit on the 3rd; added theme manifest
+Update: This has been fixed in firejail (https://github.com/netblue30/firejail/issues/4887) and will appear in 0.9.68, which appears to be imminent.
