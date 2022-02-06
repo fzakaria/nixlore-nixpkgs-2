@@ -1,44 +1,61 @@
-From: "afreakk" <afreakk@users.noreply.github.com>
+From: "afreakk" <laderud@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex: remove unused option `managePlugins`
-Date: Sun, 06 Feb 2022 18:12:37 +0000
-Message-ID: <158384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex: remove unused option `managePlugins`
+Date: Sun, 06 Feb 2022 18:12:38 +0000
+Message-ID: <158384.patch.ff85de6ce806@nixpkgs.nixlore.dev>
+In-Reply-To: <158384@nixpkgs.nixlore.dev>
+References: <158384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158384/commits/ff85de6ce806a4ef6cb163d7944b51ca84ad434b
 X-GitHub-Login: afreakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `managePlugins` option is a bit confusing, because it doesn't actually do anything.
-I can see in this commit: https://github.com/NixOS/nixpkgs/commit/9f7f367bf5c15ad55d771b71fc4402fca764300c#diff-dbae6e9dc90b3596ee08799ca3a9170165c3ad88aec72385ba0ad91b56507e4e
-The usage of the option was removed, but the option itself was not removed.
-Having `extraPlugins` option empty accomplishes the same thing as `managePlugins=false;` did previously.
-
-###### Things done
-Removed option `services.plex.managePlugins` and added appropriate `mkRemovedOptionModule`.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158384
-base-commit: 768dd747386a71a1594eda29ae2e837725a2f5be
+ nixos/modules/services/misc/plex.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
+index 2ae4e80d5c3f..7000d45975fc 100644
+--- a/nixos/modules/services/misc/plex.nix
++++ b/nixos/modules/services/misc/plex.nix
+@@ -6,6 +6,10 @@ let
+   cfg = config.services.plex;
+ in
+ {
++  imports = [
++    (mkRemovedOptionModule [ "services" "plex" "managePlugins" ] "Please omit or define the option: `services.plex.extraPlugins' instead.")
++  ];
++
+   options = {
+     services.plex = {
+       enable = mkEnableOption "Plex Media Server";
+@@ -42,16 +46,6 @@ in
+         '';
+       };
+ 
+-      managePlugins = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          If set to true, this option will cause all of the symlinks in Plex's
+-          plugin directory to be removed and symlinks for paths specified in
+-          <option>extraPlugins</option> to be added.
+-        '';
+-      };
+-
+       extraPlugins = mkOption {
+         type = types.listOf types.path;
+         default = [];
+@@ -59,9 +53,7 @@ in
+           A list of paths to extra plugin bundles to install in Plex's plugin
+           directory. Every time the systemd unit for Plex starts up, all of the
+           symlinks in Plex's plugin directory will be cleared and this module
+-          will symlink all of the paths specified here to that directory. If
+-          this behavior is undesired, set <option>managePlugins</option> to
+-          false.
++          will symlink all of the paths specified here to that directory.
+         '';
+       };
+ 
