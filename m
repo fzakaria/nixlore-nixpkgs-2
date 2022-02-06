@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.43 -> 0.3.45
-Date: Fri, 04 Feb 2022 15:38:05 +0000
-Message-ID: <157039.merged.1643989085@nixpkgs.nixlore.dev>
-In-Reply-To: <157039@nixpkgs.nixlore.dev>
-References: <157039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n2n: 2.8 -> 3.0
+Date: Sun, 06 Feb 2022 18:03:07 +0000
+Message-ID: <157027.merged.1644170587@nixpkgs.nixlore.dev>
+In-Reply-To: <157027@nixpkgs.nixlore.dev>
+References: <157027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157039
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157027
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 993bc8bd772e9182d4a8644e78308eb4ece4cd74.
+Merged into master as 74d110ff2530cd9e955dc9d75409d52b7052fdd2.
