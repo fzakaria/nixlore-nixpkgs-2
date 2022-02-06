@@ -1,15 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firejail: 0.9.66 -> 0.9.68
-Date: Sun, 06 Feb 2022 15:00:33 +0000
-Message-ID: <158360.c1030849458@nixpkgs.nixlore.dev>
-In-Reply-To: <158360@nixpkgs.nixlore.dev>
-References: <158360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: inherit upstream's build flags
+Date: Sun, 06 Feb 2022 15:04:26 +0000
+Message-ID: <158270.rc800192157@nixpkgs.nixlore.dev>
+In-Reply-To: <158270.rc800181425@nixpkgs.nixlore.dev>
+References: <158270@nixpkgs.nixlore.dev> <158270.rc800181425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158360#issuecomment-1030849458
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158270#discussion_r800192157
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #158362 for `release-21.11`.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -287,25 +287,9 @@ let
+> [...]
+> -      google_default_client_secret = "";
+> -      safe_browsing_mode = 0;
+> -      use_official_google_api_keys = false;
+> -      use_unofficial_version_number = false;
+> -    } // (extraAttrs.gnFlags or {}));
+> +    })
+> +    + " " + optionalString ungoogled (readFile "${ungoogler}/flags.gn")
+> +    + " " + mkGnFlags (extraAttrs.gnFlags or {});
+
+I see, in that case I think we can just use importTOML to get our attributes, since the syntax is mostly (completely?) the same. From my quick testing it can correctly read both strings and lists from GN files:
+```nix
+nix-repl> :p fromTOML ''                
+            a = [ "foo" ]   
+            b = "bar"
+          ''
+{ a = [ "foo" ]; b = "bar"; }
+```
+#
+It can read `flags.gn` correctly:
+Output of `lib.importTOML <path to ungoogled-chromium>/flags.gn`:
+```nix
+{ build_with_tflite_lib = false; chrome_pgo_phase = 0; clang_use_chrome_plugins = false; disable_fieldtrial_testing_config = true; enable_hangout_services_extension = false; enable_js_type_check = false; enable_mdns = false; enable_mse_mpeg2ts_stream_parser = true; enable_nacl = false; enable_one_click_signin = false; enable_reading_list = false; enable_remoting = false; enable_reporting = false; enable_service_discovery = false; enable_widevine = true; exclude_unwind_tables = true; google_api_key = ""; google_default_client_id = ""; google_default_client_secret = ""; safe_browsing_mode = 0; treat_warnings_as_errors = false; use_official_google_api_keys = false; use_unofficial_version_number = false; }
+```
