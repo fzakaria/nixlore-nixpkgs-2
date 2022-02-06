@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-server: 8.0.7 -> 8.0.8
-Date: Sun, 06 Feb 2022 18:08:10 +0000
-Message-ID: <155927.c1030884247@nixpkgs.nixlore.dev>
-In-Reply-To: <155927@nixpkgs.nixlore.dev>
-References: <155927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xknx: 0.19.1 -> 0.19.2
+Date: Sun, 06 Feb 2022 20:55:49 +0000
+Message-ID: <155950.merged.1644180949@nixpkgs.nixlore.dev>
+In-Reply-To: <155950@nixpkgs.nixlore.dev>
+References: <155950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155927#issuecomment-1030884247
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155950
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #158383 for `release-21.11`.
+Merged into master as 5e4ac423de2a69c04e3fe16551dea4c3d6bb4343.
