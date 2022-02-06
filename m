@@ -1,30 +1,31 @@
 From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/45] duti: update homepage
-Date: Sun, 06 Feb 2022 14:02:47 +0000
-Message-ID: <158358.patch.e4779a33aa71@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/45] dvgrab: update homepage
+Date: Sun, 06 Feb 2022 14:02:48 +0000
+Message-ID: <158358.patch.047ecd37d314@nixpkgs.nixlore.dev>
 In-Reply-To: <158358@nixpkgs.nixlore.dev>
 References: <158358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/e4779a33aa71c8baed9a731495d4059ab8bf195f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158358/commits/047ecd37d3149e3d1475c6aeb889997cc364ba51
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/duti/default.nix | 2 +-
+ pkgs/tools/video/dvgrab/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/duti/default.nix b/pkgs/os-specific/darwin/duti/default.nix
-index 9daed151ce48..db0b1e1dcbae 100644
---- a/pkgs/os-specific/darwin/duti/default.nix
-+++ b/pkgs/os-specific/darwin/duti/default.nix
-@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [matthewbauer];
-     platforms = platforms.darwin;
-     license = licenses.publicDomain;
--    homepage = "http://duti.org/";
-+    homepage = "https://github.com/moretension/duti/";
-   };
- }
+diff --git a/pkgs/tools/video/dvgrab/default.nix b/pkgs/tools/video/dvgrab/default.nix
+index 9f4b8832f390..c5bb05853bf9 100644
+--- a/pkgs/tools/video/dvgrab/default.nix
++++ b/pkgs/tools/video/dvgrab/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation {
+       AVI type 2, Quicktime DV, a series of JPEG stills or MPEG2-TS.
+     '';
+ 
+-    homepage = "http://kinodv.org/";
++    homepage = "https://github.com/ddennedy/dvgrab"; # Formerly http://www.kinodv.org/
+ 
+     license = licenses.gpl2Plus;
+     platforms = platforms.gnu ++ platforms.linux;
