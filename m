@@ -1,27 +1,15 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] instaloader: init at 4.8.4
-Date: Sun, 06 Feb 2022 19:51:00 +0000
-Message-ID: <158127.rc800225340@nixpkgs.nixlore.dev>
-In-Reply-To: <158127.rc800200996@nixpkgs.nixlore.dev>
-References: <158127@nixpkgs.nixlore.dev> <158127.rc800200996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfUnstable: rename name to pname&version
+Date: Sun, 06 Feb 2022 19:51:04 +0000
+Message-ID: <158364.closed.1644177064@nixpkgs.nixlore.dev>
+In-Reply-To: <158364@nixpkgs.nixlore.dev>
+References: <158364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158127#discussion_r800225340
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158364
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/instaloader/default.nix b/pkgs/tools/misc/instaloader/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.6";
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  # No tests implemented
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "requests" ];
-
-Yes, sure. Thanks!
+Closed without merging.
