@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btcpayserver: 1.3.7 -> 1.4.3
-Date: Sun, 06 Feb 2022 14:55:13 +0000
-Message-ID: <157707.merged.1644159313@nixpkgs.nixlore.dev>
-In-Reply-To: <157707@nixpkgs.nixlore.dev>
-References: <157707@nixpkgs.nixlore.dev>
+Subject: Re: Wayland packages pkgconfig file in both -bin and -dev
+Date: Sun, 06 Feb 2022 15:05:26 +0000
+Message-ID: <157926.c1030850412@nixpkgs.nixlore.dev>
+In-Reply-To: <157926@nixpkgs.nixlore.dev>
+References: <157926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157707
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157926#issuecomment-1030850412
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c7e272d91945d39553fc05b68a9cc2e3c2a20f.
+> Should be easy to reproduce but a minimal example snippet would always be useful - if only to save some time... :)
+
+How minimal do you want to be minimal. I'm using cargo-nix-integration so it's 5 lines of flakes.nix code but it is not minimal in terms of actual code (large dependency).
