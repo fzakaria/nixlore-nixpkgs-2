@@ -1,33 +1,38 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] FFmpeg 5.0 build fixes
-Date: Sun, 06 Feb 2022 23:48:01 +0000
-Message-ID: <158226.c1030943086@nixpkgs.nixlore.dev>
-In-Reply-To: <158226@nixpkgs.nixlore.dev>
-References: <158226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: init module
+Date: Sun, 06 Feb 2022 23:49:23 +0000
+Message-ID: <158321.rc800250976@nixpkgs.nixlore.dev>
+In-Reply-To: <158321.rc800223019@nixpkgs.nixlore.dev>
+References: <158321@nixpkgs.nixlore.dev> <158321.rc800223019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158226#issuecomment-1030943086
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158321#discussion_r800250976
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 158226` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> 3 packages failed to build:
-> 
->     * gopro
-> 
->     * mplayer
+> diff --git a/nixos/modules/services/desktops/pipewire/easyeffects.nix b/nixos/modules/services/desktops/pipewire/easyeffects.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      {
+> +        assertion = config.services.pipewire.enable && !config.hardware.pulseaudio.enable;
+> +        message = "Easyeffects requires Pipewire to be enabled and is not compatible with PulseAudio.";
+> +      }
+> +    ];
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +    systemd.packages = [ cfg.package ];
 
-An error of x265:
-```
-[100%] Linking CXX executable x265
-[100%] Built target cli
-running tests
-/nix/store/0qlq4s175mzlx9g0aqcdk95j92g1z7mf-stdenv-darwin/setup: line 1363: ./test/TestBench: No such file or directory
-builder for '/nix/store/sgf9mmgk6c8b063182b6833k6g30is7x-x265-3.5.drv' failed with exit code 127
-copying path '/nix/store/87xybaaksc3x34s0jy63qqlj8pa3lyb0-libpng-apng-1.6.37-dev' from 'https://cache.nixos.org'...
-cannot build derivation '/nix/store/d6iwl2b54l4agfggkvmad59jw1r8wrgh-ffmpeg-5.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/b8s0lzds41629xdqxg7z42zj5585a4fk-mplayer-unstable-2022-02-03.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/b8s0lzds41629xdqxg7z42zj5585a4fk-mplayer-unstable-2022-02-03.drv' failed
+D-Bus services would not be picked up by `services.dbus.packages`. And they are already picked  by `environment.systemPackages`. As I understand it, the point of this module is to have EasyEffects autostart, which can be easily achieved by enabling autostart in settings, which will create the following file in `~/.config/autostart/easyeffects-service.desktop`:
+
+```ini
+[Desktop Entry]
+Name=EasyEffects
+Comment=EasyEffects Service
+Exec=easyeffects --gapplication-service
+Icon=easyeffects
+StartupNotify=false
+Terminal=false
+Type=Application
 ```
