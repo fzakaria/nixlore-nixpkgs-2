@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Sun, 06 Feb 2022 21:04:19 +0000
-Message-ID: <136166.rc800232945@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 21:35:11 +0000
+Message-ID: <136166.rc800236160@nixpkgs.nixlore.dev>
 In-Reply-To: <136166.rc791245689@nixpkgs.nixlore.dev>
 References: <136166@nixpkgs.nixlore.dev> <136166.rc791245689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800232945
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800236160
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SDL2 = customSDL2;
 > +      };
 
-Losing ffplay wouldn't be acceptable IMO.
-
-Luckily, if SDL doesn't need pipewire, we don't need to worry about this.
+You mean if pipewire doesn't need SDL?
