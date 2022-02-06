@@ -1,21 +1,19 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
-Date: Sun, 06 Feb 2022 16:37:54 +0000
-Message-ID: <157959.c1030868300@nixpkgs.nixlore.dev>
+Date: Sun, 06 Feb 2022 16:38:49 +0000
+Message-ID: <157959.c1030868469@nixpkgs.nixlore.dev>
 In-Reply-To: <157959@nixpkgs.nixlore.dev>
 References: <157959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1030868300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1030868469
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't nixpkgs unstable the place where we should be able to deprecate/remove things?
->
-> People who prefer to have some grace period can always stick to the stable channels, and read release notes before upgrading to a new release.
+> I think it's fairly safe to say that software still dependent on python2 in 2022 has been abandoned.
 
-Announcements prior to removal should be made, in a way that gives **unstable users** time to act. The lack of procedure for correctly handling deprecation is the root cause of the issue. This is not like moving an attribute somewhere else, this is removing a **still working** package, which users may depend on.
+Without a warning, the maintainer of the package was unable to know they had to look at the packaging of their packages for reliance on python2. If there had been a warning/grace period for a full release, maintainers could have taken a look, and in this particular instance, fix the packaging.
 
-It isn't fair to say that in unstable everything goes. Or else we might as well randomize attribute names every few weeks to keep users on their toes.
+Dropping python2 and python2 *actually dependent* software, I don't have an issue with. What I have an issue with is the method used.
