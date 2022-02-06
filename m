@@ -1,22 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picom: 8.2 -> 9, picom-next: unstable-2021-11-19 -> unstable-2022-02-05
-Date: Sun, 06 Feb 2022 19:32:11 +0000
-Message-ID: <158386.c1030898511@nixpkgs.nixlore.dev>
-In-Reply-To: <158386@nixpkgs.nixlore.dev>
-References: <158386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: init module
+Date: Sun, 06 Feb 2022 19:32:54 +0000
+Message-ID: <158321.rc800223429@nixpkgs.nixlore.dev>
+In-Reply-To: <158321.patch.4e6d5b46b270@nixpkgs.nixlore.dev>
+References: <158321@nixpkgs.nixlore.dev> <158321.patch.4e6d5b46b270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158386#issuecomment-1030898511
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158321#discussion_r800223429
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So initially I had issues with it crashing with `Failed to get GLX context`
+> diff --git a/nixos/modules/services/desktops/pipewire/easyeffects.nix b/nixos/modules/services/desktops/pipewire/easyeffects.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        message = "Easyeffects requires Pipewire to be enabled and is not compatible with PulseAudio.";
+> +      }
+> +    ];
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +    systemd.packages = [ cfg.package ];
+> +
+> +    systemd.user.services.easyeffects = {
 
-Rolling back to v8.2 also didn't work too well. Restarting on v9 fresh worked fine though
-
-I've also been doing a lot of meddling with my nvidia prime settings this weekend so I'd appreciate some other testers trying it out :)
-
-
-not tried picom-next
+I am not convinced this belongs to Nixpkgs. A module named after a program IMO implies some degree of officiality and even being the recommended way to install the software, but this service has nothing to do with upstream Pipewire.
