@@ -1,15 +1,45 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] Merge master into haskell-updates
-Date: Sun, 06 Feb 2022 22:57:40 +0000
-Message-ID: <158410.patch.3755a52ac8b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] haskell-language-server: fix reference logic
+Date: Sun, 06 Feb 2022 22:57:41 +0000
+Message-ID: <158410.patch.a386d540d8db@nixpkgs.nixlore.dev>
 In-Reply-To: <158410@nixpkgs.nixlore.dev>
 References: <158410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158410/commits/3755a52ac8b2c5c69e67d495a0f4c5b88945a7f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158410/commits/a386d540d8db6fd4a611279f1d440ebaee4f3510
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3755a52ac8b2c5c69e67d495a0f4c5b88945a7f6 is a merge and has no patch of its own.]
+If we are linking dynamically, it's practically no use removing
+references, as we depend on GHC either way via linking.
+
+I've also elected to keep the references to the data outputs in all
+cases — they are a bit arcane (there's no easy way to tell they
+definitely are not necessary) and don't contribute too much to the
+overall closure size.
+---
+ .../tools/haskell/haskell-language-server/withWrapper.nix   | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+index 511412ef155c..8c8f016510f2 100644
+--- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
++++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+@@ -21,14 +21,10 @@ let
+     lib.pipe hsPkgs.haskell-language-server ([
+       (haskell.lib.compose.overrideCabal (old: {
+         enableSharedExecutables = dynamic;
+-        postInstall = ''
++        ${if !dynamic then "postInstall" else null} = ''
+           ${old.postInstall or ""}
+ 
+           remove-references-to -t ${hsPkgs.ghc} $out/bin/haskell-language-server
+-          remove-references-to -t ${hsPkgs.shake.data} $out/bin/haskell-language-server
+-          remove-references-to -t ${hsPkgs.js-jquery.data} $out/bin/haskell-language-server
+-          remove-references-to -t ${hsPkgs.js-dgtable.data} $out/bin/haskell-language-server
+-          remove-references-to -t ${hsPkgs.js-flot.data} $out/bin/haskell-language-server
+         '';
+       }))
+       ((if dynamic then enableCabalFlag else disableCabalFlag) "dynamic")
