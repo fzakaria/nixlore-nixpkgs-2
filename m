@@ -1,29 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] instaloader: init at 4.8.4
-Date: Sun, 06 Feb 2022 16:13:07 +0000
-Message-ID: <158127.rc800200996@nixpkgs.nixlore.dev>
-In-Reply-To: <158127.patch.5677f501d798@nixpkgs.nixlore.dev>
-References: <158127@nixpkgs.nixlore.dev> <158127.patch.5677f501d798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptopp: add an option to build with OpenMP
+Date: Sun, 06 Feb 2022 16:14:06 +0000
+Message-ID: <158367.c1030864181@nixpkgs.nixlore.dev>
+In-Reply-To: <158367@nixpkgs.nixlore.dev>
+References: <158367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158127#discussion_r800200996
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158367#issuecomment-1030864181
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/instaloader/default.nix b/pkgs/tools/misc/instaloader/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.6";
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  # No tests implemented
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "requests" ];
+I tried building on Linux with GCC and CLang, with and without OpenMP.
 
-```suggestion
-  pythonImportsCheck = [ "instaloader" ];
+---
+
+Quick nipkgs-review with default build:
+
+```session
+1 package marked as broken and skipped:
+amuleDaemon
+
+6 packages built:
+amule amuleGui cryptopp megacmd megasync rockbox_utility
 ```
