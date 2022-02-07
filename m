@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clasp-common-lisp: disable cmake hook to restore waf build system
-Date: Mon, 07 Feb 2022 07:40:14 +0000
-Message-ID: <146845.closed.1644219614@nixpkgs.nixlore.dev>
-In-Reply-To: <146845@nixpkgs.nixlore.dev>
-References: <146845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2_xen: pull upstream fix for binutils-2.36
+Date: Mon, 07 Feb 2022 07:45:52 +0000
+Message-ID: <146927.c1031163119@nixpkgs.nixlore.dev>
+In-Reply-To: <146927@nixpkgs.nixlore.dev>
+References: <146927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146845
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146927#issuecomment-1031163119
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/715
