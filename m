@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] k3s: v1.22.3+k3s1 -> 1.23.3+k3s1
-Date: Mon, 07 Feb 2022 07:47:25 +0000
-Message-ID: <158089.rc800384496@nixpkgs.nixlore.dev>
-In-Reply-To: <158089.patch.02f8cd56dcd9@nixpkgs.nixlore.dev>
-References: <158089@nixpkgs.nixlore.dev> <158089.patch.02f8cd56dcd9@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 07:49:55 +0000
+Message-ID: <158089.rc800385915@nixpkgs.nixlore.dev>
+In-Reply-To: <158089.rc800384496@nixpkgs.nixlore.dev>
+References: <158089@nixpkgs.nixlore.dev> <158089.rc800384496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r800384496
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r800385915
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # create a workdir since we need to modify $src, but $src is RO
 
-Not sure why this is needed, the source in build dir can be written to?
+Yup, you're right, thanks! I was running into errors that I thought implied otherwise before, but I think I was just doing something else dumb.
+
+Updated to remove the workdir stuff.
