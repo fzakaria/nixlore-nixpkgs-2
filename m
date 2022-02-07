@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.36.0 -> 0.37.5
-Date: Mon, 07 Feb 2022 14:31:39 +0000
-Message-ID: <158440.c1031531685@nixpkgs.nixlore.dev>
-In-Reply-To: <158440@nixpkgs.nixlore.dev>
-References: <158440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add exe attribute to packages
+Date: Mon, 07 Feb 2022 14:39:43 +0000
+Message-ID: <158461.c1031539485@nixpkgs.nixlore.dev>
+In-Reply-To: <158461@nixpkgs.nixlore.dev>
+References: <158461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158440#issuecomment-1031531685
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158461#issuecomment-1031539485
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- syft
+It seems better to me to have a *function* that returns the main program for a package, rather than pollute the attribute namespace of every package with a magic attribute. I.e. I'd prefer `getMainProgram pkgs.hello` to `pkgs.hello.exe`.
