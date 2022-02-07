@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Mon, 07 Feb 2022 08:37:31 +0000
-Message-ID: <136166.rc800417284@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 08:45:32 +0000
+Message-ID: <136166.rc800423955@nixpkgs.nixlore.dev>
 In-Reply-To: <136166.rc791245689@nixpkgs.nixlore.dev>
 References: <136166@nixpkgs.nixlore.dev> <136166.rc791245689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800417284
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800423955
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SDL2 = customSDL2;
 > +      };
 
-Why though? Can't we just pass regular SDL to ffmpeg once that no longer depends on pipewire?
+ffmpeg requires SDL2 for ffplay, SDL2 requires pipewire for audio output, pipewire requires ffmpeg for libavcodec plugin
