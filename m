@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome-dev (88.0.4300.0): ozone/wayland does not work
-Date: Wed, 19 Jan 2022 19:50:11 +0000
-Message-ID: <103049.closed.1642621811@nixpkgs.nixlore.dev>
-In-Reply-To: <103049@nixpkgs.nixlore.dev>
-References: <103049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
+Date: Mon, 07 Feb 2022 04:41:18 +0000
+Message-ID: <102613.c1031068519@nixpkgs.nixlore.dev>
+In-Reply-To: <102613@nixpkgs.nixlore.dev>
+References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103049
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-1031068519
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What's still left to do here?
