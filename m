@@ -1,30 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: add jonringer for all backport PRs
-Date: Mon, 07 Feb 2022 10:37:45 +0000
-Message-ID: <158267.rc800521438@nixpkgs.nixlore.dev>
-In-Reply-To: <158267.patch.7a771785d60c@nixpkgs.nixlore.dev>
-References: <158267@nixpkgs.nixlore.dev> <158267.patch.7a771785d60c@nixpkgs.nixlore.dev>
+Subject: Re: v8 fails to build on darwin
+Date: Mon, 07 Feb 2022 10:38:16 +0000
+Message-ID: <158076.c1031319784@nixpkgs.nixlore.dev>
+In-Reply-To: <158076@nixpkgs.nixlore.dev>
+References: <158076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158267#discussion_r800521438
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076#issuecomment-1031319784
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -7,6 +7,9 @@
->  # For documentation on this file, see https://help.github.com/articles/about-codeowners/
->  # Mentioned users will get code review requests.
->  
-> +# Release managers, release branch only
-> +/ @jonringer
+Slow progress forwards, with the following changes:
+- "v8_enable_system_instrumentation=false"
+- clang base being a merge of stdenv.cc and llvm
+the compilation goes further, but fails with:
+```
+clang++: error: invalid linker name in argument '-fuse-ld=lld'
+```
+at the `LINK default/bytecode_builtins_list_generator` step.
 
-From the [example in the docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#example-of-a-codeowners-file) seems this should be `*` instead of `/`.
+It looks like lld is not available on macos. There's this similar envoy issue: https://github.com/envoyproxy/envoy/issues/16482#issuecomment-962372629
+Unfortunately v8 doesn't expose `use_lld` as a variable. (well... it may be just ignoring it - it exists in the build files) There seems to be a `use_gold` which I tried setting to true, but it still requested lld anyway.
 
-> Ensure that all backport PRs are getting merged.
-
-Last match takes precedence so you still won't get a notification if a PR only touches something that is listed below this.
-
-Could add yourself here to be cc'ed for auto backports:
-https://github.com/NixOS/nixpkgs/blob/1c239a1c4f4ed444444576827e857b0582cb970d/.github/workflows/backport.yml#L25-L29
+Adding the `lld` package into the mix does not solve the problem - `clang++` still can't use it.
