@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: Add attrsets.mainProgram
-Date: Mon, 07 Feb 2022 10:43:00 +0000
-Message-ID: <138418.c1031323731@nixpkgs.nixlore.dev>
-In-Reply-To: <138418@nixpkgs.nixlore.dev>
-References: <138418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orjail: init at 1.1
+Date: Mon, 07 Feb 2022 23:22:34 +0000
+Message-ID: <138293.c1032038401@nixpkgs.nixlore.dev>
+In-Reply-To: <138293@nixpkgs.nixlore.dev>
+References: <138293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138418#issuecomment-1031323731
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138293#issuecomment-1032038401
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think it's the best way to do it, but here you go.
-
-This is: https://github.com/NixOS/nixpkgs/pull/158461
+it looks like you have a merge conflict, otherwise it looks good to me.
