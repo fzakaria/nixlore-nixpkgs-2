@@ -1,37 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-setuptools: 57.4.8 -> 57.4.9
-Date: Mon, 07 Feb 2022 07:16:59 +0000
-Message-ID: <158444.patch.3ca052a4ec0b@nixpkgs.nixlore.dev>
-In-Reply-To: <158444@nixpkgs.nixlore.dev>
-References: <158444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: v1.22.3+k3s1 -> 1.23.3+k3s1
+Date: Mon, 07 Feb 2022 07:18:12 +0000
+Message-ID: <158089.rc800368983@nixpkgs.nixlore.dev>
+In-Reply-To: <158089.rc799264815@nixpkgs.nixlore.dev>
+References: <158089@nixpkgs.nixlore.dev> <158089.rc799264815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158444/commits/3ca052a4ec0b337226dcd7cbf68750447a729cc7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r800368983
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+> @@ -260,27 +220,79 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  unpackPhase = "true";
+> +  # Override the module build phase specifically to skip 'runHook preBuild'
+> +  # Why? Because in the 'preBuild' phase for the package, we run 'go generate'.
+> +  # The 'go generate' code runs 'go run ./pkg/...' stuff.
+> +  # That go generate code thus depends on having a module directory to go run
+> +  # stuff... so we can't run the go generate before the module vendoring step.
+> +  # But the go-module part of buildGoModule does just that, it runs our
 
-diff --git a/pkgs/development/python-modules/types-setuptools/default.nix b/pkgs/development/python-modules/types-setuptools/default.nix
-index 7e602b2d3c16..24ee2ce5b294 100644
---- a/pkgs/development/python-modules/types-setuptools/default.nix
-+++ b/pkgs/development/python-modules/types-setuptools/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-setuptools";
--  version = "57.4.8";
-+  version = "57.4.9";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1VRfKrPa0k9cscAbp0way3QHqzGyYY1CMVj8hAhRYPE=";
-+    sha256 = "sha256-U273R0T44eS+T8cZiH+IbnTkzzx5K0oGmEMgvk30ULU=";
-   };
- 
-   # Module doesn't have tests
+I moved it all into a build phase, and I think it's a little better that way!
+
+I'm still stuck with `proxyVendor`, or else the `go generate` step is unable to correctly find build dependencies for its internal `go run`... but overall, that doesn't seem like a big deal.
