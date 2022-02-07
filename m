@@ -1,15 +1,25 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland packages pkgconfig file in both -bin and -dev
-Date: Mon, 07 Feb 2022 20:31:05 +0000
-Message-ID: <157926.c1031891922@nixpkgs.nixlore.dev>
-In-Reply-To: <157926@nixpkgs.nixlore.dev>
-References: <157926@nixpkgs.nixlore.dev>
+Subject: Re: Swaylock not getting through pam check, when installed through home-manager
+Date: Mon, 07 Feb 2022 20:37:59 +0000
+Message-ID: <158025.c1031897577@nixpkgs.nixlore.dev>
+In-Reply-To: <158025@nixpkgs.nixlore.dev>
+References: <158025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157926#issuecomment-1031891922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025#issuecomment-1031897577
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Unfortunately I currently lack time/priority to handle this properly based on that information. I assume it should at least be reproducible with [buildFHSUserEnv](https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments). But the difficult part is to fix it the right way. A good workaround/compromise could be to use an identical pkgconfig file in both outputs. I'm also confused why the output is prefixed with `error:` (normally that's just a warning). It could be specific to Flakes (I'm still not using it). But based on the lack of reports it shouldn't cause much trouble, I assume.
+> 1. How could one make a test for this, like the https://github.com/NixOS/nixpkgs/pull/158027 @primeos?
+
+Home Manager is separate from Nixpkgs / NixOS so I don't see that happening (technically/theoretically, it should be possible with enough effort).
+
+> 2. Should I close this issue and re-open it with Home-Manager?
+
+Yes, IMO it's an Home Manager issue then. Or at least it should be first further analyzed/debugged there (I'm not familiar with it so I cannot help with that anyway).
+
+> I have no idea where to go from here.
+
+Someone who's affected by this issue needs to figure out what's going wrong (and if Nixpkgs changes are required).
