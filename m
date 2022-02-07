@@ -1,20 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.5 -> 0.5.2
-Date: Mon, 07 Feb 2022 23:41:19 +0000
-Message-ID: <158519.c1032052570@nixpkgs.nixlore.dev>
-In-Reply-To: <158519@nixpkgs.nixlore.dev>
-References: <158519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.6.4 -> 3.7.0
+Date: Mon, 07 Feb 2022 23:42:44 +0000
+Message-ID: <158423.r875371255@nixpkgs.nixlore.dev>
+In-Reply-To: <158423@nixpkgs.nixlore.dev>
+References: <158423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158519#issuecomment-1032052570
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158423#pullrequestreview-875371255
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+`nixpkgs-review` reveals no new failures, nixos x86_64 & aarch64.
 
-- python310Packages.pywizlight
-- python39Packages.pywizlight
+`nixosTests.dovecot` `nixosTests.postfix` `nixosTests.postfix-raise-smtpd-tls-security-level` `nixosTests.rspamd.postfixIntegration` pass, x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
