@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "PAI5REECHO" <PAI5REECHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: backport device discovery fix
-Date: Mon, 07 Feb 2022 17:16:22 +0000
-Message-ID: <152227.merged.1644254182@nixpkgs.nixlore.dev>
-In-Reply-To: <152227@nixpkgs.nixlore.dev>
-References: <152227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
+Date: Mon, 07 Feb 2022 23:29:52 +0000
+Message-ID: <152113.c1032044054@nixpkgs.nixlore.dev>
+In-Reply-To: <152113@nixpkgs.nixlore.dev>
+References: <152113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152227
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1032044054
+X-GitHub-Login: PAI5REECHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as 528f5aba1548be1f9ed907149cfb4354571b237e.
+Derivation works well from what I can tell so far but it's missing a desktop application entry.
