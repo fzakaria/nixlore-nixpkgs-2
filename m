@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Mon, 07 Feb 2022 13:25:44 +0000
-Message-ID: <136166.c1031467473@nixpkgs.nixlore.dev>
-In-Reply-To: <136166@nixpkgs.nixlore.dev>
-References: <136166@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 14:51:46 +0000
+Message-ID: <136166.rc800733966@nixpkgs.nixlore.dev>
+In-Reply-To: <136166.rc791245689@nixpkgs.nixlore.dev>
+References: <136166@nixpkgs.nixlore.dev> <136166.rc791245689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#issuecomment-1031467473
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800733966
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build SDL2 pipewire ffmpeg
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13765,8 +13765,21 @@ with pkgs;
+> [...]
+> +      customSDL2 = SDL2.override {
+> +        pipewireSupport = false;
+> +      };
+> +    in callPackage ../development/libraries/pipewire {
+> +      SDL2 = customSDL2;
+> +      ffmpeg = ffmpeg.override {
+> +        SDL2 = customSDL2;
+> +      };
+
+Is it possible to disable/strip certain buildInputs from one output only (dev)?
