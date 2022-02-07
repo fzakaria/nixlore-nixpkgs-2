@@ -1,25 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.icmplib: 3.0.2 -> 3.0.3
-Date: Mon, 07 Feb 2022 06:36:46 +0000
-Message-ID: <158441.r874238458@nixpkgs.nixlore.dev>
-In-Reply-To: <158441@nixpkgs.nixlore.dev>
-References: <158441@nixpkgs.nixlore.dev>
+Subject: Re: v8 fails to build on darwin
+Date: Mon, 07 Feb 2022 06:44:56 +0000
+Message-ID: <158076.c1031127434@nixpkgs.nixlore.dev>
+In-Reply-To: <158076@nixpkgs.nixlore.dev>
+References: <158076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158441#pullrequestreview-874238458
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076#issuecomment-1031127434
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> * the next failure in that case becomes not being able to find `llvm-ar` which is expected in `clang_base_path="${stdenv.cc}"`
+> * if you change that to `${llvmPackages.bintools}` then the compiler can't be found
 
-LGTM
-
-Result of nixpkgs-review pr 158441 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant-component-tests.ping
-- python310Packages.icmplib
-- python39Packages.icmplib
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Can use something like
+```nix
+symlinkJoin {
+  paths = [ stdenv.cc llvmPackages.bintools ];
+}
+```
