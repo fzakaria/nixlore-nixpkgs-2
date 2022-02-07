@@ -1,41 +1,48 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bakelite: unstable-2021-10-19 -> unstable-2022-02-12
-Date: Mon, 07 Feb 2022 12:56:03 +0000
-Message-ID: <158471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bakelite: unstable-2021-10-19 -> unstable-2022-02-12
+Date: Mon, 07 Feb 2022 12:56:04 +0000
+Message-ID: <158471.patch.999a964d09fb@nixpkgs.nixlore.dev>
+In-Reply-To: <158471@nixpkgs.nixlore.dev>
+References: <158471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158471/commits/999a964d09fb888c7aac32fdd23900e33003c228
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Relevant development activity in upstream repository: https://github.com/richfelker/bakelite/commits/main
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] ~Tested, as applicable:~
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158471
-base-commit: 1c0b4be6828e50cc4b61aa6f92039840d004578e
+ pkgs/tools/backup/bakelite/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/bakelite/default.nix b/pkgs/tools/backup/bakelite/default.nix
+index 15ddd3e2ea63..2988ec31667e 100644
+--- a/pkgs/tools/backup/bakelite/default.nix
++++ b/pkgs/tools/backup/bakelite/default.nix
+@@ -2,17 +2,21 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bakelite";
+-  version = "unstable-2021-10-19";
++  version = "unstable-2022-02-12";
+ 
+   src = fetchFromGitHub {
+     owner = "richfelker";
+     repo = pname;
+-    rev = "5fc3cf9704dbaa191b95f97d2a700588ea878a36";
+-    sha256 = "xoGor8KMG1vU6hP6v6gHcADKjVpaClvkivxkcPUJtss=";
++    rev = "373901734d114e42aa385e6a7843745674e4ca08";
++    hash = "sha256-HBnYlUyTkvPTbdsZD02yCq5C7yXOHYK4l4mDRUkcN5I=";
+   };
+ 
+   hardeningEnable = [ "pie" ];
+-  buildFlags = [ "CFLAGS=-D_GNU_SOURCE" ];
++  preBuild = ''
++    # pipe2() is only exposed with _GNU_SOURCE
++    # Upstream makefile explicitly uses -O3 to improve SHA-3 performance
++    makeFlagsArray+=( CFLAGS="-D_GNU_SOURCE -g -O3" )
++  '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
