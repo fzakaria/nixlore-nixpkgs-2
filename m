@@ -1,97 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailman-rss: move expression
-Date: Mon, 07 Feb 2022 01:55:42 +0000
-Message-ID: <158425.patch.64486c955361@nixpkgs.nixlore.dev>
-In-Reply-To: <158425@nixpkgs.nixlore.dev>
-References: <158425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_zeitgeist:_1.0.3_=E2=86=92_1.0.4?=
+Date: Mon, 07 Feb 2022 02:04:44 +0000
+Message-ID: <158426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158425/commits/64486c9553616c73f5c52fddf50f743ca4720ab4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158426
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mailman-rss/default.nix    | 25 -------------------
- pkgs/tools/misc/mailman-rss/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 26 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mailman-rss/default.nix
- create mode 100644 pkgs/tools/misc/mailman-rss/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/mailman-rss/default.nix b/pkgs/development/python-modules/mailman-rss/default.nix
-deleted file mode 100644
-index f71b62c67fc4..000000000000
---- a/pkgs/development/python-modules/mailman-rss/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, python3Packages, withTwitter ? false}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "mailman-rss";
--  version = "0.2.4";
--
--  src = python3Packages.fetchPypi {
--    inherit pname version;
--    sha256 = "1brrik70jyagxa9l0cfmlxvqpilwj1q655bphxnvjxyganxf4c00";
--  };
--
--  propagatedBuildInputs = with python3Packages; [ python-dateutil future requests beautifulsoup4 ]
--    ++ lib.optional withTwitter python3Packages.twitter
--  ;
--
--  # No tests in Pypi Tarball
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Mailman archive -> rss converter";
--    homepage = "https://github.com/kyamagu/mailman-rss";
--    license = licenses.mit;
--    maintainers = with maintainers; [ samueldr ];
--  };
--}
-diff --git a/pkgs/tools/misc/mailman-rss/default.nix b/pkgs/tools/misc/mailman-rss/default.nix
-new file mode 100644
-index 000000000000..f71b62c67fc4
---- /dev/null
-+++ b/pkgs/tools/misc/mailman-rss/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, python3Packages, withTwitter ? false}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "mailman-rss";
-+  version = "0.2.4";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "1brrik70jyagxa9l0cfmlxvqpilwj1q655bphxnvjxyganxf4c00";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [ python-dateutil future requests beautifulsoup4 ]
-+    ++ lib.optional withTwitter python3Packages.twitter
-+  ;
-+
-+  # No tests in Pypi Tarball
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Mailman archive -> rss converter";
-+    homepage = "https://github.com/kyamagu/mailman-rss";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ samueldr ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e1788cb1e57..8dca2710a6d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21390,7 +21390,7 @@ with pkgs;
- 
-   mailman = callPackage ../servers/mail/mailman/wrapped.nix { };
- 
--  mailman-rss = callPackage ../development/python-modules/mailman-rss { };
-+  mailman-rss = callPackage ../tools/misc/mailman-rss { };
- 
-   mailman-web = with python3.pkgs; toPythonApplication mailman-web;
- 
+https://gitlab.freedesktop.org/zeitgeist/zeitgeist/-/blob/v1.0.4/NEWS
+https://gitlab.freedesktop.org/zeitgeist/zeitgeist/-/compare/v1.0.3...v1.0.4
+
+... and unfinished https://github.com/orgs/elementary/projects/56 :crying_cat_face:
+(elementary-music is completely rewritten in Pantheon 7, zeitgeist is still needed in elementary-music 5.1.1)
+
+###### Things done
+
+- [x] See whether zeitgeist.service starts.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158426
+base-commit: 215002fb9f1fdf96fdb73506225044eb6d5da7ca
