@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.11] jadx: 1.2.0 -> 1.3.2
-Date: Mon, 07 Feb 2022 14:44:58 +0000
-Message-ID: <157285.merged.1644245098@nixpkgs.nixlore.dev>
-In-Reply-To: <157285@nixpkgs.nixlore.dev>
-References: <157285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-supergenpass: use resholvePackage
+Date: Mon, 07 Feb 2022 16:26:29 +0000
+Message-ID: <157236.c1031661404@nixpkgs.nixlore.dev>
+In-Reply-To: <157236@nixpkgs.nixlore.dev>
+References: <157236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157285
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157236#issuecomment-1031661404
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ce392883ae24b01ccc232a6b5255712fa5b1270f.
+The change looks good, but I'm failing to see the advantage over wrapProgram justifying the additional complexity. Fyi, I'd say [this package being a simple example of the use of resholve](https://github.com/NixOS/nixpkgs/blob/21e7625d6854a95d1ecb4e463a7f1e52513ad7b4/pkgs/development/misc/resholve/README.md?plain=1#L32-L33) would be a good enough motivation.
