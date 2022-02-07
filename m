@@ -1,43 +1,50 @@
-From: "Split7fire" <Split7fire@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/hardware/hackrf: new module
-Date: Mon, 07 Feb 2022 04:18:17 +0000
-Message-ID: <158097.c1031057354@nixpkgs.nixlore.dev>
-In-Reply-To: <158097@nixpkgs.nixlore.dev>
-References: <158097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 6.0.1 -> 7.0.0
+Date: Mon, 07 Feb 2022 04:18:58 +0000
+Message-ID: <158157.c1031057708@nixpkgs.nixlore.dev>
+In-Reply-To: <158157@nixpkgs.nixlore.dev>
+References: <158157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158097#issuecomment-1031057354
-X-GitHub-Login: Split7fire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158157#issuecomment-1031057708
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with real device reveal permission error.
-hackrf_info output:
-```
-hackrf_info version: unknown
-libhackrf version: unknown (0.6)
-Found HackRF
-Index: 0
-hackrf_open() failed: Input/Output Error (-1000)
-```
+Result of `nixpkgs-review pr 158157` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-gqrx also exit with ```Failed to open HackRF device (-1000) Access denied (insufficient permissions)
-Please select another device.```
+  2 packages marked as broken and skipped:
 
-What I've done. My config:
-```
-    hardware.hackrf.enable = true;
-    users.users.{myUserName}.extraGroups = [ "plugdev" ];
+- python39Packages.spacy-transformers
+- streamlit
 
-    environment.systemPackages = with pkgs; [
-        hackrf
-        gqrx
-        gnuradio
-        gnss-sdr
-    ];
-```
-Then, under root, I issued 
-```
-nixos-rebuild -I nixpkgs=https://github.com/nixos/nixpkgs/tarball/backport-152770-to-release-21.11 test
-```
+  10 packages failed to build:
+
+- python310Packages.datafusion
+- python310Packages.datasets
+- python310Packages.google-cloud-bigquery
+- python310Packages.ibis-framework
+- python310Packages.pyarrow
+- python310Packages.snowflake-connector-python
+- python310Packages.snowflake-sqlalchemy
+- python310Packages.tokenizers
+- python310Packages.transformers
+- python39Packages.tensorflow-datasets
+
+  14 packages built:
+
+- arrow-cpp (parquet-cpp)
+- parquet-tools
+- python39Packages.apache-beam
+- python39Packages.datafusion
+- python39Packages.datasets
+- python39Packages.google-cloud-bigquery
+- python39Packages.ibis-framework
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.pyarrow
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.tokenizers
+- python39Packages.transformers
