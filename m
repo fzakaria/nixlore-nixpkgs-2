@@ -1,42 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/51] python3Packages.django_3: 3.2.11 -> 3.2.12
-Date: Mon, 07 Feb 2022 17:31:20 +0000
-Message-ID: <158493.patch.19c11cf79648@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/51] Merge release-21.11 into staging-next-21.11
+Date: Mon, 07 Feb 2022 17:31:21 +0000
+Message-ID: <158493.patch.db9f9e6f332f@nixpkgs.nixlore.dev>
 In-Reply-To: <158493@nixpkgs.nixlore.dev>
 References: <158493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/19c11cf796483c932aa8a91fea4503006b47f1f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/db9f9e6f332f538b9e4f9862b90748fcecbe7f62
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.djangoproject.com/weblog/2022/feb/01/security-releases/
-
-Fixes: CVE-2022-23833, CVE-2022-22818
-(cherry picked from commit 1194b292d931848114f805351f2ce0da0002751d)
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index a7bafcfb2707..3ed7024c3499 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.11";
-+  version = "3.2.12";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-aclKvl1rGwiL9HXgm3t0QD+UPjTaEH55hGXSBF2ifnU=";
-+    sha256 = "sha256-l3Lmk1cD5Z6ZOWCDLWamFM8CM6HFEjvGIk7MataeQeI=";
-   };
- 
-   patches = lib.optional withGdal
+[nixlore: commit db9f9e6f332f538b9e4f9862b90748fcecbe7f62 is a merge and has no patch of its own.]
