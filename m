@@ -1,36 +1,27 @@
-From: "Tomislav Markovski" <tmarkovski@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trinsic-cli: 1.1.2 -> 1.3.0
-Date: Mon, 07 Feb 2022 21:12:59 +0000
-Message-ID: <158508.patch.21a7a51f8266@nixpkgs.nixlore.dev>
-In-Reply-To: <158508@nixpkgs.nixlore.dev>
-References: <158508@nixpkgs.nixlore.dev>
+Subject: Re: v8 fails to build on darwin
+Date: Mon, 07 Feb 2022 21:16:51 +0000
+Message-ID: <158076.c1031933536@nixpkgs.nixlore.dev>
+In-Reply-To: <158076@nixpkgs.nixlore.dev>
+References: <158076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158508/commits/21a7a51f8266f94d160d1f499626993f70ea1925
-X-GitHub-Login: tmarkovski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076#issuecomment-1031933536
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trinsic-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I did a small test:
+```
+# nix-shell -p stdenv.cc --pure --run "clang++ -fuse-ld=lld /dev/null"                    
+clang-7: error: invalid linker name in argument '-fuse-ld=lld'
+# nix-shell -p stdenv.cc -p llvmPackages.lld --pure --run "clang++ -fuse-ld=lld /dev/null"
+ld64.lld: warning: ignoring unknown argument: -no_uuid
+ld64.lld: warning: -sdk_version is required when emitting min version load command.  Setting sdk version to match provided min version
+Cannot open /dev/null: Exec format error
+clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+It would seem like just having lld in the $PATH should be enough.
 
-diff --git a/pkgs/tools/admin/trinsic-cli/default.nix b/pkgs/tools/admin/trinsic-cli/default.nix
-index fb129760dc2f..d8e084218d43 100644
---- a/pkgs/tools/admin/trinsic-cli/default.nix
-+++ b/pkgs/tools/admin/trinsic-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trinsic-cli";
--  version = "1.1.2";
-+  version = "1.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/trinsic-id/sdk/releases/download/v${version}/trinsic-cli-vendor-${version}.tar.gz";
--    sha256 = "7e5377e8460ebb1253b9974e02d0077ffc58f2b4712cf7896f1bef7e9f580cd4";
-+    sha256 = "4ec8a02cf7cd31822668e97befe96f0a7a32b1103abfe27c1bff643d3bf16588";
-   };
- 
-   cargoVendorDir = "vendor";
+From my experience with bazel, the rules_cc doesn't even use clang++, it always calls clang. So I'd guess you are dealing with some other build system. A useful check would be to run `grep -r fuse-ld=lld /nix/store` to see which tool sets that option.
