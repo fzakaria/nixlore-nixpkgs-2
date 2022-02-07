@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.websockets: disable time-sentitive test
-Date: Mon, 07 Feb 2022 21:53:59 +0000
-Message-ID: <158502.c1031969639@nixpkgs.nixlore.dev>
-In-Reply-To: <158502@nixpkgs.nixlore.dev>
-References: <158502@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 22:07:42 +0000
+Message-ID: <158502.rc801098914@nixpkgs.nixlore.dev>
+In-Reply-To: <158502.rc801005799@nixpkgs.nixlore.dev>
+References: <158502@nixpkgs.nixlore.dev> <158502.rc801005799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158502#issuecomment-1031969639
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158502#discussion_r801098914
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against `staging-next`.
+> diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
+> @@ -23,11 +23,25 @@ buildPythonPackage rec {
+> [...]
+> +             test_keepalive_ping_stops_when_connection_closing \
+> +             test_keepalive_ping_does_not_crash_when_connection_lost \
+> +             test_keepalive_ping \
+> +             test_keepalive_ping_not_acknowledged_closes_connection \
+> +             test_keepalive_ping_with_no_ping_timeout \
+> +      ; do
+> +      sed -i "s/def $t(/def skip_$t(/" tests/legacy/test_protocol.py
+> +    done
+
+hmm, could be an issue. could probably visit this later
