@@ -1,45 +1,67 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: =?utf-8?q?Hl=C3=B6=C3=B0ver_Sigur=C3=B0sson?= <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: fix linux url and updater
-Date: Mon, 07 Feb 2022 15:00:51 +0000
-Message-ID: <158477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: fix linux url and updater
+Date: Mon, 07 Feb 2022 15:00:52 +0000
+Message-ID: <158477.patch.87ef1e84fd0b@nixpkgs.nixlore.dev>
+In-Reply-To: <158477@nixpkgs.nixlore.dev>
+References: <158477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158477/commits/87ef1e84fd0b75a6e1c7dcab0fed06cb08d6f34c
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I made a blunder when fixing an [old PR](https://github.com/NixOS/nixpkgs/pull/125051) for aarch64 support. Some copy/paste destroyed how the linux slack url is made.
-
-Reported here: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r800289027
-
-###### Things done
-
-I reverted the bad-change and re-ran the updater, to do so I also had to fix a part of the bash code.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158477
-base-commit: fa286ff843a694d9b2025f1e646c1db6ab56d509
+ .../networking/instant-messengers/slack/default.nix         | 6 +++---
+ .../networking/instant-messengers/slack/update.sh           | 6 ++++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index d3321a9ea72e..493f38c585af 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -51,8 +51,8 @@ let
+   x86_64-linux-version = "4.23.0";
+   x86_64-linux-sha256 = "1wsrxacnj9f3cb6as7ncbdvi02jqcbyc7ijsavps5bls9phkp0is";
+ 
+-  aarch64-darwin-version = "4.22.0";
+-  aarch64-darwin-sha256 = "1z2pcgva9ixjx702c1535b4k0xr9fdnfzi5m08xgvabk9x66hqx4";
++  aarch64-darwin-version = "4.23.0";
++  aarch64-darwin-sha256 = "053psiqysyi7l8pviq0vwvk2azlxcpdrwfa0b99f1h6lbfcf48f3";
+ 
+   version = {
+     x86_64-darwin = x86_64-darwin-version;
+@@ -69,7 +69,7 @@ let
+       sha256 = x86_64-darwin-sha256;
+     };
+     x86_64-linux = fetchurl {
+-      url = "${base}/linux_releases/slack-desktop-${version}-amd64.deb";
++      url = "${base}/releases/linux/${version}/prod/x64/slack-desktop-${version}-amd64.deb";
+       sha256 = x86_64-linux-sha256;
+     };
+     aarch64-darwin = fetchurl {
+diff --git a/pkgs/applications/networking/instant-messengers/slack/update.sh b/pkgs/applications/networking/instant-messengers/slack/update.sh
+index 28591d132d36..688fe579f877 100755
+--- a/pkgs/applications/networking/instant-messengers/slack/update.sh
++++ b/pkgs/applications/networking/instant-messengers/slack/update.sh
+@@ -18,7 +18,9 @@ nixpkgs_linux_version=$(cat "$slack_nix" | sed -n 's/.*x86_64-linux-version = \"
+ nixpkgs_mac_version=$(cat "$slack_nix" | sed -n 's/.*x86_64-darwin-version = \"\([0-9\.]\+\)\";.*/\1/p')
+ nixpkgs_mac_arm_version=$(cat "$slack_nix" | sed -n 's/.*aarch64-darwin-version = \"\([0-9\.]\+\)\";.*/\1/p')
+ 
+-if [[ "$nixpkgs_linux_version" == "$latest_linux_version" && "$nixpkgs_mac_version" == "$latest_mac_version" ]]; then
++if [[ "$nixpkgs_linux_version" == "$latest_linux_version" && \
++      "$nixpkgs_mac_version" == "$latest_mac_version" && \
++      "$nixpkgs_mac_arm_version" == "$latest_mac_version" ]]; then
+   echo "nixpkgs versions are all up to date!"
+   exit 0
+ fi
+@@ -34,7 +36,7 @@ sed -i "s/x86_64-linux-version = \".*\"/x86_64-linux-version = \"${latest_linux_
+ sed -i "s/x86_64-darwin-version = \".*\"/x86_64-darwin-version = \"${latest_mac_version}\"/" "$slack_nix"
+ sed -i "s/aarch64-darwin-version = \".*\"/aarch64-darwin-version = \"${latest_mac_version}\"/" "$slack_nix"
+ sed -i "s/x86_64-linux-sha256 = \".*\"/x86_64-linux-sha256 = \"${linux_sha256}\"/" "$slack_nix"
+-sed -i "s/x86_64-darwin-sha256 = \".*\"/x86_64-darwin-sha256 = \"${mac_arm_sha256}\"/" "$slack_nix"
++sed -i "s/x86_64-darwin-sha256 = \".*\"/x86_64-darwin-sha256 = \"${mac_sha256}\"/" "$slack_nix"
+ sed -i "s/aarch64-darwin-sha256 = \".*\"/aarch64-darwin-sha256 = \"${mac_arm_sha256}\"/" "$slack_nix"
+ 
+ if ! nix-build -A slack "$nixpkgs"; then
