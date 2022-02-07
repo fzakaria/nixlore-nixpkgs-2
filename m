@@ -1,48 +1,56 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/51] libtiff: add patch for CVE-2022-22844
-Date: Mon, 07 Feb 2022 17:31:32 +0000
-Message-ID: <158493.patch.70440288bc72@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/51] gstreamer: backport device discovery fix
+Date: Mon, 07 Feb 2022 17:31:33 +0000
+Message-ID: <158493.patch.59dd6b67b569@nixpkgs.nixlore.dev>
 In-Reply-To: <158493@nixpkgs.nixlore.dev>
 References: <158493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/70440288bc72d3b6543ff8889af526e0a0456fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/59dd6b67b5692fc523792a345bb3e3291e096622
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry-picked from 0f049646e6584cc8580a0b1e13390e0d06a86639)
----
- pkgs/development/libraries/libtiff/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+This is a backport of recent changes[1][2] in gstdevicemonitor.c
+that fix the device discovery failing entirely when one provider fails
+(eg. if pulseaudio support is enabled but no daemon is running).
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index ea246790020e..af6c4c50800e 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
+[1]: https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/679
+[2]: https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/1189
+---
+ .../libraries/gstreamer/core/default.nix          | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 9cc1675de3ae..6e87b434cbae 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
 @@ -1,5 +1,6 @@
- { lib, stdenv
+ { stdenv
  , fetchurl
 +, fetchpatch
- 
- , autoreconfHook
+ , meson
+ , ninja
  , pkg-config
-@@ -21,8 +22,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1j3snghqjbhwmnm5vz3dr1zm68dj15mgbx1wqld7vkl7n2nfaihf";
-   };
+@@ -39,6 +40,20 @@ stdenv.mkDerivation rec {
  
--  # FreeImage needs this patch
--  patches = [ ./headers.patch ];
-+  patches = [
-+    # FreeImage needs this patch
-+    ./headers.patch
+   patches = [
+     ./fix_pkgconfig_includedir.patch
++    # Fix device discovery failing without pulseaudio
++    # (Remove once version > 1.19.3)
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/679
 +    (fetchpatch {
-+      name = "CVE-2022-22844.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/03047a26952a82daaa0792957ce211e0aa51bc64.patch";
-+      sha256 = "0cfih55f5qpc84mvlwsffik80bgz6drkflkhrdyqq8m84jw3mbwb";
++      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/41677a526b83bb2493087af1d93b50c297cf97cd.patch";
++      sha256 = "e5SCjRREIQ2Y1/SK8ywW/Q+ejxuWkJ7eMR4M0/wQCFs=";
 +    })
-+  ];
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/1189
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/1912bcbcc42e8ee2c4948511619219f5722631d2.patch";
++      stripLen = 3;
++      extraPrefix = "";
++      sha256 = "a1EcW0phtXjjoC4PaHGrNB9+SVHSTq8bdQbpyspp/zM=";
++    })
+   ];
  
-   outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
- 
+   nativeBuildInputs = [
