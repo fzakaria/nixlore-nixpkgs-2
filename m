@@ -1,34 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.versiontag: fix version not being set
-Date: Mon, 07 Feb 2022 02:25:22 +0000
-Message-ID: <158430.patch.ef7acb1414e2@nixpkgs.nixlore.dev>
-In-Reply-To: <158430@nixpkgs.nixlore.dev>
-References: <158430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeitgeist:_1.0.3_=E2=86=92_1.0.4?=
+Date: Mon, 07 Feb 2022 02:25:31 +0000
+Message-ID: <158426.c1031011357@nixpkgs.nixlore.dev>
+In-Reply-To: <158426@nixpkgs.nixlore.dev>
+References: <158426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158430/commits/ef7acb1414e2bf083047acb56f9f38c41c45de23
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158426#issuecomment-1031011357
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/versiontag/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 158426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/versiontag/default.nix b/pkgs/development/python-modules/versiontag/default.nix
-index aebf40a40f51..8c4bb49ebaff 100644
---- a/pkgs/development/python-modules/versiontag/default.nix
-+++ b/pkgs/development/python-modules/versiontag/default.nix
-@@ -11,6 +11,11 @@ buildPythonPackage rec {
-     sha256 = "1axv2214ykgv5adajv10v2zy5fr9v77db54rkik6ja29p66zl90n";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "get_version(pypi=True)" '"${version}"'
-+  '';
-+
-   checkInputs = [ git ];
- 
-   pythonImportsCheck = [ "versiontag" ];
+  12 packages built:
+
+- pantheon-tweaks
+- pantheon.elementary-files
+- pantheon.elementary-greeter
+- pantheon.elementary-music
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- python310Packages.zeitgeist
+- python39Packages.zeitgeist
+- synapse
+- zeitgeist
