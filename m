@@ -1,39 +1,17 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland packages pkgconfig file in both -bin and -dev
-Date: Mon, 07 Feb 2022 16:11:38 +0000
-Message-ID: <157926.c1031644394@nixpkgs.nixlore.dev>
-In-Reply-To: <157926@nixpkgs.nixlore.dev>
-References: <157926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl - add wrapper with output derivation overridable
+Date: Mon, 07 Feb 2022 17:41:46 +0000
+Message-ID: <158018.c1031739311@nixpkgs.nixlore.dev>
+In-Reply-To: <158018@nixpkgs.nixlore.dev>
+References: <158018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157926#issuecomment-1031644394
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158018#issuecomment-1031739311
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos - I know what it is. I just stated that I don't know enough nix to do it.
+> hmm, ofBorg has some problems. I would guess there is some issue with this in nixpkgs which should be fixed before merging
 
-The problem I have is flake.nix:
-
-```
-{
-  inputs = {
-    nixCargoIntegration.url = "github:yusdacra/nix-cargo-integration";
-  };
-
-  outputs = inputs: inputs.nixCargoIntegration.lib.makeOutputs {
-    root = ./.;
-    buildPlatform = "crate2nix";
-    overrides = {
-      crateOverrides = common: prev: {
-        "wayland-sys" = prev: {
-          buildInputs = (prev.buildInputs or []) ++ [common.pkgs.wayland];
-          nativeBuildInputs = (prev.nativeBuildInputs or []) ++ [common.pkgs.pkgconfig];
-        };
-    };
-  };
-}
-```
-
-And use it with crate depending on wayland-sys.
+Looks like it ran out of memory during execution (exit code 137).  I doubt this is something I can configure.  How should I proceed @Lassulus ?
