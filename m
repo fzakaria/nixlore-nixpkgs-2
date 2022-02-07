@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss-bridge: 2021-04-25 -> 2022-01-20
-Date: Mon, 07 Feb 2022 01:02:50 +0000
-Message-ID: <156783.r874113582@nixpkgs.nixlore.dev>
-In-Reply-To: <156783@nixpkgs.nixlore.dev>
-References: <156783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gping: 1.2.6 -> 1.2.7
+Date: Mon, 07 Feb 2022 10:18:10 +0000
+Message-ID: <156969.c1031300340@nixpkgs.nixlore.dev>
+In-Reply-To: <156969@nixpkgs.nixlore.dev>
+References: <156969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156783#pullrequestreview-874113582
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156969#issuecomment-1031300340
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If OfBorg is right, this PR would break the build on darwin: [hydra.nixos.org/job/nixpkgs/trunk/gping.x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/trunk/gping.x86_64-darwin)
 
-LGTM
-
-Result of nixpkgs-review pr 156783 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- rss-bridge
-- rss-bridge-cli
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks for the heads-up, @vcunat, I had missed checking the failures. I have updated the PR and looks all green.
