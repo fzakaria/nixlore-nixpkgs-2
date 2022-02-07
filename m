@@ -1,29 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jamesdsp: init at 2.3
-Date: Mon, 07 Feb 2022 15:18:16 +0000
-Message-ID: <154158.rc800762168@nixpkgs.nixlore.dev>
-In-Reply-To: <154158.rc800221699@nixpkgs.nixlore.dev>
-References: <154158@nixpkgs.nixlore.dev> <154158.rc800221699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: clean up formatting
+Date: Mon, 07 Feb 2022 18:14:27 +0000
+Message-ID: <154068.r875070931@nixpkgs.nixlore.dev>
+In-Reply-To: <154068@nixpkgs.nixlore.dev>
+References: <154068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158#discussion_r800762168
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154068#pullrequestreview-875070931
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/jamesdsp/default.nix b/pkgs/applications/audio/jamesdsp/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  meta = with lib;{
-> +    description = "An audio effect processor for PipeWire clients";
-> +    homepage = "https://github.com/Audio4Linux/JDSP4Linux";
-> +    license = licenses.gpl3Only;
-> +    mantainer = with mantainers;[ pasqui23 ];
+Approved.
 
-Still a spelling mistake here:
+LGTM.
 
-> ma<ins>i</ins>ntainer
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
