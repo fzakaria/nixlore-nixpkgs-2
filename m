@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itch: init at 25.5.1
-Date: Sun, 06 Feb 2022 23:56:48 +0000
-Message-ID: <157921.rc800251895@nixpkgs.nixlore.dev>
-In-Reply-To: <157921.patch.21b809d3d2ee@nixpkgs.nixlore.dev>
-References: <157921@nixpkgs.nixlore.dev> <157921.patch.21b809d3d2ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperwork: 2.1.0 -> 2.1.1
+Date: Mon, 07 Feb 2022 00:04:10 +0000
+Message-ID: <158048.rc800252823@nixpkgs.nixlore.dev>
+In-Reply-To: <158048.patch.b90abbc3bcf6@nixpkgs.nixlore.dev>
+References: <158048@nixpkgs.nixlore.dev> <158048.patch.b90abbc3bcf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157921#discussion_r800251895
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158048#discussion_r800252823
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+> @@ -27,12 +28,19 @@ let
 > [...]
-> +
-> +  propagatedBuildInputs = [
-> +    itch-setup
-> +    libnotify
-> +    nss
-> +    gtk3
-> +  ];
-> +
+> -  inherit (import ./src.nix { inherit fetchFromGitLab; }) version src sample_documents;
+> +  inherit src version;
+>    pname = "paperwork";
+>  
+> +  sample_docs = sample_documents // {
+> +    # a trick for the update script
+> +    name = "sample_documents";
+> +    src = sample_documents;
 
-```suggestion
-```
-This shouldn't be required.
+Why exactly is this needed?
