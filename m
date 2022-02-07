@@ -1,37 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/51] pythonPackages.brotli: don't use deepClone
-Date: Mon, 07 Feb 2022 17:31:13 +0000
-Message-ID: <158493.patch.0d9097602650@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/51] Merge release-21.11 into staging-next-21.11
+Date: Mon, 07 Feb 2022 17:31:14 +0000
+Message-ID: <158493.patch.3e23bb5c1f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <158493@nixpkgs.nixlore.dev>
 References: <158493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/0d9097602650b4fe473f259848db64db19a51a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/3e23bb5c1f4e31f03e614acd17df0cfc90480725
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not reproducible
-
-(cherry picked from commit f2b9aa4929af180848f3751c5947188cdd6b6e9b)
----
- pkgs/development/python-modules/brotli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
-index 0556c5b4e2a2..d4cff163a0b1 100644
---- a/pkgs/development/python-modules/brotli/default.nix
-+++ b/pkgs/development/python-modules/brotli/default.nix
-@@ -12,9 +12,9 @@ buildPythonPackage rec {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1rdp9rx197q467ixp53g4cgc3jbsdaxr62pz0a8ayv2lvm944azh";
-+    sha256 = "sha256-tFnXSXv8t3l3HX6GwWLhEtgpqz0c7Yom5U3k47pWM7o=";
-     # for some reason, the test data isn't captured in releases, force a git checkout
--    deepClone = true;
-+    forceFetchGit = true;
-   };
- 
-   dontConfigure = true;
+[nixlore: commit 3e23bb5c1f4e31f03e614acd17df0cfc90480725 is a merge and has no patch of its own.]
