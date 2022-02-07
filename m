@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.34.1 -> 1.35.0
-Date: Mon, 07 Feb 2022 00:58:08 +0000
-Message-ID: <158273.r874112529@nixpkgs.nixlore.dev>
-In-Reply-To: <158273@nixpkgs.nixlore.dev>
-References: <158273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.gehomesdk: 0.4.22 -> 0.4.23
+Date: Mon, 07 Feb 2022 00:58:46 +0000
+Message-ID: <158345.r874112660@nixpkgs.nixlore.dev>
+In-Reply-To: <158345@nixpkgs.nixlore.dev>
+References: <158345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158273#pullrequestreview-874112529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158345#pullrequestreview-874112660
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158273 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/158345
 
-- prometheus-redis-exporter
+1 package failed to build:
+python310Packages.gehomesdk
+
+1 package built:
+python39Packages.gehomesdk
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
