@@ -1,24 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sope: 5.5.0 -> 5.5.1
+Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 2.2.0 -> 2.3.0
 Date: Mon, 07 Feb 2022 01:03:54 +0000
-Message-ID: <158257.r874113795@nixpkgs.nixlore.dev>
-In-Reply-To: <158257@nixpkgs.nixlore.dev>
-References: <158257@nixpkgs.nixlore.dev>
+Message-ID: <158319.c1030968822@nixpkgs.nixlore.dev>
+In-Reply-To: <158319@nixpkgs.nixlore.dev>
+References: <158319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158257#pullrequestreview-874113795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158319#issuecomment-1030968822
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 158257 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- sogo
-- sope
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@robbins thanks for your first contribution to nixpkgs :) !
