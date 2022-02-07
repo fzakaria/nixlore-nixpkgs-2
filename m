@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add Xyce 7.4 (second attempt)
-Date: Mon, 07 Feb 2022 00:15:33 +0000
-Message-ID: <155108.rc800254243@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 00:15:59 +0000
+Message-ID: <155108.rc800254291@nixpkgs.nixlore.dev>
 In-Reply-To: <155108.patch.10b7f30936e5@nixpkgs.nixlore.dev>
 References: <155108@nixpkgs.nixlore.dev> <155108.patch.10b7f30936e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#discussion_r800254243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#discussion_r800254291
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/electronics/xyce/default.nix b/pkgs/applications/science/electronics/xyce/default.nix
 > @@ -0,0 +1,159 @@
 > [...]
-> +}:
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
+> +  outputs = [ "out" "doc" ];
 > +
-> +  pname = "xyce";
-> +  version = "7.4.0";
-> +  twoLevelVersion = with builtins;
-> +    concatStringsSep  "." (lib.lists.take 2 (splitVersion version));
+> +  postInstall = if enableDocs then ''
+> +    local docFiles=("doc/Users_Guide/Xyce_UG"
+> +      "doc/Reference_Guide/Xyce_RG"
+> +      "doc/Release_Notes/Release_Notes_${twoLevelVersion}/Release_Notes_${twoLevelVersion}")
 
 ```suggestion
+      "doc/Release_Notes/Release_Notes_${lib.versions.majrMinor version}/Release_Notes_${lib.versions.majrMinor version}")
 ```
