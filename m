@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cfssl: use systemd StateDirectory to provision the data directory
-Date: Mon, 07 Feb 2022 13:02:52 +0000
-Message-ID: <158167.merged.1644238972@nixpkgs.nixlore.dev>
-In-Reply-To: <158167@nixpkgs.nixlore.dev>
-References: <158167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oslo-context: 3.4.0 -> 4.0.0
+Date: Mon, 07 Feb 2022 13:08:14 +0000
+Message-ID: <158463.r874641601@nixpkgs.nixlore.dev>
+In-Reply-To: <158463@nixpkgs.nixlore.dev>
+References: <158463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158167
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158463#pullrequestreview-874641601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e85182268d2e14218d492a803d95e63ee906ec68.
+Changes requested.
+
+currently breaks temptest
