@@ -1,54 +1,42 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tmarkovski" <tmarkovski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-nixhash: init at 2022-02-06
-Date: Mon, 07 Feb 2022 20:53:22 +0000
-Message-ID: <158507.patch.db9365ec197e@nixpkgs.nixlore.dev>
-In-Reply-To: <158507@nixpkgs.nixlore.dev>
-References: <158507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trinsic-cli: 1.1.2 -> 1.3.0
+Date: Mon, 07 Feb 2022 21:12:58 +0000
+Message-ID: <158508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158507/commits/db9365ec197ece1133c61a1e0f14308879a7b9f4
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158508
+X-GitHub-Login: tmarkovski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 831986b01e20..a707ecd18227 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -9560,6 +9560,18 @@ final: prev:
-     meta.homepage = "https://github.com/LnL7/vim-nix/";
-   };
- 
-+  vim-nixhash = buildVimPluginFrom2Nix {
-+    pname = "vim-nixhash";
-+    version = "2022-02-06";
-+    src = fetchFromGitHub {
-+      owner = "symphorien";
-+      repo = "vim-nixhash";
-+      rev = "d6e3c5161ef2e3fbc4a4b68a785d958d97e25b7e";
-+      sha256 = "1mrprl6mqapjzcya643nzvwaf01r38knjg9xnfbpvlidfq38d3cw";
-+    };
-+    meta.homepage = "https://github.com/symphorien/vim-nixhash/";
-+  };
-+
-   vim-noctu = buildVimPluginFrom2Nix {
-     pname = "vim-noctu";
-     version = "2015-06-27";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index f4985c892f03..91979fd08665 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -772,6 +772,7 @@ sudormrfbin/cheatsheet.nvim
- sunaku/vim-dasht
- sunjon/Shade.nvim
- svermeulen/vim-subversive
-+symphorien/vim-nixhash
- t9md/vim-choosewin
- t9md/vim-smalls
- TaDaa/vimade
+###### Motivation for this change
+
+Update to latest version
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158508
+base-commit: cf100a10406af21cd60e296cbfad0fab0881d2f4
