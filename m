@@ -1,56 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `programs.chromium.extensions` should apply to `pkgs.ungoogled-chromium`
-Date: Mon, 07 Feb 2022 08:13:28 +0000
-Message-ID: <158449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cchardet: fix build on non-x86_64
+Date: Mon, 07 Feb 2022 08:20:55 +0000
+Message-ID: <158349.c1031189394@nixpkgs.nixlore.dev>
+In-Reply-To: <158349@nixpkgs.nixlore.dev>
+References: <158349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158449
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158349#issuecomment-1031189394
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> Suggest you report this upstream too.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable Chromium with an extension:
-
-   ```nix
-   programs.chromium = {
-     enable = true;
-     extensions = [
-       "cjpalhdlnbpafiamejdnhcphjbkeiagm" # ublock origin
-     ];
-   };
-   ```
-2. Add `pkgs.ungoogled-chromium` to `environment.systemPackages`
-3. `nixos-rebuild switch`
-4. Run Chromium
-5. Go to `chrome://extensions/`
-
-### Expected behavior
-
-The uBlock Origin extension should be listed.
-
-### Additional context
-
-Someone described a [hacky workaround](https://discourse.nixos.org/t/howto-kinda-declaratively-install-extensions-for-ungoogled-chromium/13376) elsewhere, but I'm not sure that's a good idea.
-
-### Notify maintainers
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.96, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335807.df4f1f7cc3f, home-manager-21.05"`
- - channels(victor): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158449
+@risicle
+Not sure whether this is a true bug or whether this is caused by running the i686 build on x86_64. 
+This needs ore investigation before a proper issue can be opened upstream (the issue might even be in upstream's upstream `uchardet`).
