@@ -1,39 +1,41 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "Las Safin" <me@las.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] secp256k1: unstable-2021-06-06 -> unstable-2022-02-06
-Date: Mon, 07 Feb 2022 22:49:36 +0000
-Message-ID: <158516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] secp256k1: unstable-2021-06-06 -> unstable-2022-02-06
+Date: Mon, 07 Feb 2022 22:49:37 +0000
+Message-ID: <158516.patch.25f38cd00341@nixpkgs.nixlore.dev>
+In-Reply-To: <158516@nixpkgs.nixlore.dev>
+References: <158516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158516/commits/25f38cd00341deb8904ec99252fb1b07f507bf49
 X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158516
-base-commit: dced374d15ef909863720894ec82b50e8b1a5d12
+ pkgs/tools/security/secp256k1/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
+index e88187f84651..890518126d84 100644
+--- a/pkgs/tools/security/secp256k1/default.nix
++++ b/pkgs/tools/security/secp256k1/default.nix
+@@ -7,15 +7,13 @@
+ stdenv.mkDerivation {
+   pname = "secp256k1";
+ 
+-  # I can't find any version numbers, so we're just using the date of the
+-  # last commit.
+-  version = "unstable-2021-06-06";
++  version = "unstable-2022-02-06";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-core";
+     repo = "secp256k1";
+-    rev = "7973576f6e3ab27d036a09397152b124d747f4ae";
+-    sha256 = "0vjk55dv0mkph4k6bqgkykmxn05ngzvhc4rzjnvn33xzi8dzlvah";
++    rev = "5dcc6f8dbdb1850570919fc9942d22f728dbc0af";
++    sha256 = "x9qG2S6tBSRseWaFIN9N2fRpY1vkv8idT3d3rfJnmaU=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
