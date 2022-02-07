@@ -1,32 +1,29 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/titlecase/default.nix
-Date: Mon, 07 Feb 2022 02:29:55 +0000
-Message-ID: <158433.patch.33bdf12cebfc@nixpkgs.nixlore.dev>
-In-Reply-To: <158433@nixpkgs.nixlore.dev>
-References: <158433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: init module
+Date: Mon, 07 Feb 2022 02:35:49 +0000
+Message-ID: <158321.rc800281151@nixpkgs.nixlore.dev>
+In-Reply-To: <158321.rc800223019@nixpkgs.nixlore.dev>
+References: <158321@nixpkgs.nixlore.dev> <158321.rc800223019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158433/commits/33bdf12cebfcdfe4b5d65b20125185b32cf5e4ee
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158321#discussion_r800281151
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jonathan Ringer <jonringer@users.noreply.github.com>
----
- pkgs/development/python-modules/titlecase/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/desktops/pipewire/easyeffects.nix b/nixos/modules/services/desktops/pipewire/easyeffects.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      {
+> +        assertion = config.services.pipewire.enable && !config.hardware.pulseaudio.enable;
+> +        message = "Easyeffects requires Pipewire to be enabled and is not compatible with PulseAudio.";
+> +      }
+> +    ];
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +    systemd.packages = [ cfg.package ];
 
-diff --git a/pkgs/development/python-modules/titlecase/default.nix b/pkgs/development/python-modules/titlecase/default.nix
-index 444bb0fe4738..33fe952ad2a3 100644
---- a/pkgs/development/python-modules/titlecase/default.nix
-+++ b/pkgs/development/python-modules/titlecase/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     sha256 = "169ywzn5wfzwyknqavspkdpwbx31nycxsxkl7iywwk71gs1lskkw";
-   };
- 
--  SETUPTOOLS_SCM_PRETEND_VERSION = "${version}";
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   nativeBuildInputs = [
-     setuptools-scm
+> As I understand it, the point of this module is to have EasyEffects autostart
+
+That is precisely why I decided to create this module. I think it is a much more elegant solution rather than relying on the kind of stateful workaround you are suggesting to start the "service". Additionally, just launching a one-off process like that makes it more annoying to restart the service etc.
