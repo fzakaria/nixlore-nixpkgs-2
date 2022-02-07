@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire Update Broke EasyEffects
-Date: Mon, 07 Feb 2022 15:51:23 +0000
-Message-ID: <158476.c1031620624@nixpkgs.nixlore.dev>
-In-Reply-To: <158476@nixpkgs.nixlore.dev>
-References: <158476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furnace: init at 0.5.6
+Date: Mon, 07 Feb 2022 15:54:04 +0000
+Message-ID: <158229.rc800800067@nixpkgs.nixlore.dev>
+In-Reply-To: <158229.patch.8bb64ffa11af@nixpkgs.nixlore.dev>
+References: <158229@nixpkgs.nixlore.dev> <158229.patch.8bb64ffa11af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158476#issuecomment-1031620624
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158229#discussion_r800800067
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting. Could you please post the backtrace with debug symbols?
+> diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  passthru.updateScript = nix-update-script {
+> +    attrPath = pname;
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Multi-system chiptune tracker compatible with DefleMask modules";
+> +    inherit (src.meta) homepage;
+> +    license = with licenses; [ gpl2Plus ];
 
-You can do that by adding `dontStrip = true;` to `easyeffects` package expression (see wiki article on [Debug symbols](https://nixos.wiki/wiki/Debug_Symbols) for more info), installing that, running it and then posting here the output of `bt` inside `coredumpctl gdb`.
+Where did you find the "Plus" part? I couldn't find the "or any later version" wording anywhere in the repo
