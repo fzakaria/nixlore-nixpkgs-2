@@ -1,19 +1,46 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Mon, 07 Feb 2022 16:26:03 +0000
-Message-ID: <158486.c1031660931@nixpkgs.nixlore.dev>
-In-Reply-To: <158486@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: fix linux url and updater
+Date: Mon, 07 Feb 2022 16:31:00 +0000
+Message-ID: <158477.c1031666345@nixpkgs.nixlore.dev>
+In-Reply-To: <158477@nixpkgs.nixlore.dev>
+References: <158477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1031660931
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158477#issuecomment-1031666345
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~As for the `goPackagePath`, the official one (the one explicitly written in each repo) is used. For example, the `goPackagePath` of `singularity-legacy` is `github.com/hpcng/singularity` and `singularity-ce` `github.com/sylabs/singularity`. The change of this variable should not be noticeable by most user and the toolchain, since Singularity/Apptainer is meant to be used as an application instead of a library. For those who use in as a library, this PR enables them to choose the goPackagePath corresponding to the source. Users can just `override` the derivation should they want to mix the source and the path, and the time to build is minimal.~
+@siraben did you run this from aarch64?
 
-~By the way, should we use `buildGoModule` instead of `buildGoPackage`? The Nixpkgs Manue seems to recommend the former.~
+```console
+nixpkgs-review pr 158477                                                 nixpkgs-review
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/158477/head:refs/nixpkgs-review/1
+remote: Enumerating objects: 42, done.
+remote: Counting objects: 100% (37/37), done.
+remote: Compressing objects: 100% (22/22), done.
+remote: Total 42 (delta 19), reused 20 (delta 15), pack-reused 5
+Unpacking objects: 100% (42/42), 346.68 KiB | 1.65 MiB/s, done.
+From github.com:NixOS/nixpkgs
+   090f0937fbd..21e7625d685  master                -> refs/nixpkgs-review/0
+ + 2696838c7ea...87ef1e84fd0 refs/pull/158477/head -> refs/nixpkgs-review/1  (forced update)
+$ git worktree add /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/nixpkgs 21e7625d6854a95d1ecb4e463a7f1e52513ad7b4
+Preparing worktree (detached HEAD 21e7625d685)
+Updating files: 100% (29458/29458), done.
+HEAD is now at 21e7625d685 bloomrpc: init at 1.5.3 (#120292)
+$ nix-env --option system aarch64-darwin -f /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit --no-ff 87ef1e84fd0b75a6e1c7dcab0fed06cb08d6f34c
+Automatic merge went well; stopped before committing as requested
+$ nix-env --option system aarch64-darwin -f /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/nixpkgs -qaP --xml --out-path --show-trace --meta
+1 package updated:
+slack (4.22.0 → 4.23.0)
 
-Update: Switched to `buildGoModule`.
+$ nix --experimental-features nix-command build --no-link --keep-going -f /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/build.nix
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/158477
+
+1 package built:
+slack
+```
