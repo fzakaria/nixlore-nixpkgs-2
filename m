@@ -1,41 +1,101 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.folium: fix version number, run tests, cleanups
-Date: Mon, 07 Feb 2022 02:17:23 +0000
-Message-ID: <158428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.folium: fix version number, run tests, cleanups
+Date: Mon, 07 Feb 2022 02:17:24 +0000
+Message-ID: <158428.patch.71d4a14ed7dd@nixpkgs.nixlore.dev>
+In-Reply-To: <158428@nixpkgs.nixlore.dev>
+References: <158428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158428/commits/71d4a14ed7dd187881e5577bcd18237b24853c9d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fetching from GitHub is required to have the tests.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158428
-base-commit: 215002fb9f1fdf96fdb73506225044eb6d5da7ca
+ .../python-modules/folium/default.nix         | 57 +++++++++++++------
+ 1 file changed, 40 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
+index ff8c097d6ff3..48b98a8e1018 100644
+--- a/pkgs/development/python-modules/folium/default.nix
++++ b/pkgs/development/python-modules/folium/default.nix
+@@ -1,37 +1,60 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pythonOlder
+-, pytest
+-, numpy
++, pytestCheckHook
++, branca
++, jinja2
+ , nbconvert
++, numpy
+ , pandas
+-, mock
+-, jinja2
+-, branca
++, pillow
+ , requests
++, selenium
++, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "folium";
+   version = "0.12.1.post1";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e91e57d8298f3ccf4cce3c5e065bea6eb17033e3c5432b8a22214009c266b2ab";
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "python-visualization";
++    repo = "folium";
++    rev = "v${version}";
++    sha256 = "sha256-4UseN/3ojZdDUopwZLpHZEBon1qDDvCWfdzxodi/BeA=";
+   };
+ 
+-  disabled = pythonOlder "3.5";
++  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
+ 
+-  checkInputs = [ pytest nbconvert pandas mock ];
+-  propagatedBuildInputs = [ jinja2 branca requests numpy ];
++  propagatedBuildInputs = [
++    branca
++    jinja2
++    numpy
++    requests
++  ];
+ 
+-  # No tests in archive
+-  doCheck = false;
++  checkInputs = [
++    nbconvert
++    pytestCheckHook
++    pandas
++    pillow
++    selenium
++  ];
+ 
+-  checkPhase = ''
+-    py.test
+-  '';
++  disabledTests = [
++    # requires internet connection
++    "test_geojson"
++    "test_heat_map_with_weights"
++    "test_json_request"
++    "test_notebook"
++  ];
+ 
+   meta = {
+     description = "Make beautiful maps with Leaflet.js & Python";
