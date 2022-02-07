@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hostapd: 2.9 -> 2.10; wpa_supplicant: 2.9 -> 2.10
-Date: Mon, 07 Feb 2022 19:20:06 +0000
-Message-ID: <155266.c1031828703@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 19:20:40 +0000
+Message-ID: <155266.c1031829264@nixpkgs.nixlore.dev>
 In-Reply-To: <155266@nixpkgs.nixlore.dev>
 References: <155266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155266#issuecomment-1031828703
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155266#issuecomment-1031829264
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd say it's OK to file a PR here as well :)
+Oh, yes, will do that as well.
