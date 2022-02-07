@@ -1,27 +1,17 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
-Date: Mon, 07 Feb 2022 18:24:43 +0000
-Message-ID: <157329.rc800938338@nixpkgs.nixlore.dev>
-In-Reply-To: <157329.rc800871293@nixpkgs.nixlore.dev>
-References: <157329@nixpkgs.nixlore.dev> <157329.rc800871293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linthesia: init at 0.8.0
+Date: Mon, 07 Feb 2022 18:35:16 +0000
+Message-ID: <157455.c1031789514@nixpkgs.nixlore.dev>
+In-Reply-To: <157455@nixpkgs.nixlore.dev>
+References: <157455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r800938338
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157455#issuecomment-1031789514
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/activation-script.section.xml b/nixos/doc/manual/from_md/activation-script.section.xml
-> @@ -0,0 +1,33 @@
-> [...]
-> +  # supportsDryActivation = true;
-> +  text = ''
-> +    echo &quot;Hello from the activation script!&quot;
-> +  '';
-> +};
-> +</programlisting>
-> +  <para>
-> +    This example creates an activation script snippet that is run after
+![A screenshot practically identical to the previous one in this PR](https://user-images.githubusercontent.com/25263210/152850169-401743f3-5334-4b0e-8438-c2017847c9fc.png)
 
-You will re-generate the xml docs before merging, right?
+Merge, pretty please?
