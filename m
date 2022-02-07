@@ -1,50 +1,65 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ginkgo: 2.1.0 -> 2.1.1
-Date: Mon, 07 Feb 2022 20:29:39 +0000
-Message-ID: <158506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ginkgo: 2.1.0 -> 2.1.1
+Date: Mon, 07 Feb 2022 20:29:40 +0000
+Message-ID: <158506.patch.a75fab9ff618@nixpkgs.nixlore.dev>
+In-Reply-To: <158506@nixpkgs.nixlore.dev>
+References: <158506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158506/commits/a75fab9ff618332e7a2961a27223e0ffbffb6e23
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump ginkgo to `2.1.1`
-
-> Suites that only import the new dsl packages are now correctly identified as Ginkgo suites [ec17e17]
-https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md#211
-
-Enabled tests excluding the broken ones
-Tweaked meta
-Added myself as a maintainer
-
-cc: @saschagrunert
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158506
-base-commit: 4422196ea9cac74f595ecd6f63028af96d75c8ee
+ pkgs/development/tools/ginkgo/default.nix | 27 ++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+index 49404d051344..e6c5c1ebf561 100644
+--- a/pkgs/development/tools/ginkgo/default.nix
++++ b/pkgs/development/tools/ginkgo/default.nix
+@@ -2,21 +2,36 @@
+ 
+ buildGoModule rec {
+   pname = "ginkgo";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "onsi";
+     repo = "ginkgo";
+     rev = "v${version}";
+-    sha256 = "sha256-GF96AOyQcVI01dP6yqMwyPmXMDRVxrScu1UL76jF2qA=";
++    sha256 = "sha256-iAXqPbNBNNR6PGhIjrDqTYUu0XYgvS5aM8n68qQNurQ=";
+   };
+   vendorSha256 = "sha256-kMQ60HdsorZU27qoOY52DpwFwP+Br2bp8mRx+ZwnQlI=";
+-  doCheck = false;
++
++  # integration tests expect more file changes
++  # types tests are missing CodeLocation
++  excludedPackages = "\\(integration\\|types\\)";
+ 
+   meta = with lib; {
+-    description = "BDD Testing Framework for Go";
+-    homepage = "https://github.com/onsi/ginkgo";
++    homepage = "https://onsi.github.io/ginkgo/";
++    changelog = "https://github.com/onsi/ginkgo/blob/master/CHANGELOG.md";
++    description = "A Modern Testing Framework for Go";
++    longDescription = ''
++      Ginkgo is a testing framework for Go designed to help you write expressive
++      tests. It is best paired with the Gomega matcher library. When combined,
++      Ginkgo and Gomega provide a rich and expressive DSL
++      (Domain-specific Language) for writing tests.
++
++      Ginkgo is sometimes described as a "Behavior Driven Development" (BDD)
++      framework. In reality, Ginkgo is a general purpose testing framework in
++      active use across a wide variety of testing contexts: unit tests,
++      integration tests, acceptance test, performance tests, etc.
++    '';
+     license = licenses.mit;
+-    maintainers = with maintainers; [ saschagrunert ];
++    maintainers = with maintainers; [ saschagrunert jk ];
+   };
+ }
