@@ -1,60 +1,94 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.websockets: disable time-sentitive test
-Date: Mon, 07 Feb 2022 19:30:29 +0000
-Message-ID: <158502.patch.fc16324ace60@nixpkgs.nixlore.dev>
-In-Reply-To: <158502@nixpkgs.nixlore.dev>
-References: <158502@nixpkgs.nixlore.dev>
+Subject: Lazy evaluation of types of `listOf oneOf` causes option missing errors when inner types are submodules
+Date: Mon, 07 Feb 2022 19:31:41 +0000
+Message-ID: <158503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158502/commits/fc16324ace60e0d937e2eb86109f2c0e34eb76ac
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158503
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change python3Packages.websockets fails tests on
-machines under load:
+### Describe the bug
+When attempting to write a module, I had need of a tagged type to disambiguate between a list of strings and a list of strings that contain paths, but when I created this type I ran into an issue where the module's check for stray and useless option after configuration flagged one of my inner tagged types as having an stray and undefined option.
 
-    python3.9-websockets> ERROR: test_keepalive_ping_with_no_ping_timeout (tests.legacy.test_protocol.ServerTests)
-    python3.9-websockets> Traceback (most recent call last):
-    python3.9-websockets>   File "/build/source/tests/legacy/test_protocol.py", line 1270, in test_keepalive_ping_with_no_ping_timeout
-    python3.9-websockets>     ping_1_again, ping_2 = tuple(self.protocol.pings)
-    python3.9-websockets> ValueError: too many values to unpack (expected 2)
+```nix
+# Example type:
+with lib;
 
-The change disables the test.
+foo = types.submodule {
+  options = {
+    bar = mkOption {
+      type = types.str;
+    };
+  };
+};
+
+baz = types.submodule {
+  options = {
+    words = mkOption {
+      quux = (types.nonEmptyListOf types.str);
+    };
+  };
+};
+
+exampleType = types.listOf (types.oneOf [ foo baz ]);
+```
+
+Note if `foo` is found first in the type definition list of `exampleType`, then using `[ {bar = "/my/path" } { quux = [ "asdf" ] } ]` will trigger the error "The option `path.to.quux` does not exist." On the other hand if `baz` is found first in the list, then using the same data will trigger the error "The option `path.to.bar` does not exist."
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a type that is similar to the code above
+2. Use the type in a `mkOption` definition
+3. Attempt to use that option
+
+### Expected behavior
+It would be expected that the type would compose such that both submodules are valid and the option missing errors do not occur.
+
+### Additional context
+You can find a full example of code that triggers this problem [here](https://github.com/OmnipotentEntity/nixpkgs/commit/71537c4c958e3e56afdbf4da9b3067838437f78d#diff-2aa44113e95508f50ab18ee392bd24b93c731e8a411f2b4e5541d3343bec5c01R38) (It is, however, awful, and I apologize for making you read it.)
+
+Use the following additional module to trigger it:
+
+```nix
+{config, pkgs, ...} : {
+  config.environment.wordlist = {
+    enable = true;
+    lists = [
+      {
+        envVar = "WORDLIST";
+        source = "${pkgs.scowl}/share/dict/words.txt";
+      }
+      {
+        envVar = "AUGMENTED_WORDLIST";
+        source = [
+          { file = "${pkgs.scowl}/share/dict/words.txt"; }
+          { words = [ "foo" "bar" "baz" ]; }
+        ];
+      }
+    ];
+  };
+}
+```
+
+### Notify maintainers
+@Infinisil @Ma27 @edolstra 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.13, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - channels(root): `"nixos-21.05.3957.66d6ec6ed2d, nixos-unstable-21.11pre325810.2deb07f3ac4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../python-modules/websockets/default.nix      | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
-index 2e13d95c3825..7d6f78902d0a 100644
---- a/pkgs/development/python-modules/websockets/default.nix
-+++ b/pkgs/development/python-modules/websockets/default.nix
-@@ -23,11 +23,25 @@ buildPythonPackage rec {
-   # Tests fail on Darwin with `OSError: AF_UNIX path too long`
-   doCheck = !stdenv.isDarwin;
- 
--  # Disable all tests that need to terminate within a predetermined amount of
--  # time. This is nondeterministic.
-   patchPhase = ''
-+    # Disable all tests that need to terminate within a predetermined amount of
-+    # time. This is nondeterministic.
-     sed -i 's/with self.assertCompletesWithin.*:/if True:/' \
-       tests/legacy/test_protocol.py
-+
-+    # Disables tests relying on tight timeouts to avoid failures like:
-+    #   File "/build/source/tests/legacy/test_protocol.py", line 1270, in test_keepalive_ping_with_no_ping_timeout
-+    #     ping_1_again, ping_2 = tuple(self.protocol.pings)
-+    #   ValueError: too many values to unpack (expected 2)
-+    for t in \
-+             test_keepalive_ping_stops_when_connection_closing \
-+             test_keepalive_ping_does_not_crash_when_connection_lost \
-+             test_keepalive_ping \
-+             test_keepalive_ping_not_acknowledged_closes_connection \
-+             test_keepalive_ping_with_no_ping_timeout \
-+      ; do
-+      sed -i "s/def $t(/def skip_$t(/" tests/legacy/test_protocol.py
-+    done
-   '';
- 
-   checkPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/158503
