@@ -1,19 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootstrap-tools: disable iconv for the `hello` test
-Date: Mon, 07 Feb 2022 23:17:21 +0000
-Message-ID: <158517.r875355818@nixpkgs.nixlore.dev>
-In-Reply-To: <158517@nixpkgs.nixlore.dev>
-References: <158517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-copybutton: 0.4.0 -> 0.5.0
+Date: Mon, 07 Feb 2022 23:18:00 +0000
+Message-ID: <158485.r875356188@nixpkgs.nixlore.dev>
+In-Reply-To: <158485@nixpkgs.nixlore.dev>
+References: <158485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158517#pullrequestreview-875355818
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158485#pullrequestreview-875356188
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nix-build pkgs/stdenv/darwin/make-bootstrap-tools.nix -A test` builds on x86_64-darwin
+LGTM
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Result of nixpkgs-review pr 158485 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- kitty
+- python310Packages.sphinx-copybutton
+- python39Packages.sphinx-copybutton
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
