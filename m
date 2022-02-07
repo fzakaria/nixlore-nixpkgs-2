@@ -1,17 +1,27 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
-Date: Mon, 07 Feb 2022 02:59:44 +0000
-Message-ID: <155290.c1031022751@nixpkgs.nixlore.dev>
-In-Reply-To: <155290@nixpkgs.nixlore.dev>
-References: <155290@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 04:21:11 +0000
+Message-ID: <155290.rc800306144@nixpkgs.nixlore.dev>
+In-Reply-To: <155290.rc785834671@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev> <155290.rc785834671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#issuecomment-1031022751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r800306144
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with upstream improvements, packaging is simpler now.
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +, python3
+> +, pkgconfig
+> +, wrapGAppsHook
+> +, gettext
+> +, gtk3
+> +, glib
+> +, gobject-introspection
+> +, xmodmap ? null # safe to override to null if you don't want xmodmap support
 
-Still waiting for #119942 to go in to change how the source rev is done.
+Added maybeXmodmap
