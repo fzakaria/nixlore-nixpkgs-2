@@ -1,31 +1,15 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] libpwquality: avoid pname in src.tag
-Date: Mon, 07 Feb 2022 22:15:41 +0000
-Message-ID: <158513.patch.5fb4e3ce5b20@nixpkgs.nixlore.dev>
-In-Reply-To: <158513@nixpkgs.nixlore.dev>
-References: <158513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging-next] wip: gst_all_1.*: fix builds
+Date: Mon, 07 Feb 2022 22:22:59 +0000
+Message-ID: <158280.c1031995879@nixpkgs.nixlore.dev>
+In-Reply-To: <158280@nixpkgs.nixlore.dev>
+References: <158280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158513/commits/5fb4e3ce5b20cdd7246eeb590801429dc12a5862
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158280#issuecomment-1031995879
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libpwquality/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/libpwquality/package.nix b/pkgs/by-name/li/libpwquality/package.nix
-index f490b9fc4a38..d74bbf1cad33 100644
---- a/pkgs/by-name/li/libpwquality/package.nix
-+++ b/pkgs/by-name/li/libpwquality/package.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "libpwquality";
-     repo = "libpwquality";
--    tag = "${finalAttrs.pname}-${finalAttrs.version}";
-+    tag = "libpwquality-${finalAttrs.version}";
-     sha256 = "sha256-YjvHzd4iEBvg+qHOVJ7/y9HqyeT+QDalNE/jdNM9BNs=";
-   };
- 
+Opened an issue upstream: https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/1001
