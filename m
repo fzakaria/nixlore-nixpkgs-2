@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Mon, 07 Feb 2022 02:56:32 +0000
-Message-ID: <136166.rc800286317@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 08:37:31 +0000
+Message-ID: <136166.rc800417284@nixpkgs.nixlore.dev>
 In-Reply-To: <136166.rc791245689@nixpkgs.nixlore.dev>
 References: <136166@nixpkgs.nixlore.dev> <136166.rc791245689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800286317
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#discussion_r800417284
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SDL2 = customSDL2;
 > +      };
 
-Hmm, pipewire only actually needs ffmpeg for the libavcodec plugin. Is there a way to pass in an "ffmpeg" with only libavcodec and headers?
+Why though? Can't we just pass regular SDL to ffmpeg once that no longer depends on pipewire?
