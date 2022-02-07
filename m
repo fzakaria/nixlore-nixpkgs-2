@@ -1,47 +1,62 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "Andreas" <hamburger1984@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Falkon: 3.1.0 -> 3.2.0
-Date: Mon, 07 Feb 2022 13:29:35 +0000
-Message-ID: <158472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Falkon: 3.1.0 -> 3.2.0
+Date: Mon, 07 Feb 2022 13:29:36 +0000
+Message-ID: <158472.patch.49ff7e72e48f@nixpkgs.nixlore.dev>
+In-Reply-To: <158472@nixpkgs.nixlore.dev>
+References: <158472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158472/commits/49ff7e72e48f8e3849f09f20991135219c12e147
 X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Falkon released [3.2.0](https://www.falkon.org/2022/01/31/320-released/) some days ago
-
-This is the first release in quite some time. Have tested this locally and it seems to work.
-
-A patch that was fixing the build for qt5.14 has been merged upstream by now and does not need to be included here.
-
-Also switched from requiring qt514 to just qt5 in all packages. This fixes build with latest version of plasma.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158472
-base-commit: f3cb640d5823ab2b5415241698e395d6a58ae155
+ .../networking/browsers/falkon/default.nix           | 12 ++----------
+ pkgs/top-level/all-packages.nix                      |  2 +-
+ 2 files changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
+index f39ae2f16691..6b525fbca9f7 100644
+--- a/pkgs/applications/networking/browsers/falkon/default.nix
++++ b/pkgs/applications/networking/browsers/falkon/default.nix
+@@ -8,23 +8,15 @@
+ 
+ mkDerivation rec {
+   pname = "falkon";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "KDE";
+     repo   = "falkon";
+     rev    = "v${version}";
+-    sha256 = "1w64slh9wpcfi4v7ds9wci1zvwh0dh787ndpi6hd4kmdgnswvsw7";
++    sha256 = "sha256-esi9YWd1PtQpDBhI1NtWEjZIoMoNUpAF+kQad67mLzE=";
+   };
+ 
+-  patches = [
+-    # fixes build with qt5 5.14
+-    (fetchpatch {
+-      url = "https://github.com/KDE/falkon/commit/bbde5c6955c43bc744ed2c4024598495de908f2a.diff";
+-      sha256 = "0f7qcddvvdnij3di0acg7jwvwfwyd0xizlav4wccclbj8x7qp5ld";
+-    })
+-  ];
+-
+   preConfigure = ''
+     export NONBLOCK_JS_DIALOGS=true
+     export KDE_INTEGRATION=true
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e9f41a0506b..b59d2752d1ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28583,7 +28583,7 @@ with pkgs;
+ 
+   quiterss = libsForQt514.callPackage ../applications/networking/newsreaders/quiterss {};
+ 
+-  falkon = libsForQt514.callPackage ../applications/networking/browsers/falkon { };
++  falkon = libsForQt5.callPackage ../applications/networking/browsers/falkon { };
+ 
+   quodlibet = callPackage ../applications/audio/quodlibet {
+     keybinder3 = null;
