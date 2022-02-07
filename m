@@ -1,38 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: 3.19.4 -> 3.19.5
-Date: Mon, 07 Feb 2022 23:42:51 +0000
-Message-ID: <158520.patch.a8dbd40103bc@nixpkgs.nixlore.dev>
-In-Reply-To: <158520@nixpkgs.nixlore.dev>
-References: <158520@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libosmium:_2.17.3_=E2=86=92_2.18.0,_osmium-tool?= =?utf-8?q?:_1.13.2_=E2=86=92_1.14.0?=
+Date: Mon, 07 Feb 2022 23:45:33 +0000
+Message-ID: <158496.c1032055159@nixpkgs.nixlore.dev>
+In-Reply-To: <158496@nixpkgs.nixlore.dev>
+References: <158496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158520/commits/a8dbd40103bc7d286f22d4034df9cd4b3be93643
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158496#issuecomment-1032055159
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 158496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index c8caf18aa176..52ecac90b10b 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.19.4";
-+  version = "3.19.5";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    sha256 = "sha256-b/uAmrFdAtmXUjaW038mKeZgWHCSIEzCZvCy/9Z3ghw=";
-+    sha256 = "sha256-vbiMD0En11VDJUGnEc5ww0AhQ12vkbTCm/pqF7wnywI=";
-   };
- 
-   nativeBuildInputs = [
+  5 packages built:
+
+- libosmium
+- osm2pgsql
+- osmium-tool
+- python310Packages.pyosmium
+- python39Packages.pyosmium
