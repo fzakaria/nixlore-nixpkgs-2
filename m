@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itch: init at 25.5.1
-Date: Mon, 07 Feb 2022 11:05:19 +0000
-Message-ID: <157921.rc800544616@nixpkgs.nixlore.dev>
-In-Reply-To: <157921.rc800251514@nixpkgs.nixlore.dev>
-References: <157921@nixpkgs.nixlore.dev> <157921.rc800251514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scalapack: 2.1.0 -> 2.2.0
+Date: Mon, 07 Feb 2022 11:58:17 +0000
+Message-ID: <158051.c1031387635@nixpkgs.nixlore.dev>
+In-Reply-To: <158051@nixpkgs.nixlore.dev>
+References: <158051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157921#discussion_r800544616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158051#issuecomment-1031387635
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/itch-setup/default.nix b/pkgs/games/itch-setup/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    hash = "sha256-bcJKqhgZK42Irx12BIvbTDMb/DHEOEXljetlDokF7x8=";
-> +    executable = true;
-> +  };
-> +
-> +in
-> +(writeShellScriptBin pname ''exec ${steam-run}/bin/steam-run ${src} "$@"'') // {
-> +
-> +  passthru = { inherit pname version src; };
+> Does the ILP64 interface also require MPI to be built with 8 byte integers? Or does it work with standard 4-byter integer MPI? I didn't understand the upstream changes completely.
 
-oh, yeah only for mkDerivation, not for writeShellScriptBin.
+The MPI interface usually has a fixed definition with 4 byte integers (there might be an Intel version with 8 byte). Thus, changing BLAS to ILP64 does not affect the MPI Fortran interface. If you build scalapack from this PR with ILP64 support it will pass the tests with an unmodified MPI.
