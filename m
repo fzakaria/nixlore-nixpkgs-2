@@ -1,24 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.titlecase: fix version number
-Date: Mon, 07 Feb 2022 02:51:26 +0000
-Message-ID: <158433.rc800285008@nixpkgs.nixlore.dev>
-In-Reply-To: <158433.patch.33bdf12cebfc@nixpkgs.nixlore.dev>
-References: <158433@nixpkgs.nixlore.dev> <158433.patch.33bdf12cebfc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.twentemilieu: fix version number
+Date: Mon, 07 Feb 2022 02:53:14 +0000
+Message-ID: <158431.r874146657@nixpkgs.nixlore.dev>
+In-Reply-To: <158431@nixpkgs.nixlore.dev>
+References: <158431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158433#discussion_r800285008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158431#pullrequestreview-874146657
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/titlecase/default.nix b/pkgs/development/python-modules/titlecase/default.nix
-> @@ -20,6 +21,12 @@ buildPythonPackage rec {
->      sha256 = "169ywzn5wfzwyknqavspkdpwbx31nycxsxkl7iywwk71gs1lskkw";
->    };
->  
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = "${version}";
+Approved.
 
-```suggestion
-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-```
+LGTM
+
+Result of nixpkgs-review pr 158431 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant-component-tests.twentemilieu
+- python310Packages.twentemilieu
+- python39Packages.twentemilieu
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
