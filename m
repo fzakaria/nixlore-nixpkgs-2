@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.websockets: disable time-sentitive test
-Date: Mon, 07 Feb 2022 22:12:37 +0000
-Message-ID: <158502.r875306340@nixpkgs.nixlore.dev>
-In-Reply-To: <158502@nixpkgs.nixlore.dev>
-References: <158502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox, firefox-bin: 96.0.3 -> 97.0; firefox-esr: 91.5.1esr -> 91.6.0esr
+Date: Mon, 07 Feb 2022 22:14:41 +0000
+Message-ID: <158491.c1031989170@nixpkgs.nixlore.dev>
+In-Reply-To: <158491@nixpkgs.nixlore.dev>
+References: <158491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158502#pullrequestreview-875306340
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491#issuecomment-1031989170
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 158502 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- python3Packages.websockets
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Haven't tested ESR, but regular release seems to work fine.
