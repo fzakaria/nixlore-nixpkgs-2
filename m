@@ -1,49 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] firefox: 96.0.3 -> 97.0
-Date: Mon, 07 Feb 2022 17:15:03 +0000
-Message-ID: <158491.patch.a41acde05c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] firefox-esr-91: 91.5.1esr -> 91.6.0esr
+Date: Mon, 07 Feb 2022 17:15:04 +0000
+Message-ID: <158491.patch.38219f7cc7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <158491@nixpkgs.nixlore.dev>
 References: <158491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491/commits/a41acde05c59544f17d8a35579b91ef16e16f8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491/commits/38219f7cc7e1eb28defe943164020d58e03d68b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ .../networking/browsers/firefox/common.nix          |  3 ---
+ .../firefox/fix-build-with-wayland-1.20.patch       | 13 -------------
+ .../networking/browsers/firefox/packages.nix        |  4 ++--
+ 3 files changed, 2 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/firefox/fix-build-with-wayland-1.20.patch
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 677c41e7230f..687f4048e572 100644
+index 687f4048e572..3816689f84ec 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -178,6 +178,8 @@ buildStdenv.mkDerivation ({
-     rm -rf obj-x86_64-pc-linux-gnu
-     substituteInPlace toolkit/xre/glxtest.cpp \
-       --replace 'dlopen("libpci.so' 'dlopen("${pciutils}/lib/libpci.so'
-+
-+    patchShebangs mach
-  '';
+@@ -134,9 +134,6 @@ buildStdenv.mkDerivation ({
+   lib.optional (lib.versionAtLeast version "90" && lib.versionOlder version "95") ./no-buildconfig-ffx90.patch ++
+   lib.optional (lib.versionAtLeast version "96") ./no-buildconfig-ffx96.patch ++
  
-   nativeBuildInputs =
+-  # Fix wayland 1.20 compatibility (https://bugzilla.mozilla.org/show_bug.cgi?id=1745560:)
+-  lib.optional (lib.versionOlder version "96") ./fix-build-with-wayland-1.20.patch ++
+-
+   patches;
+ 
+   # Ignore trivial whitespace changes in patches, this fixes compatibility of
+diff --git a/pkgs/applications/networking/browsers/firefox/fix-build-with-wayland-1.20.patch b/pkgs/applications/networking/browsers/firefox/fix-build-with-wayland-1.20.patch
+deleted file mode 100644
+index 49ce627faf54..000000000000
+--- a/pkgs/applications/networking/browsers/firefox/fix-build-with-wayland-1.20.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/widget/gtk/mozwayland/mozwayland.c b/widget/gtk/mozwayland/mozwayland.c
+-index 7a448e6..7792581 100644
+---- a/widget/gtk/mozwayland/mozwayland.c
+-+++ b/widget/gtk/mozwayland/mozwayland.c
+-@@ -200,3 +200,8 @@ MOZ_EXPORT int wl_list_empty(const struct wl_list* list) { return -1; }
+-
+- MOZ_EXPORT void wl_list_insert_list(struct wl_list* list,
+-                                     struct wl_list* other) {}
+-+
+-+MOZ_EXPORT struct wl_proxy *
+-+wl_proxy_marshal_flags(struct wl_proxy *proxy, uint32_t opcode,
+-+                      const struct wl_interface *interface, uint32_t version,
+-+                      uint32_t flags, ...) { return NULL; }
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 6fc369c60dc6..3bc3abe48ba1 100644
+index 3bc3abe48ba1..0ae962f2551e 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    version = "96.0.3";
-+    version = "97.0";
+@@ -32,10 +32,10 @@ rec {
+ 
+   firefox-esr-91 = common rec {
+     pname = "firefox-esr";
+-    version = "91.5.1esr";
++    version = "91.6.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3dd5fbc96e369d5f4fb3eca778c2bd3e2313d089f867de9fac3556810a797e9b5629ef1b8840fb2f22a18df7de95ea1993eee052f691d861a555cea544b05966";
-+      sha512 = "a913695a42cb06ee9bda2a20e65cc573e40ca93e9f75b7ee0a43ebd1935b371e7e80d5fc8d5f126ad0712ab848635a8624bbeed43807e5c179537aa32c884186";
+-      sha512 = "26239e7a94b79f1e24a6667d7cf1c398d75992e8850144affbc5d3f34f04b91f0c9b020cab662b2cd4927924839ff2ddd2f3605c537bb5494fd9ac0d951b14fa";
++      sha512 = "3dd1929f93cdd087a93fc3597f32d9005c986b59832954e01a8c2472b179c92ad611eaa73d3fc000a08b838a0b70da73ff5ba82d6009160655ba6894cf04520e";
      };
  
      meta = {
