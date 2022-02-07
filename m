@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xyce 7.4 (second attempt)
-Date: Mon, 07 Feb 2022 00:25:12 +0000
-Message-ID: <155108.r874104882@nixpkgs.nixlore.dev>
-In-Reply-To: <155108@nixpkgs.nixlore.dev>
-References: <155108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Mon, 07 Feb 2022 02:59:44 +0000
+Message-ID: <155290.c1031022751@nixpkgs.nixlore.dev>
+In-Reply-To: <155290@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#pullrequestreview-874104882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#issuecomment-1031022751
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly formatting and style things to follow current stylistic recommendations.
+Updated with upstream improvements, packaging is simpler now.
+
+Still waiting for #119942 to go in to change how the source rev is done.
