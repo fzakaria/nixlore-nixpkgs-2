@@ -1,12 +1,12 @@
 From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slack: init aarch64 darwin
-Date: Mon, 07 Feb 2022 14:44:19 +0000
-Message-ID: <125051.rc800726102@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 14:45:52 +0000
+Message-ID: <125051.rc800727696@nixpkgs.nixlore.dev>
 In-Reply-To: <125051.rc800289027@nixpkgs.nixlore.dev>
 References: <125051@nixpkgs.nixlore.dev> <125051.rc800289027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r800726102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r800727696
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    x86_64-linux = fetchurl {
 > +      url = "${base}/linux_releases/slack-desktop-${version}-amd64.deb";
 
-thanks, I'll actually just run the updater and make sure it generated valid urls. It was a bad merge after conflict on my behalf :(
+ wget https://downloads.slack-edge.com/releases/linux/4.23.0/prod/x64/slack-desktop-4.23.0-amd64.deb
+ correct, it works
