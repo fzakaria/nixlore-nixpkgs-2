@@ -1,15 +1,19 @@
-From: "gbpdt" <gbpdt@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_3, bazel_4: Explicitly add a dependency on bazel-rc
-Date: Mon, 07 Feb 2022 12:11:00 +0000
-Message-ID: <155949.c1031398714@nixpkgs.nixlore.dev>
-In-Reply-To: <155949@nixpkgs.nixlore.dev>
-References: <155949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autorandr: added new KillMode
+Date: Mon, 07 Feb 2022 19:21:58 +0000
+Message-ID: <155715.r875144671@nixpkgs.nixlore.dev>
+In-Reply-To: <155715@nixpkgs.nixlore.dev>
+References: <155715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155949#issuecomment-1031398714
-X-GitHub-Login: gbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155715#pullrequestreview-875144671
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+Approved.
+
+With this change it matches the upstream [autorandr.service](https://github.com/phillipberndt/autorandr/blob/master/contrib/systemd/autorandr.service) service file.
+
+Reviewed-by: ius <ius@users.noreply.github.com>
