@@ -1,15 +1,30 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: passthrough CHROME_WRAPPER environment variable
-Date: Sun, 06 Feb 2022 19:56:41 +0000
-Message-ID: <155430.merged.1644177401@nixpkgs.nixlore.dev>
-In-Reply-To: <155430@nixpkgs.nixlore.dev>
-References: <155430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xyce 7.4 (second attempt)
+Date: Mon, 07 Feb 2022 00:15:09 +0000
+Message-ID: <155108.rc800254170@nixpkgs.nixlore.dev>
+In-Reply-To: <155108.patch.10b7f30936e5@nixpkgs.nixlore.dev>
+References: <155108@nixpkgs.nixlore.dev> <155108.patch.10b7f30936e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155430
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#discussion_r800254170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0d4a01a4d4164549ed16bd2edd32b6f56049d19.
+> diff --git a/pkgs/applications/science/electronics/xyce/default.nix b/pkgs/applications/science/electronics/xyce/default.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +, perlPackages
+> +, python38
+> +, enableTests ? true
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +  pname = "xyce";
+
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "xyce";
+```
