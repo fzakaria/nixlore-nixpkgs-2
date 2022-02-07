@@ -1,33 +1,15 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protoc-gen-twirp_php: set version
-Date: Mon, 07 Feb 2022 10:46:42 +0000
-Message-ID: <158462.patch.dcbe74f3d71a@nixpkgs.nixlore.dev>
-In-Reply-To: <158462@nixpkgs.nixlore.dev>
-References: <158462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] vscode-extensions.davidanson.vscode-markdownlint: 0.45.0 -> 0.46.0
+Date: Mon, 07 Feb 2022 11:01:10 +0000
+Message-ID: <158457.merged.1644231670@nixpkgs.nixlore.dev>
+In-Reply-To: <158457@nixpkgs.nixlore.dev>
+References: <158457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158462/commits/dcbe74f3d71a4256b1bc9053d762faccfeb9254c
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158457
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protoc-gen-twirp_php/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/tools/protoc-gen-twirp_php/default.nix b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
-index 4cb6ce66b325..a54c860f2957 100644
---- a/pkgs/development/tools/protoc-gen-twirp_php/default.nix
-+++ b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
-@@ -15,6 +15,10 @@ buildGoModule rec {
- 
-   subPackages = [ "protoc-gen-twirp_php" ];
- 
-+  ldflags = [
-+    "-X main.version=${version}"
-+  ];
-+
-   meta = with lib; {
-     description = "PHP port of Twitch's Twirp RPC framework";
-     homepage = "https://github.com/twirphp/twirp";
+Merged into release-21.11 as dca166c15408dd402f0243f72516fce6e85fdcbf.
