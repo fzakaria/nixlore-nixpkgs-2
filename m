@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoPatchelfHook contains unused code intended for optimisation
-Date: Sun, 06 Feb 2022 21:37:49 +0000
-Message-ID: <148547.closed.1644183469@nixpkgs.nixlore.dev>
-In-Reply-To: <148547@nixpkgs.nixlore.dev>
-References: <148547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.@uppy/companion: init at 3.1.1
+Date: Mon, 07 Feb 2022 09:13:20 +0000
+Message-ID: <148330.c1031234530@nixpkgs.nixlore.dev>
+In-Reply-To: <148330@nixpkgs.nixlore.dev>
+References: <148330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148547
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148330#issuecomment-1031234530
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+/status awaiting_changes
