@@ -1,43 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefox, firefox-bin: 96.0.3 -> 97.0; firefox-esr: 91.5.1esr -> 91.6.0esr
-Date: Mon, 07 Feb 2022 17:15:02 +0000
-Message-ID: <158491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox: 96.0.3 -> 97.0
+Date: Mon, 07 Feb 2022 17:15:03 +0000
+Message-ID: <158491.patch.a41acde05c59@nixpkgs.nixlore.dev>
+In-Reply-To: <158491@nixpkgs.nixlore.dev>
+References: <158491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491/commits/a41acde05c59544f17d8a35579b91ef16e16f8c3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Release notes not yet up.
-
-https://www.mozilla.org/en-US/firefox/97.0/releasenotes/
-https://www.mozilla.org/en-US/firefox/91.6.0/releasenotes/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158491
-base-commit: 21e7625d6854a95d1ecb4e463a7f1e52513ad7b4
+ pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 677c41e7230f..687f4048e572 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -178,6 +178,8 @@ buildStdenv.mkDerivation ({
+     rm -rf obj-x86_64-pc-linux-gnu
+     substituteInPlace toolkit/xre/glxtest.cpp \
+       --replace 'dlopen("libpci.so' 'dlopen("${pciutils}/lib/libpci.so'
++
++    patchShebangs mach
+  '';
+ 
+   nativeBuildInputs =
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 6fc369c60dc6..3bc3abe48ba1 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    version = "96.0.3";
++    version = "97.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "3dd5fbc96e369d5f4fb3eca778c2bd3e2313d089f867de9fac3556810a797e9b5629ef1b8840fb2f22a18df7de95ea1993eee052f691d861a555cea544b05966";
++      sha512 = "a913695a42cb06ee9bda2a20e65cc573e40ca93e9f75b7ee0a43ebd1935b371e7e80d5fc8d5f126ad0712ab848635a8624bbeed43807e5c179537aa32c884186";
+     };
+ 
+     meta = {
