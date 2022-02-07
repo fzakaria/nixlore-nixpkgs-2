@@ -1,20 +1,27 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Photoprism
-Date: Sun, 06 Feb 2022 23:14:19 +0000
-Message-ID: <96043.c1030936467@nixpkgs.nixlore.dev>
-In-Reply-To: <96043@nixpkgs.nixlore.dev>
-References: <96043@nixpkgs.nixlore.dev>
+Subject: Re: mkYarnPackage/mkYarnModules has no documentation
+Date: Mon, 07 Feb 2022 21:35:58 +0000
+Message-ID: <95821.c1031952054@nixpkgs.nixlore.dev>
+In-Reply-To: <95821@nixpkgs.nixlore.dev>
+References: <95821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96043#issuecomment-1030936467
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95821#issuecomment-1031952054
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this packaged at the 2022-01-21 release based on all the prior work:
-* [package](https://github.com/newAM/nixpkgs/tree/photoprism/pkgs/servers/web-apps/photoprism)
-* [module](https://github.com/newAM/nixpkgs/blob/photoprism/nixos/modules/services/web-apps/photoprism.nix)
+> Additionally, there's no documentation for `mkYarnWorkspace`. It would also seem that workspace configuration with objects isn't supported.
 
-I will pull-request that in a few months if I end up using photoprism long term.
-If someone wants to maintain photoprism before then feel free to take over.
+Yeah, its broken too.
+```
+error: value is a set while a list was expected
+
+       at /nix/store/mihiym1pvr3p2nkk8l8iijbab6j1zf63-source/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:193:20:
+
+          192|
+          193|     packagePaths = lib.concatMap (expandGlob src) packageGlobs;
+             |                    ^
+          194|
+```
