@@ -1,29 +1,29 @@
 From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
-Date: Mon, 07 Feb 2022 17:13:54 +0000
-Message-ID: <157329.rc800878478@nixpkgs.nixlore.dev>
-In-Reply-To: <157329.patch.b5b3ee4f7884@nixpkgs.nixlore.dev>
-References: <157329@nixpkgs.nixlore.dev> <157329.patch.b5b3ee4f7884@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 17:23:33 +0000
+Message-ID: <157329.rc800887331@nixpkgs.nixlore.dev>
+In-Reply-To: <157329.patch.8d925cc8db5f@nixpkgs.nixlore.dev>
+References: <157329@nixpkgs.nixlore.dev> <157329.patch.8d925cc8db5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r800878478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r800887331
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-> @@ -42,6 +42,14 @@
+> diff --git a/nixos/doc/manual/development/unit-handling.section.md b/nixos/doc/manual/development/unit-handling.section.md
+> @@ -0,0 +1,57 @@
 > [...]
->          </para>
->        </listitem>
-> +      <listitem>
-> +        <para>
-> +          systemd services can now set
-> +          <link linkend="opt-systemd.services">systemd.services.&lt;name&gt;.reloadTriggers</link>
-> +          instead of <literal>reloadIfChanged</literal> for a more
-> +          granular distiction between reloads and restarts.
+> +  - If the reload flag is not set, some more flags decide if the unit is
+> +    skipped. These flags are `X-RestartIfChanged` in the `[Service]` section
+> +    (exposed via
+> +    [systemd.services.\<name\>.restartIfChanged](#opt-systemd.services)),
+> +    `RefuseManualStop` in the `[Unit]` section, and `X-OnlyManualStart` in the
+> +    `[Unit]` section.
+> +
+> +  - The rest of the behaviour is decided whether the unit has `X-StopIfChanged`
 
 ```suggestion
-          granular distinction between reloads and restarts.
+  - The rest of the behavior is decided whether the unit has `X-StopIfChanged`
 ```
