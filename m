@@ -1,31 +1,24 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: init module
-Date: Mon, 07 Feb 2022 02:40:21 +0000
-Message-ID: <158321.rc800282274@nixpkgs.nixlore.dev>
-In-Reply-To: <158321.rc800223429@nixpkgs.nixlore.dev>
-References: <158321@nixpkgs.nixlore.dev> <158321.rc800223429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python39Packages.waitress-django:_update_meta,_?= =?utf-8?q?set_version_to_1.0.0,_=E2=80=A6?=
+Date: Mon, 07 Feb 2022 02:50:50 +0000
+Message-ID: <158429.r874145898@nixpkgs.nixlore.dev>
+In-Reply-To: <158429@nixpkgs.nixlore.dev>
+References: <158429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158321#discussion_r800282274
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158429#pullrequestreview-874145898
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/easyeffects.nix b/nixos/modules/services/desktops/pipewire/easyeffects.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +        message = "Easyeffects requires Pipewire to be enabled and is not compatible with PulseAudio.";
-> +      }
-> +    ];
-> +
-> +    environment.systemPackages = [ cfg.package ];
-> +    systemd.packages = [ cfg.package ];
-> +
-> +    systemd.user.services.easyeffects = {
+Approved.
 
-I'm not aware of a better way to install easyeffects on NixOS and have it run in the background by default.
+LGTM
 
-> this service has nothing to do with upstream Pipewire
+Result of nixpkgs-review pr 158429 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-Are you suggesting that this module should instead reside somewhere else in nixpkgs than `services/desktops/pipewire`? I'd be happy to work with easyeffects developers to find out which way they prefer to have the software installed on NixOS but they have no official NixOS-related documentation so I'm just trying to integrate something clean there. I'd be happy to change it if they aren't happy but there is no word from them.
+- python310Packages.waitress-django
+- python39Packages.waitress-django
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
