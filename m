@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.14 -> 0.9.15
-Date: Sat, 05 Feb 2022 09:45:35 +0000
-Message-ID: <154683.closed.1644054335@nixpkgs.nixlore.dev>
-In-Reply-To: <154683@nixpkgs.nixlore.dev>
-References: <154683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_ttf: 2.0.15 -> 2.0.18
+Date: Mon, 07 Feb 2022 17:46:08 +0000
+Message-ID: <154827.c1031743224@nixpkgs.nixlore.dev>
+In-Reply-To: <154827@nixpkgs.nixlore.dev>
+References: <154827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154683
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154827#issuecomment-1031743224
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We found one new package with a problem: https://github.com/NixOS/nixpkgs/pull/157455#issuecomment-1031183256
