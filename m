@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No audio in qutebrowser, amixer error
-Date: Mon, 07 Feb 2022 09:47:34 +0000
-Message-ID: <157546.closed.1644227254@nixpkgs.nixlore.dev>
-In-Reply-To: <157546@nixpkgs.nixlore.dev>
-References: <157546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
+Date: Mon, 07 Feb 2022 13:16:06 +0000
+Message-ID: <157329.rc800643702@nixpkgs.nixlore.dev>
+In-Reply-To: <157329.rc798417222@nixpkgs.nixlore.dev>
+References: <157329@nixpkgs.nixlore.dev> <157329.rc798417222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157546
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r800643702
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/doc/manual/development/what-happens-during-a-system-switch.chapter.md b/nixos/doc/manual/development/what-happens-during-a-system-switch.chapter.md
+> @@ -0,0 +1,53 @@
+> [...]
+> +of actions is always the same: stop units, run activation script, see if the
+> +activation script requested more units to restart, restart systemd if needed,
+> +forget about the failed state of units, reload systemd, reload systemd user
+> +instances, set up tmpfiles, reload units, restart units, start units, inspect
+> +what changed during these actions. While this sounds like a lot (and it is),
+> +it's quite logical to go through all these steps which are explained here.
+> +
+> +Units are then stopped, the activation script is run, additional units that may
+
+It's supposed to be a big picture overview of the process
