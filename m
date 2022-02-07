@@ -1,15 +1,48 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/51] Merge staging-next-21.11 into staging-21.11
-Date: Mon, 07 Feb 2022 17:31:31 +0000
-Message-ID: <158493.patch.ec7c7e9acf0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/51] libtiff: add patch for CVE-2022-22844
+Date: Mon, 07 Feb 2022 17:31:32 +0000
+Message-ID: <158493.patch.70440288bc72@nixpkgs.nixlore.dev>
 In-Reply-To: <158493@nixpkgs.nixlore.dev>
 References: <158493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/ec7c7e9acf0a7244c41426835c9dc5cb7216f7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158493/commits/70440288bc72d3b6543ff8889af526e0a0456fd7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ec7c7e9acf0a7244c41426835c9dc5cb7216f7cd is a merge and has no patch of its own.]
+(cherry-picked from 0f049646e6584cc8580a0b1e13390e0d06a86639)
+---
+ pkgs/development/libraries/libtiff/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index ea246790020e..af6c4c50800e 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchurl
++, fetchpatch
+ 
+ , autoreconfHook
+ , pkg-config
+@@ -21,8 +22,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1j3snghqjbhwmnm5vz3dr1zm68dj15mgbx1wqld7vkl7n2nfaihf";
+   };
+ 
+-  # FreeImage needs this patch
+-  patches = [ ./headers.patch ];
++  patches = [
++    # FreeImage needs this patch
++    ./headers.patch
++    (fetchpatch {
++      name = "CVE-2022-22844.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/03047a26952a82daaa0792957ce211e0aa51bc64.patch";
++      sha256 = "0cfih55f5qpc84mvlwsffik80bgz6drkflkhrdyqq8m84jw3mbwb";
++    })
++  ];
+ 
+   outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
+ 
