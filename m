@@ -1,18 +1,17 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] foomatic-db ppd files
-Date: Sat, 05 Feb 2022 16:46:05 +0000
-Message-ID: <133537.c1030657116@nixpkgs.nixlore.dev>
-In-Reply-To: <133537@nixpkgs.nixlore.dev>
-References: <133537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
+Date: Mon, 07 Feb 2022 22:20:12 +0000
+Message-ID: <133431.c1031993665@nixpkgs.nixlore.dev>
+In-Reply-To: <133431@nixpkgs.nixlore.dev>
+References: <133431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#issuecomment-1030657116
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-1031993665
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Branch updated:
+once rebased, I think this is good to go. The hydra jobset looks like staging-next before we started doing stabilizaiton.
 
-* updated `foomatic-db` to version `2022-01-27`
-* rebased onto fresh `nixos-unstable`
+Used nix-review-tool to see if there was any major breakages
