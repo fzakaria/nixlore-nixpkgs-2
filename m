@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simgear: 2020.3.11 -> 2020.3.12
-Date: Mon, 07 Feb 2022 08:02:29 +0000
-Message-ID: <158448.patch.ceda5a3e788c@nixpkgs.nixlore.dev>
-In-Reply-To: <158448@nixpkgs.nixlore.dev>
-References: <158448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: v1.22.3+k3s1 -> 1.23.3+k3s1
+Date: Mon, 07 Feb 2022 08:10:26 +0000
+Message-ID: <158089.rc800398286@nixpkgs.nixlore.dev>
+In-Reply-To: <158089.rc800383788@nixpkgs.nixlore.dev>
+References: <158089@nixpkgs.nixlore.dev> <158089.rc800383788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158448/commits/ceda5a3e788c10f4ac4298e4996615fcc7d225f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#discussion_r800398286
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/simgear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+> @@ -260,32 +244,74 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # We override most of buildPhase due to peculiarities in k3s's build.
+> +  # Specifically, it has a 'go generate' which runs part of the package. See
+> +  # this comment:
+> +  # https://github.com/NixOS/nixpkgs/pull/158089#discussion_r799965694
+> +  # So, why do we use buildGoModule at all? For the `vendorSha256` / `go mod download` stuff primarily.
+> +  buildPhase = ''
+> +    # checkPhase expects this to be defined
+> +    getGoDirs() {
 
-diff --git a/pkgs/development/libraries/simgear/default.nix b/pkgs/development/libraries/simgear/default.nix
-index 3ce41e3193c5..c24c336c7289 100644
---- a/pkgs/development/libraries/simgear/default.nix
-+++ b/pkgs/development/libraries/simgear/default.nix
-@@ -4,7 +4,7 @@
- , curl
- }:
- let
--  version = "2020.3.11";
-+  version = "2020.3.12";
-   shortVersion = builtins.substring 0 6 version;
- in
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+`subPackages` and `installPhase` are a no op now.
+
+Untested but should work.
+
+```diff
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index c2af919319d..6ce1142fe40 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -221,7 +221,6 @@ buildGoModule rec {
+   version = k3sVersion;
  
-   src = fetchurl {
-     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-u438vCo7AUPR/88B0alh5WbvId0z2cx2jW2apYcdTzw=";
-+    sha256 = "sha256-W7KZzFU5qZE6tOv9YSzH3yoNi8YET2yzmThMcl23140=";
-   };
+   src = k3sRepo;
+-  subPackages = [ "cmd/k3s" ];
+   proxyVendor = true;
+   vendorSha256 = "sha256-8Yp9csyRNSYi9wo8E8mF8cu92wG1t3l18wJ8Y4L7HEA=";
  
-   nativeBuildInputs = [ cmake ];
+@@ -289,14 +288,13 @@ buildGoModule rec {
+     # use ./scripts/package-cli to run 'go generate' + 'go build'
+ 
+     ./scripts/package-cli
+-    mkdir -p $out/bin
+-    mv dist/artifacts/k3s $out/bin/k3s
+   '';
+ 
+   # Otherwise it depends on 'getGoDirs', which is normally set in buildPhase
+   doCheck = false;
+ 
+-  postInstall = ''
++  installPhase = ''
++    install dist/artifacts/k3s -Dt $out/bin
+     wrapProgram $out/bin/k3s \
+       --prefix PATH : ${lib.makeBinPath k3sRuntimeDeps} \
+       --prefix PATH : "$out/bin"
+
+```
