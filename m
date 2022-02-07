@@ -1,27 +1,27 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
-Date: Mon, 07 Feb 2022 19:07:38 +0000
-Message-ID: <158034.rc800971965@nixpkgs.nixlore.dev>
-In-Reply-To: <158034.rc800389107@nixpkgs.nixlore.dev>
-References: <158034@nixpkgs.nixlore.dev> <158034.rc800389107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.sway: add swaylock test
+Date: Mon, 07 Feb 2022 19:09:23 +0000
+Message-ID: <158027.rc800973828@nixpkgs.nixlore.dev>
+In-Reply-To: <158027.rc800246382@nixpkgs.nixlore.dev>
+References: <158027@nixpkgs.nixlore.dev> <158027.rc800246382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#discussion_r800971965
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158027#discussion_r800973828
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/wordlist.nix b/nixos/modules/misc/wordlist.nix
-> @@ -0,0 +1,116 @@
+> diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
+> @@ -121,8 +123,15 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
 > [...]
-> +in
-> +{
-> +  options = {
-> +    environment.wordlist = {
-> +      enable = mkEnableOption "wordlist environment variables.";
-> +
-> +      lists = mkOption {
-> +        type = types.nonEmptyListOf ( specType );
+>      machine.screenshot("sway_exit")
+>  
+> +    swaymsg("exec swaylock")
+> +    machine.wait_until_succeeds("pgrep -x swaylock")
+> +    machine.sleep(3)
+> +    machine.send_chars("${nodes.machine.config.users.users.alice.password}")
+> +    machine.send_key("ret")
+> +    machine.wait_until_fails("pgrep -x swaylock")
 
-I'm not quite sure I understand!  But I've made the requested change.
+Yes, IIRC the default timeout was something very long like that (not sure why though...).
