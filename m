@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Mon, 07 Feb 2022 14:33:52 +0000
-Message-ID: <143134.rc800715383@nixpkgs.nixlore.dev>
-In-Reply-To: <143134.patch.305573f8a6c9@nixpkgs.nixlore.dev>
-References: <143134@nixpkgs.nixlore.dev> <143134.patch.305573f8a6c9@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 14:47:28 +0000
+Message-ID: <143134.rc800729317@nixpkgs.nixlore.dev>
+In-Reply-To: <143134.rc800715383@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev> <143134.rc800715383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r800715383
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r800729317
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            -n ${cfg.ensureDomainName}
 > +        '';
 
-```suggestion
-        ExecPreStart = ''
-          # store the domain name if none exists
-          if ! -e /var/lib/kanidm/.domain_name; then
-            echo "${cfg.ensureDomainName}" > /var/lib/kanidm/.domain_name
-          fi
-          
-          # migrate the domain name if it differs
-          if ! cmp -s /var/lib/kandim/.domain_name <(echo "${cfg.ensureDomainName}"); then
-            ${cfg.package}/bin/kanidmd domain_name_change \
-              -c ${serverConfigFile} \
-              -n ${cfg.ensureDomainName}
-            echo "${cfg.ensureDomainName}" > /var/lib/kanidm/.domain_name
-          fi
-        '';
-```
-Something like this to resolve the initial discussion about the cost of unnecessary domain_name_changes?
+That has been resolved upstream, so `domain_name_change` is now cheap if it doesn’t actually change.
