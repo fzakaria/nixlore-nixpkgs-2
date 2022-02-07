@@ -1,27 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperwork: 2.1.0 -> 2.1.1
-Date: Mon, 07 Feb 2022 00:04:10 +0000
-Message-ID: <158048.rc800252823@nixpkgs.nixlore.dev>
-In-Reply-To: <158048.patch.b90abbc3bcf6@nixpkgs.nixlore.dev>
-References: <158048@nixpkgs.nixlore.dev> <158048.patch.b90abbc3bcf6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #155048 from mweinelt/python2-must-die"
+Date: Mon, 07 Feb 2022 00:46:33 +0000
+Message-ID: <157959.c1030960745@nixpkgs.nixlore.dev>
+In-Reply-To: <157959@nixpkgs.nixlore.dev>
+References: <157959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158048#discussion_r800252823
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157959#issuecomment-1030960745
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
-> @@ -27,12 +28,19 @@ let
-> [...]
-> -  inherit (import ./src.nix { inherit fetchFromGitLab; }) version src sample_documents;
-> +  inherit src version;
->    pname = "paperwork";
->  
-> +  sample_docs = sample_documents // {
-> +    # a trick for the update script
-> +    name = "sample_documents";
-> +    src = sample_documents;
+It would be nice to have a deprecation mechanism which is compatible with ofborg and hydra.
 
-Why exactly is this needed?
+Perhaps we could have something that is "the opposite" of how aliases work today, in which users have to explicitly opt out of. And for nixpkgs machinery we can just do something like `config.disregardDeprecations = true;` to avoid emitting stuff to stderr for ofborg and hydra.
+
+Then again, the average user will probably do something like, "Why am I getting a python is deprecation error, when I'm not using it?"
