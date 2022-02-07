@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softether: 4.29 -> 4.38
-Date: Mon, 07 Feb 2022 10:48:41 +0000
-Message-ID: <157102.merged.1644230921@nixpkgs.nixlore.dev>
-In-Reply-To: <157102@nixpkgs.nixlore.dev>
-References: <157102@nixpkgs.nixlore.dev>
+Subject: Re: screen unlocking broken by recent pam changes (in most lockers)
+Date: Mon, 07 Feb 2022 18:33:26 +0000
+Message-ID: <157112.c1031787850@nixpkgs.nixlore.dev>
+In-Reply-To: <157112@nixpkgs.nixlore.dev>
+References: <157112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157102
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157112#issuecomment-1031787850
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95d1530adce44d125a0d1c228360b6ff07fc020f.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/i3lock-on-nixos-via-home-manager-authentication-failure/17540/3
