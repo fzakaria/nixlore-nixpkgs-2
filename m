@@ -1,16 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "tomprince" <tomprince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamehub: init at 0.16.3-2
-Date: Mon, 07 Feb 2022 15:39:18 +0000
-Message-ID: <158044.c1031606808@nixpkgs.nixlore.dev>
-In-Reply-To: <158044@nixpkgs.nixlore.dev>
-References: <158044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-utils: 1.2 -> 2.0
+Date: Mon, 07 Feb 2022 16:08:44 +0000
+Message-ID: <157761.c1031640830@nixpkgs.nixlore.dev>
+In-Reply-To: <157761@nixpkgs.nixlore.dev>
+References: <157761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158044#issuecomment-1031606808
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157761#issuecomment-1031640830
+X-GitHub-Login: tomprince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the core dump:
-https://e1.pcloud.link/publink/show?code=XZjCbpZjM2kWKiP6MFWvJI3WD6DBBtt9dw7
+Is this something that would be eligible for backporting to 21.11? This package was the only reverse dependency on python 2 for some servers on nixos 21.11 that I help manage.
