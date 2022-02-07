@@ -1,12 +1,12 @@
 From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.indent-detector-vim: init at 2015-07-06
-Date: Mon, 07 Feb 2022 17:25:35 +0000
-Message-ID: <158492.patch.ddef94a80cdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.select-and-search: init at 2014-08-04
+Date: Mon, 07 Feb 2022 17:25:36 +0000
+Message-ID: <158492.patch.4612e133d8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <158492@nixpkgs.nixlore.dev>
 References: <158492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158492/commits/ddef94a80cddeef1d15e12af8945b67a4516a95c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158492/commits/4612e133d8bb2c7c3e319e6fa43c304c0c9eb177
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 210aa3e817cb..4509540b2379 100644
+index 4509540b2379..c1decfe92e64 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2745,6 +2745,18 @@ final: prev:
-     meta.homepage = "https://github.com/lukas-reineke/indent-blankline.nvim/";
+@@ -5783,6 +5783,18 @@ final: prev:
+     meta.homepage = "https://github.com/RobertAudi/securemodelines/";
    };
  
-+  indent-detector-vim = buildVimPluginFrom2Nix {
-+    pname = "indent-detector.vim";
-+    version = "2015-07-06";
++  select-and-search = buildVimPluginFrom2Nix {
++    pname = "select-and-search";
++    version = "2014-08-04";
 +    src = fetchFromGitHub {
 +      owner = "luochen1990";
-+      repo = "indent-detector.vim";
-+      rev = "a0a66b836cef8f89b8f36b33881fa22d7b9a5816";
-+      sha256 = "1l455myr9p621liqd1iyv850ksbrzc7vagn9nq5n0v9i87albmhp";
++      repo = "select-and-search";
++      rev = "6d599c6d64201c0a15a57b650bfa1ec90c1e4052";
++      sha256 = "1wd3q8qi8dmjv99x6xlj819gbqj3yh7yn5fa5iid72nylwfh4il0";
 +    };
-+    meta.homepage = "https://github.com/luochen1990/indent-detector.vim/";
++    meta.homepage = "https://github.com/luochen1990/select-and-search/";
 +  };
 +
-   indentLine = buildVimPluginFrom2Nix {
-     pname = "indentLine";
-     version = "2021-01-28";
+   self = buildVimPluginFrom2Nix {
+     pname = "self";
+     version = "2014-05-28";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 159fcb565607..55a0f553cd9f 100644
+index 55a0f553cd9f..968f6ab1e838 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -432,6 +432,7 @@ lukas-reineke/cmp-under-comparator
- lukas-reineke/indent-blankline.nvim
- lukaszkorecki/workflowish
+@@ -434,6 +434,7 @@ lukaszkorecki/workflowish
  lumiliet/vim-twig
-+luochen1990/indent-detector.vim
+ luochen1990/indent-detector.vim
  luochen1990/rainbow
++luochen1990/select-and-search
  luukvbaal/stabilize.nvim
  lyokha/vim-xkbswitch
+ m-pilia/vim-ccls
