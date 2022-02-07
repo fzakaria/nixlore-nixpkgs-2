@@ -1,15 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "puzzelpunk" <puzzelpunk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.18 -> 1.19.2
-Date: Fri, 28 Jan 2022 19:28:27 +0000
-Message-ID: <111945.merged.1643398107@nixpkgs.nixlore.dev>
-In-Reply-To: <111945@nixpkgs.nixlore.dev>
-References: <111945@nixpkgs.nixlore.dev>
+Subject: Re: Docker bypasses NixOS firewall exposing ports on the external interface
+Date: Mon, 07 Feb 2022 04:08:29 +0000
+Message-ID: <111852.c1031051463@nixpkgs.nixlore.dev>
+In-Reply-To: <111852@nixpkgs.nixlore.dev>
+References: <111852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111945
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111852#issuecomment-1031051463
+X-GitHub-Login: puzzelpunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f8ef6f38017a9f5ff12932edfcaa56065888236.
+Just want to add that I believe you can disable this behavior by instructing the docker daemon not to manage iptables.
+
+This can be done by passing the following arguments to `dockerd`:
+
+```
+      --iptables                              Enable addition of iptables rules (default true)
+      --ip6tables                            Enable addition of ip6tables rules (default false)
+```
+
+In a `configuration.nix` file it can be set as follows:
+
+```
+virtualisation.docker.extraOptions = ''--iptables=false --ip6tables=false';
+```
+
+You can verify the additional flags have been passed via `ssystemctl status docker | grep "libexec/docker/dockerd"`
+
+You may need to flush iptables rules to see this take effect, I believe that can be achieved by restarting. There may be another way to flush the rules without restarting but I'm not sure how to do this in NixOS.
+
+More info at:
+
+https://docs.docker.com/network/iptables/#prevent-docker-from-manipulating-iptables
