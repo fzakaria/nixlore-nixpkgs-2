@@ -1,15 +1,17 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker fails due to storage driver (ZFS with Zen Kernel)
-Date: Mon, 07 Feb 2022 10:34:43 +0000
-Message-ID: <158459.c1031316693@nixpkgs.nixlore.dev>
-In-Reply-To: <158459@nixpkgs.nixlore.dev>
-References: <158459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hylafaxplus: 7.0.4 -> 7.0.5
+Date: Mon, 07 Feb 2022 10:34:52 +0000
+Message-ID: <158259.r874476240@nixpkgs.nixlore.dev>
+In-Reply-To: <158259@nixpkgs.nixlore.dev>
+References: <158259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158459#issuecomment-1031316693
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158259#pullrequestreview-874476240
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC upstream has never picked ZFS storage driver out of the box, even if ZFS is being used.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
