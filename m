@@ -1,46 +1,39 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: fix linux url and updater
-Date: Mon, 07 Feb 2022 16:31:00 +0000
-Message-ID: <158477.c1031666345@nixpkgs.nixlore.dev>
-In-Reply-To: <158477@nixpkgs.nixlore.dev>
-References: <158477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pikchr -> unstable-2021-07-22 -> unstable-2022-01-30
+Date: Mon, 07 Feb 2022 16:37:45 +0000
+Message-ID: <158487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158477#issuecomment-1031666345
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158487
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben did you run this from aarch64?
+###### Motivation for this change
 
-```console
-nixpkgs-review pr 158477                                                 nixpkgs-review
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/158477/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 42, done.
-remote: Counting objects: 100% (37/37), done.
-remote: Compressing objects: 100% (22/22), done.
-remote: Total 42 (delta 19), reused 20 (delta 15), pack-reused 5
-Unpacking objects: 100% (42/42), 346.68 KiB | 1.65 MiB/s, done.
-From github.com:NixOS/nixpkgs
-   090f0937fbd..21e7625d685  master                -> refs/nixpkgs-review/0
- + 2696838c7ea...87ef1e84fd0 refs/pull/158477/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/nixpkgs 21e7625d6854a95d1ecb4e463a7f1e52513ad7b4
-Preparing worktree (detached HEAD 21e7625d685)
-Updating files: 100% (29458/29458), done.
-HEAD is now at 21e7625d685 bloomrpc: init at 1.5.3 (#120292)
-$ nix-env --option system aarch64-darwin -f /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit --no-ff 87ef1e84fd0b75a6e1c7dcab0fed06cb08d6f34c
-Automatic merge went well; stopped before committing as requested
-$ nix-env --option system aarch64-darwin -f /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/nixpkgs -qaP --xml --out-path --show-trace --meta
-1 package updated:
-slack (4.22.0 → 4.23.0)
+###### Things done
 
-$ nix --experimental-features nix-command build --no-link --keep-going -f /Users/hlodversigurdsson/.cache/nixpkgs-review/pr-158477/build.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/158477
-
-1 package built:
-slack
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158487
+base-commit: 21e7625d6854a95d1ecb4e463a7f1e52513ad7b4
