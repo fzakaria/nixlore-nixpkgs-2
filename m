@@ -1,41 +1,41 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: fix linux url and updater
-Date: Mon, 07 Feb 2022 17:21:01 +0000
-Message-ID: <158477.c1031719156@nixpkgs.nixlore.dev>
-In-Reply-To: <158477@nixpkgs.nixlore.dev>
-References: <158477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update vim-plugin-names
+Date: Mon, 07 Feb 2022 17:25:34 +0000
+Message-ID: <158492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158477#issuecomment-1031719156
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158492
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben 
+###### Motivation for this change
 
-this is really strange, the url which is logged in your pr review logs, is working fine
+Add more vim plugins
 
-```console
-> wget https://downloads.slack-edge.com/releases/macos/4.23.0/prod/arm64/Slack-4.23.0-macOS.dmg
---2022-02-07 19:17:44--  https://downloads.slack-edge.com/releases/macos/4.23.0/prod/arm64/Slack-4.23.0-macOS.dmg
-Resolving downloads.slack-edge.com (downloads.slack-edge.com)... 52.85.158.107, 52.85.158.35, 52.85.158.87, ...
-Connecting to downloads.slack-edge.com (downloads.slack-edge.com)|52.85.158.107|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 88498126 (84M) [application/octet-stream]
-Saving to: ‘Slack-4.23.0-macOS.dmg’
+###### Things done
 
-Slack-4.23.0-macOS.dmg                  100%[=============================================================================>]  84,40M  6,11MB/s    in 13s
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-2022-02-07 19:17:58 (6,47 MB/s) - ‘Slack-4.23.0-macOS.dmg’ saved [88498126/88498126]
-```
-
-and the integrity fits
-
-```console
-nix-prefetch-url https://downloads.slack-edge.com/releases/macos/4.23.0/prod/arm64/Slack-4.23.0-macOS.dmg
-path is '/nix/store/x8g6n4wxr7c2fvnfxlwi6kx26snh4mfm-Slack-4.23.0-macOS.dmg'
-053psiqysyi7l8pviq0vwvk2azlxcpdrwfa0b99f1h6lbfcf48f3
-```
-
-Strange, could this be a region whitelist thing going on?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158492
+base-commit: a65bfdedbeb190266fb7f2a4e9ca86a17206a7ab
