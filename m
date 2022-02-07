@@ -1,15 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: init moosefs module and test
-Date: Mon, 07 Feb 2022 09:48:33 +0000
-Message-ID: <140891.merged.1644227313@nixpkgs.nixlore.dev>
-In-Reply-To: <140891@nixpkgs.nixlore.dev>
-References: <140891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update liquidsoap to 2.0.5
+Date: Mon, 07 Feb 2022 10:41:56 +0000
+Message-ID: <140777.rc800525047@nixpkgs.nixlore.dev>
+In-Reply-To: <140777.patch.a84778780345@nixpkgs.nixlore.dev>
+References: <140777@nixpkgs.nixlore.dev> <140777.patch.a84778780345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140891
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777#discussion_r800525047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 768dd747386a71a1594eda29ae2e837725a2f5be.
+> diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
+> @@ -1,73 +1,95 @@
+> [...]
+> -  buildInputs =
+> -    [ which ocamlPackages.ocaml ocamlPackages.findlib
+> -      libao portaudio alsa-lib libpulseaudio libjack2
+> -      libsamplerate libmad taglib lame libogg
+> -      libvorbis speex libtheora libopus zlib
+> -      faad2 flac ladspaH ffmpeg frei0r dssi
+> -      ocamlPackages.xmlm ocamlPackages.ocaml_pcre
+> +  buildInputs =[
+
+```suggestion
+  buildInputs = [
+```
