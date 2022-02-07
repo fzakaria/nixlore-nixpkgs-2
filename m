@@ -1,27 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
-Date: Mon, 07 Feb 2022 04:21:29 +0000
-Message-ID: <155290.rc800306222@nixpkgs.nixlore.dev>
-In-Reply-To: <155290.rc785867678@nixpkgs.nixlore.dev>
-References: <155290@nixpkgs.nixlore.dev> <155290.rc785867678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] medusa: unstable-2018-12-16 -> unstable-2021-01-03
+Date: Mon, 07 Feb 2022 07:48:04 +0000
+Message-ID: <155206.c1031164418@nixpkgs.nixlore.dev>
+In-Reply-To: <155206@nixpkgs.nixlore.dev>
+References: <155206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#discussion_r800306222
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155206#issuecomment-1031164418
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +    # fix exit code for test script
-> +    substituteInPlace tests/test.py \
-> +      --replace 'unittest.TextTestRunner(verbosity=2).run(testsuite)' 'sys.exit(not unittest.TextTestRunner(verbosity=2).run(testsuite).wasSuccessful())'
-> +
-> +    # fix test_rename_config
-> +    # TODO remove after next version
-> +    substituteInPlace tests/testcases/test_migrations.py \
-> +      --replace 'os.rmdir(new)' 'import shutil;shutil.rmtree(new)'
-
-This is now upstreamed
+Does not seem to happen.
