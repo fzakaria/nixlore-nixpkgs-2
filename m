@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move GCE config to google-guest-agent
-Date: Sun, 06 Feb 2022 10:27:27 +0000
-Message-ID: <150837.merged.1644143247@nixpkgs.nixlore.dev>
-In-Reply-To: <150837@nixpkgs.nixlore.dev>
-References: <150837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfUnstable: 2021-11-16 -> unstable-2021-12-07
+Date: Mon, 07 Feb 2022 07:41:11 +0000
+Message-ID: <150588.c1031160417@nixpkgs.nixlore.dev>
+In-Reply-To: <150588@nixpkgs.nixlore.dev>
+References: <150588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150837
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150588#issuecomment-1031160417
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def482e28d4085de3c1462275dc15b351c4a1020.
+Does not seem to happen.
