@@ -1,41 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pillow: 9.0.0 -> 9.0.1
-Date: Mon, 07 Feb 2022 14:26:08 +0000
-Message-ID: <158475.patch.4f4fa7d0e801@nixpkgs.nixlore.dev>
-In-Reply-To: <158475@nixpkgs.nixlore.dev>
-References: <158475@nixpkgs.nixlore.dev>
+Subject: Pipewire Update Broke EasyEffects
+Date: Mon, 07 Feb 2022 14:29:41 +0000
+Message-ID: <158476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158475/commits/4f4fa7d0e801c39f0885465a232789c0502d6665
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158476
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-pillow/Pillow/releases/tag/9.0.1
+### Describe the bug
+After the recent update to Pipewire ( two commits on master branch: 3beb2a3aff32a380ca9b511270e4044ae283bf08 40af850b99185933bca50ad533bbfbdbf4118c1b ) EasyEffects always crashes when any sound playback is attempted.
 
-Fixes: CVE-2022-22817, CVE-2022-24303
+### Steps To Reproduce
+1. Use Pipewire
+2. Install EasyEffects and maybe add an effect ( I did not think to test an empty chain ).
+
+### Expected behavior
+Playback of appropriately filtered sound.
+
+### Additional context
+I use bs2b and equalizer. After I reverted the two commits in my fork of nixpkgs, the program works properly.
+
+### Notify maintainers
+@jansol @jtojnar @Kranzes 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/nlmr383l7l3lbhmy6gm5rc7z1ldy2l3n-nix-info
+copying path '/nix/store/nlmr383l7l3lbhmy6gm5rc7z1ldy2l3n-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.7, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0pre20220127_558c4ee`
+ - channels(root): `"nixos-22.05pre347947.689b76bcf36"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 57b085a54051..4ecb138615c5 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -5,13 +5,13 @@
- 
- import ./generic.nix (rec {
-   pname = "Pillow";
--  version = "9.0.0";
-+  version = "9.0.1";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0gjry0yqryd2678sm47jhdnbghzxn5wk8pgyaqwr4qi7x5ijjvpf";
-+    sha256 = "bIvII4p9/a96dfXsWmY/QXP4w2flo5+H5yBJXh7tdfo=";
-   };
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/issues/158476
