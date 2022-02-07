@@ -1,12 +1,12 @@
 From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
-Date: Mon, 07 Feb 2022 17:01:58 +0000
-Message-ID: <157329.rc800867362@nixpkgs.nixlore.dev>
+Date: Mon, 07 Feb 2022 17:03:32 +0000
+Message-ID: <157329.rc800868935@nixpkgs.nixlore.dev>
 In-Reply-To: <157329.r874948700@nixpkgs.nixlore.dev>
 References: <157329@nixpkgs.nixlore.dev> <157329.r874948700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r800867362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r800868935
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,9 @@ Content-Transfer-Encoding: 8bit
 > +  <para>
 > +    The activation script is a bash script called to activate the new
 > +    configuration. Since its contents are dependant on your system
+> +    configuration, the contents may differ. This chapter explains how
+> +    the script works in general, and some common NixOS snippets. Please
 
 ```suggestion
-    configuration. Since its contents are dependent on your system
+    the script works in general and some common NixOS snippets. Please
 ```
