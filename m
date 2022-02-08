@@ -1,31 +1,24 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: fix jonringer entry
-Date: Tue, 08 Feb 2022 02:49:49 +0000
-Message-ID: <158540.patch.9c856b7d9150@nixpkgs.nixlore.dev>
-In-Reply-To: <158540@nixpkgs.nixlore.dev>
-References: <158540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.5 -> 0.5.2
+Date: Tue, 08 Feb 2022 02:52:50 +0000
+Message-ID: <158519.r875467076@nixpkgs.nixlore.dev>
+In-Reply-To: <158519@nixpkgs.nixlore.dev>
+References: <158519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158540/commits/9c856b7d91505ad13bd03ceb1e2085f068c46ba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158519#pullrequestreview-875467076
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 935097ed9d90..8451971f2cfb 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -8,7 +8,7 @@
- # Mentioned users will get code review requests.
- 
- # Release managers, release branch only
--/ @jonringer
-+* @jonringer
- 
- # This file
- /.github/CODEOWNERS @edolstra
+LGTM
+
+Result of nixpkgs-review pr 158519 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.pywizlight
+- python39Packages.pywizlight
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
