@@ -1,30 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.astropy-extension-helpers: fix version number
-Date: Tue, 08 Feb 2022 19:14:28 +0000
-Message-ID: <158650.r876534424@nixpkgs.nixlore.dev>
-In-Reply-To: <158650@nixpkgs.nixlore.dev>
-References: <158650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivebox: refactor and fix
+Date: Tue, 08 Feb 2022 19:15:41 +0000
+Message-ID: <158588.c1032970138@nixpkgs.nixlore.dev>
+In-Reply-To: <158588@nixpkgs.nixlore.dev>
+References: <158588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158650#pullrequestreview-876534424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158588#issuecomment-1032970138
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/158650
-
-2 packages failed to build:
-python310Packages.spectral-cube python39Packages.spectral-cube
-
-30 packages built:
-python310Packages.aplpy python310Packages.asdf python310Packages.astropy python310Packages.astropy-extension-helpers python310Packages.astropy-healpix python310Packages.astroquery python310Packages.casa-formats-io python310Packages.drms python310Packages.pyavm python310Packages.pyregion python310Packages.pytest-astropy python310Packages.pytest-astropy-header python310Packages.radio_beam python310Packages.reproject python310Packages.sunpy python39Packages.aplpy python39Packages.asdf python39Packages.astropy python39Packages.astropy-extension-helpers python39Packages.astropy-healpix python39Packages.astroquery python39Packages.casa-formats-io python39Packages.drms python39Packages.pyavm python39Packages.pyregion python39Packages.pytest-astropy python39Packages.pytest-astropy-header python39Packages.radio_beam python39Packages.reproject python39Packages.sunpy
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
