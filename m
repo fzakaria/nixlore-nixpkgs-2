@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mat2: fix nautilus-extension
-Date: Tue, 08 Feb 2022 00:05:53 +0000
-Message-ID: <157544.c1032070183@nixpkgs.nixlore.dev>
-In-Reply-To: <157544@nixpkgs.nixlore.dev>
-References: <157544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: 4.2.10 -> 4.2.12
+Date: Tue, 08 Feb 2022 08:29:55 +0000
+Message-ID: <157538.merged.1644308995@nixpkgs.nixlore.dev>
+In-Reply-To: <157538@nixpkgs.nixlore.dev>
+References: <157538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157544#issuecomment-1032070183
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157538
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How much does this add to mat2's closure? (I forgot which commands tell you that.)
+Merged into master as abaa425673163610e1b33ed57205e93c52b5ad37.
