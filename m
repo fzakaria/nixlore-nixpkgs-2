@@ -1,74 +1,40 @@
-From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/1password-gui: init at 8.5.0
-Date: Tue, 08 Feb 2022 18:07:36 +0000
-Message-ID: <158670.patch.66b22514e5d3@nixpkgs.nixlore.dev>
-In-Reply-To: <158670@nixpkgs.nixlore.dev>
-References: <158670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.click-configfile: adjust install_requires
+Date: Tue, 08 Feb 2022 18:08:57 +0000
+Message-ID: <158671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158670/commits/66b22514e5d353b15180afe7b842be52ee1286b3
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158671
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the 1password module
----
- nixos/modules/programs/_1password-gui.nix | 48 +++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 nixos/modules/programs/_1password-gui.nix
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/166237587)
 
-diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
-new file mode 100644
-index 000000000000..649468413e3f
---- /dev/null
-+++ b/nixos/modules/programs/_1password-gui.nix
-@@ -0,0 +1,48 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.programs._1password-gui;
-+
-+in {
-+  options = {
-+    programs._1password-gui = {
-+      enable = mkEnableOption "The 1Password Desktop application with browser integration";
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs._1password-gui;
-+        defaultText = literalExpression "pkgs._1password-gui";
-+        example = literalExpression "pkgs._1password-gui";
-+        description = ''
-+          The 1Password derivation to use. This can be used to upgrade from the stable release that we keep in nixpkgs to the betas.
-+          '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+    users.groups.onepassword = {};
-+
-+    security.wrappers = {
-+      "1Password-BrowserSupport" =
-+        { source = "${cfg.package}/share/1password/1Password-BrowserSupport";
-+          owner = "root";
-+          group = "onepassword";
-+          setuid = false;
-+          setgid = true;
-+        };
-+
-+      "1Password-KeyringHelper" =
-+        { source = "${cfg.package}/share/1password/1Password-KeyringHelper";
-+          owner = "root";
-+          group = "onepassword";
-+          setuid = true;
-+          setgid = true;
-+        };
-+    };
-+
-+  };
-+}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158671
+base-commit: d24b8431aaed3f7e959bef5cf155cc58a9e6be07
