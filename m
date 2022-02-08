@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Leon-Plickat" <Leon-Plickat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow: 9.0.0 -> 9.0.1
-Date: Tue, 08 Feb 2022 22:12:06 +0000
-Message-ID: <158475.c1033114792@nixpkgs.nixlore.dev>
-In-Reply-To: <158475@nixpkgs.nixlore.dev>
-References: <158475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lswt: init at 1.0.4
+Date: Tue, 08 Feb 2022 22:27:34 +0000
+Message-ID: <158529.c1033126316@nixpkgs.nixlore.dev>
+In-Reply-To: <158529@nixpkgs.nixlore.dev>
+References: <158529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158475#issuecomment-1033114792
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158529#issuecomment-1033126316
+X-GitHub-Login: Leon-Plickat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do the backport...
+> t currently only works with river afaik since sway uses an older version of the protocol (@Leon-Plickat?)
+
+The master branch of lswt works with Sway version 1.7.
+
+lswt version 1.0.3 has a bug that is now hit due to a recent change in wlroots, I will release version 1.0.4 shortly.
