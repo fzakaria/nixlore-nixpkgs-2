@@ -1,15 +1,23 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: fix jonringer entry
-Date: Tue, 08 Feb 2022 08:29:57 +0000
-Message-ID: <158540.c1032341646@nixpkgs.nixlore.dev>
-In-Reply-To: <158540@nixpkgs.nixlore.dev>
-References: <158540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add jonringer for all backport PRs
+Date: Tue, 08 Feb 2022 08:30:19 +0000
+Message-ID: <158267.rc801374090@nixpkgs.nixlore.dev>
+In-Reply-To: <158267.rc800521438@nixpkgs.nixlore.dev>
+References: <158267@nixpkgs.nixlore.dev> <158267.rc800521438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158540#issuecomment-1032341646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158267#discussion_r801374090
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm merging fast.  We already had the _policy_ discussion, and the syntax now seems fairly certain as well.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -7,6 +7,9 @@
+>  # For documentation on this file, see https://help.github.com/articles/about-codeowners/
+>  # Mentioned users will get code review requests.
+>  
+> +# Release managers, release branch only
+> +/ @jonringer
+
+Pushed.
