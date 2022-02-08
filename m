@@ -1,12 +1,12 @@
 From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/1password-gui: init at 8.6.0
-Date: Tue, 08 Feb 2022 18:46:06 +0000
-Message-ID: <158670.rc801953198@nixpkgs.nixlore.dev>
-In-Reply-To: <158670.rc801943093@nixpkgs.nixlore.dev>
-References: <158670@nixpkgs.nixlore.dev> <158670.rc801943093@nixpkgs.nixlore.dev>
+Date: Tue, 08 Feb 2022 18:49:33 +0000
+Message-ID: <158670.rc801955938@nixpkgs.nixlore.dev>
+In-Reply-To: <158670.rc801945270@nixpkgs.nixlore.dev>
+References: <158670@nixpkgs.nixlore.dev> <158670.rc801945270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158670#discussion_r801953198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158670#discussion_r801955938
 X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
 > @@ -0,0 +1,55 @@
 > [...]
+> +      description = ''
 > +        The 1Password derivation to use. This can be used to upgrade from the stable release that we keep in nixpkgs to the betas.
 > +        '';
 > +    };
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  config = mkIf cfg.enable {
 > +    environment.systemPackages = [ package ];
-> +    users.groups.onepassword.gid = cfg.groupId;
 
-Switched. Thanks!
+And now that is fixed.
