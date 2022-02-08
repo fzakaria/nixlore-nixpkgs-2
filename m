@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wabt: 1.0.25 -> 1.0.26
-Date: Tue, 08 Feb 2022 05:17:23 +0000
-Message-ID: <158550.patch.82e0275a9fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <158550@nixpkgs.nixlore.dev>
-References: <158550@nixpkgs.nixlore.dev>
+Subject: Re: v8 fails to build on darwin
+Date: Tue, 08 Feb 2022 05:21:13 +0000
+Message-ID: <158076.c1032225141@nixpkgs.nixlore.dev>
+In-Reply-To: <158076@nixpkgs.nixlore.dev>
+References: <158076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158550/commits/82e0275a9fc1f8e27aa6425ce43e7b4effc232eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076#issuecomment-1032225141
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wabt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> So the actual step is:
+> 
+> ```
+> [274/3262] LINK default/bytecode_builtins_list_generator
+> FAILED: default/bytecode_builtins_list_generator
+> python3 "../../build/toolchain/gcc_link_wrapper.py" --output="default/bytecode_builtins_list_generator" -- clang++ -fuse-ld=lld -Wl,-fatal_warnings -Wl,--color-diagnostics -stdlib=libc++ -arch x86_64 -no-canonical-prefixes -isysroot ../../../../../../nix/store/dv68n128pgabr15ys9gs4gmakra2n333-xcodebuild-0.1.2-pre/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.12.sdk -mmacosx-version-min=10.11.0 -Wl,-ObjC -Wl,-dead_strip -o "default/bytecode_builtins_list_generator"  @"default/bytecode_builtins_list_generator.rsp"
+> clang++: error: invalid linker name in argument '-fuse-ld=lld'
+> ```
 
-diff --git a/pkgs/development/tools/wabt/default.nix b/pkgs/development/tools/wabt/default.nix
-index 5568f8c457ac..2ce704a00b67 100644
---- a/pkgs/development/tools/wabt/default.nix
-+++ b/pkgs/development/tools/wabt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wabt";
--  version = "1.0.25";
-+  version = "1.0.26";
- 
-   src = fetchFromGitHub {
-     owner = "WebAssembly";
-     repo = "wabt";
-     rev = version;
--    sha256 = "sha256-2go4HR/z96ONisXBGZDSIB5vXtHvRqBMhHOQTBL5G5w=";
-+    sha256 = "sha256-xX654awHD7tHRhM6VYmbgsX3/XQDLmAUJ1EpBIQMc3M=";
-     fetchSubmodules = true;
-   };
- 
+This does look like bazel.
+
+> 
+> I'm pointing the `clang_base_path` at `symlinkJoin { name= "llvmCcAndBintools"; paths = [ stdenv.cc llvm lld ]; }` and that includes `clang`, `clang++`, `llvm-ar`, `lld` so in theory all the needed parts - listing it in nix/store confirms. (it's in nativeBuildInputs too)
+> 
+
+I was assuming that clang itself is getting called by an absolute path $clang_base_path/bin/clang++, but clang++ itself doesn't know about $clang_base_path, it can only lookup executables in $PATH.
