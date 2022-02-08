@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/users+nixos/lightdm: fixed users starting at 1000, and system users below 1000
-Date: Tue, 08 Feb 2022 16:06:47 +0000
-Message-ID: <153127.rc801801619@nixpkgs.nixlore.dev>
+Date: Tue, 08 Feb 2022 17:04:10 +0000
+Message-ID: <153127.rc801861454@nixpkgs.nixlore.dev>
 In-Reply-To: <153127.rc801779235@nixpkgs.nixlore.dev>
 References: <153127@nixpkgs.nixlore.dev> <153127.rc801779235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153127#discussion_r801801619
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153127#discussion_r801861454
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -              isEffectivelySystemUser = user.isSystemUser || (user.uid != null && user.uid < 500);
 > +              isEffectivelySystemUser = user.isSystemUser || (user.uid != null && user.uid < 1000);
 
-:+1: ok, I think it should remain "(below X)" in the docs above on L99 so "(below 1000)", or the docs above should distinctly mention below 400 are statically reserved
+Seems to be the better option, to just keep it like `(below X)`.
+Otherwise the UID description should be changed as well...
+
+It's however weird that it's not documented/mentioned the static UIDs, I wonder how many have issues because of this.
