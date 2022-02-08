@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] electron: mark versions <= 13 as EOL
-Date: Tue, 08 Feb 2022 09:12:25 +0000
-Message-ID: <158574.merged.1644311545@nixpkgs.nixlore.dev>
-In-Reply-To: <158574@nixpkgs.nixlore.dev>
-References: <158574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hwi: relax typing-extensions constraint
+Date: Tue, 08 Feb 2022 09:13:08 +0000
+Message-ID: <158572.c1032379194@nixpkgs.nixlore.dev>
+In-Reply-To: <158572@nixpkgs.nixlore.dev>
+References: <158572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158572#issuecomment-1032379194
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 11a998f6cbbdc8178cecb588b4466db689b71801.
+@GrahamcOfBorg build python3Packages.hwi hwi
