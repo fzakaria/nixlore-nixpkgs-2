@@ -1,31 +1,17 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etcher: downgrade electron to v12
-Date: Tue, 08 Feb 2022 21:29:24 +0000
-Message-ID: <158715.patch.dc6cbf16b8f3@nixpkgs.nixlore.dev>
-In-Reply-To: <158715@nixpkgs.nixlore.dev>
-References: <158715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
+Date: Tue, 08 Feb 2022 21:35:04 +0000
+Message-ID: <158605.c1033084265@nixpkgs.nixlore.dev>
+In-Reply-To: <158605@nixpkgs.nixlore.dev>
+References: <158605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158715/commits/dc6cbf16b8f3f1d7efd8d80f8dbac7cc3209047e
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#issuecomment-1033084265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4c29aef9900..bf3f347f90d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5142,7 +5142,7 @@ with pkgs;
-   escrotum = callPackage ../tools/graphics/escrotum { };
- 
-   etcher = callPackage ../tools/misc/etcher {
--    electron = electron_14;
-+    electron = electron_12;
-   };
- 
-   ethercalc = callPackage ../servers/web-apps/ethercalc { };
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/4
