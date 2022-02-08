@@ -1,37 +1,17 @@
-From: "ajs124" <git@ajs124.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.twisted: 21.7.0 -> 22.2.0
-Date: Tue, 08 Feb 2022 13:55:54 +0000
-Message-ID: <158622.patch.f31c35ab3d5f@nixpkgs.nixlore.dev>
-In-Reply-To: <158622@nixpkgs.nixlore.dev>
-References: <158622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
+Date: Tue, 08 Feb 2022 14:00:50 +0000
+Message-ID: <158605.c1032640637@nixpkgs.nixlore.dev>
+In-Reply-To: <158605@nixpkgs.nixlore.dev>
+References: <158605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158622/commits/f31c35ab3d5f861b3fe5be987064ab338502ba1d
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#issuecomment-1032640637
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twisted/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> there has been a related/previous attempt in #120260 as well
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index b09ccebde198..4641e4af4046 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -17,12 +17,12 @@
- }:
- buildPythonPackage rec {
-   pname = "Twisted";
--  version = "21.7.0";
-+  version = "22.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    sha256 = "01lh225d7lfnmfx4f4kxwl3963gjc9yg8jfkn1w769v34ia55mic";
-+    sha256 = "1wml02jxni8k15984pskks7d6yin81w4d2ac026cpyiqd0gjpwsp";
-   };
- 
-   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink pyhamcrest attrs setuptools typing-extensions ];
+I consider that approach superseded. It does not really reflect what RFC42 intended and there hasn't been any work on it in a while.
