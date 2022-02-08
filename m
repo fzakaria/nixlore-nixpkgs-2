@@ -1,27 +1,23 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fragments: 1.5 -> 2.0.2
-Date: Tue, 08 Feb 2022 22:36:15 +0000
-Message-ID: <158706.rc802117374@nixpkgs.nixlore.dev>
-In-Reply-To: <158706.rc802046263@nixpkgs.nixlore.dev>
-References: <158706@nixpkgs.nixlore.dev> <158706.rc802046263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gd: enable AVIF support
+Date: Tue, 08 Feb 2022 22:36:50 +0000
+Message-ID: <158698.rc802117680@nixpkgs.nixlore.dev>
+In-Reply-To: <158698.rc802008169@nixpkgs.nixlore.dev>
+References: <158698@nixpkgs.nixlore.dev> <158698.rc802008169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158706#discussion_r802117374
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158698#discussion_r802117680
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
-> @@ -1,76 +1,82 @@
-> [...]
-> -    sha256 = "0x1kafhlgyi65l4w67c24r8mpvasg3q3c4wlgnjc9sxvp6ki7xbn";
-> +    sha256 = "sha256-3/v+MK7Zzn2tnUOe5cW35I5nJ+EsMUaqzTr25EloJ/k=";
->    };
+> diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+> @@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ autoconf automake pkg-config ];
 >  
->    patches = [
-> -    # Fix dependency resolution
-> -    ./dependency-resolution.patch
-> +    ./remove_meson_postinstall.patch
+>    buildInputs = [ zlib fontconfig freetype ];
+> -  propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm ];
+> +  propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm libavif ];
 
-What should I do? Keep it as is or use the script and use your PR as a patch?
+It appears they have been introduced in https://github.com/NixOS/nixpkgs/commit/8b2fc35987e62c079fd50980782495360039a9c1. Not really much of context. I would move them to `buildInputs` as well.
