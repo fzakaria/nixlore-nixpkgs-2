@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rikhuijzer" <rikhuijzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: fix packages.json.br for tarball
-Date: Tue, 08 Feb 2022 06:23:14 +0000
-Message-ID: <158548.c1032253786@nixpkgs.nixlore.dev>
-In-Reply-To: <158548@nixpkgs.nixlore.dev>
-References: <158548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia_17-bin: 1.7.1 -> 1.7.2
+Date: Tue, 08 Feb 2022 06:23:37 +0000
+Message-ID: <158553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158548#issuecomment-1032253786
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158553
+X-GitHub-Login: rikhuijzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was an open PR for this: https://github.com/NixOS/nixpkgs/pull/158011
+Minor version increase. The Julia 1.7.2 binary got released 1 hour ago (https://discourse.julialang.org/t/julia-v1-7-2-has-been-released/75994).
+
+The previous PR to bump from 1.7.0 to 1.7.1 is at https://github.com/NixOS/nixpkgs/pull/151913.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158553
+base-commit: f3cb640d5823ab2b5415241698e395d6a58ae155
