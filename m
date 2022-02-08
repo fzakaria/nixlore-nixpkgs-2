@@ -1,30 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivebox: refactor and fix
-Date: Tue, 08 Feb 2022 20:54:24 +0000
-Message-ID: <158704.rc802049585@nixpkgs.nixlore.dev>
-In-Reply-To: <158704.patch.fa756c83f3ab@nixpkgs.nixlore.dev>
-References: <158704@nixpkgs.nixlore.dev> <158704.patch.fa756c83f3ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
+Date: Tue, 08 Feb 2022 20:55:22 +0000
+Message-ID: <158669.c1033053056@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158704#discussion_r802049585
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1033053056
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
-> @@ -1,27 +1,22 @@
-> [...]
-> -    version = "3.1.7";
-> -    src = fetchPypi {
-> -      inherit pname version;
-> -      sha256 = "sha256-Ms55Lum2oMu+w0ASPiKayfdl3/jCpK6SR6FLK6OjZac=";
-> +  py = python3.override {
-> +    packageOverrides = self: super: {
-> +      django = super.django_3.overridePythonAttrs (old: rec {
-> +        pname = "Django";
+> Are there upsides for the other platforms as well from dynamic linking? I hadn‘t noticed any issues, even with template haskell.
 
-```suggestion
-        pname = "django";
-```
-https://github.com/NixOS/nixpkgs/pull/158710
+I think this is relevant if you use e. g. TH and system libraries, as without dynamic linking the (partially buggy, especially on darwin) GHC internal linker is used instead of the system one.
