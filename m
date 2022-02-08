@@ -1,17 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unbreak xine-lib, xine-ui and dvdstyler
-Date: Tue, 08 Feb 2022 21:10:51 +0000
-Message-ID: <158703.c1033065351@nixpkgs.nixlore.dev>
-In-Reply-To: <158703@nixpkgs.nixlore.dev>
-References: <158703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
+Date: Tue, 08 Feb 2022 21:14:30 +0000
+Message-ID: <158669.c1033068145@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158703#issuecomment-1033065351
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1033068145
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is `xine-ui` failing, not `xine-lib`.
+> Maybe we need to consider to changing the default here? Alternatively are there any downsides to enable dynamic linking in haskellPackages?
 
-And [it was failing on Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/xine-ui.aarch64-linux) since it was bumped from 0.99.12 to 0.99.13
+Also, this is already enable in `haskellPackages`, but the `justStaticExecutables` here was messing with it.
