@@ -1,48 +1,26 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "dalpd" <dalpd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tela-circle-icon-theme: unstable-2021-12-24 -> 2022-02-08
-Date: Tue, 08 Feb 2022 12:03:29 +0000
-Message-ID: <158603.patch.57c751e81257@nixpkgs.nixlore.dev>
-In-Reply-To: <158603@nixpkgs.nixlore.dev>
-References: <158603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.numerals: Disable version checks
+Date: Tue, 08 Feb 2022 12:06:31 +0000
+Message-ID: <158589.rc801561144@nixpkgs.nixlore.dev>
+In-Reply-To: <158589.rc801515056@nixpkgs.nixlore.dev>
+References: <158589@nixpkgs.nixlore.dev> <158589.rc801515056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158603/commits/57c751e81257d8fb7262be3552a61b425e7e02c5
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158589#discussion_r801561144
+X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/tela-circle-icon-theme/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -63,6 +63,12 @@ self: super: {
+>    # works fine there.
+>    fakedata = dontCheck super.fakedata;
+>  
+> +  # The latest release on hackage has an upper bound on containers which
+> +  # breaks the build, though it works with the version of containers present
+> +  # and the upper bound doesn't exist in code anymore:
+> +  # > https://github.com/roelvandijk/numerals
+> +  numerals = doJailbreak (dontCheck super.numerals);
 
-diff --git a/pkgs/data/icons/tela-circle-icon-theme/default.nix b/pkgs/data/icons/tela-circle-icon-theme/default.nix
-index 3ed389569bdc..d19dcba69fd8 100644
---- a/pkgs/data/icons/tela-circle-icon-theme/default.nix
-+++ b/pkgs/data/icons/tela-circle-icon-theme/default.nix
-@@ -16,13 +16,13 @@ lib.checkListOfEnum "${pname}: color variants" [ "standard" "black" "blue" "brow
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "unstable-2021-12-24";
-+  version = "2022-02-08";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
--    rev = "aa1f1446b6dbc6acfe3ee247e6841369c68e1495";
--    sha256 = "03f79h6kv5vbf92fhpi1wivzvcrfvvdvkhbmy805x4b4wl7qynki";
-+    rev = version;
-+    sha256 = "08a1jhirvn2x9hhjr0lqqqayhsf446cddapprxpsnsn9q6x2j2gp";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation rec {
-   dontDropIconThemeCache = true;
- 
-   # These fixup steps are slow and unnecessary for this package.
--  # Package may installs almost 400 000 small files.
-+  # Package may install almost 400 000 small files.
-   dontPatchELF = true;
-   dontRewriteSymlinks = true;
- 
+That was from before so I didn't touch it, not sure if it'd build fine without it now but can try in a few.
