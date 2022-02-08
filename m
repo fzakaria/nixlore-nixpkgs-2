@@ -1,31 +1,23 @@
-From: "Brandon Weeks" <me@brandonweeks.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: fix deb URL pattern
-Date: Tue, 08 Feb 2022 02:38:13 +0000
-Message-ID: <158538.patch.2368d38a65d3@nixpkgs.nixlore.dev>
-In-Reply-To: <158538@nixpkgs.nixlore.dev>
-References: <158538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add jonringer for all backport PRs
+Date: Tue, 08 Feb 2022 02:38:42 +0000
+Message-ID: <158267.rc801220882@nixpkgs.nixlore.dev>
+In-Reply-To: <158267.rc800521438@nixpkgs.nixlore.dev>
+References: <158267@nixpkgs.nixlore.dev> <158267.rc800521438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158538/commits/2368d38a65d3140ea786f8b5ac1bc40ce7292464
-X-GitHub-Login: brandonweeks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158267#discussion_r801220882
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/slack/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -7,6 +7,9 @@
+>  # For documentation on this file, see https://help.github.com/articles/about-codeowners/
+>  # Mentioned users will get code review requests.
+>  
+> +# Release managers, release branch only
+> +/ @jonringer
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index d3321a9ea72e..cd4a8824b668 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -69,7 +69,7 @@ let
-       sha256 = x86_64-darwin-sha256;
-     };
-     x86_64-linux = fetchurl {
--      url = "${base}/linux_releases/slack-desktop-${version}-amd64.deb";
-+      url = "${base}/releases/linux/${version}/prod/x64/slack-desktop-${version}-amd64.deb";
-       sha256 = x86_64-linux-sha256;
-     };
-     aarch64-darwin = fetchurl {
+damn :(. Not in my notificaitons
