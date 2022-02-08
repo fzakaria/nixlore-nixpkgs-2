@@ -1,68 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] firefox: 96.0.3 -> 97.0
-Date: Tue, 08 Feb 2022 17:44:13 +0000
-Message-ID: <158663.patch.6c4ce75c8b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] firefox-esr-91: 91.5.1esr -> 91.6.0esr
+Date: Tue, 08 Feb 2022 17:44:14 +0000
+Message-ID: <158663.patch.95fab681e223@nixpkgs.nixlore.dev>
 In-Reply-To: <158663@nixpkgs.nixlore.dev>
 References: <158663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158663/commits/6c4ce75c8b7f26d70067f3a7829f1f26adf2f11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158663/commits/95fab681e223761fbd46d22e60698d4ce0b8d087
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a41acde05c59544f17d8a35579b91ef16e16f8c3)
+(cherry picked from commit 38219f7cc7e1eb28defe943164020d58e03d68b6)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix   | 6 ++++--
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 0648fc2520b9..e1ee94463ac2 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -10,7 +10,7 @@
- , hunspell, libevent, libstartup_notification
- , libvpx
- , icu70, libpng, glib, pciutils
--, autoconf213, which, gnused, rustPackages
-+, autoconf213, which, gnused, rustPackages_1_57
- , rust-cbindgen, nodejs, nasm, fetchpatch
- , gnum4
- , gtk3, wrapGAppsHook
-@@ -95,7 +95,7 @@ let
-             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
-             else "/bin";
- 
--  inherit (rustPackages) rustc cargo;
-+  inherit (rustPackages_1_57) rustc cargo;
- 
-   # Darwin's stdenv provides the default llvmPackages version, match that since
-   # clang LTO on Darwin is broken so the stdenv is not being changed.
-@@ -174,6 +174,8 @@ buildStdenv.mkDerivation ({
-     rm -rf obj-x86_64-pc-linux-gnu
-     substituteInPlace toolkit/xre/glxtest.cpp \
-       --replace 'dlopen("libpci.so' 'dlopen("${pciutils}/lib/libpci.so'
-+
-+    patchShebangs mach
-  '';
- 
-   nativeBuildInputs =
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 6fc369c60dc6..3bc3abe48ba1 100644
+index 3bc3abe48ba1..0ae962f2551e 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    version = "96.0.3";
-+    version = "97.0";
+@@ -32,10 +32,10 @@ rec {
+ 
+   firefox-esr-91 = common rec {
+     pname = "firefox-esr";
+-    version = "91.5.1esr";
++    version = "91.6.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3dd5fbc96e369d5f4fb3eca778c2bd3e2313d089f867de9fac3556810a797e9b5629ef1b8840fb2f22a18df7de95ea1993eee052f691d861a555cea544b05966";
-+      sha512 = "a913695a42cb06ee9bda2a20e65cc573e40ca93e9f75b7ee0a43ebd1935b371e7e80d5fc8d5f126ad0712ab848635a8624bbeed43807e5c179537aa32c884186";
+-      sha512 = "26239e7a94b79f1e24a6667d7cf1c398d75992e8850144affbc5d3f34f04b91f0c9b020cab662b2cd4927924839ff2ddd2f3605c537bb5494fd9ac0d951b14fa";
++      sha512 = "3dd1929f93cdd087a93fc3597f32d9005c986b59832954e01a8c2472b179c92ad611eaa73d3fc000a08b838a0b70da73ff5ba82d6009160655ba6894cf04520e";
      };
  
      meta = {
