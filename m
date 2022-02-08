@@ -1,15 +1,23 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `odoo` package fail to run: No module named 'werkzeug.posixemulation' (nixpkgs-unstable)
-Date: Tue, 08 Feb 2022 21:56:24 +0000
-Message-ID: <157702.closed.1644357384@nixpkgs.nixlore.dev>
-In-Reply-To: <157702@nixpkgs.nixlore.dev>
-References: <157702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.discovery30303: init at 0.2.1
+Date: Tue, 08 Feb 2022 23:32:48 +0000
+Message-ID: <157966.c1033167997@nixpkgs.nixlore.dev>
+In-Reply-To: <157966@nixpkgs.nixlore.dev>
+References: <157966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157702
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157966#issuecomment-1033167997
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 157966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.steamist
+- python310Packages.aiosteamist
+- python310Packages.discovery30303
+- python39Packages.aiosteamist
+- python39Packages.discovery30303
