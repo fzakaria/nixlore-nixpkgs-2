@@ -1,24 +1,20 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
-Date: Tue, 08 Feb 2022 16:35:00 +0000
-Message-ID: <158626.rc801831731@nixpkgs.nixlore.dev>
-In-Reply-To: <158626.rc801719745@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev> <158626.rc801719745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warrant-lite: init at 1.0.4
+Date: Tue, 08 Feb 2022 16:38:37 +0000
+Message-ID: <158644.c1032823573@nixpkgs.nixlore.dev>
+In-Reply-To: <158644@nixpkgs.nixlore.dev>
+References: <158644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801831731
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158644#issuecomment-1032823573
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-> @@ -49,15 +52,18 @@ stdenv.mkDerivation rec {
->      ninja
->      pkg-config
->      python3
-> +    tbb
+Result of `nixpkgs-review pr 158644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> so it should not be left in the code
+  2 packages built:
 
-Does `it` reference to the `strictDeps` call? I am roughly understanding what you wrote as "Use `strictDeps` in testing, but make sure it is removed in the final code."
+- python310Packages.warrant-lite
+- python39Packages.warrant-lite
