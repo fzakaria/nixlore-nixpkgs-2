@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.packageurl-python: 0.9.6 -> 0.9.7
-Date: Tue, 08 Feb 2022 11:29:24 +0000
-Message-ID: <158595.patch.07015291b932@nixpkgs.nixlore.dev>
-In-Reply-To: <158595@nixpkgs.nixlore.dev>
-References: <158595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: change download URL
+Date: Tue, 08 Feb 2022 11:29:28 +0000
+Message-ID: <158596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158595/commits/07015291b93252733ce3a2a8c817de402348fca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158596
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/packageurl-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/packageurl-python/default.nix b/pkgs/development/python-modules/packageurl-python/default.nix
-index 564a08b4eb79..7af22d0ddd56 100644
---- a/pkgs/development/python-modules/packageurl-python/default.nix
-+++ b/pkgs/development/python-modules/packageurl-python/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "packageurl-python";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c01fbaf62ad2eb791e97158d1f30349e830bee2dd3e9503a87f6c3ffae8d1cf0";
-+    sha256 = "sha256-1D22r2o1AJnjLp4F5zcBPQQJKHt2H6WcWKA+VdvDZIo=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
+My [build broke](https://github.com/johnrichardrinehart/JohnOS/runs/5106979121?check_suite_focus=true) because I guess `slack` changed their download URL for builds of `slack` for `linux`. Now, it seems that the URL format for `linux` matches that for `macOS` - so, I guess this was an improvement change, from `slack`'s end.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158596
+base-commit: 57e73ca3ec6248576bf9822b7a265dbc1ecac13a
