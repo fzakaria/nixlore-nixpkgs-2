@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] packagekit: update to flakes branch
-Date: Tue, 08 Feb 2022 14:32:21 +0000
-Message-ID: <94055.rc801694187@nixpkgs.nixlore.dev>
+Date: Tue, 08 Feb 2022 15:03:04 +0000
+Message-ID: <94055.rc801730396@nixpkgs.nixlore.dev>
 In-Reply-To: <94055.patch.92a6ad8626eb@nixpkgs.nixlore.dev>
 References: <94055@nixpkgs.nixlore.dev> <94055.patch.92a6ad8626eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94055#discussion_r801694187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94055#discussion_r801730396
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
 > @@ -1,52 +1,82 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    sqlite
 > +    boost
 > +    nix
 > +  ];
 > +  nativeBuildInputs = [
 > +    vala
 > +    intltool
+> +    pkg-config
+> +    gtk-doc
 
-Replaced by gettext.
+`gtk_doc` is off by default.
