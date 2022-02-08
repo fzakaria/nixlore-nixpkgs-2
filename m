@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trio-asyncio: ignore DeprecationWarning
-Date: Tue, 08 Feb 2022 08:41:14 +0000
-Message-ID: <158571.c1032351490@nixpkgs.nixlore.dev>
-In-Reply-To: <158571@nixpkgs.nixlore.dev>
-References: <158571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.heatzypy: 2.0.1 -> 2.0.2
+Date: Tue, 08 Feb 2022 08:42:38 +0000
+Message-ID: <158570.r875681033@nixpkgs.nixlore.dev>
+In-Reply-To: <158570@nixpkgs.nixlore.dev>
+References: <158570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158571#issuecomment-1032351490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158570#pullrequestreview-875681033
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- python310Packages.pytest-aio
-- python310Packages.trio-asyncio
-- python39Packages.pytest-aio
-- python39Packages.trio-asyncio
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
