@@ -1,21 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
-Date: Tue, 08 Feb 2022 16:42:26 +0000
-Message-ID: <158626.c1032827724@nixpkgs.nixlore.dev>
-In-Reply-To: <158626@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.heatzypy: 2.0.1 -> 2.0.2
+Date: Tue, 08 Feb 2022 16:42:43 +0000
+Message-ID: <158570.merged.1644338563@nixpkgs.nixlore.dev>
+In-Reply-To: <158570@nixpkgs.nixlore.dev>
+References: <158570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#issuecomment-1032827724
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158570
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it fails on missing
-
-```
-src/meson.build:122:0: ERROR: Dependency "sigc++-3.0" not found, tried pkgconfig
-```
-
-(`libsigcxx30` was previously propagated by `glibmm`)
+Merged into master as d371d8dc20b6d0d36827389779fa89a672045a20.
