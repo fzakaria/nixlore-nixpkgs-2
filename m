@@ -1,113 +1,68 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] rustc_1_57: init at 1.57.0
-Date: Tue, 08 Feb 2022 17:44:12 +0000
-Message-ID: <158663.patch.d41e24ae7731@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] firefox: 96.0.3 -> 97.0
+Date: Tue, 08 Feb 2022 17:44:13 +0000
+Message-ID: <158663.patch.6c4ce75c8b7f@nixpkgs.nixlore.dev>
 In-Reply-To: <158663@nixpkgs.nixlore.dev>
 References: <158663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158663/commits/d41e24ae7731ed1c0063f4d1dee233e0de6c51fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158663/commits/6c4ce75c8b7f26d70067f3a7829f1f26adf2f11a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f56f3f7dccb39d31bee9c8f6abb4b225a2b6cd9b)
+(cherry picked from commit a41acde05c59544f17d8a35579b91ef16e16f8c3)
 ---
- pkgs/development/compilers/rust/1_57.nix | 63 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  5 ++
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/1_57.nix
+ pkgs/applications/networking/browsers/firefox/common.nix   | 6 ++++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/1_57.nix b/pkgs/development/compilers/rust/1_57.nix
-new file mode 100644
-index 000000000000..f6b9d3c72a32
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1_57.nix
-@@ -0,0 +1,63 @@
-+# New rust versions should first go to staging.
-+# Things to check after updating:
-+# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
-+#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
-+#    This testing can be also done by other volunteers as part of the pull
-+#    request review, in case platforms cannot be covered.
-+# 2. The LLVM version used for building should match with rust upstream.
-+#    Check the version number in the src/llvm-project git submodule in:
-+#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
-+# 3. Firefox and Thunderbird should still build on x86_64-linux.
-+
-+{ stdenv, lib
-+, buildPackages
-+, newScope, callPackage
-+, CoreFoundation, Security, SystemConfiguration
-+, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
-+, makeRustPlatform
-+, llvmPackages_11
-+, llvmPackages_13, llvm_13
-+} @ args:
-+
-+import ./default.nix {
-+  rustcVersion = "1.57.0";
-+  rustcSha256 = "06jw8ka2p3kls8p0gd4p0chhhb1ia1mlvj96zn78n7qvp71zjiim";
-+
-+  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_13.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvmPackages_13.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_13.libllvm.override { enableSharedLibraries = true; };
-+
-+  llvmBootstrapForDarwin = llvmPackages_11;
-+
-+  # For use at runtime
-+  llvmShared = llvm_13.override { enableSharedLibraries = true; };
-+
-+  # Expose llvmPackages used for rustc from rustc via passthru for LTO in Firefox
-+  llvmPackagesForBuild = pkgsBuildBuild.llvmPackages_13;
-+
-+  # Note: the version MUST be one version prior to the version we're
-+  # building
-+  bootstrapVersion = "1.56.1";
-+
-+  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
-+  bootstrapHashes = {
-+    i686-unknown-linux-gnu = "84db34603ce22d93312ff8bccd5580fe112e932bbeb0361e7cc37668a9803a27";
-+    x86_64-unknown-linux-gnu = "a6be5d045183a0b12dddf0d81633e2a64e63e4c2dfa44eb7593970c1ef93a98f";
-+    x86_64-unknown-linux-musl = "3c09058d104d9a88943fb343af1fb70422f9c4a987e6703666ee8a8051211190";
-+    arm-unknown-linux-gnueabihf = "c445706d109bb74de4c889687ae08a48af5808676fda15b84b7ef5970a82a5f6";
-+    armv7-unknown-linux-gnueabihf = "29ec65af502370c0c1a49faecd7131f1243fe3005b419ead4b40b267af2b2db0";
-+    aarch64-unknown-linux-gnu = "69792887357c8dd78c5424f0b4a624578296796d99edf6c30ebe2acc2b939aa3";
-+    aarch64-unknown-linux-musl = "971d13d41657e50e3ac54f17f52b4198c3d8bc25ec489a6a9e6d12c18226dda5";
-+    x86_64-apple-darwin = "8d65ef02a123c23be00101fb204d28b60498b9145dd2ee8edabf0afde6e01e55";
-+    aarch64-apple-darwin = "e71c14c1368048a22e4d1851f301872ac2e6f4c574f04d2a7ae4d64b0e7c7235";
-+    powerpc64le-unknown-linux-gnu = "fa78b28fe1ef3cd4add9ec151e5eab756dfc83c8bc3e5a576a6eddd350c4de7a";
-+    riscv64gc-unknown-linux-gnu = "5ec327d1bd3ba8d00afbe9be4a1f0fb8ab845063fcf9be479be9493c52a4dbb6";
-+  };
-+
-+  selectRustPackage = pkgs: pkgs.rust_1_57;
-+
-+  rustcPatches = [
-+  ];
-+}
-+
-+(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_13" "llvm_13"])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5afb8fb5e30..4c40aa003cf8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12791,6 +12791,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
-     llvm_13 = llvmPackages_13.libllvm;
-   };
-+  rust_1_57 = callPackage ../development/compilers/rust/1_57.nix {
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
-+    llvm_13 = llvmPackages_13.libllvm;
-+  };
-   rust = rust_1_56;
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 0648fc2520b9..e1ee94463ac2 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -10,7 +10,7 @@
+ , hunspell, libevent, libstartup_notification
+ , libvpx
+ , icu70, libpng, glib, pciutils
+-, autoconf213, which, gnused, rustPackages
++, autoconf213, which, gnused, rustPackages_1_57
+ , rust-cbindgen, nodejs, nasm, fetchpatch
+ , gnum4
+ , gtk3, wrapGAppsHook
+@@ -95,7 +95,7 @@ let
+             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
+             else "/bin";
  
-   mrustc = callPackage ../development/compilers/mrustc { };
-@@ -12798,6 +12802,7 @@ with pkgs;
-   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
+-  inherit (rustPackages) rustc cargo;
++  inherit (rustPackages_1_57) rustc cargo;
  
-   rustPackages_1_56 = rust_1_56.packages.stable;
-+  rustPackages_1_57 = rust_1_57.packages.stable;
-   rustPackages = rustPackages_1_56;
+   # Darwin's stdenv provides the default llvmPackages version, match that since
+   # clang LTO on Darwin is broken so the stdenv is not being changed.
+@@ -174,6 +174,8 @@ buildStdenv.mkDerivation ({
+     rm -rf obj-x86_64-pc-linux-gnu
+     substituteInPlace toolkit/xre/glxtest.cpp \
+       --replace 'dlopen("libpci.so' 'dlopen("${pciutils}/lib/libpci.so'
++
++    patchShebangs mach
+  '';
  
-   inherit (rustPackages) cargo clippy rustc rustPlatform;
+   nativeBuildInputs =
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 6fc369c60dc6..3bc3abe48ba1 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    version = "96.0.3";
++    version = "97.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "3dd5fbc96e369d5f4fb3eca778c2bd3e2313d089f867de9fac3556810a797e9b5629ef1b8840fb2f22a18df7de95ea1993eee052f691d861a555cea544b05966";
++      sha512 = "a913695a42cb06ee9bda2a20e65cc573e40ca93e9f75b7ee0a43ebd1935b371e7e80d5fc8d5f126ad0712ab848635a8624bbeed43807e5c179537aa32c884186";
+     };
+ 
+     meta = {
