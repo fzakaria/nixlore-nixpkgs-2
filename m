@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nagiosplugin: switch to pytestCheckHook
-Date: Tue, 08 Feb 2022 13:15:29 +0000
-Message-ID: <158587.c1032596829@nixpkgs.nixlore.dev>
-In-Reply-To: <158587@nixpkgs.nixlore.dev>
-References: <158587@nixpkgs.nixlore.dev>
+Subject: Re: nix-perl and nix-serve fails to build
+Date: Tue, 08 Feb 2022 13:15:36 +0000
+Message-ID: <158579.c1032596952@nixpkgs.nixlore.dev>
+In-Reply-To: <158579@nixpkgs.nixlore.dev>
+References: <158579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158587#issuecomment-1032596829
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158579#issuecomment-1032596952
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- check_systemd
-- python310Packages.nagiosplugin
-- python39Packages.nagiosplugin
+BTW, I can't reproduce this. `nix-build -A nix-serve` on nixpkgs master succeeds for me.
