@@ -1,32 +1,44 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firewall: make 'networking.firewall.package' example less confusing
-Date: Tue, 08 Feb 2022 09:32:36 +0000
-Message-ID: <158578.patch.833bcbc84438@nixpkgs.nixlore.dev>
-In-Reply-To: <158578@nixpkgs.nixlore.dev>
-References: <158578@nixpkgs.nixlore.dev>
+Subject: nix-perl and nix-serve fails to build
+Date: Tue, 08 Feb 2022 09:43:03 +0000
+Message-ID: <158579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158578/commits/833bcbc84438c1f4182f2887d4bcfc47c4b43fbc
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158579
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs.iptables-nftables-compat == pkgs.iptables (default) since cf9ac2b5.
----
- nixos/modules/services/networking/firewall.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Since recenctly, enabling nix-serve breaks rebuilding the system as it's dependency nix-perl fails to build. 
+This is the log of the build:
+https://gist.github.com/pinpox/b5d5f4b8d20bcbe53a485f5a5752f2b4
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index ff023a888f26..2aa3be16f6e9 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -326,7 +326,7 @@ in
-         type = types.package;
-         default = pkgs.iptables;
-         defaultText = literalExpression "pkgs.iptables";
--        example = literalExpression "pkgs.iptables-nftables-compat";
-+        example = literalExpression "pkgs.iptables-legacy";
-         description =
-           ''
-             The iptables package to use for running the firewall service."
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable nix-serve
+2. rebuild system
+
+
+### Expected behavior
+System rebuilds fine
+
+### Notify maintainers
+@edolstra @InternetUnexplorer @Artturin @Mic92 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - host os: `Linux 5.10.93, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(root): `"nixos-22.05pre350399.a529f0c125a"`
+ - nixpkgs: `/nix/store/626qldjl59n3cx00l2sd86734vdj99pk-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158579
