@@ -1,39 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.garages-amsterdam: fix version number, update homepage
-Date: Tue, 08 Feb 2022 18:17:35 +0000
-Message-ID: <158676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.garages-amsterdam: fix version number, update homepage
+Date: Tue, 08 Feb 2022 18:17:36 +0000
+Message-ID: <158676.patch.ecb1543c716c@nixpkgs.nixlore.dev>
+In-Reply-To: <158676@nixpkgs.nixlore.dev>
+References: <158676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158676/commits/ecb1543c716c58c5ba14bdb5f0e8570756a6c84a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158676
-base-commit: 7e3ac5eefe10d90493c4b89318c207eb43bf2561
+ .../python-modules/garages-amsterdam/default.nix           | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/garages-amsterdam/default.nix b/pkgs/development/python-modules/garages-amsterdam/default.nix
+index 3276934e65b2..01ff36e63795 100644
+--- a/pkgs/development/python-modules/garages-amsterdam/default.nix
++++ b/pkgs/development/python-modules/garages-amsterdam/default.nix
+@@ -19,6 +19,11 @@ buildPythonPackage rec {
+     sha256 = "16f2742r9p3mrg2nz8lnkgsxabbjga2qnp9vzq59026q6mmfwkm9";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"0.0.0"' '"${version}"'
++  '';
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
+@@ -34,7 +39,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python client for getting garage occupancy in Amsterdam";
+-    homepage = "https://github.com/klaasnicolaas/garages_amsterdam";
++    homepage = "https://github.com/klaasnicolaas/python-garages-amsterdam";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
