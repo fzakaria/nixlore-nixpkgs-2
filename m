@@ -1,42 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
-Date: Tue, 08 Feb 2022 15:58:00 +0000
-Message-ID: <158626.rc801792220@nixpkgs.nixlore.dev>
-In-Reply-To: <158626.rc801788450@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev> <158626.rc801788450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] Placeholder for `meta.buildDocsInSandbox`
+Date: Tue, 08 Feb 2022 16:11:57 +0000
+Message-ID: <158642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801792220
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158642
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-> @@ -4,11 +4,12 @@
->  , fetchFromGitHub
->  , calf
->  , fftwFloat
-> +, fmt
->  , glib
->  , glibmm
 
-> anonymous function at /home/jtojnar/Projects/nixpkgs/pkgs/applications/audio/easyeffects/default.nix:1:1 called with unexpected argument 'glibmm'
+###### Motivation for this change
 
-means that you also need to remove `glibmm` from being passed in `all-packages.nix`.
+I use 21.11, but sometimes import modules from other Nixpkgs branches. One backwards incompatibility I stumbled over is that following https://github.com/NixOS/nixpkgs/pull/149532 modules can set `meta.buildDocsInSandbox`, which fails to evaluate on a system without that PR merged.
 
-```patch
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21653,9 +21653,7 @@ with pkgs;
- 
-   libpulseaudio = libpulseaudio-vanilla;
- 
--  easyeffects = callPackage ../applications/audio/easyeffects {
--    glibmm = glibmm_2_68;
--  };
-+  easyeffects = callPackage ../applications/audio/easyeffects { };
- 
-   pulseeffects-legacy = callPackage ../applications/audio/pulseeffects-legacy {
-     boost = boost172;
-```
+So I'd propose to make this option configurable, but without effect on 21.11.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158642
+base-commit: 963fe43513325dab25076381989ace8e842d87f1
