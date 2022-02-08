@@ -1,22 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: 1.18 -> 1.19
-Date: Tue, 08 Feb 2022 14:59:48 +0000
-Message-ID: <158464.r876164983@nixpkgs.nixlore.dev>
-In-Reply-To: <158464@nixpkgs.nixlore.dev>
-References: <158464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.36.0 -> 0.37.5
+Date: Tue, 08 Feb 2022 15:38:46 +0000
+Message-ID: <158440.closed.1644334726@nixpkgs.nixlore.dev>
+In-Reply-To: <158440@nixpkgs.nixlore.dev>
+References: <158440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158464#pullrequestreview-876164983
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158440
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems only two packages uses `mupdf_1_17` nowadays:
-
-- jfbview
-- k2pdfopt
-
-However the k2pdfopt uses its own embedded source, and uses `mupdf_1_17` derivation only as a base.
-
-Now there doesn't seem to have anything that explicitly depends on `mupdf_1_18` yet, so I am also of the opinion that we should just bump to 1.19 and introduce `mupdf_1_18` only if necessary (e.g.: some package break).
+Closed without merging.
