@@ -1,31 +1,17 @@
-From: "Brandon Weeks" <me@brandonweeks.com>
+From: "hamburger1984" <hamburger1984@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron: mark versions <= 13 as EOL
-Date: Tue, 08 Feb 2022 06:29:51 +0000
-Message-ID: <158555.patch.0184f0e0a546@nixpkgs.nixlore.dev>
-In-Reply-To: <158555@nixpkgs.nixlore.dev>
-References: <158555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Falkon: 3.1.0 -> 3.2.0
+Date: Tue, 08 Feb 2022 07:11:08 +0000
+Message-ID: <158472.c1032280376@nixpkgs.nixlore.dev>
+In-Reply-To: <158472@nixpkgs.nixlore.dev>
+References: <158472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158555/commits/0184f0e0a546ca7d78d0d3201b0e53b595f9c12f
-X-GitHub-Login: brandonweeks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158472#issuecomment-1032280376
+X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for the reviews @hqurve & @peterhoeg,
 
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index 004774334b91..24abeebf1425 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -28,7 +28,7 @@ let
-     maintainers = with maintainers; [ travisbhartwell manveru prusnak ];
-     platforms = [ "x86_64-darwin" "x86_64-linux" "i686-linux" "armv7l-linux" "aarch64-linux" ]
-       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ];
--    knownVulnerabilities = optional (versionOlder version "13.0.0") "Electron version ${version} is EOL";
-+    knownVulnerabilities = optional (versionOlder version "14.0.0") "Electron version ${version} is EOL";
-   };
- 
-   fetcher = vers: tag: hash: fetchurl {
+I fixed the commit and rebased on master.
