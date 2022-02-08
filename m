@@ -1,23 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gd: enable AVIF support
-Date: Tue, 08 Feb 2022 19:57:06 +0000
-Message-ID: <158698.rc802008169@nixpkgs.nixlore.dev>
-In-Reply-To: <158698.patch.97c44a4b0745@nixpkgs.nixlore.dev>
-References: <158698@nixpkgs.nixlore.dev> <158698.patch.97c44a4b0745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: jdk improvements
+Date: Tue, 08 Feb 2022 19:57:30 +0000
+Message-ID: <158640.r876580087@nixpkgs.nixlore.dev>
+In-Reply-To: <158640@nixpkgs.nixlore.dev>
+References: <158640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158698#discussion_r802008169
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158640#pullrequestreview-876580087
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-> @@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ autoconf automake pkg-config ];
->  
->    buildInputs = [ zlib fontconfig freetype ];
-> -  propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm ];
-> +  propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm libavif ];
+Approved.
 
-Does this need to be propagated? `libavif` is in `Requires.private` in `${gd.dev}/lib/pkgconfig/gdlib.pc` so our patched `pkg-config` should should not need it to be propagated.
+LGTM
+
+Result of nixpkgs-review pr 158640 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  15 packages built:
+
+- bluej
+- greenfoot
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
