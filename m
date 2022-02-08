@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2.8.11 -> 2022.1.1
-Date: Tue, 08 Feb 2022 19:55:59 +0000
-Message-ID: <158615.c1033004354@nixpkgs.nixlore.dev>
-In-Reply-To: <158615@nixpkgs.nixlore.dev>
-References: <158615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gd: enable AVIF support
+Date: Tue, 08 Feb 2022 19:57:06 +0000
+Message-ID: <158698.rc802008169@nixpkgs.nixlore.dev>
+In-Reply-To: <158698.patch.97c44a4b0745@nixpkgs.nixlore.dev>
+References: <158698@nixpkgs.nixlore.dev> <158698.patch.97c44a4b0745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158615#issuecomment-1033004354
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158698#discussion_r802008169
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #158702 for `release-21.11`.
+> diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+> @@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ autoconf automake pkg-config ];
+>  
+>    buildInputs = [ zlib fontconfig freetype ];
+> -  propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm ];
+> +  propagatedBuildInputs = [ libpng libjpeg libwebp libtiff libXpm libavif ];
+
+Does this need to be propagated? `libavif` is in `Requires.private` in `${gd.dev}/lib/pkgconfig/gdlib.pc` so our patched `pkg-config` should should not need it to be propagated.
