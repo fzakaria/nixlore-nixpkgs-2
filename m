@@ -1,37 +1,30 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.1.5 -> 3.1.6
-Date: Tue, 08 Feb 2022 13:06:18 +0000
-Message-ID: <158610.patch.92b6d3e35b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <158610@nixpkgs.nixlore.dev>
-References: <158610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: 3.13 -> 3.14
+Date: Tue, 08 Feb 2022 13:08:29 +0000
+Message-ID: <158609.c1032589850@nixpkgs.nixlore.dev>
+In-Reply-To: <158609@nixpkgs.nixlore.dev>
+References: <158609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158610/commits/92b6d3e35b6c6cea6cf61cdade79902bb722fcaf
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158609#issuecomment-1032589850
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.1.6
----
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without mailcap the `mimeview` binary will behave like this:
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 1938e9c02b66..80939b8df45d 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.1.5";
-+  version = "3.1.6";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "2da6e50b0662297d55f80e349568224e07fe88cad20bee1d2e22f54bb32da064";
-+    sha256 = "e9ba1305d750dc08fb08687aec7ac55737ca073deaa0b867c884e0c0f2fdb753";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+```session
+$ mimeview --no-config -i ~/Downloads/nix-wiki.png 
+mimeview: cannot stat `/nix/store/45rx13lkd05dypqi0qr9qg613d7h75cv-mailutils-3.14/etc/cups': No such file or directory
+```
+and the user has to manually point to a valid mime.types file with the `-f` option.
+
+---
+
+When using mailcap to provide the file and passing the needed configure flag:
+
+```session
+$ ./result/bin/mimeview --no-config -i ~/Downloads/nix-wiki.png
+/home/nyan/Downloads/nix-wiki.png: image/png
+```
