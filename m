@@ -1,24 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unbreak xine-lib, xine-ui and dvdstyler
-Date: Tue, 08 Feb 2022 20:00:46 +0000
-Message-ID: <158703.c1033008205@nixpkgs.nixlore.dev>
-In-Reply-To: <158703@nixpkgs.nixlore.dev>
-References: <158703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [21.11] firefox, firefox-bin: 96.0.3 -> 97.0; firefox-esr: 91.5.1esr -> 91.6.0esr
+Date: Tue, 08 Feb 2022 20:01:11 +0000
+Message-ID: <158663.c1033008527@nixpkgs.nixlore.dev>
+In-Reply-To: <158663@nixpkgs.nixlore.dev>
+References: <158663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158703#issuecomment-1033008205
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158663#issuecomment-1033008527
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- dvdstyler
-- eaglemode
-- quodlibet-xine
-- quodlibet-xine-full
-- xine-lib
-- xine-ui
+oof
