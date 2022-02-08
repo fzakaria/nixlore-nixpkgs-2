@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tshaynik" <tshaynik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linthesia: init at 0.8.0
-Date: Tue, 08 Feb 2022 11:33:31 +0000
-Message-ID: <157455.rc801535500@nixpkgs.nixlore.dev>
-In-Reply-To: <157455.patch.1c583d89e056@nixpkgs.nixlore.dev>
-References: <157455@nixpkgs.nixlore.dev> <157455.patch.1c583d89e056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-alpha.26.0.13 -> 1.0.0-alpha.28.1.3
+Date: Tue, 08 Feb 2022 11:44:33 +0000
+Message-ID: <157299.c1032518999@nixpkgs.nixlore.dev>
+In-Reply-To: <157299@nixpkgs.nixlore.dev>
+References: <157299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157455#discussion_r801535500
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157299#issuecomment-1032518999
+X-GitHub-Login: tshaynik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/SDL2_ttf/2.0.15.nix b/pkgs/development/libraries/SDL2_ttf/2.0.15.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  };
-> +
-> +  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ SDL2 freetype libGL ]
-> +    ++ lib.optional stdenv.isDarwin darwin.libobjc;
-
-darwin shouldn't be used as an input like pkgs.
+I saw that #146864 has been merged, and building and running this PR rebased onto nixpkgs/master worked great for me.
+I think this is change can be merged.
