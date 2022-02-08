@@ -1,81 +1,108 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos/matrix-synapse: update manual with settings option
-Date: Tue, 08 Feb 2022 12:09:43 +0000
-Message-ID: <158605.patch.d91801188506@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nixos/tests/matrix-synapse: use settings option
+Date: Tue, 08 Feb 2022 12:09:44 +0000
+Message-ID: <158605.patch.f8fff1c1a61a@nixpkgs.nixlore.dev>
 In-Reply-To: <158605@nixpkgs.nixlore.dev>
 References: <158605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605/commits/d91801188506affd3b62bb9115ff07d6d3fb2232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605/commits/f8fff1c1a61a105d7bc8cce9b5cf55d99ce27db2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/misc/matrix-synapse.xml  | 35 ++++++++++---------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ nixos/tests/matrix-synapse.nix | 64 ++++++++++++++++++++++++----------
+ 1 file changed, 46 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/services/misc/matrix-synapse.xml b/nixos/modules/services/misc/matrix-synapse.xml
-index 41a56df0f2b5..cdc4b4de1a73 100644
---- a/nixos/modules/services/misc/matrix-synapse.xml
-+++ b/nixos/modules/services/misc/matrix-synapse.xml
-@@ -115,20 +115,21 @@ in {
-   };
-   services.matrix-synapse = {
-     <link linkend="opt-services.matrix-synapse.enable">enable</link> = true;
--    <link linkend="opt-services.matrix-synapse.server_name">server_name</link> = config.networking.domain;
--    <link linkend="opt-services.matrix-synapse.listeners">listeners</link> = [
-+    <link linkend="opt-services.matrix-synapse.settings.server_name">server_name</link> = config.networking.domain;
-+    <link linkend="opt-services.matrix-synapse.settings.listeners">listeners</link> = [
-       {
--        <link linkend="opt-services.matrix-synapse.listeners._.port">port</link> = 8008;
--        <link linkend="opt-services.matrix-synapse.listeners._.bind_address">bind_address</link> = "::1";
--        <link linkend="opt-services.matrix-synapse.listeners._.type">type</link> = "http";
--        <link linkend="opt-services.matrix-synapse.listeners._.tls">tls</link> = false;
--        <link linkend="opt-services.matrix-synapse.listeners._.x_forwarded">x_forwarded</link> = true;
--        <link linkend="opt-services.matrix-synapse.listeners._.resources">resources</link> = [
--          {
--            <link linkend="opt-services.matrix-synapse.listeners._.resources._.names">names</link> = [ "client" "federation" ];
--            <link linkend="opt-services.matrix-synapse.listeners._.resources._.compress">compress</link> = false;
--          }
--        ];
-+        <link linkend="opt-services.matrix-synapse.settings.listeners._.port">port</link> = 8008;
-+        <link linkend="opt-services.matrix-synapse.settings.listeners._.bind_addresses">bind_address</link> = [ "::1" ];
-+        <link linkend="opt-services.matrix-synapse.settings.listeners._.type">type</link> = "http";
-+        <link linkend="opt-services.matrix-synapse.settings.listeners._.tls">tls</link> = false;
-+        <link linkend="opt-services.matrix-synapse.settings.listeners._.x_forwarded">x_forwarded</link> = true;
-+        <link linkend="opt-services.matrix-synapse.settings.listeners._.resources">resources</link> = [ {
-+          <link linkend="opt-services.matrix-synapse.settings.listeners._.resources._.names">names</link> = [ "client" ];
-+          <link linkend="opt-services.matrix-synapse.settings.listeners._.resources._.compress">compress</link> = true;
-+        } {
-+          <link linkend="opt-services.matrix-synapse.settings.listeners._.resources._.names">names</link> = [ "federation" ];
-+          <link linkend="opt-services.matrix-synapse.settings.listeners._.resources._.compress">compress</link> = false;
-+        } ];
-       }
-     ];
-   };
-@@ -151,11 +152,11 @@ in {
+diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
+index 21e8c24e4713..1ff1e47b2840 100644
+--- a/nixos/tests/matrix-synapse.nix
++++ b/nixos/tests/matrix-synapse.nix
+@@ -33,6 +33,29 @@ import ./make-test-python.nix ({ pkgs, ... } : let
+   testUser = "alice";
+   testPassword = "alicealice";
+   testEmail = "alice@example.com";
++
++  listeners = [ {
++    port = 8448;
++    bind_addresses = [
++      "127.0.0.1"
++      "::1"
++    ];
++    type = "http";
++    tls = true;
++    x_forwarded = false;
++    resources = [ {
++      names = [
++        "client"
++      ];
++      compress = true;
++    } {
++      names = [
++        "federation"
++      ];
++      compress = false;
++    } ];
++  } ];
++
+ in {
  
-   <para>
-    If you want to run a server with public registration by anybody, you can
--   then enable <literal><link linkend="opt-services.matrix-synapse.enable_registration">services.matrix-synapse.enable_registration</link> =
-+   then enable <literal><link linkend="opt-services.matrix-synapse.settings.enable_registration">services.matrix-synapse.enable_registration</link> =
-    true;</literal>. Otherwise, or you can generate a registration secret with
-    <command>pwgen -s 64 1</command> and set it with
--   <option><link linkend="opt-services.matrix-synapse.registration_shared_secret">services.matrix-synapse.registration_shared_secret</link></option>. To
--   create a new user or admin, run the following after you have set the secret
-+   <option><link linkend="opt-services.matrix-synapse.settings.registration_shared_secret">services.matrix-synapse.registration_shared_secret</link></option>.
-+   To create a new user or admin, run the following after you have set the secret
-    and have rebuilt NixOS:
- <screen>
- <prompt>$ </prompt>nix run nixpkgs.matrix-synapse
-@@ -170,7 +171,7 @@ Success!
-    <literal>@your-username:example.org</literal>. Note that the registration
-    secret ends up in the nix store and therefore is world-readable by any user
-    on your machine, so it makes sense to only temporarily activate the
--   <link linkend="opt-services.matrix-synapse.registration_shared_secret">registration_shared_secret</link>
-+   <link linkend="opt-services.matrix-synapse.settings.registration_shared_secret">registration_shared_secret</link>
-    option until a better solution for NixOS is in place.
-   </para>
-  </section>
+   name = "matrix-synapse";
+@@ -48,22 +71,24 @@ in {
+     {
+       services.matrix-synapse = {
+         enable = true;
+-        database_type = "psycopg2";
+-        tls_certificate_path = "${cert}";
+-        tls_private_key_path = "${key}";
+-        database_args = {
+-          password = "synapse";
++        settings = {
++          inherit listeners;
++          database = {
++            name = "psycopg2";
++            args.password = "synapse";
++          };
++          tls_certificate_path = "${cert}";
++          tls_private_key_path = "${key}";
++          registration_shared_secret = registrationSharedSecret;
++          public_baseurl = "https://example.com";
++          email = {
++            smtp_host = mailerDomain;
++            smtp_port = 25;
++            require_transport_security = true;
++            notif_from = "matrix <matrix@${mailerDomain}>";
++            app_name = "Matrix";
++          };
+         };
+-        registration_shared_secret = registrationSharedSecret;
+-        public_baseurl = "https://example.com";
+-        extraConfig = ''
+-          email:
+-            smtp_host: "${mailerDomain}"
+-            smtp_port: 25
+-            require_transport_security: true
+-            notif_from: "matrix <matrix@${mailerDomain}>"
+-            app_name: "Matrix"
+-        '';
+       };
+       services.postgresql = {
+         enable = true;
+@@ -165,9 +190,12 @@ in {
+     serversqlite = args: {
+       services.matrix-synapse = {
+         enable = true;
+-        database_type = "sqlite3";
+-        tls_certificate_path = "${cert}";
+-        tls_private_key_path = "${key}";
++        settings = {
++          inherit listeners;
++          database.name = "sqlite3";
++          tls_certificate_path = "${cert}";
++          tls_private_key_path = "${key}";
++        };
+       };
+     };
+   };
