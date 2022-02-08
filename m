@@ -1,44 +1,32 @@
 From: =?utf-8?q?Marek_Pa=C5=9Bnikowski?= <mail@marekpasnikowski.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] remove unneeded dependencies
-Date: Tue, 08 Feb 2022 14:26:39 +0000
-Message-ID: <158626.patch.3bee99b93a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] attempt to fix removed glibmm
+Date: Tue, 08 Feb 2022 14:26:40 +0000
+Message-ID: <158626.patch.49d186868ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <158626@nixpkgs.nixlore.dev>
 References: <158626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626/commits/3bee99b93a3bc5c51b6ba36c52d55f2e143a37be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626/commits/49d186868ee703bbf43f23b768c6bf5a851cfc5c
 X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. GTKMM
-2. GLIBMM
+Removal of glibmm caused an unexpected call. Hopefully, hiding the substituteInPlace (which I was told was no longer needed) fixes it.
 ---
- pkgs/applications/audio/easyeffects/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/applications/audio/easyeffects/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-index 007f7c4b47b0..8f3910b7d7f7 100644
+index 8f3910b7d7f7..38615e2dc44e 100644
 --- a/pkgs/applications/audio/easyeffects/default.nix
 +++ b/pkgs/applications/audio/easyeffects/default.nix
-@@ -6,9 +6,7 @@
- , fftwFloat
- , fmt
- , glib
--, glibmm
- , gtk4
--, gtkmm4
- , itstool
- , libadwaita
- , libbs2b
-@@ -60,9 +58,7 @@ stdenv.mkDerivation rec {
-     fftwFloat
-     fmt
-     glib
--    glibmm
-     gtk4
--    gtkmm4
-     libadwaita
-     libbs2b
-     libebur128
+@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+     chmod +x meson_post_install.py
+     patchShebangs meson_post_install.py
+     # https://github.com/wwmm/easyeffects/pull/1205
+-    substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
++    # substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
+   '';
+ 
+   preFixup =
