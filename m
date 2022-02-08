@@ -1,53 +1,44 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update and add few plugins
-Date: Tue, 08 Feb 2022 17:46:49 +0000
-Message-ID: <158641.r876418905@nixpkgs.nixlore.dev>
-In-Reply-To: <158641@nixpkgs.nixlore.dev>
-References: <158641@nixpkgs.nixlore.dev>
+Subject: Abiword crashes when something is copied
+Date: Tue, 08 Feb 2022 17:47:23 +0000
+Message-ID: <158665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158641#pullrequestreview-876418905
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158665
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Using sway window manager, with xwayland disabled, abiword crashes when something is copied to the clipboard.
 
-LGTM
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install sway, abiword
+2. Disable xwayland (I don't know if this is related to the bug)
+3. Launch abiword
+4. Type "hello" and press Ctrl+A Ctrl+C to copy the word
+5. `Aborted (core dumped)`
 
-Result of nixpkgs-review pr 158641 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  31 packages built:
+### Expected behavior
+Should not crash.  I tested the same configuration on arch linux and everything's working perfectly
 
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.VimCompletesMe
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.asyncomplete-lsp-vim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chadtree
-- vimPlugins.completion-treesitter
-- vimPlugins.coq_nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.lf-vim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.litee-symboltree-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.luasnip
-- vimPlugins.mini-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-lsp-ts-utils
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.refactoring-nvim
-- vimPlugins.tex-conceal-vim
-- vimPlugins.vim-android
-- vimPlugins.vim-argwrap
-- vimPlugins.vim-boxdraw
-- vimPlugins.vim-ccls
-- vimPlugins.vim-closer
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-graphql
+### Notify maintainers
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+[:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.17, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.335820.521e4d7d13b"`
+ - channels(yc): `"home-manager-21.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158665
