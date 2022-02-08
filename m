@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ms-dotnettools-csharp: 1.23.15 -> 1.23.16 and add Darwin support
-Date: Tue, 08 Feb 2022 01:56:26 +0000
-Message-ID: <147965.c1032131802@nixpkgs.nixlore.dev>
-In-Reply-To: <147965@nixpkgs.nixlore.dev>
-References: <147965@nixpkgs.nixlore.dev>
+Date: Tue, 08 Feb 2022 02:12:21 +0000
+Message-ID: <147965.rc801211298@nixpkgs.nixlore.dev>
+In-Reply-To: <147965.patch.6b5cebe20fa7@nixpkgs.nixlore.dev>
+References: <147965@nixpkgs.nixlore.dev> <147965.patch.6b5cebe20fa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147965#issuecomment-1032131802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147965#discussion_r801211298
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix b/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix
+> @@ -38,16 +38,22 @@ let
+>      rtDepsBinSrcs."${bSrcName}__${stdenv.targetPlatform.system}";
+>  
+>    omnisharp = rtDepBinSrcByName "OmniSharp";
+> -  vsdbg = rtDepBinSrcByName "Debugger";
+> +  vsdbgs = [
+> +    (rtDepBinSrcByName "Debugger")
+> +  ] ++ lib.optionals (stdenv.isDarwin) [
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/717
+```suggestion
+  ] ++ lib.optionals stdenv.isDarwin [
+```
