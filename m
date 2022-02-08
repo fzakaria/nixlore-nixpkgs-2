@@ -1,42 +1,41 @@
 From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: update azahi
-Date: Tue, 08 Feb 2022 21:06:06 +0000
-Message-ID: <158712.patch.18c0cca770e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] werf: 1.2.60 -> 1.2.65
+Date: Tue, 08 Feb 2022 21:06:07 +0000
+Message-ID: <158712.patch.4304bd215403@nixpkgs.nixlore.dev>
 In-Reply-To: <158712@nixpkgs.nixlore.dev>
 References: <158712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158712/commits/18c0cca770e290dd885b5aa21000be2b910617d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158712/commits/4304bd2154031b3bbb3e87c2082fe777054e4215
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ca162d3ddba7..50e91d3068ad 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1179,14 +1179,14 @@
-     name = "Artturi N";
+diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
+index 3127a94421c0..30966deb0caf 100644
+--- a/pkgs/applications/networking/cluster/werf/default.nix
++++ b/pkgs/applications/networking/cluster/werf/default.nix
+@@ -11,15 +11,15 @@
+ 
+ buildGoModule rec {
+   pname = "werf";
+-  version = "1.2.60";
++  version = "1.2.65";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     rev = "v${version}";
+-    sha256 = "sha256-EEceAIlbwfKD2K0pJxmCRn6+yc5RVBassENuMS48794=";
++    sha256 = "sha256-uQO8zJ3+eAu/F5vmaGCd2qqwK8GRlensqypRlK6CXSk=";
    };
-   azahi = {
--    email = "azahi@teknik.io";
--    matrix = "@azahi:matrix.org";
-+    name = "Azat Bahawi";
-+    email = "azat@bahawi.net";
-+    matrix = "@azahi:azahi.cc";
-     github = "azahi";
-     githubId = 22211000;
--    name = "Azat Bahawi";
-     keys = [{
--      longkeyid = "rsa2048/0xB40FCB6608BBE3B6";
--      fingerprint = "E9F3 483F 31C7 29B4 4CA2  7C38 B40F CB66 08BB E3B6";
-+      longkeyid = "rsa4096/0xC8C6BDDB3847F72B";
-+      fingerprint = "2688 0377 C31D 9E81 9BDF  83A8 C8C6 BDDB 3847 F72B";
-     }];
-   };
-   ayazhafiz = {
+-  vendorSha256 = "sha256-3hNqCIx6S1pEzLMRVmr04pmQrrc3T/Q/FsB/DCAVRCY=";
++  vendorSha256 = "sha256-dRevwdLiSsM2zzNQ913ytXf2XxZOfLWAUiJjk04mY28=";
+   proxyVendor = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
