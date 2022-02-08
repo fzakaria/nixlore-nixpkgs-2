@@ -1,49 +1,21 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pillow: add patches for CVE-2022-22817 (part 2) & CVE-2022-24303
-Date: Tue, 08 Feb 2022 22:47:04 +0000
-Message-ID: <158722.patch.e49f6a66e66c@nixpkgs.nixlore.dev>
-In-Reply-To: <158722@nixpkgs.nixlore.dev>
-References: <158722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcher: 1.6.0 -> 1.7.3, downgrade electron to v12
+Date: Tue, 08 Feb 2022 22:47:25 +0000
+Message-ID: <158715.r876737880@nixpkgs.nixlore.dev>
+In-Reply-To: <158715@nixpkgs.nixlore.dev>
+References: <158715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158722/commits/e49f6a66e66c9a8fe474e862bb316aefe7347234
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158715#pullrequestreview-876737880
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pillow/default.nix         | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 59e61e0d2e1d..089cb5a3b0f5 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -31,6 +31,26 @@ import ./generic.nix (rec {
-       excludes = [ "docs/releasenotes/9.0.0.rst" ];
-       sha256 = "13va7lmja9bkp1d8bnwpns9nh7p31kal89cvfky4r95lx0ckrnfv";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-22817.part-2.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/c930be0758ac02cf15a2b8d5409d50d443550581.patch";
-+      sha256 = "123ihfpg86zxlyvb22d5khkrqwv7q3chi2q7kkjyk1k6r84nz4ad";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-24303.part-1.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/427221ef5f19157001bf8b1ad7cfe0b905ca8c26.patch";
-+      sha256 = "0i7sys6argz320fzyny6fzps9kwvni6i0j3wa97j04k0vigdd5rp";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-24303.part-2.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/ca0b58521881b95e47ea49d960d13d1c3dac823d.patch";
-+      sha256 = "13f61ab6a6nnzhig0jbsnlmkzvbslpaycrc2iiqmw91glxbw57bh";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-24303.part-3.patch";
-+      url = "https://github.com/python-pillow/Pillow/commit/02affaa491df37117a7562e6ba6ac52c4c871195.patch";
-+      sha256 = "04n0l2k6ikhh15ix8f0dwxx2jk59r9y3z0ix6jz3vz1yq0as16c7";
-+    })
-   ];
- 
-   meta = with lib; {
+tested locally, works
+
+I suppose merging is unavoidable as it doesn't seem to work on later electron versions
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
