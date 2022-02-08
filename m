@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
-Date: Tue, 08 Feb 2022 18:02:30 +0000
-Message-ID: <158669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskell-language-server: make linking configureable in wrapper
+Date: Tue, 08 Feb 2022 18:02:31 +0000
+Message-ID: <158669.patch.dbd3a833037a@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669/commits/dbd3a833037a3735be0d1480392171beaee9c46b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +18,56 @@ executable, as upstream does, complete with a huge closure. By passing
 "statically linked" variant of HLS, as it used to be.
 
 Note: Before this change HLS would fail to compile on aarch64.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158669
-base-commit: ed91ac41293ee80d3e18e910aa53a20eb90e9b0c
+ .../haskell-language-server/withWrapper.nix   | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+index f8f1f85b2703..b55fd6aa6ba7 100644
+--- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
++++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , supportedGhcVersions ? [ "884" "8107" "902" ]
+     ++ lib.optionals (!stdenv.hostPlatform.isAarch64) [ "921" ]
++, dynamic ? true
+ , haskellPackages
+ , haskell
+ }:
+@@ -13,19 +14,25 @@
+ # for example. Read more about this in the haskell-language-server section of the nixpkgs manual.
+ #
+ let
+-  inherit (lib) concatStringsSep concatMapStringsSep take splitString;
++  inherit (lib) concatStringsSep concatMapStringsSep take splitString pipe optionals;
++  inherit (haskell.lib.compose) justStaticExecutables overrideCabal enableCabalFlag disableCabalFlag;
+   getPackages = version: haskell.packages."ghc${version}";
+   tunedHls = hsPkgs:
+-    haskell.lib.compose.justStaticExecutables
+-    (haskell.lib.compose.overrideCabal (old: {
+-      postInstall = ''
+-        remove-references-to -t ${hsPkgs.ghc} $out/bin/haskell-language-server
+-        remove-references-to -t ${hsPkgs.shake.data} $out/bin/haskell-language-server
+-        remove-references-to -t ${hsPkgs.js-jquery.data} $out/bin/haskell-language-server
+-        remove-references-to -t ${hsPkgs.js-dgtable.data} $out/bin/haskell-language-server
+-        remove-references-to -t ${hsPkgs.js-flot.data} $out/bin/haskell-language-server
+-      '';
+-    }) hsPkgs.haskell-language-server);
++    lib.pipe hsPkgs.haskell-language-server ([
++      (haskell.lib.compose.overrideCabal (old: {
++        enableSharedExecutables = dynamic;
++        postInstall = ''
++          remove-references-to -t ${hsPkgs.ghc} $out/bin/haskell-language-server
++          remove-references-to -t ${hsPkgs.shake.data} $out/bin/haskell-language-server
++          remove-references-to -t ${hsPkgs.js-jquery.data} $out/bin/haskell-language-server
++          remove-references-to -t ${hsPkgs.js-dgtable.data} $out/bin/haskell-language-server
++          remove-references-to -t ${hsPkgs.js-flot.data} $out/bin/haskell-language-server
++        '';
++      }))
++      ((if dynamic then enableCabalFlag else disableCabalFlag) "dynamic")
++    ] ++ optionals (!dynamic) [
++      justStaticExecutables
++    ]);
+   targets = version:
+     let packages = getPackages version;
+     in [
