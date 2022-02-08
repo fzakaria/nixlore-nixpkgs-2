@@ -1,42 +1,62 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins: update and add few plugins
-Date: Tue, 08 Feb 2022 15:55:54 +0000
-Message-ID: <158641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins: add a few plugins for completion and misc other bits
+Date: Tue, 08 Feb 2022 15:55:55 +0000
+Message-ID: <158641.patch.70e2a79b1213@nixpkgs.nixlore.dev>
+In-Reply-To: <158641@nixpkgs.nixlore.dev>
+References: <158641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158641/commits/70e2a79b121320e9e6e5820b70548f6606e74f75
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Various plugins that I expect are of general interest, update as part of
-re-generating.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158641
-base-commit: 3bf260d171da9277faba2dbdcea9bc8dfecd11d5
+ pkgs/misc/vim-plugins/vim-plugin-names | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 91979fd08665..159fcb565607 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -3,6 +3,7 @@ aca/completion-tabnine
+ AckslD/nvim-neoclip.lua
+ AckslD/nvim-whichkey-setup.lua
+ ackyshake/Spacegray.vim
++ackyshake/VimCompletesMe
+ ahmedkhalf/lsp-rooter.nvim
+ ahmedkhalf/project.nvim
+ airblade/vim-gitgutter
+@@ -222,6 +223,7 @@ guns/vim-clojure-highlight
+ guns/vim-clojure-static
+ guns/vim-sexp
+ guns/xterm-color-table.vim
++gyim/vim-boxdraw
+ haringsrob/nvim_context_vt
+ hashivim/vim-packer
+ hashivim/vim-terraform
+@@ -362,6 +364,7 @@ kdheepak/cmp-latex-symbols
+ kdheepak/lazygit.nvim
+ kdheepak/tabline.nvim
+ KeitaNakamura/neodark.vim
++KeitaNakamura/tex-conceal.vim
+ keith/investigate.vim
+ keith/rspec.vim
+ keith/swift.vim
+@@ -432,6 +435,7 @@ lumiliet/vim-twig
+ luochen1990/rainbow
+ luukvbaal/stabilize.nvim
+ lyokha/vim-xkbswitch
++m-pilia/vim-ccls
+ machakann/vim-highlightedyank
+ machakann/vim-sandwich
+ machakann/vim-swap
+@@ -629,6 +633,7 @@ posva/vim-vue
+ powerman/vim-plugin-AnsiEsc
+ PProvost/vim-ps1
+ prabirshrestha/async.vim
++prabirshrestha/asyncomplete-lsp.vim
+ prabirshrestha/asyncomplete.vim
+ prabirshrestha/vim-lsp
+ preservim/nerdcommenter
