@@ -1,25 +1,42 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sssd + AD/LDAP stopped working after update to 21.11 or unstable due to misconfigured SASL
-Date: Tue, 08 Feb 2022 17:55:23 +0000
-Message-ID: <157803.c1032899474@nixpkgs.nixlore.dev>
-In-Reply-To: <157803@nixpkgs.nixlore.dev>
-References: <157803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
+Date: Tue, 08 Feb 2022 21:00:33 +0000
+Message-ID: <158034.rc802053990@nixpkgs.nixlore.dev>
+In-Reply-To: <158034.patch.787219edafa4@nixpkgs.nixlore.dev>
+References: <158034@nixpkgs.nixlore.dev> <158034.patch.787219edafa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157803#issuecomment-1032899474
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#discussion_r802053990
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/modules/misc/wordlist.nix b/nixos/modules/misc/wordlist.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      default = {
+> +        WORDLIST = [ "${pkgs.scowl}/share/dict/words.txt" ];
+> +      };
+> +
+> +      defaultText = literalExpression ''{
+> +        WORDLIST = [ "''${pkgs.scowl}/share/dict/words.txt" ];
+> +      };
+> +      '';
+
+```suggestion
+      defaultText = literalExpression ''
+        {
+          WORDLIST = [ "''${pkgs.scowl}/share/dict/words.txt" ];
+        }
+      '';
 ```
-nixpkgs.overlays = [  (self: super: {
-  cyrus_sasl = super.cyrus_sasl.overrideAttrs (oldAttrs: {
-    patches = oldAttrs.patches ++ [ (self.fetchpatch { # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1003355
-      name = "autoconf-270-fix.patch";
-      url = "https://sources.debian.org/data/main/c/cyrus-sasl2/2.1.27+dfsg2-3/debian/patches/0033-autoconf-270-fix.patch";
-      sha256 = "sha256-ms0nf7SrKzm6HInz7PT0qNdehxucJDGsxMRqvinhmf0=";
-    }) ];
-  });
-}) ];
+leading common whitespace is removed in `''`-quoted strings, but this one has none. the string as written looks like this when printed:
 ```
+{
+        WORDLIST = [ "''${pkgs.scowl}/share/dict/words.txt" ];
+      };
+```
+which isn't usually the intention. the same goes for other `''` strings in this module.
+
+here the trailing `;` is also misplaced here since it's not a part of the expression, rather it's part of an attribute binding.
