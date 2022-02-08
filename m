@@ -1,21 +1,17 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update vim-plugin-names
-Date: Tue, 08 Feb 2022 14:06:59 +0000
-Message-ID: <158492.c1032646787@nixpkgs.nixlore.dev>
-In-Reply-To: <158492@nixpkgs.nixlore.dev>
-References: <158492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox, firefox-bin: 96.0.3 -> 97.0; firefox-esr: 91.5.1esr -> 91.6.0esr
+Date: Tue, 08 Feb 2022 14:13:16 +0000
+Message-ID: <158491.c1032653360@nixpkgs.nixlore.dev>
+In-Reply-To: <158491@nixpkgs.nixlore.dev>
+References: <158491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158492#issuecomment-1032646787
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491#issuecomment-1032653360
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find that running the `update.py` is not as easy as I think, since there are many errors like
-```
-downloading 'https://github.com/xxx' HTTP Error 429: too many requests, Retrying in 12 seconds...
-```
-Seems that my requests are limited by github  :(
+Release notes are up. Also this months security advisory.
 
-I'll try it again latter..
+https://www.mozilla.org/en-US/security/advisories/mfsa2022-04/
