@@ -1,36 +1,41 @@
 From: =?utf-8?q?Marek_Pa=C5=9Bnikowski?= <mail@marekpasnikowski.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] attempt to edit the all-packages.nix file
-Date: Tue, 08 Feb 2022 18:33:26 +0000
-Message-ID: <158681.patch.4d00b721caed@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] cleanup glibmm
+Date: Tue, 08 Feb 2022 18:33:27 +0000
+Message-ID: <158681.patch.c459468923a2@nixpkgs.nixlore.dev>
 In-Reply-To: <158681@nixpkgs.nixlore.dev>
 References: <158681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158681/commits/4d00b721caed4103de798d3075e279ea742d4517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158681/commits/c459468923a2ab57e5ac022729f534ff448309db
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the call to glibmm in easyeffects.
+Removed GLIBMM from all-packages' call to EasyEffects.
 
-(cherry picked from commit 01e6fa07261ba74fc0a47b93cacb2d692796cf39)
+(cherry picked from commit c28893845066db65820bc5b5b05b6a3eda279ef8)
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/audio/easyeffects/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1fdfd2553c2..7844fb901d94 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21165,9 +21165,7 @@ with pkgs;
- 
-   libpulseaudio = libpulseaudio-vanilla;
- 
--  easyeffects = callPackage ../applications/audio/easyeffects {
--    glibmm = glibmm_2_68;
--  };
-+  easyeffects = callPackage ../applications/audio/easyeffects { };
- 
-   pulseeffects-legacy = callPackage ../applications/audio/pulseeffects-legacy {
-     boost = boost172;
+diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
+index e4f559b3a502..97761d903155 100644
+--- a/pkgs/applications/audio/easyeffects/default.nix
++++ b/pkgs/applications/audio/easyeffects/default.nix
+@@ -6,7 +6,6 @@
+ , fftwFloat
+ , fmt
+ , glib
+-, glibmm
+ , gtk4
+ , itstool
+ , libadwaita
+@@ -59,7 +58,6 @@ stdenv.mkDerivation rec {
+     fftwFloat
+     fmt
+     glib
+-    glibmm
+     gtk4
+     libadwaita
+     libbs2b
