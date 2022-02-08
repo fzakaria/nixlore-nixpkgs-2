@@ -1,29 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgraded vscode-extension-vadimcn-vscode-lldb to the latest version
-Date: Tue, 08 Feb 2022 18:00:03 +0000
-Message-ID: <158299.rc801914914@nixpkgs.nixlore.dev>
-In-Reply-To: <158299.patch.621a8e23886b@nixpkgs.nixlore.dev>
-References: <158299@nixpkgs.nixlore.dev> <158299.patch.621a8e23886b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php: Update extensions and packages
+Date: Tue, 08 Feb 2022 18:01:19 +0000
+Message-ID: <158098.rc801915939@nixpkgs.nixlore.dev>
+In-Reply-To: <158098.rc800106136@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev> <158098.rc800106136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158299#discussion_r801914914
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#discussion_r801915939
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
-> @@ -98,7 +98,7 @@ in stdenv.mkDerivation {
->      description = "A native debugger extension for VSCode based on LLDB";
->      homepage = "https://github.com/vadimcn/vscode-lldb";
->      license = with licenses; [ mit ];
-> -    maintainers = with maintainers; [ oxalica ];
-> +    maintainers = with maintainers; [ nigelgbanks ];
+> diff --git a/pkgs/development/php-packages/php-parallel-lint/default.nix b/pkgs/development/php-packages/php-parallel-lint/default.nix
+> @@ -1,40 +1,31 @@
+> [...]
+> -  ];
+> +  dontUnpack = true;
+>  
+> -  buildPhase = ''
+> -    composer dump-autoload
+> -    box build
+> -  '';
+> +  nativeBuildInputs = [ makeWrapper ];
 
-Please add yourself as a maintainer
+Thanks for taking the time to carefully explain each points.
 
-should be in `lib/maintainer-list.nix`
+I still do not agree with some of them, but I'm here to learn and I accept our disagreement.
+The goal here is to move forward anyway :)
 
-```
-undefined variable 'nigelgbanks' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-3/pkgs/misc/vscode-extensions/vscode-lldb/default.nix:101:39
-```
+I did the changes you suggest and I hope it's ok now.
