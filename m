@@ -1,15 +1,17 @@
-From: "Split7fire" <Split7fire@users.noreply.github.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/hardware/hackrf: new module
-Date: Tue, 08 Feb 2022 13:28:24 +0000
-Message-ID: <158097.c1032609443@nixpkgs.nixlore.dev>
-In-Reply-To: <158097@nixpkgs.nixlore.dev>
-References: <158097@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire Update Broke EasyEffects
+Date: Tue, 08 Feb 2022 13:52:20 +0000
+Message-ID: <158476.c1032632378@nixpkgs.nixlore.dev>
+In-Reply-To: <158476@nixpkgs.nixlore.dev>
+References: <158476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158097#issuecomment-1032609443
-X-GitHub-Login: Split7fire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158476#issuecomment-1032632378
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested Hackrf recently and it is working fine. hackrf_info returns valid data and Gqrx also working fine.
+I have successfully updated to EasyEffects on my private fork. The new version works without crashing.
+
+ Now I need to fix the mess I made by not creating a new branch, and I will `pull request` the update to upstream.
