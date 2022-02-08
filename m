@@ -1,21 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcher: 1.6.0 -> 1.7.3, downgrade electron to v12
-Date: Tue, 08 Feb 2022 22:47:25 +0000
-Message-ID: <158715.r876737880@nixpkgs.nixlore.dev>
-In-Reply-To: <158715@nixpkgs.nixlore.dev>
-References: <158715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiooncue: 0.3.2 -> 0.3.3
+Date: Tue, 08 Feb 2022 22:48:33 +0000
+Message-ID: <158720.c1033139494@nixpkgs.nixlore.dev>
+In-Reply-To: <158720@nixpkgs.nixlore.dev>
+References: <158720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158715#pullrequestreview-876737880
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158720#issuecomment-1033139494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 158720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-tested locally, works
+  3 packages built:
 
-I suppose merging is unavoidable as it doesn't seem to work on later electron versions
-
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+- home-assistant-component-tests.oncue
+- python310Packages.aiooncue
+- python39Packages.aiooncue
