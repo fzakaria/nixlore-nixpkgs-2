@@ -1,15 +1,19 @@
-From: "brandonweeks" <brandonweeks@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_17: init at 17.0.0
-Date: Tue, 08 Feb 2022 04:27:19 +0000
-Message-ID: <158546.closed.1644294439@nixpkgs.nixlore.dev>
-In-Reply-To: <158546@nixpkgs.nixlore.dev>
-References: <158546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cl-wordle: 0.1.2 -> 0.2.0
+Date: Tue, 08 Feb 2022 04:35:43 +0000
+Message-ID: <158544.c1032206394@nixpkgs.nixlore.dev>
+In-Reply-To: <158544@nixpkgs.nixlore.dev>
+References: <158544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158546
-X-GitHub-Login: brandonweeks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158544#issuecomment-1032206394
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 158544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cl-wordle
