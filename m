@@ -1,41 +1,197 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: switch to meson
-Date: Tue, 08 Feb 2022 02:18:39 +0000
-Message-ID: <158536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: switch to meson
+Date: Tue, 08 Feb 2022 02:18:40 +0000
+Message-ID: <158536.patch.757fd335386a@nixpkgs.nixlore.dev>
+In-Reply-To: <158536@nixpkgs.nixlore.dev>
+References: <158536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158536/commits/757fd335386a97cc0569f64e7b8e739b5a1cda5e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nibblestew.blogspot.com/2022/02/converting-godot-game-engine-to-meson.html
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158536
-base-commit: 570ae7d7b6a37193265e150e0470984d5d675d96
+ pkgs/development/tools/godot/default.nix | 119 +++++++++++++++++++----
+ 1 file changed, 100 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index 1860b864fd52..375b8a979057 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -1,8 +1,10 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, scons
++, meson
++, ninja
+ , pkg-config
++, python3
+ , udev
+ , libX11
+ , libXcursor
+@@ -13,13 +15,33 @@
+ , libXi
+ , libXext
+ , libXfixes
+-, freetype
+ , openssl
+ , alsa-lib
+ , libGLU
+-, zlib
+ , yasm
+ , withUdev ? true
++, cacert
++, bullet
++, enet
++, freetype
++# , glslang
++, libogg
++, libpng
++, libtheora
++, libvorbis
++, libwebp
++# , wslay
++, mbedtls
++, miniupnpc
++, libopus
++, pcre2
++# , squish
++, vulkan-loader
++, zlib
++, zstd
++, harfbuzzFull
++, graphite2
++, icu
+ }:
+ 
+ let
+@@ -31,18 +53,30 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "godot";
+-  version = "3.4.2";
++  version = "unstable-2022-02-08";
++
++  outputs = [ "out" "dev" "man" ];
+ 
+   src = fetchFromGitHub {
+-    owner = "godotengine";
++    owner = "jpakkane";
+     repo = "godot";
+-    rev = "${version}-stable";
+-    sha256 = "sha256-RVXBFTHiI2yAkXWlHNa/jL8svQgqtsml6RuykhL1qa4=";
++    rev = "f9996d487ef87f279ebd2c3c7cc34b2c7e518665";
++    sha256 = "RtXK/cNeu54EPvKMcN4XZMZJZqhSQklBZTCEyVVoZsg=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  patches = [
++    # ./pkg_config_additions.patch
++    # ./dont_clobber_environment.patch
++  ];
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++  ];
++
+   buildInputs = [
+-    scons
+     udev
+     libX11
+     libXcursor
+@@ -59,25 +93,70 @@ stdenv.mkDerivation rec {
+     libGLU
+     zlib
+     yasm
++
++    bullet
++    enet
++    freetype
++    # glslang
++    libogg
++    libpng
++    libtheora
++    libvorbis
++    libwebp
++    # wslay
++    mbedtls
++    miniupnpc
++    libopus
++    pcre2
++    # squish
++    vulkan-loader
++    zlib
++    zstd
++    harfbuzzFull
++    graphite2
++    icu
++  ];
++
++  mesonFlags = [
++    # "-Ddebug=true"
++    "-Dbuiltin_bullet=false"
++    "-Dbuiltin_certs=false"
++    "-Dsystem_certs_path=${cacert}/etc/ssl/certs/ca-bundle.crt"
++    "-Dbuiltin_enet=false"
++    "-Dbuiltin_freetype=false"
++    "-Dbuiltin_libogg=false"
++    "-Dbuiltin_libpng=false"
++    "-Dbuiltin_libtheora=false"
++    "-Dbuiltin_libvorbis=false"
++    "-Dbuiltin_libwebp=false"
++    # "-Dbuiltin_squish=false" # not packaged
++    # "-Dbuiltin_vulkan=false" # depends on other libraries
++    "-Dbuiltin_zlib=false"
++    "-Dbuiltin_zstd=false"
++
++    "-Dbuiltin_harfbuzz=false"
++    "-Dbuiltin_graphite=false"
++    # "-Dbuiltin_icu=false" # some tools depend on data file not present in the package
+   ];
+ 
+-  patches = [ ./pkg_config_additions.patch ./dont_clobber_environment.patch ];
++  mesonBuildType = "debug";
+ 
+   enableParallelBuilding = true;
+ 
+-  sconsFlags = "target=release_debug platform=x11";
+-  preConfigure = ''
+-    sconsFlags+=" ${
+-      lib.concatStringsSep " "
+-      (lib.mapAttrsToList (k: v: "${k}=${builtins.toJSON v}") options)
+-    }"
++  postPatch = ''
++    patchShebangs \
++      core/object/make_virtuals.py \
++      scripts/scons_compat.py
+   '';
+ 
+-  outputs = [ "out" "dev" "man" ];
+-
+   installPhase = ''
++    runHook preInstall
++
++    # Switch back to source directory
++    cd ..
++
+     mkdir -p "$out/bin"
+-    cp bin/godot.* $out/bin/godot
++    # cp bin/godot.* $out/bin/godot
+ 
+     mkdir "$dev"
+     cp -r modules/gdnative/include $dev
+@@ -91,6 +170,8 @@ stdenv.mkDerivation rec {
+     cp icon.png "$out/share/icons/godot.png"
+     substituteInPlace "$out/share/applications/org.godotengine.Godot.desktop" \
+       --replace "Exec=godot" "Exec=$out/bin/godot"
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
