@@ -1,24 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spago: 0.20.4 -> 0.20.5
-Date: Tue, 08 Feb 2022 19:54:58 +0000
-Message-ID: <158619.r876577280@nixpkgs.nixlore.dev>
-In-Reply-To: <158619@nixpkgs.nixlore.dev>
-References: <158619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] jitsi-meet-electron: 2.8.11 -> 2022.1.1
+Date: Tue, 08 Feb 2022 19:55:57 +0000
+Message-ID: <158702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158619#pullrequestreview-876577280
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158702
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #158615.
 
-LGTM
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of nixpkgs-review pr 158619 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- haskellPackages.spago
-- spago
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158702
+base-commit: f8abd95c57bd361ce729761270d126ffe6555a82
