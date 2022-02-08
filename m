@@ -1,24 +1,49 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Merge the self-deploy and auto-upgrade modules
-Date: Tue, 08 Feb 2022 14:34:10 +0000
-Message-ID: <158627@nixpkgs.nixlore.dev>
+Subject: Request for Godot Engine nix build recipe
+Date: Tue, 08 Feb 2022 14:34:47 +0000
+Message-ID: <158628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158627
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158628
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Issue description
+I'm requesting a recipe to build a Godot Engine project (vanilla without any gdnative) in the format of `default.nix`. I'm sorry if I'm not on the right channel to ask for this.
 
-PR #120940 added a service named `services.self-deploy` to automatically upgrade NixOS systems. However, this functionality already largely exists in `services.autoUpgrade`. Since we shouldn't have multiple NixOS modules that do essentially the same thing, the functionality of `services.self-deploy` should be merged into `services.autoUpgrade`.
 
-`services.autoUpgrade` can upgrade an entire configuration from a top-level flake, or it can do `nix-channel --upgrade nixpkgs` to only upgrade the Nixpkgs repo. It currently lacks the ability to fetch a non-flake configuration repo, so if we want to retain that, we should add some options to `services.autoUpgrade` for that use case.
+## Technical details
 
-### Notify maintainers
+Right now, although Godot Engine and its template does exist in nixpkgs, I still have no idea how to use the template. As far as I've seen, people would only use Godot + Nix only for setting up their dev environments.
 
-@lambdadog
+For added context, my recipe for default.nix is as follows,
+
+```nix
+{
+  # Enable support for OpenGL/Vulkan for your drivers
+  nixgl ? import (fetchTarball "https://github.com/guibou/nixGL/archive/7d6bc1b21316bab6cf4a6520c2639a11c25a220e.tar.gz") { }
+, # Pin the version of the nix package repository
+  pkgs ? import (fetchTarball "https://github.com/nixos/nixpkgs/archive/a2968d985bf46d046f67e33c313e61d310d0885a.tar.gz") { }
+}:
+pkgs.stdenv.mkDerivation {
+  name = "competitive-fps";
+
+  buildInputs = [
+    # Godot Engine Editor
+    pkgs.godot
+
+    # The support for OpenGL/Vulkan
+    nixgl.nixGLDefault
+  ];
+
+  # Alias the godot engine to use nixGL
+  shellHook = ''
+    alias godot="nixGL godot -e"
+  '';
+}
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158627
+GitHub: https://github.com/NixOS/nixpkgs/issues/158628
