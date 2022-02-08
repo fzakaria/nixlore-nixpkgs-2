@@ -1,21 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_ocamlPackages.core:_0.?= =?utf-8?q?11.2_=E2=86=92_0.11.3?=
-Date: Tue, 08 Feb 2022 17:44:51 +0000
-Message-ID: <158652.r876416435@nixpkgs.nixlore.dev>
-In-Reply-To: <158652@nixpkgs.nixlore.dev>
-References: <158652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: 2.03.14 -> 2.03.15
+Date: Tue, 08 Feb 2022 17:45:09 +0000
+Message-ID: <158608.merged.1644342309@nixpkgs.nixlore.dev>
+In-Reply-To: <158608@nixpkgs.nixlore.dev>
+References: <158608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158652#pullrequestreview-876416435
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158608
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 158652 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into staging as 3f3f545634fc6966fb95091502c274b123ec6b74.
