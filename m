@@ -1,31 +1,26 @@
-From: "John Rinehart" <johnrichardrinehart@gmail.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: changed download URL
-Date: Tue, 08 Feb 2022 11:29:29 +0000
-Message-ID: <158596.patch.cf5cccc79800@nixpkgs.nixlore.dev>
-In-Reply-To: <158596@nixpkgs.nixlore.dev>
-References: <158596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snipe-it: init at 5.4.3 + module
+Date: Tue, 08 Feb 2022 11:32:14 +0000
+Message-ID: <158586.rc801534499@nixpkgs.nixlore.dev>
+In-Reply-To: <158586.rc801522783@nixpkgs.nixlore.dev>
+References: <158586@nixpkgs.nixlore.dev> <158586.rc801522783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158596/commits/cf5cccc798005545ee99ca4507a8887dca3e5d31
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158586#discussion_r801534499
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/slack/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/web-apps/snipe-it/update.sh b/pkgs/servers/web-apps/snipe-it/update.sh
+> @@ -0,0 +1,50 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i bash -p nix curl jq nix-update
+> +
+> +# check if composer2nix is installed
+> +if ! command -v composer2nix &> /dev/null; then
+> +  echo "Please install composer2nix (https://github.com/svanderburg/composer2nix) to run this script."
+> +  exit 1
+> +fi
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index d3321a9ea72e..cd4a8824b668 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -69,7 +69,7 @@ let
-       sha256 = x86_64-darwin-sha256;
-     };
-     x86_64-linux = fetchurl {
--      url = "${base}/linux_releases/slack-desktop-${version}-amd64.deb";
-+      url = "${base}/releases/linux/${version}/prod/x64/slack-desktop-${version}-amd64.deb";
-       sha256 = x86_64-linux-sha256;
-     };
-     aarch64-darwin = fetchurl {
+It isn't! :(
