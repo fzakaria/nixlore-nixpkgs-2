@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fundthmcalculus" <fundthmcalculus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootstrap-tools: disable iconv for the `hello` test
-Date: Tue, 08 Feb 2022 00:28:56 +0000
-Message-ID: <158517.c1032084766@nixpkgs.nixlore.dev>
-In-Reply-To: <158517@nixpkgs.nixlore.dev>
-References: <158517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trinsic-cli: 1.1.2 -> 1.3.0
+Date: Tue, 08 Feb 2022 00:31:21 +0000
+Message-ID: <158508.r875397477@nixpkgs.nixlore.dev>
+In-Reply-To: <158508@nixpkgs.nixlore.dev>
+References: <158508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158517#issuecomment-1032084766
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158508#pullrequestreview-875397477
+X-GitHub-Login: fundthmcalculus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone on aarch64-darwin please test #158530 and confirm that it does actually build?
+Approved.
+
+Reviewed-by: fundthmcalculus <fundthmcalculus@users.noreply.github.com>
