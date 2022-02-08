@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave and Wayland
-Date: Mon, 07 Feb 2022 19:54:46 +0000
-Message-ID: <115956.c1031858036@nixpkgs.nixlore.dev>
-In-Reply-To: <115956@nixpkgs.nixlore.dev>
-References: <115956@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3B is missing wlan0 interface
+Date: Tue, 08 Feb 2022 13:18:38 +0000
+Message-ID: <115652.c1032600001@nixpkgs.nixlore.dev>
+In-Reply-To: <115652@nixpkgs.nixlore.dev>
+References: <115652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115956#issuecomment-1031858036
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115652#issuecomment-1032600001
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that for ozone Wayland, the flags still need to be added to the wrapper in the right place as done in #147557
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/raspberry-pi-3-wireless-interface/17576/1
