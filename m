@@ -1,27 +1,19 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Tue, 08 Feb 2022 16:54:45 +0000
-Message-ID: <158605.rc801851977@nixpkgs.nixlore.dev>
-In-Reply-To: <158605.rc801744384@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev> <158605.rc801744384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: fix mavenDeps sha256Hash
+Date: Tue, 08 Feb 2022 16:56:33 +0000
+Message-ID: <158646.c1032841948@nixpkgs.nixlore.dev>
+In-Reply-To: <158646@nixpkgs.nixlore.dev>
+References: <158646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r801851977
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158646#issuecomment-1032841948
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -176,548 +159,500 @@ in {
-> [...]
-> +                    type = types.port;
-> +                    example = 8448;
-> +                    description = ''
-> +                      The port to listen for HTTP(S) requests on.
-> +                    '';
-> +                  };
-> +
-> +                  bind_addresses = mkOption {
+Result of `nixpkgs-review pr 158646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there a reason we can't just add some assertion to ensure that it isn't empty?
+  1 package built:
+
+- dbeaver
