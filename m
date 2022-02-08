@@ -1,15 +1,40 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "brandonweeks" <brandonweeks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
-Date: Tue, 08 Feb 2022 02:13:04 +0000
-Message-ID: <158534.c1032140249@nixpkgs.nixlore.dev>
-In-Reply-To: <158534@nixpkgs.nixlore.dev>
-References: <158534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlgreet: 0.3 -> 2022-01-25
+Date: Tue, 08 Feb 2022 02:13:49 +0000
+Message-ID: <158535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1032140249
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158535
+X-GitHub-Login: brandonweeks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should add that I originally wrote this derivation to build using `xcbuild`. It worked, but it only built on aarch64-darwin. I tried to keep it (more or less) compatible with `xcbuild` even though it’s currently impure, so once x86_64-darwin gets a newer SDK, I can switch it over to building as a pure derivation.
+###### Motivation for this change
+wlgreet is broken on wlroots 0.15.5 or later (#151234) due to a protocol negotiation bug in wlgreet. The bug has been fixed upstream in [8517e57](https://git.sr.ht/~kennylevinsen/wlgreet/commit/8517e578cb64a8fb3bd8f8a438cdbe46f208b87c).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158535
+base-commit: f35c016749d4dda82c13adb7d83d38cb38ab4d04
