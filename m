@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildichat: 1.9.7-sc.1 -> 1.9.8-sc.1
-Date: Tue, 08 Feb 2022 03:13:31 +0000
-Message-ID: <158473.r875476283@nixpkgs.nixlore.dev>
-In-Reply-To: <158473@nixpkgs.nixlore.dev>
-References: <158473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt: 2.3.14 -> 2.3.15
+Date: Tue, 08 Feb 2022 03:17:43 +0000
+Message-ID: <158481.r875478055@nixpkgs.nixlore.dev>
+In-Reply-To: <158481@nixpkgs.nixlore.dev>
+References: <158481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158473#pullrequestreview-875476283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158481#pullrequestreview-875478055
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158473 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 158481 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- schildichat-desktop
-- schildichat-desktop-wayland
-- schildichat-web
+- apt
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
