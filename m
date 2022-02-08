@@ -1,47 +1,16 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.django-auth-ldap: fix version number
-Date: Tue, 08 Feb 2022 17:39:12 +0000
-Message-ID: <158661.patch.9a571a26a91c@nixpkgs.nixlore.dev>
-In-Reply-To: <158661@nixpkgs.nixlore.dev>
-References: <158661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: 2.03.14 -> 2.03.15
+Date: Tue, 08 Feb 2022 17:39:31 +0000
+Message-ID: <158608.c1032884067@nixpkgs.nixlore.dev>
+In-Reply-To: <158608@nixpkgs.nixlore.dev>
+References: <158608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158661/commits/9a571a26a91c78d18a2c59e744b775632245beb8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158608#issuecomment-1032884067
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-auth-ldap/default.nix        | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
-index ab329cd37aba..9e58f1eaab8a 100644
---- a/pkgs/development/python-modules/django-auth-ldap/default.nix
-+++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
-@@ -1,8 +1,11 @@
- { lib
- , buildPythonPackage
--, fetchPypi, isPy27
--, ldap , django
-+, fetchPypi
-+, isPy27
-+, ldap
-+, django
- , mock
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-@@ -14,7 +17,10 @@ buildPythonPackage rec {
-     sha256 = "1f2d5c562d9ba9a5e9a64099ae9798e1a63840a11afe4d1c4a9c74121f066eaa";
-   };
- 
-+  nativeBuildInputs = [ setuptools-scm ];
-+
-   propagatedBuildInputs = [ ldap django ];
-+
-   checkInputs = [ mock ];
- 
-   # django.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings
+I would say so, yes. upstream has been changing things around, when it comes to how device activation works, but I don't think this should break any usecases.
+Even if it does, they just stopped supporting (and dropped the code for) the systemd generator thing iirc, so we can't really do anything about it.
