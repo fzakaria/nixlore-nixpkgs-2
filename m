@@ -1,15 +1,29 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcher: 1.6.0 -> 1.7.3, downgrade electron to v12
-Date: Tue, 08 Feb 2022 22:52:54 +0000
-Message-ID: <158715.merged.1644360774@nixpkgs.nixlore.dev>
-In-Reply-To: <158715@nixpkgs.nixlore.dev>
-References: <158715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivebox: refactor and fix
+Date: Tue, 08 Feb 2022 22:56:29 +0000
+Message-ID: <158704.rc802128775@nixpkgs.nixlore.dev>
+In-Reply-To: <158704.patch.fa756c83f3ab@nixpkgs.nixlore.dev>
+References: <158704@nixpkgs.nixlore.dev> <158704.patch.fa756c83f3ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158715
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158704#discussion_r802128775
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 825ff836ff50cf242fbc1c74631d68beb14901a0.
+> diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
+> @@ -1,42 +1,35 @@
+> [...]
+>  
+> -buildPythonApplication rec {
+> +python.pkgs.buildPythonApplication rec {
+>    pname = "archivebox";
+>    version = "0.6.2";
+>  
+> -  src = fetchPypi {
+> +  src = python3.pkgs.fetchPypi {
+
+```suggestion
+  src = python.pkgs.fetchPypi {
+```
