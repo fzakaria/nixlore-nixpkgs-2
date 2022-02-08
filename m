@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] thc-hydra: 9.2 -> 9.3
-Date: Tue, 08 Feb 2022 07:30:42 +0000
-Message-ID: <158563.patch.ca064916cf70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] thc-hydra: update homepage
+Date: Tue, 08 Feb 2022 07:30:43 +0000
+Message-ID: <158563.patch.98849c05b984@nixpkgs.nixlore.dev>
 In-Reply-To: <158563@nixpkgs.nixlore.dev>
 References: <158563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158563/commits/ca064916cf708577ceeb1e191e7502ba738aacd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158563/commits/98849c05b984c6e854faa8b7587205f992b6f064
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+add meta.changelog
+and use SPDX 3.0 license identifier
 ---
- pkgs/tools/security/thc-hydra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/thc-hydra/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/thc-hydra/default.nix b/pkgs/tools/security/thc-hydra/default.nix
-index b12daff00387..091e8e955c09 100644
+index 091e8e955c09..6143dc799c95 100644
 --- a/pkgs/tools/security/thc-hydra/default.nix
 +++ b/pkgs/tools/security/thc-hydra/default.nix
-@@ -3,13 +3,13 @@
+@@ -44,8 +44,9 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "thc-hydra";
--  version = "9.2";
-+  version = "9.3";
- 
-   src = fetchFromGitHub {
-     owner = "vanhauser-thc";
-     repo = "thc-hydra";
-     rev = "v${version}";
--    sha256 = "sha256-V9rr5fbJWm0pa+Kp8g95XvLPo/uWcDwyU2goImnIq58=";
-+    sha256 = "sha256-SzbaU52IXw5+ztN/GKD6Ki6/cx2icoZEzLHBu/J8sk0=";
+   meta = with lib; {
+     description = "A very fast network logon cracker which support many different services";
+-    homepage = "https://www.thc.org/thc-hydra/";
+-    license = licenses.agpl3;
++    homepage = "https://github.com/vanhauser-thc/thc-hydra"; # https://www.thc.org/
++    changelog = "https://github.com/vanhauser-thc/thc-hydra/raw/v${version}/CHANGES";
++    license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ offline ];
+     platforms = platforms.unix;
    };
- 
-   patches = lib.optionals stdenv.isDarwin [
