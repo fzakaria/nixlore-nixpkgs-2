@@ -1,24 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] knot-dns: 3.1.5 -> 3.1.6
-Date: Tue, 08 Feb 2022 20:26:09 +0000
-Message-ID: <158705.r876609289@nixpkgs.nixlore.dev>
-In-Reply-To: <158705@nixpkgs.nixlore.dev>
-References: <158705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
+Date: Tue, 08 Feb 2022 20:30:40 +0000
+Message-ID: <158669.c1033034113@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158705#pullrequestreview-876609289
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1033034113
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@sternenseemann I am sorry I haven‘t followed the platform specific and the linking problems to closely. It was my impression that hls did (except for ghc 9.2) build on aarch64.
 
-LGTM
+Are there upsides for the other platforms as well from dynamic linking? I hadn‘t noticed any issues, even with template haskell.
 
-Result of nixpkgs-review pr 158705 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+I am honestly not sure that this wrapper is even worth it or the recommended install method any more when it has a 5 GB closure. That’s a huge downside. (Seriously, that feels like something we loose Haskell adoption to … Some people are really scared of big closures.)
 
-- knot-dns
-- knot-resolver
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Maybe we need to consider to changing the default here? Alternatively are there any downsides to enable dynamic linking in haskellPackages?
