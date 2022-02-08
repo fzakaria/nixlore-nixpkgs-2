@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_megacmd:_1.4.0_=E2=86=92_1.5.0?=
-Date: Tue, 08 Feb 2022 22:59:08 +0000
-Message-ID: <157575.merged.1644361148@nixpkgs.nixlore.dev>
+Date: Tue, 08 Feb 2022 22:59:16 +0000
+Message-ID: <157575.c1033145793@nixpkgs.nixlore.dev>
 In-Reply-To: <157575@nixpkgs.nixlore.dev>
 References: <157575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157575#issuecomment-1033145793
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91094c90221b1e8fa354f9a964280408e0c869e1.
+Thanks @lunik1
