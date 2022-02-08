@@ -1,29 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
-Date: Tue, 08 Feb 2022 14:55:35 +0000
-Message-ID: <158626.rc801721908@nixpkgs.nixlore.dev>
-In-Reply-To: <158626.patch.2798d25038ce@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev> <158626.patch.2798d25038ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivebox: refactor and fix
+Date: Tue, 08 Feb 2022 14:57:03 +0000
+Message-ID: <158588.c1032699911@nixpkgs.nixlore.dev>
+In-Reply-To: <158588@nixpkgs.nixlore.dev>
+References: <158588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801721908
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158588#issuecomment-1032699911
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-> @@ -49,15 +52,18 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    buildInputs = [
->      fftwFloat
-> +    fmt
->      glib
->      glibmm
->      gtk4
->      gtkmm4
+python3Packages.fastnumbers dependency failed: http://ix.io/3P2C
 
-From [changelog](https://github.com/wwmm/easyeffects/blob/v6.2.3/CHANGELOG.md):
-
-> GTKMM and GLIBMM are not a dependency anymore. We now use gtk4 directly.
+```
+$  nix log /nix/store/n48vz67s3adavfd9hx6llaw7l76hz4b6-python3.9-fastnumbers-3.2.1.drv | ix
+```
