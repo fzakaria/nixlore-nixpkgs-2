@@ -1,27 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Tue, 08 Feb 2022 21:19:58 +0000
-Message-ID: <158605.rc802067550@nixpkgs.nixlore.dev>
-In-Reply-To: <158605.rc801744384@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev> <158605.rc801744384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django: 2 -> 3
+Date: Tue, 08 Feb 2022 21:20:29 +0000
+Message-ID: <158714.c1033072824@nixpkgs.nixlore.dev>
+In-Reply-To: <158714@nixpkgs.nixlore.dev>
+References: <158714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r802067550
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158714#issuecomment-1033072824
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -176,548 +159,500 @@ in {
-> [...]
-> +                    type = types.port;
-> +                    example = 8448;
-> +                    description = ''
-> +                      The port to listen for HTTP(S) requests on.
-> +                    '';
-> +                  };
-> +
-> +                  bind_addresses = mkOption {
-
-On a second glance, `registerNewMatrixUser` has some more serious issues with making strong assumptions about the config. Maybe we should remove it again?
+I assume we want to eval what breaks and then decide whether to drop django_2 now or give people time to contact the relevant upstreams.
