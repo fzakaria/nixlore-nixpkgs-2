@@ -1,140 +1,174 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shellinabox: drop
-Date: Tue, 08 Feb 2022 23:10:05 +0000
-Message-ID: <158726.patch.2c1c1a4f870d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/shellinabox: drop
+Date: Tue, 08 Feb 2022 23:10:06 +0000
+Message-ID: <158726.patch.889d9f8f60d0@nixpkgs.nixlore.dev>
 In-Reply-To: <158726@nixpkgs.nixlore.dev>
 References: <158726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158726/commits/2c1c1a4f870da9a9d97cc96ea7f468ffd78334bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158726/commits/889d9f8f60d0ba94cc567bb3a5ce7e37b7a1e24b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/shellinabox/default.nix          | 50 -------------------
- .../shellinabox/shellinabox-minus.patch       | 28 -----------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 --
- 4 files changed, 1 insertion(+), 82 deletions(-)
- delete mode 100644 pkgs/servers/shellinabox/default.nix
- delete mode 100644 pkgs/servers/shellinabox/shellinabox-minus.patch
+ nixos/modules/module-list.nix                 |   1 -
+ nixos/modules/rename.nix                      |   2 +
+ .../services/web-servers/shellinabox.nix      | 122 ------------------
+ 3 files changed, 2 insertions(+), 123 deletions(-)
+ delete mode 100644 nixos/modules/services/web-servers/shellinabox.nix
 
-diff --git a/pkgs/servers/shellinabox/default.nix b/pkgs/servers/shellinabox/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cbc650249127..70964ad80f73 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1075,7 +1075,6 @@
+   ./services/web-servers/phpfpm/default.nix
+   ./services/web-servers/pomerium.nix
+   ./services/web-servers/unit/default.nix
+-  ./services/web-servers/shellinabox.nix
+   ./services/web-servers/tomcat.nix
+   ./services/web-servers/traefik.nix
+   ./services/web-servers/trafficserver/default.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 17ec13b770a8..1315a2e13681 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -88,6 +88,8 @@ with lib;
+       The racoon module has been removed, because the software project was abandoned upstream.
+     '')
+ 
++    (mkRemovedOptionModule [ "services" "shellinabox" ] "The corresponding package was removed from nixpkgs.")
++
+     # Do NOT add any option renames here, see top of the file
+   ];
+ }
+diff --git a/nixos/modules/services/web-servers/shellinabox.nix b/nixos/modules/services/web-servers/shellinabox.nix
 deleted file mode 100644
-index 0240cd5a862c..000000000000
---- a/pkgs/servers/shellinabox/default.nix
+index c7c51f873eba..000000000000
+--- a/nixos/modules/services/web-servers/shellinabox.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pam, openssl, openssh, shadow, makeWrapper }:
+@@ -1,122 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
--stdenv.mkDerivation rec {
--  version = "2.20";
--  pname = "shellinabox";
+-with lib;
 -
--  src = fetchFromGitHub {
--    owner = "shellinabox";
--    repo = "shellinabox";
--    rev = "v${version}";
--    sha256 = "1hmfayh21cks2lyj572944ll0mmgsxbnj981b3hq3nhdg8ywzjfr";
+-let
+-
+-  cfg = config.services.shellinabox;
+-
+-  # If a certificate file is specified, shellinaboxd requires
+-  # a file descriptor to retrieve it
+-  fd = "3";
+-  createFd = optionalString (cfg.certFile != null) "${fd}<${cfg.certFile}";
+-
+-  # Command line arguments for the shellinabox daemon
+-  args = [ "--background" ]
+-   ++ optional (! cfg.enableSSL) "--disable-ssl"
+-   ++ optional (cfg.certFile != null) "--cert-fd=${fd}"
+-   ++ optional (cfg.certDirectory != null) "--cert=${cfg.certDirectory}"
+-   ++ cfg.extraOptions;
+-
+-  # Command to start shellinaboxd
+-  cmd = "${pkgs.shellinabox}/bin/shellinaboxd ${concatStringsSep " " args}";
+-
+-  # Command to start shellinaboxd if certFile is specified
+-  wrappedCmd = "${pkgs.bash}/bin/bash -c 'exec ${createFd} && ${cmd}'";
+-
+-in
+-
+-{
+-
+-  ###### interface
+-
+-  options = {
+-    services.shellinabox = {
+-      enable = mkEnableOption "shellinabox daemon";
+-
+-      user = mkOption {
+-        type = types.str;
+-        default = "root";
+-        description = ''
+-          User to run shellinaboxd as. If started as root, the server drops
+-          privileges by changing to nobody, unless overridden by the
+-          <literal>--user</literal> option.
+-        '';
+-      };
+-
+-      enableSSL = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether or not to enable SSL (https) support.
+-        '';
+-      };
+-
+-      certDirectory = mkOption {
+-        type = types.nullOr types.path;
+-        default = null;
+-        example = "/var/certs";
+-        description = ''
+-          The daemon will look in this directory far any certificates.
+-          If the browser negotiated a Server Name Identification the daemon
+-          will look for a matching certificate-SERVERNAME.pem file. If no SNI
+-          handshake takes place, it will fall back on using the certificate in the
+-          certificate.pem file.
+-
+-          If no suitable certificate is installed, shellinaboxd will attempt to
+-          create a new self-signed certificate. This will only succeed if, after
+-          dropping privileges, shellinaboxd has write permissions for this
+-          directory.
+-        '';
+-      };
+-
+-      certFile = mkOption {
+-        type = types.nullOr types.path;
+-        default = null;
+-        example = "/var/certificate.pem";
+-        description = "Path to server SSL certificate.";
+-      };
+-
+-      extraOptions = mkOption {
+-        type = types.listOf types.str;
+-        default = [ ];
+-        example = [ "--port=443" "--service /:LOGIN" ];
+-        description = ''
+-          A list of strings to be appended to the command line arguments
+-          for shellinaboxd. Please see the manual page
+-          <link xlink:href="https://code.google.com/p/shellinabox/wiki/shellinaboxd_man"/>
+-          for a full list of available arguments.
+-        '';
+-      };
+-
+-    };
 -  };
 -
--  patches = [
--    ./shellinabox-minus.patch
--    (fetchpatch {
--      name = "CVE-2018-16789.patch";
--      url = "https://github.com/shellinabox/shellinabox/commit/4f0ecc31ac6f985e0dd3f5a52cbfc0e9251f6361.patch";
--      sha256 = "1mpm6acxdb0fms9pa2b88fx6hp07ph87ahxi82yyqj2m7p79jx7a";
--    })
--  ];
+-  ###### implementation
 -
--  nativeBuildInputs = [ autoreconfHook makeWrapper ];
--  buildInputs = [ pam openssl openssh ];
+-  config = mkIf cfg.enable {
 -
--  # Disable GSSAPIAuthentication errors. Also, paths in certain source files are
--  # hardcoded. Replace the hardcoded paths with correct paths.
--  preConfigure = ''
--    substituteInPlace ./shellinabox/service.c --replace "-oGSSAPIAuthentication=no" ""
--    substituteInPlace ./shellinabox/launcher.c --replace "/usr/games" "${openssh}/bin"
--    substituteInPlace ./shellinabox/service.c --replace "/bin/login" "${shadow}/bin/login"
--    substituteInPlace ./shellinabox/launcher.c --replace "/bin/login" "${shadow}/bin/login"
--    substituteInPlace ./libhttp/ssl.c --replace "/usr/bin" "${openssl.bin}/bin"
--  '';
+-    assertions =
+-      [ { assertion = cfg.enableSSL == true
+-            -> cfg.certDirectory != null || cfg.certFile != null;
+-          message = "SSL is enabled for shellinabox, but no certDirectory or certFile has been specefied."; }
+-        { assertion = ! (cfg.certDirectory != null && cfg.certFile != null);
+-          message = "Cannot set both certDirectory and certFile for shellinabox."; }
+-      ];
 -
--  postInstall = ''
--    wrapProgram $out/bin/shellinaboxd \
--      --prefix LD_LIBRARY_PATH : ${openssl.out}/lib
--    mkdir -p $out/lib
--    cp shellinabox/* $out/lib
--  '';
+-    systemd.services.shellinaboxd = {
+-      description = "Shellinabox Web Server Daemon";
 -
--  meta = with lib; {
--    homepage = "https://github.com/shellinabox/shellinabox";
--    description = "Web based AJAX terminal emulator";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ tomberek lihop ];
--    platforms = platforms.linux;
+-      wantedBy = [ "multi-user.target" ];
+-      requires = [ "sshd.service" ];
+-      after = [ "sshd.service" ];
+-
+-      serviceConfig = {
+-        Type = "forking";
+-        User = "${cfg.user}";
+-        ExecStart = "${if cfg.certFile == null then "${cmd}" else "${wrappedCmd}"}";
+-        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+-      };
+-    };
 -  };
 -}
-diff --git a/pkgs/servers/shellinabox/shellinabox-minus.patch b/pkgs/servers/shellinabox/shellinabox-minus.patch
-deleted file mode 100644
-index d84bdd2eb161..000000000000
---- a/pkgs/servers/shellinabox/shellinabox-minus.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff -ru shellinabox-2.14/shellinabox/vt100.jspp shellinabox-2.14.new/shellinabox/vt100.jspp
----- shellinabox-2.14/shellinabox/vt100.jspp	2012-04-21 21:30:44.000000000 +0400
--+++ shellinabox-2.14.new/shellinabox/vt100.jspp	2014-03-27 16:33:31.012344164 +0400
--@@ -2676,6 +2676,7 @@
--       switch (key) {
--       case  33: /* Page Up      */ this.scrollBack();                   return;
--       case  34: /* Page Down    */ this.scrollFore();                   return;
--+      case 173: /* _            */ ch = this.applyModifiers(95, event); break;
--       default:                                                          break;
--       }
--     }
--@@ -2738,6 +2739,7 @@
--       case 123: /* F12          */ ch = '\u001B[24~';                   break;
--       case 144: /* Num Lock     */                                      return;
--       case 145: /* Scroll Lock  */                                      return;
--+      case 173: /* -            */ ch = this.applyModifiers(45, event); break;
--       case 186: /* ;            */ ch = this.applyModifiers(59, event); break;
--       case 187: /* =            */ ch = this.applyModifiers(61, event); break;
--       case 188: /* ,            */ ch = this.applyModifiers(44, event); break;
--@@ -2882,6 +2884,7 @@
--     case 109: /* - -> _ */ u = 45; s =  95; break;
--     case 111: /* / -> ? */ u = 47; s =  63; break;
-- 
--+    case 173: /* - -> _ */ u = 45; s =  95; break;
--     case 186: /* ; -> : */ u = 59; s =  58; break;
--     case 187: /* = -> + */ u = 61; s =  43; break;
--     case 188: /* , -> < */ u = 44; s =  60; break;
--
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 52e02f762ea2..021c62edc636 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -951,6 +951,7 @@ mapAliases ({
-   seg3d = throw "seg3d has been removed from nixpkgs (2019-11-10)";
-   sepolgen = throw "sepolgen was merged into selinux-python"; # added 2021-11-11
-   shared_mime_info = shared-mime-info; # added 2018-02-25
-+  shellinabox = throw "shellinabox has been removed from nixpkgs, as it was unmaintained upstream"; # added 2021-12-15
-   sickbeard = throw "sickbeard has been removed from nixpkgs, as it was unmaintained."; # added 2022-01-01
-   sickrage = throw "sickbeard has been removed from nixpkgs, as it was unmaintained."; # added 2022-01-01
-   sigurlx = throw "sigurlx has been removed (upstream is gone)"; # added 2022-01-24
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 316808c52af6..c127e23675f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9642,10 +9642,6 @@ with pkgs;
- 
-   shout = nodePackages.shout;
- 
--  shellinabox = callPackage ../servers/shellinabox {
--    openssl = openssl_1_0_2;
--  };
--
-   shrikhand = callPackage ../data/fonts/shrikhand { };
- 
-   shunit2 = callPackage ../tools/misc/shunit2 { };
