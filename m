@@ -1,48 +1,42 @@
-From: "Jonasmadsen" <Jonasmadsen@users.noreply.github.com>
+From: "Jonas Madsen" <jmad17@student.aau.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] archivebox: refactor and fix
-Date: Tue, 08 Feb 2022 11:01:06 +0000
-Message-ID: <158588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix duplicate Django drv
+Date: Tue, 08 Feb 2022 11:01:07 +0000
+Message-ID: <158588.patch.44124747fad3@nixpkgs.nixlore.dev>
+In-Reply-To: <158588@nixpkgs.nixlore.dev>
+References: <158588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158588/commits/44124747fad33e1c58eb77d5952fb4fae28091c7
 X-GitHub-Login: Jonasmadsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Archivebox didn't build due to conflicting dependency on django.
-Possibly related to Issue https://github.com/NixOS/nixpkgs/issues/154950 that was closed by PR https://github.com/NixOS/nixpkgs/pull/154153 
-
-###### Things done
-Resolves conflict by overriding django dependency for all dependencies.
-Updated commit message and using packageOverrides as requested by reviewers on previous now closed PR https://github.com/NixOS/nixpkgs/pull/156520
-
-Basic functionality tested and working.
-Nothing else should depend on archivebox.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-
-- [ ] Tested, as applicable:
-  - [X] NixOS
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes duplicate django and actually is the solution to Issue #154950 that was wrongly closed by PR #154153
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158588
-base-commit: bcec18a34572a5f72091eb22b9a544e4094a4684
+ pkgs/applications/misc/archivebox/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/archivebox/default.nix b/pkgs/applications/misc/archivebox/default.nix
+index c5c7187f0139..0998f508b76b 100644
+--- a/pkgs/applications/misc/archivebox/default.nix
++++ b/pkgs/applications/misc/archivebox/default.nix
+@@ -22,6 +22,9 @@ let
+       sha256 = "sha256-Ms55Lum2oMu+w0ASPiKayfdl3/jCpK6SR6FLK6OjZac=";
+     };
+   });
++  django-extensions' = django-extensions.overrideAttrs (oldAttrs: rec {
++    propagatedBuildInputs = [];
++  });
+ in
+ 
+ buildPythonApplication rec {
+@@ -37,7 +40,7 @@ buildPythonApplication rec {
+     requests
+     mypy-extensions
+     django_3'
+-    django-extensions
++    django-extensions'
+     dateparser
+     youtube-dl
+     python-crontab
