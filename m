@@ -1,38 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.scikit-survival: fix version number
-Date: Tue, 08 Feb 2022 19:25:41 +0000
-Message-ID: <158697.patch.854015c7038d@nixpkgs.nixlore.dev>
-In-Reply-To: <158697@nixpkgs.nixlore.dev>
-References: <158697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.greeclimate: fix version number
+Date: Tue, 08 Feb 2022 19:26:21 +0000
+Message-ID: <158678.c1032979729@nixpkgs.nixlore.dev>
+In-Reply-To: <158678@nixpkgs.nixlore.dev>
+References: <158678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158697/commits/854015c7038de89a1f755dd31d19ca0bca452a44
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158678#issuecomment-1032979729
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-survival/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 158678` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
-index e490d5029434..69b9bf05467c 100644
---- a/pkgs/development/python-modules/scikit-survival/default.nix
-+++ b/pkgs/development/python-modules/scikit-survival/default.nix
-@@ -8,6 +8,7 @@
- , numpy
- , osqp
- , pandas
-+, setuptools-scm
- , scikit-learn
- , scipy
- , pytestCheckHook
-@@ -24,6 +25,7 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     cython
-+    setuptools-scm
-   ];
- 
-   propagatedBuildInputs = [
+  3 packages built:
+
+- home-assistant-component-tests.gree
+- python310Packages.greeclimate
+- python39Packages.greeclimate
