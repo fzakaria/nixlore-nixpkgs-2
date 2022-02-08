@@ -1,17 +1,19 @@
-From: "fundthmcalculus" <fundthmcalculus@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trinsic-cli: 1.1.2 -> 1.3.0
-Date: Tue, 08 Feb 2022 00:31:21 +0000
-Message-ID: <158508.r875397477@nixpkgs.nixlore.dev>
-In-Reply-To: <158508@nixpkgs.nixlore.dev>
-References: <158508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] revert: bootstrap-tools: disable iconv for the hello test
+Date: Tue, 08 Feb 2022 00:38:57 +0000
+Message-ID: <158530.c1032091589@nixpkgs.nixlore.dev>
+In-Reply-To: <158530@nixpkgs.nixlore.dev>
+References: <158530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158508#pullrequestreview-875397477
-X-GitHub-Login: fundthmcalculus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158530#issuecomment-1032091589
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 158530` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fundthmcalculus <fundthmcalculus@users.noreply.github.com>
+  1 package built:
+
+- hello
