@@ -1,29 +1,15 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
-Date: Tue, 08 Feb 2022 15:16:30 +0000
-Message-ID: <158626.rc801744674@nixpkgs.nixlore.dev>
-In-Reply-To: <158626.rc801721908@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev> <158626.rc801721908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.deezer-python: 5.1.0 -> 5.1.1
+Date: Tue, 08 Feb 2022 15:16:42 +0000
+Message-ID: <158617.merged.1644333402@nixpkgs.nixlore.dev>
+In-Reply-To: <158617@nixpkgs.nixlore.dev>
+References: <158617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801744674
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-> @@ -49,15 +52,18 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    buildInputs = [
->      fftwFloat
-> +    fmt
->      glib
->      glibmm
->      gtk4
->      gtkmm4
-
-Unless I forget, I will read change logs when updating packages from now on.
-
-I have removed the two dependencies from the file.
+Merged into master as dc7d431cd8f4dbd5c35698c68a0e9215176ac669.
