@@ -1,57 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.devolo-home-control-api: fix version number
-Date: Tue, 08 Feb 2022 17:33:06 +0000
-Message-ID: <158658.patch.3af1bbfc6843@nixpkgs.nixlore.dev>
-In-Reply-To: <158658@nixpkgs.nixlore.dev>
-References: <158658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warrant-lite: init at 1.0.4
+Date: Tue, 08 Feb 2022 17:33:15 +0000
+Message-ID: <158644.c1032878156@nixpkgs.nixlore.dev>
+In-Reply-To: <158644@nixpkgs.nixlore.dev>
+References: <158644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158658/commits/3af1bbfc6843cf6532110e374bc03a703f85764c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158644#issuecomment-1032878156
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../devolo-home-control-api/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 158644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/devolo-home-control-api/default.nix b/pkgs/development/python-modules/devolo-home-control-api/default.nix
-index b71ce7c6c271..badbd3afbdb6 100644
---- a/pkgs/development/python-modules/devolo-home-control-api/default.nix
-+++ b/pkgs/development/python-modules/devolo-home-control-api/default.nix
-@@ -5,6 +5,7 @@
- , pytestCheckHook
- , pythonOlder
- , requests
-+, setuptools-scm
- , websocket-client
- , zeroconf
- }:
-@@ -21,6 +22,12 @@ buildPythonPackage rec {
-     sha256 = "sha256-N/48Q2IEL194vCzrPPuy+mRNejXfkoXy2t2oe0Y6ug4=";
-   };
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     requests
-     zeroconf
-@@ -32,13 +39,6 @@ buildPythonPackage rec {
-     pytest-mock
-   ];
- 
--  postPatch = ''
--    # setup.py is not able to detect the version with setuptools_scm
--    substituteInPlace setup.py \
--      --replace "setuptools_scm" "" \
--      --replace 'use_scm_version=True' 'use_scm_version="${version}"'
--  '';
--
-   # Disable test that requires network access
-   disabledTests = [
-     "test__on_pong"
+  2 packages built:
+
+- python310Packages.warrant-lite
+- python39Packages.warrant-lite
