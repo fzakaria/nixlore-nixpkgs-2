@@ -1,39 +1,24 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jetbrains: 11_0_11-b1504.13 -> 11_0_13-b1751.25
-Date: Tue, 08 Feb 2022 15:46:57 +0000
-Message-ID: <158640.patch.1e604c620876@nixpkgs.nixlore.dev>
-In-Reply-To: <158640@nixpkgs.nixlore.dev>
-References: <158640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
+Date: Tue, 08 Feb 2022 15:53:00 +0000
+Message-ID: <158626.rc801786568@nixpkgs.nixlore.dev>
+In-Reply-To: <158626.rc801719745@nixpkgs.nixlore.dev>
+References: <158626@nixpkgs.nixlore.dev> <158626.rc801719745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158640/commits/1e604c6208762d8d8db04d9943637f2b35355c51
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801786568
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-synched with ides according to https://github.com/JetBrains/JetBrainsRuntime#releases
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
+> @@ -49,15 +52,18 @@ stdenv.mkDerivation rec {
+>      ninja
+>      pkg-config
+>      python3
+> +    tbb
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index e36dedf3c875..bfff07aabcb2 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -2,12 +2,13 @@
- 
- openjdk11.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk";
--  version = "11_0_11-b1504.13";
-+  version = "11_0_13-b1751.25";
-+
-   src = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    sha256 = "1xpgsgmmj5jp5qyw98hqmik6a7z3hfwmij023ij3qqymyj3nhm2i";
-+    sha256 = "sha256-TPNYZUkAoiZfp7Ci3fslKnRNGY1lnyIhXYUt6J31lwI=";
-   };
-   patches = [];
-   meta = with lib; {
+That is about right – `nativeBuildInputs` is about dependencies used, or rather, executed at build time. So it is mostly for programs used for locating dependencies, build tools, linkers, documentation generators, etc. `tbb` is a library and while it is possible to build and run an executable linking a library at build time, it is quite rare. So unless you have a reason to suspect a library to be used this way (e.g. `libxslt` contains `xsltproc` program often used for building man pages from DocBook files), it is most likely a runtime dependency belonging to `buildInputs`.
+
+See also https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md
