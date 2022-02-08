@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python39Packages.boost-histogram:_fix_version_n?= =?utf-8?q?umber,_remove_default_=E2=80=A6?=
-Date: Tue, 08 Feb 2022 17:54:37 +0000
-Message-ID: <158651.r876428316@nixpkgs.nixlore.dev>
-In-Reply-To: <158651@nixpkgs.nixlore.dev>
-References: <158651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] amazon-ec2-utils: 1.2 -> 2.0
+Date: Tue, 08 Feb 2022 17:56:44 +0000
+Message-ID: <158666.r876430888@nixpkgs.nixlore.dev>
+In-Reply-To: <158666@nixpkgs.nixlore.dev>
+References: <158666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158651#pullrequestreview-876428316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158666#pullrequestreview-876430888
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158651 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 158666 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
 
-- python310Packages.boost-histogram
-- python39Packages.boost-histogram
+- ec2-utils    1 package built:
+
+- amazon-ec2-utils
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
