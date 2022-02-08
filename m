@@ -1,10 +1,12 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connorbaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] hadoop: add aarch64 support
-Date: Tue, 08 Feb 2022 13:27:08 +0000
-Message-ID: <158613@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] hadoop: add aarch64 support
+Date: Tue, 08 Feb 2022 13:27:09 +0000
+Message-ID: <158613.patch.737e30d3feb0@nixpkgs.nixlore.dev>
+In-Reply-To: <158613@nixpkgs.nixlore.dev>
+References: <158613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613/commits/737e30d3feb0e8bc7eb42f680ce67868627314f3
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,39 +20,142 @@ This change should mean that we're able to run
 `nix build github:nixos/nixpkgs/master#nixosTests.hadoop`
 
 which I was unable to do prior to this change.
-
-I've built this change on `aarch64-darwin`, `aarch64-linux`, and `x86_64-linux`. I've run the NixOS tests for Hadoop on `aarch64-linux`, and `x86_64-linux`. On `aarch64-darwin` I just ran `hadoop version` and `hadoop checknative`.
-
-I made a flake to spin up an AWS EC2 instance on a bare-metal instance (required because NixOS tests need KVM), create a ramdisk (to avoid provisioning a larger amount of disk space), and build and test the change there: <https://github.com/ConnorBaker/nix-hadoop-aarch64-test>.
-
-I've seen some posts discussing getting the native libraries working for macOS, but I wasn't sure how to do that. I'm not familiar with `patchelf` or `install_name_tool` or how linking works, so any help would be appreciated!
-
-###### Motivation for this change
-
-Spark requires Hadoop, so adding Hadoop's aarch64 distribution allows us to use Spark on that platform.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158613
-base-commit: 736ba9ab10ea21085acfd42c33bc5468e2fc96cb
+ nixos/tests/all-tests.nix                     |  6 +-
+ .../networking/cluster/hadoop/default.nix     | 68 ++++++++++++++-----
+ 2 files changed, 55 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3fd4945ed352..cf695dad4762 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -187,9 +187,9 @@ in
+   grocy = handleTest ./grocy.nix {};
+   grub = handleTest ./grub.nix {};
+   gvisor = handleTest ./gvisor.nix {};
+-  hadoop.all = handleTestOn [ "x86_64-linux" ] ./hadoop/hadoop.nix {};
+-  hadoop.hdfs = handleTestOn [ "x86_64-linux" ] ./hadoop/hdfs.nix {};
+-  hadoop.yarn = handleTestOn [ "x86_64-linux" ] ./hadoop/yarn.nix {};
++  hadoop = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./hadoop/hadoop.nix {};
++  hadoop-hdfs = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./hadoop/hdfs.nix {};
++  hadoop-yarn = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./hadoop/yarn.nix {};
+   haka = handleTest ./haka.nix {};
+   haproxy = handleTest ./haproxy.nix {};
+   hardened = handleTest ./hardened.nix {};
+diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+index 0e8e652fbb30..6444d75829de 100644
+--- a/pkgs/applications/networking/cluster/hadoop/default.nix
++++ b/pkgs/applications/networking/cluster/hadoop/default.nix
+@@ -1,7 +1,19 @@
+-{ lib, stdenv, fetchurl, makeWrapper, autoPatchelfHook
+-, jdk8_headless, jdk11_headless
+-, bash, coreutils, which
+-, bzip2, cyrus_sasl , protobuf3_7, snappy, zlib, zstd
++{ lib
++, stdenv
++, fetchurl
++, makeWrapper
++, autoPatchelfHook
++, jdk8_headless
++, jdk11_headless
++, bash
++, coreutils
++, which
++, bzip2
++, cyrus_sasl
++, protobuf3_7
++, snappy
++, zlib
++, zstd
+ , openssl
+ }:
+ 
+@@ -9,15 +21,25 @@ with lib;
+ 
+ let
+   common = { pname, version, untarDir ? "${pname}-${version}", sha256, jdk, openssl, nativeLibs ? [ ], libPatches ? "" }:
++    let
++      platformUrlSuffix =
++        if stdenv.isx86_64 && (stdenv.isLinux || stdenv.isDarwin)
++        then ""
++        else
++          if stdenv.isAarch64 && (stdenv.isLinux || stdenv.isDarwin)
++          then "-aarch64"
++          else throw "Hadoop does not currently support ${stdenv.system}.";
++    in
+     stdenv.mkDerivation rec {
+       inherit pname version jdk libPatches untarDir openssl;
+       src = fetchurl {
+-        url = "mirror://apache/hadoop/common/hadoop-${version}/hadoop-${version}.tar.gz";
+-        inherit sha256;
++        url = "mirror://apache/hadoop/common/hadoop-${version}/hadoop-${version}${platformUrlSuffix}.tar.gz";
++        sha256 = sha256.${stdenv.system};
+       };
++      doCheck = true;
+ 
+       nativeBuildInputs = [ makeWrapper ]
+-        ++ optional (nativeLibs != [] || libPatches != "") [ autoPatchelfHook ];
++        ++ optional (stdenv.isLinux && (nativeLibs != [ ] || libPatches != "")) [ autoPatchelfHook ];
+       buildInputs = [ openssl ] ++ nativeLibs;
+ 
+       installPhase = ''
+@@ -51,7 +73,7 @@ let
+           computers, each of which may be prone to failures.
+         '';
+         maintainers = with maintainers; [ volth illustris ];
+-        platforms = [ "x86_64-linux" ];
++        platforms = builtins.attrNames sha256;
+       };
+ 
+     };
+@@ -59,12 +81,22 @@ in
+ {
+   # Different version of hadoop support different java runtime versions
+   # https://cwiki.apache.org/confluence/display/HADOOP/Hadoop+Java+Versions
+-  hadoop_3_3 = common rec {
+-    pname = "hadoop";
+-    version = "3.3.1";
+-    sha256 = "1b3v16ihysqaxw8za1r5jlnphy8dwhivdx2d0z64309w57ihlxxd";
+-    untarDir = "${pname}-${version}";
+-    jdk = jdk11_headless;
++  hadoop_3_3 = common
++    rec {
++      pname = "hadoop";
++      version = "3.3.1";
++      sha256 = {
++        x86_64-linux = "1b3v16ihysqaxw8za1r5jlnphy8dwhivdx2d0z64309w57ihlxxd";
++        x86_64-darwin = "1b3v16ihysqaxw8za1r5jlnphy8dwhivdx2d0z64309w57ihlxxd";
++        aarch64-linux = "sha256-v1Om2pk0wsgKBghRD2wgTSHJoKd3jkm1wPKAeDcKlgI=";
++        aarch64-darwin = "sha256-v1Om2pk0wsgKBghRD2wgTSHJoKd3jkm1wPKAeDcKlgI=";
++      };
++      jdk = jdk11_headless;
++      untarDir = "${pname}-${version}";
++      openssl = null;
++    } // optionalAttrs stdenv.isLinux {
++    # Only include native libraries if we're using Linux.
++    # TODO: Figure out how to get the libraries to link properly for darwin.
+     inherit openssl;
+     # TODO: Package and add Intel Storage Acceleration Library
+     nativeLibs = [ stdenv.cc.cc.lib protobuf3_7 zlib snappy ];
+@@ -80,7 +112,9 @@ in
+   hadoop_3_2 = common rec {
+     pname = "hadoop";
+     version = "3.2.2";
+-    sha256 = "1hxq297cqvkfgz2yfdiwa3l28g44i2abv5921k2d6b4pqd33prwp";
++    sha256 = {
++      x86_64-linux = "1hxq297cqvkfgz2yfdiwa3l28g44i2abv5921k2d6b4pqd33prwp";
++    };
+     jdk = jdk8_headless;
+     # not using native libs because of broken openssl_1_0_2 dependency
+     # can be manually overriden
+@@ -89,7 +123,9 @@ in
+   hadoop2 = common rec {
+     pname = "hadoop";
+     version = "2.10.1";
+-    sha256 = "1w31x4bk9f2swnx8qxx0cgwfg8vbpm6cy5lvfnbbpl3rsjhmyg97";
++    sha256 = {
++      x86_64-linux = "1w31x4bk9f2swnx8qxx0cgwfg8vbpm6cy5lvfnbbpl3rsjhmyg97";
++    };
+     jdk = jdk8_headless;
+     openssl = null;
+   };
