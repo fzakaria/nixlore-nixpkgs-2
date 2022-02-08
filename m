@@ -1,15 +1,19 @@
-From: "engblom" <engblom@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa backporting
-Date: Mon, 07 Feb 2022 21:21:14 +0000
-Message-ID: <153859.c1031937441@nixpkgs.nixlore.dev>
-In-Reply-To: <153859@nixpkgs.nixlore.dev>
-References: <153859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_13.clang: add nostdlibinc flag
+Date: Tue, 08 Feb 2022 17:35:43 +0000
+Message-ID: <153963.r876405266@nixpkgs.nixlore.dev>
+In-Reply-To: <153963@nixpkgs.nixlore.dev>
+References: <153963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153859#issuecomment-1031937441
-X-GitHub-Login: engblom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153963#pullrequestreview-876405266
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because I upgraded to nixos-unstable (because of the bug) I do not have any easy way to test it.
+Approved.
+
+Looks reasonable to me. @matthewbauer ?
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
