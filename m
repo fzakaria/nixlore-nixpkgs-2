@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_17-bin: 1.7.1 -> 1.7.2
-Date: Tue, 08 Feb 2022 16:57:45 +0000
-Message-ID: <158553.merged.1644339465@nixpkgs.nixlore.dev>
-In-Reply-To: <158553@nixpkgs.nixlore.dev>
-References: <158553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vim-plugin-names
+Date: Tue, 08 Feb 2022 17:05:03 +0000
+Message-ID: <158492.c1032850398@nixpkgs.nixlore.dev>
+In-Reply-To: <158492@nixpkgs.nixlore.dev>
+References: <158492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158553
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158492#issuecomment-1032850398
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cccfea82cf5b976a04a8fd45870d0960a8c85ee.
+looks like someone else ran the script in the mean time, do you mind doing:
+
+```
+git reset HEAD^^ # undo 2 commits
+git checkout .       # remove old changes
+./pkgs/misc/vim-plugins/update.py --add luochen1990/indent-detector.vim
+./pkgs/misc/vim-plugins/update.py --add luochen1990/select-and-search
+```
+
+That should create a git commit history which is able to be merged
