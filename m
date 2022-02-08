@@ -1,50 +1,24 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.thinc: enable tests
-Date: Tue, 08 Feb 2022 02:43:00 +0000
-Message-ID: <158539.patch.0a73c29b0e30@nixpkgs.nixlore.dev>
-In-Reply-To: <158539@nixpkgs.nixlore.dev>
-References: <158539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-ipmi: 0.5.1 -> 0.5.2
+Date: Tue, 08 Feb 2022 02:45:59 +0000
+Message-ID: <158527.r875463970@nixpkgs.nixlore.dev>
+In-Reply-To: <158527@nixpkgs.nixlore.dev>
+References: <158527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158539/commits/0a73c29b0e30ca5f7ff002090ea968f77e4545f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158527#pullrequestreview-875463970
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/thinc/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index bb408e0efbff..55bf72aec769 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , buildPythonPackage
-+, python
- , fetchPypi
- , pytestCheckHook
- , blis
-@@ -78,12 +79,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  # Cannot find cython modules.
--  doCheck = false;
-+  # Add native extensions.
-+  preCheck = ''
-+    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
- 
--  pytestFlagsArray = [
--    "thinc/tests"
--  ];
-+    # avoid local paths, relative imports wont resolve correctly
-+    mv thinc/tests tests
-+    rm -r thinc
-+  '';
- 
-   pythonImportsCheck = [
-     "thinc"
+LGTM
+
+Result of nixpkgs-review pr 158527 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.python-ipmi
+- python39Packages.python-ipmi
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
