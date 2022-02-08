@@ -1,39 +1,74 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemonade: init at unstable-2021-06-18
-Date: Tue, 08 Feb 2022 19:49:20 +0000
-Message-ID: <158700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemonade: init at unstable-2021-06-18
+Date: Tue, 08 Feb 2022 19:49:21 +0000
+Message-ID: <158700.patch.bc344bda398f@nixpkgs.nixlore.dev>
+In-Reply-To: <158700@nixpkgs.nixlore.dev>
+References: <158700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158700/commits/bc344bda398f9b305e5b26ac6981fbf0ce30f9ef
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158700
-base-commit: e6c94c7f56c983c1bef30511c460b2e0b61e56da
+ pkgs/applications/misc/lemonade/default.nix | 35 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/misc/lemonade/default.nix
+
+diff --git a/pkgs/applications/misc/lemonade/default.nix b/pkgs/applications/misc/lemonade/default.nix
+new file mode 100644
+index 000000000000..797b9e7b2ae7
+--- /dev/null
++++ b/pkgs/applications/misc/lemonade/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, fetchpatch
++}:
++
++buildGoModule rec {
++  pname = "lemonade";
++  version = "unstable-2021-06-18";
++
++  src = fetchFromGitHub {
++    owner = "lemonade-command";
++    repo = pname;
++    rev = "97ad2f7d63cbe6c696af36a754d399b4be4553bc";
++    sha256 = "sha256-77ymkpO/0DE4+m8fnpXGdnLLFxWMnKu2zsqCpQ3wEPM=";
++  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/lemonade-command/lemonade/commit/2b292b0c9d8dc57f73c30a58b3f0f790a953b212.patch";
++      sha256 = "sha256-jUcOfsKu1IYa7arZuAvhuD0vw7JTmhzA/VLxOtAnbmI=";
++    })
++  ];
++
++  vendorSha256 = "sha256-wjQfTKVNmehu4aU5425gS0YWKj53dosVSTLgdu9KjKc=";
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "Remote utility tool that to copy, paste and open browsers over TCP";
++    homepage = "https://github.com/lemonade-command/lemonade/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04f8419182e4..a4cb5a0aff70 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25922,6 +25922,8 @@ with pkgs;
+ 
+   jmusicbot = callPackage ../applications/audio/jmusicbot { };
+ 
++  lemonade = callPackage ../applications/misc/lemonade { };
++
+   libquvi = callPackage ../applications/video/quvi/library.nix { };
+ 
+   librespot = callPackage ../applications/audio/librespot {
