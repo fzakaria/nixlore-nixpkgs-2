@@ -1,40 +1,19 @@
-From: =?utf-8?q?Marek_Pa=C5=9Bnikowski?= <mail@marekpasnikowski.name>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] fix libsigcxx version to libsigcxx30
-Date: Tue, 08 Feb 2022 14:26:47 +0000
-Message-ID: <158626.patch.2798d25038ce@nixpkgs.nixlore.dev>
-In-Reply-To: <158626@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 1.4.3 -> 1.4.4
+Date: Tue, 08 Feb 2022 14:30:15 +0000
+Message-ID: <158624.r876115193@nixpkgs.nixlore.dev>
+In-Reply-To: <158624@nixpkgs.nixlore.dev>
+References: <158624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626/commits/2798d25038ce30e58f1d5f1d862c4493a63d167b
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158624#pullrequestreview-876115193
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/easyeffects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-index 61be4886c001..23ca109c6b48 100644
---- a/pkgs/applications/audio/easyeffects/default.nix
-+++ b/pkgs/applications/audio/easyeffects/default.nix
-@@ -12,7 +12,7 @@
- , libbs2b
- , libebur128
- , libsamplerate
--, libsigcxx
-+, libsigcxx30
- , libsndfile
- , lilv
- , lsp-plugins
-@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
-     libbs2b
-     libebur128
-     libsamplerate
--    libsigcxx
-+    libsigcxx30
-     libsndfile
-     lilv
-     lv2
+* [x] The VM test succeeds.
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
