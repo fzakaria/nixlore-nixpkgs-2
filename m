@@ -1,17 +1,23 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wluma: 4.0.0 -> 4.1.0
-Date: Tue, 08 Feb 2022 12:50:03 +0000
-Message-ID: <156112.c1032573487@nixpkgs.nixlore.dev>
-In-Reply-To: <156112@nixpkgs.nixlore.dev>
-References: <156112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.6.0 -> 2.6.4
+Date: Tue, 08 Feb 2022 13:43:24 +0000
+Message-ID: <156493.rc801643193@nixpkgs.nixlore.dev>
+In-Reply-To: <156493.patch.41badc55c629@nixpkgs.nixlore.dev>
+References: <156493@nixpkgs.nixlore.dev> <156493.patch.41badc55c629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156112#issuecomment-1032573487
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156493#discussion_r801643193
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Gate it behind an boolean input or just add it all the time regardless of the config.
+> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+> @@ -4,13 +4,13 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "sumneko-lua-language-server";
+> -  version = "2.6.0";
+> +  version = "2.6.1";
 
-Yes, I think we should add a boolean function parameter to allow users to choose whether to include these dependencies or not
+Shouldn't this say `2.6.3`?
