@@ -1,47 +1,39 @@
-From: "nasyxx" <nasyxx@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: macOS sshfs Library not loaded libfuse.2.dylib
-Date: Tue, 08 Feb 2022 18:12:34 +0000
-Message-ID: <158673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.drms: fix version number
+Date: Tue, 08 Feb 2022 18:13:48 +0000
+Message-ID: <158674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158673
-X-GitHub-Login: nasyxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158674
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p sshfs --run "sshfs --help"`
+###### Things done
 
-### Expected behavior
-Show sshfs help info.
-
-### Screenshots
-https://user-images.githubusercontent.com/5007613/153049142-89dc795c-e093-43a0-a382-498a40af501f.png
-
-### Additional context
-I can make sure that macfuse now uses `libfuse.tbd` instead of `libfuse.dylib`.
-https://user-images.githubusercontent.com/5007613/153049316-8a3d0ee5-2ddd-4127-92db-61a19fa12f7e.png
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.3.0, macOS 12.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.5.1`
- - channels(Nasy): `"darwin, home-manager, nixpkgs-22.05pre351617.942b0817e89"`
- - channels(root): `"darwin, home-manager, nixpkgs-22.05pre351617.942b0817e89"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158673
+GitHub: https://github.com/NixOS/nixpkgs/pull/158674
+base-commit: d24b8431aaed3f7e959bef5cf155cc58a9e6be07
