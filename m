@@ -1,24 +1,41 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform: override* attributes do not work on result of terraform.withPlugins
-Date: Tue, 08 Feb 2022 14:46:15 +0000
-Message-ID: <158620.c1032688617@nixpkgs.nixlore.dev>
-In-Reply-To: <158620@nixpkgs.nixlore.dev>
-References: <158620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apparmor: Fix typo in comment; improve formatting
+Date: Tue, 08 Feb 2022 14:46:50 +0000
+Message-ID: <158630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158620#issuecomment-1032688617
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158630
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, here's what's going on:
+###### Motivation for this change
 
-The only attribute that could possibly be passed all the way through is `passthru`, since the `overrideAttrs` that a user sees is _not_ actually the overrideAttrs of the wrapper (which is its own call to `stdenv.mkDerivation`), but that of a call to the function that eventually (conditionally) generates the wrapper.
+Typo in the Nix code in a comment, clean up formatting while here.
 
-This wrapper specifies `inherit passthru;`, however the inherited set is not actually from the Terraform derivation either - it is a special override set specified somewhere in this function which only contains the `override*` functions and some other helpers.
+###### Things done
 
-In order to pass through _all_ override values, there are two options:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. The `overrideAttrs` of the stdenv.mkDerivation should not be modified at all - let users modify the wrapper if there is a wrapper.
-2. Pass through `passthru` explicitly as `passthru = terraform.passthru // passthru;`. This is the least invasive change and "fixes" this for `passthru` at least, which is good enough for my usecase.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158630
+base-commit: 18a062b02d6eb382714187b06e3bfc3ba25ace78
