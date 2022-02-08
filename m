@@ -1,17 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] go, buildGoModule, buildGoPackage: default to 1.17
-Date: Mon, 07 Feb 2022 22:12:28 +0000
-Message-ID: <154059.c1031987497@nixpkgs.nixlore.dev>
-In-Reply-To: <154059@nixpkgs.nixlore.dev>
-References: <154059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jamesdsp: init at 2.3
+Date: Tue, 08 Feb 2022 01:41:08 +0000
+Message-ID: <154158.rc801199772@nixpkgs.nixlore.dev>
+In-Reply-To: <154158.patch.e8b502fc7250@nixpkgs.nixlore.dev>
+References: <154158@nixpkgs.nixlore.dev> <154158.patch.e8b502fc7250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154059#issuecomment-1031987497
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154158#discussion_r801199772
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped all of the now unnecessary overrides in https://github.com/NixOS/nixpkgs/pull/158117.
+> diff --git a/pkgs/applications/audio/jamesdsp/default.nix b/pkgs/applications/audio/jamesdsp/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  meta = with lib;{
+> +    description = "An audio effect processor for PipeWire clients";
+> +    homepage = "https://github.com/Audio4Linux/JDSP4Linux";
+> +    license = licenses.gpl3Only;
+> +    maintainer = with maintainer;[ pasqui23 ];
 
-Release note as third party vendor hashes need to be updated: https://github.com/NixOS/nixpkgs/pull/158511.
+Another day, another typo to make ofborg sad.
+
+```suggestion
+    maintainers = with maintainers; [ pasqui23 ];
+```
