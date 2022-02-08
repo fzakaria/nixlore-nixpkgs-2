@@ -1,41 +1,109 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tiatracker: init at 1.3
-Date: Tue, 08 Feb 2022 16:46:01 +0000
-Message-ID: <158645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tiatracker: init at 1.3
+Date: Tue, 08 Feb 2022 16:46:02 +0000
+Message-ID: <158645.patch.bce92a4ff984@nixpkgs.nixlore.dev>
+In-Reply-To: <158645@nixpkgs.nixlore.dev>
+References: <158645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158645/commits/bce92a4ff984a4900f72d85180693807876c7ec5
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#81815 cc @OPNA2608
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158645
-base-commit: 86045424d2bafbb130d4ea3d9522cebe695766cd
+ .../applications/audio/tiatracker/default.nix | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/applications/audio/tiatracker/default.nix
+
+diff --git a/pkgs/applications/audio/tiatracker/default.nix b/pkgs/applications/audio/tiatracker/default.nix
+new file mode 100644
+index 000000000000..d09b2452c8f4
+--- /dev/null
++++ b/pkgs/applications/audio/tiatracker/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, mkDerivation
++, fetchFromBitbucket
++, makeDesktopItem
++, copyDesktopItems
++, qmake
++, qtbase
++, SDL2
++}:
++
++let
++  description = "Music tracker for making Atari VCS 2600 music";
++  desktopItem = makeDesktopItem {
++    name = "TIATracker";
++    desktopName = "TIATracker";
++    comment = description;
++    exec = "TIATracker";
++    icon = "tiatracker";
++    type = "Application";
++    categories = "AudioVideo;AudioVideoEditing;";
++    extraEntries = "Keywords=tracker;music;";
++  };
++
++in mkDerivation rec {
++  pname = "tiatracker";
++  version = "1.3";
++
++  src = fetchFromBitbucket {
++    owner = "kylearan";
++    repo = "tiatracker";
++    rev = "ca0bb54ef67d2614f7a0fd70a3c912782d673af3";
++    sha256 = "sha256-koQJTCqJD12KRdtE9C17f9qTyyRyHebnrpSwyZyO8wo=";
++  };
++
++  # Fix darwin
++  postPatch = ''
++    substituteInPlace TIATracker.pro \
++      --replace 'linux:' 'unix:'
++  '';
++
++  nativeBuildInputs = [
++    qmake
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    qtbase
++    SDL2
++  ];
++
++  desktopItems = [ desktopItem ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 TIATracker $out/bin/TIATracker
++    install -Dm644 manual/tt_icon.png $out/share/icons/hicolor/256x256/tiatracker.png
++    install -Dm644 data/keymap.cfg $out/share/tiatracker/keymap.cfg.sample
++    cp -r songs $out/share/tiatracker/songs
++    install -Dm644 data/TIATracker_manual.pdf $out/share/doc/tiatracker/TIATracker_manual.pdf
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    inherit description;
++    inherit (src.meta) homepage;
++    license = with licenses; [ gpl2Only asl20 ];
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e9f41a0506b..2f6493e5991f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29311,6 +29311,8 @@ with pkgs;
+ 
+   thunderbolt = callPackage ../os-specific/linux/thunderbolt {};
+ 
++  tiatracker = libsForQt5.callPackage ../applications/audio/tiatracker { };
++
+   ticpp = callPackage ../development/libraries/ticpp { };
+ 
+   ticker = callPackage ../applications/misc/ticker {
