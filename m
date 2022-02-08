@@ -1,41 +1,63 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spago: 0.20.4 -> 0.20.5
-Date: Tue, 08 Feb 2022 13:46:48 +0000
-Message-ID: <158619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spago: 0.20.4 -> 0.20.5
+Date: Tue, 08 Feb 2022 13:46:49 +0000
+Message-ID: <158619.patch.0184fb8554aa@nixpkgs.nixlore.dev>
+In-Reply-To: <158619@nixpkgs.nixlore.dev>
+References: <158619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158619/commits/0184fb8554aaa4b91b07981b2269434face973e8
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump spago to the latest version: https://github.com/purescript/spago/blob/e999773e0d387e3dce2a5478c15548059d503d88/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158619
-base-commit: c4a6784457998edd375ef4cf9afdd20e596b2139
+ pkgs/development/haskell-modules/configuration-nix.nix | 7 +------
+ pkgs/development/tools/purescript/spago/spago.nix      | 6 +++---
+ 2 files changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 7e51968fa451..40db78d42681 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -595,11 +595,6 @@ self: super: builtins.intersectAttrs super {
+         sha256 = "1hjdprm990vyxz86fgq14ajn0lkams7i00h8k2i2g1a0hjdwppq6";
+       };
+ 
+-      spagoWithOverrides = super.spago.override {
+-        # spago has not yet been updated for the latest dhall.
+-        dhall = self.dhall_1_38_1;
+-      };
+-
+       spagoDocs = overrideCabal (drv: {
+         postUnpack = (drv.postUnpack or "") + ''
+           # Spago includes the following two files directly into the binary
+@@ -625,7 +620,7 @@ self: super: builtins.intersectAttrs super {
+             "$sourceRoot/templates/docs-search-app-0.0.11.js" \
+             "$sourceRoot/templates/purescript-docs-search-0.0.11"
+         '';
+-      }) spagoWithOverrides;
++      }) super.spago;
+ 
+       # Tests require network access.
+       spagoWithoutChecks = dontCheck spagoDocs;
+diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
+index d5646a6c2fff..bbc76ef8cbc8 100644
+--- a/pkgs/development/tools/purescript/spago/spago.nix
++++ b/pkgs/development/tools/purescript/spago/spago.nix
+@@ -14,11 +14,11 @@
+ }:
+ mkDerivation {
+   pname = "spago";
+-  version = "0.20.4";
++  version = "0.20.5";
+   src = fetchgit {
+     url = "https://github.com/purescript/spago.git";
+-    sha256 = "0dj7z2yr4s2kqjklbjdzsrmc5lqli322wg5k412jixxpmlx11a5f";
+-    rev = "33da63176fe07967761f43c83af9715f104013f0";
++    sha256 = "1qjlag5wm1hls54gb1rjym3xj28xww2p3m58f38g6icar9qz4a72";
++    rev = "2a70306d87ddb2a7a61cf5ac61fccd7d91ecae6c";
+     fetchSubmodules = true;
+   };
+   isLibrary = true;
