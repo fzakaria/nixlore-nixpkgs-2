@@ -1,27 +1,20 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
-Date: Tue, 08 Feb 2022 16:38:45 +0000
-Message-ID: <158626.rc801835452@nixpkgs.nixlore.dev>
-In-Reply-To: <158626.rc801824612@nixpkgs.nixlore.dev>
-References: <158626@nixpkgs.nixlore.dev> <158626.rc801824612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhumps: init at 3.5.0
+Date: Tue, 08 Feb 2022 16:39:47 +0000
+Message-ID: <158643.c1032825029@nixpkgs.nixlore.dev>
+In-Reply-To: <158643@nixpkgs.nixlore.dev>
+References: <158643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801835452
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158643#issuecomment-1032825029
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-> @@ -69,14 +70,15 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
->  
->    postPatch = ''
->      chmod +x meson_post_install.py
->      patchShebangs meson_post_install.py
->      # https://github.com/wwmm/easyeffects/pull/1205
-> -    substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
-> +    # substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
+Result of `nixpkgs-review pr 158643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Dropped.
+  2 packages built:
+
+- python310Packages.pyhumps
+- python39Packages.pyhumps
