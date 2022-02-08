@@ -1,17 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "ttrei" <ttrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tuxedo Control Center
-Date: Sun, 30 Jan 2022 12:50:47 +0000
-Message-ID: <135841.c1025136819@nixpkgs.nixlore.dev>
-In-Reply-To: <135841@nixpkgs.nixlore.dev>
-References: <135841@nixpkgs.nixlore.dev>
+Subject: Re: Xow: libusb buggy
+Date: Tue, 08 Feb 2022 20:13:22 +0000
+Message-ID: <135678.c1033019497@nixpkgs.nixlore.dev>
+In-Reply-To: <135678@nixpkgs.nixlore.dev>
+References: <135678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135841#issuecomment-1025136819
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135678#issuecomment-1033019497
+X-GitHub-Login: ttrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasj19 Having cpufreq sysfs files only for some CPUs is extremely weird. Do you have an unusual kernel configuration or any other special config?
+libusb-1.0.25 was released
 
-That being said, given that this discussion is not necessarily regarding packaging, I would propose to continue the rootcausing as an issue in https://github.com/blitz/tuxedo-nixos/.
+https://github.com/libusb/libusb/releases/tag/v1.0.25
