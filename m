@@ -1,13 +1,13 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] packagekit: update to flakes branch
-Date: Tue, 08 Feb 2022 15:35:29 +0000
-Message-ID: <94055.rc801766129@nixpkgs.nixlore.dev>
+Date: Tue, 08 Feb 2022 15:37:46 +0000
+Message-ID: <94055.rc801768691@nixpkgs.nixlore.dev>
 In-Reply-To: <94055.rc801746743@nixpkgs.nixlore.dev>
 References: <94055@nixpkgs.nixlore.dev> <94055.rc801746743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94055#discussion_r801766129
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94055#discussion_r801768691
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    "--localstatedir=/var"
 > -    "--sysconfdir=/etc"
 
-should it use configs from /etc? Where should the state be stored?
-
-I can't figure out how it does installs, does it manage the user profile via nix-env?
+State should go to `localstatedir` (which suffers from the same issue as `sysconfdir`). Though I would expect it to be mostly stateless (maybe there are some caches).
