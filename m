@@ -1,42 +1,39 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.39.0 -> 3.39.1
-Date: Tue, 08 Feb 2022 15:25:45 +0000
-Message-ID: <158635.patch.58f58c8de6c7@nixpkgs.nixlore.dev>
-In-Reply-To: <158635@nixpkgs.nixlore.dev>
-References: <158635@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] linux: 5.16.7 -> 5.16.8
+Date: Tue, 08 Feb 2022 15:25:46 +0000
+Message-ID: <158634.patch.66d35b39d278@nixpkgs.nixlore.dev>
+In-Reply-To: <158634@nixpkgs.nixlore.dev>
+References: <158634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158635/commits/58f58c8de6c7aebd4df1f5080bcef7b7cb7b673b
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158634/commits/66d35b39d2788ffce9a67882d1f25279ba188a74
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/lean/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-5.16.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index 6da8b1cdc429..806a3c34df15 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.16.nix b/pkgs/os-specific/linux/kernel/linux-5.16.nix
+index 8d604ff9e663..426e3a576982 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.16.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.16.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.39.0";
-+  version = "3.39.1";
+ buildLinux (args // rec {
+-  version = "5.16.7";
++  version = "5.16.8";
  
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-     # from. this is then used to check whether an olean file should be
-     # rebuilt. don't use a tag as rev because this will get replaced into
-     # src/githash.h.in in preConfigure.
--    rev    = "85c581588857624e9cd562aaa0301a951c497833";
--    sha256 = "1v9rqvpgm2hw0mvsg1arp7xp4r9h9p286364hn3if55pg3h8bjzn";
-+    rev    = "1781ded0d0062f40a7eaf3ead8dcbef4429c6321";
-+    sha256 = "0xdpbfjfa1q4cnf87nl7l760ivr4agpqmy3i1f2b132sgbjzm1xx";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1kd6v31z9rylnpyrv6b3i622ismxbiv165dcjh2fn5aliqzgalap";
++    sha256 = "05h3b11czr710lilmb5gq84a78cfz3jm03q2q0gcrpcaxq2mzajj";
    };
- 
-   nativeBuildInputs = [ cmake ];
+ } // (args.argsOverride or { }))
