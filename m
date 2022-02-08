@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flux-led: 0.28.21 -> 0.28.22
-Date: Tue, 08 Feb 2022 11:21:51 +0000
-Message-ID: <158593.patch.15dfa560c1b5@nixpkgs.nixlore.dev>
-In-Reply-To: <158593@nixpkgs.nixlore.dev>
-References: <158593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snipe-it: init at 5.4.3 + module
+Date: Tue, 08 Feb 2022 11:22:29 +0000
+Message-ID: <158586.rc801526944@nixpkgs.nixlore.dev>
+In-Reply-To: <158586.rc801516560@nixpkgs.nixlore.dev>
+References: <158586@nixpkgs.nixlore.dev> <158586.rc801516560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158593/commits/15dfa560c1b5a983b8f767835b65f0a6d96a02be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158586#discussion_r801526944
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flux-led/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
+> @@ -0,0 +1,396 @@
+> [...]
+> +        }
+> +      ];
+> +    };
+> +
+> +    services.phpfpm.pools.snipe-it = {
+> +      inherit user;
+> +      inherit group;
+> +      phpPackage = pkgs.php74;
 
-diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
-index a35f95d9e8f1..46e47b497a29 100644
---- a/pkgs/development/python-modules/flux-led/default.nix
-+++ b/pkgs/development/python-modules/flux-led/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "flux-led";
--  version = "0.28.21";
-+  version = "0.28.22";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "flux_led";
-     rev = version;
--    sha256 = "sha256-Vt+vlJlOznGShPUUQUt4zL9ht52TvNWbRRO9v9C0cqg=";
-+    sha256 = "sha256-GNuc8WAiC0S4WFFUYgayU6c0treWCPfPhbyteZ68eWs=";
-   };
- 
-   propagatedBuildInputs = [
+php requirements are PHP >= 7.4 < 8.0
