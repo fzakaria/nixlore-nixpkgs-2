@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.37.15 -> 1.38.0
+Subject: Re: [PATCH 0/6] [21.11] firefox, firefox-bin: 96.0.3 -> 97.0; firefox-esr: 91.5.1esr -> 91.6.0esr
 Date: Tue, 08 Feb 2022 19:44:10 +0000
-Message-ID: <158657.c1032995123@nixpkgs.nixlore.dev>
-In-Reply-To: <158657@nixpkgs.nixlore.dev>
-References: <158657@nixpkgs.nixlore.dev>
+Message-ID: <158663.c1032995126@nixpkgs.nixlore.dev>
+In-Reply-To: <158663@nixpkgs.nixlore.dev>
+References: <158663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158657#issuecomment-1032995123
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158663#issuecomment-1032995126
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autrimpo thanks for your first contribution to nixpkgs! :)
+Added a backport for rustc_1_57, local build is running but I'm currently still building rustc.
