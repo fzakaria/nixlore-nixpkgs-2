@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox, firefox-bin: 96.0.3 -> 97.0; firefox-esr: 91.5.1esr -> 91.6.0esr
-Date: Tue, 08 Feb 2022 17:26:14 +0000
-Message-ID: <158491.merged.1644341174@nixpkgs.nixlore.dev>
-In-Reply-To: <158491@nixpkgs.nixlore.dev>
-References: <158491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 6.3.2 -> 6.3.3
+Date: Tue, 08 Feb 2022 17:30:02 +0000
+Message-ID: <158552.r876398256@nixpkgs.nixlore.dev>
+In-Reply-To: <158552@nixpkgs.nixlore.dev>
+References: <158552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158491
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158552#pullrequestreview-876398256
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 767aa38fd5981ef97d611de37d63e1fcddd00a09.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
