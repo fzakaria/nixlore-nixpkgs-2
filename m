@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Tue, 08 Feb 2022 14:00:50 +0000
-Message-ID: <158605.c1032640637@nixpkgs.nixlore.dev>
-In-Reply-To: <158605@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix evaluation of package sets
+Date: Tue, 08 Feb 2022 14:01:53 +0000
+Message-ID: <158623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#issuecomment-1032640637
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158623
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there has been a related/previous attempt in #120260 as well
+Extracted from https://github.com/NixOS/nixpkgs/pull/156870, makes the following command succeed
+```
+nix-env -f '<nixpkgs>' --arg config 'import <nixpkgs/pkgs/top-level/packages-config.nix>' -qa --drv-path
+```
 
-I consider that approach superseded. It does not really reflect what RFC42 intended and there hasn't been any work on it in a while.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158623
+base-commit: 6a41e084c312a58e95894d47b703602b78534397
