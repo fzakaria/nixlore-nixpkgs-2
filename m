@@ -1,34 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Add temporary build step
-Date: Tue, 08 Feb 2022 07:26:16 +0000
-Message-ID: <158560.patch.76390b93e573@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Add temporary build step
+Date: Tue, 08 Feb 2022 07:26:17 +0000
+Message-ID: <158560.patch.e2eb33755227@nixpkgs.nixlore.dev>
 In-Reply-To: <158560@nixpkgs.nixlore.dev>
 References: <158560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158560/commits/76390b93e573602c8132adc425ced01a40967ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158560/commits/e2eb337552279fdf649c58d73732d477de4309d5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/generic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/interpreters/php/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index bf2ff11158ec..644fff6bf958 100644
+index 644fff6bf958..34cdd2ad202a 100644
 --- a/pkgs/development/interpreters/php/generic.nix
 +++ b/pkgs/development/interpreters/php/generic.nix
-@@ -320,6 +320,11 @@ let
-             inherit ztsSupport;
+@@ -321,7 +321,7 @@ let
            };
  
-+          # Temporary build step to debug an issue
-+          postBuild = ''
-+            make test TESTS='--show-diff tests/blacklist.phpt'
-+          '';
-+
-           meta = with lib; {
-             description = "An HTML-embedded scripting language";
-             homepage = "https://www.php.net/";
+           # Temporary build step to debug an issue
+-          postBuild = ''
++          checkPhase = ''
+             make test TESTS='--show-diff tests/blacklist.phpt'
+           '';
+ 
