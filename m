@@ -1,25 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.greeclimate: fix version number
-Date: Tue, 08 Feb 2022 19:33:21 +0000
-Message-ID: <158678.r876554515@nixpkgs.nixlore.dev>
-In-Reply-To: <158678@nixpkgs.nixlore.dev>
-References: <158678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gd: enable AVIF support
+Date: Tue, 08 Feb 2022 19:33:45 +0000
+Message-ID: <158698.rc801990343@nixpkgs.nixlore.dev>
+In-Reply-To: <158698.patch.97c44a4b0745@nixpkgs.nixlore.dev>
+References: <158698@nixpkgs.nixlore.dev> <158698.patch.97c44a4b0745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158678#pullrequestreview-876554515
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158698#discussion_r801990343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+> @@ -9,6 +9,7 @@
+>  , libwebp ? null
+>  , libtiff ? null
+>  , libXpm ? null
+> +, libavif ? null
 
-LGTM
-
-Result of nixpkgs-review pr 158678 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant-component-tests.gree
-- python310Packages.greeclimate
-- python39Packages.greeclimate
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+, libavif
+```
+`? null` is legacy when callPackage didn't exist. Could you also remove the others?
