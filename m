@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warrant-lite: init at 1.0.4
-Date: Tue, 08 Feb 2022 16:38:37 +0000
-Message-ID: <158644.c1032823573@nixpkgs.nixlore.dev>
-In-Reply-To: <158644@nixpkgs.nixlore.dev>
-References: <158644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] easyeffects: 6.1.3 -> 6.2.3
+Date: Tue, 08 Feb 2022 16:38:45 +0000
+Message-ID: <158626.rc801835452@nixpkgs.nixlore.dev>
+In-Reply-To: <158626.rc801824612@nixpkgs.nixlore.dev>
+References: <158626@nixpkgs.nixlore.dev> <158626.rc801824612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158644#issuecomment-1032823573
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158626#discussion_r801835452
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
+> @@ -69,14 +70,15 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+>    postPatch = ''
+>      chmod +x meson_post_install.py
+>      patchShebangs meson_post_install.py
+>      # https://github.com/wwmm/easyeffects/pull/1205
+> -    substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
+> +    # substituteInPlace meson_post_install.py --replace "gtk-update-icon-cache" "gtk4-update-icon-cache"
 
-  2 packages built:
-
-- python310Packages.warrant-lite
-- python39Packages.warrant-lite
+Dropped.
