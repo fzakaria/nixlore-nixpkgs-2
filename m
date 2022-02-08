@@ -1,37 +1,61 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <git#v1@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rcshist: init at 1.04
-Date: Tue, 08 Feb 2022 01:38:48 +0000
-Message-ID: <158533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rcshist: init at 1.04
+Date: Tue, 08 Feb 2022 01:38:49 +0000
+Message-ID: <158533.patch.648461a9f2bd@nixpkgs.nixlore.dev>
+In-Reply-To: <158533@nixpkgs.nixlore.dev>
+References: <158533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158533/commits/648461a9f2bd73fb916ce1915c646d73464f9ba5
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158533
-base-commit: 80985d00d5da0e571268d94d80221081b39853bc
+ .../version-management/rcshist/default.nix    | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/version-management/rcshist/default.nix
+
+diff --git a/pkgs/applications/version-management/rcshist/default.nix b/pkgs/applications/version-management/rcshist/default.nix
+new file mode 100644
+index 000000000000..60e6152f7215
+--- /dev/null
++++ b/pkgs/applications/version-management/rcshist/default.nix
+@@ -0,0 +1,22 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++stdenv.mkDerivation
++  {
++    pname = "rcshist";
++    version = "1.04";
++    src =
++      fetchurl
++        {
++          url = "https://invisible-island.net/datafiles/release/rcshist.tar.gz";
++          sha256 = "01ab3xwgm934lxr8bm758am3vxwx4hxx7cc9prbgqj5nh30vdg1n";
++        };
++    meta = {
++      description = "Utitity to display complete revision history of a set of RCS files";
++      homepage = "https://invisible-island.net/rcshist/rcshist.html";
++      license = lib.licenses.bsd2;
++      maintainers = [ lib.maintainers.kaction ];
++      platforms = lib.platforms.unix;
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26f577a432c4..ffff96394597 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28633,6 +28633,8 @@ with pkgs;
+ 
+   rcs = callPackage ../applications/version-management/rcs { };
+ 
++  rcshist = callPackage ../applications/version-management/rcshist { };
++
+   rdesktop = callPackage ../applications/networking/remote/rdesktop { };
+ 
+   rdedup = callPackage ../tools/backup/rdedup {
