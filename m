@@ -1,38 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.795 -> 2.0.805
-Date: Tue, 08 Feb 2022 07:38:50 +0000
-Message-ID: <158565.patch.07ee6debee98@nixpkgs.nixlore.dev>
-In-Reply-To: <158565@nixpkgs.nixlore.dev>
-References: <158565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 1.0.11 -> 1.1.2
+Date: Tue, 08 Feb 2022 07:39:26 +0000
+Message-ID: <158564.c1032299385@nixpkgs.nixlore.dev>
+In-Reply-To: <158564@nixpkgs.nixlore.dev>
+References: <158564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158565/commits/07ee6debee984e6b5c4d73b79bc9589dc16b6a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158564#issuecomment-1032299385
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 158564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 93263d411f03..7722e50d4613 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,13 +22,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.795";
-+  version = "2.0.805";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Mlyjw9ngLlzhhgtNARWaA1KCuZkKUEcElPIH8tjmlBQ=";
-+    hash = "sha256-vQ5BJUwjik9Wfh4eFGuefpMuTcEV83hYEJKa5/n+kRc=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+  1 package built:
+
+- tfsec
