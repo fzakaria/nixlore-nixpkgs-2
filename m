@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-kde-theme: unstable-2022-01-22 -> 2022-02-08
-Date: Wed, 09 Feb 2022 22:37:12 +0000
-Message-ID: <158597.merged.1644446232@nixpkgs.nixlore.dev>
-In-Reply-To: <158597@nixpkgs.nixlore.dev>
-References: <158597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcodeIntel: 20210608 -> 20220207
+Date: Wed, 09 Feb 2022 22:38:03 +0000
+Message-ID: <158713.merged.1644446283@nixpkgs.nixlore.dev>
+In-Reply-To: <158713@nixpkgs.nixlore.dev>
+References: <158713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158713
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31d85b3b1164691f9771cda48530cd0f8ff65f02.
+Merged into master as 5011d17c361878c7803beffa23313efa09583dc5.
