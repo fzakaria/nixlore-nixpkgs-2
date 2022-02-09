@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_megacmd:_1.4.0_=E2=86=92_1.5.0?=
-Date: Tue, 08 Feb 2022 22:59:16 +0000
-Message-ID: <157575.c1033145793@nixpkgs.nixlore.dev>
-In-Reply-To: <157575@nixpkgs.nixlore.dev>
-References: <157575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfritzhome: 0.6.2 -> 0.6.4
+Date: Wed, 09 Feb 2022 22:41:48 +0000
+Message-ID: <157568.closed.1644446508@nixpkgs.nixlore.dev>
+In-Reply-To: <157568@nixpkgs.nixlore.dev>
+References: <157568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157575#issuecomment-1033145793
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157568
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @lunik1
+Closed without merging.
