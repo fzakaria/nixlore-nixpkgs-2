@@ -1,40 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] screen: drop outdated hack for cross compilation
-Date: Wed, 09 Feb 2022 05:00:46 +0000
-Message-ID: <158746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] screen: drop outdated hack for cross compilation
+Date: Wed, 09 Feb 2022 05:00:47 +0000
+Message-ID: <158746.patch.6629a887140c@nixpkgs.nixlore.dev>
+In-Reply-To: <158746@nixpkgs.nixlore.dev>
+References: <158746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158746/commits/6629a887140c8df27798885d3f11ea0ca2bbc34a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158746
-base-commit: 21c5cfb88e075dab08b8948d1aaca549508faec5
+ pkgs/tools/misc/screen/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
+index b217453b132f..e7e0e420810d 100644
+--- a/pkgs/tools/misc/screen/default.nix
++++ b/pkgs/tools/misc/screen/default.nix
+@@ -23,12 +23,6 @@ stdenv.mkDerivation rec {
+       stripLen = 1;
+     });
+ 
+-  postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform)
+-    # XXX: Awful hack to allow cross-compilation.
+-    '' sed -i ./configure \
+-           -e 's/^as_fn_error .. \("cannot run test program while cross compiling\)/$as_echo \1/g'
+-    ''; # "
+-
+   nativeBuildInputs = [
+     autoreconfHook
+   ];
