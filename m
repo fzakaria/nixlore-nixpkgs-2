@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-cpugraph-plugin: 1.2.5 -> 1.2.6
+Subject: Re: [PATCH 0/1] xfce.xfce4-sensors-plugin: 1.4.2 -> 1.4.3
 Date: Wed, 09 Feb 2022 11:47:20 +0000
-Message-ID: <158398.c1033674690@nixpkgs.nixlore.dev>
-In-Reply-To: <158398@nixpkgs.nixlore.dev>
-References: <158398@nixpkgs.nixlore.dev>
+Message-ID: <158399.c1033674697@nixpkgs.nixlore.dev>
+In-Reply-To: <158399@nixpkgs.nixlore.dev>
+References: <158399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158398#issuecomment-1033674690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158399#issuecomment-1033674697
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
