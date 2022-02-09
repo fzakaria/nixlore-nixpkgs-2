@@ -1,47 +1,133 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: Add encapsulate, attrsets that have overlay-based private attrs in their closure
-Date: Wed, 09 Feb 2022 13:10:29 +0000
-Message-ID: <158781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: Add encapsulate
+Date: Wed, 09 Feb 2022 13:10:30 +0000
+Message-ID: <158781.patch.0067cf4fc2ff@nixpkgs.nixlore.dev>
+In-Reply-To: <158781@nixpkgs.nixlore.dev>
+References: <158781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158781/commits/0067cf4fc2ff48a4cf59e961c1917e9bf2faec36
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Creates attrsets that have overlay-based private attrs in their closure.
-
-It's the same idea that underpins #119942 and it's useful for defining `mkPackage` as proposed in https://github.com/NixOS/rfcs/pull/92#discussion_r671741003
-
-#119942 is a lot like `mkDerivation = encapsulate (self: { public = mkDerivationImpl self; })`, but doesn't use this function for backcompat and micro-optimization reasons.
-
-I guess one way `encapsulate` could be better/different is by making it `encapsulate (self: super@{extends}: .....)`. That seems a bit cleaner.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Creates objects that have overlay-based private attrs in their closure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158781
-base-commit: 0cfd293af3249b214085553e0ef053141f32099a
+ lib/default.nix      |  3 +-
+ lib/fixed-points.nix | 90 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 92 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 3e43733ad20f..1d57d5a098b6 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -71,7 +71,8 @@ let
+       mod compare splitByAndCompare functionArgs setFunctionArgs isFunction
+       toHexString toBaseDigits;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+-      composeManyExtensions makeExtensible makeExtensibleWithCustomName;
++      composeManyExtensions makeExtensible makeExtensibleWithCustomName
++      encapsulate;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+       getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
+       filterAttrsRecursive foldAttrs collect nameValuePair mapAttrs
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index bf1567a22a66..1ec6f0eba473 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -110,4 +110,94 @@ rec {
+     fix' rattrs // {
+       ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
+    };
++
++  /*
++    Creates an overridable attrset with encapsulation.
++
++    This is like `makeExtensible`, but only the `public` attribute of the fixed
++    point is returned.
++
++    Synopsis:
++
++        r = encapsulate (final@{extend, ...}: {
++
++          # ... private attributes for `final` ...
++
++          public = {
++            # ... returned attributes for r, in terms of `final` ...
++            inherit extend; # optional, don't invoke too often; see below
++          };
++        })
++
++        s = r.extend (final: previous: {
++
++          # ... updates to private attributes ...
++
++          # optionally
++          public = previous.public // {
++            # ... updates to public attributes ...
++          };
++        })
++
++    = Performance
++
++    The `extend` function evaluates the whole fixed point all over, reusing
++    no "intermediate results" from the existing object.
++    This is necessary, because `final` has changed.
++    So the cost is quadratic; O(n^2) where n = number of chained invocations.
++    This has consequences for interface design.
++    Although enticing, `extend` is not suitable for directly implementing "fluent interfaces", where the caller makes many calls to `extend` via domain-specific "setters" or `with*` functions.
++    Fluent interfaces can not be implemented efficiently in Nix and have very little to offer over attribute sets in terms of usability.*
++
++    Example:
++
++        # cd nixpkgs; nix repl lib
++
++        nix-repl> multiplier = encapsulate (self: {
++          a = 1;
++          b = 1;
++          public = {
++            r = self.a * self.b;
++
++            # Publishing extend makes the attrset open for any kind of change.
++            inherit (self) extend;
++
++            # Instead, or additionally, you can add domain-specific functions.
++            # Offer a single method with multiple arguments, and not a
++            # "fluent interface" of a method per argument, because all extension
++            # functions are called for every `extend`. See the Performance section.
++            withParams = args@{ a ? null, b ? null }: # NB: defaults are not used
++              self.extend (self: super: args);
++
++          };
++        })
++
++        nix-repl> multiplier
++        { extend = «lambda»; r = 1; withParams =«lambda»; }
++
++        nix-repl> multiplier.withParams { a = 42; b = 10; }
++        { extend = «lambda»; r = 420; withParams =«lambda»; }
++
++        nix-repl> multiplier3 = multiplier.extend (self: super: {
++          c = 1;
++          public = super.public // {
++            r = super.public.r * self.c;
++          };
++        })
++
++        nix-repl> multiplier3.extend (self: super: { a = 2; b = 3; c = 10; })
++        { extend = «lambda»; r = 60; withParams =«lambda»; }
++
++    (*) Final note on Fluent APIs: While the asymptotic complexity can be fixed
++        by avoiding overlay extension or perhaps using it only at the end of the
++        chain only, one problem remains. Every method invocation has to produce
++        a new, immutable state value, which means copying the whole state up to
++        that point.
++
++  */
++  encapsulate = layerZero:
++    let
++      fixed = layerZero ({ extend = f: encapsulate (extends f layerZero); } // fixed);
++    in fixed.public;
++
+ }
