@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Wed, 09 Feb 2022 21:02:10 +0000
-Message-ID: <158605.rc803084893@nixpkgs.nixlore.dev>
-In-Reply-To: <158605.rc802305528@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev> <158605.rc802305528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add myself as maintainer, drop eelco
+Date: Wed, 09 Feb 2022 21:07:14 +0000
+Message-ID: <158810.r878053872@nixpkgs.nixlore.dev>
+In-Reply-To: <158810@nixpkgs.nixlore.dev>
+References: <158810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r803084893
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158810#pullrequestreview-878053872
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
-> @@ -48,22 +48,23 @@ in {
-> [...]
-> +        settings = {
-> +          database = {
-> +            name = "psycopg2";
-> +            args.password = "synapse";
-> +          };
-> +          tls_certificate_path = "${cert}";
-> +          tls_private_key_path = "${key}";
-> +          registration_shared_secret = registrationSharedSecret;
+Approved.
 
-PTAL. 61e84b03409fc946b830889c58f69fb440e4b9ed
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
