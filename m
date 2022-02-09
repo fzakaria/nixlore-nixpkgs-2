@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-nest-sdm: 1.6.0 -> 1.7.0
-Date: Wed, 09 Feb 2022 08:21:57 +0000
-Message-ID: <158756.c1033477675@nixpkgs.nixlore.dev>
-In-Reply-To: <158756@nixpkgs.nixlore.dev>
-References: <158756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: fix executables
+Date: Wed, 09 Feb 2022 08:29:50 +0000
+Message-ID: <158724.rc802387545@nixpkgs.nixlore.dev>
+In-Reply-To: <158724.patch.d6209cb7ab69@nixpkgs.nixlore.dev>
+References: <158724@nixpkgs.nixlore.dev> <158724.patch.d6209cb7ab69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158756#issuecomment-1033477675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158724#discussion_r802387545
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+> @@ -26,6 +26,16 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  postPatch = ''
+> +    for file in */main.js; do
+> +      substituteInPlace $file --replace "gjs" "${gjs}/bin/gjs"
+> +    done
+> +  '';
+> +
+> +  preFixup = ''
 
-  3 packages built:
-
-- home-assistant-component-tests.nest
-- python310Packages.google-nest-sdm
-- python39Packages.google-nest-sdm
+nice, that should solve it ;) :+1:
