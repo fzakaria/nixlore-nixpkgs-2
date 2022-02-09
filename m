@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: fix packages.json.br for tarball
-Date: Wed, 09 Feb 2022 17:02:50 +0000
-Message-ID: <158548.c1033986958@nixpkgs.nixlore.dev>
-In-Reply-To: <158548@nixpkgs.nixlore.dev>
-References: <158548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: default more explicitly to no modules
+Date: Wed, 09 Feb 2022 17:10:52 +0000
+Message-ID: <158333.c1033995754@nixpkgs.nixlore.dev>
+In-Reply-To: <158333@nixpkgs.nixlore.dev>
+References: <158333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158548#issuecomment-1033986958
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158333#issuecomment-1033995754
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Repology requires a pointer to package sources, so one could at least trace where a version comes from and see how something is packaged.
+> `nix-build -A nixosTests.openresty-lua` doesn't error out, but it doesn't look like it actually ran a VM either. Maybe the test is broken?
 
-@AMDmi3 as far as I can tell, this is just pointing to `meta.description`. Packages missing this, we can fix over time. New package additions require meta to be filled out, but that hasn't always been the case. The big one is generated package sets like `r` or `perlPackages`
+Perhaps you already built it in the past. You can try `nix-build openresty-lua.nix --check`. The test ran successfully on my side.
