@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: 8.3.0 -> 8.5.0
-Date: Wed, 09 Feb 2022 20:33:43 +0000
-Message-ID: <158668.merged.1644438823@nixpkgs.nixlore.dev>
-In-Reply-To: <158668@nixpkgs.nixlore.dev>
-References: <158668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
+Date: Wed, 09 Feb 2022 20:47:53 +0000
+Message-ID: <158605.rc803074871@nixpkgs.nixlore.dev>
+In-Reply-To: <158605.rc802305528@nixpkgs.nixlore.dev>
+References: <158605@nixpkgs.nixlore.dev> <158605.rc802305528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158668
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r803074871
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b59150949cc48faa1d924a3dc825343684cd14aa.
+> diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
+> @@ -48,22 +48,23 @@ in {
+> [...]
+> +        settings = {
+> +          database = {
+> +            name = "psycopg2";
+> +            args.password = "synapse";
+> +          };
+> +          tls_certificate_path = "${cert}";
+> +          tls_private_key_path = "${key}";
+> +          registration_shared_secret = registrationSharedSecret;
+
+Great, so I would recommend using that in the `mkRemovedOptionModule` message.
