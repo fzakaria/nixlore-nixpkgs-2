@@ -1,26 +1,19 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] packagekit: update to flakes branch
-Date: Wed, 09 Feb 2022 00:59:48 +0000
-Message-ID: <94055.c1033218897@nixpkgs.nixlore.dev>
+Date: Wed, 09 Feb 2022 01:25:33 +0000
+Message-ID: <94055.r876828475@nixpkgs.nixlore.dev>
 In-Reply-To: <94055@nixpkgs.nixlore.dev>
 References: <94055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94055#issuecomment-1033218897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94055#pullrequestreview-876828475
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm `org.freedesktop.packagekit.system-sources-refresh` triggered by the refresh in GNOME Software works. GNOME Software is still empty – I guess that depends on https://github.com/NixOS/nixpkgs/issues/15932.
+Approved.
 
-Can confirm the following works:
+LGTM, thanks.
 
-```
-pkcon get-packages
-pkcon install celluloid
-```
-
-Had to increase the VM memory limit (get-packages froze on 2G).
-
-Can you please rebase/squash?
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
