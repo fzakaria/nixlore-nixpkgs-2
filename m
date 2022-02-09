@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.11] seahub: 8.0.7 -> 8.0.8
-Date: Wed, 09 Feb 2022 19:53:34 +0000
-Message-ID: <158387.merged.1644436414@nixpkgs.nixlore.dev>
-In-Reply-To: <158387@nixpkgs.nixlore.dev>
-References: <158387@nixpkgs.nixlore.dev>
+Subject: Re: Installing Nuitka from master can't find fuse library "(libfuse.so.x from fuse2, *not* fuse3)"
+Date: Wed, 09 Feb 2022 19:59:24 +0000
+Message-ID: <158154.c1034141317@nixpkgs.nixlore.dev>
+In-Reply-To: <158154@nixpkgs.nixlore.dev>
+References: <158154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158387
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158154#issuecomment-1034141317
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as fe56b7e73aaa02bbfd3d532877434a68559647b6.
+Unfortunately, I also don't know what to patch it with, as it keeps giving me the same error with every `libfuse` I give it.
