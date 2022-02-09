@@ -1,27 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-alertmanager: 0.21.0 -> 0.23.0
-Date: Wed, 09 Feb 2022 14:12:55 +0000
-Message-ID: <156640.rc802703042@nixpkgs.nixlore.dev>
-In-Reply-To: <156640.rc795581011@nixpkgs.nixlore.dev>
-References: <156640@nixpkgs.nixlore.dev> <156640.rc795581011@nixpkgs.nixlore.dev>
+Subject: Re: `swapDevices` doesn't create a proper swapfile on btrfs
+Date: Wed, 09 Feb 2022 19:47:39 +0000
+Message-ID: <156829.c1034131967@nixpkgs.nixlore.dev>
+In-Reply-To: <156829@nixpkgs.nixlore.dev>
+References: <156829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156640#discussion_r802703042
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156829#issuecomment-1034131967
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-> @@ -1,33 +1,28 @@
-> [...]
-> -  ldflags = let t = "${goPackagePath}/vendor/github.com/prometheus/common/version"; in [
-> -    "-X ${t}.Version=${version}"
-> -    "-X ${t}.Revision=${src.rev}"
-> -    "-X ${t}.Branch=unknown"
-> -    "-X ${t}.BuildUser=nix@nixpkgs"
-> -    "-X ${t}.BuildDate=unknown"
-> -    "-X ${t}.GoVersion=${lib.getVersion go}"
-> -  ];
+I came up with this yesterday, which seems to work (or at least you can follow the general pattern): https://github.com/n8henrie/nixos-btrfs-pi/blob/d36415a67d3f2c86a5ebfaff0e35cf14a2c822f0/make_swap.sh
 
-Yeah, forgot about adding this again. Fixed. Thanks!
+I have `@swap` as a separate subvolume, nothing else on it. Once you've run this to create the swapfile, it seems to mount and function properly from there on out.
+
+But yes, it would be nice if this were taken care of automatically.
+
+EDIT: Fix link
