@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anbox: 2020-11-29 -> 2021-10-20, fix build
-Date: Wed, 09 Feb 2022 13:59:11 +0000
-Message-ID: <158749.c1033789604@nixpkgs.nixlore.dev>
-In-Reply-To: <158749@nixpkgs.nixlore.dev>
-References: <158749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pywayland: 0.4.9 -> 0.4.10
+Date: Wed, 09 Feb 2022 14:02:48 +0000
+Message-ID: <158735.r877504466@nixpkgs.nixlore.dev>
+In-Reply-To: <158735@nixpkgs.nixlore.dev>
+References: <158735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158749#issuecomment-1033789604
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158735#pullrequestreview-877504466
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently they are now in the mainline kernel. We should update `virtualisation.anbox`, then.
+Approved.
+
+`qtile` still runs as expected.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
