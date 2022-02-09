@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: fix packages.json.br for tarball
-Date: Wed, 09 Feb 2022 23:09:45 +0000
-Message-ID: <158548.c1034294468@nixpkgs.nixlore.dev>
-In-Reply-To: <158548@nixpkgs.nixlore.dev>
-References: <158548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Wed, 09 Feb 2022 23:21:46 +0000
+Message-ID: <158534.c1034302210@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158548#issuecomment-1034294468
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1034302210
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it seems the 2.5.1 behavior was actually incorrect
+Result of `nixpkgs-review pr 158534` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
