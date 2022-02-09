@@ -1,35 +1,32 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/44] python3: don't patch out -Wl,-stack_size,1000000
-Date: Wed, 09 Feb 2022 00:31:23 +0000
-Message-ID: <158734.patch.c7c3187d9897@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/44] python3: don't hardcode -msse2 on darwin
+Date: Wed, 09 Feb 2022 00:31:24 +0000
+Message-ID: <158734.patch.68d828f64ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <158734@nixpkgs.nixlore.dev>
 References: <158734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/c7c3187d9897b304c85542130ece7bacc44906a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/68d828f64ca8cde5dbe85c55ca6563f92482cd4e
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original motivation behind removing that was to appease a consumer
-of python-config's output. That issue was probably resolved by now, so
-let's bring the build in sync with what python is doing by default.
-
-This reverts b7819e38 ('python3.x: Patch extra stack size on darwin')
+The -msse2 flag was hardcoded back when python32 was added in
+47d86a83 ('Adding Python 3.2').
 ---
  pkgs/development/interpreters/python/cpython/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 48484563e938..268f90f96166 100644
+index 268f90f96166..5cb6d0a35f0d 100644
 --- a/pkgs/development/interpreters/python/cpython/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -192,7 +192,6 @@ in with passthru; stdenv.mkDerivation {
- 
-   prePatch = optionalString stdenv.isDarwin ''
-     substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
--    substituteInPlace configure --replace '-Wl,-stack_size,1000000' ' '
-   '' + optionalString (pythonOlder "3.9" && stdenv.isDarwin && x11Support) ''
-     # Broken on >= 3.9; replaced with ./3.9/darwin-tcl-tk.patch
-     substituteInPlace setup.py --replace /Library/Frameworks /no-such-path
+@@ -342,7 +342,6 @@ in with passthru; stdenv.mkDerivation {
+       substituteInPlace ./setup.py --replace $i /no-such-path
+     done
+   '' + optionalString stdenv.isDarwin ''
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -msse2"
+     # Override the auto-detection in setup.py, which assumes a universal build
+     export PYTHON_DECIMAL_WITH_MACHINE=${if stdenv.isAarch64 then "uint128" else "x64"}
+   '' + optionalString (isPy3k && pythonOlder "3.7") ''
