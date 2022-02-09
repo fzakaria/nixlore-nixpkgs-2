@@ -1,62 +1,42 @@
-From: "henningphan" <henningphan@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimdot not displaying graph on darwin
-Date: Wed, 09 Feb 2022 09:24:17 +0000
-Message-ID: <158764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey_91: 91.5.0 -> 91.6.0
+Date: Wed, 09 Feb 2022 09:35:07 +0000
+Message-ID: <158765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158764
-X-GitHub-Login: henningphan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158765
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using vimdot only vim starts, there is no graphical viewer of the graph
+###### Motivation for this change
+Standard ESR update including security fixes.
+Release notes:
+https://www.mozilla.org/en-US/firefox/91.6.0/releasenotes/
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get a mac monterey
-2. nix-env -iA nixpkgs.graphviz
-3. vimdot
+###### Things done
 
-### Expected behavior
-When performing the third step I expect two things, firstly vim to start, and secondly a gui window to show me the graph
-
-### Screenshots
-![vimdot](https://user-images.githubusercontent.com/1679039/153164402-9cab4409-de15-4e8d-aba0-9c6f64b60f2f.png)
-
-### Additional context
-```
-henningphan@mackan:~$ dot -Txlib noname.gv
-Format: "xlib" not recognized. Use one of: bmp canon cmap cmapx cmapx_np dot dot_json eps fig gd gd2 gif gv imap imap_np ismap jpe jpeg jpg json json0 mp pdf pic plain plain-ext png pov ps ps2 svg svgz tga tif tiff tk vdx vml vmlz vrml wbmp webp xdot xdot1.2 xdot1.4 xdot_json
-henningphan@mackan:~$
-```
-
-checking the script vimdot it runs dot with an xlib flag and that seems to fail, and thats where my knowledge ends.
-
-### Notify maintainers
-@bjornfor @7c6f434c 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-these 2 paths will be fetched (0.01 MiB download, 0.14 MiB unpacked):
-  /nix/store/1vf7mgrsymraipkqf0pf1m0629lzxdkc-nix-info
-  /nix/store/rqv2pkd4pj3c5r0154bl066j55g2xj6z-DarwinTools-1
-copying path '/nix/store/rqv2pkd4pj3c5r0154bl066j55g2xj6z-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/1vf7mgrsymraipkqf0pf1m0629lzxdkc-nix-info' from 'https://cache.nixos.org'...
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.3.0, macOS 12.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.6.0`
- - channels(henningphan): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158764
+GitHub: https://github.com/NixOS/nixpkgs/pull/158765
+base-commit: c9fd5b70d716fcbbb2964fc15239b34d816ecca1
