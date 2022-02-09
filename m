@@ -1,25 +1,19 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: add libpulseaudio as optional dependency
-Date: Wed, 09 Feb 2022 11:54:05 +0000
-Message-ID: <157940.rc802582893@nixpkgs.nixlore.dev>
-In-Reply-To: <157940.patch.99a3b2b5cf83@nixpkgs.nixlore.dev>
-References: <157940@nixpkgs.nixlore.dev> <157940.patch.99a3b2b5cf83@nixpkgs.nixlore.dev>
+Subject: Re: When using `python.withPackages` overrides are lost.
+Date: Wed, 09 Feb 2022 11:54:53 +0000
+Message-ID: <157958.c1033681250@nixpkgs.nixlore.dev>
+In-Reply-To: <157958@nixpkgs.nixlore.dev>
+References: <157958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157940#discussion_r802582893
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157958#issuecomment-1033681250
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-> @@ -12,6 +12,7 @@
->  , proprietaryCodecs ? false, vivaldi-ffmpeg-codecs ? null
->  , enableWidevine ? false, vivaldi-widevine ? null
->  , commandLineArgs ? ""
-> +, pulseSupport ? false, libpulseaudio ? null
-
-Why did you not bind pulseSupport to `config.pulseaudio or stdenv.linux` as is done in chromium?
-
-EDIT:
-I see, that you seem to have just looked at `chromium/common.nix`. If you look at `chromium/default.nix`, you'll notice that it is enabled by default, which should be the case for vivaldi also.
+The following shows how you can still access the overridden set:
+```
+$ nix eval --impure --expr '(let python = (import (fetchTarball "channel:nixos-21.11") {}).python3.override {packageOverrides=(self: super: {mymatplotlib=super.matplotlib;}); self = python;}; in python.withPackages(ps: [])).python.pkgs.mymatplotlib.pname'
+```
+The reason it was not working for you was because you did not pass the overridden interpreter to itself. The Nixpkgs manual shows that when correctly overriding that is needed.
