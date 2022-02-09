@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pywayland: 0.4.9 -> 0.4.10
-Date: Wed, 09 Feb 2022 14:06:02 +0000
-Message-ID: <158735.r877508955@nixpkgs.nixlore.dev>
-In-Reply-To: <158735@nixpkgs.nixlore.dev>
-References: <158735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] pythonPackages.cchardet: fix build on non-x86_64
+Date: Wed, 09 Feb 2022 14:07:08 +0000
+Message-ID: <158761.c1033797765@nixpkgs.nixlore.dev>
+In-Reply-To: <158761@nixpkgs.nixlore.dev>
+References: <158761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158735#pullrequestreview-877508955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158761#issuecomment-1033797765
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 158735 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- python310Packages.pywayland
-- python310Packages.pywlroots
-- python39Packages.pywayland
-- python39Packages.pywlroots
-- qtile
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@vcunat `pythonPackages` still refers to python2, `python3Packages` was probably intended. But the changes look innocent
