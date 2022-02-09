@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whirlpool-gui: remove
-Date: Wed, 09 Feb 2022 13:38:45 +0000
-Message-ID: <158581.r877468623@nixpkgs.nixlore.dev>
-In-Reply-To: <158581@nixpkgs.nixlore.dev>
-References: <158581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr2: 1.1.45 -> 1.1.46
+Date: Wed, 09 Feb 2022 13:38:57 +0000
+Message-ID: <158723.merged.1644413937@nixpkgs.nixlore.dev>
+In-Reply-To: <158723@nixpkgs.nixlore.dev>
+References: <158723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158581#pullrequestreview-877468623
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 089b6ef7ccc90c5012dece06c5dbe903ad8bdb5f.
