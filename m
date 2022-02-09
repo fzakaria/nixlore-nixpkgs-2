@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: 2022.2.3 -> 2022.2.5
-Date: Wed, 09 Feb 2022 19:23:40 +0000
-Message-ID: <158725.c1034112725@nixpkgs.nixlore.dev>
-In-Reply-To: <158725@nixpkgs.nixlore.dev>
-References: <158725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: revert "pull upstream fix for gcc-12"
+Date: Wed, 09 Feb 2022 19:27:58 +0000
+Message-ID: <158814.r877955161@nixpkgs.nixlore.dev>
+In-Reply-To: <158814@nixpkgs.nixlore.dev>
+References: <158814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158725#issuecomment-1034112725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158814#pullrequestreview-877955161
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> home-assistant-component-tests.version
+Approved.
 
-Fixed via [`d26e452` (#158725)](https://github.com/NixOS/nixpkgs/pull/158725/commits/d26e4524413442e9255680c3598b198518094296)
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
