@@ -1,40 +1,40 @@
-From: "ajs124" <git@ajs124.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/44] nss: 3.74 -> 3.75
-Date: Wed, 09 Feb 2022 00:31:26 +0000
-Message-ID: <158734.patch.de76433f5407@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/44] audit: use python3
+Date: Wed, 09 Feb 2022 00:31:27 +0000
+Message-ID: <158734.patch.d08be77171b3@nixpkgs.nixlore.dev>
 In-Reply-To: <158734@nixpkgs.nixlore.dev>
 References: <158734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/de76433f5407a7661c5534e4d98a96794e35ceac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/d08be77171b356a9cdf57af9bba2d96290dbfc8c
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/default.nix | 4 ++--
+ pkgs/os-specific/linux/audit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index e92b3dec07be..d17f4c4a7835 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -27,7 +27,7 @@ let
-   #       It will rebuild itself using the version of this package (NSS) and if
-   #       an update is required do the required changes to the expression.
-   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
--  version = "3.74";
-+  version = "3.75";
+diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+index b685de0d14d0..de71b7d8c3e0 100644
+--- a/pkgs/os-specific/linux/audit/default.nix
++++ b/pkgs/os-specific/linux/audit/default.nix
+@@ -3,7 +3,7 @@
+   runCommand,
+   autoreconfHook,
+   autoconf, automake, libtool,
+-  enablePython ? true, python, swig,
++  enablePython ? true, python3, swig,
+   linuxHeaders ? stdenv.cc.libc.linuxHeaders
+ }:
  
- in
- stdenv.mkDerivation rec {
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0mnhdkm4galhpvfz4rv0918jwmjlwkvcvb1f5va8f3zlz48qi4l8";
-+    sha256 = "10l5qn68gly2l4ifv0v6by1qc8nsmhra08nm9m7n913jh83iamzx";
-   };
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
    depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = lib.optionals enablePython [ python swig ];
++  buildInputs = lib.optionals enablePython [ python3 swig ];
+ 
+   configureFlags = [
+     # z/OS plugin is not useful on Linux,
