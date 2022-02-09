@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] python3Packages.pillow: add patches for CVE-2022-22817 (part 2) & CVE-2022-24303
-Date: Wed, 09 Feb 2022 12:27:53 +0000
-Message-ID: <158722.r877385227@nixpkgs.nixlore.dev>
-In-Reply-To: <158722@nixpkgs.nixlore.dev>
-References: <158722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
+Date: Wed, 09 Feb 2022 12:28:19 +0000
+Message-ID: <158605.rc802609189@nixpkgs.nixlore.dev>
+In-Reply-To: <158605.rc802305528@nixpkgs.nixlore.dev>
+References: <158605@nixpkgs.nixlore.dev> <158605.rc802305528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158722#pullrequestreview-877385227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r802609189
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
+> @@ -48,22 +48,23 @@ in {
+> [...]
+> +        settings = {
+> +          database = {
+> +            name = "psycopg2";
+> +            args.password = "synapse";
+> +          };
+> +          tls_certificate_path = "${cert}";
+> +          tls_private_key_path = "${key}";
+> +          registration_shared_secret = registrationSharedSecret;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+There already is an `extraConfigFiles` option, that allows passing multiple config files to synapse. That should cover this.
