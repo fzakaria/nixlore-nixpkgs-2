@@ -1,57 +1,49 @@
-From: "macalimlim" <macalimlim@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error when trying to install displaylink on zen kernel
-Date: Wed, 09 Feb 2022 16:02:07 +0000
-Message-ID: <158794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metal-cli 0.7.1 -> 0.7.3
+Date: Wed, 09 Feb 2022 16:06:52 +0000
+Message-ID: <158795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158794
-X-GitHub-Login: macalimlim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158795
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-An error is happening when I'm trying to install displaylink on a zen kernel
+###### Motivation for this change
+https://github.com/equinix/metal-cli/compare/v0.7.1...v0.7.3
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Inside configuration.nix
+###### Things done
+Added ldflags to get the version in the commands output:
 ```
-services.xserver.videoDrivers = [ "displaylink" "modsetting" ];
+❯ ./result/bin/metal --version
+metal version 0.7.3
 ```
-2. nix-prefetch the displaylink driver from their website
-3. Rebuild it
+instead of (before):
 ```
-# nixos-rebuild switch
+❯ ./result/bin/metal --version
+metal version (devel)
 ```
-
-### Expected behavior
-Getting displaylink driver to be installed and to be used for an Asus portable monitor
-
-### Screenshots
-
-![displaylink-zen-error](https://user-images.githubusercontent.com/5382992/153238420-7ddb9a7e-f3e2-4eef-be03-2b24e305a7d9.png)
-
-### Additional context
-It works fine with the vanilla kernel
-
-### Notify maintainers
-@nshalman 
-@abbradar 
-@peterhoeg 
-@eyJhb 
-
-### Metadata
-```console
-# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.3-zen1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.335820.521e4d7d13b, nixos-hardware, nixos-unstable-22.05pre351891.fbd030fb2d8"`
- - nixpkgs: `/etc/.nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158794
+GitHub: https://github.com/NixOS/nixpkgs/pull/158795
+base-commit: 98bb5b77c8c6666824a4c13d23befa1e07210ef1
