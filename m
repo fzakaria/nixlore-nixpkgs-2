@@ -1,17 +1,17 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gzdoom (4.7.1) doesn't run due to kdialog error
-Date: Wed, 09 Feb 2022 01:30:41 +0000
-Message-ID: <154918.c1033237872@nixpkgs.nixlore.dev>
-In-Reply-To: <154918@nixpkgs.nixlore.dev>
-References: <154918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findup: init at 1.0
+Date: Wed, 09 Feb 2022 06:36:08 +0000
+Message-ID: <154860.c1033400911@nixpkgs.nixlore.dev>
+In-Reply-To: <154860@nixpkgs.nixlore.dev>
+References: <154860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154918#issuecomment-1033237872
-X-GitHub-Login: SaltyKitkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154860#issuecomment-1033400911
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it.
-I've pushed my branch and
-Thank you for your reply!
+I marked `findup` as "broken" for darwin platforms with some comments on where to watch.
+
+Most likely https://github.com/NixOS/nixpkgs/issues/86299 will get done before Zig starts supporting older macOS versions, and then this should "just work" on darwin as well.
