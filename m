@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] onionshare: 2.4 -> 2.5
-Date: Tue, 08 Feb 2022 22:09:27 +0000
-Message-ID: <156397.merged.1644358167@nixpkgs.nixlore.dev>
-In-Reply-To: <156397@nixpkgs.nixlore.dev>
-References: <156397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt515: Update KDE Qt 5.15 patches
+Date: Wed, 09 Feb 2022 01:11:38 +0000
+Message-ID: <156376.c1033226178@nixpkgs.nixlore.dev>
+In-Reply-To: <156376@nixpkgs.nixlore.dev>
+References: <156376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156397
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156376#issuecomment-1033226178
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 592b893530e1d864bb55c92141d8d2e427cf68bc.
+One more fix landed in qtwayland for a bug which causes the plasma panel to stop updating. https://bugs.kde.org/show_bug.cgi?id=449163
