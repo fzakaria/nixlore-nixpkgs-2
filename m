@@ -1,90 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/wireless: don't attempt fallback on WPA3 only networks
-Date: Wed, 09 Feb 2022 22:06:48 +0000
-Message-ID: <158824.patch.13f546f35c84@nixpkgs.nixlore.dev>
-In-Reply-To: <158824@nixpkgs.nixlore.dev>
-References: <158824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicale: 3.1.4 -> 3.1.5
+Date: Wed, 09 Feb 2022 22:08:44 +0000
+Message-ID: <158825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158824/commits/13f546f35c84491a860bdb22db0afcd29e42ca81
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158825
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b8fa47f58bd96b59bdcd9a14b36ad2ee9d0d8f0)
----
- .../services/networking/wpa_supplicant.nix    | 10 +++++++---
- nixos/tests/wpa_supplicant.nix                | 19 +++++++++++++++++--
- 2 files changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 7d18163a17f8..b66ac3e2b81e 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -10,11 +10,15 @@ let
-   cfg = config.networking.wireless;
- 
-   wpa3Protocols = [ "SAE" "FT-SAE" ];
--  hasWPA3 = opts: !mutuallyExclusive opts.authProtocols wpa3Protocols;
-+  hasMixedWPA = opts:
-+    let
-+      hasWPA3 = !mutuallyExclusive opts.authProtocols wpa3Protocols;
-+      others = subtractLists wpa3Protocols opts.authProtocols;
-+    in hasWPA3 && others != [];
- 
-   # Gives a WPA3 network higher priority
-   increaseWPA3Priority = opts:
--    opts // optionalAttrs (hasWPA3 opts)
-+    opts // optionalAttrs (hasMixedWPA opts)
-       { priority = if opts.priority == null
-                      then 1
-                      else opts.priority + 1;
-@@ -32,7 +36,7 @@ let
-   allNetworks =
-     if cfg.fallbackToWPA2
-       then map increaseWPA3Priority networkList
--           ++ map mkWPA2Fallback (filter hasWPA3 networkList)
-+           ++ map mkWPA2Fallback (filter hasMixedWPA networkList)
-       else networkList;
- 
-   # Content of wpa_supplicant.conf
-diff --git a/nixos/tests/wpa_supplicant.nix b/nixos/tests/wpa_supplicant.nix
-index 1d669d5016a7..40d934b8e1db 100644
---- a/nixos/tests/wpa_supplicant.nix
-+++ b/nixos/tests/wpa_supplicant.nix
-@@ -27,8 +27,19 @@ import ./make-test-python.nix ({ pkgs, lib, ...}:
-       enable = lib.mkOverride 0 true;
-       userControlled.enable = true;
-       interfaces = [ "wlan1" ];
-+      fallbackToWPA2 = true;
- 
-       networks = {
-+        # test WPA2 fallback
-+        mixed-wpa = {
-+          psk = "password";
-+          authProtocols = [ "WPA-PSK" "SAE" ];
-+        };
-+        sae-only = {
-+          psk = "password";
-+          authProtocols = [ "SAE" ];
-+        };
-+
-         # test network
-         nixos-test.psk = "@PSK_NIXOS_TEST@";
- 
-@@ -64,8 +75,12 @@ import ./make-test-python.nix ({ pkgs, lib, ...}:
-           machine.succeed(f"grep -q @PSK_MISSING@ {config_file}")
-           machine.succeed(f"grep -q P@ssowrdWithSome@tSymbol {config_file}")
- 
--          # save file for manual inspection
--          machine.copy_from_vm(config_file)
-+      with subtest("WPA2 fallbacks have been generated"):
-+          assert int(machine.succeed(f"grep -c sae-only {config_file}")) == 1
-+          assert int(machine.succeed(f"grep -c mixed-wpa {config_file}")) == 2
-+
-+      # save file for manual inspection
-+      machine.copy_from_vm(config_file)
- 
-       with subtest("Daemon is running and accepting connections"):
-           machine.wait_for_unit("wpa_supplicant-wlan1.service")
+###### Motivation for this change
+https://github.com/Kozea/Radicale/blob/v3.1.5/CHANGELOG.md
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158825
+base-commit: c4384583ea0cfdc5ca64f58b9597dc2e3495f928
