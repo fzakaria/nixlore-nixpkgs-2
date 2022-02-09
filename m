@@ -1,42 +1,43 @@
-From: "Jochen Kiemes" <jochen@kiemes.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wg-netmanager: 0.4.4 => 0.5.0
-Date: Wed, 09 Feb 2022 17:30:00 +0000
-Message-ID: <158807.patch.59b213a3cd6e@nixpkgs.nixlore.dev>
-In-Reply-To: <158807@nixpkgs.nixlore.dev>
-References: <158807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.319.2 -> 2.319.3
+Date: Wed, 09 Feb 2022 17:36:40 +0000
+Message-ID: <158808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158807/commits/59b213a3cd6ea38207f0e1703f7cb98ad4419bb2
-X-GitHub-Login: gin66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158808
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wg-netmanager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/wg-netmanager/default.nix b/pkgs/tools/networking/wg-netmanager/default.nix
-index 322f4dd0153b..57a611664b95 100644
---- a/pkgs/tools/networking/wg-netmanager/default.nix
-+++ b/pkgs/tools/networking/wg-netmanager/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wg-netmanager";
--  version = "0.4.4";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "gin66";
-     repo = "wg_netmanager";
-     rev = "wg_netmanager-v${version}";
--    sha256 = "sha256-4u+1puQiqk7UKVMaSUVFEPPMCUO4fUr/z4jUuYVRa5E=";
-+    sha256 = "sha256-2LO1OCGlkjdszwgNBZ+Qwp126VfDq3pxf0Gz+6kzuPI=";
-   };
- 
--  cargoSha256 = "sha256-DXCStTH7tU29bnpGJgmHmvHadU3+T/C/JrlWQZSD/BQ=";
-+  cargoSha256 = "sha256-EM0TPMyWMVpLFhan0boAQoAvMHBVgXp6mnYJLHOHiV8=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+https://www.jenkins.io/security/advisory/2022-02-09/
+
+Fixes: CVE-2021-43859, CVE-2022-0538
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158808
+base-commit: b2c910f59887bf65d1cea9cbe37d6c44a4793e61
