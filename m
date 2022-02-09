@@ -1,40 +1,42 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qMasterPassword: git master -> 1.2.3
-Date: Wed, 09 Feb 2022 16:10:04 +0000
-Message-ID: <158796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qMasterPassword: git master -> 1.2.3
+Date: Wed, 09 Feb 2022 16:10:05 +0000
+Message-ID: <158796.patch.8682de95b506@nixpkgs.nixlore.dev>
+In-Reply-To: <158796@nixpkgs.nixlore.dev>
+References: <158796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158796/commits/8682de95b506be13006bd3c9d806160c5df41350
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream tagged a release a few days after we did the last change. Let's use that [tag](https://github.com/bkueng/qMasterPassword/compare/master...v1.2.3) instead of git `master`. This results in a cleaner package IMO.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158796
-base-commit: 98bb5b77c8c6666824a4c13d23befa1e07210ef1
+ pkgs/applications/misc/qMasterPassword/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/qMasterPassword/default.nix b/pkgs/applications/misc/qMasterPassword/default.nix
+index f557a8bf9944..af0c1d6ca6f3 100644
+--- a/pkgs/applications/misc/qMasterPassword/default.nix
++++ b/pkgs/applications/misc/qMasterPassword/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, mkDerivation, fetchFromGitHub, qtbase, qmake, qttools, libX11, libXtst, openssl, libscrypt }:
+ 
+ mkDerivation rec {
+-  pname = "qMasterPassword-unstable";
+-  version = "2022-01-28";
++  pname = "qMasterPassword";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bkueng";
+-    repo = "qMasterPassword";
+-    rev = "7ade33952531731c266c2597f4212c93aca68c59";
+-    sha256 = "sha256-MdV6AkRh072++sKoeuwvhgqLEfUkTF34xt6OH9n59Q0=";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-eUJD9FoGaDzADKm3wZHs5Bhdt7RoM1WTTVNP6xUV7gs=";
+   };
+ 
+   buildInputs = [ qtbase libX11 libXtst openssl libscrypt ];
