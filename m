@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 91.5.1 -> 91.6.0
-Date: Wed, 09 Feb 2022 09:12:26 +0000
-Message-ID: <158763.c1033527408@nixpkgs.nixlore.dev>
-In-Reply-To: <158763@nixpkgs.nixlore.dev>
-References: <158763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licensor: add patch to fix tests
+Date: Wed, 09 Feb 2022 09:14:13 +0000
+Message-ID: <158762.c1033529049@nixpkgs.nixlore.dev>
+In-Reply-To: <158762@nixpkgs.nixlore.dev>
+References: <158762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158763#issuecomment-1033527408
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158762#issuecomment-1033529049
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_Today we managed to release one `nixos-unstable` channel version with unbuildable `thunderbird`._
+Result of `nixpkgs-review pr 158762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- licensor
