@@ -1,17 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: add myself as maintainer, drop eelco
-Date: Wed, 09 Feb 2022 21:07:14 +0000
-Message-ID: <158810.r878053872@nixpkgs.nixlore.dev>
+Date: Wed, 09 Feb 2022 21:07:24 +0000
+Message-ID: <158810.merged.1644440844@nixpkgs.nixlore.dev>
 In-Reply-To: <158810@nixpkgs.nixlore.dev>
 References: <158810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158810#pullrequestreview-878053872
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158810
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+Merged into master as d56ec4a033294d99a366df52ba3625d447e40903.
