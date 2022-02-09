@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeIntel: 20210608 -> 20220207
-Date: Wed, 09 Feb 2022 22:38:03 +0000
-Message-ID: <158713.merged.1644446283@nixpkgs.nixlore.dev>
-In-Reply-To: <158713@nixpkgs.nixlore.dev>
-References: <158713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] leetcode-cli: init at 0.3.10
+Date: Wed, 09 Feb 2022 22:40:22 +0000
+Message-ID: <158733.r878137680@nixpkgs.nixlore.dev>
+In-Reply-To: <158733@nixpkgs.nixlore.dev>
+References: <158733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158713
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158733#pullrequestreview-878137680
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5011d17c361878c7803beffa23313efa09583dc5.
+Approved.
+
+LGTM, thanks! I verified that the CLI seemed to do things (but I don't use leetcode, so I couldn't go much further than "does `leetcode -h` do stuff").
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
