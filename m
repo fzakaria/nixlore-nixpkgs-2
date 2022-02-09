@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tela-circle-icon-theme: unstable-2021-12-24 -> 2022-02-08
-Date: Wed, 09 Feb 2022 11:47:23 +0000
-Message-ID: <158603.c1033674751@nixpkgs.nixlore.dev>
-In-Reply-To: <158603@nixpkgs.nixlore.dev>
-References: <158603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
+Date: Wed, 09 Feb 2022 11:59:19 +0000
+Message-ID: <158605.rc802586726@nixpkgs.nixlore.dev>
+In-Reply-To: <158605.rc801744384@nixpkgs.nixlore.dev>
+References: <158605@nixpkgs.nixlore.dev> <158605.rc801744384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158603#issuecomment-1033674751
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r802586726
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+> @@ -176,548 +159,500 @@ in {
+> [...]
+> +                    type = types.port;
+> +                    example = 8448;
+> +                    description = ''
+> +                      The port to listen for HTTP(S) requests on.
+> +                    '';
+> +                  };
+> +
+> +                  bind_addresses = mkOption {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/718
+Great, thanks!
