@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nautilus-python not loading python-extension
-Date: Mon, 31 Jan 2022 11:05:34 +0000
-Message-ID: <126074.closed.1643627134@nixpkgs.nixlore.dev>
-In-Reply-To: <126074@nixpkgs.nixlore.dev>
-References: <126074@nixpkgs.nixlore.dev>
+Subject: Re: setting xorg keyboard layout doesn't work anymore with linux latest kernel 5.12
+Date: Wed, 09 Feb 2022 16:52:53 +0000
+Message-ID: <126423.c1033976303@nixpkgs.nixlore.dev>
+In-Reply-To: <126423@nixpkgs.nixlore.dev>
+References: <126423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126074
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126423#issuecomment-1033976303
+X-GitHub-Login: MikiVanousek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I seem to have the same issue #151462
