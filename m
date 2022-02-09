@@ -1,51 +1,46 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "regnat" <rg@regnat.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/44] wxGTK30: fix compat2* flags
-Date: Wed, 09 Feb 2022 00:31:30 +0000
-Message-ID: <158734.patch.cd5a0133f767@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/44] go: Fix the build in non-root sandboxes
+Date: Wed, 09 Feb 2022 00:31:31 +0000
+Message-ID: <158734.patch.a66d9c85c98f@nixpkgs.nixlore.dev>
 In-Reply-To: <158734@nixpkgs.nixlore.dev>
 References: <158734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/cd5a0133f76779d5273e8fce3695b501bcd286ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/a66d9c85c98fa11cf6eaa3ea6af279d1473d1a96
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wxwidgets/wxGTK30.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Workaround for <https://github.com/golang/go/issues/42525>
 
-diff --git a/pkgs/development/libraries/wxwidgets/wxGTK30.nix b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
-index 93189846c712..5b15d189a13d 100644
---- a/pkgs/development/libraries/wxwidgets/wxGTK30.nix
-+++ b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
-@@ -12,8 +12,8 @@
- , pkg-config
- , xorgproto
- , withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
--, compat24 ? false
--, compat26 ? true
-+, compat26 ? false
-+, compat28 ? true
- , unicode ? true
- , withGtk2 ? true
- , withWebKit ? false, webkitgtk
-@@ -72,8 +72,8 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--disable-precomp-headers"
-     "--enable-mediactrl"
--    (if compat24 then "--enable-compat24" else "--disable-compat24")
-     (if compat26 then "--enable-compat26" else "--disable-compat26")
-+    (if compat28 then "--enable-compat28" else "--disable-compat28")
-   ]
-   ++ lib.optional unicode "--enable-unicode"
-   ++ lib.optional withMesa "--with-opengl"
-@@ -133,6 +133,6 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     inherit gtk;
--    inherit compat24 compat26 unicode;
-+    inherit compat26 compat28 unicode;
-   };
- }
+(Also related to <https://github.com/NixOS/nix/issues/3245>)
+---
+ pkgs/development/compilers/go/1.16.nix | 1 +
+ pkgs/development/compilers/go/1.17.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
+index 50fad5efe23a..c9d4065ec922 100644
+--- a/pkgs/development/compilers/go/1.16.nix
++++ b/pkgs/development/compilers/go/1.16.nix
+@@ -168,6 +168,7 @@ stdenv.mkDerivation rec {
+     ./creds-test.patch
+     ./go-1.9-skip-flaky-19608.patch
+     ./go-1.9-skip-flaky-20072.patch
++    ./skip-chown-tests-1.16.patch
+     ./skip-external-network-tests-1.16.patch
+     ./skip-nohup-tests.patch
+     ./skip-cgo-tests-1.15.patch
+diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
+index 35c16f49f708..e7ba6100d0b7 100644
+--- a/pkgs/development/compilers/go/1.17.nix
++++ b/pkgs/development/compilers/go/1.17.nix
+@@ -168,6 +168,7 @@ stdenv.mkDerivation rec {
+     ./creds-test.patch
+     ./go-1.9-skip-flaky-19608.patch
+     ./go-1.9-skip-flaky-20072.patch
++    ./skip-chown-tests-1.16.patch
+     ./skip-external-network-tests-1.16.patch
+     ./skip-nohup-tests.patch
+     ./skip-cgo-tests-1.15.patch
