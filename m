@@ -1,24 +1,19 @@
-From: "seasonedfish" <seasonedfish@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iconsur
-Date: Wed, 09 Feb 2022 17:49:09 +0000
-Message-ID: <158809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grim: 1.3.2 -> 1.4.0
+Date: Wed, 09 Feb 2022 17:50:04 +0000
+Message-ID: <158736.r877845064@nixpkgs.nixlore.dev>
+In-Reply-To: <158736@nixpkgs.nixlore.dev>
+References: <158736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158809
-X-GitHub-Login: seasonedfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158736#pullrequestreview-877845064
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-`iconsur` is a command line tool to easily generate macOS Big Sur styled adaptive icons for third-party apps.
+Approved.
 
-**Metadata**
+Applied this patch to my local nixos config, taking screenshots still works as expected.
 
-* homepage URL: https://github.com/rikumi/iconsur
-* source URL: https://github.com/rikumi/iconsur
-* license: MIT
-* platforms: darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158809
+Reviewed-by: chvp <chvp@users.noreply.github.com>
