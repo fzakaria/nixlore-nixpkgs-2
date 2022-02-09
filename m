@@ -1,27 +1,17 @@
-From: "Gcenx" <Gcenx@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
-Date: Wed, 09 Feb 2022 23:24:19 +0000
-Message-ID: <158534.rc803174126@nixpkgs.nixlore.dev>
-In-Reply-To: <158534.rc803140025@nixpkgs.nixlore.dev>
-References: <158534@nixpkgs.nixlore.dev> <158534.rc803140025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-02-03
+Date: Wed, 09 Feb 2022 23:32:20 +0000
+Message-ID: <158080.c1034311744@nixpkgs.nixlore.dev>
+In-Reply-To: <158080@nixpkgs.nixlore.dev>
+References: <158080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#discussion_r803174126
-X-GitHub-Login: Gcenx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080#issuecomment-1034311744
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/MoltenVK/default.nix b/pkgs/os-specific/darwin/MoltenVK/default.nix
-> @@ -0,0 +1,205 @@
-> [...]
-> +    # Specify the libraries to link directly since XCFrameworks are not being used.
-> +    ./createDylib.patch
-> +    # Move `mvkGitRevDerived.h` to a stable location
-> +    ./gitRevHeaderStability.patch
-> +    # Fix the Xcode projects to play nicely with `xcbuild`.
-> +    ./MoltenVKShaderConverter.xcodeproj.patch
-> +    ./MoltenVK.xcodeproj.patch
-> +  ] ++ lib.optionals supportDxvk [
+> I'm not sure if this is warranted, but I'd really like #157631 to get in master ASAP. A lot of people's sound is broken atm. Is there some way I could speed that up (just merge it directly into master as well?)
 
-@reckenrode while I’m not familiar with nixpkg if you get stuck with wine reach out.
+I think we could cherry-pick it to staging-next. We seem to have a lot of non-big-parallel capacity for x86_64-linux
