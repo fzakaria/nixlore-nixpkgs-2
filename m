@@ -1,51 +1,42 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KWinFT: a kwin fork focused on performance, maintance, wayland/wlroots
-Date: Wed, 09 Feb 2022 22:25:22 +0000
-Message-ID: <158827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.23.1 -> 1.24.1
+Date: Wed, 09 Feb 2022 22:28:09 +0000
+Message-ID: <158828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158827
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158828
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+https://github.com/containers/buildah/releases/tag/v1.24.0
+https://github.com/containers/buildah/releases/tag/v1.24.1
 
->KWinFT (KWin Fast Track) is a robust, fast and versatile yet
-easy to use composited window manager for the
-[Wayland](https://wayland.freedesktop.org/) and
-[X11](https://en.wikipedia.org/wiki/X_Window_System)
-windowing systems on Linux.
+###### Motivation for this change
 
->KWinFT is intended to be used as part of a
-[KDE Plasma Desktop](https://kde.org/plasma-desktop/).
-The [KWin](https://en.wikipedia.org/wiki/KWin)FT project is a reboot of KDE's
-KWin.
-KWinFT differentates itself from KWin in some important aspects:
+###### Things done
 
->KWinFT values stability and robustness.
->This is achieved through upholding strict development standards
-and deploying modern development methods to prevent regressions and code smell.
-KWinFT values collaboration with competitors and and upstream partners.
->We want to overcome antiquated notions on community divisions
-and work together on the best possible Linux graphics platform.
-KWinFT values the knowledge of experts but also the curiosity of beginners.
-Well defined and transparent decision processes enable expert knowledge to proliferate
-and new contributors to easily find help on their first steps.
-
->In the last year our development focus for KWinFT was on the integration with the [wlroots library](https://gitlab.freedesktop.org/wlroots). In a single sentence our goal with this is to share underlying architecture, patterns and ideas across the Wayland ecosystem, instead of reimplementing things again and again for each and every big project while leaving smaller ones behind.
-
-
-
-**Metadata**
-
-recent release blog post with lots of info: https://subdiff.org/blog/2022/more-wlroots-with-kwinft-524/
-
-* homepage URL: https://gitlab.com/kwinft/kwinft
-* source URL: https://gitlab.com/kwinft/kwinft
-* license: gpl2
-* platforms: linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/158827
+GitHub: https://github.com/NixOS/nixpkgs/pull/158828
+base-commit: c4384583ea0cfdc5ca64f58b9597dc2e3495f928
