@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gd: enable AVIF support
-Date: Wed, 09 Feb 2022 13:29:25 +0000
-Message-ID: <158698.merged.1644413365@nixpkgs.nixlore.dev>
-In-Reply-To: <158698@nixpkgs.nixlore.dev>
-References: <158698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: add dependency on required-file source to avoid unchanged manual interactions needed
+Date: Wed, 09 Feb 2022 13:33:17 +0000
+Message-ID: <158631.c1033766216@nixpkgs.nixlore.dev>
+In-Reply-To: <158631@nixpkgs.nixlore.dev>
+References: <158631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158631#issuecomment-1033766216
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e986a2e0c2162941e12c9a32485a67f651a6c0d2.
+> Good work @SebTM , that has always been annoying for me when I ran DL :)
+
+Thanks, but I still have to mention/give kudos to @Ma27 who brought me on path ;)
