@@ -1,39 +1,41 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/44] cups: 2.4.0 -> 2.4.1
-Date: Wed, 09 Feb 2022 00:31:36 +0000
-Message-ID: <158734.patch.f48c4bb72d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/44] libtiff: add patch for CVE-2022-22844
+Date: Wed, 09 Feb 2022 00:31:37 +0000
+Message-ID: <158734.patch.0f049646e658@nixpkgs.nixlore.dev>
 In-Reply-To: <158734@nixpkgs.nixlore.dev>
 References: <158734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/f48c4bb72d1d2e4e045b0583e6e9e92a7eea1a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/0f049646e6584cc8580a0b1e13390e0d06a86639
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/cups/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libtiff/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index 2d0129e21c5c..af43c55072c3 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -26,14 +26,14 @@ stdenv.mkDerivation rec {
-   pname = "cups";
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index 5f34a80d253a..a724d5f7fec3 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchurl
++, fetchpatch
  
-   # After 2.2.6, CUPS requires headers only available in macOS 10.12+
--  version = if stdenv.isDarwin then "2.2.6" else "2.4.0";
-+  version = if stdenv.isDarwin then "2.2.6" else "2.4.1";
+ , autoreconfHook
+ , pkg-config
+@@ -27,6 +28,11 @@ stdenv.mkDerivation rec {
+     # libc++abi 11 has an `#include <version>`, this picks up files name
+     # `version` in the project's include paths
+     ./rename-version.patch
++    (fetchpatch {
++      name = "CVE-2022-22844.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/03047a26952a82daaa0792957ce211e0aa51bc64.patch";
++      sha256 = "0cfih55f5qpc84mvlwsffik80bgz6drkflkhrdyqq8m84jw3mbwb";
++    })
+   ];
  
-   src = fetchurl (if stdenv.isDarwin then {
-     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
-     sha256 = "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20";
-   } else {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "1pm6lf08z8vgs62g5b5rjw32qy3vr0q3sgidpg2lfs6a530wxgls";
-+    sha256 = "sha256-xzOfdfjU8t7FDGczQaRfwGtohbttQ2bWv1mk5sEK4Xg=";
-   });
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+   postPatch = ''
