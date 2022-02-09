@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.discovery30303: init at 0.2.1
-Date: Tue, 08 Feb 2022 23:32:48 +0000
-Message-ID: <157966.c1033167997@nixpkgs.nixlore.dev>
-In-Reply-To: <157966@nixpkgs.nixlore.dev>
-References: <157966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
+Date: Wed, 09 Feb 2022 00:08:13 +0000
+Message-ID: <158034.c1033187131@nixpkgs.nixlore.dev>
+In-Reply-To: <158034@nixpkgs.nixlore.dev>
+References: <158034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157966#issuecomment-1033167997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#issuecomment-1033187131
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Put back the default, adjusted the indentation on the `let` block, fixed the `literalExpression` spacing, and moved `toString` to the correct location.
 
-  5 packages built:
-
-- home-assistant-component-tests.steamist
-- python310Packages.aiosteamist
-- python310Packages.discovery30303
-- python39Packages.aiosteamist
-- python39Packages.discovery30303
+EDIT: And fixed a trailing whitespace issue.  *thud*
