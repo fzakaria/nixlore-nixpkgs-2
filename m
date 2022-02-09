@@ -1,15 +1,18 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "Gcenx" <Gcenx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing Nuitka from master can't find fuse library "(libfuse.so.x from fuse2, *not* fuse3)"
-Date: Wed, 09 Feb 2022 19:59:24 +0000
-Message-ID: <158154.c1034141317@nixpkgs.nixlore.dev>
-In-Reply-To: <158154@nixpkgs.nixlore.dev>
-References: <158154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Wed, 09 Feb 2022 20:19:24 +0000
+Message-ID: <158534.c1034156725@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158154#issuecomment-1034141317
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1034156725
+X-GitHub-Login: Gcenx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I also don't know what to patch it with, as it keeps giving me the same error with every `libfuse` I give it.
+I’d recommend not applying the hacks for DXVK by default as this does cause issues for other applications/games that try to call the faked Vulkan extensions.
+
+edit:\
+Seems the DXVK patch is applied conditionally, guess my message can be ignored.
