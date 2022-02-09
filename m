@@ -1,31 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "broccoli-is-healthy" <broccoli-is-healthy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
-Date: Wed, 09 Feb 2022 14:05:17 +0000
-Message-ID: <157329.rc802695279@nixpkgs.nixlore.dev>
-In-Reply-To: <157329.rc800858255@nixpkgs.nixlore.dev>
-References: <157329@nixpkgs.nixlore.dev> <157329.rc800858255@nixpkgs.nixlore.dev>
+Subject: Re: i18n.extraLocaleSettings does not behave as expected
+Date: Wed, 09 Feb 2022 16:26:43 +0000
+Message-ID: <157411.c1033947871@nixpkgs.nixlore.dev>
+In-Reply-To: <157411@nixpkgs.nixlore.dev>
+References: <157411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#discussion_r802695279
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157411#issuecomment-1033947871
+X-GitHub-Login: broccoli-is-healthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/activation-script.section.md b/nixos/doc/manual/development/activation-script.section.md
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +There are some snippets NixOS enables by default because disabling them would
-> +most likely break you system. This section lists a few of them and what they
-> +do:
-> +
-> +- `binsh` creates `/bin/sh` which points to the runtime shell
-> +- `etc` sets up the contents of `/etc`, this includes systemd units and
-> +  excludes `/etc/passwd`, `/etc/group`, and `/etc/shadow` (which are managed by
+So I finally had sometime to test few things, and I think that I know what the problem is, at least for me: it's conflict between systemd and GNOME (which is also mentioned on [ArchWiki](https://wiki.archlinux.org/title/Locale#My_system_is_still_using_wrong_language)).
 
-I think it's necessary to mention these because these are files where I think it's overly likely they get inspected by a interested user.
+The variables that are set to "wrong" values (for me) are: `LC_NUMERIC`, `LC_TIME`, `LC_MONETARY`, `LC_PAPER` and `LC_MEASUREMENT` which are all set to `en_GB.UTF-8`, which aligns with the GNOME format settings.
 
-`/etc/hostname` is managed by the `etc` snippet.
-
-**Edit**: I made it clear that the snippet only sets the kernel's hostname
+I feel like there should be at least a note about this in the `i18n.extraLocaleSettings` description to avoid confusion.
