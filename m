@@ -1,41 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/44] python3Packages.pillow: 9.0.0 -> 9.0.1
-Date: Wed, 09 Feb 2022 00:32:04 +0000
-Message-ID: <158734.patch.ec1715bc12e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/44] rust-analyzer: 2022-01-31 -> 2022-02-07
+Date: Wed, 09 Feb 2022 00:32:05 +0000
+Message-ID: <158734.patch.2320608b2773@nixpkgs.nixlore.dev>
 In-Reply-To: <158734@nixpkgs.nixlore.dev>
 References: <158734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/ec1715bc12e9d292dfe0ae06f4611db396d61de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/2320608b2773526b2ab06c0eb2a94424bf9838f5
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-pillow/Pillow/releases/tag/9.0.1
-
-Fixes: CVE-2022-22817, CVE-2022-24303
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 57b085a54051..4ecb138615c5 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+index 53e74bf16394..0a8ec0cb59e2 100644
+--- a/pkgs/development/tools/rust/rust-analyzer/default.nix
++++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
+@@ -11,14 +11,14 @@
  
- import ./generic.nix (rec {
-   pname = "Pillow";
--  version = "9.0.0";
-+  version = "9.0.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2022-01-31";
+-  cargoSha256 = "sha256-BWCLzyCcLWwmh7Os7NjN2o89KD+VB0EHyZfTyYoYM08=";
++  version = "2022-02-07";
++  cargoSha256 = "sha256-bVtPcxTfk2VDR+Ssd1+N6y6qUaoUhwOYY6MNJpGPumk=";
  
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0gjry0yqryd2678sm47jhdnbghzxn5wk8pgyaqwr4qi7x5ijjvpf";
-+    sha256 = "bIvII4p9/a96dfXsWmY/QXP4w2flo5+H5yBJXh7tdfo=";
+   src = fetchFromGitHub {
+     owner = "rust-analyzer";
+     repo = "rust-analyzer";
+     rev = version;
+-    sha256 = "sha256-6+d/x7ZIyvkPLdn7ziXuPyKfxt/7z5PCWs7B960DFqk=";
++    sha256 = "sha256-MtyPwa9qvQN7Y3rCVa5VwlQzsgkdMNvbg4LX7SNHCFU=";
    };
  
-   meta = with lib; {
+   patches = [
