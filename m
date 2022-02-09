@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-cpufreq-plugin: 1.2.5 -> 1.2.6
-Date: Wed, 09 Feb 2022 11:47:19 +0000
-Message-ID: <157732.c1033674679@nixpkgs.nixlore.dev>
-In-Reply-To: <157732@nixpkgs.nixlore.dev>
-References: <157732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi: add libpulseaudio as optional dependency
+Date: Wed, 09 Feb 2022 11:54:05 +0000
+Message-ID: <157940.rc802582893@nixpkgs.nixlore.dev>
+In-Reply-To: <157940.patch.99a3b2b5cf83@nixpkgs.nixlore.dev>
+References: <157940@nixpkgs.nixlore.dev> <157940.patch.99a3b2b5cf83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157732#issuecomment-1033674679
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157940#discussion_r802582893
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+> @@ -12,6 +12,7 @@
+>  , proprietaryCodecs ? false, vivaldi-ffmpeg-codecs ? null
+>  , enableWidevine ? false, vivaldi-widevine ? null
+>  , commandLineArgs ? ""
+> +, pulseSupport ? false, libpulseaudio ? null
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/718
+Why did you not bind pulseSupport to `config.pulseaudio or stdenv.linux` as is done in chromium?
+
+EDIT:
+I see, that you seem to have just looked at `chromium/common.nix`. If you look at `chromium/default.nix`, you'll notice that it is enabled by default, which should be the case for vivaldi also.
