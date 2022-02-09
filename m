@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] collectd: disable xen plugin after xen was marked as insecure.
-Date: Wed, 09 Feb 2022 19:18:49 +0000
-Message-ID: <157292.c1034108938@nixpkgs.nixlore.dev>
-In-Reply-To: <157292@nixpkgs.nixlore.dev>
-References: <157292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/systemd: Implement reload triggers
+Date: Wed, 09 Feb 2022 20:42:33 +0000
+Message-ID: <157329.r878029932@nixpkgs.nixlore.dev>
+In-Reply-To: <157329@nixpkgs.nixlore.dev>
+References: <157329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157292#issuecomment-1034108938
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157329#pullrequestreview-878029932
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR now backports #158353 and is ready.
+Approved.
+
+lots of lists
+
+Reviewed-by: cheriimoya <cheriimoya@users.noreply.github.com>
