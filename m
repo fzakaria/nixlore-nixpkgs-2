@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ufoLib2: 0.13.0 -> 0.13.1
-Date: Wed, 09 Feb 2022 14:09:37 +0000
-Message-ID: <158766.r877514252@nixpkgs.nixlore.dev>
-In-Reply-To: <158766@nixpkgs.nixlore.dev>
-References: <158766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pip-tools: 6.5.0 -> 6.5.1
+Date: Wed, 09 Feb 2022 14:09:50 +0000
+Message-ID: <158760.r877514556@nixpkgs.nixlore.dev>
+In-Reply-To: <158760@nixpkgs.nixlore.dev>
+References: <158760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158766#pullrequestreview-877514252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158760#pullrequestreview-877514556
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,9 @@ Approved.
 
 LGTM
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/158766
+Result of nixpkgs-review pr 158760 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-1 package failed to build:
-python310Packages.statmake
-
-3 packages built:
-python310Packages.ufoLib2 python39Packages.statmake python39Packages.ufoLib2
-```
+- python310Packages.pip-tools
+- python39Packages.pip-tools
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
