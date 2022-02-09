@@ -1,41 +1,65 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nuget2nix: init at unstable-2022-02-08
-Date: Wed, 09 Feb 2022 02:22:25 +0000
-Message-ID: <158739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nuget2nix: init at unstable-2022-02-08
+Date: Wed, 09 Feb 2022 02:22:26 +0000
+Message-ID: <158739.patch.df9232b6f2d9@nixpkgs.nixlore.dev>
+In-Reply-To: <158739@nixpkgs.nixlore.dev>
+References: <158739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158739/commits/df9232b6f2d92cfe6c4d971035c682530c64ebd4
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[`nuget2nix`](https://github.com/winterqt/nuget2nix) allows the usage of non `nuget.org` repos.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158739
-base-commit: 7ca33e5fcf6560c390bf597ab1bd3c15cacc13be
+ pkgs/build-support/nuget2nix/default.nix | 25 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  3 +++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/build-support/nuget2nix/default.nix
+
+diff --git a/pkgs/build-support/nuget2nix/default.nix b/pkgs/build-support/nuget2nix/default.nix
+new file mode 100644
+index 000000000000..6bc87949b7d8
+--- /dev/null
++++ b/pkgs/build-support/nuget2nix/default.nix
+@@ -0,0 +1,25 @@
++{ lib, stdenv, rustPlatform, fetchFromGitHub, Security }:
++
++rustPlatform.buildRustPackage {
++  pname = "nuget2nix";
++  version = "unstable-2022-02-08";
++
++  src = fetchFromGitHub {
++    owner = "winterqt";
++    repo = "nuget2nix";
++    rev = "d9a28389d93e153047e517738671c9efe35dbd24";
++    sha256 = "0czw20nwjbw719zvznlyls01qzshlcljfg8qfxwxf1w0rpwnbmj8";
++  };
++
++  cargoSha256 = "0jd2m372xwl1hdvqgjjhwp52i04gfs0ga7bip538flr4m5b09504";
++
++  buildInputs = lib.optional stdenv.isDarwin Security;
++
++  meta = with lib; {
++    description = "Generates a Nix expression for `buildDotnetModule`";
++    homepage = "https://github.com/winterqt/nuget2nix";
++    license = licenses.mit;
++    maintainers = with maintainers; [ winter ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 637462d344f8..61d52b5a4a57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -659,6 +659,9 @@ with pkgs;
+   buildDotnetPackage = callPackage ../build-support/build-dotnet-package { };
+   buildDotnetModule = callPackage ../build-support/build-dotnet-module { };
+   nuget-to-nix = callPackage ../build-support/nuget-to-nix { };
++  nuget2nix = callPackage ../build-support/nuget2nix {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   fetchgx = callPackage ../build-support/fetchgx { };
+ 
