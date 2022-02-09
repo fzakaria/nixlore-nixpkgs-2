@@ -1,19 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leetcode-cli: init at 0.3.10
-Date: Wed, 09 Feb 2022 22:40:22 +0000
-Message-ID: <158733.r878137680@nixpkgs.nixlore.dev>
-In-Reply-To: <158733@nixpkgs.nixlore.dev>
-References: <158733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
+Date: Wed, 09 Feb 2022 22:42:19 +0000
+Message-ID: <158716.c1034272860@nixpkgs.nixlore.dev>
+In-Reply-To: <158716@nixpkgs.nixlore.dev>
+References: <158716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158733#pullrequestreview-878137680
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1034272860
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks! I verified that the CLI seemed to do things (but I don't use leetcode, so I couldn't go much further than "does `leetcode -h` do stuff").
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+It'd be great if anyone has any lead on which commit (if any) on master fixes the issue, I'd more than happy to backport the fix, if it's fixed
