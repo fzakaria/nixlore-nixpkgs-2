@@ -1,15 +1,17 @@
-From: "luhuaei" <luhuaei@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: 1.18 -> 1.19
-Date: Wed, 09 Feb 2022 13:05:44 +0000
-Message-ID: <158464.c1033740619@nixpkgs.nixlore.dev>
-In-Reply-To: <158464@nixpkgs.nixlore.dev>
-References: <158464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Wed, 09 Feb 2022 13:31:10 +0000
+Message-ID: <158534.c1033764317@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158464#issuecomment-1033740619
-X-GitHub-Login: luhuaei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1033764317
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I delete the `mupdf_1_18`, just bump to `mupdf_1_19`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/719
