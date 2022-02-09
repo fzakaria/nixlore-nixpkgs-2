@@ -1,40 +1,20 @@
-From: "Ivan Petkov" <ivanppetkov@gmail.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/44] rust-analyzer: 2022-01-31 -> 2022-02-07
-Date: Wed, 09 Feb 2022 00:32:05 +0000
-Message-ID: <158734.patch.2320608b2773@nixpkgs.nixlore.dev>
-In-Reply-To: <158734@nixpkgs.nixlore.dev>
-References: <158734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
+Date: Wed, 09 Feb 2022 00:37:47 +0000
+Message-ID: <158716.c1033204623@nixpkgs.nixlore.dev>
+In-Reply-To: <158716@nixpkgs.nixlore.dev>
+References: <158716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/2320608b2773526b2ab06c0eb2a94424bf9838f5
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1033204623
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Did you build and test yourself, or do you think that based on the comments on the issue? Because the devs there don't seem to use NixOS, and I think this may be a downstream issue with NixOS, so just upgrading to git wouldn't solve it. But if you have tested, then maybe it's effectively the case, and I'd proceed to bisect to try to backport the fix.
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index 53e74bf16394..0a8ec0cb59e2 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -11,14 +11,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2022-01-31";
--  cargoSha256 = "sha256-BWCLzyCcLWwmh7Os7NjN2o89KD+VB0EHyZfTyYoYM08=";
-+  version = "2022-02-07";
-+  cargoSha256 = "sha256-bVtPcxTfk2VDR+Ssd1+N6y6qUaoUhwOYY6MNJpGPumk=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-analyzer";
-     repo = "rust-analyzer";
-     rev = version;
--    sha256 = "sha256-6+d/x7ZIyvkPLdn7ziXuPyKfxt/7z5PCWs7B960DFqk=";
-+    sha256 = "sha256-MtyPwa9qvQN7Y3rCVa5VwlQzsgkdMNvbg4LX7SNHCFU=";
-   };
- 
-   patches = [
+I did build and test myself, but on Gentoo, not on NixOS ....
+Sorry, I am still new to NixOS and don't know how to test plasma git yet.
+
+But the same happens on Gentoo (meaning the bug, so i don't think its a NixOS thing if its reproducible on other distributions)
