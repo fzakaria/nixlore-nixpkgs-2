@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
-Date: Wed, 09 Feb 2022 13:31:10 +0000
-Message-ID: <158534.c1033764317@nixpkgs.nixlore.dev>
-In-Reply-To: <158534@nixpkgs.nixlore.dev>
-References: <158534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: fix packages.json.br for tarball
+Date: Wed, 09 Feb 2022 13:46:15 +0000
+Message-ID: <158548.c1033777938@nixpkgs.nixlore.dev>
+In-Reply-To: <158548@nixpkgs.nixlore.dev>
+References: <158548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1033764317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158548#issuecomment-1033777938
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> * [ ]  [These lines](https://repology.org/log/10555479) look fishy to me:
+>       > ERROR: dropping, no position recorded in meta
+>       
+>       
+>       Their increase seems a regression against 21.11, at least.  I don't get why missing position is an error really.
+>       So, if someone has time to look into this...
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/719
+From what I can tell, most of those packages don't have the standard `meta = { homepage, licenses, maintainers, description }`
