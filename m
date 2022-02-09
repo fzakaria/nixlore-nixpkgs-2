@@ -1,15 +1,20 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chef-dk: install all binaries
-Date: Wed, 09 Feb 2022 22:42:27 +0000
-Message-ID: <158813.merged.1644446547@nixpkgs.nixlore.dev>
-In-Reply-To: <158813@nixpkgs.nixlore.dev>
-References: <158813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] chef-dk: install all binaries
+Date: Wed, 09 Feb 2022 22:47:33 +0000
+Message-ID: <158832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158813
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158832
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d19ac7965655ee8a54cfff500da347dddc6b20.
+Bot-based backport to `release-21.11`, triggered by a label in #158813.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158832
+base-commit: fe56b7e73aaa02bbfd3d532877434a68559647b6
