@@ -1,39 +1,51 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 472 -> 473
-Date: Wed, 09 Feb 2022 22:15:25 +0000
-Message-ID: <158826.patch.5f909309d224@nixpkgs.nixlore.dev>
-In-Reply-To: <158826@nixpkgs.nixlore.dev>
-References: <158826@nixpkgs.nixlore.dev>
+Subject: KWinFT: a kwin fork focused on performance, maintance, wayland/wlroots
+Date: Wed, 09 Feb 2022 22:25:22 +0000
+Message-ID: <158827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158826/commits/5f909309d2243cf9f8e22b2ad54e581d4894c84a
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158827
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 6e3908db2c01..89db615da5dc 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "472";
-+  version = "473";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     rev = "v${version}";
--    sha256 = "sha256-6BhicOKQez9gk73WHaPeN/FXcUetdklhh8jePSgvN6E=";
-+    sha256 = "sha256-eSnN9+9xJ1CeJm/jWw4jZq5OkgXC0p0KmxQ8bhnp9W4=";
-   };
- 
-   nativeBuildInputs = [
+>KWinFT (KWin Fast Track) is a robust, fast and versatile yet
+easy to use composited window manager for the
+[Wayland](https://wayland.freedesktop.org/) and
+[X11](https://en.wikipedia.org/wiki/X_Window_System)
+windowing systems on Linux.
+
+>KWinFT is intended to be used as part of a
+[KDE Plasma Desktop](https://kde.org/plasma-desktop/).
+The [KWin](https://en.wikipedia.org/wiki/KWin)FT project is a reboot of KDE's
+KWin.
+KWinFT differentates itself from KWin in some important aspects:
+
+>KWinFT values stability and robustness.
+>This is achieved through upholding strict development standards
+and deploying modern development methods to prevent regressions and code smell.
+KWinFT values collaboration with competitors and and upstream partners.
+>We want to overcome antiquated notions on community divisions
+and work together on the best possible Linux graphics platform.
+KWinFT values the knowledge of experts but also the curiosity of beginners.
+Well defined and transparent decision processes enable expert knowledge to proliferate
+and new contributors to easily find help on their first steps.
+
+>In the last year our development focus for KWinFT was on the integration with the [wlroots library](https://gitlab.freedesktop.org/wlroots). In a single sentence our goal with this is to share underlying architecture, patterns and ideas across the Wayland ecosystem, instead of reimplementing things again and again for each and every big project while leaving smaller ones behind.
+
+
+
+**Metadata**
+
+recent release blog post with lots of info: https://subdiff.org/blog/2022/more-wlroots-with-kwinft-524/
+
+* homepage URL: https://gitlab.com/kwinft/kwinft
+* source URL: https://gitlab.com/kwinft/kwinft
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158827
