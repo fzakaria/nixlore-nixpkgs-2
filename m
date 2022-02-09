@@ -1,13 +1,13 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
-Date: Wed, 09 Feb 2022 17:19:36 +0000
-Message-ID: <158034.rc802909052@nixpkgs.nixlore.dev>
+Date: Wed, 09 Feb 2022 17:26:19 +0000
+Message-ID: <158034.rc802915424@nixpkgs.nixlore.dev>
 In-Reply-To: <158034.rc802377834@nixpkgs.nixlore.dev>
 References: <158034@nixpkgs.nixlore.dev> <158034.rc802377834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#discussion_r802909052
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#discussion_r802915424
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      lib.mapAttrs
 > +        (name: value: builtins.toString (processList "wordlist-${name}" value))
 
-Fair enough!  I will make that change.  I do call out this behavior in the documentation of this version.  However, I can see how it would be pathological in the general case.  I'll just copy everything into its own place in the nix store.
+it's okay to have this behaviour if the user put a stringy path into the config (eg `[ "/etc/words" ]` or so). using path literals should always copy the referenced file into the store though, since that's what's generally expected to happen when using path literals. :)
