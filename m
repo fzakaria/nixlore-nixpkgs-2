@@ -1,42 +1,37 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "Will" <w.young@schaetz-cro.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] spidermonkey_91: 91.4.0 -> 91.6.0
-Date: Wed, 09 Feb 2022 15:18:39 +0000
-Message-ID: <158789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_91: 91.4.0 -> 91.6.0
+Date: Wed, 09 Feb 2022 15:18:40 +0000
+Message-ID: <158789.patch.f2ca859ef65a@nixpkgs.nixlore.dev>
+In-Reply-To: <158789@nixpkgs.nixlore.dev>
+References: <158789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158789/commits/f2ca859ef65a675a7116475ae56f2e6a4a6645de
 X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 3e75cee1989ac1f24c88c85436523dfb6e97d777)
-
-###### Motivation for this change
-Spidermonkey update including security fixes #158765, automatic cherry-pick failed as interim versions were not backported.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158789
-base-commit: d1f73e6ed3e7da82d3677022d79f2e251fadfe05
+ pkgs/development/interpreters/spidermonkey/91.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/91.nix b/pkgs/development/interpreters/spidermonkey/91.nix
+index a8927e79f9a4..145759065b52 100644
+--- a/pkgs/development/interpreters/spidermonkey/91.nix
++++ b/pkgs/development/interpreters/spidermonkey/91.nix
+@@ -20,11 +20,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spidermonkey";
+-  version = "91.4.0";
++  version = "91.6.0";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "09xkzk27krzyj1qx8cjjn2zpnws1cncka75828kk7ychnjfq48p7";
++    sha512 = "3dd1929f93cdd087a93fc3597f32d9005c986b59832954e01a8c2472b179c92ad611eaa73d3fc000a08b838a0b70da73ff5ba82d6009160655ba6894cf04520e";
+   };
+ 
+   outputs = [ "out" "dev" ];
