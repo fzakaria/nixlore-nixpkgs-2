@@ -1,49 +1,44 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metal-cli 0.7.1 -> 0.7.3
-Date: Wed, 09 Feb 2022 16:06:52 +0000
-Message-ID: <158795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metal-cli 0.7.1 -> 0.7.3
+Date: Wed, 09 Feb 2022 16:06:53 +0000
+Message-ID: <158795.patch.f4b0455ed77e@nixpkgs.nixlore.dev>
+In-Reply-To: <158795@nixpkgs.nixlore.dev>
+References: <158795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158795/commits/f4b0455ed77e8d2cdea8a6ed9acf0f8455730816
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/equinix/metal-cli/compare/v0.7.1...v0.7.3
-
-###### Things done
-Added ldflags to get the version in the commands output:
-```
-❯ ./result/bin/metal --version
-metal version 0.7.3
-```
-instead of (before):
-```
-❯ ./result/bin/metal --version
-metal version (devel)
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158795
-base-commit: 98bb5b77c8c6666824a4c13d23befa1e07210ef1
+ pkgs/development/tools/metal-cli/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
+index 0163b616f14b..a52a2a141c39 100644
+--- a/pkgs/development/tools/metal-cli/default.nix
++++ b/pkgs/development/tools/metal-cli/default.nix
+@@ -2,15 +2,19 @@
+ 
+ buildGoModule rec {
+   pname = "metal-cli";
+-  version = "0.7.1";
++  version = "0.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "equinix";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Ekwucff12FIjaZ8qDvonhTdz7+DRpPLMGz2yqaCy+Bc=";
++    sha256 = "sha256-PsTQuEbo1ReWwZV4D14mEGsU99j49kleiL/6Xyk+g9s=";
+   };
+ 
++  ldflags = [
++    "-X github.com/equinix/metal-cli/cmd.Version=${version}"
++  ];
++
+   vendorSha256 = "sha256-F8d5i9jvjY11Pv6w0ZXI3jr0Wix++B/w9oRTuJGpQfE=";
+ 
+   doCheck = false;
