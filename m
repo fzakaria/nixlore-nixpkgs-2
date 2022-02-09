@@ -1,58 +1,40 @@
-From: "roblabla" <unfiltered@roblab.la>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] audit: Fix python bindings
-Date: Wed, 09 Feb 2022 00:31:25 +0000
-Message-ID: <158734.patch.f67b8ea73120@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] nss: 3.74 -> 3.75
+Date: Wed, 09 Feb 2022 00:31:26 +0000
+Message-ID: <158734.patch.de76433f5407@nixpkgs.nixlore.dev>
 In-Reply-To: <158734@nixpkgs.nixlore.dev>
 References: <158734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/f67b8ea731208e14953d068ed6f506f83a049e3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734/commits/de76433f5407a7661c5534e4d98a96794e35ceac
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/audit/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index 9fd24eea6d9b..b685de0d14d0 100644
---- a/pkgs/os-specific/linux/audit/default.nix
-+++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -3,11 +3,10 @@
-   runCommand,
-   autoreconfHook,
-   autoconf, automake, libtool,
--  enablePython ? false, python ? null,
-+  enablePython ? true, python, swig,
-+  linuxHeaders ? stdenv.cc.libc.linuxHeaders
- }:
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index e92b3dec07be..d17f4c4a7835 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -27,7 +27,7 @@ let
+   #       It will rebuild itself using the version of this package (NSS) and if
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+-  version = "3.74";
++  version = "3.75";
  
--assert enablePython -> python != null;
--
+ in
  stdenv.mkDerivation rec {
-   pname = "audit";
-   version = "2.8.5"; # at the next release, remove the patches below!
-@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "0mnhdkm4galhpvfz4rv0918jwmjlwkvcvb1f5va8f3zlz48qi4l8";
++    sha256 = "10l5qn68gly2l4ifv0v6by1qc8nsmhra08nm9m7n913jh83iamzx";
+   };
  
    depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = lib.optional enablePython python;
-+  buildInputs = lib.optionals enablePython [ python swig ];
- 
-   configureFlags = [
-     # z/OS plugin is not useful on Linux,
-@@ -69,8 +68,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  prePatch = ''
-+  postPatch = ''
-     sed -i 's,#include <sys/poll.h>,#include <poll.h>\n#include <limits.h>,' audisp/audispd.c
-+    substituteInPlace bindings/swig/src/auditswig.i \
-+      --replace "/usr/include/linux/audit.h" \
-+                "${linuxHeaders}/include/linux/audit.h"
-   ''
-   # According to https://stackoverflow.com/questions/13089166
-   # --whole-archive linker flag is required to be sure that linker
