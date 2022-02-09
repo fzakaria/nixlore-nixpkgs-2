@@ -1,23 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Unbreak xine-lib, xine-ui and dvdstyler
-Date: Wed, 09 Feb 2022 21:45:01 +0000
-Message-ID: <158703.rc803114071@nixpkgs.nixlore.dev>
-In-Reply-To: <158703.rc802072189@nixpkgs.nixlore.dev>
-References: <158703@nixpkgs.nixlore.dev> <158703.rc802072189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
+Date: Wed, 09 Feb 2022 21:45:43 +0000
+Message-ID: <158669.c1034221757@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158703#discussion_r803114071
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1034221757
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xine-lib/default.nix b/pkgs/development/libraries/xine-lib/default.nix
-> @@ -33,7 +35,21 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-71GyHRDdoQRfp9cRvZFxz9rwpaKHQjO88W/98o7AcAU=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
+> > To get better caching in that case: I wonder: Do we need the remove references part if the closure size is screwed anyways?
+> 
+> Probably at least the ghc one should be removed as it would probably cause some level of incorrectness. Not sure about the data output ones (why are they even there?).
 
-Done
+I just remember that those references happened in some kind of documentation and were therefore irrelevant for code correctness.
