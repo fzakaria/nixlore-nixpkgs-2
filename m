@@ -1,19 +1,35 @@
-From: "414owen" <414owen@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgdb: 0.7.1 -> 0.8.0
-Date: Wed, 09 Feb 2022 11:25:40 +0000
-Message-ID: <155255.r877315449@nixpkgs.nixlore.dev>
-In-Reply-To: <155255@nixpkgs.nixlore.dev>
-References: <155255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xyce 7.4 (second attempt)
+Date: Wed, 09 Feb 2022 11:36:06 +0000
+Message-ID: <155108.rc802568198@nixpkgs.nixlore.dev>
+In-Reply-To: <155108.patch.10b7f30936e5@nixpkgs.nixlore.dev>
+References: <155108@nixpkgs.nixlore.dev> <155108.patch.10b7f30936e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155255#pullrequestreview-877315449
-X-GitHub-Login: 414owen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#discussion_r802568198
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/electronics/xyce/default.nix b/pkgs/applications/science/electronics/xyce/default.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +        enumitem
+> +        multirow
+> +        preprint;
+> +      })
+> +  ];
+> +
+> +  buildInputs = [
+> +    bison blas flex fftw lapack suitesparse trilinos
 
-Tested on NixOS :heavy_check_mark:
-
-Reviewed-by: 414owen <414owen@users.noreply.github.com>
+```suggestion
+    bison
+    blas
+    flex
+    fftw
+    lapack
+    suitesparse
+    trilinos
+```
