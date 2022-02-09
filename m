@@ -1,32 +1,17 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
-Date: Wed, 09 Feb 2022 18:15:38 +0000
-Message-ID: <158034.rc802959027@nixpkgs.nixlore.dev>
-In-Reply-To: <158034.patch.787219edafa4@nixpkgs.nixlore.dev>
-References: <158034@nixpkgs.nixlore.dev> <158034.patch.787219edafa4@nixpkgs.nixlore.dev>
+Date: Wed, 09 Feb 2022 18:21:23 +0000
+Message-ID: <158034.r877876550@nixpkgs.nixlore.dev>
+In-Reply-To: <158034@nixpkgs.nixlore.dev>
+References: <158034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#discussion_r802959027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#pullrequestreview-877876550
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/wordlist.nix b/nixos/modules/misc/wordlist.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +        example = literalExpression ''
-> +          {
-> +            WORDLIST = [ "''${pkgs.scowl}/share/dict/words.txt" ];
-> +            AUGMENTED_WORDLIST = [
-> +              "''${pkgs.scowl}/share/dict/words.txt"
-> +              "''${pkgs.scowl}/share/dict/words.variants.txt"
-> +              "''${pkgs.writeText "extra-words" (lib.concatStringsSep "\n" [ "desynchronization" "oobleck" ""])}"
-> +              # Final empty string to get a trailing newline, important for composing multiple lists.
+we just tested simple concatenation of wordlists for `look` (which seems the main use case in the linked issue?), and it doesn't work. :confused:  `look` requires the word list to be sorted to function, so this module has to sort its word lists as well. (and if we have to use more complicated methods of building the final wordlist we can also insert a `\n` between two files, obviating the need for a trailing `\n` on every file)
 
-```suggestion
-              (builtins.toFile "extra-words" ''
-                desynchronization
-                oobleck
-              '')
-```
+apart from that this module does look good now though.
