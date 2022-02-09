@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Abiword crashes when something is copied
-Date: Wed, 09 Feb 2022 02:42:38 +0000
-Message-ID: <158665.c1033286219@nixpkgs.nixlore.dev>
-In-Reply-To: <158665@nixpkgs.nixlore.dev>
-References: <158665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fragments: 1.5 -> 2.0.2
+Date: Wed, 09 Feb 2022 03:16:01 +0000
+Message-ID: <158706.r876880761@nixpkgs.nixlore.dev>
+In-Reply-To: <158706@nixpkgs.nixlore.dev>
+References: <158706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158665#issuecomment-1033286219
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158706#pullrequestreview-876880761
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting. Could you please post the backtrace with debug symbols?
+Approved.
 
-You can do that by adding `dontStrip = true;` to the package expression (see wiki article on [Debug symbols](https://nixos.wiki/wiki/Debug_Symbols) for more info), installing that, running it and then posting here the output of `bt` inside `coredumpctl gdb`.
+LGTM
+
+Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
