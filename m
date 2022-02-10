@@ -1,19 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: v1.22.3+k3s1 -> 1.23.3+k3s1
-Date: Thu, 10 Feb 2022 18:47:37 +0000
-Message-ID: <158089.c1035328327@nixpkgs.nixlore.dev>
-In-Reply-To: <158089@nixpkgs.nixlore.dev>
-References: <158089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Thu, 10 Feb 2022 18:48:20 +0000
+Message-ID: <158534.c1035329459@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158089#issuecomment-1035328327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1035329459
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Maybe you can add me as a maintainer for now
-> 
-> Happy to have you as a maintainer if you'd like, @Mic92! The offer's appreciated What's the proper etiquette for that? Should I tack on a commit in this PR, make a new one, or should you make the pr yourself?
+> bumping nixpkgs deps as necessary
 
-Just add my in this pull request itself.
+We definitely don't want to move nixpkgs onto unstable releases, especially now that Khronos upstream has gotten their act together with tags. I meant rather that it would be nice if moltenvk could be built against the tagged SDK versions of everything. Not sure that's a good idea if it's not the officially supported configuration, but maybe something to pursue with moltenvk upstream.
