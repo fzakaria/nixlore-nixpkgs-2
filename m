@@ -1,24 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "O8888" <O8888@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.14.0 -> 0.14.1
-Date: Thu, 10 Feb 2022 15:03:38 +0000
-Message-ID: <158977.c1035026024@nixpkgs.nixlore.dev>
-In-Reply-To: <158977@nixpkgs.nixlore.dev>
-References: <158977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodePackages: add prettierd
+Date: Thu, 10 Feb 2022 15:05:00 +0000
+Message-ID: <158973.closed.1644505500@nixpkgs.nixlore.dev>
+In-Reply-To: <158973@nixpkgs.nixlore.dev>
+References: <158973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158977#issuecomment-1035026024
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158973
+X-GitHub-Login: O8888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- inkcut
-- inkscape-extensions.inkcut
-- python310Packages.enaml
-- python310Packages.enamlx
-- python39Packages.enaml
-- python39Packages.enamlx
+Closed without merging.
