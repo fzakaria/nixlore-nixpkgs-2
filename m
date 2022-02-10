@@ -1,19 +1,25 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.py-synologydsm-api: 1.0.5 -> 1.0.6
-Date: Thu, 10 Feb 2022 12:30:18 +0000
-Message-ID: <158951.r878768790@nixpkgs.nixlore.dev>
-In-Reply-To: <158951@nixpkgs.nixlore.dev>
-References: <158951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.limiter: 0.2.0 -> 0.3.0
+Date: Thu, 10 Feb 2022 12:31:03 +0000
+Message-ID: <158955.c1034867221@nixpkgs.nixlore.dev>
+In-Reply-To: <158955@nixpkgs.nixlore.dev>
+References: <158955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158951#pullrequestreview-878768790
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158955#issuecomment-1034867221
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 158955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package failed to build:
 
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+- python310Packages.spyse-python
+
+  3 packages built:
+
+- python310Packages.limiter
+- python310Packages.strenum
+- python39Packages.strenum
