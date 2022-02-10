@@ -1,17 +1,33 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuget2nix: init at unstable-2022-02-08
-Date: Thu, 10 Feb 2022 00:34:22 +0000
-Message-ID: <158739.c1034356831@nixpkgs.nixlore.dev>
-In-Reply-To: <158739@nixpkgs.nixlore.dev>
-References: <158739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jless: init at 0.7.1
+Date: Thu, 10 Feb 2022 00:35:15 +0000
+Message-ID: <158834.rc803205537@nixpkgs.nixlore.dev>
+In-Reply-To: <158834.patch.e646b64ebbfd@nixpkgs.nixlore.dev>
+References: <158834@nixpkgs.nixlore.dev> <158834.patch.e646b64ebbfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158739#issuecomment-1034356831
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158834#discussion_r803205537
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This also avoids drawin in rust always into nuget and c# projects.
+> diff --git a/pkgs/development/tools/jless/default.nix b/pkgs/development/tools/jless/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  cargoSha256 = "sha256-PbX61RVbrI2kTuyXK+LhQdJDvNo3KjIQH5eBbL6iUBM=";
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A command-line pager for JSON data.";
 
-This is only when building the passthru.fetch-deps script, which isn't built when building the package as far as I know? (I may be wrong though, please correct me if so.)
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
+
+`meta.description` shouldn't end with a period.
+
+```suggestion
+    description = "A command-line pager for JSON data";
+```
