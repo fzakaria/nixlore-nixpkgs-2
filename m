@@ -1,17 +1,19 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
-Date: Thu, 10 Feb 2022 18:48:20 +0000
-Message-ID: <158534.c1035329459@nixpkgs.nixlore.dev>
-In-Reply-To: <158534@nixpkgs.nixlore.dev>
-References: <158534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-interfaces: use altered interface name for setting use_tempaddr
+Date: Thu, 10 Feb 2022 19:10:30 +0000
+Message-ID: <158176.r879323993@nixpkgs.nixlore.dev>
+In-Reply-To: <158176@nixpkgs.nixlore.dev>
+References: <158176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1035329459
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158176#pullrequestreview-879323993
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> bumping nixpkgs deps as necessary
+Approved.
 
-We definitely don't want to move nixpkgs onto unstable releases, especially now that Khronos upstream has gotten their act together with tags. I meant rather that it would be nice if moltenvk could be built against the tagged SDK versions of everything. Not sure that's a good idea if it's not the officially supported configuration, but maybe something to pursue with moltenvk upstream.
+Works as intended on my system, the warning doesn't show up anymore
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
