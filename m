@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexjp" <alexjp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt-offline: unstable-2021-07-25 -> unstable-2022-02-06
-Date: Thu, 10 Feb 2022 00:28:32 +0000
-Message-ID: <158846.patch.c86c5cf76530@nixpkgs.nixlore.dev>
-In-Reply-To: <158846@nixpkgs.nixlore.dev>
-References: <158846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
+Date: Thu, 10 Feb 2022 00:30:04 +0000
+Message-ID: <158716.c1034353839@nixpkgs.nixlore.dev>
+In-Reply-To: <158716@nixpkgs.nixlore.dev>
+References: <158716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158846/commits/c86c5cf76530466b8198f4a8663954f31f5278f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1034353839
+X-GitHub-Login: alexjp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/apt-offline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It'd be great if anyone has any lead on which commit (if any) on master fixes the issue, I'd more than happy to backport the fix, if it's fixed
 
-diff --git a/pkgs/tools/misc/apt-offline/default.nix b/pkgs/tools/misc/apt-offline/default.nix
-index d59134a033b7..730786f6b203 100644
---- a/pkgs/tools/misc/apt-offline/default.nix
-+++ b/pkgs/tools/misc/apt-offline/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "apt-offline";
--  version = "unstable-2021-07-25";
-+  version = "unstable-2022-02-06";
- 
-   src = fetchFromGitHub {
-     owner = "rickysarraf";
-     repo = pname;
--    rev = "7cfa5fc2736be2c832d0ddfa9255175a1f33158d";
--    sha256 = "xX2wcvqoPdgqBAWvQmSd//YWMC4pPmrq0vQjhDUKwEA=";
-+    rev = "2b9929773ff2b6e53d30c50c31fb3a1605631f5f";
-+    sha256 = "mf2NM39ql6KR/YTWPYNyVe+bvWmUFYfxt5BGmU5WFpQ=";
-   };
- 
-   postPatch = ''
+Sorry, wish I could help more, but only thing I can say is that its definitly on kf5 frameworks (not on plasma kwin or plasma at all).
+
+Test case: 
+* all stable releases of kf5 5.90 and plasma 5.24 -> bug happens (also happens with add widgets panel)
+* kf5 git version and plasma 5.24 stable release -> bug is fixed (windows don't move)
+
+
+Anyway ... kf5 5.91 is released in 2 days :)
