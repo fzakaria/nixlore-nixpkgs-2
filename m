@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.theme-tomorrowkit: init at 0.1.4
-Date: Thu, 10 Feb 2022 22:02:01 +0000
-Message-ID: <159053.r879575104@nixpkgs.nixlore.dev>
-In-Reply-To: <159053@nixpkgs.nixlore.dev>
-References: <159053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pontos: 22.2.1 -> 22.2.2
+Date: Thu, 10 Feb 2022 22:02:26 +0000
+Message-ID: <159055.r879576872@nixpkgs.nixlore.dev>
+In-Reply-To: <159055@nixpkgs.nixlore.dev>
+References: <159055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159053#pullrequestreview-879575104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159055#pullrequestreview-879576872
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159053 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 159055 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- vscode-extensions.ms-vscode.theme-tomorrowkit
+- python310Packages.pontos
+- python39Packages.pontos
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
