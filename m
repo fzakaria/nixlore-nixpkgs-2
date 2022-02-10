@@ -1,27 +1,23 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] hadoop: add aarch64 support
-Date: Thu, 10 Feb 2022 05:12:50 +0000
-Message-ID: <158613.rc803306966@nixpkgs.nixlore.dev>
-In-Reply-To: <158613.rc803280639@nixpkgs.nixlore.dev>
-References: <158613@nixpkgs.nixlore.dev> <158613.rc803280639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] chef-dk: install all binaries
+Date: Thu, 10 Feb 2022 05:13:20 +0000
+Message-ID: <158832.r878335810@nixpkgs.nixlore.dev>
+In-Reply-To: <158832@nixpkgs.nixlore.dev>
+References: <158832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613#discussion_r803306966
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158832#pullrequestreview-878335810
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-> @@ -1,23 +1,39 @@
-> [...]
-> +, zlib
-> +, zstd
->  , openssl
->  }:
->  
->  with lib;
->  
->  let
+Approved.
 
-What would that assert look like? Do you have any pointers/references to things I could look at?
+LGTM
+
+Result of nixpkgs-review pr 158832 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- chefdk
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
