@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.26.2 -> 0.26.3
-Date: Thu, 10 Feb 2022 19:43:18 +0000
-Message-ID: <158995.r879357605@nixpkgs.nixlore.dev>
-In-Reply-To: <158995@nixpkgs.nixlore.dev>
-References: <158995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-msrv: 0.13.0 -> 0.14.2
+Date: Thu, 10 Feb 2022 19:44:41 +0000
+Message-ID: <158860.r879359004@nixpkgs.nixlore.dev>
+In-Reply-To: <158860@nixpkgs.nixlore.dev>
+References: <158860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158995#pullrequestreview-879357605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158860#pullrequestreview-879359004
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158995 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 158860 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- fluxcd
+- cargo-msrv
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
