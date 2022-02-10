@@ -1,12 +1,12 @@
 From: "ercao" <vip@ercao.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nodePackages: add perttierd
-Date: Thu, 10 Feb 2022 14:29:14 +0000
-Message-ID: <158973.patch.e3f1b3c5d14a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nodePackages: add prettierd
+Date: Thu, 10 Feb 2022 14:29:15 +0000
+Message-ID: <158973.patch.b9768eb7427c@nixpkgs.nixlore.dev>
 In-Reply-To: <158973@nixpkgs.nixlore.dev>
 References: <158973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158973/commits/e3f1b3c5d14aa99ef453eabb5f8c72186e650658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158973/commits/b9768eb7427c894541c65dab102558028ea5683e
 X-GitHub-Login: O8888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Signed-off-by: ercao <vip@ercao.cn>
 ---
  pkgs/development/node-packages/default.nix    |  92 ++-
  .../node-packages/node-packages.json          | 751 +++++++++---------
- pkgs/top-level/all-packages.nix               |   7 +
- 3 files changed, 440 insertions(+), 410 deletions(-)
+ pkgs/top-level/all-packages.nix               |   4 +
+ 3 files changed, 437 insertions(+), 410 deletions(-)
 
 diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
 index 80891e4293be..c8254e5fa5cd 100644
@@ -928,20 +928,17 @@ index e4b9e6f402aa..e70f520456a9 100644
 +  "zx"
  ]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f466073b098..67e971355365 100644
+index 7f466073b098..093894953109 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16,6 +16,13 @@ with pkgs;
-   # it uses GCC compiled with multilib support; on i686-linux, it's
+@@ -17,6 +17,10 @@ with pkgs;
    # just the plain stdenv.
    stdenv_32bit = lowPrio (if stdenv.hostPlatform.is32bit then stdenv else multiStdenv);
-+  
-+  
-+   inherit(nodePackages) prettierd ;
-+   inherit(nodePackages) nest;
-+   inherit(nodePackages) tailwindcss-language-server;
-+
-+
  
++  inherit (nodePackages) prettierd;
++  inherit (nodePackages) nest;
++  inherit (nodePackages) tailwindcss-language-server;
++
    stdenvNoCC = stdenv.override (
      { cc = null; hasCC = false; }
+ 
