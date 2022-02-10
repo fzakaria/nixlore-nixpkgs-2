@@ -1,31 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.types-protobuf: 3.19.5 -> 3.19.11
-Date: Thu, 10 Feb 2022 18:39:43 +0000
-Message-ID: <158979.r879291262@nixpkgs.nixlore.dev>
-In-Reply-To: <158979@nixpkgs.nixlore.dev>
-References: <158979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-storage: disable upload tests
+Date: Thu, 10 Feb 2022 18:43:47 +0000
+Message-ID: <159001.c1035322380@nixpkgs.nixlore.dev>
+In-Reply-To: <159001@nixpkgs.nixlore.dev>
+References: <159001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158979#pullrequestreview-879291262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159001#issuecomment-1035322380
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+https://github.com/NixOS/nixpkgs/pull/159001
 
-LGTM
+2 packages marked as broken and skipped:
+python310Packages.smart_open python39Packages.smart_open
 
-Result of nixpkgs-review pr 158979 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+8 packages failed to build:
+dvc-with-remotes python310Packages.google-cloud-bigquery python310Packages.spacy python310Packages.textacy python39Packages.google-cloud-bigquery python39Packages.spacy python39Packages.spacy-transformers python39Packages.textacy
 
-- or-tools
-- python310Packages.mypy-protobuf
-- python310Packages.ortools
-- python310Packages.types-protobuf
-- python39Packages.apache-beam
-- python39Packages.mypy-protobuf
-- python39Packages.ortools
-- python39Packages.tensorflow-datasets
-- python39Packages.types-protobuf
+13 packages built:
+python310Packages.gcsfs python310Packages.gensim python310Packages.google-cloud-automl python310Packages.google-cloud-storage python310Packages.pathy python310Packages.smart-open python39Packages.gcsfs python39Packages.gensim python39Packages.google-cloud-automl python39Packages.google-cloud-storage python39Packages.pathy python39Packages.smart-open snakemake
+```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+my other fixup PRs sould be tackling the rest of this
