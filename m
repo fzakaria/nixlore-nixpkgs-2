@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrong and not configurable fontpath in `xwayland` used by `gdm`
-Date: Thu, 10 Feb 2022 07:37:15 +0000
-Message-ID: <155044.closed.1644478635@nixpkgs.nixlore.dev>
-In-Reply-To: <155044@nixpkgs.nixlore.dev>
-References: <155044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-python.python: add support for darwin platforms
+Date: Thu, 10 Feb 2022 12:50:35 +0000
+Message-ID: <154793.c1034885002@nixpkgs.nixlore.dev>
+In-Reply-To: <154793@nixpkgs.nixlore.dev>
+References: <154793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155044
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793#issuecomment-1034885002
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @jonringer.
