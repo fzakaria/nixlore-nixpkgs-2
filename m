@@ -1,36 +1,35 @@
-From: "lize.live" <git@lize.live>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/90] starsector: 0.95.1a-RC6 -> 0.96a-RC8
-Date: Thu, 10 Feb 2022 22:29:15 +0000
-Message-ID: <159064.patch.1c65a8c088cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/90] mitscheme: use texinfo6
+Date: Thu, 10 Feb 2022 22:29:16 +0000
+Message-ID: <159064.patch.44591b6e8ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/1c65a8c088cbec417d8513e2ea32ce5da43c642e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/44591b6e8ac09993b973a97d5dee1a5d7992d581
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/starsector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-index ed995e4a5e64..3951f36f83bf 100644
---- a/pkgs/games/starsector/default.nix
-+++ b/pkgs/games/starsector/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9928f0dc008..7b7a9443f108 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15740,8 +15740,10 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "starsector";
--  version = "0.95.1a-RC6";
-+  version = "0.96a-RC8";
+   mitama-cpp-result = callPackage ../development/libraries/mitama-cpp-result { };
  
-   src = fetchzip {
-     url = "https://s3.amazonaws.com/fractalsoftworks/starsector/starsector_linux-${version}.zip";
--    sha256 = "sha256-+0zGJHM+SMonx3sytCQNQA/QBgzdPMEfQvOjrCDSOs8=";
-+    sha256 = "sha256-RDXqFqiWpBG3kasofzbOl7Zp0a9LiMpJKsHcFaJtm2Y=";
-   };
+-  mitscheme = callPackage ../development/compilers/mit-scheme
+-    { texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
++  mitscheme = callPackage ../development/compilers/mit-scheme {
++    texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
++    texinfo = texinfo6;
++  };
  
-   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+   mitschemeX11 = mitscheme.override {
+     enableX11 = true;
