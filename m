@@ -1,27 +1,21 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker fails due to storage driver (ZFS with Zen Kernel)
-Date: Thu, 10 Feb 2022 13:00:31 +0000
-Message-ID: <158459.c1034894007@nixpkgs.nixlore.dev>
-In-Reply-To: <158459@nixpkgs.nixlore.dev>
-References: <158459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Thu, 10 Feb 2022 13:05:25 +0000
+Message-ID: <158411.c1034899635@nixpkgs.nixlore.dev>
+In-Reply-To: <158411@nixpkgs.nixlore.dev>
+References: <158411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158459#issuecomment-1034894007
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158411#issuecomment-1034899635
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unable to reproduce. ZFS dataset set up on `/var/lib/docker` and Docker picks it up on its own without setting storage driver manually (surprisingly).
+This issue https://github.com/NixOS/nixpkgs/issues/103997.
 
-```shell
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.0, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(root): `""`
- - channels(mark): `"nixpkgs-22.05pre336446.fe3e7ef66c3"`
- - nixpkgs: `/home/mark/.nix-defexpr/channels/nixpkgs`
- ```
+This causes 73 rebuilds per platform which is nothing to worry about and under normal circumstances this is cached in less than a day and if hydra is less busy in a few hours.
+
+This is not done to create conflicts on purpose or annoy people and I don't like that contributors are accused of this.
+
+There is no reason to revert anything here unless something regressed. Shouldn't that have been catched by an eval error? If so we should consider if it is easily fixable and add a test for it to prevent similar issues in the future.
