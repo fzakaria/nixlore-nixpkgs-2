@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Berk Ozkutuk" <ozkutuk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] anki: apply patch to replace deprecated method
-Date: Thu, 10 Feb 2022 16:59:22 +0000
-Message-ID: <158991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anki: apply patch to replace deprecated method
+Date: Thu, 10 Feb 2022 16:59:23 +0000
+Message-ID: <158991.patch.23c64c234f82@nixpkgs.nixlore.dev>
+In-Reply-To: <158991@nixpkgs.nixlore.dev>
+References: <158991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158991/commits/23c64c234f8266c108ab87115a09b0d0e72c3506
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #157571.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 38fa6d60419031bbf44760becf8be0f55da622b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158991
-base-commit: 0d1d5d7e3679fec9d07f2eb804d9f9fdb98378d3
+ pkgs/games/anki/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index d1def3740097..a25111bddfe9 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -116,6 +116,11 @@ buildPythonApplication rec {
+       url = "https://sources.debian.org/data/main/a/anki/2.1.15+dfsg-3/debian/patches/fix-mpv-args.patch";
+       sha256 = "1dimnnawk64m5bbdbjrxw5k08q95l728n94cgkrrwxwavmmywaj2";
+     })
++    (fetchpatch {
++      name = "anki-2.1.15-unescape.patch";
++      url = "https://795309.bugs.gentoo.org/attachment.cgi?id=715200";
++      sha256 = "14rz864kdaba4fd1marwkyz9n1jiqnbjy4al8bvwlhpvp0rm1qk6";
++    })
+   ];
+ 
+   # Anki does not use setup.py
