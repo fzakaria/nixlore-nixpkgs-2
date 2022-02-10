@@ -1,37 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] linux_5_15: mark as broken on i686
-Date: Thu, 10 Feb 2022 08:06:37 +0000
-Message-ID: <158919.patch.bf3d518d245e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] linuxPackages: use 5_10 kernel on i686
+Date: Thu, 10 Feb 2022 08:06:38 +0000
+Message-ID: <158919.patch.9c7900458080@nixpkgs.nixlore.dev>
 In-Reply-To: <158919@nixpkgs.nixlore.dev>
 References: <158919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919/commits/bf3d518d245efe77526db3aadcb2edcb794f27ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919/commits/9c79004580809f5cecb237f6624c122b6fcf3356
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/linux-kernels.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-index e3a8505d9889..51079c23df70 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPackages, fetchurl, perl, buildLinux, nixosTests, modDirVersionArg ? null, ... } @ args:
-+{ lib, stdenv, buildPackages, fetchurl, perl, buildLinux, nixosTests, modDirVersionArg ? null, ... } @ args:
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index ec7fb699f78a..575ef303122e 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -530,7 +530,7 @@ in {
+   });
  
- with lib;
- 
-@@ -11,6 +11,8 @@ buildLinux (args // rec {
-   # branchVersion needs to be x.y
-   extraMeta.branch = versions.majorMinor version;
- 
-+  extraMeta.broken = stdenv.isi686;
-+
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
-     sha256 = "0zx9big7n8gh6y14c05llxsqh543q0czjdrq906m8cc7r01yp5pl";
+   packageAliases = {
+-    linux_default = packages.linux_5_15;
++    linux_default = if stdenv.hostPlatform.isi686 then packages.linux_5_10 else packages.linux_5_15;
+     # Update this when adding the newest kernel major version!
+     linux_latest = packages.linux_5_16;
+     linux_mptcp = packages.linux_mptcp_95;
