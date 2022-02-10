@@ -1,35 +1,42 @@
-From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/90] mitscheme: use texinfo6
-Date: Thu, 10 Feb 2022 22:29:16 +0000
-Message-ID: <159064.patch.44591b6e8ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/90] buildLuaPackage: fix cross
+Date: Thu, 10 Feb 2022 22:29:17 +0000
+Message-ID: <159064.patch.d128d473187e@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/44591b6e8ac09993b973a97d5dee1a5d7992d581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/d128d473187e1ef3600a02ec6bf51d630bf5bf2e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+buildLuaPackage accesses lua.pkgs.luarocks, which became unspliced
+at some point.  Let's use callPackage to get it, so we can be sure
+it will be spliced.
 ---
- pkgs/top-level/all-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/lua-5/build-lua-package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9928f0dc008..7b7a9443f108 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15740,8 +15740,10 @@ with pkgs;
+diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+index eeca9b11ad05..3b49b60ca5d3 100644
+--- a/pkgs/development/interpreters/lua-5/build-lua-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+@@ -2,6 +2,7 @@
+ { lib
+ , lua
+ , wrapLua
++, luarocks
  
-   mitama-cpp-result = callPackage ../development/libraries/mitama-cpp-result { };
+ # Whether the derivation provides a lua module or not.
+ , luarocksCheckHook
+@@ -89,7 +90,7 @@ let
  
--  mitscheme = callPackage ../development/compilers/mit-scheme
--    { texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
-+  mitscheme = callPackage ../development/compilers/mit-scheme {
-+    texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
-+    texinfo = texinfo6;
-+  };
+   nativeBuildInputs = [
+     wrapLua
+-    lua.pkgs.luarocks
++    luarocks
+   ];
  
-   mitschemeX11 = mitscheme.override {
-     enableX11 = true;
+   inherit doCheck extraVariables rockspecFilename knownRockspec externalDeps nativeCheckInputs;
