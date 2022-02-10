@@ -1,31 +1,57 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vimPlugins.vim-clap: fix cargoSha256
-Date: Thu, 10 Feb 2022 00:28:10 +0000
-Message-ID: <158845.patch.0a8faa0daa98@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] difftastic: 0.12.0 -> 0.19.0
+Date: Thu, 10 Feb 2022 00:28:11 +0000
+Message-ID: <158845.patch.e2ae28344d39@nixpkgs.nixlore.dev>
 In-Reply-To: <158845@nixpkgs.nixlore.dev>
 References: <158845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158845/commits/0a8faa0daa98a96ffa9457aab9b71e9e29cb9a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158845/commits/e2ae28344d39c9fe0c3a1a0383376f626328319d
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This also removes our fiddling with the vendored tree-sitter grammars.
+It seems like difftastic is _really_ peculiar about the exact version of
+the grammar it must use, so let's just leave it to use its vendored
+ones.
 ---
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/text/difftastic/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 5c4c92a1c596..85a41d2e5147 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -815,7 +815,7 @@ self: super: {
-             libiconv
-           ];
+diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+index ee86bcd635e3..729a0900f851 100644
+--- a/pkgs/tools/text/difftastic/default.nix
++++ b/pkgs/tools/text/difftastic/default.nix
+@@ -2,27 +2,16 @@
  
--          cargoSha256 = "sha256-y4yQ8Zv9bpfOyQrBX/TAuVYHhDsXdj0rh8nHJonxgcU=";
-+          cargoSha256 = "sha256-JKi51kzCHMctUX6tT8K2Rq1slV3Ek67dCgbPjBkwPTE=";
-         };
-       in
-       ''
+ rustPlatform.buildRustPackage rec {
+   pname = "difftastic";
+-  version = "0.12.0";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wilfred";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-A6Z3g6fbYBynyN4OhRrZNO0ZghvT3XnIahdUQ8SE8tU=";
++    sha256 = "sha256-pZyQnPIdyS8XkzP9KwGKRjF21YWGgCVNeQSie9g5NcE=";
+   };
+ 
+-  cargoSha256 = "sha256-6/JwrPymtpj/CXqx3Pe43v+MJTNONArU2WEo/zgJhT4=";
+-
+-  postPatch = ''
+-    pushd vendor
+-    for grammar in */; do
+-      if [ -d "${tree-sitter.grammars}/$grammar" ]; then
+-        rm -r "$grammar"
+-        ln -s "${tree-sitter.grammars}/$grammar"
+-      fi
+-    done
+-    popd
+-  '';
++  cargoSha256 = "sha256-VXbCrhoGF6bCzQ02Y1LQkbEVrmIfDIKFWF9vx43tt94=";
+ 
+   meta = with lib; {
+     description = "A syntax-aware diff";
