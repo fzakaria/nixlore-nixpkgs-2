@@ -1,22 +1,15 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox does not take advantage of hardware acceleration even when aviable
-Date: Thu, 10 Feb 2022 17:00:32 +0000
-Message-ID: <157061.c1035168081@nixpkgs.nixlore.dev>
-In-Reply-To: <157061@nixpkgs.nixlore.dev>
-References: <157061@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_protozero:_1.7.0_=E2=86=92_1.7.1?=
+Date: Thu, 10 Feb 2022 17:41:42 +0000
+Message-ID: <157086.c1035221414@nixpkgs.nixlore.dev>
+In-Reply-To: <157086@nixpkgs.nixlore.dev>
+References: <157086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157061#issuecomment-1035168081
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157086#issuecomment-1035221414
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I'm using intel's vaapi and the only settings I had to change to get firefox video hardware acceleration were:
-```
-"media.hardware-video-decoding.enabled" = true;
-"media.hardware-video-decoding.force-enabled" = true;
-```
-
-Work on wayland, with both `firefox` and `firefox-bin`.
-Checked with `MOZ_LOG="PlatformDecoderModule:5" firefox`.
+@ofborg eval
