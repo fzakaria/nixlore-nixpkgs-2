@@ -1,34 +1,20 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lens: update to 5.3.4
-Date: Thu, 10 Feb 2022 12:33:20 +0000
-Message-ID: <158957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywizlight: 0.5.3 -> 0.5.5
+Date: Thu, 10 Feb 2022 12:40:19 +0000
+Message-ID: <158908.c1034875693@nixpkgs.nixlore.dev>
+In-Reply-To: <158908@nixpkgs.nixlore.dev>
+References: <158908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158957
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158908#issuecomment-1034875693
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 158908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  2 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name:
-
-current version: 5.2.6
-desired version: 5.3.4
-
-###### Notify maintainers
-
-maintainers: @dbirks
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158957
+- python310Packages.pywizlight
+- python39Packages.pywizlight
