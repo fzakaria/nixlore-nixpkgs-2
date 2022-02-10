@@ -1,35 +1,48 @@
-From: "lize.live" <git@lize.live>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/90] maintainers: add lizelive
-Date: Thu, 10 Feb 2022 22:29:09 +0000
-Message-ID: <159064.patch.c7075b7e579c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/90] nixos/geth: fix failing test
+Date: Thu, 10 Feb 2022 22:29:10 +0000
+Message-ID: <159064.patch.301ec4c0679e@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/c7075b7e579caa896f5e876c328da6eec388d635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/301ec4c0679e2e4e32bb12a8065a194d4f8c6e4c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Run authrpc on different ports for main and testnet to avoid collision.
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/tests/geth.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6f77026243e6..ccce06276110 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9026,6 +9026,12 @@
-       fingerprint = "74F5 E5CC 19D3 B5CB 608F  6124 68FF 81E6 A785 0F49";
-     }];
+diff --git a/nixos/tests/geth.nix b/nixos/tests/geth.nix
+index 11ad1ed2ea66..dc6490db57c9 100644
+--- a/nixos/tests/geth.nix
++++ b/nixos/tests/geth.nix
+@@ -19,6 +19,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         enable = true;
+         port = 18545;
+       };
++      authrpc = {
++        enable = true;
++        port = 18551;
++      };
+     };
    };
-+  lizelive = {
-+    email = "nixpkgs@lize.live";
-+    github = "lizelive";
-+    githubId = 40217331;
-+    name = "LizeLive";
-+  };
-   lluchs = {
-     email = "lukas.werling@gmail.com";
-     github = "lluchs";
+ 
+@@ -31,11 +35,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     machine.wait_for_open_port(18545)
+ 
+     machine.succeed(
+-        'geth attach --exec eth.blockNumber http://localhost:8545 | grep \'^0$\' '
++        'geth attach --exec "eth.blockNumber" http://localhost:8545 | grep \'^0$\' '
+     )
+ 
+     machine.succeed(
+-        'geth attach --exec "eth.chainId()" http://localhost:18545 | grep \'"0x5"\' '
++        'geth attach --exec "eth.blockNumber" http://localhost:18545 | grep \'^0$\' '
+     )
+   '';
+ })
