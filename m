@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshcentral: 0.9.59 -> 0.9.79
-Date: Thu, 10 Feb 2022 19:53:59 +0000
-Message-ID: <158933.r879369040@nixpkgs.nixlore.dev>
-In-Reply-To: <158933@nixpkgs.nixlore.dev>
-References: <158933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lambda-rie: 1.0 ->1.3
+Date: Thu, 10 Feb 2022 19:54:13 +0000
+Message-ID: <158917.c1035424926@nixpkgs.nixlore.dev>
+In-Reply-To: <158917@nixpkgs.nixlore.dev>
+References: <158917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158933#pullrequestreview-879369040
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158917#issuecomment-1035424926
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 158933 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- meshcentral
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://user-images.githubusercontent.com/59103226/153486019-219105a8-40ee-4ba8-b112-4dd0953bf78f.png
