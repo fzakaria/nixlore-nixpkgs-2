@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawlTiles: 0.27.1 -> 0.28.0
-Date: Thu, 10 Feb 2022 20:01:08 +0000
-Message-ID: <158931.r879376249@nixpkgs.nixlore.dev>
-In-Reply-To: <158931@nixpkgs.nixlore.dev>
-References: <158931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avro-c: 1.10.2 -> 1.11.0
+Date: Thu, 10 Feb 2022 20:01:51 +0000
+Message-ID: <159007.r879376974@nixpkgs.nixlore.dev>
+In-Reply-To: <159007@nixpkgs.nixlore.dev>
+References: <159007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158931#pullrequestreview-879376249
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159007#pullrequestreview-879376974
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64
 
-Result of nixpkgs-review pr 158931 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- crawl
-- crawlTiles
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
