@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygraphviz: 1.8 -> 1.9
-Date: Thu, 10 Feb 2022 05:19:42 +0000
-Message-ID: <158821.r878338553@nixpkgs.nixlore.dev>
-In-Reply-To: <158821@nixpkgs.nixlore.dev>
-References: <158821@nixpkgs.nixlore.dev>
+Subject: Re: R: fails on aarch64-darwin with BLAS compile error
+Date: Thu, 10 Feb 2022 05:21:42 +0000
+Message-ID: <158730.c1034504925@nixpkgs.nixlore.dev>
+In-Reply-To: <158730@nixpkgs.nixlore.dev>
+References: <158730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158821#pullrequestreview-878338553
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158730#issuecomment-1034504925
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@timokau, @omasanori, @collares, @jbedo, and raskin, you all are listed as maintainers, apologies if I'm not supposed to tag you.
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/158821
-
-1 package failed to build:
-snakemake
-
-18 packages built:
-dnsviz home-assistant-component-tests.roomba python310Packages.amqtt python310Packages.consonance python310Packages.dissononce python310Packages.junos-eznc python310Packages.pygraphviz python310Packages.roombapy python310Packages.transitions python310Packages.yowsup python39Packages.amqtt python39Packages.consonance python39Packages.dissononce python39Packages.junos-eznc python39Packages.pygraphviz python39Packages.roombapy python39Packages.transitions python39Packages.yowsup
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Have any of you seen this behavior or have any ideas of any easy fix besides special-casing `aarch64-darwin` and downloading the pre-built? I'm not familiar enough with what linking looks like on macOS to know what I'd need to change to get things working with the arm64 files they provide.
