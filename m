@@ -1,51 +1,41 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.14.0 -> 0.14.1
-Date: Thu, 10 Feb 2022 15:11:25 +0000
-Message-ID: <158977.c1035034896@nixpkgs.nixlore.dev>
-In-Reply-To: <158977@nixpkgs.nixlore.dev>
-References: <158977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.rust-lang.rust: init at 0.7.8
+Date: Thu, 10 Feb 2022 15:15:01 +0000
+Message-ID: <158980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158977#issuecomment-1035034896
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158980
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused: inkcut seems to work both on master (a64e0c0ea3d), this PR (a64e0c0) and when I manually merge those together, but not inside the `nixpkgs-review pr 158977` environment: there I get:
-```
-2022-02-10 16:10:24,262 | INFO    | inkcut | ========================================
-2022-02-10 16:10:24,262 | INFO    | inkcut | Inkcut launched
-2022-02-10 16:10:24,262 | INFO    | inkcut | Version: 2.1.3
-2022-02-10 16:10:24,262 | INFO    | inkcut | Python: 3.9.9 (main, Nov 15 2021, 18:05:17) 
-[GCC 10.3.0]
-2022-02-10 16:10:24,262 | INFO    | inkcut | System: uname_result(system='Linux', node='rigter', release='5.16.3', version='#1-NixOS SMP PREEMPT Thu Jan 27 11:03:05 UTC 2022', machine='x86_64')
-2022-02-10 16:10:24,262 | INFO    | inkcut | Executable: /nix/store/x24kxyqwqg2ln8kh9ky342kdcmhbng3h-python3-3.9.9/bin/python3.9
-2022-02-10 16:10:24,262 | INFO    | inkcut | Args: ['/nix/store/x2pcarhl5n1bsk77162n1sbb0hg3lz6c-inkcut-2.1.3/bin/inkcut']
-2022-02-10 16:10:24,283 | INFO    | inkcut | Qt: 5.15.3 Api:
-2022-02-10 16:10:24,284 | INFO    | inkcut | ========================================
-2022-02-10 16:10:24,290 | ERROR   | inkcut | Traceback (most recent call last):
-  File "/nix/store/x2pcarhl5n1bsk77162n1sbb0hg3lz6c-inkcut-2.1.3/lib/python3.9/site-packages/inkcut/app.py", line 97, in main
-    from inkcut.core.workbench import InkcutWorkbench
-  File "/nix/store/x2pcarhl5n1bsk77162n1sbb0hg3lz6c-inkcut-2.1.3/lib/python3.9/site-packages/inkcut/core/workbench.py", line 20, in <module>
-    from atom.api import Str, Instance
-  File "/nix/store/ppk8s3dlsbsqnsl76fblwn0b9b55ph6j-python3.10-atom-0.7.0/lib/python3.10/site-packages/atom/api.py", line 11, in <module>
-    from .atom import AtomMeta, Atom, observe, set_default
-  File "/nix/store/ppk8s3dlsbsqnsl76fblwn0b9b55ph6j-python3.10-atom-0.7.0/lib/python3.10/site-packages/atom/atom.py", line 13, in <module>
-    from .catom import (
-ModuleNotFoundError: No module named 'atom.catom'
+###### Motivation for this change
 
-Traceback (most recent call last):
-  File "/nix/store/x2pcarhl5n1bsk77162n1sbb0hg3lz6c-inkcut-2.1.3/bin/.inkcut-wrapped", line 9, in <module>
-    sys.exit(main())
-  File "/nix/store/x2pcarhl5n1bsk77162n1sbb0hg3lz6c-inkcut-2.1.3/lib/python3.9/site-packages/inkcut/app.py", line 97, in main
-    from inkcut.core.workbench import InkcutWorkbench
-  File "/nix/store/x2pcarhl5n1bsk77162n1sbb0hg3lz6c-inkcut-2.1.3/lib/python3.9/site-packages/inkcut/core/workbench.py", line 20, in <module>
-    from atom.api import Str, Instance
-  File "/nix/store/ppk8s3dlsbsqnsl76fblwn0b9b55ph6j-python3.10-atom-0.7.0/lib/python3.10/site-packages/atom/api.py", line 11, in <module>
-    from .atom import AtomMeta, Atom, observe, set_default
-  File "/nix/store/ppk8s3dlsbsqnsl76fblwn0b9b55ph6j-python3.10-atom-0.7.0/lib/python3.10/site-packages/atom/atom.py", line 13, in <module>
-    from .catom import (
-ModuleNotFoundError: No module named 'atom.catom'
-```
-I'll look closer when I have more time.
+Add a VSCode extension, [Rust](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust) (`rust-lang.rust`).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158980
+base-commit: d1ced017c0f83fc7ba5a1e85cc1659f894560e8b
