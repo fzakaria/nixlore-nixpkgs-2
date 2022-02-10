@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 1.19.7 -> 1.19.8
-Date: Thu, 10 Feb 2022 14:02:06 +0000
-Message-ID: <158551.merged.1644501726@nixpkgs.nixlore.dev>
-In-Reply-To: <158551@nixpkgs.nixlore.dev>
-References: <158551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-parser: fix build on armv7l-linux
+Date: Thu, 10 Feb 2022 14:03:27 +0000
+Message-ID: <158419.c1034958894@nixpkgs.nixlore.dev>
+In-Reply-To: <158419@nixpkgs.nixlore.dev>
+References: <158419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158551
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158419#issuecomment-1034958894
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2310213ab2c8e00c931d60cd32f6bc1ecf1a1f15.
+@samueldr understood. If this looks good now, I'm happy to redirect to staging.
