@@ -1,34 +1,20 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: disable stack protector on aarch64-darwin
-Date: Thu, 10 Feb 2022 17:03:38 +0000
-Message-ID: <158992.patch.4536186f1887@nixpkgs.nixlore.dev>
-In-Reply-To: <158992@nixpkgs.nixlore.dev>
-References: <158992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ddcutil: 1.2.1 -> 1.2.2
+Date: Thu, 10 Feb 2022 17:05:14 +0000
+Message-ID: <158993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158992/commits/4536186f188745d878f31bc2fcdaabfc085957c4
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158993
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-21.11`, triggered by a label in #158954.
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index d08078c356e1..4bd237f87834 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -94,6 +94,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  # disable stackprotector on aarch64-darwin for now
-+  # https://github.com/NixOS/nixpkgs/issues/158730
-+  # see https://github.com/NixOS/nixpkgs/issues/127608 for a similar issue
-+  hardeningDisable = lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [ "stackprotector" ];
-+
-   setupHook = ./setup-hook.sh;
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158993
+base-commit: 0d1d5d7e3679fec9d07f2eb804d9f9fdb98378d3
