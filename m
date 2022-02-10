@@ -1,39 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/90] firmware-manager: remove unused arguments
-Date: Thu, 10 Feb 2022 22:29:22 +0000
-Message-ID: <159064.patch.fbb902a1c75d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/90] python3Packages.sqlalchemy-continuum: broken with SQLAlchemy 2
+Date: Thu, 10 Feb 2022 22:29:23 +0000
+Message-ID: <159064.patch.0246cd4876ac@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/fbb902a1c75dcf280fc06bb05de25d22f3194814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/0246cd4876ac36e435b108ea357739a1a3fedbaa
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/firmware/firmware-manager/default.nix            | 7 -------
- 1 file changed, 7 deletions(-)
+ .../python-modules/sqlalchemy-continuum/default.nix            | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-manager/default.nix b/pkgs/os-specific/linux/firmware/firmware-manager/default.nix
-index 01fcc23df47c..bb7033e87744 100644
---- a/pkgs/os-specific/linux/firmware/firmware-manager/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-manager/default.nix
-@@ -2,16 +2,9 @@
- , stdenv
- , rustPlatform
- , fetchFromGitHub
--, xz
- , pkg-config
- , openssl
--, dbus
--, glib
- , udev
--, cairo
--, pango
--, atk
--, gdk-pixbuf
- , gtk3
- , wrapGAppsHook
- }:
+diff --git a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
+index 44531ba12f27..e978defcbf4c 100644
+--- a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
+@@ -74,5 +74,8 @@ buildPythonPackage rec {
+     changelog = "https://github.com/kvesteri/sqlalchemy-continuum/blob/${version}/CHANGES.rst";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
++
++    # https://github.com/kvesteri/sqlalchemy-continuum/issues/326
++    broken = versionAtLeast sqlalchemy.version "2";
+   };
+ }
