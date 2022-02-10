@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.pytest-aiohttp: 0.3.0 -> 1.0.3
-Date: Thu, 10 Feb 2022 02:24:27 +0000
-Message-ID: <158848.c1034425155@nixpkgs.nixlore.dev>
-In-Reply-To: <158848@nixpkgs.nixlore.dev>
-References: <158848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rtabmap: init at unstable-2022-02-07
+Date: Thu, 10 Feb 2022 02:27:25 +0000
+Message-ID: <158778.c1034426874@nixpkgs.nixlore.dev>
+In-Reply-To: <158778@nixpkgs.nixlore.dev>
+References: <158778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158848#issuecomment-1034425155
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158778#issuecomment-1034426874
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put `pytest` in `propagatedBuildInputs` cause wie don't have multiple versions of pytest anymore 🥳
+Seems nixpkgs-review now OOMs my system but Ofborg is happy so that's nice.
