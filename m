@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfeed: 1.1 -> 1.2
-Date: Thu, 10 Feb 2022 19:26:41 +0000
-Message-ID: <158580.r879340716@nixpkgs.nixlore.dev>
-In-Reply-To: <158580@nixpkgs.nixlore.dev>
-References: <158580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tty-share: 2.2.0 -> 2.2.1
+Date: Thu, 10 Feb 2022 19:26:48 +0000
+Message-ID: <158561.r879340836@nixpkgs.nixlore.dev>
+In-Reply-To: <158561@nixpkgs.nixlore.dev>
+References: <158561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158580#pullrequestreview-879340716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158561#pullrequestreview-879340836
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158580 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 158561 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- sfeed
+- tty-share
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
