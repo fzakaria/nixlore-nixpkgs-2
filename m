@@ -1,19 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-02-03
-Date: Thu, 10 Feb 2022 11:46:38 +0000
-Message-ID: <158080.c1034825934@nixpkgs.nixlore.dev>
-In-Reply-To: <158080@nixpkgs.nixlore.dev>
-References: <158080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Thu, 10 Feb 2022 11:47:44 +0000
+Message-ID: <158411.c1034826904@nixpkgs.nixlore.dev>
+In-Reply-To: <158411@nixpkgs.nixlore.dev>
+References: <158411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158080#issuecomment-1034825934
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158411#issuecomment-1034826904
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think we could cherry-pick it to staging-next.
-> 
-> I think may have meant to cherry pick it from `staging` to `staging-next`, not `staging-next` to `master`.
+What’s the rationale for this kind of change? Cause unnecessary rebuilds? Create conflicts to annoy people?
 
-Oh I assumed he meant _from_ staging-next since it's already _in_ staging-next
+Please revert.
