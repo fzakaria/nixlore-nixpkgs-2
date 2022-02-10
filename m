@@ -1,48 +1,44 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/90] nixos/geth: fix failing test
-Date: Thu, 10 Feb 2022 22:29:10 +0000
-Message-ID: <159064.patch.301ec4c0679e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/90] iredis: fix by relaxing some dependency versions
+Date: Thu, 10 Feb 2022 22:29:11 +0000
+Message-ID: <159064.patch.c7302081092a@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/301ec4c0679e2e4e32bb12a8065a194d4f8c6e4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/c7302081092a3d25d4863b13bbbaa83368b32318
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run authrpc on different ports for main and testnet to avoid collision.
 ---
- nixos/tests/geth.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/iredis/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/geth.nix b/nixos/tests/geth.nix
-index 11ad1ed2ea66..dc6490db57c9 100644
---- a/nixos/tests/geth.nix
-+++ b/nixos/tests/geth.nix
-@@ -19,6 +19,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         enable = true;
-         port = 18545;
-       };
-+      authrpc = {
-+        enable = true;
-+        port = 18551;
-+      };
-     };
+diff --git a/pkgs/tools/admin/iredis/default.nix b/pkgs/tools/admin/iredis/default.nix
+index 805ba5d3d5ed..9b2bfe08d342 100644
+--- a/pkgs/tools/admin/iredis/default.nix
++++ b/pkgs/tools/admin/iredis/default.nix
+@@ -12,14 +12,16 @@ buildPythonApplication rec {
+     sha256 = "d1e4e7936d0be456f70a39abeb1c97d931f66ccd60e891f4fd796ffb06dfeaf9";
    };
  
-@@ -31,11 +35,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     machine.wait_for_open_port(18545)
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'click = "^7.0"' 'click = "*"' \
+-      --replace 'wcwidth = "0.1.9"' 'wcwidth = "*"'
+-  '';
++  pythonRelaxDeps = [
++    "configobj"
++    "wcwidth"
++    "click"
++    "packaging"
++  ];
  
-     machine.succeed(
--        'geth attach --exec eth.blockNumber http://localhost:8545 | grep \'^0$\' '
-+        'geth attach --exec "eth.blockNumber" http://localhost:8545 | grep \'^0$\' '
-     )
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
+   ];
  
-     machine.succeed(
--        'geth attach --exec "eth.chainId()" http://localhost:18545 | grep \'"0x5"\' '
-+        'geth attach --exec "eth.blockNumber" http://localhost:18545 | grep \'^0$\' '
-     )
-   '';
- })
+   propagatedBuildInputs = [
