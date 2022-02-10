@@ -1,17 +1,17 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luaPackages.vicious: Missing Dependencies
-Date: Thu, 10 Feb 2022 07:55:09 +0000
-Message-ID: <158245.c1034598310@nixpkgs.nixlore.dev>
-In-Reply-To: <158245@nixpkgs.nixlore.dev>
-References: <158245@nixpkgs.nixlore.dev>
+Subject: Re: With nix options changes, first substituter is always cache.nixos.org
+Date: Thu, 10 Feb 2022 08:58:28 +0000
+Message-ID: <158356.c1034657661@nixpkgs.nixlore.dev>
+In-Reply-To: <158356@nixpkgs.nixlore.dev>
+References: <158356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158245#issuecomment-1034598310
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158356#issuecomment-1034657661
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yipengsun I started using Nix/NixOS just two weeks ago, so I have no idea how to write package definitions in such a way that makes them customizable by the user. So I don't know how it's done technically, but I kinda agree with you.
+After a git bisect, I found that the behavior changed with commit 4a9d9928dc01421b878cfe4a16961c1e4862d846
 
-Most users don't use all of the widgets offered by `vicious`, so it makes sense to have all of them available by default, but still being able to turn them off if you want.
+Prior to this and the renaming, `nix.binaryCaches = [ "http://10.42.42.150/" ];` used to work as expected but after, it adds `https://cache.nixos.org/` first in the list.
