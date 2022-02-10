@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] hydrus: 471 -> 472
-Date: Thu, 10 Feb 2022 02:45:59 +0000
-Message-ID: <158235.merged.1644461159@nixpkgs.nixlore.dev>
-In-Reply-To: <158235@nixpkgs.nixlore.dev>
-References: <158235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Thu, 10 Feb 2022 03:00:48 +0000
+Message-ID: <158534.c1034442438@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158235
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1034442438
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 457e70297b0e2d5b25b1268af7851695d32b8770.
+> would be nice if it could use the standard nixpkgs builds of its dependencies.
+
+I started to go down that route (meaning bumping nixpkgs deps as necessary), but most of the pinned dependencies don’t correspond to releases or tags. My guess is they’re tracking HEAD, and the commits are whatever is current at the time. It didn’t seem like a good idea to bump them to some random commit. At least I can still use the nixpkgs derivations and override the commits.
