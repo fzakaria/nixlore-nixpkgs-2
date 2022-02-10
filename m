@@ -1,39 +1,46 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vsftpd: enable seccomp
-Date: Thu, 10 Feb 2022 14:36:19 +0000
-Message-ID: <158974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vsftpd: enable seccomp
+Date: Thu, 10 Feb 2022 14:36:20 +0000
+Message-ID: <158974.patch.f5cbd93325a0@nixpkgs.nixlore.dev>
+In-Reply-To: <158974@nixpkgs.nixlore.dev>
+References: <158974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158974/commits/f5cbd93325a07f0fda36e2a6c5961ac35af61bd3
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-very securer ftpd
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158974
-base-commit: c374a5dd496f0acb95ab44fe54241195ea6b55b9
+ pkgs/servers/ftp/vsftpd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/ftp/vsftpd/default.nix b/pkgs/servers/ftp/vsftpd/default.nix
+index 3aad0460b3fe..6cd9ee91fa9b 100644
+--- a/pkgs/servers/ftp/vsftpd/default.nix
++++ b/pkgs/servers/ftp/vsftpd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libcap, openssl, pam }:
++{ lib, stdenv, fetchurl, libcap, libseccomp, openssl, pam }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vsftpd";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-JrYCrkVLC6bZnvRKCba54N+n9nIoEGc23x8njHC8kdM=";
+   };
+ 
+-  buildInputs = [ libcap openssl pam ];
++  buildInputs = [ libcap openssl libseccomp pam ];
+ 
+   patches = [ ./CVE-2015-1419.patch ];
+ 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     "CC=${stdenv.cc.targetPrefix}cc"
+   ];
+ 
+-  NIX_LDFLAGS = "-lcrypt -lssl -lcrypto -lpam -lcap";
++  NIX_LDFLAGS = "-lcrypt -lssl -lcrypto -lpam -lcap -lseccomp";
+ 
+   enableParallelBuilding = true;
+ 
