@@ -1,31 +1,33 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shap: fix broken package
-Date: Thu, 10 Feb 2022 17:13:20 +0000
-Message-ID: <158984.rc803910743@nixpkgs.nixlore.dev>
-In-Reply-To: <158984.patch.643d5fedbf50@nixpkgs.nixlore.dev>
-References: <158984@nixpkgs.nixlore.dev> <158984.patch.643d5fedbf50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] ddcutil: 1.2.1 -> 1.2.2
+Date: Thu, 10 Feb 2022 17:15:23 +0000
+Message-ID: <158993.r879174582@nixpkgs.nixlore.dev>
+In-Reply-To: <158993@nixpkgs.nixlore.dev>
+References: <158993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158984#discussion_r803910743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158993#pullrequestreview-879174582
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
-> @@ -35,29 +38,49 @@ buildPythonPackage rec {
-> [...]
-> -    "test_sum_match_gradient_boosting_classifier"
-> -    "test_single_row_gradient_boosting_classifier"
-> -    "test_HistGradientBoostingClassifier_proba"
-> -    "test_HistGradientBoostingClassifier_multidim"
-> -    "test_sum_match_gradient_boosting_regressor"
-> -    "test_single_row_gradient_boosting_regressor"
-> +  pytestFlagsArray = [
-> +    "--deselect" "tests/explainers/test_kernel.py::test_kernel_shap_with_a1a_sparse_zero_background"
+Approved.
 
-why not use the old `disabledTests` paradigm?
-```suggestion
-  disabledTests = [
-    "test_kernel_shap_with_a1a_sparse_zero_background"
-```
+LGTM
+
+Result of nixpkgs-review pr 158993 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages marked as broken and skipped:
+
+- libsForQt512.powerdevil
+- libsForQt514.powerdevil
+- powerdevil    7 packages built:
+
+- clight
+- clightd
+- ddcui
+- ddcutil
+- enlightenment.enlightenment
+- gnomeExtensions.brightness-control-using-ddcutil
+- libsForQt5.powerdevil
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
