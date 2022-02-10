@@ -1,67 +1,42 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/90] nixos/tests/nginx: fix etag test flakiness
-Date: Thu, 10 Feb 2022 22:29:29 +0000
-Message-ID: <159064.patch.ac4abaa9d521@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/90] saml2aws: 2.36.6 -> 2.36.7
+Date: Thu, 10 Feb 2022 22:29:30 +0000
+Message-ID: <159064.patch.74ef3b15754f@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/ac4abaa9d521e4bc5ba5ac17ef5ebfda5e712a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/74ef3b15754ff277f293a5c065289727060137b3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/nginx.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/tools/security/saml2aws/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
-index 2a7e0f48d868..8b1f921ec520 100644
---- a/nixos/tests/nginx.nix
-+++ b/nixos/tests/nginx.nix
-@@ -87,15 +87,23 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         return etag
+diff --git a/pkgs/tools/security/saml2aws/default.nix b/pkgs/tools/security/saml2aws/default.nix
+index e7dc4954b0e9..c1deba408300 100644
+--- a/pkgs/tools/security/saml2aws/default.nix
++++ b/pkgs/tools/security/saml2aws/default.nix
+@@ -2,16 +2,16 @@
  
+ buildGoModule rec {
+   pname = "saml2aws";
+-  version = "2.36.6";
++  version = "2.36.7";
  
--    webserver.wait_for_unit("nginx")
--    webserver.wait_for_open_port(80)
-+    def wait_for_nginx_on_port(port):
-+        webserver.wait_for_unit("nginx")
-+        webserver.wait_for_open_port(port)
-+
-+
-+    # nginx can be ready before multi-user.target, in which case switching to
-+    # a different configuration might not realize it needs to restart nginx.
-+    webserver.wait_for_unit("multi-user.target")
-+
-+    wait_for_nginx_on_port(80)
+   src = fetchFromGitHub {
+     owner = "Versent";
+     repo = "saml2aws";
+     rev = "v${version}";
+-    sha256 = "sha256-llEdO19TvHzvH4sV1c+1dHqowG2fVLOqMOqCrH6Urws=";
++    sha256 = "sha256-Z+rudexDydpM/pExs6TvVTm03qIATf7uLRTQZKgBnLw=";
+   };
  
-     with subtest("check ETag if serving Nix store paths"):
-         old_etag = check_etag()
-         webserver.succeed(
-             "${etagSystem}/bin/switch-to-configuration test >&2"
-         )
--        webserver.sleep(1)
-+        wait_for_nginx_on_port(80)
-         new_etag = check_etag()
-         assert old_etag != new_etag
+-  vendorHash = "sha256-MXm1V8GrjZn/x0Q6fW8zJN351zVsPGME4eFg6f8cEX8=";
++  vendorHash = "sha256-h4jPaST15EsoWLsnTkO0GQDC+cTySMCyVnWFrdXeVDg=";
  
-@@ -103,7 +111,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         webserver.succeed(
-             "${justReloadSystem}/bin/switch-to-configuration test >&2"
-         )
--        webserver.wait_for_open_port(8080)
-+        wait_for_nginx_on_port(8080)
-         webserver.fail("journalctl -u nginx | grep -q -i stopped")
-         webserver.succeed("journalctl -u nginx | grep -q -i reloaded")
+   buildInputs = lib.optionals stdenv.isDarwin [ AppKit ];
  
-@@ -111,7 +119,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         webserver.succeed(
-             "${reloadRestartSystem}/bin/switch-to-configuration test >&2"
-         )
--        webserver.wait_for_unit("nginx")
-+        wait_for_nginx_on_port(80)
-         webserver.succeed("journalctl -u nginx | grep -q -i stopped")
- 
-     with subtest("nixos-rebuild --switch should fail when there are configuration errors"):
