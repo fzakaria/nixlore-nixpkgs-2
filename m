@@ -1,38 +1,31 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/90] exploitdb: 2023-05-08 -> 2023-05-10
-Date: Thu, 10 Feb 2022 22:29:27 +0000
-Message-ID: <159064.patch.198efbbc9e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/90] ocamlPackages.findlib: set dontDetectOcamlConflicts to {false,true}
+Date: Thu, 10 Feb 2022 22:29:28 +0000
+Message-ID: <159064.patch.cf4250bef000@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/198efbbc9e073c7e20bd654aa32be9e15043760d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/cf4250bef000f8651a45dfadaa791f1a089a28e8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/ocaml/findlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index bd733d59f71b..5deebcfffa16 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2023-05-08";
-+  version = "2023-05-10";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-MbSPBlepTQXCnPT9Yl/mB3N7HzJj8HwV3+ENOKdfYHo=";
-+    hash = "sha256-09Z4RKLwJGcM11sD5gGBRRJ6ccSJuzDqoPYcr3I4Plg=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index bcadfbc660ad..ac4050d9f283 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+       if [[ -n "$conflict" ]]; then
+         echo "Conflicting ocaml packages detected";
+         echo "$conflict"
+-        echo "Set dontDetectOcamlConflicts to false to disable this check."
++        echo "Set dontDetectOcamlConflicts to true to disable this check."
+         exit 1
+       fi
+     }
