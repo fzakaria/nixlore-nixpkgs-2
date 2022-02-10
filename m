@@ -1,45 +1,51 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sd-image: make firmware partition reproducible, sd-image, dvd-image: get rid of faketime related warnings
-Date: Thu, 10 Feb 2022 13:34:46 +0000
-Message-ID: <158967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sd-image: make firmware partition deterministic
+Date: Thu, 10 Feb 2022 13:34:47 +0000
+Message-ID: <158967.patch.f6ee247a1f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <158967@nixpkgs.nixlore.dev>
+References: <158967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158967/commits/f6ee247a1f0aa927e8e58da337a0bbf3deca08c9
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Without this change building an SD card image leads to an image with a different hash every time, because of non-determinism in the contents of the the firmware partition.
-
-This change fixes that so that the `.build.sdImage` attribute of a NixOS system can be reproducible.
-
-###### Things done
-
-I have tested that the resulting SD image is reproducible and boots on a Raspberry Pi 4 B.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Based on how it works for the EFI partition of an iso-image at
+nixos/modules/installer/cd-dvd/iso-image.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158967
-base-commit: 7e591f949ecabda439f8b9a52ba764274a706412
+ nixos/modules/installer/sd-card/sd-image.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+index cb2522d86789..2921491c9c96 100644
+--- a/nixos/modules/installer/sd-card/sd-image.nix
++++ b/nixos/modules/installer/sd-card/sd-image.nix
+@@ -224,14 +224,24 @@ in
+         # Create a FAT32 /boot/firmware partition of suitable size into firmware_part.img
+         eval $(partx $img -o START,SECTORS --nr 1 --pairs)
+         truncate -s $((SECTORS * 512)) firmware_part.img
+-        faketime "1970-01-01 00:00:00" mkfs.vfat -i ${config.sdImage.firmwarePartitionID} -n ${config.sdImage.firmwarePartitionName} firmware_part.img
++
++        faketime "2000-01-01 00:00:00" mkfs.vfat -i ${config.sdImage.firmwarePartitionID} -n ${config.sdImage.firmwarePartitionName} firmware_part.img
+ 
+         # Populate the files intended for /boot/firmware
+         mkdir firmware
+         ${config.sdImage.populateFirmwareCommands}
+ 
++        find firmware -exec touch --date=2000-01-01 {} +
+         # Copy the populated /boot/firmware into the SD image
+-        (cd firmware; mcopy -psvm -i ../firmware_part.img ./* ::)
++        (cd firmware;
++        # Force a fixed order in mcopy for better determinism, and avoid file globbing
++        for d in $(find . -type d -mindepth 1 | sort); do
++          faketime "2000-01-01 00:00:00" mmd -i ../firmware_part.img "::/$d"
++        done
++        for f in $(find . -type f | sort); do
++          mcopy -pvm -i ../firmware_part.img "$f" "::/$f"
++        done)
++
+         # Verify the FAT partition before copying it.
+         fsck.vfat -vn firmware_part.img
+         dd conv=notrunc if=firmware_part.img of=$img seek=$START count=$SECTORS
