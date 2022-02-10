@@ -1,60 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.pytest-mock: 3.6.1 -> 3.7.0
-Date: Thu, 10 Feb 2022 00:38:01 +0000
-Message-ID: <158848.patch.acbbe893d9c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.pytest-aiohttp: 0.3.0 -> 1.0.3
+Date: Thu, 10 Feb 2022 00:38:02 +0000
+Message-ID: <158848.patch.c1f35284bd3d@nixpkgs.nixlore.dev>
 In-Reply-To: <158848@nixpkgs.nixlore.dev>
 References: <158848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158848/commits/acbbe893d9c933ca1508889dc51b910d70f5fc4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158848/commits/c1f35284bd3deaaa489832852111905a86dc5548
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/aio-libs/pytest-aiohttp/blob/v1.0.3/CHANGES.rst
 ---
- .../python-modules/pytest-mock/default.nix            | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/pytest-aiohttp/default.nix | 39 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
-index 7f07ed2b6dd1..94db409be918 100644
---- a/pkgs/development/python-modules/pytest-mock/default.nix
-+++ b/pkgs/development/python-modules/pytest-mock/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
+diff --git a/pkgs/development/python-modules/pytest-aiohttp/default.nix b/pkgs/development/python-modules/pytest-aiohttp/default.nix
+index 4e45477c8caa..794bbce74e0c 100644
+--- a/pkgs/development/python-modules/pytest-aiohttp/default.nix
++++ b/pkgs/development/python-modules/pytest-aiohttp/default.nix
+@@ -1,20 +1,45 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, aiohttp }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fetchpatch
++, setuptools-scm
++, aiohttp
 +, pytest
- , pytest-asyncio
- , pytestCheckHook
- , setuptools-scm
-@@ -8,15 +9,19 @@
++, pytest-asyncio
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-   pname = "pytest-mock";
--  version = "3.6.1";
-+  version = "3.7.0";
+   pname = "pytest-aiohttp";
+-  version = "0.3.0";
++  version = "1.0.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "40217a058c52a63f1042f0784f62009e976ba824c418cced42e88d5f40ab0e62";
-+    hash = "sha256-URK9ksyfGG7pbhqS78hJaepJSTnDrq05xQ9CHEzGlTQ=";
+-    sha256 = "0kx4mbs9bflycd8x9af0idcjhdgnzri3nw1qb0vpfyb3751qaaf9";
++    hash = "sha256-DI/rSNyOuAhw4rFTrK9iu7zCB5d+vLdDZf/P4WrcnxU=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+-  buildInputs = [ pytest ];
++  patches = [
++    # https://github.com/aio-libs/pytest-aiohttp/pull/26
++    (fetchpatch {
++      name = "fix-tests-with-pytest-asyncio-0.18.0.patch";
++      url = "https://github.com/aio-libs/pytest-aiohttp/commit/97152c2dfdd368f799ec6bcb5fc315736a726f53.patch";
++      hash = "sha256-g7MTyCKUHnufOfrbhVV58WtfbGt1uXx8F7U9U+EaXfg=";
++    })
++  ];
  
+-  propagatedBuildInputs = [ aiohttp ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
+ 
+-  # There are no tests
+-  doCheck = false;
 +  propagatedBuildInputs = [
++    aiohttp
 +    pytest
++    pytest-asyncio
 +  ];
 +
-   checkInputs = [
-     pytest-asyncio
-     pytestCheckHook
-@@ -34,6 +39,6 @@ buildPythonPackage rec {
-     description = "Thin-wrapper around the mock package for easier use with pytest";
-     homepage = "https://github.com/pytest-dev/pytest-mock";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/aio-libs/pytest-aiohttp/";
