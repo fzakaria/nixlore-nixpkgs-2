@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.limiter: 0.2.0 -> 0.3.0
-Date: Thu, 10 Feb 2022 17:10:47 +0000
-Message-ID: <158955.c1035182278@nixpkgs.nixlore.dev>
-In-Reply-To: <158955@nixpkgs.nixlore.dev>
-References: <158955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] anki: apply patch to replace deprecated method
+Date: Thu, 10 Feb 2022 17:11:42 +0000
+Message-ID: <158991.c1035183414@nixpkgs.nixlore.dev>
+In-Reply-To: <158991@nixpkgs.nixlore.dev>
+References: <158991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158955#issuecomment-1035182278
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158991#issuecomment-1035183414
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`limiter-0.3.0` has at least one [undocumented](https://github.com/alexdelorenzo/limiter/releases/tag/v0.3.0) [API](https://github.com/alexdelorenzo/limiter/issues/2) change which breaks other modules.
+Backport fix for https://github.com/NixOS/nixpkgs/issues/157523
