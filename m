@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.diagrams: 0.21.0 -> 0.21.1
-Date: Thu, 10 Feb 2022 03:50:23 +0000
-Message-ID: <158857.r878300585@nixpkgs.nixlore.dev>
-In-Reply-To: <158857@nixpkgs.nixlore.dev>
-References: <158857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrfxtrx: 0.27.0 -> 0.27.1
+Date: Thu, 10 Feb 2022 03:50:43 +0000
+Message-ID: <158866.r878300720@nixpkgs.nixlore.dev>
+In-Reply-To: <158866@nixpkgs.nixlore.dev>
+References: <158866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158857#pullrequestreview-878300585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158866#pullrequestreview-878300720
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158857 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 158866 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-- python310Packages.diagrams
-- python39Packages.diagrams
+- home-assistant-component-tests.rfxtrx
+- python310Packages.pyrfxtrx
+- python39Packages.pyrfxtrx
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
