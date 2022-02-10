@@ -1,45 +1,278 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [bypass staging-next] Merge pull request #157631 from ivanbrennan/re-add-alsa-lib-patch
-Date: Thu, 10 Feb 2022 11:32:03 +0000
-Message-ID: <158949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Merge pull request #157631 from ivanbrennan/re-add-alsa-lib-patch
+Date: Thu, 10 Feb 2022 11:32:04 +0000
+Message-ID: <158949.patch.09fe652ece19@nixpkgs.nixlore.dev>
+In-Reply-To: <158949@nixpkgs.nixlore.dev>
+References: <158949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158949/commits/09fe652ece19ff8e12b689fba8c769de468d0182
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A lot of people's audio is (partially) broken at the moment, and the fix for this is already in staging-next. This is a cherry-pick of that merge. I think this has high enough priority that a staging bypass is warranted.
-
-See also:
-- https://github.com/NixOS/nixpkgs/pull/158080#issuecomment-1034101571
-- #157631
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 37809af15e22cc4b1e3de3a9fad98b612881f6a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158949
-base-commit: f8c1419d8793080dee4c8e799457e34441696def
+ .../alsa-lib/alsa-plugin-conf-multilib.patch  | 232 ++++++++++++++++++
+ .../linux/alsa-project/alsa-lib/default.nix   |   8 +
+ 2 files changed, 240 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
+
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch b/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
+new file mode 100644
+index 000000000000..b17df9a492e5
+--- /dev/null
++++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
+@@ -0,0 +1,232 @@
++diff --git a/src/control/control.c b/src/control/control.c
++index d66ed75..42cecad 100644
++--- a/src/control/control.c
+++++ b/src/control/control.c
++@@ -838,6 +838,10 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
++ #ifndef PIC
++ 	extern void *snd_control_open_symbols(void);
++ #endif
+++
+++	snd_config_t *libs = NULL;
+++	const char *libs_lib = NULL;
+++
++ 	if (snd_config_get_type(ctl_conf) != SND_CONFIG_TYPE_COMPOUND) {
++ 		if (name)
++ 			SNDERR("Invalid type for CTL %s definition", name);
++@@ -879,6 +883,19 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
++ 					SNDERR("Invalid type for %s", id);
++ 					goto _err;
++ 				}
+++
+++				continue;
+++			}
+++			// Handle an array of extra libs.
+++			if (strcmp(id, "libs") == 0) {
+++				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
+++					SNDERR("Invalid type for libs definition in CTL %s definition",
+++						str);
+++					goto _err;
+++				}
+++
+++				libs = n;
+++
++ 				continue;
++ 			}
++ 			if (strcmp(id, "open") == 0) {
++@@ -903,7 +920,62 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
++ 		open_name = buf;
++ 		sprintf(buf, "_snd_ctl_%s_open", str);
++ 	}
++-	if (!lib) {
+++
+++#ifndef PIC
+++	snd_control_open_symbols();
+++#endif
+++
+++	// Normal alsa behaviour when there is no libs array.
+++	if (!libs) {
+++		if (lib) {
+++			open_func = snd_dlobj_cache_get(lib, open_name,
+++				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
+++		}
+++	}
+++	// Handle libs array.
+++	// Suppresses error messages if any function is loaded successfully.
+++	else {
+++		if (lib) {
+++			open_func = snd_dlobj_cache_get(lib, open_name,
+++				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
+++		}
+++
+++		if (!open_func) {
+++			snd_config_for_each(i, next, libs) {
+++				snd_config_t *n = snd_config_iterator_entry(i);
+++
+++				err = snd_config_get_string(n, &libs_lib);
+++				if (err < 0) {
+++					SNDERR("Invalid entry in CTL %s libs definition", str);
+++					goto _err;
+++				}
+++
+++				if (!open_func) {
+++					open_func = snd_dlobj_cache_get(libs_lib, open_name,
+++						SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
+++				}
+++			}
+++		}
+++
+++		// Print error messages.
+++		if (!open_func) {
+++			if (lib) {
+++				SNDERR("Either %s cannot be opened or %s was not defined inside",
+++					lib, open_name);
+++			}
+++
+++			snd_config_for_each(i, next, libs) {
+++				snd_config_t *n = snd_config_iterator_entry(i);
+++
+++				snd_config_get_string(n, &libs_lib);
+++				SNDERR("Either %s cannot be opened or %s was not defined inside",
+++					libs_lib, open_name);
+++			}
+++		}
+++	}
+++
+++	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
+++	if (!lib && (!libs || !libs_lib)) {
++ 		const char *const *build_in = build_in_ctls;
++ 		while (*build_in) {
++ 			if (!strcmp(*build_in, str))
++@@ -919,12 +991,11 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
++ 			lib = buf1;
++ 			sprintf(buf1, "%s/libasound_module_ctl_%s.so", ALSA_PLUGIN_DIR, str);
++ 		}
++-	}
++-#ifndef PIC
++-	snd_control_open_symbols();
++-#endif
++-	open_func = snd_dlobj_cache_get(lib, open_name,
+++
+++		open_func = snd_dlobj_cache_get(lib, open_name,
++ 			SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
+++	}
+++
++ 	if (open_func) {
++ 		err = open_func(ctlp, name, ctl_root, ctl_conf, mode);
++ 		if (err >= 0) {
++diff --git a/src/pcm/pcm.c b/src/pcm/pcm.c
++index 2e24338..7f489f4 100644
++--- a/src/pcm/pcm.c
+++++ b/src/pcm/pcm.c
++@@ -2116,6 +2116,10 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
++ #ifndef PIC
++ 	extern void *snd_pcm_open_symbols(void);
++ #endif
+++
+++	snd_config_t *libs = NULL;
+++	const char *libs_lib = NULL;
+++
++ 	if (snd_config_get_type(pcm_conf) != SND_CONFIG_TYPE_COMPOUND) {
++ 		char *val;
++ 		id = NULL;
++@@ -2160,6 +2164,19 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
++ 					SNDERR("Invalid type for %s", id);
++ 					goto _err;
++ 				}
+++
+++				continue;
+++			}
+++			// Handle an array of extra libs.
+++			if (strcmp(id, "libs") == 0) {
+++				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
+++					SNDERR("Invalid type for libs definition in PCM %s definition",
+++						str);
+++					goto _err;
+++				}
+++
+++				libs = n;
+++
++ 				continue;
++ 			}
++ 			if (strcmp(id, "open") == 0) {
++@@ -2184,7 +2201,62 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
++ 		open_name = buf;
++ 		sprintf(buf, "_snd_pcm_%s_open", str);
++ 	}
++-	if (!lib) {
+++
+++#ifndef PIC
+++	snd_pcm_open_symbols();	/* this call is for static linking only */
+++#endif
+++
+++	// Normal alsa behaviour when there is no libs array.
+++	if (!libs) {
+++		if (lib) {
+++			open_func = snd_dlobj_cache_get(lib, open_name,
+++				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
+++		}
+++	}
+++	// Handle libs array.
+++	// Suppresses error messages if any function is loaded successfully.
+++	else {
+++		if (lib) {
+++			open_func = snd_dlobj_cache_get(lib, open_name,
+++				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
+++		}
+++
+++		if (!open_func) {
+++			snd_config_for_each(i, next, libs) {
+++				snd_config_t *n = snd_config_iterator_entry(i);
+++
+++				err = snd_config_get_string(n, &libs_lib);
+++				if (err < 0) {
+++					SNDERR("Invalid entry in PCM %s libs definition", str);
+++					goto _err;
+++				}
+++
+++				if (!open_func) {
+++					open_func = snd_dlobj_cache_get(libs_lib, open_name,
+++						SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
+++				}
+++			}
+++		}
+++
+++		// Print error messages.
+++		if (!open_func) {
+++			if (lib) {
+++				SNDERR("Either %s cannot be opened or %s was not defined inside",
+++					lib, open_name);
+++			}
+++
+++			snd_config_for_each(i, next, libs) {
+++				snd_config_t *n = snd_config_iterator_entry(i);
+++
+++				snd_config_get_string(n, &libs_lib);
+++				SNDERR("Either %s cannot be opened or %s was not defined inside",
+++					libs_lib, open_name);
+++			}
+++		}
+++	}
+++
+++	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
+++	if (!lib && (!libs || !libs_lib)) {
++ 		const char *const *build_in = build_in_pcms;
++ 		while (*build_in) {
++ 			if (!strcmp(*build_in, str))
++@@ -2200,12 +2272,11 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
++ 			lib = buf1;
++ 			sprintf(buf1, "%s/libasound_module_pcm_%s.so", ALSA_PLUGIN_DIR, str);
++ 		}
++-	}
++-#ifndef PIC
++-	snd_pcm_open_symbols();	/* this call is for static linking only */
++-#endif
++-	open_func = snd_dlobj_cache_get(lib, open_name,
+++
+++		open_func = snd_dlobj_cache_get(lib, open_name,
++ 			SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
+++	}
+++
++ 	if (open_func) {
++ 		err = open_func(pcmp, name, pcm_root, pcm_conf, stream, mode);
++ 		if (err >= 0) {
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+index 445d171d31fd..58e5990ae0a6 100644
+--- a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
++++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-rVgpk9Us21+xWaC+q2CmrFfqsMwb34XcTbbWGX8CMz8=";
+   };
+ 
++  patches = [
++    # Add a "libs" field to the syntax recognized in the /etc/asound.conf file.
++    # The nixos modules for pulseaudio, jack, and pipewire are leveraging this
++    # "libs" field to declare locations for both native and 32bit plugins, in
++    # order to support apps with 32bit sound running on x86_64 architecture.
++    ./alsa-plugin-conf-multilib.patch
++  ];
++
+   enableParallelBuilding = true;
+ 
+   postInstall = ''
