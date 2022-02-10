@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 9.2.1 -> 9.3
-Date: Thu, 10 Feb 2022 22:30:59 +0000
-Message-ID: <159065.patch.6f1ed23438bf@nixpkgs.nixlore.dev>
-In-Reply-To: <159065@nixpkgs.nixlore.dev>
-References: <159065@nixpkgs.nixlore.dev>
+Subject: Add unikraft build tool
+Date: Thu, 10 Feb 2022 22:35:13 +0000
+Message-ID: <159066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159065/commits/6f1ed23438bf7f593e878002ab811d186721507d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159066
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Unikraft is a fast, secure and open-source Unikernel Development Kit
 
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index 06acec262d1d..6c135beea458 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "9.2.1";
-+  version = "9.3";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-EqZt/Er9A02ggThXF8y5wCjUgTE8mHPBLs9/XNsJ2vY=";
-+    sha256 = "sha256-Aq0zB+RgWafE+K9sX2H0d7xf2RDlavsUXEWQTJXSE6w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+By tailoring the operating system, libraries and configuration to the particular needs of your application, it vastly reduces virtual machine and container image sizes to a few KBs, provides blazing performance, and drastically cuts down your software stack’s attack surface.
+
+**Metadata**
+
+* homepage URL: https://unikraft.org/
+* source URL: (unikraft itself) https://github.com/unikraft/unikraft / (kraft build tool) https://github.com/unikraft/kraft/
+* license: mostly bsd, some parts gpl2
+* platforms: linux
+
+Kraft is a python3 application.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159066
