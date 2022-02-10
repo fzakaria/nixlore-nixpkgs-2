@@ -1,39 +1,27 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "gares" <gares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: element-destkop-wayland: Failed to load GLES library: libGLESv2.so.2
-Date: Thu, 10 Feb 2022 11:15:54 +0000
-Message-ID: <158947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update elpi 1.14
+Date: Thu, 10 Feb 2022 11:17:59 +0000
+Message-ID: <158612.rc803568454@nixpkgs.nixlore.dev>
+In-Reply-To: <158612.rc802010720@nixpkgs.nixlore.dev>
+References: <158612@nixpkgs.nixlore.dev> <158612.rc802010720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158947
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158612#discussion_r803568454
+X-GitHub-Login: gares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
+> @@ -6,20 +6,21 @@ with builtins; with lib; let
+> [...]
+> -    { case = "8.15"; out = "1.12.1"; }
+> +    { case = "8.15"; out = "1.13.0"; }
+>      { case = "8.14"; out = "1.11.2"; }
+>      { case = "8.13"; out = "1.11.1"; }
+>      { case = "8.12"; out = "1.8.3_8.12"; }
+>      { case = "8.11"; out = "1.6.3_8.11"; }
+>    ] null;
+> +  release."1.13.0".sha256     = "";
 
-Starting `element-desktop-wayland` produces the following error message
-
-```
-[38:0210/110747.330884:ERROR:egl_util.cc(74)] Failed to load GLES library: libGLESv2.so.2: libGLESv2.so.2: cannot open shared object file: No such file or directory
-[38:0210/110747.340808:ERROR:viz_main_impl.cc(161)] Exiting GPU process due to errors during initialization
-[50:0210/110747.385964:ERROR:gpu_init.cc(453)] Passthrough is not supported, GL is swiftshader, ANGLE is
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `element-desktop-wayland` package
-2. Run `element-desktop` from command line
-3. See error message in command output and witness slow performance.
-
-### Expected behavior
-`element-desktop-wayland`  should use OpenGL under wayland and work smoothly.
-
-### Additional context
-Probably related to https://github.com/siraben/nixpkgs/commit/8faa4ba586c2dec935b23a166305d40044bc2c70
-
-### Notify maintainers
-@ma27 @fadenb @mguentner @ekleog @ralith @mjlbach @dandellion @sumnerevans @wmertens
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158947
+Thanks, I've fixed both hashes.
