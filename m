@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.11] Radare2: 5.4.2 -> 5.6.2
-Date: Thu, 10 Feb 2022 22:01:38 +0000
-Message-ID: <159035.r879573779@nixpkgs.nixlore.dev>
-In-Reply-To: <159035@nixpkgs.nixlore.dev>
-References: <159035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.theme-tomorrowkit: init at 0.1.4
+Date: Thu, 10 Feb 2022 22:02:01 +0000
+Message-ID: <159053.r879575104@nixpkgs.nixlore.dev>
+In-Reply-To: <159053@nixpkgs.nixlore.dev>
+References: <159053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159035#pullrequestreview-879573779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159053#pullrequestreview-879575104
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159035 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 159053 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- diffoscope
-- python38Packages.r2pipe
-- python39Packages.r2pipe
-- radare2
+- vscode-extensions.ms-vscode.theme-tomorrowkit
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
