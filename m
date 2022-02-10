@@ -1,24 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch, opensnitch-ui: 1.4.3 -> 1.5.0
-Date: Thu, 10 Feb 2022 05:35:19 +0000
-Message-ID: <158107.r878345822@nixpkgs.nixlore.dev>
-In-Reply-To: <158107@nixpkgs.nixlore.dev>
-References: <158107@nixpkgs.nixlore.dev>
+Subject: Re: Package request: emptty
+Date: Thu, 10 Feb 2022 05:38:01 +0000
+Message-ID: <158258.c1034513386@nixpkgs.nixlore.dev>
+In-Reply-To: <158258@nixpkgs.nixlore.dev>
+References: <158258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158107#pullrequestreview-878345822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158258#issuecomment-1034513386
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I got a video on adding a package to nixpgks here: https://www.youtube.com/watch?v=fvj8H5yUKu8&t=28s
 
-LGTM
-
-Result of nixpkgs-review pr 158107 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- opensnitch
-- opensnitch-ui
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Go applications are generally easy to add
