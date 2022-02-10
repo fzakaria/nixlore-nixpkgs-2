@@ -1,79 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {vimPlugins,tree-sitter}: update
-Date: Thu, 10 Feb 2022 00:31:27 +0000
-Message-ID: <158845.c1034354830@nixpkgs.nixlore.dev>
-In-Reply-To: <158845@nixpkgs.nixlore.dev>
-References: <158845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jless: init at 0.7.1
+Date: Thu, 10 Feb 2022 00:32:15 +0000
+Message-ID: <158834.rc803204259@nixpkgs.nixlore.dev>
+In-Reply-To: <158834.patch.e646b64ebbfd@nixpkgs.nixlore.dev>
+References: <158834@nixpkgs.nixlore.dev> <158834.patch.e646b64ebbfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158845#issuecomment-1034354830
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158834#discussion_r803204259
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/jless/default.nix b/pkgs/development/tools/jless/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = "jless";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-gBqyo/N/qF6HCTUrSKNVLiL1fc/JTfip1kNpNCBzRT8=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-PbX61RVbrI2kTuyXK+LhQdJDvNo3KjIQH5eBbL6iUBM=";
+> +
+> +  doCheck = false;
 
-  2 packages failed to build:
+If it is only a couple of tests that fail they can be selectively disabled via `checkFlags`.
 
-- difftastic
-- vimPlugins.vim-clap
+https://github.com/NixOS/nixpkgs/blob/00be9c5821622fefc6da17a664b1a536a5cbe5f7/pkgs/tools/misc/miniserve/default.nix#L28-L31
 
-  56 packages built:
-
-- spacevim
-- tree-sitter-grammars.tree-sitter-cmake
-- tree-sitter-grammars.tree-sitter-commonlisp
-- tree-sitter-grammars.tree-sitter-elm
-- tree-sitter-grammars.tree-sitter-heex
-- tree-sitter-grammars.tree-sitter-latex
-- tree-sitter-grammars.tree-sitter-norg
-- tree-sitter-grammars.tree-sitter-org-nvim
-- tree-sitter-grammars.tree-sitter-php
-- tree-sitter-grammars.tree-sitter-python
-- tree-sitter-grammars.tree-sitter-r
-- tree-sitter-grammars.tree-sitter-rust
-- tree-sitter-grammars.tree-sitter-scss
-- tree-sitter-grammars.tree-sitter-supercollider
-- tree-sitter-grammars.tree-sitter-tlaplus
-- tree-sitter-grammars.tree-sitter-vim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.ale
-- vimPlugins.bufexplorer
-- vimPlugins.chadtree
-- vimPlugins.coc-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.coq_nvim
-- vimPlugins.ctrlp-vim
-- vimPlugins.edge
-- vimPlugins.fern-vim
-- vimPlugins.fidget-nvim
-- vimPlugins.formatter-nvim
-- vimPlugins.gruvbox-material
-- vimPlugins.julia-vim
-- vimPlugins.lightspeed-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.luasnip
-- vimPlugins.neorg
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-gps
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-ts-autotag
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.octo-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.packer-nvim
-- vimPlugins.presence-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.sonokai
-- vimPlugins.tabnine-vim
-- vimPlugins.telescope-coc-nvim
-- vimPlugins.vim-codefmt
-- vimPlugins.vim-go
-- vimPlugins.vim-markdown
-- vimPlugins.vim-ocaml
-- vimPlugins.vimtex
+If a lot of the tests fail `doCheck = false` is fine but please add a comment.
