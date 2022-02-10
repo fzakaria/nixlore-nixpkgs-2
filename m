@@ -1,21 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.identify: 2.4.8 -> 2.4.9
-Date: Thu, 10 Feb 2022 09:01:08 +0000
-Message-ID: <158929.c1034660459@nixpkgs.nixlore.dev>
-In-Reply-To: <158929@nixpkgs.nixlore.dev>
-References: <158929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages: bump default 5.10 -> 5.15
+Date: Thu, 10 Feb 2022 09:05:03 +0000
+Message-ID: <158919.rc803445576@nixpkgs.nixlore.dev>
+In-Reply-To: <158919.rc803406320@nixpkgs.nixlore.dev>
+References: <158919@nixpkgs.nixlore.dev> <158919.rc803406320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158929#issuecomment-1034660459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919#discussion_r803445576
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -35,7 +35,7 @@ in
+>      };
+>  
+>      boot.kernelPackages = mkOption {
+> -      default = pkgs.linuxPackages;
+> +      default = if stdenv.isi686 then pkgs.linuxKernel.packages.linux_5_10 else pkgs.linuxPackages;
 
-  3 packages built:
-
-- pre-commit
-- python310Packages.identify
-- python39Packages.identify
+Don't mind how we do it. Not really sure how best to do what you're suggested though, all of the various `linuxPackages`, `linuxKernel`, etc packages and aliases is a bit of a mess.
