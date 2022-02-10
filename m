@@ -1,36 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bleak: 0.14.1 -> 0.14.2
-Date: Thu, 10 Feb 2022 22:11:22 +0000
-Message-ID: <159040.c1035582786@nixpkgs.nixlore.dev>
-In-Reply-To: <159040@nixpkgs.nixlore.dev>
-References: <159040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusb1: 1.0.24 -> 1.0.25
+Date: Thu, 10 Feb 2022 22:23:26 +0000
+Message-ID: <159027.c1035592290@nixpkgs.nixlore.dev>
+In-Reply-To: <159027@nixpkgs.nixlore.dev>
+References: <159027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159040#issuecomment-1035582786
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159027#issuecomment-1035592290
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages built:
-
-- home-assistant-component-tests.adax
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.kulersky
-- home-assistant-component-tests.zerproc
-- idasen (python39Packages.idasen)
-- python310Packages.adax-local
-- python310Packages.bleak
-- python310Packages.fjaraskupan
-- python310Packages.halohome
-- python310Packages.idasen
-- python310Packages.pykulersky
-- python310Packages.pyzerproc
-- python39Packages.adax-local
-- python39Packages.bleak
-- python39Packages.fjaraskupan
-- python39Packages.halohome
-- python39Packages.pykulersky
-- python39Packages.pyzerproc
+Unfortunately, I don't have time to test this, but the change looks good.
