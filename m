@@ -1,17 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [bypass staging-next] Merge pull request #157631 from ivanbrennan/re-add-alsa-lib-patch
-Date: Thu, 10 Feb 2022 12:01:30 +0000
-Message-ID: <158949.c1034840112@nixpkgs.nixlore.dev>
-In-Reply-To: <158949@nixpkgs.nixlore.dev>
-References: <158949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell-language-server: make linking configureable in wrapper
+Date: Thu, 10 Feb 2022 12:05:39 +0000
+Message-ID: <158669.c1034843944@nixpkgs.nixlore.dev>
+In-Reply-To: <158669@nixpkgs.nixlore.dev>
+References: <158669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158949#issuecomment-1034840112
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158669#issuecomment-1034843944
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Previous check](https://gist.github.com/GrahamcOfBorg/7efaf5ab9cac9ce45dfed993d77b5d30) shows over 17k rebuilds. We might as well merge `staging-next` as that's not much higher anymore. EDIT: unless some more significant regression remains in there.
-
-I'm just worried that things are gonna stay broken while staging-next is figured out.
+See [a386d54](https://github.com/NixOS/nixpkgs/pull/158669/commits/a386d540d8db6fd4a611279f1d440ebaee4f3510).
