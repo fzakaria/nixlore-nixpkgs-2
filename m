@@ -1,24 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogoclient: drop
-Date: Thu, 10 Feb 2022 04:29:41 +0000
-Message-ID: <157060.rc803291974@nixpkgs.nixlore.dev>
-In-Reply-To: <157060.patch.91948945a137@nixpkgs.nixlore.dev>
-References: <157060@nixpkgs.nixlore.dev> <157060.patch.91948945a137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixosTests.nixos-test-driver: init
+Date: Thu, 10 Feb 2022 11:42:24 +0000
+Message-ID: <157161.rc803588020@nixpkgs.nixlore.dev>
+In-Reply-To: <157161.rc800151208@nixpkgs.nixlore.dev>
+References: <157161@nixpkgs.nixlore.dev> <157161.rc800151208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157060#discussion_r803291974
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157161#discussion_r803588020
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -367,9 +367,11 @@ mapAliases ({
->    gnupg20 = throw "gnupg20 has been removed from nixpkgs as upstream dropped support on 2017-12-31";# added 2020-07-12
->    gnuvd = throw "gnuvd was removed because the backend service is missing"; # added 2020-01-14
->    gmock = gtest; # moved from top-level 2021-03-14
-> +  go_1_12 = throw "go_1_12 has been removed"; # added 2020-04-26
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -804,23 +807,26 @@ def screen_matches(last: bool) -> bool:
+> [...]
+> -                    self.sleep(1)
+> -                    continue
+> -                console.seek(0)
+> -                matches = re.search(regex, console.read())
+> -                if matches is not None:
+> -                    return
+> +                    return False
+> +                # TODO: call run_callbacks() here
 
-Assuming this was readded by accident after it was removed in https://github.com/NixOS/nixpkgs/pull/157334.
-
-I've  removed again in https://github.com/NixOS/nixpkgs/pull/158885.
+Yeah, currently waiting for console text that never shows up breaks the cooperative multitasking model we use for `polling_condition`. Not for this PR tho.
