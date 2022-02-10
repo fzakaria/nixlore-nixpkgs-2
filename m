@@ -1,24 +1,79 @@
-From: "alexjp" <alexjp@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
-Date: Thu, 10 Feb 2022 00:30:04 +0000
-Message-ID: <158716.c1034353839@nixpkgs.nixlore.dev>
-In-Reply-To: <158716@nixpkgs.nixlore.dev>
-References: <158716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {vimPlugins,tree-sitter}: update
+Date: Thu, 10 Feb 2022 00:31:27 +0000
+Message-ID: <158845.c1034354830@nixpkgs.nixlore.dev>
+In-Reply-To: <158845@nixpkgs.nixlore.dev>
+References: <158845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1034353839
-X-GitHub-Login: alexjp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158845#issuecomment-1034354830
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It'd be great if anyone has any lead on which commit (if any) on master fixes the issue, I'd more than happy to backport the fix, if it's fixed
+Result of `nixpkgs-review pr 158845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry, wish I could help more, but only thing I can say is that its definitly on kf5 frameworks (not on plasma kwin or plasma at all).
+  2 packages failed to build:
 
-Test case: 
-* all stable releases of kf5 5.90 and plasma 5.24 -> bug happens (also happens with add widgets panel)
-* kf5 git version and plasma 5.24 stable release -> bug is fixed (windows don't move)
+- difftastic
+- vimPlugins.vim-clap
 
+  56 packages built:
 
-Anyway ... kf5 5.91 is released in 2 days :)
+- spacevim
+- tree-sitter-grammars.tree-sitter-cmake
+- tree-sitter-grammars.tree-sitter-commonlisp
+- tree-sitter-grammars.tree-sitter-elm
+- tree-sitter-grammars.tree-sitter-heex
+- tree-sitter-grammars.tree-sitter-latex
+- tree-sitter-grammars.tree-sitter-norg
+- tree-sitter-grammars.tree-sitter-org-nvim
+- tree-sitter-grammars.tree-sitter-php
+- tree-sitter-grammars.tree-sitter-python
+- tree-sitter-grammars.tree-sitter-r
+- tree-sitter-grammars.tree-sitter-rust
+- tree-sitter-grammars.tree-sitter-scss
+- tree-sitter-grammars.tree-sitter-supercollider
+- tree-sitter-grammars.tree-sitter-tlaplus
+- tree-sitter-grammars.tree-sitter-vim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.ale
+- vimPlugins.bufexplorer
+- vimPlugins.chadtree
+- vimPlugins.coc-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq_nvim
+- vimPlugins.ctrlp-vim
+- vimPlugins.edge
+- vimPlugins.fern-vim
+- vimPlugins.fidget-nvim
+- vimPlugins.formatter-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.julia-vim
+- vimPlugins.lightspeed-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.luasnip
+- vimPlugins.neorg
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-gps
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-ts-autotag
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.octo-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.packer-nvim
+- vimPlugins.presence-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.sonokai
+- vimPlugins.tabnine-vim
+- vimPlugins.telescope-coc-nvim
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-go
+- vimPlugins.vim-markdown
+- vimPlugins.vim-ocaml
+- vimPlugins.vimtex
