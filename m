@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchzip: remove need for overrideAttrs
-Date: Thu, 10 Feb 2022 22:55:44 +0000
-Message-ID: <158850.rc804206223@nixpkgs.nixlore.dev>
-In-Reply-To: <158850.patch.f157f2d0fdff@nixpkgs.nixlore.dev>
-References: <158850@nixpkgs.nixlore.dev> <158850.patch.f157f2d0fdff@nixpkgs.nixlore.dev>
+Date: Thu, 10 Feb 2022 22:55:59 +0000
+Message-ID: <158850.rc804206505@nixpkgs.nixlore.dev>
+In-Reply-To: <158850.rc804206223@nixpkgs.nixlore.dev>
+References: <158850@nixpkgs.nixlore.dev> <158850.rc804206223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158850#discussion_r804206223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158850#discussion_r804206505
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -})
 > +} // removeAttrs args [ "stripRoot" "extraPostFetch" "extension" ]))
 
-```suggestion
-} // removeAttrs args [ "stripRoot" "extraPostFetch" "extension" "nativeBuildInputs" ]))
-```
+or else specified nativeBuildInputs will likely remove unzip
