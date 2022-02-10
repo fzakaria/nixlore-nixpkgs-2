@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.70.2 -> 2.70.3
-Date: Thu, 10 Feb 2022 05:13:50 +0000
-Message-ID: <158891.patch.559a657dbf02@nixpkgs.nixlore.dev>
-In-Reply-To: <158891@nixpkgs.nixlore.dev>
-References: <158891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.11] nixos/wireless: backport WPA3 fixes
+Date: Thu, 10 Feb 2022 05:15:52 +0000
+Message-ID: <158824.r878336913@nixpkgs.nixlore.dev>
+In-Reply-To: <158824@nixpkgs.nixlore.dev>
+References: <158824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158891/commits/559a657dbf02d7f216873fe515f739bb710eeb12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158824#pullrequestreview-878336913
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 30f43c00a05d..c98058768b2e 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.70.2";
-+  version = "2.70.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "BVFFnIXNPaPVjdyQFv0ovlr1A/XhYVpxultRKslFgG8=";
-+    sha256 = "Iz+khBweGeOW23YH1Y9rdbozE8UL8Pzgey41MtXrfUY=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+LGTM
+
+Result of nixpkgs-review pr 158824 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
