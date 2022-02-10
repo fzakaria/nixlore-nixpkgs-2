@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gcenx" <Gcenx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus_sasl: 2.1.27 -> 2.1.28
-Date: Thu, 10 Feb 2022 19:13:48 +0000
-Message-ID: <158075.c1035366769@nixpkgs.nixlore.dev>
-In-Reply-To: <158075@nixpkgs.nixlore.dev>
-References: <158075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Thu, 10 Feb 2022 19:19:05 +0000
+Message-ID: <158534.c1035374967@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158075#issuecomment-1035366769
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1035374967
+X-GitHub-Login: Gcenx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I meant rather that it would be nice if moltenvk could be built against the tagged SDK versions of everything. 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/722
+That’s already the case for a MoltenVK release. But those aren’t always the latest release.
+
+Why not just go the same route as brew?, the dependencies are only required at build-time.
