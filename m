@@ -1,31 +1,40 @@
-From: "Babbaj" <babbaj45@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] looking-glass-client: disable native optimizations
-Date: Thu, 10 Feb 2022 00:43:45 +0000
-Message-ID: <158849.patch.2d6fa5a0ecea@nixpkgs.nixlore.dev>
-In-Reply-To: <158849@nixpkgs.nixlore.dev>
-References: <158849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchzip: remove need for overrideAttrs
+Date: Thu, 10 Feb 2022 00:44:20 +0000
+Message-ID: <158850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158849/commits/2d6fa5a0eceacd7d1889ad6a64f647a3f4ef0ac7
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158850
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/looking-glass-client/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Some minor cleanup
 
-diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-index 5d2be06db0a3..60db5708922f 100644
---- a/pkgs/applications/virtualization/looking-glass-client/default.nix
-+++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     wayland-protocols
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-mavx"; # Fix some sort of AVX compiler problem.
-+  cmakeFlags = [ "-DOPTIMIZE_FOR_NATIVE=OFF" ];
- 
-   postUnpack = ''
-     echo ${src.rev} > source/VERSION
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158850
+base-commit: ad18f1dd29835aaf1ef108c31145f4d51a013489
