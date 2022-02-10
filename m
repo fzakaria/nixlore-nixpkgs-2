@@ -1,40 +1,38 @@
-From: "kgtkr" <kgtkr@users.noreply.github.com>
+From: "kgtkr" <contact@kgtkr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqldef: init at 0.12.7
-Date: Thu, 10 Feb 2022 12:57:58 +0000
-Message-ID: <158959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kgtkr
+Date: Thu, 10 Feb 2022 12:57:59 +0000
+Message-ID: <158959.patch.4dea81f980cb@nixpkgs.nixlore.dev>
+In-Reply-To: <158959@nixpkgs.nixlore.dev>
+References: <158959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158959/commits/4dea81f980cbbc97c9ea7df61ea3cccc30919eea
 X-GitHub-Login: kgtkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add [sqldef](https://github.com/k0kubun/sqldef)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158959
-base-commit: 7e7827a76cf63b10450d24ab4b462195a778370c
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d0a3004e9ca1..9a2e36a68a2b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8927,6 +8927,15 @@
+     githubId = 546087;
+     name = "Kristoffer K. Føllesdal";
+   };
++  kgtkr = {
++    email = "contact@kgtkr.net";
++    github = "kgtkr";
++    githubId = 17868838;
++    name = "kgtkr";
++    keys = [{
++      fingerprint = "B30D BE93 81E0 3D5D F301 88C8 1F6E B951 9F57 3241";
++    }];
++  };
+   khaneliman = {
+     email = "khaneliman12@gmail.com";
+     github = "khaneliman";
