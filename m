@@ -1,31 +1,23 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngadmin: fix typo (enableParallelBuild)
-Date: Thu, 10 Feb 2022 19:39:29 +0000
-Message-ID: <159019.patch.c35e8a40b1c2@nixpkgs.nixlore.dev>
-In-Reply-To: <159019@nixpkgs.nixlore.dev>
-References: <159019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.31.1 -> 2.32
+Date: Thu, 10 Feb 2022 19:39:44 +0000
+Message-ID: <158870.r879354017@nixpkgs.nixlore.dev>
+In-Reply-To: <158870@nixpkgs.nixlore.dev>
+References: <158870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159019/commits/c35e8a40b1c2b2a4916d0e4b4c17cee898681015
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158870#pullrequestreview-879354017
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ngadmin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/ngadmin/default.nix b/pkgs/applications/networking/ngadmin/default.nix
-index 8392e0583454..f63fbfcf9503 100644
---- a/pkgs/applications/networking/ngadmin/default.nix
-+++ b/pkgs/applications/networking/ngadmin/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs =
-     [ autoreconfHook ]
-     ++ lib.optional withReadline readline;
--  enableParallelBuild = true;
-+  enableParallelBuilding = true;
-   configureFlags = with lib;
-     optional (!withReadline) "--without-readline"
-     ++ optional enableEmu "--enable-emu"
+LGTM
+
+Result of nixpkgs-review pr 158870 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- discordchatexporter-cli
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
