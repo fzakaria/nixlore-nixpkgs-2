@@ -1,39 +1,161 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dosbox-staging: 0.77.1 -> 0.78.1
-Date: Thu, 10 Feb 2022 03:26:05 +0000
-Message-ID: <158875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnucash: refactor
+Date: Thu, 10 Feb 2022 03:26:06 +0000
+Message-ID: <158875.patch.b4c1cf5e3671@nixpkgs.nixlore.dev>
+In-Reply-To: <158875@nixpkgs.nixlore.dev>
+References: <158875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158875/commits/b4c1cf5e3671e8fee1a55a1cc1f0258152e62a4f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also add myself as maintainer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/158875
-base-commit: 6cf4fe1ed6397ffa4686c95b2238725f9d0b95bb
+ pkgs/applications/office/gnucash/default.nix | 73 +++++++++++++-------
+ 1 file changed, 48 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index d6e5c4143a4a..a9d532a27c24 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -1,9 +1,10 @@
+-{ fetchurl
+-, lib
++{ lib
+ , stdenv
++, fetchurl
+ , aqbanking
+ , boost
+ , cmake
++, gettext
+ , glib
+ , glibcLocales
+ , gtest
+@@ -16,7 +17,6 @@
+ , libxml2
+ , libxslt
+ , makeWrapper
+-, perl
+ , perlPackages
+ , pkg-config
+ , swig
+@@ -28,13 +28,15 @@ stdenv.mkDerivation rec {
+   pname = "gnucash";
+   version = "4.9";
+ 
++  # raw source code doesn't work out of box; fetchFromGitHub not usable
+   src = fetchurl {
+-    url = "https://github.com/Gnucash/gnucash/releases/download/${version}/gnucash-${version}.tar.bz2";
+-    sha256 = "0bdpzb0wc9bjph5iff7133ppnkcqzfd10yi2qagij4mpq4q1qmcs";
++    url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}.tar.bz2";
++    hash = "sha256-mlUcMMG3EhmfwiJ6EJr7mE177xjhOBcLvHIlxsH6ty0=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
++    gettext
+     makeWrapper
+     wrapGAppsHook
+   ];
+@@ -53,11 +55,15 @@ stdenv.mkDerivation rec {
+     libofx
+     libxml2
+     libxslt
+-    perl
+     pkg-config
+     swig
+     webkitgtk
+-  ] ++ (with perlPackages; [ FinanceQuote DateManip ]);
++  ]
++  ++ (with perlPackages; [
++    DateManip
++    FinanceQuote
++    perl
++  ]);
+ 
+   patches = [
+     # this patch disables test-gnc-timezone and test-gnc-datetime which fail due to nix datetime challenges
+@@ -68,16 +74,14 @@ stdenv.mkDerivation rec {
+     ./0003-remove-valgrind.patch
+   ];
+ 
+-  preConfigure = ''
+-    export GUILE_AUTO_COMPILE=0 # this needs to be an env variable and not a cmake flag to suppress guile warning
+-  '';
++  # this needs to be an environment variable and not a cmake flag to suppress
++  # guile warning
++  GUILE_AUTO_COMPILE="0";
+ 
++  # `make check` target does not define its prerequisites but expects them to
++  # have already been built.  The list of targets below was built through trial
++  # and error based on failing tests.
+   doCheck = true;
+-
+-  /*
+-    GNUcash's `make check` target does not define its prerequisites but expects them to have already been built.
+-    The list of targets below was built through trial and error based on failing tests.
+-  */
+   preCheck = ''
+     make \
+       test-account-object \
+@@ -156,12 +160,15 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(
+-      --set GNC_DBD_DIR ${libdbiDrivers}/lib/dbd                                      # specify where db drivers are
+-      --set GSETTINGS_SCHEMA_DIR ${glib.makeSchemaPath "$out" "${pname}-${version}"}  # specify where nix puts the gnome settings schemas
++      # db drivers location
++      --set GNC_DBD_DIR ${libdbiDrivers}/lib/dbd
++      # gnome settings schemas location on Nix
++      --set GSETTINGS_SCHEMA_DIR ${glib.makeSchemaPath "$out" "${pname}-${version}"}
+     )
+   '';
+ 
+-  # wrapGAppsHook would wrap all binaries including the cli utils which need Perl wrapping
++  # wrapGAppsHook would wrap all binaries including the cli utils which need
++  # Perl wrapping
+   dontWrapGApps = true;
+ 
+   # gnucash is wrapped using the args constructed for wrapGAppsHook.
+@@ -176,15 +183,31 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Personal and small business double entry accounting application.";
++    homepage = "https://www.gnucash.org/";
++    description = "Free software for double entry accounting";
+     longDescription = ''
+-      Designed to be easy to use, yet powerful and flexible, GnuCash allows you to track bank accounts, stocks, income and expenses.
+-      As quick and intuitive to use as a checkbook register, it is based on professional accounting principles to ensure balanced books and accurate reports.
+-    '';
++      GnuCash is personal and small-business financial-accounting software,
++      freely licensed under the GNU GPL and available for GNU/Linux, BSD,
++      Solaris, Mac OS X and Microsoft Windows.
+ 
+-    homepage = "https://www.gnucash.org/";
++      Designed to be easy to use, yet powerful and flexible, GnuCash allows you
++      to track bank accounts, stocks, income and expenses. As quick and
++      intuitive to use as a checkbook register, it is based on professional
++      accounting principles to ensure balanced books and accurate reports.
++
++      Some interesting features:
++
++      - Double-Entry Accounting
++      - Stock/Bond/Mutual Fund Accounts
++      - Small-Business Accounting
++      - Reports, Graphs
++      - QIF/OFX/HBCI Import, Transaction Matching
++      - Scheduled Transactions
++      - Financial Calculations
++    '';
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.domenkozar ];
+-    platforms = platforms.linux;
++    maintainers = with maintainers; [ domenkozar AndersonTorres ];
++    platforms = platforms.unix;
+   };
+ }
++# TODO: investigate Darwin support
