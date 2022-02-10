@@ -1,13 +1,13 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vivaldi: add libpulseaudio as optional dependency
-Date: Thu, 10 Feb 2022 14:59:56 +0000
-Message-ID: <157940.rc803765182@nixpkgs.nixlore.dev>
+Date: Thu, 10 Feb 2022 15:02:33 +0000
+Message-ID: <157940.rc803768245@nixpkgs.nixlore.dev>
 In-Reply-To: <157940.rc802582893@nixpkgs.nixlore.dev>
 References: <157940@nixpkgs.nixlore.dev> <157940.rc802582893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157940#discussion_r803765182
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157940#discussion_r803768245
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , commandLineArgs ? ""
 > +, pulseSupport ? false, libpulseaudio ? null
 
-Using native pulseaudio support is preferred, when possible. It won't hurt people with an alsa setup.
+i've updated the branch, would you like to test it as well?
