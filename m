@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: 0.6.15 -> 0.6.16
+Subject: Re: [PATCH 0/1] batsignal: 1.3.2 -> 1.3.4
 Date: Thu, 10 Feb 2022 19:42:55 +0000
-Message-ID: <158859.r879357224@nixpkgs.nixlore.dev>
-In-Reply-To: <158859@nixpkgs.nixlore.dev>
-References: <158859@nixpkgs.nixlore.dev>
+Message-ID: <158990.r879357226@nixpkgs.nixlore.dev>
+In-Reply-To: <158990@nixpkgs.nixlore.dev>
+References: <158990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158859#pullrequestreview-879357224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158990#pullrequestreview-879357226
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158859 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 158990 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- calibre-web
+- batsignal
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
