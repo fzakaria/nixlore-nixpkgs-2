@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgal_5: 5.3.1 -> 5.4
-Date: Thu, 10 Feb 2022 23:06:15 +0000
-Message-ID: <159071.patch.54ebba0bb856@nixpkgs.nixlore.dev>
-In-Reply-To: <159071@nixpkgs.nixlore.dev>
-References: <159071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhumps: 3.5.0 -> 3.5.3
+Date: Thu, 10 Feb 2022 23:09:11 +0000
+Message-ID: <159070.c1035625540@nixpkgs.nixlore.dev>
+In-Reply-To: <159070@nixpkgs.nixlore.dev>
+References: <159070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159071/commits/54ebba0bb8568acf10859bfc7c770e9cee2a0804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159070#issuecomment-1035625540
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/CGAL/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 159070` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/CGAL/default.nix b/pkgs/development/libraries/CGAL/default.nix
-index 630ff8a6964f..2f2a0905d542 100644
---- a/pkgs/development/libraries/CGAL/default.nix
-+++ b/pkgs/development/libraries/CGAL/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cgal";
--  version = "5.3.1";
-+  version = "5.4";
- 
-   src = fetchFromGitHub {
-     owner = "CGAL";
-     repo = "releases";
-     rev = "CGAL-${version}";
--    sha256 = "sha256-atILY/d2b99v0Kk226KwJ/qEcJnWBhtge52wkz6Bgcg=";
-+    sha256 = "sha256-flrVWsvGAdGVCZ1Ygy9z30w6aU8WAzpMLv+JbP2CKjE=";
-   };
- 
-   # note: optional component libCGAL_ImageIO would need zlib and opengl;
+  2 packages built:
+
+- python310Packages.pyhumps
+- python39Packages.pyhumps
