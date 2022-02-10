@@ -1,39 +1,32 @@
-From: =?utf-8?q?Michal_Min=C3=A1=C5=99?= <mm@michojel.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megasync: 4.6.1.0 -> 4.6.3.0
-Date: Thu, 10 Feb 2022 09:58:54 +0000
-Message-ID: <158940.patch.1514c4d20700@nixpkgs.nixlore.dev>
-In-Reply-To: <158940@nixpkgs.nixlore.dev>
-References: <158940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages: bump default 5.10 -> 5.15
+Date: Thu, 10 Feb 2022 10:02:12 +0000
+Message-ID: <158919.rc803499172@nixpkgs.nixlore.dev>
+In-Reply-To: <158919.rc803406320@nixpkgs.nixlore.dev>
+References: <158919@nixpkgs.nixlore.dev> <158919.rc803406320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158940/commits/1514c4d20700712b74416f68f64af30a6e5618b3
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919#discussion_r803499172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Michal Minář <mm@michojel.cz>
----
- pkgs/applications/misc/megasync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -35,7 +35,7 @@ in
+>      };
+>  
+>      boot.kernelPackages = mkOption {
+> -      default = pkgs.linuxPackages;
+> +      default = if stdenv.isi686 then pkgs.linuxKernel.packages.linux_5_10 else pkgs.linuxPackages;
 
-diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
-index 4b273981fa9a..15b7060ff264 100644
---- a/pkgs/applications/misc/megasync/default.nix
-+++ b/pkgs/applications/misc/megasync/default.nix
-@@ -28,13 +28,13 @@
- }:
- mkDerivation rec {
-   pname = "megasync";
--  version = "4.6.1.0";
-+  version = "4.6.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "meganz";
-     repo = "MEGAsync";
-     rev = "v${version}_Linux";
--    sha256 = "0v2fvji9hs7valya0wx5qjx01c7yjld6nnp6m9gpxfkr30h5s5wb";
-+    sha256 = "1j86vr8n2a17my61vkmx83cay1ibllzjprl5bfwaby5ibh4zclz4";
-     fetchSubmodules = true;
-   };
- 
+I trust that there's only one place where the default kernel branch is defined, so my idea would mean
+```diff
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -530,3 +530,3 @@ in {
+   packageAliases = {
+-    linux_default = packages.linux_5_10;
++    linux_default = if stdenv.hostPlatform.isi686 then packages.linux_5_10 else packages.linux_5_15;
+     # Update this when adding the newest kernel major version!
+```
