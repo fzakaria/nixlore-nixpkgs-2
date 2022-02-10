@@ -1,15 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage: init at 0.6.0
-Date: Thu, 10 Feb 2022 16:54:29 +0000
-Message-ID: <158741.merged.1644512069@nixpkgs.nixlore.dev>
-In-Reply-To: <158741@nixpkgs.nixlore.dev>
-References: <158741@nixpkgs.nixlore.dev>
+Subject: Re: KWinFT: a kwin fork focused on performance, maintance, wayland/wlroots
+Date: Thu, 10 Feb 2022 16:55:45 +0000
+Message-ID: <158827.c1035161958@nixpkgs.nixlore.dev>
+In-Reply-To: <158827@nixpkgs.nixlore.dev>
+References: <158827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158741
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158827#issuecomment-1035161958
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5bab977a2ec7394a876b3f992fe4bd5fd6c3ef.
+https://github.com/cidkidnix/kwinft-nix, Here are the relevant packages, the Kwin patches under kwinft's directory are modified from the regular nixOS kwin patches
+
+EDIT: I personally don't use KDE anymore, but the last time I was using these packages they worked fine
