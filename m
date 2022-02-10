@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CaptainSpof" <CaptainSpof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pywizlight: 0.5.3 -> 0.5.5
-Date: Thu, 10 Feb 2022 11:54:10 +0000
-Message-ID: <158950.patch.7792dda961b6@nixpkgs.nixlore.dev>
-In-Reply-To: <158950@nixpkgs.nixlore.dev>
-References: <158950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
+Date: Thu, 10 Feb 2022 11:55:16 +0000
+Message-ID: <158716.c1034834179@nixpkgs.nixlore.dev>
+In-Reply-To: <158716@nixpkgs.nixlore.dev>
+References: <158716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158950/commits/7792dda961b622d881bf48c3323ad66270165ab2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1034834179
+X-GitHub-Login: CaptainSpof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywizlight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi, I have a bit of noobish question regarding this PR, do you have a simple way to test it locally with #154285 on top?
 
-diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
-index 94b89bcb3795..919b2a7574a7 100644
---- a/pkgs/development/python-modules/pywizlight/default.nix
-+++ b/pkgs/development/python-modules/pywizlight/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pywizlight";
--  version = "0.5.3";
-+  version = "0.5.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sbidy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-CbbnCNHmc2yoKX8hDUCD8gIvDX5HNL3HYKpbJjLgQwk=";
-+    sha256 = "sha256-1iu+Ztwwm97fyBWyYkFiATxjJYVLiW1y0QmSO2LzjMo=";
-   };
- 
-   propagatedBuildInputs = [
+I tried to manually rebase your branches (from nixpkgs master) but the auto-merging failed.
+Checking out this branch and manually cherry picking the 2 changed files from #154285 did not work either.
