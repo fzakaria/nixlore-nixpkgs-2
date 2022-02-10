@@ -1,20 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 5.2.4 -> 5.2.5
-Date: Thu, 10 Feb 2022 21:10:46 +0000
-Message-ID: <159034.c1035521354@nixpkgs.nixlore.dev>
-In-Reply-To: <159034@nixpkgs.nixlore.dev>
-References: <159034@nixpkgs.nixlore.dev>
+Subject: Re: Matplotlib Qt backend does not work on Wayland
+Date: Thu, 10 Feb 2022 21:10:49 +0000
+Message-ID: <158806.c1035521397@nixpkgs.nixlore.dev>
+In-Reply-To: <158806@nixpkgs.nixlore.dev>
+References: <158806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159034#issuecomment-1035521354
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158806#issuecomment-1035521397
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- esphome
-- platformio
+I was thinking about implementing https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh in python and putting it in the pyqt5 module. This would act only for use of pyqt5 as a library in a development environment. The applications would need to be wrapped to "freeze" the paths.
