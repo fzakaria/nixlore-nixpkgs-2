@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ms-dotnettools-csharp: 1.23.15 -> 1.23.16 and add Darwin support
-Date: Tue, 08 Feb 2022 02:13:30 +0000
-Message-ID: <147965.merged.1644286410@nixpkgs.nixlore.dev>
-In-Reply-To: <147965@nixpkgs.nixlore.dev>
-References: <147965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafkactl: init at 1.23.1
+Date: Thu, 10 Feb 2022 09:59:47 +0000
+Message-ID: <148041.c1034720604@nixpkgs.nixlore.dev>
+In-Reply-To: <148041@nixpkgs.nixlore.dev>
+References: <148041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148041#issuecomment-1034720604
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f612da79b462f0c86f5c0513a1fa495a768f717f.
+ping @kalbasit
