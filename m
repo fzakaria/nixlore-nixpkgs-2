@@ -1,31 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] hadoop: add aarch64 support
-Date: Thu, 10 Feb 2022 03:54:12 +0000
-Message-ID: <158613.rc803280639@nixpkgs.nixlore.dev>
-In-Reply-To: <158613.patch.2cf96863d1ba@nixpkgs.nixlore.dev>
-References: <158613@nixpkgs.nixlore.dev> <158613.patch.2cf96863d1ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrogram: 1.3.7 -> 1.4.3
+Date: Thu, 10 Feb 2022 03:55:04 +0000
+Message-ID: <158874.r878302491@nixpkgs.nixlore.dev>
+In-Reply-To: <158874@nixpkgs.nixlore.dev>
+References: <158874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613#discussion_r803280639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158874#pullrequestreview-878302491
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-> @@ -1,23 +1,39 @@
-> [...]
-> +, zlib
-> +, zstd
->  , openssl
->  }:
->  
->  with lib;
->  
->  let
+Approved.
 
-probably going to need to make an assertion
+LGTM
 
-```
-attribute 'i686-linux' missing, at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/applications/networking/cluster/hadoop/default.nix:31:18
-```
+Result of nixpkgs-review pr 158874 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.pyrogram
+- python39Packages.pyrogram
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
