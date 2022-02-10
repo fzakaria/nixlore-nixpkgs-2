@@ -1,44 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] talosctl: install completion
+Subject: [PATCH 1/1] olm: 3.2.9 -> 3.2.10
 Date: Thu, 10 Feb 2022 21:12:30 +0000
-Message-ID: <159043.patch.559d566e87bc@nixpkgs.nixlore.dev>
-In-Reply-To: <159043@nixpkgs.nixlore.dev>
-References: <159043@nixpkgs.nixlore.dev>
+Message-ID: <159044.patch.a36d076f8262@nixpkgs.nixlore.dev>
+In-Reply-To: <159044@nixpkgs.nixlore.dev>
+References: <159044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159043/commits/559d566e87bc395197d76b2aa1a4f786d7b7b3d7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159044/commits/a36d076f8262cf560eec7b7fc22d37bdeaaff601
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/talosctl/default.nix           | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/olm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-index e9202205ea9a..675bbe2ca7fa 100644
---- a/pkgs/applications/networking/cluster/talosctl/default.nix
-+++ b/pkgs/applications/networking/cluster/talosctl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
+index baae8ae81b72..6392383c983f 100644
+--- a/pkgs/development/libraries/olm/default.nix
++++ b/pkgs/development/libraries/olm/default.nix
+@@ -2,14 +2,14 @@
  
- buildGoModule rec {
-   pname = "talosctl";
-@@ -33,6 +33,15 @@ buildGoModule rec {
+ stdenv.mkDerivation rec {
+   pname = "olm";
+-  version = "3.2.9";
++  version = "3.2.10";
  
-   subPackages = [ "cmd/talosctl" ];
+   src = fetchFromGitLab {
+     domain = "gitlab.matrix.org";
+     owner = "matrix-org";
+     repo = pname;
+     rev = version;
+-    sha256 = "1vcxxnhsskvnkmk5ial31mvbhs1jwriw8ngyhfslbd30fr9ylw08";
++    sha256 = "0v0w98m11r2rqvlrxssnzhqkaxmpbi5s3rkk3csfzhhkpgiv46km";
+   };
  
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd talosctl \
-+      --bash <($out/bin/talosctl completion bash) \
-+      --fish <($out/bin/talosctl completion fish) \
-+      --zsh <($out/bin/talosctl completion zsh)
-+  '';
-+
-   doCheck = false;
- 
-   meta = with lib; {
+   nativeBuildInputs = [ cmake ];
