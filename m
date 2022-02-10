@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.21.1 -> 2.22.1
-Date: Thu, 10 Feb 2022 20:25:05 +0000
-Message-ID: <159006.closed.1644524705@nixpkgs.nixlore.dev>
-In-Reply-To: <159006@nixpkgs.nixlore.dev>
-References: <159006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.4 -> 11.0.6
+Date: Thu, 10 Feb 2022 20:25:50 +0000
+Message-ID: <159000.r879400134@nixpkgs.nixlore.dev>
+In-Reply-To: <159000@nixpkgs.nixlore.dev>
+References: <159000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159006
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159000#pullrequestreview-879400134
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Works for me
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
