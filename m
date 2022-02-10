@@ -1,17 +1,25 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nuget2nix: init at unstable-2022-02-08
-Date: Thu, 10 Feb 2022 02:04:51 +0000
-Message-ID: <158739.c1034413389@nixpkgs.nixlore.dev>
-In-Reply-To: <158739@nixpkgs.nixlore.dev>
-References: <158739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: fix meta
+Date: Thu, 10 Feb 2022 02:07:29 +0000
+Message-ID: <158844.c1034415120@nixpkgs.nixlore.dev>
+In-Reply-To: <158844@nixpkgs.nixlore.dev>
+References: <158844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158739#issuecomment-1034413389
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158844#issuecomment-1034415120
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is only when building the passthru.fetch-deps script, which isn't built when building the package as far as I know? (I may be wrong though, please correct me if so.)
+Weird, this was 0 rebuilds on aarch64-darwin:
 
-It isn't, only if you build the passthru script. That's something quite a few packages use though, and I plan on switching over the packages with a custom implementation in the future as well. It wouldn't be a huge issue if it were to depend on rust since it's only used when updating a package, but i think for something widely used like this it's nice to have as little dependencies as possible.
+```
+$ nix-env --option system aarch64-darwin -f /Users/jon/.cache/nixpkgs-review/pr-158844/nixpkgs -qaP --xml --out-path --show-trace --meta
+Nothing to be built.
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/158844
+
+$ nix-shell /Users/jon/.cache/nixpkgs-review/pr-158844/shell.nix
+```
