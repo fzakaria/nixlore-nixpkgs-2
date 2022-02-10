@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-cpufreq-plugin: 1.2.5 -> 1.2.6
-Date: Wed, 09 Feb 2022 22:37:40 +0000
-Message-ID: <157732.merged.1644446260@nixpkgs.nixlore.dev>
-In-Reply-To: <157732@nixpkgs.nixlore.dev>
-References: <157732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Beautify aliases
+Date: Thu, 10 Feb 2022 03:59:57 +0000
+Message-ID: <157913.c1034468955@nixpkgs.nixlore.dev>
+In-Reply-To: <157913@nixpkgs.nixlore.dev>
+References: <157913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157732
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157913#issuecomment-1034468955
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c3f67ec5ae08fe02a1ac504a36d97e6e83d07e1.
+https://github.com/NixOS/nixpkgs/pull/158080/commits/39669ea2b6de398c6bacee1e653a27934c5e1c3b
