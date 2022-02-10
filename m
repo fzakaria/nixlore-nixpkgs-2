@@ -1,24 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pontos: 22.2.1 -> 22.2.2
-Date: Thu, 10 Feb 2022 22:02:26 +0000
-Message-ID: <159055.r879576872@nixpkgs.nixlore.dev>
+Date: Thu, 10 Feb 2022 22:08:33 +0000
+Message-ID: <159055.c1035580503@nixpkgs.nixlore.dev>
 In-Reply-To: <159055@nixpkgs.nixlore.dev>
 References: <159055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159055#pullrequestreview-879576872
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159055#issuecomment-1035580503
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 159055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
-
-Result of nixpkgs-review pr 159055 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+  2 packages built:
 
 - python310Packages.pontos
 - python39Packages.pontos
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
