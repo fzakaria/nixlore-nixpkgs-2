@@ -1,15 +1,20 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: update electron to version 13, as 11 is EOL
-Date: Thu, 10 Feb 2022 21:09:04 +0000
-Message-ID: <158838.c1035519846@nixpkgs.nixlore.dev>
-In-Reply-To: <158838@nixpkgs.nixlore.dev>
-References: <158838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 5.2.4 -> 5.2.5
+Date: Thu, 10 Feb 2022 21:10:46 +0000
+Message-ID: <159034.c1035521354@nixpkgs.nixlore.dev>
+In-Reply-To: <159034@nixpkgs.nixlore.dev>
+References: <159034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158838#issuecomment-1035519846
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159034#issuecomment-1035521354
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense, I submitted https://github.com/NixOS/nixpkgs/pull/159042. Unless an objection arises I think I'll just bump super-productivity on the release branch by basically backporting #159042, because a broken package due to lack of security is worse than a breaking change.
+Result of `nixpkgs-review pr 159034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- esphome
+- platformio
