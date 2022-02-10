@@ -1,29 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidfuzz: 1.9.1 -> 2.0.2
-Date: Thu, 10 Feb 2022 03:53:41 +0000
-Message-ID: <158881.c1034466561@nixpkgs.nixlore.dev>
-In-Reply-To: <158881@nixpkgs.nixlore.dev>
-References: <158881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] hadoop: add aarch64 support
+Date: Thu, 10 Feb 2022 03:54:12 +0000
+Message-ID: <158613.rc803280639@nixpkgs.nixlore.dev>
+In-Reply-To: <158613.patch.2cf96863d1ba@nixpkgs.nixlore.dev>
+References: <158613@nixpkgs.nixlore.dev> <158613.patch.2cf96863d1ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158881#issuecomment-1034466561
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613#discussion_r803280639
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does someone know what I'm doing wrong?
+> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+> @@ -1,23 +1,39 @@
+> [...]
+> +, zlib
+> +, zstd
+>  , openssl
+>  }:
+>  
+>  with lib;
+>  
+>  let
+
+probably going to need to make an assertion
+
 ```
-CMake Error at /nix/store/irw4fr32wv87sq0d81ljxz9al30b7shq-python3.9-scikit-build-0.12.0/lib/python3.9/site-packages/skbuild/resources/cmake/targetLinkLibrariesWithDynamicLookup.cmake:579 (target_link_libraries):
-  The keyword signature for target_link_libraries has already been used with
-  the target "cpp_utils".  All uses of target_link_libraries with a target
-  must be either all-keyword or all-plain.
-
-  The uses of the keyword signature are here:
-
-   * src/cython/CMakeLists.txt:8 (target_link_libraries)
-
-Call Stack (most recent call first):
-  /nix/store/irw4fr32wv87sq0d81ljxz9al30b7shq-python3.9-scikit-build-0.12.0/lib/python3.9/site-packages/skbuild/resources/cmake/FindPythonExtensions.cmake:427 (target_link_libraries_with_dynamic_lookup)
-  src/cython/CMakeLists.txt:9 (python_extension_module)
+attribute 'i686-linux' missing, at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/applications/networking/cluster/hadoop/default.nix:31:18
 ```
