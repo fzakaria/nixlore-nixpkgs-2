@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 22.0 -> 22.1
-Date: Thu, 10 Feb 2022 19:29:33 +0000
-Message-ID: <158583.r879343646@nixpkgs.nixlore.dev>
-In-Reply-To: <158583@nixpkgs.nixlore.dev>
-References: <158583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.35.100 -> 1.35.101
+Date: Thu, 10 Feb 2022 19:29:35 +0000
+Message-ID: <158855.r879343685@nixpkgs.nixlore.dev>
+In-Reply-To: <158855@nixpkgs.nixlore.dev>
+References: <158855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158583#pullrequestreview-879343646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158855#pullrequestreview-879343685
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 158583 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 158855 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- snd
+- brave
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
