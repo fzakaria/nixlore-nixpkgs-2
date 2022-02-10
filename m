@@ -1,41 +1,23 @@
-From: "Congee" <congeec@qq.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbw: 1.4.1 -> 1.4.3
-Date: Thu, 10 Feb 2022 19:28:32 +0000
-Message-ID: <159015.patch.596543f23dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <159015@nixpkgs.nixlore.dev>
-References: <159015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 22.0 -> 22.1
+Date: Thu, 10 Feb 2022 19:29:33 +0000
+Message-ID: <158583.r879343646@nixpkgs.nixlore.dev>
+In-Reply-To: <158583@nixpkgs.nixlore.dev>
+References: <158583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159015/commits/596543f23dd8de768081a744e6635814549a9f1e
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158583#pullrequestreview-879343646
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rbw/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
-index 919fda9c67c5..9e3f0523473a 100644
---- a/pkgs/tools/security/rbw/default.nix
-+++ b/pkgs/tools/security/rbw/default.nix
-@@ -26,15 +26,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbw";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = pname;
--    sha256 = "sha256-RNdxAp3Q/xNrK1XcKZPMfuqxWzDtdhwT+nqG25SjJhI=";
-+    sha256 = "sha256-teeGKQNf+nuUcF9BcdiTV/ycENTbcGvPZZ34FdOO31k=";
-   };
- 
--  cargoSha256 = "sha256-I0KwHCmfYxgSF5IMHiPooaf2bypd6eYCOPSB+qnEBJY=";
-+  cargoSha256 = "sha256-Soquc3OuGlDsGSwNCvYOWQeraYpkzX1oJwmM03Rc3Jg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+LGTM
+
+Result of nixpkgs-review pr 158583 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- snd
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
