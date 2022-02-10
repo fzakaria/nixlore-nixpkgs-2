@@ -1,20 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-parser: fix build on armv7l-linux
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
 Date: Thu, 10 Feb 2022 03:03:30 +0000
-Message-ID: <158419.rc803263866@nixpkgs.nixlore.dev>
-In-Reply-To: <158419.rc803237971@nixpkgs.nixlore.dev>
-References: <158419@nixpkgs.nixlore.dev> <158419.rc803237971@nixpkgs.nixlore.dev>
+Message-ID: <158534.c1034443709@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158419#discussion_r803263866
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1034443709
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/http-parser/default.nix b/pkgs/development/libraries/http-parser/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchFromGitHub }:
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch}:
-
-Resolved with 6b88484.
+Pushed an update that should fix the failed ofborg evaluation.
