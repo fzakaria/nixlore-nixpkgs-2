@@ -1,46 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 2.0.146 -> 2.0.147
-Date: Thu, 10 Feb 2022 21:46:40 +0000
-Message-ID: <159054.patch.8e85f55f28e7@nixpkgs.nixlore.dev>
-In-Reply-To: <159054@nixpkgs.nixlore.dev>
-References: <159054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.theme-tomorrowkit: init at 0.1.4
+Date: Thu, 10 Feb 2022 21:47:05 +0000
+Message-ID: <159053.c1035555161@nixpkgs.nixlore.dev>
+In-Reply-To: <159053@nixpkgs.nixlore.dev>
+References: <159053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159054/commits/8e85f55f28e7d36b0e3d04e81184454d5557c488
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159053#issuecomment-1035555161
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 159053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index 338e00d79d19..d41884242137 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -6,20 +6,20 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "2.0.146";
-+  version = "2.0.147";
- 
-   src = fetchFromGitHub {
-     owner = "armosec";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-OSpT6S0jCw/svWl4q9CyZUwUB/cFAyiyWt+oXKVPSJ0=";
-+    hash = "sha256-5ESAvLCAQ6ttpuc3YGkUwUvvhHZj+QYXyx30fhVSP1Y=";
-   };
- 
-   nativeBuildInputs = [
-     installShellFiles
-   ];
- 
--  vendorSha256 = "sha256-p2bLZfwsSevaiAqciCfEvpdOx3WlVdWBHVXtLBMjLGA=";
-+  vendorSha256 = "sha256-xbOUggbu/4bNT07bD3TU/7CIDvgi6OtZLQzSqQykwRY=";
- 
-   ldflags = [
-     "-s"
+  1 package built:
+
+- vscode-extensions.ms-vscode.theme-tomorrowkit
