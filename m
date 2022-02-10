@@ -1,44 +1,38 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/90] python3Packages.sqlalchemy-jsonfield: 1.0.1.post0 -> 1.0.1.post0+2023-04-24
-Date: Thu, 10 Feb 2022 22:29:26 +0000
-Message-ID: <159064.patch.da8350d08bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/90] exploitdb: 2023-05-08 -> 2023-05-10
+Date: Thu, 10 Feb 2022 22:29:27 +0000
+Message-ID: <159064.patch.198efbbc9e07@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/da8350d08bd312b2850e83879f81795d008eef0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/198efbbc9e073c7e20bd654aa32be9e15043760d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump to unreleased version to support SQLAlchemy 2 and unbreak the
-build.
 ---
- .../python-modules/sqlalchemy-jsonfield/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-index b58fcffd94e5..c4129974154a 100644
---- a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index bd733d59f71b..5deebcfffa16 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "sqlalchemy-jsonfield";
--  version = "1.0.1.post0";
-+  version = "1.0.1.post0+2023-04-24";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2023-05-08";
++  version = "2023-05-10";
  
-   disabled = pythonOlder "3.7";
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "penguinolog";
-     repo = "sqlalchemy_jsonfield";
--    rev = "refs/tags/${version}";
--    hash = "sha256-dSvqUXZzr+s/v8QEtqrv6slI7p1akXwAxi68D9ctyuU=";
-+    rev = "a1efda9755055c1d382257fb4ef78006b713d07e";
-+    hash = "sha256-6l4LEGpA8dKPw8M4quStd1nWyshMNiwQojBCxKwRRXA=";
+   src = fetchFromGitLab {
+     owner = "exploit-database";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-MbSPBlepTQXCnPT9Yl/mB3N7HzJj8HwV3+ENOKdfYHo=";
++    hash = "sha256-09Z4RKLwJGcM11sD5gGBRRJ6ccSJuzDqoPYcr3I4Plg=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
+   nativeBuildInputs = [
