@@ -1,82 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.strenum: init at 0.4.7
-Date: Thu, 10 Feb 2022 12:26:12 +0000
-Message-ID: <158955.patch.bde9bd867b29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.limiter: 0.2.0 -> 0.3.0
+Date: Thu, 10 Feb 2022 12:26:13 +0000
+Message-ID: <158955.patch.363fe808aa43@nixpkgs.nixlore.dev>
 In-Reply-To: <158955@nixpkgs.nixlore.dev>
 References: <158955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158955/commits/bde9bd867b29d29445231cb60ab7a4f8757fbc19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158955/commits/363fe808aa4358052c11bc2c4b096e84d2081a7b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/strenum/default.nix        | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/strenum/default.nix
+ pkgs/development/python-modules/limiter/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/strenum/default.nix b/pkgs/development/python-modules/strenum/default.nix
-new file mode 100644
-index 000000000000..f287b2623a6b
---- /dev/null
-+++ b/pkgs/development/python-modules/strenum/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "strenum";
-+  version = "0.4.7";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "irgeek";
-+    repo = "StrEnum";
-+    rev = "v${version}";
-+    hash = "sha256-ktsPROIv/BbPinZfrBknI4c/WwRYGhWgmw209Hfg8EQ=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+    substituteInPlace pytest.ini \
-+      --replace " --cov=strenum --cov-report term-missing --black --pylint" ""
-+  '';
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "strenum"
-+  ];
-+
-+  meta = with lib; {
-+    description = "MOdule for enum that inherits from str";
-+    homepage = "https://github.com/irgeek/StrEnum";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e2f2fb9a9620..3f531602bc68 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9494,6 +9494,8 @@ in {
+diff --git a/pkgs/development/python-modules/limiter/default.nix b/pkgs/development/python-modules/limiter/default.nix
+index 1d496c2cf08d..cfc4d5bc79e4 100644
+--- a/pkgs/development/python-modules/limiter/default.nix
++++ b/pkgs/development/python-modules/limiter/default.nix
+@@ -2,12 +2,13 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
++, strenum
+ , token-bucket
+ }:
  
-   streamz = callPackage ../development/python-modules/streamz { };
+ buildPythonPackage rec {
+   pname = "limiter";
+-  version = "0.2.0";
++  version = "0.3.0";
+   format = "setuptools";
  
-+  strenum =  callPackage ../development/python-modules/strenum { };
-+
-   strict-rfc3339 = callPackage ../development/python-modules/strict-rfc3339 { };
+   disabled = pythonOlder "3.10";
+@@ -16,19 +17,15 @@ buildPythonPackage rec {
+     owner = "alexdelorenzo";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-h3XiCR/8rcCBwdhO6ExrrUE9piba5mssad3+t41scSk=";
++    hash = "sha256-9EkA7S549JLi6MxAXBC+2euPDrcJjW8IsQzMtij8+hA=";
+   };
  
-   strictyaml = callPackage ../development/python-modules/strictyaml { };
+   propagatedBuildInputs = [
++    strenum
+     token-bucket
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "token-bucket==0.2.0" "token-bucket>=0.2.0"
+-  '';
+-
+-  # Project has no tests
++  # Module has no tests
+   doCheck = false;
+ 
+   pythonImportsCheck = [
