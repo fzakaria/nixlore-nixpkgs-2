@@ -1,19 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-assistant: support senseme component
-Date: Thu, 10 Feb 2022 13:45:30 +0000
-Message-ID: <158867.c1034939653@nixpkgs.nixlore.dev>
+Date: Thu, 10 Feb 2022 13:46:12 +0000
+Message-ID: <158867.r878860744@nixpkgs.nixlore.dev>
 In-Reply-To: <158867@nixpkgs.nixlore.dev>
 References: <158867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158867#issuecomment-1034939653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158867#pullrequestreview-878860744
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thanks for adding it.
 
-- home-assistant-component-tests.senseme
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
