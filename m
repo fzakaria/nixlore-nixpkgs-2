@@ -1,19 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create patched versions of python packaging tools to avoid version checks
-Date: Thu, 10 Feb 2022 05:42:08 +0000
-Message-ID: <158892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: 0.7.0 -> 0.8.0
+Date: Thu, 10 Feb 2022 05:43:36 +0000
+Message-ID: <158567.r878352239@nixpkgs.nixlore.dev>
+In-Reply-To: <158567@nixpkgs.nixlore.dev>
+References: <158567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158567#pullrequestreview-878352239
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Versioning within python is usually a determinate to us. Should we just modify the main packaging packages to allow for a `--skip-version-check` option?
+Approved.
 
-cc @FRidh @mweinelt @fabaff @dotlambda
+LGTM
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/158892
+Result of nixpkgs-review pr 158567 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant-component-tests.wemo
+- python310Packages.pywemo
+- python39Packages.pywemo
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
