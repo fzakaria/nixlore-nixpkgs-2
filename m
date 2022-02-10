@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: emptty
-Date: Thu, 10 Feb 2022 05:38:01 +0000
-Message-ID: <158258.c1034513386@nixpkgs.nixlore.dev>
-In-Reply-To: <158258@nixpkgs.nixlore.dev>
-References: <158258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update vim-plugin-names
+Date: Thu, 10 Feb 2022 05:54:54 +0000
+Message-ID: <158492.c1034524999@nixpkgs.nixlore.dev>
+In-Reply-To: <158492@nixpkgs.nixlore.dev>
+References: <158492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158258#issuecomment-1034513386
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158492#issuecomment-1034524999
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a video on adding a package to nixpgks here: https://www.youtube.com/watch?v=fvj8H5yUKu8&t=28s
-
-Go applications are generally easy to add
+@jonringer Thanks, I got it that you want a clean & orthorhombic commit history,   it is done now, would you please have a review again?
