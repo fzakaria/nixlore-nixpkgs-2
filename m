@@ -1,19 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 2.0.146 -> 2.0.147
-Date: Thu, 10 Feb 2022 22:08:38 +0000
-Message-ID: <159054.c1035580569@nixpkgs.nixlore.dev>
-In-Reply-To: <159054@nixpkgs.nixlore.dev>
-References: <159054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bleak: 0.14.1 -> 0.14.2
+Date: Thu, 10 Feb 2022 22:11:22 +0000
+Message-ID: <159040.c1035582786@nixpkgs.nixlore.dev>
+In-Reply-To: <159040@nixpkgs.nixlore.dev>
+References: <159040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159054#issuecomment-1035580569
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159040#issuecomment-1035582786
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 159040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  18 packages built:
 
-- kubescape
+- home-assistant-component-tests.adax
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.kulersky
+- home-assistant-component-tests.zerproc
+- idasen (python39Packages.idasen)
+- python310Packages.adax-local
+- python310Packages.bleak
+- python310Packages.fjaraskupan
+- python310Packages.halohome
+- python310Packages.idasen
+- python310Packages.pykulersky
+- python310Packages.pyzerproc
+- python39Packages.adax-local
+- python39Packages.bleak
+- python39Packages.fjaraskupan
+- python39Packages.halohome
+- python39Packages.pykulersky
+- python39Packages.pyzerproc
