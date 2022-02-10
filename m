@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httpx-ntlm: 0.0.10 -> 1.0.0
-Date: Thu, 10 Feb 2022 11:02:09 +0000
-Message-ID: <158944.c1034782470@nixpkgs.nixlore.dev>
-In-Reply-To: <158944@nixpkgs.nixlore.dev>
-References: <158944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: update electron to version 13, as 11 is EOL
+Date: Thu, 10 Feb 2022 11:05:02 +0000
+Message-ID: <158838.c1034785315@nixpkgs.nixlore.dev>
+In-Reply-To: <158838@nixpkgs.nixlore.dev>
+References: <158838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158944#issuecomment-1034782470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158838#issuecomment-1034785315
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wapiti` will follow as soon as `httpcore` > 0.14.7 is available.
+Hmm so my testing shows electron 14 not actually being able to run the current super-productivity version (it freezes on the startup screen). Do you have opinions on how to fix this? I guess there's no other choice but to update super-productivity itself too, even though that's not really stable...
