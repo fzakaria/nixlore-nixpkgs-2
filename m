@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.djangoql: 0.17.0 -> 0.17.1
-Date: Thu, 10 Feb 2022 19:20:02 +0000
-Message-ID: <159002.r879333914@nixpkgs.nixlore.dev>
-In-Reply-To: <159002@nixpkgs.nixlore.dev>
-References: <159002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytelegrambotapi: 4.3.1 -> 4.4.0
+Date: Thu, 10 Feb 2022 19:20:23 +0000
+Message-ID: <159008.r879334286@nixpkgs.nixlore.dev>
+In-Reply-To: <159008@nixpkgs.nixlore.dev>
+References: <159008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159002#pullrequestreview-879333914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159008#pullrequestreview-879334286
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159002 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 159008 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- python310Packages.djangoql
-- python39Packages.djangoql
+- python310Packages.pytelegrambotapi
+- python39Packages.pytelegrambotapi
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
