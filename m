@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] php80: 8.0.14 -> 8.0.15
-Date: Thu, 10 Feb 2022 11:00:48 +0000
-Message-ID: <158560.rc803551139@nixpkgs.nixlore.dev>
-In-Reply-To: <158560.patch.3837738aa9b9@nixpkgs.nixlore.dev>
-References: <158560@nixpkgs.nixlore.dev> <158560.patch.3837738aa9b9@nixpkgs.nixlore.dev>
+Date: Thu, 10 Feb 2022 11:01:39 +0000
+Message-ID: <158560.rc803551820@nixpkgs.nixlore.dev>
+In-Reply-To: <158560.rc803551139@nixpkgs.nixlore.dev>
+References: <158560@nixpkgs.nixlore.dev> <158560.rc803551139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158560#discussion_r803551139
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158560#discussion_r803551820
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,8 +17,4 @@ Content-Transfer-Encoding: 8bit
 > -{ callPackage, lib, stdenv, ... }@_args:
 > +{ fetchpatch, callPackage, lib, stdenv, ... }@_args:
 
-```suggestion
-{ callPackage, lib, stdenv, ... }@_args:
-```
-
-That is unused. Did you try fetching the patch and it did not apply? If so we can remove it again.
+Yep, I have to remove it. The patch doesn't seems to fix the issue anyway.
