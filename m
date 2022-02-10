@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lambda-rie: 1.0 ->1.3
-Date: Thu, 10 Feb 2022 19:54:13 +0000
-Message-ID: <158917.c1035424926@nixpkgs.nixlore.dev>
-In-Reply-To: <158917@nixpkgs.nixlore.dev>
-References: <158917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.1 -> 0.13.2
+Date: Thu, 10 Feb 2022 19:55:42 +0000
+Message-ID: <158916.r879370735@nixpkgs.nixlore.dev>
+In-Reply-To: <158916@nixpkgs.nixlore.dev>
+References: <158916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158917#issuecomment-1035424926
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158916#pullrequestreview-879370735
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://user-images.githubusercontent.com/59103226/153486019-219105a8-40ee-4ba8-b112-4dd0953bf78f.png
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 158916 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.awscrt
+- python39Packages.awscrt
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
