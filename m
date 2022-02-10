@@ -1,63 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.pytest-asyncio: 0.17.2 -> 0.18.0
-Date: Thu, 10 Feb 2022 00:37:58 +0000
-Message-ID: <158848.patch.75b0cdb1b182@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.async_generator: use pytestCheckHook
+Date: Thu, 10 Feb 2022 00:37:59 +0000
+Message-ID: <158848.patch.7586ff3611dd@nixpkgs.nixlore.dev>
 In-Reply-To: <158848@nixpkgs.nixlore.dev>
 References: <158848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158848/commits/75b0cdb1b182dc27ea662633369cb2dd56a62563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158848/commits/7586ff3611dd5c6f1cfcef8f85b6e14c2c097e3f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytest-dev/pytest-asyncio/blob/v0.18.0/README.rst#changelog
 ---
- .../python-modules/pytest-asyncio/default.nix         | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../async_generator/default.nix               | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
-index 6401e1ce2c9b..b8d3dffa3b0b 100644
---- a/pkgs/development/python-modules/pytest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/async_generator/default.nix b/pkgs/development/python-modules/async_generator/default.nix
+index fb7dec6d6ed4..6f6da10a87f9 100644
+--- a/pkgs/development/python-modules/async_generator/default.nix
++++ b/pkgs/development/python-modules/async_generator/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy35, pytest, pytest-asyncio }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pytest-asyncio
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-   pname = "pytest-asyncio";
--  version = "0.17.2";
-+  version = "0.18.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4wDXvO6pDK0dQLnyfJTTa+GXf9Qtsi6ywYDUIdhkgGo=";
-+    hash = "sha256-PE66ogjfzj6cW3+UD5nZHSt6zg7b+j6Q4ACznE4j0j8=";
+   pname = "async-generator";
+@@ -12,17 +18,17 @@ buildPythonPackage rec {
+     sha256 = "6ebb3d106c12920aaae42ccb6f787ef5eefdcdd166ea3d628fa8476abe712144";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -36,6 +36,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     flaky
-     hypothesis
-+    flaky
-     pytestCheckHook
-   ];
+-  # no longer compatible with pytest-asyncio
+-  doCheck = false;
+-  checkInputs = [ pytest pytest-asyncio ];
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
  
-@@ -44,9 +45,9 @@ buildPythonPackage rec {
-   ];
+-  checkPhase = ''
+-    pytest -W error -ra -v --pyargs async_generator
+-  '';
++  pythonImportsCheck = [ "async_generator" ];
  
    meta = with lib; {
--    description = "library for testing asyncio code with pytest";
-+    description = "Library for testing asyncio code with pytest";
-     homepage = "https://github.com/pytest-dev/pytest-asyncio";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ];
+     description = "Async generators and context managers for Python 3.5+";
+     homepage = "https://github.com/python-trio/async_generator";
+     license = with licenses; [ mit asl20 ];
 +    maintainers = with maintainers; [ dotlambda ];
    };
  }
