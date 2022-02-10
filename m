@@ -1,73 +1,43 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "evax" <evax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare: 1.13 -> 1.13.04
-Date: Thu, 10 Feb 2022 15:49:23 +0000
-Message-ID: <158983.patch.3f126e7f30fb@nixpkgs.nixlore.dev>
-In-Reply-To: <158983@nixpkgs.nixlore.dev>
-References: <158983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.shap: fix broken package
+Date: Thu, 10 Feb 2022 15:52:40 +0000
+Message-ID: <158984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158983/commits/3f126e7f30fb7a443701d58bd169005dd13842d2
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158984
+X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/flare/default.nix | 2 +-
- pkgs/games/flare/engine.nix  | 4 ++--
- pkgs/games/flare/game.nix    | 4 ++--
- 3 files changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/flare/default.nix b/pkgs/games/flare/default.nix
-index 2093e162f941..3567a5886055 100644
---- a/pkgs/games/flare/default.nix
-+++ b/pkgs/games/flare/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildEnv, callPackage, makeWrapper, Cocoa }:
- 
- buildEnv {
--  name = "flare-1.13";
-+  name = "flare-1.13.04";
- 
-   paths = [
-     (callPackage ./engine.nix { inherit Cocoa; })
-diff --git a/pkgs/games/flare/engine.nix b/pkgs/games/flare/engine.nix
-index fa409857eab6..9e9215ada1f2 100644
---- a/pkgs/games/flare/engine.nix
-+++ b/pkgs/games/flare/engine.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flare-engine";
--  version = "1.13";
-+  version = "1.13.04";
- 
-   src = fetchFromGitHub {
-     owner = "flareteam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-53JCjVu6vG4js5UryQIccpD8qdS+EfxSyV4v2LOYe+c=";
-+    sha256 = "sha256-GPHPYcW0kBDGpZti2kFggNB4RVK/3eQ53M9mJvJuKXM=";
-   };
- 
-   patches = [ ./desktop.patch ];
-diff --git a/pkgs/games/flare/game.nix b/pkgs/games/flare/game.nix
-index 5a3d42379787..791af2645353 100644
---- a/pkgs/games/flare/game.nix
-+++ b/pkgs/games/flare/game.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flare-game";
--  version = "1.13";
-+  version = "1.13.04";
- 
-   src = fetchFromGitHub {
-     owner = "flareteam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zfZTHw8obq5/z9+mCY0LIq9suvyh91ypqpxc3dNxI4o=";
-+    sha256 = "sha256-7dEIagioM6OZXG+eNaYls8skHXSqGFXZuNhT0zhTFdY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+The package was marked as broken some time ago, then updated.
+
+###### Things done
+
+I reviewed the test suite and disabled the tests accessing the network
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158984
+base-commit: 8e8909f7d5a68228361b13ec4988fb9d2aaf5c09
