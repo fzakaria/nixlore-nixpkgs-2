@@ -1,21 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Replace transfig with fig2dev
-Date: Thu, 10 Feb 2022 13:47:02 +0000
-Message-ID: <156420.c1034941167@nixpkgs.nixlore.dev>
-In-Reply-To: <156420@nixpkgs.nixlore.dev>
-References: <156420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.6.0 -> 2.6.4
+Date: Thu, 10 Feb 2022 14:24:14 +0000
+Message-ID: <156493.rc803726498@nixpkgs.nixlore.dev>
+In-Reply-To: <156493.rc801643193@nixpkgs.nixlore.dev>
+References: <156493@nixpkgs.nixlore.dev> <156493.rc801643193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156420#issuecomment-1034941167
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156493#discussion_r803726498
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is this:
-```
-++ nix-env -f /nix/store/9wvzqbggrn9zcnpds8hdmpi7xvirpfi3-source --show-trace --argstr system aarch64-darwin --arg config '{ allowAliases = false; }' --option experimental-features no-url-literals -qa --drv-path --system-filter '*' --system --option build-users-group ''
-error: anonymous function at /nix/store/9wvzqbggrn9zcnpds8hdmpi7xvirpfi3-source/pkgs/development/tools/parsing/ragel/default.nix:1:1 called without required argument 'transfig'
-```
+> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+> @@ -4,13 +4,13 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "sumneko-lua-language-server";
+> -  version = "2.6.0";
+> +  version = "2.6.1";
 
-You need to update `ragel` dependency.
+@michaeladler Thanks. I've fixed it by updating the version to 2.6.4.
