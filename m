@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arb: 2.21.1 -> 2.22.1
-Date: Thu, 10 Feb 2022 18:53:55 +0000
-Message-ID: <159006.patch.a370113dfa8a@nixpkgs.nixlore.dev>
-In-Reply-To: <159006@nixpkgs.nixlore.dev>
-References: <159006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-resumable-media: 2.2.0 -> 2.2.1
+Date: Thu, 10 Feb 2022 18:54:09 +0000
+Message-ID: <158971.r879306344@nixpkgs.nixlore.dev>
+In-Reply-To: <158971@nixpkgs.nixlore.dev>
+References: <158971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159006/commits/a370113dfa8afb727740efbbd89e73966776f61e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158971#pullrequestreview-879306344
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/arb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/arb/default.nix b/pkgs/development/libraries/arb/default.nix
-index e47dcd8e0ba2..8e22fb7b3b18 100644
---- a/pkgs/development/libraries/arb/default.nix
-+++ b/pkgs/development/libraries/arb/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "arb";
--  version = "2.21.1";
-+  version = "2.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "fredrik-johansson";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-OBY2gKVnvrZLVrv+d6rXQLo026mrGB9eyNV4LESgrNI=";
-+    sha256 = "sha256-Xd3dy7zr4i3pULLFOYtedpS5Yj9Ljwyu6r4kfhRynmE=";
-   };
- 
-   buildInputs = [ mpir gmp mpfr flint ];
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/158971
+
+6 packages failed to build:
+dvc-with-remotes python310Packages.spacy python310Packages.textacy python39Packages.spacy python39Packages.spacy-transformers python39Packages.textacy
+
+17 packages built:
+python310Packages.gcsfs python310Packages.gensim python310Packages.google-cloud-automl python310Packages.google-cloud-bigquery python310Packages.google-cloud-storage python310Packages.google-resumable-media python310Packages.pathy python310Packages.smart-open python39Packages.gcsfs python39Packages.gensim python39Packages.google-cloud-automl python39Packages.google-cloud-bigquery python39Packages.google-cloud-storage python39Packages.google-resumable-media python39Packages.pathy python39Packages.smart-open snakemake
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
