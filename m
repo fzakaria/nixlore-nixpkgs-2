@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.23.1 -> 1.24.1
-Date: Thu, 10 Feb 2022 08:29:30 +0000
-Message-ID: <158828.r878480616@nixpkgs.nixlore.dev>
-In-Reply-To: <158828@nixpkgs.nixlore.dev>
-References: <158828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unbreak xine-lib, xine-ui and dvdstyler
+Date: Thu, 10 Feb 2022 08:29:41 +0000
+Message-ID: <158703.c1034625350@nixpkgs.nixlore.dev>
+In-Reply-To: <158703@nixpkgs.nixlore.dev>
+References: <158703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158828#pullrequestreview-878480616
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158703#issuecomment-1034625350
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+@ofborg build xine-ui
