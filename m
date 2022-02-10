@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.3.1058 -> 1.10.3.1075
-Date: Thu, 10 Feb 2022 14:15:25 +0000
-Message-ID: <158865.merged.1644502525@nixpkgs.nixlore.dev>
-In-Reply-To: <158865@nixpkgs.nixlore.dev>
-References: <158865@nixpkgs.nixlore.dev>
+Subject: Re: GitHub runner failing
+Date: Thu, 10 Feb 2022 14:21:29 +0000
+Message-ID: <158970.c1034978174@nixpkgs.nixlore.dev>
+In-Reply-To: <158970@nixpkgs.nixlore.dev>
+References: <158970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158865
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158970#issuecomment-1034978174
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d19e3fbbc5827397cf9924d0462eca0d138b9894.
+Thanks for reporting!
+
+I think, however, this isn't strictly a bug. The upstream runner assumes that its root directory is writable to store configuration data. When using Nix, the runner artifacts live in the Nix store which is read-only. Therefore, we patched the runner to have it consider the value of the environment variable `RUNNER_ROOT` as its root directory.
+
+Also refer to the NixOS module:
+
+https://github.com/NixOS/nixpkgs/blob/5bc03b163ad1fbd5339481e2d9827e9f8a658e60/nixos/modules/services/continuous-integration/github-runner.nix#L209-L218
