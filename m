@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/90] httpx: 1.3.0 -> 1.3.1
-Date: Thu, 10 Feb 2022 22:29:35 +0000
-Message-ID: <159064.patch.d29840b6d57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/90] python310Packages.sonos-websocket: 0.1.0 -> 0.1.1
+Date: Thu, 10 Feb 2022 22:29:36 +0000
+Message-ID: <159064.patch.951c6d093f6a@nixpkgs.nixlore.dev>
 In-Reply-To: <159064@nixpkgs.nixlore.dev>
 References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/d29840b6d57b6128c48bdcb8452e55a3d4283a98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064/commits/951c6d093f6af3140d79448f17e6c077551421ff
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/projectdiscovery/httpx/releases/tag/v1.3.1
+Changelog: https://github.com/jjlawren/sonos-websocket/releases/tag/0.1.1
 ---
- pkgs/tools/security/httpx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sonos-websocket/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/httpx/default.nix b/pkgs/tools/security/httpx/default.nix
-index 420806038774..2e17f5b2578c 100644
---- a/pkgs/tools/security/httpx/default.nix
-+++ b/pkgs/tools/security/httpx/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/sonos-websocket/default.nix b/pkgs/development/python-modules/sonos-websocket/default.nix
+index 195c6cabc327..95eb7124901d 100644
+--- a/pkgs/development/python-modules/sonos-websocket/default.nix
++++ b/pkgs/development/python-modules/sonos-websocket/default.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "httpx";
--  version = "1.3.0";
-+  version = "1.3.1";
+ buildPythonPackage rec {
+   pname = "sonos-websocket";
+-  version = "0.1.0";
++  version = "0.1.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "httpx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-u4nftveDvwco5sZa21z4MHf/5F+M0cQUGffueeJpyL4=";
-+    hash = "sha256-QTD8aPpsqfMcCWT+b4V5z6dIrVW86sVi5WqShN055P0=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "jjlawren";
+     repo = "sonos-websocket";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Pb+L+823Clka0IjVMVEx4A0tJsI1IUhrFbx5Jy+xkgg=";
++    hash = "sha256-8fHHaHvJKZOnzSaclt+TSQgcP2O6fmjU3+cF1nJpjOI=";
    };
  
--  vendorHash = "sha256-i/Fvuy9wzXot114BI0rIbLWDW70VEaDKGThTcTZLx1M=";
-+  vendorHash = "sha256-rXzAZTJtX9RhUjqo+Xllnh00fBaQH1Yne+gKqmxLXUU=";
- 
-   subPackages = [ "cmd/httpx" ];
- 
+   nativeBuildInputs = [
