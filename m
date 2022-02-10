@@ -1,35 +1,24 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 99.0.4844.17 -> 99.0.4844.27
-Date: Thu, 10 Feb 2022 20:00:45 +0000
-Message-ID: <159024.patch.c05f46f8bcd6@nixpkgs.nixlore.dev>
-In-Reply-To: <159024@nixpkgs.nixlore.dev>
-References: <159024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawlTiles: 0.27.1 -> 0.28.0
+Date: Thu, 10 Feb 2022 20:01:08 +0000
+Message-ID: <158931.r879376249@nixpkgs.nixlore.dev>
+In-Reply-To: <158931@nixpkgs.nixlore.dev>
+References: <158931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159024/commits/c05f46f8bcd667eac968220091b0010215886b00
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158931#pullrequestreview-879376249
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 0780b1361113..d9fd2c03eadd 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "99.0.4844.17",
--    "sha256": "18bhfy64rz4bilbzml33856azwzq4bhiisc2jlbncdnmk3x6n71s",
--    "sha256bin64": "1vaxcfgiww4skanny5ks431jyrnf0rgx7g850m29v8v49c3qflm8",
-+    "version": "99.0.4844.27",
-+    "sha256": "07srkycb92sajbxcjbwgjcj0xgb17k9i4b7cg50dvz3pwdvm7y8y",
-+    "sha256bin64": "1a3a66kmcim3f8wvi19330m2iixxngsfiwv44g8zz51qk4rg4wx3",
-     "deps": {
-       "gn": {
-         "version": "2022-01-10",
+LGTM
+
+Result of nixpkgs-review pr 158931 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- crawl
+- crawlTiles
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
