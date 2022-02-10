@@ -1,15 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 2.0.144 -> 2.0.146
-Date: Thu, 10 Feb 2022 12:32:45 +0000
-Message-ID: <158912.merged.1644496365@nixpkgs.nixlore.dev>
-In-Reply-To: <158912@nixpkgs.nixlore.dev>
-References: <158912@nixpkgs.nixlore.dev>
+Subject: lens: update to 5.3.4
+Date: Thu, 10 Feb 2022 12:33:20 +0000
+Message-ID: <158957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158912
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158957
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91dd0c80f650ed21cecf12102a97d283c59f78c4.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 5.2.6
+desired version: 5.3.4
+
+###### Notify maintainers
+
+maintainers: @dbirks
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/158957
