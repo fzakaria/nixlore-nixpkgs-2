@@ -1,40 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-python.nix: add test job sets
-Date: Fri, 11 Feb 2022 19:36:25 +0000
-Message-ID: <159322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-python.nix: add test job sets
+Date: Fri, 11 Feb 2022 19:36:26 +0000
+Message-ID: <159322.patch.80f0e03f1085@nixpkgs.nixlore.dev>
+In-Reply-To: <159322@nixpkgs.nixlore.dev>
+References: <159322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159322/commits/80f0e03f10854894e592ca334c1d5e355319477d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Avoid packages which have small downstream dependencies being skipped while doing large updates.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159322
-base-commit: 8f89db32523ac1a7105a8d439ff1cb8173a4c314
+ pkgs/top-level/release-python.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
+index af492cc4b987..d90be7f3bb4c 100644
+--- a/pkgs/top-level/release-python.nix
++++ b/pkgs/top-level/release-python.nix
+@@ -26,4 +26,22 @@ let
+         []);
+     in if res.success then res.value else []
+     );
+-in (mapTestOn (packagePython pkgs))
++
++  jobs = {
++    lib-tests = import ../../lib/tests/release.nix { inherit pkgs; };
++    pkgs-lib-tests = import ../pkgs-lib/tests { inherit pkgs; };
++
++    tested = pkgs.releaseTools.aggregate {
++      name = "python-tested";
++      meta.description = "Release-critical packages from the python package sets";
++      constituents = [
++        jobs.remarshal.x86_64-linux                 # Used in pkgs.formats helper
++        jobs.python39Packages.colorama.x86_64-linux  # Used in nixos test-driver
++        jobs.python39Packages.ptpython.x86_64-linux  # Used in nixos test-driver
++        jobs.python39Packages.requests.x86_64-linux  # Almost ubiquous package
++        jobs.python39Packages.sphinx.x86_64-linux    # Document creation for many packages
++      ];
++    };
++
++  } // (mapTestOn (packagePython pkgs));
++in jobs
