@@ -1,52 +1,103 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elementary-planner: 2.7 -> 3.0.5
-Date: Fri, 11 Feb 2022 14:16:32 +0000
-Message-ID: <159249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elementary-planner: 2.7 -> 3.0.5
+Date: Fri, 11 Feb 2022 14:16:33 +0000
+Message-ID: <159249.patch.cbd85bcda478@nixpkgs.nixlore.dev>
+In-Reply-To: <159249@nixpkgs.nixlore.dev>
+References: <159249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159249/commits/cbd85bcda4781101476fe22d98190ec9eec04576
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### TODO
-
-I removed the following from buildInputs only because things builds without them, but since the upstream commit message and change log does not explicitly say anything about them, I will check whether we should keep them later (as I did not handle any of the previous update).
-
-- [ ] See if we still need evolution-data-server
-- [ ] See if we still need glib-networking
-- [ ] See if we still need libical
-- [ ] See if we still need libpeas
-- [ ] See if we still need libsoup
-- [ ] See if we still need curl
-
-###### Motivation for this change
-
-https://github.com/alainm23/planner/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159249
-base-commit: f07923c543cdc1570ea790fc2567367bffc3c26e
+ .../office/elementary-planner/default.nix     | 28 ++++++-------------
+ 1 file changed, 8 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
+index d07133e9065e..b52845493717 100644
+--- a/pkgs/applications/office/elementary-planner/default.nix
++++ b/pkgs/applications/office/elementary-planner/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchFromGitHub
+ , meson
+ , ninja
+@@ -7,32 +8,26 @@
+ , python3
+ , vala
+ , wrapGAppsHook
+-, evolution-data-server
+-, libical
+ , libgee
+ , json-glib
+ , glib
+-, glib-networking
+ , sqlite
+-, libsoup
+ , libgdata
+ , gtk3
+-, pantheon /* granite, icons, maintainers */
++, pantheon /* granite, icons */
+ , webkitgtk
+-, libpeas
+ , libhandy
+-, curl
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-planner";
+-  version = "2.7";
++  version = "3.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "alainm23";
+     repo = "planner";
+     rev = version;
+-    sha256 = "sha256-3eFPGRcZWhzFYi52TbHmpFNLI0pWYcHbbBI7efqZwYE=";
++    sha256 = "sha256-Gba99ZNaQLAkHO/xGbXKljpph5Ckl+kXOsHVARRHkCo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,21 +41,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    evolution-data-server
+     glib
+-    glib-networking
+     gtk3
+     json-glib
+     libgee
+-    libical
+-    libpeas
+-    libsoup
++    libhandy
+     pantheon.elementary-icon-theme
+     pantheon.granite
+     sqlite
+     webkitgtk
+-    libhandy
+-    curl
+   ];
+ 
+   postPatch = ''
+@@ -80,12 +69,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Task manager with Todoist support designed for GNU/Linux 🚀️";
++    description = "Task manager with Todoist support designed for GNU/Linux";
+     homepage = "https://planner-todo.web.app";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ dtzWill ] ++ teams.pantheon.members;
+     platforms = platforms.linux;
+     mainProgram = "com.github.alainm23.planner";
+   };
+ }
+-
