@@ -1,15 +1,23 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.14 -> 0.9.16
-Date: Fri, 11 Feb 2022 13:07:25 +0000
-Message-ID: <158224.merged.1644584845@nixpkgs.nixlore.dev>
-In-Reply-To: <158224@nixpkgs.nixlore.dev>
-References: <158224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] blas/lapack: increase flexibility of wrappers
+Date: Fri, 11 Feb 2022 13:43:01 +0000
+Message-ID: <158484.rc804661309@nixpkgs.nixlore.dev>
+In-Reply-To: <158484.patch.39210e89c2ba@nixpkgs.nixlore.dev>
+References: <158484@nixpkgs.nixlore.dev> <158484.patch.39210e89c2ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158224
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158484#discussion_r804661309
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a97ecb575191fde5046adb0e5d2a2f846d6a8d28.
+> diff --git a/pkgs/build-support/alternatives/blas/default.nix b/pkgs/build-support/alternatives/blas/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv
+>  , lapack-reference, openblasCompat, openblas
+
+```suggestion
+, lapack-reference, openblas
+```
+`openblasCompat` is not needed anymore, if you use `blasProvider.override { blas64 = isILP64; }` further down, isn't it?
