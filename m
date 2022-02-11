@@ -1,44 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.temescal: init at 0.3
-Date: Fri, 11 Feb 2022 10:51:22 +0000
-Message-ID: <159203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.temescal: init at 0.3
+Date: Fri, 11 Feb 2022 10:51:23 +0000
+Message-ID: <159203.patch.07437f1b930d@nixpkgs.nixlore.dev>
+In-Reply-To: <159203@nixpkgs.nixlore.dev>
+References: <159203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159203/commits/07437f1b930da12cb2efeec0368a4cd23c9e4b45
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Module for interacting with LG speaker systems
-
-https://github.com/google/python-temescal
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159203
-base-commit: 4a198fea2c3c868e6269d2db50870c3b3d0cc3ca
+ .../python-modules/temescal/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/temescal/default.nix
+
+diff --git a/pkgs/development/python-modules/temescal/default.nix b/pkgs/development/python-modules/temescal/default.nix
+new file mode 100644
+index 000000000000..429b0a23d187
+--- /dev/null
++++ b/pkgs/development/python-modules/temescal/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, pycryptodome
++}:
++
++buildPythonPackage rec {
++  pname = "temescal";
++  version = "0.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-V1wsncIm4f6NPa6lwlO9pkDIFBG1K3VhmOQCwyrPGm4=";
++  };
++
++  propagatedBuildInputs = [
++    pycryptodome
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "temescal"
++  ];
++
++  meta = with lib; {
++    description = "Module for interacting with LG speaker systems";
++    homepage = "https://github.com/google/python-temescal";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e2f2fb9a9620..50b924d60643 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9656,6 +9656,8 @@ in {
+ 
+   telfhash = callPackage ../development/python-modules/telfhash { };
+ 
++  temescal = callPackage ../development/python-modules/temescal { };
++
+   tempest = callPackage ../development/python-modules/tempest { };
+ 
+   tempita = callPackage ../development/python-modules/tempita { };
