@@ -1,15 +1,17 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] rust-analyzer: 2022-01-31 -> 2022-02-07
-Date: Fri, 11 Feb 2022 17:29:54 +0000
-Message-ID: <158734.closed.1644600594@nixpkgs.nixlore.dev>
-In-Reply-To: <158734@nixpkgs.nixlore.dev>
-References: <158734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: 1.4.1 -> 1.4.3
+Date: Fri, 11 Feb 2022 19:33:27 +0000
+Message-ID: <159015.c1036548266@nixpkgs.nixlore.dev>
+In-Reply-To: <159015@nixpkgs.nixlore.dev>
+References: <159015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158734
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159015#issuecomment-1036548266
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/725
