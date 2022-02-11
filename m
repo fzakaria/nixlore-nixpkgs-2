@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boronine" <boronine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: 4.1.2 -> 4.1.6
-Date: Fri, 11 Feb 2022 02:52:07 +0000
-Message-ID: <159119.patch.b3feaf0072a0@nixpkgs.nixlore.dev>
-In-Reply-To: <159119@nixpkgs.nixlore.dev>
-References: <159119@nixpkgs.nixlore.dev>
+Subject: neko fails to build on aarch64-darwin (M1 macOS)
+Date: Fri, 11 Feb 2022 02:54:28 +0000
+Message-ID: <159120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159119/commits/b3feaf0072a06705dc38e921278f2942a184d4a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159120
+X-GitHub-Login: boronine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+neko fails to build on aarch64-darwin. The error is:
+```
+error: unknown target CPU 'armv8.3-a+crypto+sha2+aes+crc+fp16+lse+simd+ras+rdm+rcpc'
+```
+aarch64-darwin support is WIP in neko: https://github.com/HaxeFoundation/neko/pull/224 Once that PR is merged and a new release of neko is made, we should be able to fix this issue by bumping the neko version in nixpkgs. This should also unblock Haxe on aarch64-darwin as that depends on neko.
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-index 003608ea6020..24cc45a3aaf8 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "4.1.2";
-+  version = "4.1.6";
- 
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "sha256-fXrpTOA6Uh4DgGU+3A7SV23Sb+Z2Ud4rCPmMk5I1MnA=";
-+    sha256 = "sha256-Q4YYdMUd/T8tGGcakhoLdHvWsHwOq7LgIb77sr2OWuQ=";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+nix-shell -p neko
+```
+### Expected behavior
+Expecting the package to build
+
+### Notify maintainers
+@marcweber @locallycompact
+
+### Metadata
+```console
+alexei@m1 hsluv % nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.3.0, macOS 12.2`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(alexei): `"nixpkgs-21.11pre325289.f790fcd0bea"`
+ - nixpkgs: `/Users/alexei/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159120
