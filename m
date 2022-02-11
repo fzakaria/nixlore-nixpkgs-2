@@ -1,18 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make tree-sitter grammar list extensible
-Date: Fri, 11 Feb 2022 19:07:45 +0000
-Message-ID: <159319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swagger-spec-validator: 2.5.0 -> 2.7.4, fix build
+Date: Fri, 11 Feb 2022 19:10:33 +0000
+Message-ID: <159318.c1036530510@nixpkgs.nixlore.dev>
+In-Reply-To: <159318@nixpkgs.nixlore.dev>
+References: <159318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159319
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159318#issuecomment-1036530510
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently it's not possible to modify the list of tree-sitter grammars through the usual extension mechanisms (e.g. overlays), so this makes it inconvenient to test out new grammars locally without upstreaming to Nixpkgs. A way to override or extend the list of grammars would be useful.
+failures look unrelated:
+```
+https://github.com/NixOS/nixpkgs/pull/159318
 
-cc @figsoda @Profpatsch
+3 packages failed to build:
+powerdns-admin python310Packages.bravado-core python39Packages.bravado-core
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/159319
+2 packages built:
+python310Packages.swagger-spec-validator python39Packages.swagger-spec-validator
+```
