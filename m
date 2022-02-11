@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: unstable-2021-11-12 -> unstable-2022-02-10
-Date: Fri, 11 Feb 2022 01:28:39 +0000
-Message-ID: <159101.closed.1644542919@nixpkgs.nixlore.dev>
-In-Reply-To: <159101@nixpkgs.nixlore.dev>
-References: <159101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kepubify: remove outdated tag
+Date: Fri, 11 Feb 2022 01:28:43 +0000
+Message-ID: <159096.merged.1644542923@nixpkgs.nixlore.dev>
+In-Reply-To: <159096@nixpkgs.nixlore.dev>
+References: <159096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159101
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159096
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0b73c4a1bc49f20ce9055563d57c84ea14cf623c.
