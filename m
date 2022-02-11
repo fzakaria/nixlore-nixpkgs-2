@@ -1,17 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xyce 7.4 (second attempt)
-Date: Fri, 11 Feb 2022 12:09:35 +0000
-Message-ID: <155108.r878767771@nixpkgs.nixlore.dev>
-In-Reply-To: <155108@nixpkgs.nixlore.dev>
-References: <155108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.frozendict: 2.2.0 -> 2.3.0
+Date: Fri, 11 Feb 2022 13:22:28 +0000
+Message-ID: <155546.c1036208707@nixpkgs.nixlore.dev>
+In-Reply-To: <155546@nixpkgs.nixlore.dev>
+References: <155546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155108#pullrequestreview-878767771
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155546#issuecomment-1036208707
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@risicle Could try to resolve the conflict?
 
-Just noticed that the fetching could be done in a more standard / simpler way. When that's fixed, I think this is ready to merge.
+Also there is already version 2.3.0 available
