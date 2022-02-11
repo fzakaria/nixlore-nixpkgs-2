@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.h2: update homepage
-Date: Fri, 11 Feb 2022 16:23:56 +0000
-Message-ID: <159277.merged.1644596636@nixpkgs.nixlore.dev>
-In-Reply-To: <159277@nixpkgs.nixlore.dev>
-References: <159277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.64.0 -> 1.64.2
+Date: Fri, 11 Feb 2022 16:35:33 +0000
+Message-ID: <159090.merged.1644597333@nixpkgs.nixlore.dev>
+In-Reply-To: <159090@nixpkgs.nixlore.dev>
+References: <159090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159090
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8afdc98bd27d1a2f5fc8ab9117120a02165d0347.
+Merged into master as 5aa4f13fe4ed1adb5946fc977f44a5669fe36d0c.
