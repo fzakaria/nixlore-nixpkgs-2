@@ -1,41 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formula: init at 2.0
-Date: Fri, 11 Feb 2022 01:58:40 +0000
-Message-ID: <157626.c1035723664@nixpkgs.nixlore.dev>
-In-Reply-To: <157626@nixpkgs.nixlore.dev>
-References: <157626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: init at 25.5.1
+Date: Fri, 11 Feb 2022 03:13:35 +0000
+Message-ID: <157921.r879742910@nixpkgs.nixlore.dev>
+In-Reply-To: <157921@nixpkgs.nixlore.dev>
+References: <157921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157626#issuecomment-1035723664
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157921#pullrequestreview-879742910
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the alternative way you suggested it seems the wrapper gets placed in `$out/bin/runtimes`
+Approved.
 
-```
-result
-├── bin
-│   └── runtimes
-└── lib
-    └── formula-dotnet
-        ├── Antlr4.Runtime.Standard.dll
-        ├── CommandLine.deps.json
-        ├── CommandLine.dll
-        ├── CommandLine.pdb
-        ├── CommandLine.runtimeconfig.json
-        ├── Core.dll
-        ├── Core.pdb
-        ├── Microsoft.Z3.dll
-        └── runtimes
-            ├── macos
-            │   └── native
-            │       └── libz3.dylib
-            ├── ubuntu-x64
-            │   └── native
-            │       └── libz3.so
-            └── win-x64
-                └── native
-                    └── libz3.dll
-```
+The code looks good to me.
+
+Builds and works.
+
+I tested it with my account. Starting linux games works well. Tested with one game made in Unity engine and one in Godot. Not tested all settings. Some might not work.
+
+Thanks for your contribution! :sparkles:
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
