@@ -1,15 +1,15 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: pass always -B and -L together to avoid mixing parts of libc
-Date: Fri, 11 Feb 2022 21:09:12 +0000
-Message-ID: <158047.c1036624796@nixpkgs.nixlore.dev>
-In-Reply-To: <158047@nixpkgs.nixlore.dev>
-References: <158047@nixpkgs.nixlore.dev>
+Subject: Re: bootstrap linux mixes crt1 from bootstrap libc and libc.so.6 from new libc, sometimes fails linking
+Date: Fri, 11 Feb 2022 21:10:33 +0000
+Message-ID: <158042.c1036625772@nixpkgs.nixlore.dev>
+In-Reply-To: <158042@nixpkgs.nixlore.dev>
+References: <158042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158047#issuecomment-1036624796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158042#issuecomment-1036625772
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version should be better now. Ready for review.
+Fixed ordering with proposed https://github.com/NixOS/nixpkgs/pull/158047. It does not fix glibc-2.35 yet, but I think it's an improvement.
