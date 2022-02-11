@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl - add wrapper with output derivation overridable
-Date: Fri, 11 Feb 2022 15:26:27 +0000
-Message-ID: <158018.c1036330899@nixpkgs.nixlore.dev>
-In-Reply-To: <158018@nixpkgs.nixlore.dev>
-References: <158018@nixpkgs.nixlore.dev>
+Subject: Re: Source Sans Por font package renamed font breaking all referenes to it
+Date: Fri, 11 Feb 2022 16:42:32 +0000
+Message-ID: <157972.c1036401185@nixpkgs.nixlore.dev>
+In-Reply-To: <157972@nixpkgs.nixlore.dev>
+References: <157972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158018#issuecomment-1036330899
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157972#issuecomment-1036401185
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > which will not work unless the package also uses #119942 (if this change is compatible with that) or the user also updates url
-> 
-> @jtojnar Can you please explain why it wouldn't work as-is?
-
-`url` would still contain reference to the old version.
- 
-> If `makeOverridable` has a fixed cost to all calls, then could we reduce it by removing the `makeOverridable` from the `callPackage`?
-
-That would be a very bad BC break, we widely rely on being able to override `callPackage` arguments in Nixpkgs and recommend it to users liberally so presumably it is also very common outside of Nixpkgs.
+We should be able to deal with this through fontconfig.
