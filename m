@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
-Date: Fri, 11 Feb 2022 21:52:11 +0000
-Message-ID: <158534.c1036656982@nixpkgs.nixlore.dev>
-In-Reply-To: <158534@nixpkgs.nixlore.dev>
-References: <158534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.responses: 0.17.0 -> 0.18.0
+Date: Fri, 11 Feb 2022 23:23:02 +0000
+Message-ID: <158149.merged.1644621782@nixpkgs.nixlore.dev>
+In-Reply-To: <158149@nixpkgs.nixlore.dev>
+References: <158149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1036656982
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158149
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sdk-* are SDK releases; plain version number tags are updates to a spec version, which are more frequent than SDK releases and may not include changes not due to the spec (e.g. bugfixes).
+Merged into staging as 6909b647ed44c44e0e6a85bfe61476d5b8f33e43.
