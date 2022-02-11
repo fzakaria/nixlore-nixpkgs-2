@@ -1,15 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "psydvl" <psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-checksums: 0.1.11 -> 0.1.12
-Date: Fri, 11 Feb 2022 09:40:05 +0000
-Message-ID: <150349.merged.1644572405@nixpkgs.nixlore.dev>
-In-Reply-To: <150349@nixpkgs.nixlore.dev>
-References: <150349@nixpkgs.nixlore.dev>
+Subject: Re: Vulkan disabled in chromium: Couldn't open libvulkan.so.1
+Date: Fri, 11 Feb 2022 15:19:19 +0000
+Message-ID: <150398.c1036323888@nixpkgs.nixlore.dev>
+In-Reply-To: <150398@nixpkgs.nixlore.dev>
+References: <150398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150349
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150398#issuecomment-1036323888
+X-GitHub-Login: psydvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 340101132ae106602304afdb6eb799451124452b.
+Temporary solution:
+`nix-shell -p vulkan-loader --run chromium`
+or
+`LD_LIBRARY_PATH=$(nix eval --raw nixpkgs.vulkan-loader)/lib:$LD_LIBRARY_PATH chromium`
+
+or, on flakes,
+`LD_LIBRARY_PATH=$(nix eval --raw nixpkgs#vulkan-loader)/lib:$LD_LIBRARY_PATH chromium`
