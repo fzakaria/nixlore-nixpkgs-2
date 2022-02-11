@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-unstable: 2021-08-11 -> 2021-12-17
-Date: Thu, 10 Feb 2022 22:21:08 +0000
-Message-ID: <152427.c1035590494@nixpkgs.nixlore.dev>
-In-Reply-To: <152427@nixpkgs.nixlore.dev>
-References: <152427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seafile: add optional seafdav service
+Date: Fri, 11 Feb 2022 00:07:47 +0000
+Message-ID: <152069.c1035663488@nixpkgs.nixlore.dev>
+In-Reply-To: <152069@nixpkgs.nixlore.dev>
+References: <152069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152427#issuecomment-1035590494
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152069#issuecomment-1035663488
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package builds and tests run, please remove the libusb commit and this is ready to go in.
+> @Pacman99 Is this done? You should sqash the last commit into the appropriate one and as said above, the third commit message should start with `nixos/seafile`.
+
+I think so, I think I can deal with the setuptools issue in the future, hopefully with an upstream fix. And I believe I've addressed all your review, let me know if I'm missing anything else.
