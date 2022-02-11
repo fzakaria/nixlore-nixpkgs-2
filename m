@@ -1,15 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngadmin: fix typo (enableParallelBuild)
-Date: Fri, 11 Feb 2022 00:23:49 +0000
-Message-ID: <159019.merged.1644539029@nixpkgs.nixlore.dev>
-In-Reply-To: <159019@nixpkgs.nixlore.dev>
-References: <159019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.91.6 -> 3.91.10
+Date: Fri, 11 Feb 2022 00:35:23 +0000
+Message-ID: <158893.c1035679564@nixpkgs.nixlore.dev>
+In-Reply-To: <158893@nixpkgs.nixlore.dev>
+References: <158893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159019
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158893#issuecomment-1035679564
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b04b5af7befb7bd0e04da5f4b45f582f3c124e83.
+Result of `nixpkgs-review pr 158893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tutanota-desktop
