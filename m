@@ -1,45 +1,40 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gns3-gui: fix build
-Date: Fri, 11 Feb 2022 19:19:23 +0000
-Message-ID: <159321.patch.9fdbf32f1a03@nixpkgs.nixlore.dev>
-In-Reply-To: <159321@nixpkgs.nixlore.dev>
-References: <159321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-python.nix: add test job sets
+Date: Fri, 11 Feb 2022 19:36:25 +0000
+Message-ID: <159322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159321/commits/9fdbf32f1a031d15967fc42394f4442511b27986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159322
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gns3/gui.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Avoid packages which have small downstream dependencies being skipped while doing large updates.
 
-diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
-index 7aebfba1b49b..95ec995cbfd5 100644
---- a/pkgs/applications/networking/gns3/gui.nix
-+++ b/pkgs/applications/networking/gns3/gui.nix
-@@ -7,7 +7,21 @@ let
-   ];
- 
-   python = python3.override {
--    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) defaultOverrides;
-+    packageOverrides = lib.foldr lib.composeExtensions (self: super: {
-+      jsonschema = super.jsonschema.overridePythonAttrs (oldAttrs: rec {
-+        version = "3.2.0";
-+
-+        src = super.fetchPypi {
-+          inherit (oldAttrs) pname;
-+          inherit version;
-+          sha256 = "sha256-yKhbKNN3zHc35G4tnytPRO48Dh3qxr9G3e/HGH0weXo=";
-+        };
-+
-+        SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+        doCheck = false;
-+      });
-+    }) defaultOverrides;
-   };
- in python.pkgs.buildPythonPackage rec {
-   pname = "gns3-gui";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159322
+base-commit: 8f89db32523ac1a7105a8d439ff1cb8173a4c314
