@@ -1,27 +1,16 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/blocky: init
-Date: Fri, 11 Feb 2022 13:24:28 +0000
-Message-ID: <156763.rc804643493@nixpkgs.nixlore.dev>
-In-Reply-To: <156763.rc804635934@nixpkgs.nixlore.dev>
-References: <156763@nixpkgs.nixlore.dev> <156763.rc804635934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.molecule{,-docker}: init
+Date: Fri, 11 Feb 2022 18:02:41 +0000
+Message-ID: <156612.c1036472401@nixpkgs.nixlore.dev>
+In-Reply-To: <156612@nixpkgs.nixlore.dev>
+References: <156612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156763#discussion_r804643493
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612#issuecomment-1036472401
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/blocky.nix b/nixos/tests/blocky.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      environment.systemPackages = [ pkgs.dnsutils ];
-> +      services.blocky = {
-> +        enable = true;
-> +
-> +        settings = {
-> +          customDNS = {
-> +            mapping = {
-> +              "printer.lan" = "192.168.178.3,2001:0db8:85a3:08d3:1319:8a2e:0370:7344";
-
-It is based on the [this example](https://github.com/0xERR0R/blocky/blob/64c198529136b07dfa9146c4a545e9481f2e06e7/docs/config.yml#L18-L23).
+I've spent the last 2 hours packaging molecule and molecule-docker and didn't check for opened PR...
+BTW i've packaged molecule-hetznercloud and molecule-vagrant. I'm waiting that this is merged, then i'll make a PR too :D
