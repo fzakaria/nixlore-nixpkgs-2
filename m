@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Matplotlib Qt backend does not work on Wayland
-Date: Fri, 11 Feb 2022 01:31:48 +0000
-Message-ID: <158806.c1035704140@nixpkgs.nixlore.dev>
-In-Reply-To: <158806@nixpkgs.nixlore.dev>
-References: <158806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.3.5 -> 8.3.6
+Date: Fri, 11 Feb 2022 01:35:13 +0000
+Message-ID: <158817.c1035705357@nixpkgs.nixlore.dev>
+In-Reply-To: <158817@nixpkgs.nixlore.dev>
+References: <158817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158806#issuecomment-1035704140
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158817#issuecomment-1035705357
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we plug the `QT_PLUGIN_PATH` setting into `qtbase` as a setup-hook?
+Successfully created backport PR #159102 for `release-21.11`.
