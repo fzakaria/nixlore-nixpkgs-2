@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu-go-backend: 6.4.1 -> 6.4.3
-Date: Fri, 11 Feb 2022 17:04:20 +0000
-Message-ID: <137915.closed.1644599060@nixpkgs.nixlore.dev>
-In-Reply-To: <137915@nixpkgs.nixlore.dev>
-References: <137915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rinutils: 0.8.0 -> 0.10.0
+Date: Fri, 11 Feb 2022 17:11:06 +0000
+Message-ID: <137787.merged.1644599466@nixpkgs.nixlore.dev>
+In-Reply-To: <137787@nixpkgs.nixlore.dev>
+References: <137787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137787
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 684877ab70b130e2cd630bd6b79f2427aa9ebf94.
