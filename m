@@ -1,42 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.netio: init at 1.0.6
-Date: Fri, 11 Feb 2022 11:15:48 +0000
-Message-ID: <159209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.netio: init at 1.0.6
+Date: Fri, 11 Feb 2022 11:15:49 +0000
+Message-ID: <159209.patch.fd3832fdf521@nixpkgs.nixlore.dev>
+In-Reply-To: <159209@nixpkgs.nixlore.dev>
+References: <159209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159209/commits/fd3832fdf521982dc2b1d8f337dda5440786c756
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Module for interacting with NETIO devices
-
-https://github.com/netioproducts/PyNetio
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159209
-base-commit: b9f12b66d5861a30a495b10674451d4df036738a
+ .../python-modules/netio/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/netio/default.nix
+
+diff --git a/pkgs/development/python-modules/netio/default.nix b/pkgs/development/python-modules/netio/default.nix
+new file mode 100644
+index 000000000000..dbc988191846
+--- /dev/null
++++ b/pkgs/development/python-modules/netio/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, requests
++, pyopenssl
++}:
++
++buildPythonPackage rec {
++  pname = "netio";
++  version = "1.0.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "Netio";
++    inherit version;
++    hash = "sha256-G1NSCchoRjgX2K9URNXsxpp9jxrQo0RgZ00tzWdexGU=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    pyopenssl
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "import py2exe" ""
++  '';
++
++  pythonImportsCheck = [
++    "Netio"
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Module for interacting with NETIO devices";
++    homepage = "https://github.com/netioproducts/PyNetio";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e2f2fb9a9620..9c0ef45beb6f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5388,6 +5388,8 @@ in {
+ 
+   netifaces = callPackage ../development/python-modules/netifaces { };
+ 
++  netio = callPackage ../development/python-modules/netio { };
++
+   nettigo-air-monitor = callPackage ../development/python-modules/nettigo-air-monitor { };
+ 
+   networkx = callPackage ../development/python-modules/networkx { };
