@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipv6calc: 3.2.0 -> 4.0.1
-Date: Fri, 11 Feb 2022 22:58:47 +0000
-Message-ID: <159368.patch.f515443be38e@nixpkgs.nixlore.dev>
-In-Reply-To: <159368@nixpkgs.nixlore.dev>
-References: <159368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 2022.2.5 -> 2022.2.6
+Date: Fri, 11 Feb 2022 23:00:47 +0000
+Message-ID: <159359.merged.1644620447@nixpkgs.nixlore.dev>
+In-Reply-To: <159359@nixpkgs.nixlore.dev>
+References: <159359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159368/commits/f515443be38ea2d9e4a1386c0abd09e3d6e19675
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159359
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ipv6calc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/ipv6calc/default.nix b/pkgs/tools/networking/ipv6calc/default.nix
-index bb0d7e698f21..6df96e268eff 100644
---- a/pkgs/tools/networking/ipv6calc/default.nix
-+++ b/pkgs/tools/networking/ipv6calc/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ipv6calc";
--  version = "3.2.0";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "pbiering";
-     repo = pname;
-     rev = version;
--    sha256 = "1iis7qw803k9z52j30hn9sv8c3b0xyr9v7kb4fvcyiry1iaxcgfk";
-+    sha256 = "sha256-mfJ6ADjGjECyoW5ELnUzXiJHHiwEDHzeOKCGSmGnLno=";
-   };
- 
-   buildInputs = [
+Merged into master as 68c0f77fff6ec9be7149ef24bfc62e06e0f8ae2e.
