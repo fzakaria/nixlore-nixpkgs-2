@@ -1,21 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Gcenx" <Gcenx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit: enable build on aarch64-linux for versions 11.0+
-Date: Fri, 11 Feb 2022 18:43:24 +0000
-Message-ID: <158350.c1036509543@nixpkgs.nixlore.dev>
-In-Reply-To: <158350@nixpkgs.nixlore.dev>
-References: <158350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Fri, 11 Feb 2022 19:07:49 +0000
+Message-ID: <158534.c1036528379@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158350#issuecomment-1036509543
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1036528379
+X-GitHub-Login: Gcenx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like there's actually two different things going on in this PR:
-1. aarch64-darwin support added
-2. cudatoolkit_11_6 is added
+> There is no 1.3.204 SDK release. The most recent SDK is 1.2.198.1. Maybe an earlier revision of MoltenVK targets that?
 
-I would actually prefer to have these be two separate PRs, but if other maintainers are ok with it then I'll go along.
-
-Have you built these on aarch64-linux? The issue description indicates that the changes haven't been built/tested yet. Unfortunately I don't have an aarch64-linux system to test on.
+The SDK release is marked but it always takes _forever_ for LunarG to publish.
