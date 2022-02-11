@@ -1,15 +1,38 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripcord: add darwin app bundle
-Date: Fri, 11 Feb 2022 10:12:33 +0000
-Message-ID: <152385.merged.1644574353@nixpkgs.nixlore.dev>
-In-Reply-To: <152385@nixpkgs.nixlore.dev>
-References: <152385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add/fix darwin support for various virt-manager dependencies
+Date: Fri, 11 Feb 2022 16:11:55 +0000
+Message-ID: <152348.c1036373747@nixpkgs.nixlore.dev>
+In-Reply-To: <152348@nixpkgs.nixlore.dev>
+References: <152348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152385
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152348#issuecomment-1036373747
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e047e8a29127a5b985778b7e09558b39dd82884.
+Yesterday's build:
+
+Result of `nixpkgs-review pr 152348` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- gtkd
+- spice-gtk
+
+  11 packages built:
+
+- geany-with-vte
+- germinal
+- gtk-vnc
+- kermit-terminal
+- libosinfo
+- libvirt-glib
+- osinfo-db
+- osinfo-db-tools
+- termite (termite-unwrapped)
+- usbredir
+- vte
+
+Also got following build errors: https://gist.github.com/mikroskeem/702cbc7c7de67630c561dbc5122df5c2
