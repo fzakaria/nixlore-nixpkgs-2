@@ -1,17 +1,17 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-confinement: Allow shipped unit file
-Date: Fri, 11 Feb 2022 22:05:43 +0000
-Message-ID: <157840.r880726397@nixpkgs.nixlore.dev>
+Date: Fri, 11 Feb 2022 22:11:36 +0000
+Message-ID: <157840.c1036675353@nixpkgs.nixlore.dev>
 In-Reply-To: <157840@nixpkgs.nixlore.dev>
 References: <157840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157840#pullrequestreview-880726397
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157840#issuecomment-1036675353
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/441
