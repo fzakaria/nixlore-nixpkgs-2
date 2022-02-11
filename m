@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: 7.4.4 -> 7.10.0
-Date: Sun, 06 Feb 2022 20:51:01 +0000
-Message-ID: <128145.c1030911780@nixpkgs.nixlore.dev>
-In-Reply-To: <128145@nixpkgs.nixlore.dev>
-References: <128145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makeWrapper: Don't duplicate values when prefixing/suffixing, add tests
+Date: Fri, 11 Feb 2022 22:53:20 +0000
+Message-ID: <128503.c1036713058@nixpkgs.nixlore.dev>
+In-Reply-To: <128503@nixpkgs.nixlore.dev>
+References: <128503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128145#issuecomment-1030911780
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128503#issuecomment-1036713058
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/i-want-the-python-multi-version-packaging-system-to-be-formally-standardized-by-an-rfc/17537/1
+I believe this change may be responsible for [a bug I ran into](https://github.com/NixOS/nixpkgs/pull/159366/commits/16d0b4a69f94adb523da8732b231b0d1738bd713), presumably because the values being prefixed contained a `?` and aren't being escaped properly - other lua packages may be affected too? I don't want to rebuild the world to confirm this though .-.
