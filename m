@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.32 -> 3.0.33
-Date: Fri, 11 Feb 2022 04:25:57 +0000
-Message-ID: <158942.merged.1644553557@nixpkgs.nixlore.dev>
-In-Reply-To: <158942@nixpkgs.nixlore.dev>
-References: <158942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-jira: 8.20.1 -> 8.21.0
+Date: Fri, 11 Feb 2022 04:43:44 +0000
+Message-ID: <159032.r879771759@nixpkgs.nixlore.dev>
+In-Reply-To: <159032@nixpkgs.nixlore.dev>
+References: <159032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158942
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159032#pullrequestreview-879771759
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dc9060b6790ba0281fa5584d3152f3962187b15.
+Approved.
+
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
