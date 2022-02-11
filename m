@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] colmap: 3.6 -> 3.7
-Date: Fri, 11 Feb 2022 10:30:06 +0000
-Message-ID: <159198.patch.cb6973bd5207@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] colmap: license is BSD-3-Clause
+Date: Fri, 11 Feb 2022 10:30:07 +0000
+Message-ID: <159198.patch.344ea95ce2dd@nixpkgs.nixlore.dev>
 In-Reply-To: <159198@nixpkgs.nixlore.dev>
 References: <159198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159198/commits/cb6973bd5207e4a0e38b1430339cfecda1bcd63e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159198/commits/344ea95ce2dd28918483a6ad9495bd0a6dacdb67
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/colmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/misc/colmap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-index 60f9810dfb6a..0da085d6e78f 100644
+index 0da085d6e78f..c41c8593a5c4 100644
 --- a/pkgs/applications/science/misc/colmap/default.nix
 +++ b/pkgs/applications/science/misc/colmap/default.nix
-@@ -7,13 +7,13 @@ assert !cudaSupport || cudatoolkit != null;
- let boost_static = boost17x.override { enableStatic = true; };
- in
- mkDerivation rec {
--  version = "3.6";
-+  version = "3.7";
-   pname = "colmap";
-   src = fetchFromGitHub {
-      owner = "colmap";
-      repo = "colmap";
-      rev = version;
--     sha256 = "1kfivdmhpmdxjjf30rr57y2iy7xmdpg4h8aw3qgacv8ckfpgda3n";
-+     sha256 = "sha256-uVAw6qwhpgIpHkXgxttKupU9zU+vD0Za0maw2Iv4x+I=";
+@@ -30,7 +30,7 @@ mkDerivation rec {
+        with a graphical and command-line interface.
+     '';
+     homepage = "https://colmap.github.io/index.html";
+-    license = licenses.bsd2;
++    license = licenses.bsd3;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ lebastr ];
    };
- 
-   buildInputs = [
