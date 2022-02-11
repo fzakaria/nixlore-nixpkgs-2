@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: NVENC transcoding does not work
-Date: Fri, 11 Feb 2022 02:53:27 +0000
-Message-ID: <152008.c1035835702@nixpkgs.nixlore.dev>
-In-Reply-To: <152008@nixpkgs.nixlore.dev>
-References: <152008@nixpkgs.nixlore.dev>
+Subject: Re: `vifm` help page is broken
+Date: Fri, 11 Feb 2022 15:09:12 +0000
+Message-ID: <151841.c1036313504@nixpkgs.nixlore.dev>
+In-Reply-To: <151841@nixpkgs.nixlore.dev>
+References: <151841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/152008#issuecomment-1035835702
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151841#issuecomment-1036313504
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> for everyone waiting for this to be fixed upstream
-
-Is this an upstream issue, though? It seems like only our hardening is at fault. (In case this sounds rude: I couldn't find a better way to word this, and my apologies.)
+Any idea which kind of the root cause this is? Is the problem that the file is installed but Vim only uses its own installation path?
