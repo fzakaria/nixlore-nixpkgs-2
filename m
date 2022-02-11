@@ -1,45 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olm: 3.2.9 -> 3.2.10
-Date: Fri, 11 Feb 2022 08:38:14 +0000
-Message-ID: <159044.c1035981770@nixpkgs.nixlore.dev>
-In-Reply-To: <159044@nixpkgs.nixlore.dev>
-References: <159044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.enaml: 0.14.0 -> 0.14.1
+Date: Fri, 11 Feb 2022 08:59:08 +0000
+Message-ID: <158977.c1035995953@nixpkgs.nixlore.dev>
+In-Reply-To: <158977@nixpkgs.nixlore.dev>
+References: <158977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159044#issuecomment-1035981770
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158977#issuecomment-1035995953
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> but not inside the `nixpkgs-review pr 158977` environment
 
-  2 packages failed to build:
-
-- pantalaimon
-- pantalaimon-headless
-
-  22 packages built:
-
-- chatty
-- go-neb
-- gomuks
-- matrix-commander
-- matrixcli
-- mautrix-facebook
-- mautrix-signal
-- mautrix-telegram
-- mautrix-whatsapp
-- mirage-im
-- mtxclient
-- neochat
-- nheko
-- olm
-- opsdroid
-- purple-matrix
-- python310Packages.matrix-nio
-- python310Packages.python-olm
-- python39Packages.matrix-nio
-- python39Packages.python-olm
-- weechatScripts.weechat-matrix
-- weechatScripts.weechat-matrix-bridge
+This problem does not have anything to do with this PR, filed #159179
