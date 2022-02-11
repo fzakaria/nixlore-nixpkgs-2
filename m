@@ -1,23 +1,17 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ripcord: add darwin app bundle
-Date: Fri, 11 Feb 2022 01:41:36 +0000
-Message-ID: <152385.rc804299121@nixpkgs.nixlore.dev>
-In-Reply-To: <152385.patch.4d1a32607e77@nixpkgs.nixlore.dev>
-References: <152385@nixpkgs.nixlore.dev> <152385.patch.4d1a32607e77@nixpkgs.nixlore.dev>
+Date: Fri, 11 Feb 2022 01:41:40 +0000
+Message-ID: <152385.r879703236@nixpkgs.nixlore.dev>
+In-Reply-To: <152385@nixpkgs.nixlore.dev>
+References: <152385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152385#discussion_r804299121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152385#pullrequestreview-879703236
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/darwin.nix b/pkgs/applications/networking/instant-messengers/ripcord/darwin.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, lib, fetchzip }:
-> +
-> +stdenv.mkDerivation rec {
+Approved.
 
-```suggestion
-stdenvNoCC.mkDerivation rec {
-```
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
