@@ -1,16 +1,20 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
-Date: Fri, 11 Feb 2022 12:44:46 +0000
-Message-ID: <159226.c1036176252@nixpkgs.nixlore.dev>
-In-Reply-To: <159226@nixpkgs.nixlore.dev>
-References: <159226@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [Backport release-21.11] Linux kernels 2022-02-08
+Date: Fri, 11 Feb 2022 12:46:02 +0000
+Message-ID: <159231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1036176252
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159231
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-21.11`, triggered by a label in #158634.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159231
+base-commit: c8c5faff75fd017e468e8733312525b51cea1af2
