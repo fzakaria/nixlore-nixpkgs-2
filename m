@@ -1,27 +1,20 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qFlipper: re-init at 0.8.2
-Date: Fri, 11 Feb 2022 01:31:32 +0000
-Message-ID: <159057.rc804290705@nixpkgs.nixlore.dev>
-In-Reply-To: <159057.rc804253156@nixpkgs.nixlore.dev>
-References: <159057@nixpkgs.nixlore.dev> <159057.rc804253156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] grafana: 8.3.5 -> 8.3.6
+Date: Fri, 11 Feb 2022 01:35:09 +0000
+Message-ID: <159102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159057#discussion_r804290705
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159102
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/qflipper/default.nix b/pkgs/tools/misc/qflipper/default.nix
-> @@ -1,31 +1,113 @@
-> [...]
-> +
-> +  preBuild = ''
-> +    substituteInPlace qflipper_common.pri \
-> +        --replace 'GIT_VERSION = unknown' 'GIT_VERSION = "${version}"' \
-> +        --replace 'GIT_TIMESTAMP = 0' 'GIT_TIMESTAMP = ${timestamp}' \
-> +        --replace 'GIT_COMMIT = unknown' 'GIT_COMMIT = "${commit}"'
-> +    cat qflipper_common.pri
-> +
+Bot-based backport to `release-21.11`, triggered by a label in #158817.
 
-I don't understand where this belongs anymore :sweat_smile:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159102
+base-commit: bce8fb8760db683bd69e42633fd9a610b52e2afc
