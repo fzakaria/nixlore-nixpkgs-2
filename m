@@ -1,15 +1,19 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfmt: init at 1.2.0
-Date: Fri, 11 Feb 2022 10:15:05 +0000
-Message-ID: <159164.c1036051379@nixpkgs.nixlore.dev>
-In-Reply-To: <159164@nixpkgs.nixlore.dev>
-References: <159164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox: 3.32 -> 3.34
+Date: Fri, 11 Feb 2022 10:16:06 +0000
+Message-ID: <159175.r879989911@nixpkgs.nixlore.dev>
+In-Reply-To: <159175@nixpkgs.nixlore.dev>
+References: <159175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159164#issuecomment-1036051379
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159175#pullrequestreview-879989911
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Thanks!
+
+Reviewed-by: yrd <yrd@users.noreply.github.com>
