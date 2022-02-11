@@ -1,15 +1,15 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.websocket-client: 1.2.2 -> 1.2.3
-Date: Fri, 11 Feb 2022 11:36:12 +0000
-Message-ID: <154720.closed.1644579372@nixpkgs.nixlore.dev>
-In-Reply-To: <154720@nixpkgs.nixlore.dev>
-References: <154720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python unstable 2022-01-13
+Date: Fri, 11 Feb 2022 14:46:48 +0000
+Message-ID: <154969.c1036284966@nixpkgs.nixlore.dev>
+In-Reply-To: <154969@nixpkgs.nixlore.dev>
+References: <154969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154720
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969#issuecomment-1036284966
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I created #159255, which fixes the problem.
