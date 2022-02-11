@@ -1,32 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kepubify: remove outdated tag
-Date: Fri, 11 Feb 2022 00:35:15 +0000
-Message-ID: <159096.patch.11919ec026c3@nixpkgs.nixlore.dev>
-In-Reply-To: <159096@nixpkgs.nixlore.dev>
-References: <159096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyenvisalink: 4.3 -> 4.4
+Date: Fri, 11 Feb 2022 00:37:31 +0000
+Message-ID: <159069.r879677652@nixpkgs.nixlore.dev>
+In-Reply-To: <159069@nixpkgs.nixlore.dev>
+References: <159069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159096/commits/11919ec026c3dee5eb0cc36bcf6b5a5bbb72a8cb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159069#pullrequestreview-879677652
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/kepubify/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/kepubify/default.nix b/pkgs/tools/misc/kepubify/default.nix
-index 3a9c83a8dad3..cd30674b31a8 100644
---- a/pkgs/tools/misc/kepubify/default.nix
-+++ b/pkgs/tools/misc/kepubify/default.nix
-@@ -13,9 +13,6 @@ buildGoModule rec {
- 
-   vendorSha256 = "sha256-eiFG6lgsY5hf+XT3Kf5uA4Ai8vBbPsh1T4ObV+rj30Y=";
- 
--  # remove when built with >= go 1.17
--  tags = [ "zip117" ];
--
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
-   excludedPackages = [ "kobotest" ];
+LGTM
+
+Result of nixpkgs-review pr 159069 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.pyenvisalink
+- python39Packages.pyenvisalink
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
