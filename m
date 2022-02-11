@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orjail: init at 1.1
-Date: Wed, 09 Feb 2022 23:55:54 +0000
-Message-ID: <138293.merged.1644450954@nixpkgs.nixlore.dev>
-In-Reply-To: <138293@nixpkgs.nixlore.dev>
-References: <138293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] grafana-agent: backport version bumps
+Date: Fri, 11 Feb 2022 17:02:04 +0000
+Message-ID: <138156.c1036419136@nixpkgs.nixlore.dev>
+In-Reply-To: <138156@nixpkgs.nixlore.dev>
+References: <138156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138156#issuecomment-1036419136
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcbcbc15456dd28b37b615bc22f8bea9465ee7d4.
+@flokli is this PR still relevant now that 21.11 is out and includes those versions?
