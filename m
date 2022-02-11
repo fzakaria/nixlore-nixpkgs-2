@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.3.5 -> 8.3.6
-Date: Fri, 11 Feb 2022 01:04:22 +0000
-Message-ID: <158817.merged.1644541462@nixpkgs.nixlore.dev>
-In-Reply-To: <158817@nixpkgs.nixlore.dev>
-References: <158817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.319.2 -> 2.319.3
+Date: Fri, 11 Feb 2022 01:05:34 +0000
+Message-ID: <158808.merged.1644541534@nixpkgs.nixlore.dev>
+In-Reply-To: <158808@nixpkgs.nixlore.dev>
+References: <158808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158808
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dba13f8e2f3dfe3574068af8502693182213754f.
+Merged into master as bf5c4f5f0f7499c87b268e8a9f4d11a2e6b58df2.
