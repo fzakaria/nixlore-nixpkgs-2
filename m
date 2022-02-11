@@ -1,36 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.stdcompat:_15_=E2=86=92_18?=
-Date: Fri, 11 Feb 2022 21:30:53 +0000
-Message-ID: <159345.patch.2aa7edad1c39@nixpkgs.nixlore.dev>
-In-Reply-To: <159345@nixpkgs.nixlore.dev>
-References: <159345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: fix commit hash fetch for version string
+Date: Fri, 11 Feb 2022 21:34:27 +0000
+Message-ID: <159279.c1036643511@nixpkgs.nixlore.dev>
+In-Reply-To: <159279@nixpkgs.nixlore.dev>
+References: <159279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159345/commits/2aa7edad1c3983a3a9f6051c1331588c5a02bbfd
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159279#issuecomment-1036643511
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/stdcompat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
-index 2e6266957148..0f3b5377fc51 100644
---- a/pkgs/development/ocaml-modules/stdcompat/default.nix
-+++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-stdcompat";
--  version = "15";
-+  version = "18";
- 
-   src = fetchurl {
-     url = "https://github.com/thierry-martinez/stdcompat/releases/download/v${version}/stdcompat-${version}.tar.gz";
--    sha256 = "1xcwb529m4lg9cbnxa9m3x2nnl9nxzz1x5lxpvdfflg4zxl6yx2y";
-+    sha256 = "sha256:01y67rndjlzfp5zq0gbqpg9skqq2hfbvhbq9lfhhk5xidr98sfj8";
-   };
- 
-   buildInputs = [ ocaml findlib ];
+Only the `.git_commit` file that we create will be part of the final derivation hash. AFAIK the reproducibility problem comes from the fact that `.git` folder doesn't have a stable representation, therefore if you build the derivation using different versions of git you could end up with different `.git` contents and consequently a different derivation hash. Since we are not including the `.git` folder in the derivation and only a file whose contents we control there should be no reproducibility issues. FWIW this isn't a solution that I came up with, other packages do similar things, for example: https://github.com/NixOS/nixpkgs/blob/48d63e924a2666baf37f4f14a18f19347fbd54a2/pkgs/development/tools/misc/coreboot-toolchain/default.nix#L27-L32 https://github.com/NixOS/nixpkgs/blob/48d63e924a2666baf37f4f14a18f19347fbd54a2/pkgs/development/tools/misc/coreboot-toolchain/default.nix#L54
