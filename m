@@ -1,18 +1,26 @@
-From: "dfordivam" <dfordivam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ghcjs.ghcWithPackages` fails with "error: value is a path while a set was expected" for certain packages
-Date: Fri, 11 Feb 2022 05:26:58 +0000
-Message-ID: <158600.c1035894485@nixpkgs.nixlore.dev>
-In-Reply-To: <158600@nixpkgs.nixlore.dev>
-References: <158600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argocd: 2.2.3 -> 2.2.5
+Date: Fri, 11 Feb 2022 05:45:46 +0000
+Message-ID: <159010.rc804371910@nixpkgs.nixlore.dev>
+In-Reply-To: <159010.patch.1def8c952d40@nixpkgs.nixlore.dev>
+References: <159010@nixpkgs.nixlore.dev> <159010.patch.1def8c952d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158600#issuecomment-1035894485
-X-GitHub-Login: dfordivam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159010#discussion_r804371910
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rzetterberg I tried this with latest nixpkgs and did not observe this issue. But I did observe another problem, the `ghcjs` is not available in the shell created by `ghcWithPackages`.
-I also gave `haskell.packages.ghcjs.developPackage` a try on a cabal package using `reflex-dom`. That worked when `withHoogle` is set to `false`. I could get the shell with `ghcjs` and the `cabal build` succedded.
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -2,15 +2,15 @@
+>  
+>  buildGoModule rec {
+>    pname = "argocd";
+> -  version = "2.2.3";
+> +  version = "2.2.5";
+>    commit = "afbd59ba636cfd999fe6ead8a84323413882e230";
 
-`nix-shell -E 'with import ~/latest-nixpkgs { }; haskell.packages.ghcjs.developPackage { root = ./.; withHoogle = false;}'`
+```suggestion
+  commit = "8f981ccfcf942a9eb00bc466649f8499ba0455f5";
+```
