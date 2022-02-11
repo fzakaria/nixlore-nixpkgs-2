@@ -1,35 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra-unstable: remove `ma27` from maintainer list
-Date: Fri, 11 Feb 2022 11:45:37 +0000
-Message-ID: <159215.patch.ce822131e34e@nixpkgs.nixlore.dev>
-In-Reply-To: <159215@nixpkgs.nixlore.dev>
-References: <159215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] logrotate service enhancements
+Date: Fri, 11 Feb 2022 11:49:21 +0000
+Message-ID: <159187.rc804579068@nixpkgs.nixlore.dev>
+In-Reply-To: <159187.rc804573838@nixpkgs.nixlore.dev>
+References: <159187@nixpkgs.nixlore.dev> <159187.rc804573838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159215/commits/ce822131e34e70fb1015eaa0edd0329e68dd769a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187#discussion_r804579068
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm deploying my own Hydra via flakes for a while now and while this
-package actually needs more love and a few updates, I don't have the
-capacity to take care of this.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -1212,6 +1212,23 @@ in
+>      boot.kernel.sysctl."kernel.pid_max" = mkIf pkgs.stdenv.is64bit (lib.mkDefault 4194304);
+>  
+>      boot.kernelParams = optional (!cfg.enableUnifiedCgroupHierarchy) "systemd.unified_cgroup_hierarchy=0";
+> +
+> +    services.logrotate.paths = {
+> +      "/var/log/btmp" = {
 
-(cherry picked from commit a215ce7fa5f9ae5248c4a1e082f406d4274ffb7d)
----
- pkgs/development/tools/misc/hydra/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
-index fd1896f24b81..1ae54d629acc 100644
---- a/pkgs/development/tools/misc/hydra/common.nix
-+++ b/pkgs/development/tools/misc/hydra/common.nix
-@@ -137,6 +137,6 @@ in stdenv.mkDerivation rec {
-     description = "Nix-based continuous build system";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ma27 ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+Replying here for the name-as-path or separate-path as I can't split the other conversation:
+I think it's better to use path directly as the name as there's only one canonical way of doing it for single files, so it's easier to override. I'm thinking of it like environment.etc.
+For wildcards it's arguable as there would be many ways of doing it, I'm not averse to naming it nginx and setting the paths separately. I'll only update nginx for now, `services.logrotate.paths."/var/log/btmp"` and wtmp already existed and some people might already be using them (although it's not in any release yet, so if you feel strongly about it there's still time to rename it)
