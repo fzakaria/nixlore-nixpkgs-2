@@ -1,23 +1,19 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.4.8 -> 3.5.2
-Date: Fri, 11 Feb 2022 21:29:46 +0000
-Message-ID: <158191.rc805017211@nixpkgs.nixlore.dev>
-In-Reply-To: <158191.rc805012074@nixpkgs.nixlore.dev>
-References: <158191@nixpkgs.nixlore.dev> <158191.rc805012074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Fri, 11 Feb 2022 21:31:16 +0000
+Message-ID: <158534.c1036641511@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191#discussion_r805017211
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1036641511
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/abseil-cpp/202103.nix b/pkgs/development/libraries/abseil-cpp/202103.nix
-> @@ -9,24 +9,15 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "abseil-cpp";
-> -  version = "20210324.2";
-> +  version = "20211102.0";
+> > The [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) and [Vulkan-Tools](https://github.com/KhronosGroup/Vulkan-Tools) repos have both tagged releases for the new SDK
+>
+> No, they do not. SDK releases are tagged sdk-<version>.
 
-Oh, yes, of course. It was committed by mistake
+Okay. Maybe I’m not understanding. What’s the difference between e.g., sdk-1.2.298 and v1.2.298?
