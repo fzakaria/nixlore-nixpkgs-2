@@ -1,19 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 3.91.6 -> 3.91.10
-Date: Fri, 11 Feb 2022 00:35:23 +0000
-Message-ID: <158893.c1035679564@nixpkgs.nixlore.dev>
-In-Reply-To: <158893@nixpkgs.nixlore.dev>
-References: <158893@nixpkgs.nixlore.dev>
+Subject: Re: Matplotlib Qt backend does not work on Wayland
+Date: Fri, 11 Feb 2022 00:40:03 +0000
+Message-ID: <158806.c1035681932@nixpkgs.nixlore.dev>
+In-Reply-To: <158806@nixpkgs.nixlore.dev>
+References: <158806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158893#issuecomment-1035679564
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158806#issuecomment-1035681932
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tutanota-desktop
+If you want to use the Qt backend, for now, the only way is this workaround: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-784857897
