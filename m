@@ -1,31 +1,37 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] unityhub: remove gconf dependency
-Date: Fri, 11 Feb 2022 14:27:12 +0000
-Message-ID: <159252.patch.f73ec5d6c683@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] gitter: remove gconf dependency
+Date: Fri, 11 Feb 2022 14:27:13 +0000
+Message-ID: <159252.patch.1ea5cf23a18f@nixpkgs.nixlore.dev>
 In-Reply-To: <159252@nixpkgs.nixlore.dev>
 References: <159252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159252/commits/f73ec5d6c6833d54341c7f55f07af92d9d8dbbe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159252/commits/1ea5cf23a18f4fd4269dda82dcf793b5b5debff2
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/unityhub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/gitter/default.nix           | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
-index cf3c17823dc0..ad0e2c998e6b 100644
---- a/pkgs/development/tools/unityhub/default.nix
-+++ b/pkgs/development/tools/unityhub/default.nix
-@@ -12,7 +12,7 @@ in appimageTools.wrapType2 rec {
-   inherit name src;
- 
-   extraPkgs = (pkgs: with pkgs; with xorg; [ gtk2 gdk-pixbuf glib libGL libGLU nss nspr
--    alsa-lib cups gnome2.GConf libcap fontconfig freetype pango
-+    alsa-lib cups libcap fontconfig freetype pango
-     cairo dbus dbus-glib libdbusmenu libdbusmenu-gtk2 expat zlib libpng12 udev tbb
-     libpqxx gtk3 libsecret lsb-release openssl nodejs ncurses5
- 
+diff --git a/pkgs/applications/networking/instant-messengers/gitter/default.nix b/pkgs/applications/networking/instant-messengers/gitter/default.nix
+index 854cc18a47ff..853043b97cbe 100644
+--- a/pkgs/applications/networking/instant-messengers/gitter/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gitter/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, alsa-lib, atk, at-spi2-core, cairo, cups, dbus, dpkg, expat, fetchurl
+-, fontconfig, freetype, gdk-pixbuf, glib, gnome2, gtk3,  libdrm, libX11
++, fontconfig, freetype, gdk-pixbuf, glib, gtk3,  libdrm, libX11
+ , libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
+ , libXi, libXrandr, libXrender, libXtst, libappindicator-gtk3, libcxx
+ , libnotify, libpulseaudio, libxcb, makeDesktopItem, makeWrapper, mesa, nspr, nss
+@@ -18,7 +18,6 @@ let gitterDirectorySuffix = "opt/gitter";
+      freetype
+      gdk-pixbuf
+      glib
+-     gnome2.GConf
+      gtk3
+      libX11
+      libXScrnSaver
