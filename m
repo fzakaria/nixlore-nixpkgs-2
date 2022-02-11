@@ -1,30 +1,70 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sqlmap: add meta.changelog
-Date: Fri, 11 Feb 2022 09:40:33 +0000
-Message-ID: <159192.patch.475a752c55ca@nixpkgs.nixlore.dev>
-In-Reply-To: <159192@nixpkgs.nixlore.dev>
-References: <159192@nixpkgs.nixlore.dev>
+Subject: libreoffice-qt-7.2.5.2 does not export GSettings correctly
+Date: Fri, 11 Feb 2022 09:43:27 +0000
+Message-ID: <159193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159192/commits/475a752c55caf1f1284a7e1d07a2938c499db72d
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159193
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlmap/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 16dcc6d8eff7..18dac082f06a 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -31,6 +31,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Automatic SQL injection and database takeover tool";
-     homepage = "https://sqlmap.org";
-+    changelog = "https://github.com/sqlmapproject/sqlmap/releases/tag/${version}";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ bennofs ];
-   };
+When building a new home-manager configuration, the `user-environment` derivation errors, probably because because `GSETTINGS_SCHEMAS_PATH` doesn't seem to be correctly exported, or something like that? Note the `sharegsettings-schemas` instead of `share/gsettings-schemas`, which does exist. `libreoffice` does work after this, though.
+```
+building '/nix/store/1jp50wd9482jnpppkcl8ijarv4iwbw8b-libreoffice-7.2.5.2.drv'...
+building '/nix/store/sb2h9slpp82rklfw2jz9qhjyvalm17xb-home-manager-path.drv'...
+created 14218 symlinks in user environment
+building '/nix/store/4kq4ykzj0q37n3ssw2c8195pl890si66-activation-script.drv'...
+building '/nix/store/rf6794dq6ck9yn81h1sz6kfxkbwngdp4-home-manager-generation.drv'...
+/nix/store/xv54i7blis8gyg6g5165dgwjsr1bddml-home-manager-generation
+Starting Home Manager activation
+Activating checkFilesChanged
+Activating checkLinkTargets
+Activating writeBoundary
+Activating installPackages
+replacing old 'home-manager-path'
+installing 'home-manager-path'
+building '/nix/store/54csm22i7hg0prlgpc9y0zmmkzlw2bp5-user-environment.drv'...
+error: getting status of '/nix/store/wpqbf95pn25nghxpbprpb10s4xhbc0dl-libreoffice-7.2.5.2/sharegsettings-schemas': No such file or directory
+error: builder for '/nix/store/54csm22i7hg0prlgpc9y0zmmkzlw2bp5-user-environment.drv' failed with exit code 1;
+       last 1 log lines:
+       > error: getting status of '/nix/store/wpqbf95pn25nghxpbprpb10s4xhbc0dl-libreoffice-7.2.5.2/sharegsettings-schemas': No such file or directory
+```
+
+### Steps To Reproduce
+Add `libreoffice-qt` to hm's `home.packages` on KDE Plasma and `nixos-unstable`.
+
+### Additional context
+#142014
+[#149812](https://github.com/NixOS/nixpkgs/issues/149812#issuecomment-1004383128)
+
+### Notify maintainers
+@7c6f434c @jtojnar
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.98, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0`
+ - channels(root): `"nixos, nixos-hardware"`
+ - channels(inty): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+My `libreoffice` is an overlay, but this doesn't seem like this should matter:
+```nix
+self: super: {
+  libreoffice-args = super.libreoffice-args // {
+    python3 = super.python39.withPackages(ps: with ps; [ pygments ]);
+  };
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159193
