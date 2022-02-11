@@ -1,15 +1,32 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.64.0 -> 1.64.2
-Date: Fri, 11 Feb 2022 12:56:55 +0000
-Message-ID: <159220.c1036186241@nixpkgs.nixlore.dev>
-In-Reply-To: <159220@nixpkgs.nixlore.dev>
-References: <159220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
+Date: Fri, 11 Feb 2022 13:04:48 +0000
+Message-ID: <159226.c1036194466@nixpkgs.nixlore.dev>
+In-Reply-To: <159226@nixpkgs.nixlore.dev>
+References: <159226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159220#issuecomment-1036186241
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1036194466
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, let's wait for tests on aarch64.
+Result of `nixpkgs-review pr 159226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- diffoscope
+- gscan2pdf
+- key
+- pdfchain
+- pdftk
+
+  6 packages built:
+
+- apkleaks
+- ghidra
+- gradle
+- jadx
+- kotlin-language-server
+- scenic-view
