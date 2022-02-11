@@ -1,19 +1,15 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-daemon: fix typo
-Date: Fri, 11 Feb 2022 13:25:12 +0000
-Message-ID: <159238.patch.87f4512a75fe@nixpkgs.nixlore.dev>
-In-Reply-To: <159238@nixpkgs.nixlore.dev>
-References: <159238@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-qt-7.2.5.2 does not export GSettings correctly
+Date: Fri, 11 Feb 2022 13:25:16 +0000
+Message-ID: <159193.c1036211030@nixpkgs.nixlore.dev>
+In-Reply-To: <159193@nixpkgs.nixlore.dev>
+References: <159193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159238/commits/87f4512a75fea4cb065116317350633d081ffd15
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159193#issuecomment-1036211030
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 29490 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/87f4512a75fea4cb065116317350633d081ffd15.patch
+Possibly fixed by https://github.com/NixOS/nix/pull/6018?
