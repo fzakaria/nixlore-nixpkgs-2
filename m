@@ -1,29 +1,15 @@
-From: "Infinidoge" <infinidoge@doge-inc.net>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nit: remove mysterious extra newlines
-Date: Fri, 11 Feb 2022 14:23:14 +0000
-Message-ID: <159251.patch.4df455ae9b04@nixpkgs.nixlore.dev>
-In-Reply-To: <159251@nixpkgs.nixlore.dev>
-References: <159251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-planner: 2.7 -> 3.0.5
+Date: Fri, 11 Feb 2022 14:25:28 +0000
+Message-ID: <159249.c1036265322@nixpkgs.nixlore.dev>
+In-Reply-To: <159249@nixpkgs.nixlore.dev>
+References: <159249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159251/commits/4df455ae9b04ecccedf950ca43f8e02e2a0a5cbf
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159249#issuecomment-1036265322
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix           | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 033d7927d42f..cad44f234688 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -81,6 +81,4 @@ let
-       };
-     }
-   );
--
--
- in packages.${branch}
+Is 3.0.3+ supposed to be Beta? I see no indication here: https://github.com/alainm23/planner/releases
