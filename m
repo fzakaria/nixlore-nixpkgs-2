@@ -1,35 +1,75 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.qiskit-aer: fix build
-Date: Fri, 11 Feb 2022 17:59:38 +0000
-Message-ID: <159303.patch.b23387b491dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.qiskit-nature: fix build
+Date: Fri, 11 Feb 2022 17:59:39 +0000
+Message-ID: <159303.patch.9aea0ad1a3f3@nixpkgs.nixlore.dev>
 In-Reply-To: <159303@nixpkgs.nixlore.dev>
 References: <159303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159303/commits/b23387b491dd1aba9f4d9978d521aed8f109f090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159303/commits/9aea0ad1a3f35a876a40546661f7a23ba4515c59
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qiskit-aer/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/qiskit-nature/default.nix   | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 13ffac0c2f72..a40ce57d72c8 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -88,9 +88,11 @@ buildPythonPackage rec {
-   ];
-   # Slow tests
-   disabledTests = [
--    "test_clifford" # fails on cvxpy >= 1.1.15. https://github.com/Qiskit/qiskit-aer/pull/1318. Remove in future.
-     "test_snapshot" # TODO: these ~30 tests fail on setup due to pytest fixture issues?
-     "test_initialize_2" # TODO: simulations appear incorrect, off by >10%.
-+    # These tests fail on cvxpy >= 1.1.15
-+    "test_clifford"
-+    "test_approx_random"
+diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
+index 66f7bdbf626d..00a0a1252c45 100644
+--- a/pkgs/development/python-modules/qiskit-nature/default.nix
++++ b/pkgs/development/python-modules/qiskit-nature/default.nix
+@@ -16,6 +16,7 @@
+ , pytestCheckHook
+ , ddt
+ , pylatexenc
++, qiskit-aer
+ }:
  
-     # these fail for some builds. Haven't been able to reproduce error locally.
-     "test_kraus_gate_noise"
+ buildPythonPackage rec {
+@@ -31,10 +32,6 @@ buildPythonPackage rec {
+     sha256 = "1lr198l2z9j1hw389vv6mgz6djkq4bw91r0hif58jpg8w6kmzsx9";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt --replace "h5py<3.3" "h5py"
+-  '';
+-
+   propagatedBuildInputs = [
+     h5py
+     numpy
+@@ -49,30 +46,23 @@ buildPythonPackage rec {
+     pytestCheckHook
+     ddt
+     pylatexenc
++    qiskit-aer
+   ];
+ 
+   pythonImportsCheck = [ "qiskit_nature" ];
+ 
+   pytestFlagsArray = [
+     "--durations=10"
+-  ] ++ lib.optionals (!withPyscf) [
+-    "--ignore=test/algorithms/excited_state_solvers/test_excited_states_eigensolver.py"
+   ];
+ 
+   disabledTests = [
+-    # small math error < 0.05 (< 9e-6 %)
+-    "test_vqe_uvccsd_factory"
+-    # unsure of failure reason. Might be related to recent cvxpy update?
+-    "test_two_qubit_reduction"
+-  ] ++ lib.optionals (!withPyscf) [
+-    "test_h2_bopes_sampler"
+-    "test_potential_interface"
++    "test_two_qubit_reduction"  # unsure of failure reason. Might be related to recent cvxpy update?
+   ];
+ 
+   meta = with lib; {
+     description = "Software for developing quantum computing programs";
+     homepage = "https://qiskit.org";
+-    downloadPage = "https://github.com/QISKit/qiskit-optimization/releases";
++    downloadPage = "https://github.com/QISKit/qiskit-nature/releases";
+     changelog = "https://qiskit.org/documentation/release_notes.html";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ drewrisinger ];
