@@ -1,20 +1,41 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itch: init at 25.5.1
-Date: Fri, 11 Feb 2022 01:43:32 +0000
-Message-ID: <157921.c1035708532@nixpkgs.nixlore.dev>
-In-Reply-To: <157921@nixpkgs.nixlore.dev>
-References: <157921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formula: init at 2.0
+Date: Fri, 11 Feb 2022 01:58:40 +0000
+Message-ID: <157626.c1035723664@nixpkgs.nixlore.dev>
+In-Reply-To: <157626@nixpkgs.nixlore.dev>
+References: <157626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157921#issuecomment-1035708532
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157626#issuecomment-1035723664
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Using the alternative way you suggested it seems the wrapper gets placed in `$out/bin/runtimes`
 
-  2 packages built:
-
-- itch
-- itch-setup
+```
+result
+├── bin
+│   └── runtimes
+└── lib
+    └── formula-dotnet
+        ├── Antlr4.Runtime.Standard.dll
+        ├── CommandLine.deps.json
+        ├── CommandLine.dll
+        ├── CommandLine.pdb
+        ├── CommandLine.runtimeconfig.json
+        ├── Core.dll
+        ├── Core.pdb
+        ├── Microsoft.Z3.dll
+        └── runtimes
+            ├── macos
+            │   └── native
+            │       └── libz3.dylib
+            ├── ubuntu-x64
+            │   └── native
+            │       └── libz3.so
+            └── win-x64
+                └── native
+                    └── libz3.dll
+```
