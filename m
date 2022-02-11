@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "dccsillag" <dccsillag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: itch.io app
-Date: Fri, 11 Feb 2022 09:46:08 +0000
-Message-ID: <90233.closed.1644572768@nixpkgs.nixlore.dev>
-In-Reply-To: <90233@nixpkgs.nixlore.dev>
-References: <90233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marp-cli: init at 0.18.1
+Date: Fri, 11 Feb 2022 19:43:24 +0000
+Message-ID: <90241.c1036555317@nixpkgs.nixlore.dev>
+In-Reply-To: <90241@nixpkgs.nixlore.dev>
+References: <90241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90233
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90241#issuecomment-1036555317
+X-GitHub-Login: dccsillag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is this a lost effort?
