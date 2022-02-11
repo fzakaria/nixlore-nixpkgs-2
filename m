@@ -1,19 +1,15 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix libnvidia-container when running x-server on intel
-Date: Sat, 05 Feb 2022 12:30:31 +0000
-Message-ID: <132655.c1030614026@nixpkgs.nixlore.dev>
-In-Reply-To: <132655@nixpkgs.nixlore.dev>
-References: <132655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hash-slinger: 2.7 -> 3.1
+Date: Fri, 11 Feb 2022 17:38:56 +0000
+Message-ID: <132865.c1036452792@nixpkgs.nixlore.dev>
+In-Reply-To: <132865@nixpkgs.nixlore.dev>
+References: <132865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655#issuecomment-1030614026
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132865#issuecomment-1036452792
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I see two options:
-1. Add the links to `systemd.tmpfiles.rules` in libnvidia-container (downside: need to add dependency for nvidia_x11)
-2. Modify video/nvidia.nix to run (some of) its configuration code, even though nvidia is not configured as video driver (`config.services.xserver.videoDrivers`).
-
-I prefer option 1, but can implement anything you recommend
+Obsolete after #142579
