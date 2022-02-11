@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.regex: 2021.11.10 -> 2022.1.18
-Date: Fri, 11 Feb 2022 23:23:36 +0000
-Message-ID: <157678.merged.1644621816@nixpkgs.nixlore.dev>
-In-Reply-To: <157678@nixpkgs.nixlore.dev>
-References: <157678@nixpkgs.nixlore.dev>
+Subject: Re: bootstrap linux mixes crt1 from bootstrap libc and libc.so.6 from new libc, sometimes fails linking
+Date: Fri, 11 Feb 2022 23:28:06 +0000
+Message-ID: <158042.c1036758251@nixpkgs.nixlore.dev>
+In-Reply-To: <158042@nixpkgs.nixlore.dev>
+References: <158042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157678
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158042#issuecomment-1036758251
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 97c7976d3150368e2f839d2b382f3dbe4a3b1137.
+> Fixed ordering with proposed #158047. It does not fix glibc-2.35 yet, but I think it's an improvement.
+
+Found the minor bug in my `glibc-2.35` update. With v2 the fix is enough to get `nixpkgs` bootstrapped with https://github.com/NixOS/nixpkgs/pull/158047.
