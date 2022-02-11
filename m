@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kepubify: remove outdated tag
-Date: Fri, 11 Feb 2022 01:28:43 +0000
-Message-ID: <159096.merged.1644542923@nixpkgs.nixlore.dev>
-In-Reply-To: <159096@nixpkgs.nixlore.dev>
-References: <159096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qFlipper: re-init at 0.8.2
+Date: Fri, 11 Feb 2022 01:31:32 +0000
+Message-ID: <159057.rc804290705@nixpkgs.nixlore.dev>
+In-Reply-To: <159057.rc804253156@nixpkgs.nixlore.dev>
+References: <159057@nixpkgs.nixlore.dev> <159057.rc804253156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159096
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159057#discussion_r804290705
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b73c4a1bc49f20ce9055563d57c84ea14cf623c.
+> diff --git a/pkgs/tools/misc/qflipper/default.nix b/pkgs/tools/misc/qflipper/default.nix
+> @@ -1,31 +1,113 @@
+> [...]
+> +
+> +  preBuild = ''
+> +    substituteInPlace qflipper_common.pri \
+> +        --replace 'GIT_VERSION = unknown' 'GIT_VERSION = "${version}"' \
+> +        --replace 'GIT_TIMESTAMP = 0' 'GIT_TIMESTAMP = ${timestamp}' \
+> +        --replace 'GIT_COMMIT = unknown' 'GIT_COMMIT = "${commit}"'
+> +    cat qflipper_common.pri
+> +
+
+I don't understand where this belongs anymore :sweat_smile:
