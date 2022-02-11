@@ -1,17 +1,20 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
-Date: Fri, 11 Feb 2022 06:15:06 +0000
-Message-ID: <158534.c1035911514@nixpkgs.nixlore.dev>
-In-Reply-To: <158534@nixpkgs.nixlore.dev>
-References: <158534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyasn: init at 1.6.1
+Date: Fri, 11 Feb 2022 06:34:39 +0000
+Message-ID: <158130.c1035918786@nixpkgs.nixlore.dev>
+In-Reply-To: <158130@nixpkgs.nixlore.dev>
+References: <158130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1035911514
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158130#issuecomment-1035918786
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> glslang releases appear completely haphazard
+Result of `nixpkgs-review pr 158130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-glslang is now being tagged for every Vulkan SDK release. The rest will need to be improved upstream, ofc.
+  2 packages built:
+
+- python310Packages.pyasn
+- python39Packages.pyasn
