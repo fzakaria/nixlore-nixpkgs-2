@@ -1,17 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] trace-cmd: 2.9.5 -> 2.9.6
-Date: Fri, 11 Feb 2022 15:44:55 +0000
-Message-ID: <148944.r880350506@nixpkgs.nixlore.dev>
+Date: Fri, 11 Feb 2022 15:45:17 +0000
+Message-ID: <148944.merged.1644594317@nixpkgs.nixlore.dev>
 In-Reply-To: <148944@nixpkgs.nixlore.dev>
 References: <148944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148944#pullrequestreview-880350506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148944
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as b5090e841e26d58e7eff37a4964f05674b4e7b3a.
