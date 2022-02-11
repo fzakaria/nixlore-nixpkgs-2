@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudnn: init cudnn_8_3 at 8.3.0
-Date: Fri, 11 Feb 2022 05:45:10 +0000
-Message-ID: <158218.c1035900598@nixpkgs.nixlore.dev>
-In-Reply-To: <158218@nixpkgs.nixlore.dev>
-References: <158218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Fri, 11 Feb 2022 06:15:06 +0000
+Message-ID: <158534.c1035911514@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158218#issuecomment-1035900598
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1035911514
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-friendly ping on this cc @danieldk 
+> glslang releases appear completely haphazard
 
-this is currently blocking resolving https://github.com/google/jax/discussions/9455 in nixpkgs's version of jaxlib
+glslang is now being tagged for every Vulkan SDK release. The rest will need to be improved upstream, ofc.
