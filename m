@@ -1,27 +1,19 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] keyd: init at 2.2.5-beta and Keyd module
-Date: Fri, 11 Feb 2022 14:58:12 +0000
-Message-ID: <158793.rc804728729@nixpkgs.nixlore.dev>
-In-Reply-To: <158793.rc804711358@nixpkgs.nixlore.dev>
-References: <158793@nixpkgs.nixlore.dev> <158793.rc804711358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.51.0 -> 1.52.0
+Date: Fri, 11 Feb 2022 15:23:54 +0000
+Message-ID: <158816.r880323523@nixpkgs.nixlore.dev>
+In-Reply-To: <158816@nixpkgs.nixlore.dev>
+References: <158816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158793#discussion_r804728729
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158816#pullrequestreview-880323523
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = "keyd";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Mb5LU8xsX8H/k3yMQiaCw4BVMphxNo25HPE0sMWTD8Y=";
-> +  };
-> +
-> +  makeFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
-> +
-> +  buildInputs = [ python python39Packages.xlib ];
+Approved.
 
-Fixed in latest commit
+Running on my server and works fine.
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
