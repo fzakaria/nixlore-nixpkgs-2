@@ -1,279 +1,133 @@
 From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] buildDotnetPackage: move to pkgs/build-support/dotnet
-Date: Fri, 11 Feb 2022 15:48:53 +0000
-Message-ID: <159275.patch.8910db35eaad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] fetchNuGet: move to pkgs/build-support/dotnet
+Date: Fri, 11 Feb 2022 15:48:54 +0000
+Message-ID: <159275.patch.b2b29319def2@nixpkgs.nixlore.dev>
 In-Reply-To: <159275@nixpkgs.nixlore.dev>
 References: <159275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159275/commits/8910db35eaad36300ff217d0109fec3e400521c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159275/commits/b2b29319def269c0e542c6e4b080ff0c0a127522
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-dotnet-package/default.nix          | 116 ------------------
- .../dotnet/build-dotnet-package/default.nix   | 116 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +-
- 3 files changed, 117 insertions(+), 117 deletions(-)
- delete mode 100644 pkgs/build-support/build-dotnet-package/default.nix
- create mode 100644 pkgs/build-support/dotnet/build-dotnet-package/default.nix
+ .../dotnet/fetchnuget/default.nix             | 43 +++++++++++++++++++
+ pkgs/build-support/fetchnuget/default.nix     | 43 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 44 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/build-support/dotnet/fetchnuget/default.nix
+ delete mode 100644 pkgs/build-support/fetchnuget/default.nix
 
-diff --git a/pkgs/build-support/build-dotnet-package/default.nix b/pkgs/build-support/build-dotnet-package/default.nix
-deleted file mode 100644
-index 14446ef05e72..000000000000
---- a/pkgs/build-support/build-dotnet-package/default.nix
-+++ /dev/null
-@@ -1,116 +0,0 @@
--{ stdenv, lib, makeWrapper, pkg-config, mono, dotnetbuildhelpers }:
--
--attrsOrig @
--{ pname
--, version
--, nativeBuildInputs ? []
--, xBuildFiles ? [ ]
--, xBuildFlags ? [ "/p:Configuration=Release" ]
--, outputFiles ? [ "bin/Release/*" ]
--, dllFiles ? [ "*.dll" ]
--, exeFiles ? [ "*.exe" ]
--# Additional arguments to pass to the makeWrapper function, which wraps
--# generated binaries.
--, makeWrapperArgs ? [ ]
--, ... }:
--  let
--    arrayToShell = (a: toString (map (lib.escape (lib.stringToCharacters "\\ ';$`()|<>\t") ) a));
--
--    attrs = {
--      inherit pname version;
--
--      nativeBuildInputs = [
--        pkg-config
--        makeWrapper
--        dotnetbuildhelpers
--        mono
--      ] ++ nativeBuildInputs;
--
--      configurePhase = ''
--        runHook preConfigure
--
--        [ -z "''${dontPlacateNuget-}" ] && placate-nuget.sh
--        [ -z "''${dontPlacatePaket-}" ] && placate-paket.sh
--        [ -z "''${dontPatchFSharpTargets-}" ] && patch-fsharp-targets.sh
--
--        runHook postConfigure
--      '';
--
--      buildPhase = ''
--        runHook preBuild
--
--        echo Building dotNET packages...
--
--        # Probably needs to be moved to fsharp
--        if pkg-config FSharp.Core
--        then
--          export FSharpTargetsPath="$(dirname $(pkg-config FSharp.Core --variable=Libraries))/Microsoft.FSharp.Targets"
--        fi
--
--        ran=""
--        for xBuildFile in ${arrayToShell xBuildFiles} ''${xBuildFilesExtra}
--        do
--          ran="yes"
--          xbuild ${arrayToShell xBuildFlags} ''${xBuildFlagsArray} $xBuildFile
--        done
--
--        [ -z "$ran" ] && xbuild ${arrayToShell xBuildFlags} ''${xBuildFlagsArray}
--
--        runHook postBuild
--      '';
--
--      dontStrip = true;
--
--      installPhase = ''
--        runHook preInstall
--
--        target="$out/lib/dotnet/${pname}"
--        mkdir -p "$target"
--
--        cp -rv ${arrayToShell outputFiles} "''${outputFilesArray[@]}" "$target"
--
--        if [ -z "''${dontRemoveDuplicatedDlls-}" ]
--        then
--          pushd "$out"
--          remove-duplicated-dlls.sh
--          popd
--        fi
--
--        set -f
--        for dllPattern in ${arrayToShell dllFiles} ''${dllFilesArray[@]}
--        do
--          set +f
--          for dll in "$target"/$dllPattern
--          do
--            [ -f "$dll" ] || continue
--            if pkg-config $(basename -s .dll "$dll")
--            then
--              echo "$dll already exported by a buildInputs, not re-exporting"
--            else
--              create-pkg-config-for-dll.sh "$out/lib/pkgconfig" "$dll"
--            fi
--          done
--        done
--
--        set -f
--        for exePattern in ${arrayToShell exeFiles} ''${exeFilesArray[@]}
--        do
--          set +f
--          for exe in "$target"/$exePattern
--          do
--            [ -f "$exe" ] || continue
--            mkdir -p "$out"/bin
--            commandName="$(basename -s .exe "$(echo "$exe" | tr "[A-Z]" "[a-z]")")"
--            makeWrapper \
--              "${mono}/bin/mono" \
--              "$out"/bin/"$commandName" \
--              --add-flags "\"$exe\"" \
--              ''${makeWrapperArgs}
--          done
--        done
--
--        runHook postInstall
--      '';
--    };
--  in
--    stdenv.mkDerivation (attrs // (builtins.removeAttrs attrsOrig [ "nativeBuildInputs" ] ))
-diff --git a/pkgs/build-support/dotnet/build-dotnet-package/default.nix b/pkgs/build-support/dotnet/build-dotnet-package/default.nix
+diff --git a/pkgs/build-support/dotnet/fetchnuget/default.nix b/pkgs/build-support/dotnet/fetchnuget/default.nix
 new file mode 100644
-index 000000000000..14446ef05e72
+index 000000000000..061da746cead
 --- /dev/null
-+++ b/pkgs/build-support/dotnet/build-dotnet-package/default.nix
-@@ -0,0 +1,116 @@
-+{ stdenv, lib, makeWrapper, pkg-config, mono, dotnetbuildhelpers }:
++++ b/pkgs/build-support/dotnet/fetchnuget/default.nix
+@@ -0,0 +1,43 @@
++{ fetchurl, buildDotnetPackage, unzip }:
 +
-+attrsOrig @
++attrs @
 +{ pname
 +, version
-+, nativeBuildInputs ? []
-+, xBuildFiles ? [ ]
-+, xBuildFlags ? [ "/p:Configuration=Release" ]
-+, outputFiles ? [ "bin/Release/*" ]
-+, dllFiles ? [ "*.dll" ]
-+, exeFiles ? [ "*.exe" ]
-+# Additional arguments to pass to the makeWrapper function, which wraps
-+# generated binaries.
-+, makeWrapperArgs ? [ ]
-+, ... }:
-+  let
-+    arrayToShell = (a: toString (map (lib.escape (lib.stringToCharacters "\\ ';$`()|<>\t") ) a));
-+
-+    attrs = {
-+      inherit pname version;
-+
-+      nativeBuildInputs = [
-+        pkg-config
-+        makeWrapper
-+        dotnetbuildhelpers
-+        mono
-+      ] ++ nativeBuildInputs;
-+
-+      configurePhase = ''
-+        runHook preConfigure
-+
-+        [ -z "''${dontPlacateNuget-}" ] && placate-nuget.sh
-+        [ -z "''${dontPlacatePaket-}" ] && placate-paket.sh
-+        [ -z "''${dontPatchFSharpTargets-}" ] && patch-fsharp-targets.sh
-+
-+        runHook postConfigure
-+      '';
-+
-+      buildPhase = ''
-+        runHook preBuild
-+
-+        echo Building dotNET packages...
-+
-+        # Probably needs to be moved to fsharp
-+        if pkg-config FSharp.Core
-+        then
-+          export FSharpTargetsPath="$(dirname $(pkg-config FSharp.Core --variable=Libraries))/Microsoft.FSharp.Targets"
-+        fi
-+
-+        ran=""
-+        for xBuildFile in ${arrayToShell xBuildFiles} ''${xBuildFilesExtra}
-+        do
-+          ran="yes"
-+          xbuild ${arrayToShell xBuildFlags} ''${xBuildFlagsArray} $xBuildFile
-+        done
-+
-+        [ -z "$ran" ] && xbuild ${arrayToShell xBuildFlags} ''${xBuildFlagsArray}
-+
-+        runHook postBuild
-+      '';
-+
-+      dontStrip = true;
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        target="$out/lib/dotnet/${pname}"
-+        mkdir -p "$target"
-+
-+        cp -rv ${arrayToShell outputFiles} "''${outputFilesArray[@]}" "$target"
-+
-+        if [ -z "''${dontRemoveDuplicatedDlls-}" ]
-+        then
-+          pushd "$out"
-+          remove-duplicated-dlls.sh
-+          popd
-+        fi
-+
-+        set -f
-+        for dllPattern in ${arrayToShell dllFiles} ''${dllFilesArray[@]}
-+        do
-+          set +f
-+          for dll in "$target"/$dllPattern
-+          do
-+            [ -f "$dll" ] || continue
-+            if pkg-config $(basename -s .dll "$dll")
-+            then
-+              echo "$dll already exported by a buildInputs, not re-exporting"
-+            else
-+              create-pkg-config-for-dll.sh "$out/lib/pkgconfig" "$dll"
-+            fi
-+          done
-+        done
-+
-+        set -f
-+        for exePattern in ${arrayToShell exeFiles} ''${exeFilesArray[@]}
-+        do
-+          set +f
-+          for exe in "$target"/$exePattern
-+          do
-+            [ -f "$exe" ] || continue
-+            mkdir -p "$out"/bin
-+            commandName="$(basename -s .exe "$(echo "$exe" | tr "[A-Z]" "[a-z]")")"
-+            makeWrapper \
-+              "${mono}/bin/mono" \
-+              "$out"/bin/"$commandName" \
-+              --add-flags "\"$exe\"" \
-+              ''${makeWrapperArgs}
-+          done
-+        done
-+
-+        runHook postInstall
-+      '';
++, url ? "https://www.nuget.org/api/v2/package/${pname}/${version}"
++, sha256 ? ""
++, md5 ? ""
++, ...
++}:
++if md5 != "" then
++  throw "fetchnuget does not support md5 anymore, please use sha256"
++else
++  buildDotnetPackage ({
++    src = fetchurl {
++      inherit url sha256;
++      name = "${pname}.${version}.zip";
 +    };
-+  in
-+    stdenv.mkDerivation (attrs // (builtins.removeAttrs attrsOrig [ "nativeBuildInputs" ] ))
++
++    sourceRoot = ".";
++
++    nativeBuildInputs = [ unzip ];
++
++    dontBuild = true;
++
++    preInstall = ''
++      function traverseRename () {
++        for e in *
++        do
++          t="$(echo "$e" | sed -e "s/%20/\ /g" -e "s/%2B/+/g")"
++          [ "$t" != "$e" ] && mv -vn "$e" "$t"
++          if [ -d "$t" ]
++          then
++            cd "$t"
++            traverseRename
++            cd ..
++          fi
++        done
++      }
++
++      traverseRename
++   '';
++  } // attrs)
+diff --git a/pkgs/build-support/fetchnuget/default.nix b/pkgs/build-support/fetchnuget/default.nix
+deleted file mode 100644
+index 061da746cead..000000000000
+--- a/pkgs/build-support/fetchnuget/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ fetchurl, buildDotnetPackage, unzip }:
+-
+-attrs @
+-{ pname
+-, version
+-, url ? "https://www.nuget.org/api/v2/package/${pname}/${version}"
+-, sha256 ? ""
+-, md5 ? ""
+-, ...
+-}:
+-if md5 != "" then
+-  throw "fetchnuget does not support md5 anymore, please use sha256"
+-else
+-  buildDotnetPackage ({
+-    src = fetchurl {
+-      inherit url sha256;
+-      name = "${pname}.${version}.zip";
+-    };
+-
+-    sourceRoot = ".";
+-
+-    nativeBuildInputs = [ unzip ];
+-
+-    dontBuild = true;
+-
+-    preInstall = ''
+-      function traverseRename () {
+-        for e in *
+-        do
+-          t="$(echo "$e" | sed -e "s/%20/\ /g" -e "s/%2B/+/g")"
+-          [ "$t" != "$e" ] && mv -vn "$e" "$t"
+-          if [ -d "$t" ]
+-          then
+-            cd "$t"
+-            traverseRename
+-            cd ..
+-          fi
+-        done
+-      }
+-
+-      traverseRename
+-   '';
+-  } // attrs)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea9f7d574270..cd2c060002e4 100644
+index cd2c060002e4..112ae55ab8ba 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -656,7 +656,7 @@ with pkgs;
+@@ -655,7 +655,7 @@ with pkgs;
+ 
    fetchFromRepoOrCz = callPackage ../build-support/fetchrepoorcz {};
  
-   fetchNuGet = callPackage ../build-support/fetchnuget { };
--  buildDotnetPackage = callPackage ../build-support/build-dotnet-package { };
-+  buildDotnetPackage = callPackage ../build-support/dotnet/build-dotnet-package { };
+-  fetchNuGet = callPackage ../build-support/fetchnuget { };
++  fetchNuGet = callPackage ../build-support/dotnet/fetchnuget { };
+   buildDotnetPackage = callPackage ../build-support/dotnet/build-dotnet-package { };
    buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { };
    nuget-to-nix = callPackage ../build-support/nuget-to-nix { };
- 
