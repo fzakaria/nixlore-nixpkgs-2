@@ -1,34 +1,57 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libbpf: 0.6.1 -> 0.7.0, bcc 0.23.0 -> 0.24.0
-Date: Fri, 11 Feb 2022 08:03:11 +0000
-Message-ID: <159173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libbpf: 0.6.1 -> 0.7.0
+Date: Fri, 11 Feb 2022 08:03:12 +0000
+Message-ID: <159173.patch.6108c057ddfd@nixpkgs.nixlore.dev>
+In-Reply-To: <159173@nixpkgs.nixlore.dev>
+References: <159173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159173/commits/6108c057ddfdf18a11a755f1e187692bde1961e2
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New releases of bcc and libbpf.
-This replaces #155080 which was waiting for new libbpf version, as bcc 0.24.0 is not compatible with the previous release. (added @Mic92 as 'co-authored-by' for the bcc commit)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- remove patch that had been merged since
+- install all uapi headers, not just btf, as new version of bcc
+  requires some more
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159173
-base-commit: 4721b14d5eee9d9366fa14baed53bce72ce8d8b0
+ pkgs/os-specific/linux/libbpf/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libbpf/default.nix b/pkgs/os-specific/linux/libbpf/default.nix
+index 81e86fe77efc..f45e18477513 100644
+--- a/pkgs/os-specific/linux/libbpf/default.nix
++++ b/pkgs/os-specific/linux/libbpf/default.nix
+@@ -12,20 +12,15 @@ with builtins;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libbpf";
+-  version = "0.6.1";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libbpf";
+     repo = "libbpf";
+     rev = "v${version}";
+-    sha256 = "sha256-/MLPflnfooe7Wjy8M3CTowAi5oYpscruSkDsaVzhmYQ=";
++    sha256 = "sha256-ieJ19igGCoPKGX6J0mQG+QD7QcXHX2SVzZUjMwxum/M=";
+   };
+ 
+-  patches = [(fetchpatch {
+-    url = "https://github.com/libbpf/libbpf/pull/41.diff";
+-    sha256 = "sha256-pg5WARqh6z0nkTHMBhftxwdV2SyswC2lfaCXCpez0VA=";
+-  })];
+-
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libelf zlib ];
+ 
+@@ -38,7 +33,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     # install linux's libbpf-compatible linux/btf.h
+-    install -Dm444 include/uapi/linux/btf.h -t $out/include/linux
++    install -Dm444 include/uapi/linux/*.h -t $out/include/linux
+   '';
+ 
+   # FIXME: Multi-output requires some fixes to the way the pkg-config file is
