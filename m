@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "macalimlim" <macalimlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sketchybar: init at 2.4.3
-Date: Fri, 11 Feb 2022 14:21:12 +0000
-Message-ID: <158754.c1036261489@nixpkgs.nixlore.dev>
-In-Reply-To: <158754@nixpkgs.nixlore.dev>
-References: <158754@nixpkgs.nixlore.dev>
+Subject: Re: Error when trying to install displaylink on zen kernel
+Date: Fri, 11 Feb 2022 14:24:51 +0000
+Message-ID: <158794.c1036264759@nixpkgs.nixlore.dev>
+In-Reply-To: <158794@nixpkgs.nixlore.dev>
+References: <158794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158754#issuecomment-1036261489
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158794#issuecomment-1036264759
+X-GitHub-Login: macalimlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/724
+I'm not really sure if this is an upstream issue, that's why I reported it first here...
