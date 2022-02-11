@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terraform-providers.bitbucket: reintroduce
-Date: Fri, 11 Feb 2022 23:27:13 +0000
-Message-ID: <159374.rc805068360@nixpkgs.nixlore.dev>
-In-Reply-To: <159374.patch.d992d4e3e677@nixpkgs.nixlore.dev>
-References: <159374@nixpkgs.nixlore.dev> <159374.patch.d992d4e3e677@nixpkgs.nixlore.dev>
+Date: Fri, 11 Feb 2022 23:30:29 +0000
+Message-ID: <159374.rc805069379@nixpkgs.nixlore.dev>
+In-Reply-To: <159374.rc805068360@nixpkgs.nixlore.dev>
+References: <159374@nixpkgs.nixlore.dev> <159374.rc805068360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159374#discussion_r805068360
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159374#discussion_r805069379
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    "owner": "DrFaust92",
 > +    "provider-source-address": "registry.terraform.io/nixpkgs/bitbucket",
 
-This doesn't exist on the terraform registry?
+oh yeah of course it does, sorry, fixed.
