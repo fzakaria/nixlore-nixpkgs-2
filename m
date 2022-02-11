@@ -1,17 +1,17 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.51.0 -> 1.52.0
-Date: Fri, 11 Feb 2022 22:46:26 +0000
-Message-ID: <158816.c1036705624@nixpkgs.nixlore.dev>
-In-Reply-To: <158816@nixpkgs.nixlore.dev>
-References: <158816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatty: 0.6.0 -> 0.6.1
+Date: Fri, 11 Feb 2022 23:54:10 +0000
+Message-ID: <158818.c1036795145@nixpkgs.nixlore.dev>
+In-Reply-To: <158818@nixpkgs.nixlore.dev>
+References: <158818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158816#issuecomment-1036705624
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158818#issuecomment-1036795145
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Needs [matrix-org/synapse#11969](https://github.com/matrix-org/synapse/pull/11969) to build on latest master
+> Do we know why https://ryantm.github.io/nixpkgs-update/r-ryantm/#r-ryantm doesn't propose updates for this package?
 
-After applying this patch it seems to be running normally here.
+I asked r-ryantm and he said the issue is likely to be now fixed.
