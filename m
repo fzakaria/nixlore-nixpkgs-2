@@ -1,15 +1,16 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bootstrap linux mixes crt1 from bootstrap libc and libc.so.6 from new libc, sometimes fails linking
-Date: Fri, 11 Feb 2022 21:10:33 +0000
-Message-ID: <158042.c1036625772@nixpkgs.nixlore.dev>
-In-Reply-To: <158042@nixpkgs.nixlore.dev>
-References: <158042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-confinement: Allow shipped unit file
+Date: Fri, 11 Feb 2022 22:04:48 +0000
+Message-ID: <157840.c1036669409@nixpkgs.nixlore.dev>
+In-Reply-To: <157840@nixpkgs.nixlore.dev>
+References: <157840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158042#issuecomment-1036625772
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157840#issuecomment-1036669409
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed ordering with proposed https://github.com/NixOS/nixpkgs/pull/158047. It does not fix glibc-2.35 yet, but I think it's an improvement.
+LGTM, and `nixosTests.systemd-confinement` succeeds.
+Thanks to the both of you for fixing this :)
