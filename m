@@ -1,93 +1,68 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] logrotate: move wtmp/btmp rules to systemd
-Date: Fri, 11 Feb 2022 09:27:35 +0000
-Message-ID: <159187.patch.9917af7fe0e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] logrotate: default to enable if any rule is active
+Date: Fri, 11 Feb 2022 09:27:36 +0000
+Message-ID: <159187.patch.61c70dbc97b5@nixpkgs.nixlore.dev>
 In-Reply-To: <159187@nixpkgs.nixlore.dev>
 References: <159187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187/commits/9917af7fe0e394d854a8e9548ac0a040cfc44621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187/commits/61c70dbc97b57188aa4c482cbb79171902e53c6e
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wtmp and btmp are created by systemd, so the rules are more appropriate there.
-
-They can be disabled explicitly with something like
-  services.ogrotate.paths = {
-    "/var/log/btmp".enable = false;
-    "/var/log/wtmp".enable = false;
-  };
-if required.
 ---
- nixos/modules/services/logging/logrotate.nix | 20 --------------------
- nixos/modules/system/boot/systemd.nix        | 17 +++++++++++++++++
- 2 files changed, 17 insertions(+), 20 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 3 +++
+ nixos/modules/services/logging/logrotate.nix               | 5 ++++-
+ 3 files changed, 14 insertions(+), 1 deletion(-)
 
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 544b1e138989..a96808014d56 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -865,6 +865,13 @@
+           Plugins are automatically repackaged using autoPatchelf.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>services.logrotate.enable</literal> now defaults to
++          true if any rotate path has been defined, and some paths have
++          been added by default.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>zrepl</literal> package has been updated from
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index c748d2dae9e2..1b627703989b 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -294,6 +294,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - `services.mattermost.plugins` has been added to allow the declarative installation of Mattermost plugins.
+   Plugins are automatically repackaged using autoPatchelf.
+ 
++- `services.logrotate.enable` now defaults to true if any rotate path has
++  been defined, and some paths have been added by default.
++
+ - The `zrepl` package has been updated from 0.4.0 to 0.5:
+ 
+   - The RPC protocol version was bumped; all zrepl daemons in a setup must be updated and restarted before replication can resume.
 diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-index 8cef4e8c083a..26d22d90175b 100644
+index 26d22d90175b..1467e27deba8 100644
 --- a/nixos/modules/services/logging/logrotate.nix
 +++ b/nixos/modules/services/logging/logrotate.nix
-@@ -4,7 +4,6 @@ with lib;
+@@ -111,7 +111,10 @@ in
  
- let
-   cfg = config.services.logrotate;
--  inherit (config.users) groups;
- 
-   pathOpts = { name, ... }:  {
-     options = {
-@@ -163,25 +162,6 @@ in
-       }
-     ) cfg.paths;
- 
--    services.logrotate = {
--      paths = {
--        "/var/log/btmp" = {
--          frequency = mkDefault "monthly";
--          keep = mkDefault 1;
--          extraConfig = ''
--            create 0660 root ${groups.utmp.name}
--          '';
--        };
--        "/var/log/wtmp" = {
--          frequency = mkDefault "monthly";
--          keep = mkDefault 1;
--          extraConfig = ''
--            create 0664 root ${groups.utmp.name}
--          '';
--        };
--      };
--    };
--
-     systemd.services.logrotate = {
-       description = "Logrotate Service";
-       wantedBy = [ "multi-user.target" ];
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 9dcf9eb769f8..4edaf405fbff 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1212,6 +1212,23 @@ in
-     boot.kernel.sysctl."kernel.pid_max" = mkIf pkgs.stdenv.is64bit (lib.mkDefault 4194304);
- 
-     boot.kernelParams = optional (!cfg.enableUnifiedCgroupHierarchy) "systemd.unified_cgroup_hierarchy=0";
-+
-+    services.logrotate.paths = {
-+      "/var/log/btmp" = mapAttrs (_: mkDefault) {
-+        frequency = "monthly";
-+        keep = 1;
-+        extraConfig = ''
-+          create 0660 root ${config.users.groups.utmp.name}
-+        '';
+   options = {
+     services.logrotate = {
+-      enable = mkEnableOption "the logrotate systemd service";
++      enable = mkEnableOption "the logrotate systemd service" // {
++        default = foldr (n: a: a || n.enable) false (attrValues cfg.paths);
++        defaultText = literalExpression "cfg.paths != {}";
 +      };
-+      "/var/log/wtmp" = mapAttrs (_: mkDefault) {
-+        frequency = "monthly";
-+        keep = 1;
-+        extraConfig = ''
-+          create 0664 root ${config.users.groups.utmp.name}
-+        '';
-+      };
-+    };
-   };
  
-   # FIXME: Remove these eventually.
+       paths = mkOption {
+         type = with types; attrsOf (submodule pathOpts);
