@@ -1,21 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building `spice-gtk` fails because it cannot find Python's `pyparsing`
-Date: Fri, 11 Feb 2022 18:02:04 +0000
-Message-ID: <159270.c1036471865@nixpkgs.nixlore.dev>
-In-Reply-To: <159270@nixpkgs.nixlore.dev>
-References: <159270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.packages.linux_4_4: drop
+Date: Fri, 11 Feb 2022 18:02:51 +0000
+Message-ID: <159237.c1036472561@nixpkgs.nixlore.dev>
+In-Reply-To: <159237@nixpkgs.nixlore.dev>
+References: <159237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159270#issuecomment-1036471865
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159237#issuecomment-1036472561
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ...and now I see that this is fixed by #156305 . I did my search before, but I haven't seen that one.
-
-This PR is already on nixos-unstable, but I still cannot compile `spice-gtk`:
-
-```
-subprojects/spice-common/meson.build:140:6: ERROR: Problem encountered: Python module pyparsing not found
-```
+we could probably just do aliases in `aliases.nix`. But then that would be a throw in `pkgs/top-level/linux-kernels.nix`
