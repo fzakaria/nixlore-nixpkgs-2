@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ligolo-ng: 0.2 -> 0.3.2
-Date: Sat, 12 Feb 2022 13:49:30 +0000
-Message-ID: <159556.patch.8e3e9f4d824d@nixpkgs.nixlore.dev>
-In-Reply-To: <159556@nixpkgs.nixlore.dev>
-References: <159556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.semantic-version: 2.8.5 -> 2.9.0
+Date: Sat, 12 Feb 2022 13:52:09 +0000
+Message-ID: <159557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159556/commits/8e3e9f4d824d7590d521dbaa20082b872c5ee7d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159557
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ligolo-ng/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/rbarrois/python-semanticversion/blob/master/ChangeLog#290-2022-02-06
 
-diff --git a/pkgs/tools/networking/ligolo-ng/default.nix b/pkgs/tools/networking/ligolo-ng/default.nix
-index 1f92fd0ce320..a19789651c2e 100644
---- a/pkgs/tools/networking/ligolo-ng/default.nix
-+++ b/pkgs/tools/networking/ligolo-ng/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ligolo-ng";
--  version = "0.2";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "tnpitsecurity";
-     repo = "ligolo-ng";
-     rev = "v${version}";
--    sha256 = "sha256-VzK6WykC3UDlhhyu8LMRHgOMkdEssJuh1Aqp0rGx7F4=";
-+    sha256 = "sha256-4VUzKTzeFC04c93PCnBnEoEoBDCyMg00uznv7ZOr+uY=";
-   };
- 
-   postConfigure = ''
-@@ -17,7 +17,7 @@ buildGoModule rec {
- 
-   ldflags = [ "-s" "-w" "-extldflags '-static'" ];
- 
--  vendorSha256 = "sha256-ZRUy6gsl4Q2Sdm8Bfo4ANPdwcNQi5LNV6SbynpwfnOc=";
-+  vendorSha256 = "sha256-BoAEmgN+ufzT1vp7mzPzYcfdXKJVWaZq/fzA90e+z8M=";
- 
-   doCheck = false; # tests require network access
- 
+Enable tests
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159557
+base-commit: fbe1a4e939d6491d1f612dea34a957c8a9a02651
