@@ -1,15 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord-canary: 0.0.132 -> 0.0.133
-Date: Sat, 12 Feb 2022 18:30:45 +0000
-Message-ID: <159112.c1037375816@nixpkgs.nixlore.dev>
-In-Reply-To: <159112@nixpkgs.nixlore.dev>
-References: <159112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.jax: 0.2.28 -> 0.3.0
+Date: Sat, 12 Feb 2022 18:34:52 +0000
+Message-ID: <159099.c1037378563@nixpkgs.nixlore.dev>
+In-Reply-To: <159099@nixpkgs.nixlore.dev>
+References: <159099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159112#issuecomment-1037375816
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159099#issuecomment-1037378563
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, thanks
+elegy failure is now tracked: https://github.com/NixOS/nixpkgs/issues/159456
