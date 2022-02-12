@@ -1,13 +1,13 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/cloudflared: init
-Date: Sat, 12 Feb 2022 17:47:34 +0000
-Message-ID: <141330.rc805186162@nixpkgs.nixlore.dev>
-In-Reply-To: <141330.rc730252299@nixpkgs.nixlore.dev>
-References: <141330@nixpkgs.nixlore.dev> <141330.rc730252299@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 22:18:47 +0000
+Message-ID: <141330.rc805210524@nixpkgs.nixlore.dev>
+In-Reply-To: <141330.rc730252278@nixpkgs.nixlore.dev>
+References: <141330@nixpkgs.nixlore.dev> <141330.rc730252278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141330#discussion_r805186162
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141330#discussion_r805210524
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
 > @@ -0,0 +1,58 @@
 > [...]
+> +in
+> +{
+> +  meta.maintainers = with maintainers; [ pmc ];
+> +
+> +  options = {
+> +    services.cloudflared = {
 > +      enable = mkEnableOption "cloudflared";
 > +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.cloudflared;
-> +        description = "The cloudflared package to use";
-> +        example = literalExpression ''pkgs.cloudflared'';
-> +      };
-> +      config = mkOption {
 
-I think `.config` is also commonly used and okay.
+I wasn't saying you can't use a package option. Just making sure you know what overlays are for. Feel free to proceed if you think that is what is best 👍
