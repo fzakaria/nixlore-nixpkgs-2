@@ -1,16 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Sat, 12 Feb 2022 14:17:36 +0000
-Message-ID: <143134.c1037237927@nixpkgs.nixlore.dev>
-In-Reply-To: <143134@nixpkgs.nixlore.dev>
-References: <143134@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 16:09:37 +0000
+Message-ID: <143134.rc805176559@nixpkgs.nixlore.dev>
+In-Reply-To: <143134.rc803133881@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev> <143134.rc803133881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#issuecomment-1037237927
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#discussion_r805176559
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt thanks for the review, I put up some fixes in https://github.com/erictapen/nixpkgs/pull/2
-That should fix the domain name change, the web ui and pam/nss libraries.
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -0,0 +1,335 @@
+> [...]
+> +            type = lib.types.str;
+> +          };
+> +          ldapbindaddress = lib.mkOption {
+> +            description = ''
+> +              Address and port the LDAP server is bound to. Setting this to an empty string disables the LDAP interface.
+> +            '';
+> +            example = "[::1]:636";
+> +            default = "";
+
+Fixed in 964ec52d954a7d3f666769ae8e32b29223dad550!
