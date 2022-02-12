@@ -1,39 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvchecker: 2.5 -> 2.6.1
-Date: Sat, 12 Feb 2022 17:06:18 +0000
-Message-ID: <159590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvchecker: 2.5 -> 2.6.1
+Date: Sat, 12 Feb 2022 17:06:19 +0000
+Message-ID: <159590.patch.e262c23e1871@nixpkgs.nixlore.dev>
+In-Reply-To: <159590@nixpkgs.nixlore.dev>
+References: <159590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159590/commits/e262c23e18719ebdcd1b897ed991b13aec6a64a0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159590
-base-commit: e25897cd2a030041eb4a19f0b42acf1f51748353
+ pkgs/development/python-modules/nvchecker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nvchecker/default.nix b/pkgs/development/python-modules/nvchecker/default.nix
+index f8b434a7a129..73819188c49c 100644
+--- a/pkgs/development/python-modules/nvchecker/default.nix
++++ b/pkgs/development/python-modules/nvchecker/default.nix
+@@ -5,7 +5,7 @@
+ , pytestCheckHook
+ , setuptools
+ , packaging
+-, toml
++, tomli
+ , structlog
+ , appdirs
+ , pytest-asyncio
+@@ -20,18 +20,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "nvchecker";
+-  version = "2.5";
++  version = "2.6.1";
+ 
+   # Tests not included in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "lilydjwg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0jzmpra87dlj88d20ihnva9fj81wqbbd9qbzsjwwvzdx062136mg";
++    sha256 = "sha256-Lfo/VzsklEbv/kiKV5GbzvycwekqykRLrZBhehC1MjY=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles docutils ];
+-  propagatedBuildInputs = [ setuptools packaging toml structlog appdirs tornado pycurl aiohttp ];
++  propagatedBuildInputs = [ setuptools packaging tomli structlog appdirs tornado pycurl aiohttp ];
+   checkInputs = [ pytestCheckHook pytest-asyncio flaky pytest-httpbin ];
+ 
+   disabled = pythonOlder "3.7";
