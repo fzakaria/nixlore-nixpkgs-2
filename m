@@ -1,93 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/40] python3Packages.jira: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:42 +0000
-Message-ID: <159553.patch.0a34a9669802@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/40] python3Packages.kubernetes: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:43 +0000
+Message-ID: <159553.patch.efb1c8096e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/0a34a9669802ae7f050286fc1cbee0b5d37e2b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/efb1c8096e7dc58bd645cc845061d548244a548a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jira/default.nix           | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/kubernetes/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
-index b22f5ccd73a4..c6b1386adec0 100644
---- a/pkgs/development/python-modules/jira/default.nix
-+++ b/pkgs/development/python-modules/jira/default.nix
-@@ -5,37 +5,39 @@
- , flaky
- , keyring
- , requests-mock
+diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
+index 2342ec5bde4a..10dccf684077 100644
+--- a/pkgs/development/python-modules/kubernetes/default.nix
++++ b/pkgs/development/python-modules/kubernetes/default.nix
+@@ -11,7 +11,7 @@
+ , python-dateutil
+ , pyyaml
+ , requests
 -, requests_oauthlib
 +, requests-oauthlib
- , requests-toolbelt
- , setuptools-scm
- , setuptools-scm-git-archive
- , pytestCheckHook
-+, pythonOlder
- }:
+ , urllib3
+ , websocket-client
  
- buildPythonPackage rec {
-   pname = "jira";
-   version = "3.1.1";
-+  format = "setuptools";
+@@ -24,6 +24,7 @@ buildPythonPackage rec {
+   pname = "kubernetes";
+   version = "20.13.0";
+   format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "pycontribs";
-     repo = pname;
-     rev = version;
--    sha256 = "04s2zgwxip54g894hps2cm081cp07mbi7qipmsv4dvailhsg43nn";
-+    hash = "sha256-1g7yNKRR7Ua2rjfiE1c94LKAQGVCX0gSeqTc2Pn7QhM=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--cov-report=xml --cov jira" ""
--  '';
--
--  nativeBuildInputs = [ setuptools-scm setuptools-scm-git-archive ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+    setuptools-scm-git-archive
-+  ];
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   propagatedBuildInputs = [
-     defusedxml
-     keyring
+@@ -41,7 +42,7 @@ buildPythonPackage rec {
+     python-dateutil
+     pyyaml
+     requests
 -    requests_oauthlib
 +    requests-oauthlib
-     requests-toolbelt
+     urllib3
+     websocket-client
    ];
- 
-@@ -45,11 +47,20 @@ buildPythonPackage rec {
-     requests-mock
+@@ -61,7 +62,7 @@ buildPythonPackage rec {
    ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov-report=xml --cov jira" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "jira"
-+  ];
-+
-   # impure tests because of connectivity attempts to jira servers
-   doCheck = false;
  
    meta = with lib; {
--    description = "This library eases the use of the JIRA REST API from Python.";
-+    description = "Library to interact with the JIRA REST API";
-     homepage = "https://github.com/pycontribs/jira";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ globin ];
+-    description = "Kubernetes python client";
++    description = "Kubernetes Python client";
+     homepage = "https://github.com/kubernetes-client/python";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ lsix ];
