@@ -1,86 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/40] python3Packages.python-twitter: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:20 +0000
-Message-ID: <159553.patch.52f97ffab2bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/40] python3Packages.tweepy: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:21 +0000
+Message-ID: <159553.patch.76c7d5fcdd9c@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/52f97ffab2bb2c67402728ddaff3bf0431f1a63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/76c7d5fcdd9c874b79cb89c959ad704357e6ad46
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-twitter/default.nix | 39 ++++++++++++++-----
- 1 file changed, 30 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/tweepy/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-twitter/default.nix b/pkgs/development/python-modules/python-twitter/default.nix
-index f6814a8d0fda..79d262a8b02a 100644
---- a/pkgs/development/python-modules/python-twitter/default.nix
-+++ b/pkgs/development/python-modules/python-twitter/default.nix
-@@ -2,20 +2,23 @@
+diff --git a/pkgs/development/python-modules/tweepy/default.nix b/pkgs/development/python-modules/tweepy/default.nix
+index c97fd85a8be4..518aa8c04356 100644
+--- a/pkgs/development/python-modules/tweepy/default.nix
++++ b/pkgs/development/python-modules/tweepy/default.nix
+@@ -3,11 +3,11 @@
  , buildPythonPackage
  , fetchFromGitHub
- , fetchpatch
--, pytest-runner
-+, filetype
- , future
-+, hypothesis
+ , oauthlib
+-, requests
 +, pytestCheckHook
-+, pythonOlder
- , requests
+ , pythonOlder
++, requests
 +, requests-oauthlib
- , responses
+ , vcrpy
+-, pytestCheckHook
 -, requests_oauthlib
--, pytest
--, hypothesis
  }:
  
  buildPythonPackage rec {
-   pname = "python-twitter";
-   version = "3.5";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
--  # No tests in PyPi Tarball
-   src = fetchFromGitHub {
-     owner = "bear";
+@@ -21,14 +21,14 @@ buildPythonPackage rec {
+     owner = pname;
      repo = pname;
-@@ -31,12 +34,30 @@ buildPythonPackage rec {
-     })
+     rev = "v${version}";
+-    sha256 = "sha256-7ogsocRTMTO5yegyY7BADu9NrHK7zMMbihBu8oF4UlQ=";
++    hash = "sha256-GUo8uvShyIOWWcO5T1JvV7DMC1W70YILx/hvHIGQg0o=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiohttp
+     oauthlib
+     requests
+-    requests_oauthlib
++    requests-oauthlib
    ];
  
--  nativeBuildInputs = [ pytest-runner ];
--  propagatedBuildInputs = [ future requests requests_oauthlib ];
--  checkInputs = [ pytest responses hypothesis ];
-+  propagatedBuildInputs = [
-+    filetype
-+    future
-+    requests
-+    requests-oauthlib
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    responses
-+    hypothesis
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "twitter"
-+  ];
- 
-   meta = with lib; {
--    description = "A Python wrapper around the Twitter API";
-+    description = "Python wrapper around the Twitter API";
-     homepage = "https://github.com/bear/python-twitter";
-     license = licenses.asl20;
-     maintainers = [ maintainers.marsam ];
+   checkInputs = [
