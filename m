@@ -1,43 +1,30 @@
-From: "Mechtecs" <Mechtecs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam-fonts: SteamFonts.zip no longer available 404
-Date: Sat, 12 Feb 2022 01:42:26 +0000
-Message-ID: <159399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.psygnal: 0.2.0 -> 0.3.0
+Date: Sat, 12 Feb 2022 01:47:21 +0000
+Message-ID: <159177.r880804143@nixpkgs.nixlore.dev>
+In-Reply-To: <159177@nixpkgs.nixlore.dev>
+References: <159177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159399
-X-GitHub-Login: Mechtecs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159177#pullrequestreview-880804143
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+LGTM
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/159177
 
-###### Project name
-`nix search` name: steam-fonts
+2 packages failed to build:
+python310Packages.magicgui python310Packages.napari
 
-current version:  "1"
-desired version:
+4 packages built:
+napari python310Packages.psygnal python39Packages.magicgui python39Packages.psygnal
+```
 
-###### Notify maintainers
-
-maintainers:
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-## nix file
-[steam/fonts.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/steam/fonts.nix)
-
-SteamFonts.zip is no longer available under the given URL.
-
-current URL: https://support.steampowered.com/downloads/1974-YFKL-4947/SteamFonts.zip
-
-File could be here: http://repo.steampowered.com/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/159399
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
