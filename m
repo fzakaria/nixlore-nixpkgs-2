@@ -1,25 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Sat, 12 Feb 2022 17:33:06 +0000
-Message-ID: <143134.c1037335283@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 18:40:31 +0000
+Message-ID: <143134.c1037382349@nixpkgs.nixlore.dev>
 In-Reply-To: <143134@nixpkgs.nixlore.dev>
 References: <143134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#issuecomment-1037335283
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#issuecomment-1037382349
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually instead of `programs.kanidm` it should likely be `security.kanidm`, wouldn't you agree?
+Nice fix for the ldap option!
 
-~~I don't think so, as `kanidm` strikes me purely as a client program. It doesn't interact with the operating system at all, only with the remote service. I always interpreted `security.*` as modules with deep OS integration, e.g. polkit or acme.~~
+> just realised that the PAM daemon also uses the `/etc/kanidm/config` file. Now I get your point.
 
-~~One similar case would be openssh: `programs.ssh` is for client config, `services.openssh` for the server.~~
+Yeah, that was my reason to leave everything under `services.kanidm`. I find it easier to discover if everything is under one scope (e.g. through https://search.nixos.org/options) and if one doesn’t need to touch `programs.kanidm` to configure the pam service in `services.kanidm`.
 
-**Edit:** Ouh, just realised that the PAM daemon also uses the `/etc/kanidm/config` file. Now I get your point.
-
-I just discovered that there is this namespace called `security.pam.services.*`. Maybe enabling the unixd should happen there? General Kanidm client/PAM config could then happen under `security.kanidm` like you proposed. The kanidm service would then be the only thing configured in `services.kanidm`.
-
-Unfortunately I don't have a good understanding of what PAM does, so I'm somewhat unsure what would be a good structure here.
+From what I can see, the `security.pam` options _only_ change the pam configuration and do not enable any services. Instead, the dovecot service has an `enablePAM` option that also sets `security.pam.services.dovecot2` (cups and doas seem to do something similar). I guess it makes sense to follow the same scheme for kanidm.
+I have a working `config.security.pam` option locally, however, I needed some changes in the pam config that probably shouldn’t be upstreamed, so I need to write a test and trim down the diff before it’s ready. It may take a while until I find the time and motivation to do that, so I don’t want to stall this PR for it :)
