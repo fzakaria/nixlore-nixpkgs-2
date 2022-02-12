@@ -1,42 +1,37 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq: misc
-Date: Sat, 12 Feb 2022 09:08:13 +0000
-Message-ID: <159484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq: misc
+Date: Sat, 12 Feb 2022 09:08:14 +0000
+Message-ID: <159484.patch.e672d9bf7395@nixpkgs.nixlore.dev>
+In-Reply-To: <159484@nixpkgs.nixlore.dev>
+References: <159484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159484/commits/e672d9bf7395527a45bbde53b6e7db356f5b7df3
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Removing a dangling `let` that went undetected for a while
-Fixes #159308
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159484
-base-commit: 4dcf7b473d75707e8066bba6b0a14606ffe4a6cd
+ pkgs/build-support/coq/meta-fetch/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/coq/meta-fetch/default.nix b/pkgs/build-support/coq/meta-fetch/default.nix
+index e7b15af4f06e..d5fe31c6ccf7 100644
+--- a/pkgs/build-support/coq/meta-fetch/default.nix
++++ b/pkgs/build-support/coq/meta-fetch/default.nix
+@@ -59,10 +59,9 @@ switch arg [
+         (optionalAttrs has-owner { owner = head splitted; }));
+     }; }
+   { case = isAttrs;
+-    out = let
+-    { version = arg.version or "dev";
+-      src = (arg.fetcher or fetcher) (location // (arg.location or {}));
+-    }; }
++    out = {
++      version = arg.version or "dev";
++      src = (arg.fetcher or fetcher) (location // (arg.location or {})); }; }
+   { case = isPath;
+     out = {
+       version = "dev" ;
