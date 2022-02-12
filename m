@@ -1,17 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13.clang: add nostdlibinc flag
-Date: Sat, 12 Feb 2022 15:54:51 +0000
-Message-ID: <153963.r880867301@nixpkgs.nixlore.dev>
-In-Reply-To: <153963@nixpkgs.nixlore.dev>
-References: <153963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.26 -> 0.0.27
+Date: Sat, 12 Feb 2022 16:12:38 +0000
+Message-ID: <153835.c1037274990@nixpkgs.nixlore.dev>
+In-Reply-To: <153835@nixpkgs.nixlore.dev>
+References: <153835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153963#pullrequestreview-880867301
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153835#issuecomment-1037274990
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Successfully created backport PR #159577 for `release-21.11`.
