@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: 8.3 -> 8.4
-Date: Sat, 12 Feb 2022 22:49:31 +0000
-Message-ID: <159682.c1037547434@nixpkgs.nixlore.dev>
-In-Reply-To: <159682@nixpkgs.nixlore.dev>
-References: <159682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard-tools: 2.26.9 -> 2.26.10
+Date: Sat, 12 Feb 2022 22:53:20 +0000
+Message-ID: <159675.merged.1644706400@nixpkgs.nixlore.dev>
+In-Reply-To: <159675@nixpkgs.nixlore.dev>
+References: <159675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159682#issuecomment-1037547434
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159675
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build racket-minimal
+Merged into master as 2759d6f8d86a8234930be16c5a5c5df050344260.
