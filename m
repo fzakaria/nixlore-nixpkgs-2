@@ -1,62 +1,80 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] matomo: move to /share/matomo
-Date: Sat, 12 Feb 2022 11:08:18 +0000
-Message-ID: <159509.patch.ac07c86210e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/matomo: add options for database creation
+Date: Sat, 12 Feb 2022 11:08:19 +0000
+Message-ID: <159509.patch.cb98a5b7cf2f@nixpkgs.nixlore.dev>
 In-Reply-To: <159509@nixpkgs.nixlore.dev>
 References: <159509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/ac07c86210e68d2d3e7e55dfc6d0a78e3e45dbc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/cb98a5b7cf2feb40aba861723bc4e40792157ad8
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/share` shouldn't be used as a root directory.
 ---
- pkgs/servers/web-apps/matomo/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ nixos/modules/services/web-apps/matomo.nix | 27 ++++++++++++++++++++++
+ nixos/tests/matomo.nix                     |  5 +---
+ 2 files changed, 28 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index ec8a73a307e1..53f14aa7858b 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -61,22 +61,22 @@ let
+diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
+index 5133a8c411d8..3a02cd1504e9 100644
+--- a/nixos/modules/services/web-apps/matomo.nix
++++ b/nixos/modules/services/web-apps/matomo.nix
+@@ -122,6 +122,23 @@ in {
+           If this is set to null (the default), no nginx virtualHost will be configured.
          '';
+       };
++
++      database.createLocally = mkOption {
++        type = types.bool;
++        default = false;
++        example = true;
++        description = ''
++          Create local MariaDB database for Matomo.
++        '';
++      };
++
++      database.name = mkOption {
++        type = types.str;
++        default = "matomo";
++        description = ''
++          MariaDB database name for Matomo.
++        '';
++      };
+     };
+   };
  
-         # TODO: future versions might rename the PIWIK_… variables to MATOMO_…
--        # TODO: Move more unnecessary files from share/, especially using PIWIK_INCLUDE_PATH.
-+        # TODO: Move more unnecessary files from share/matomo, especially using PIWIK_INCLUDE_PATH.
-         #       See https://forum.matomo.org/t/bootstrap-php/5926/10 and
-         #       https://github.com/matomo-org/matomo/issues/11654#issuecomment-297730843
-         installPhase = ''
-           runHook preInstall
- 
--          # copy everything to share/, used as webroot folder, and then remove what's known to be not needed
--          mkdir -p $out/share
--          cp -ra * $out/share/
-+          # copy everything to share/matomo, used as webroot folder, and then remove what's known to be not needed
-+          mkdir -p $out/share/matomo
-+          cp -ra * $out/share/matomo
-           # tmp/ is created by matomo in PIWIK_USER_PATH
--          rmdir $out/share/tmp
-+          rmdir $out/share/matomo/tmp
-           # config/ needs to be accessed by PIWIK_USER_PATH anyway
--          ln -s $out/share/config $out/
-+          ln -s $out/share/matomo/config $out/
- 
-           makeWrapper ${php}/bin/php $out/bin/matomo-console \
--            --add-flags "$out/share/console"
-+            --add-flags "$out/share/matomo/console"
- 
-           runHook postInstall
+@@ -326,6 +343,16 @@ in {
          '';
-@@ -96,7 +96,7 @@ let
-         # The filesToFix list may contain files that are exclusive to only one of the versions we build
-         # make sure to test for existence to avoid erroring on an incompatible version and failing
-         postFixup = ''
--          pushd $out/share > /dev/null
-+          pushd $out/share/matomo > /dev/null
-           for f in $filesToFix; do
-             if [ -f "$f" ]; then
-               length="$(wc -c "$f" | cut -d' ' -f1)"
+       }];
+     };
++
++    services.mysql = mkIf cfg.database.createLocally {
++      enable = true;
++      package = mkDefault pkgs.mariadb;
++      settings.mysqld.max_allowed_packet = mkDefault "64M";
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        { name = user; ensurePermissions = { "${cfg.database.name}.*" = "ALL PRIVILEGES"; }; }
++      ];
++    };
+   };
+ 
+   meta = {
+diff --git a/nixos/tests/matomo.nix b/nixos/tests/matomo.nix
+index f6b0845749cd..c60cbe38b387 100644
+--- a/nixos/tests/matomo.nix
++++ b/nixos/tests/matomo.nix
+@@ -15,10 +15,7 @@ let
+           forceSSL = false;
+           enableACME = false;
+         };
+-      };
+-      services.mysql = {
+-        enable = true;
+-        package = pkgs.mariadb;
++        mariaDB = true;
+       };
+       services.nginx.enable = true;
+     };
