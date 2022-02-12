@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivebox: refactor and fix
-Date: Sat, 12 Feb 2022 19:25:47 +0000
-Message-ID: <158704.c1037412492@nixpkgs.nixlore.dev>
-In-Reply-To: <158704@nixpkgs.nixlore.dev>
-References: <158704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: readd mandatoryFeatures to final supportedFeatures
+Date: Sat, 12 Feb 2022 19:35:08 +0000
+Message-ID: <159014.r880884768@nixpkgs.nixlore.dev>
+In-Reply-To: <159014@nixpkgs.nixlore.dev>
+References: <159014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158704#issuecomment-1037412492
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159014#pullrequestreview-880884768
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1 package failed to build
+Approved.
 
-@siraben Was that due to ipython, like for me on aarch64-linux?
+You are right, I overlooked this on my part.
+
+Reviewed-by: polykernel <polykernel@users.noreply.github.com>
