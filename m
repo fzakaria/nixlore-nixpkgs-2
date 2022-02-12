@@ -1,79 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/40] python3Packages.django-allauth: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:41 +0000
-Message-ID: <159553.patch.247a5b0d18ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/40] python3Packages.jira: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:42 +0000
+Message-ID: <159553.patch.0a34a9669802@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/247a5b0d18ae197edac8e930534686de3cb2df67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/0a34a9669802ae7f050286fc1cbee0b5d37e2b20
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-allauth/default.nix | 36 +++++++++++++------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+ .../python-modules/jira/default.nix           | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index a68cfd6d9cdf..591d41a960cc 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -1,31 +1,45 @@
--{ lib, buildPythonPackage, fetchFromGitHub, requests, requests_oauthlib
--, django, python3-openid, mock, coverage }:
-+{ lib
-+, buildPythonPackage
-+, django
-+, fetchFromGitHub
-+, python3-openid
-+, pythonOlder
-+, requests
+diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
+index b22f5ccd73a4..c6b1386adec0 100644
+--- a/pkgs/development/python-modules/jira/default.nix
++++ b/pkgs/development/python-modules/jira/default.nix
+@@ -5,37 +5,39 @@
+ , flaky
+ , keyring
+ , requests-mock
+-, requests_oauthlib
 +, requests-oauthlib
-+}:
+ , requests-toolbelt
+ , setuptools-scm
+ , setuptools-scm-git-archive
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "django-allauth";
-   version = "0.47.0";
+   pname = "jira";
+   version = "3.1.1";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
--  # no tests on PyPI
    src = fetchFromGitHub {
-     owner = "pennersr";
+     owner = "pycontribs";
      repo = pname;
      rev = version;
--    sha256 = "sha256-wKrsute6TCl331UrxNEBf/zTtGnyGHsOZQwdiicbg2o=";
-+    hash = "sha256-wKrsute6TCl331UrxNEBf/zTtGnyGHsOZQwdiicbg2o=";
+-    sha256 = "04s2zgwxip54g894hps2cm081cp07mbi7qipmsv4dvailhsg43nn";
++    hash = "sha256-1g7yNKRR7Ua2rjfiE1c94LKAQGVCX0gSeqTc2Pn7QhM=";
    };
  
--  propagatedBuildInputs = [ requests requests_oauthlib django python3-openid ];
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov-report=xml --cov jira" ""
+-  '';
 -
--  checkInputs = [ coverage mock ];
-+  propagatedBuildInputs = [
-+    requests
-+    requests-oauthlib
-+    django
-+    python3-openid
+-  nativeBuildInputs = [ setuptools-scm setuptools-scm-git-archive ];
++  nativeBuildInputs = [
++    setuptools-scm
++    setuptools-scm-git-archive
 +  ];
  
-+  # Tests requires a Django instance
-   doCheck = false;
--  checkPhase = ''
--    cd $NIX_BUILD_TOP/$sourceRoot
--    coverage run manage.py test allauth
--  '';
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   propagatedBuildInputs = [
+     defusedxml
+     keyring
+-    requests_oauthlib
++    requests-oauthlib
+     requests-toolbelt
+   ];
+ 
+@@ -45,11 +47,20 @@ buildPythonPackage rec {
+     requests-mock
+   ];
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov-report=xml --cov jira" ""
++  '';
 +
 +  pythonImportsCheck = [
-+    "allauth"
++    "jira"
 +  ];
++
+   # impure tests because of connectivity attempts to jira servers
+   doCheck = false;
  
    meta = with lib; {
-     description = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication";
-     homepage = "https://www.intenct.nl/projects/django-allauth";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+-    description = "This library eases the use of the JIRA REST API from Python.";
++    description = "Library to interact with the JIRA REST API";
+     homepage = "https://github.com/pycontribs/jira";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ globin ];
