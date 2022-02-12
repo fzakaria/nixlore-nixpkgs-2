@@ -1,16 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] ungoogled-chromium: 97.0.4692.99 -> 98.0.4758.80
-Date: Sat, 12 Feb 2022 21:23:22 +0000
-Message-ID: <158165.c1037490639@nixpkgs.nixlore.dev>
-In-Reply-To: <158165@nixpkgs.nixlore.dev>
-References: <158165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudnn: init cudnn_8_3 at 8.3.0
+Date: Sat, 12 Feb 2022 23:16:35 +0000
+Message-ID: <158218.c1037564767@nixpkgs.nixlore.dev>
+In-Reply-To: <158218@nixpkgs.nixlore.dev>
+References: <158218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158165#issuecomment-1037490639
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158218#issuecomment-1037564767
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I lost track of this backport, sorry! This should've been merged five or six days ago (https://github.com/NixOS/nixpkgs/pull/158165#issuecomment-1030803975).
-Thanks @DamienCassou and @jonringer!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/726
