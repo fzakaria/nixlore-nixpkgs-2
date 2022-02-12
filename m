@@ -1,39 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython: disable clipboard test on darwin
-Date: Sat, 12 Feb 2022 13:55:16 +0000
-Message-ID: <159516.c1037232552@nixpkgs.nixlore.dev>
-In-Reply-To: <159516@nixpkgs.nixlore.dev>
-References: <159516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] czkawka: 4.0.0 -> 4.0.1
+Date: Sat, 12 Feb 2022 13:56:18 +0000
+Message-ID: <159165.c1037232831@nixpkgs.nixlore.dev>
+In-Reply-To: <159165@nixpkgs.nixlore.dev>
+References: <159165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159516#issuecomment-1037232552
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159165#issuecomment-1037232831
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wondering if the solution is as simple as
-
-```patch
-diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-index 0f708f88829..26aa614426e 100644
---- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-@@ -33,12 +33,12 @@ function pytestCheckPhase() {
- 
-     # Compose arguments
-     args=" -m pytest"
--    if [ -n "$disabledTests" ]; then
-+    if [ "${#disabledTests[@]}" -gt 0 ]; then
-         disabledTestsString=$(_pytestComputeDisabledTestsString "${disabledTests[@]}")
-       args+=" -k \""$disabledTestsString"\""
-     fi
- 
--    if [ -n "${disabledTestPaths-}" ]; then
-+    if [ "${#disabledTestPaths[@]}" -gt 0 ]; then
-         eval "disabledTestPaths=($disabledTestPaths)"
-     fi
- 
-```
-
-Edit: nope, isn't.
+[No functional change](https://github.com/qarmin/czkawka/compare/4.0.0...4.0.1) except a translation string and changed desktops files (which are not in use by our port).
+And no official release for it.
