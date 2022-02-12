@@ -1,41 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kumactl: 1.4.0 -> 1.4.1
-Date: Sat, 12 Feb 2022 01:21:33 +0000
-Message-ID: <159395.patch.ba1064cb0e67@nixpkgs.nixlore.dev>
-In-Reply-To: <159395@nixpkgs.nixlore.dev>
-References: <159395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeWrapper: Don't glob in prefix/suffix
+Date: Sat, 12 Feb 2022 01:30:00 +0000
+Message-ID: <159394.c1036916670@nixpkgs.nixlore.dev>
+In-Reply-To: <159394@nixpkgs.nixlore.dev>
+References: <159394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159395/commits/ba1064cb0e67577a448e31dc1999e771edb0f6b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159394#issuecomment-1036916670
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+reverting 16d0b4a69f94adb523da8732b231b0d1738bd713 and pulling in `makeWrapper` from this PR does seem to produce a wrapper with variables now!
 
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 2db30361351b..b6d1ac477596 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -16,15 +16,15 @@
- 
- buildGoModule rec {
-   inherit pname ;
--  version = "1.4.0";
-+  version = "1.4.1";
-   tags = lib.optionals enableGateway ["gateway"];
--  vendorSha256 = "19rd450gmc51gmwa13991lbkva7r80d2camikkxmmgywyhrd06sf";
-+  vendorSha256 = "sha256-9v+ti/JTAF4TLZ0uvzFvrB0YBnRD2E0Q6K2yicEX3Zw=";
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    sha256 = "0agib3w5s270n5rhg54m3p4f21s5fhdrhaks374j7l21njs7xhqb";
-+    sha256 = "sha256-zx4rohkv6jm2abtd0I/uQMITkCuhY3StHMKoaTxce0Q=";
-   };
- 
-   doCheck = false;
+before:
+```
+#! /nix/store/4nmqxajzaf60yjribkgvj5j54x9yvr1r-bash-5.1-p12/bin/bash -e
+exec -a "$0" "/nix/store/y67nv8hj7ff5z51h6hj39ryy6jphh4x4-prosody-0.11.12/bin/.prosody-wrapped"  "$@"
+```
+
+after:
+```
+#! /nix/store/4nmqxajzaf60yjribkgvj5j54x9yvr1r-bash-5.1-p12/bin/bash -e
+LUA_PATH=${LUA_PATH:+';'$LUA_PATH';'}
+LUA_PATH=${LUA_PATH/';''/nix/store/45i96rpdl9j9xvgg4csqfm126wmrknaz-lua-5.2.4-env/share/lua/5.2/?/init.lua'';'/';'}
+LUA_PATH='/nix/store/45i96rpdl9j9xvgg4csqfm126wmrknaz-lua-5.2.4-env/share/lua/5.2/?/init.lua'$LUA_PATH
+LUA_PATH=${LUA_PATH#';'}
+LUA_PATH=${LUA_PATH%';'}
+export LUA_PATH
+LUA_PATH=${LUA_PATH:+';'$LUA_PATH';'}
+LUA_PATH=${LUA_PATH/';''/nix/store/45i96rpdl9j9xvgg4csqfm126wmrknaz-lua-5.2.4-env/share/lua/5.2/?.lua'';'/';'}
+LUA_PATH='/nix/store/45i96rpdl9j9xvgg4csqfm126wmrknaz-lua-5.2.4-env/share/lua/5.2/?.lua'$LUA_PATH
+LUA_PATH=${LUA_PATH#';'}
+LUA_PATH=${LUA_PATH%';'}
+export LUA_PATH
+LUA_CPATH=${LUA_CPATH:+';'$LUA_CPATH';'}
+LUA_CPATH=${LUA_CPATH/';''/nix/store/45i96rpdl9j9xvgg4csqfm126wmrknaz-lua-5.2.4-env/lib/lua/5.2/?.so'';'/';'}
+LUA_CPATH='/nix/store/45i96rpdl9j9xvgg4csqfm126wmrknaz-lua-5.2.4-env/lib/lua/5.2/?.so'$LUA_CPATH
+LUA_CPATH=${LUA_CPATH#';'}
+LUA_CPATH=${LUA_CPATH%';'}
+export LUA_CPATH
+exec -a "$0" "/nix/store/wcsvky0cf9k56n2ax6m0sppm095fs724-prosody-0.11.12/bin/.prosody-wrapped"  "$@"
+```
