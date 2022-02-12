@@ -1,40 +1,72 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/matomo: /share -> /share/matomo
-Date: Sat, 12 Feb 2022 11:08:21 +0000
-Message-ID: <159509.patch.d9b16d96f711@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/matomo: remove section on database setup
+Date: Sat, 12 Feb 2022 11:08:22 +0000
+Message-ID: <159509.patch.fbea73693e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <159509@nixpkgs.nixlore.dev>
 References: <159509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/d9b16d96f711805cb1e7d52d75f6145bf561a1a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/fbea73693e3dec72e4f13f8bd9152bbce05b3493
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We now support automatically configuring database.
 ---
- nixos/modules/services/web-apps/matomo.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/web-apps/matomo-doc.xml  | 37 +------------------
+ 1 file changed, 2 insertions(+), 35 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index 8589b04e5111..f1c13e693e4a 100644
---- a/nixos/modules/services/web-apps/matomo.nix
-+++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -208,7 +208,7 @@ in {
-         # Use User-Private Group scheme to protect Matomo data, but allow administration / backup via 'matomo' group
-         # Copy config folder
-         chmod g+s "${dataDir}"
--        cp -r "${cfg.package}/share/config" "${dataDir}/"
-+        cp -r "${cfg.package}/share/matomo/config" "${dataDir}/"
-         mkdir -p "${dataDir}/misc"
-         chmod -R u+rwX,g+rwX,o-rwx "${dataDir}"
+diff --git a/nixos/modules/services/web-apps/matomo-doc.xml b/nixos/modules/services/web-apps/matomo-doc.xml
+index 69d1170e4523..fa2e42e4f00c 100644
+--- a/nixos/modules/services/web-apps/matomo-doc.xml
++++ b/nixos/modules/services/web-apps/matomo-doc.xml
+@@ -6,46 +6,13 @@
+  <title>Matomo</title>
+  <para>
+   Matomo is a real-time web analytics application. This module configures
+-  php-fpm as backend for Matomo, optionally configuring an nginx vhost as well.
++  php-fpm as backend for Matomo, optionally configuring MariaDB database and an
++  nginx vhost as well.
+  </para>
+  <para>
+   An automatic setup is not suported by Matomo, so you need to configure Matomo
+   itself in the browser-based Matomo setup.
+  </para>
+- <section xml:id="module-services-matomo-database-setup">
+-  <title>Database Setup</title>
+-
+-  <para>
+-   You also need to configure a MariaDB or MySQL database and -user for Matomo
+-   yourself, and enter those credentials in your browser. You can use
+-   passwordless database authentication via the UNIX_SOCKET authentication
+-   plugin with the following SQL commands:
+-<programlisting>
+-# For MariaDB
+-INSTALL PLUGIN unix_socket SONAME 'auth_socket';
+-CREATE DATABASE matomo;
+-CREATE USER 'matomo'@'localhost' IDENTIFIED WITH unix_socket;
+-GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
+-
+-# For MySQL
+-INSTALL PLUGIN auth_socket SONAME 'auth_socket.so';
+-CREATE DATABASE matomo;
+-CREATE USER 'matomo'@'localhost' IDENTIFIED WITH auth_socket;
+-GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
+-</programlisting>
+-   Then fill in <literal>matomo</literal> as database user and database name,
+-   and leave the password field blank. This authentication works by allowing
+-   only the <literal>matomo</literal> unix user to authenticate as the
+-   <literal>matomo</literal> database user (without needing a password), but no
+-   other users. For more information on passwordless login, see
+-   <link xlink:href="https://mariadb.com/kb/en/mariadb/unix_socket-authentication-plugin/" />.
+-  </para>
+-
+-  <para>
+-   Of course, you can use password based authentication as well, e.g. when the
+-   database is not on the same host.
+-  </para>
+- </section>
+  <section xml:id="module-services-matomo-archive-processing">
+   <title>Archive Processing</title>
  
-@@ -295,7 +295,7 @@ in {
-       "${cfg.hostname}" = mkMerge [ cfg.nginx {
-         # don't allow to override the root easily, as it will almost certainly break Matomo.
-         # disadvantage: not shown as default in docs.
--        root = mkForce "${cfg.package}/share";
-+        root = mkForce "${cfg.package}/share/matomo";
- 
-         # define locations here instead of as the submodule option's default
-         # so that they can easily be extended with additional locations if required
