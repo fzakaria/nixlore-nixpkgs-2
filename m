@@ -1,17 +1,17 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 1.5.0 -> 1.6.0
-Date: Sat, 12 Feb 2022 08:20:01 +0000
-Message-ID: <159384.r880835354@nixpkgs.nixlore.dev>
-In-Reply-To: <159384@nixpkgs.nixlore.dev>
-References: <159384@nixpkgs.nixlore.dev>
+Subject: Re: python310Packages.ipython build error
+Date: Sat, 12 Feb 2022 08:20:17 +0000
+Message-ID: <159155.c1037060764@nixpkgs.nixlore.dev>
+In-Reply-To: <159155@nixpkgs.nixlore.dev>
+References: <159155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159384#pullrequestreview-880835354
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159155#issuecomment-1037060764
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't think python 3.10 is really supported in nixpkgs 21.11 yet.  On unstable/master this builds: https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.ipython.x86_64-linux  
 
-Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
+_Anyway, I just stumbled upon this by accident; I won't be of much help here._
