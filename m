@@ -1,23 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: init at 6.3
-Date: Sat, 12 Feb 2022 21:02:06 +0000
-Message-ID: <154764.c1037477039@nixpkgs.nixlore.dev>
-In-Reply-To: <154764@nixpkgs.nixlore.dev>
-References: <154764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: Use `fetchFromGitHub` instead of `fetchurl`.
+Date: Sat, 12 Feb 2022 22:13:33 +0000
+Message-ID: <155012.c1037523660@nixpkgs.nixlore.dev>
+In-Reply-To: <155012@nixpkgs.nixlore.dev>
+References: <155012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#issuecomment-1037477039
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155012#issuecomment-1037523660
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 154764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- pgadmin3
-
-  1 package built:
-
-- pgadmin4
+Just to be not misinterpreted here: changes are welcome and I encourage them, however remember to trim the edges and ensure that the new configuration does not destroy an otherwise working release.
