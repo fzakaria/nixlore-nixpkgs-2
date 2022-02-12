@@ -1,68 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] seahhub: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:17 +0000
-Message-ID: <159553.patch.26b86fa1f85c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] python3Packages.asana: 0.10.3 -> 0.10.9
+Date: Sat, 12 Feb 2022 13:38:18 +0000
+Message-ID: <159553.patch.ecd0dd8d1b60@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/26b86fa1f85c4ac68ec172a182b6bfc5dc9a441e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/ecd0dd8d1b60cbafd960cf35103853d9967c3173
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/seahub/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/asana/default.nix          | 42 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/networking/seahub/default.nix b/pkgs/applications/networking/seahub/default.nix
-index 8c26b7290836..1338f3e56f8e 100644
---- a/pkgs/applications/networking/seahub/default.nix
-+++ b/pkgs/applications/networking/seahub/default.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchFromGitHub, python3, makeWrapper }:
+diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+index c7839f051478..d179f3f94902 100644
+--- a/pkgs/development/python-modules/asana/default.nix
++++ b/pkgs/development/python-modules/asana/default.nix
+@@ -1,37 +1,47 @@
+-{ buildPythonPackage, pythonAtLeast, pytest, requests, requests_oauthlib, six
+-, fetchFromGitHub, responses, lib
 +{ lib
++, buildPythonPackage
 +, fetchFromGitHub
-+, python3
-+, makeWrapper
-+}:
- let
-   # Seahub 8.x.x does not support django-webpack-loader >=1.x.x
-   python = python3.override {
-@@ -25,9 +29,12 @@ python.pkgs.buildPythonApplication rec {
++, pytestCheckHook
++, pythonOlder
++, requests
++, requests-oauthlib
++, responses
++, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "asana";
+-  version = "0.10.3";
++  version = "0.10.9";
++  format = "setuptools";
+ 
+-  # upstream reportedly doesn't support 3.7 yet, blocked on
+-  # https://bugs.python.org/issue34226
+-  disabled = pythonAtLeast "3.7";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "asana";
+     repo = "python-asana";
+     rev = "v${version}";
+-    sha256 = "11nsfygcfpc2qb2gy4npi9w00cqfh88g7k3rsfq7xambz1zjdz1n";
++    sha256 = "sha256-9gOkCMY15ChdhiFdzS0TjvWpVTKKEGt7XIcK6EhkSK8=";
    };
  
-   dontBuild = true;
-+
-   doCheck = false; # disabled because it requires a ccnet environment
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
+-  checkInputs = [ pytest responses ];
+-  propagatedBuildInputs = [ requests requests_oauthlib six ];
++  propagatedBuildInputs = [
++    requests
++    requests-oauthlib
++    six
 +  ];
  
-   propagatedBuildInputs = with python.pkgs; [
-     django
-@@ -44,7 +51,7 @@ python.pkgs.buildPythonApplication rec {
-     djangorestframework
-     openpyxl
-     requests
--    requests_oauthlib
-+    requests-oauthlib
-     pyjwt
-     pycryptodome
-     qrcode
-@@ -65,10 +72,10 @@ python.pkgs.buildPythonApplication rec {
-   };
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "requests_oauthlib >= 0.8.0, == 0.8.*" "requests_oauthlib>=0.8.0<2.0"
+-  '';
++  checkInputs = [
++    pytestCheckHook
++    responses
++  ];
+ 
+-  checkPhase = ''
+-    py.test tests
+-  '';
++  pythonImportsCheck = [
++    "asana"
++  ];
  
    meta = with lib; {
--    homepage = "https://github.com/haiwen/seahub";
-     description = "The web end of seafile server";
-+    homepage = "https://github.com/haiwen/seahub";
-     license = licenses.asl20;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ greizgh schmittlauch ];
-+    platforms = platforms.linux;
+     description = "Python client library for Asana";
+     homepage = "https://github.com/asana/python-asana";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
    };
  }
