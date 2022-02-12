@@ -1,64 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/40] python3Packages.google-auth-oauthlib: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:38 +0000
-Message-ID: <159553.patch.a1262591fd07@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/40] python3Packages.google-auth-oauthlib: update hash
+Date: Sat, 12 Feb 2022 13:38:39 +0000
+Message-ID: <159553.patch.90d27e59ffad@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/a1262591fd07525a722275f85fbcfddba0c741da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/90d27e59ffad0964ae328c1f042615aa5f60d0d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-auth-oauthlib/default.nix             | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ .../development/python-modules/google-auth-oauthlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-index 39aa54a4832d..f6e9178ee339 100644
+index f6e9178ee339..47f4f3a816a0 100644
 --- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
 +++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-@@ -6,12 +6,16 @@
- , mock
- , pytestCheckHook
- , google-auth
--, requests_oauthlib
-+, requests-oauthlib
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-auth-oauthlib";
-   version = "0.5.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
-@@ -20,7 +24,7 @@ buildPythonPackage rec {
+-    sha256 = "sha256-BsTOs6sqk7hbiXa76Gy7gq4dHALS3tPP0IR6i2lVJjs=";
++    hash = "sha256-BsTOs6sqk7hbiXa76Gy7gq4dHALS3tPP0IR6i2lVJjs=";
+   };
  
    propagatedBuildInputs = [
-     google-auth
--    requests_oauthlib
-+    requests-oauthlib
-   ];
- 
-   checkInputs = [
-@@ -29,7 +33,13 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = lib.optionals stdenv.isDarwin [ "test_run_local_server" ];
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    "test_run_local_server"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "google_auth_oauthlib"
-+  ];
- 
-   meta = with lib; {
-     description = "Google Authentication Library: oauthlib integration";
