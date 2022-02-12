@@ -1,33 +1,25 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libbsd: clarify licensing
-Date: Sat, 12 Feb 2022 09:50:09 +0000
-Message-ID: <159492.patch.82812a01ed29@nixpkgs.nixlore.dev>
-In-Reply-To: <159492@nixpkgs.nixlore.dev>
-References: <159492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 5.1.1 -> 6.1.0
+Date: Sat, 12 Feb 2022 09:52:43 +0000
+Message-ID: <159202.r880841578@nixpkgs.nixlore.dev>
+In-Reply-To: <159202@nixpkgs.nixlore.dev>
+References: <159202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159492/commits/82812a01ed29bd899e2f6e91244b59d94e11ab16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159202#pullrequestreview-880841578
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream references:
-https://gitlab.freedesktop.org/libbsd/libbsd/-/blob/0.11.5/COPYING
----
- pkgs/development/libraries/libbsd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 973142a6c89b..8c8e47b98a4d 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Common functions found on BSD systems";
-     homepage = "https://libbsd.freedesktop.org/";
--    license = licenses.bsd3;
-+    license = with licenses; [ beerware bsd2 bsd3 bsdOriginal isc mit ];
-     platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ matthewbauer ];
-   };
+Result of `nixpkgs-review pr 159202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- findomain
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
