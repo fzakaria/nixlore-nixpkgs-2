@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.furo: 2021.10.9 -> 2022.1.2
-Date: Fri, 11 Feb 2022 14:45:34 +0000
-Message-ID: <155717.closed.1644590734@nixpkgs.nixlore.dev>
-In-Reply-To: <155717@nixpkgs.nixlore.dev>
-References: <155717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: calcure: init at 1.7
+Date: Sat, 12 Feb 2022 01:05:05 +0000
+Message-ID: <156003.c1036887307@nixpkgs.nixlore.dev>
+In-Reply-To: <156003@nixpkgs.nixlore.dev>
+References: <156003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155717
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156003#issuecomment-1036887307
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@max-niederman Fixed
