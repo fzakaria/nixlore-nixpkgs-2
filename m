@@ -1,15 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] ungoogled-chromium: 97.0.4692.99 -> 98.0.4758.80
-Date: Sat, 12 Feb 2022 10:34:48 +0000
-Message-ID: <158165.c1037119182@nixpkgs.nixlore.dev>
-In-Reply-To: <158165@nixpkgs.nixlore.dev>
-References: <158165@nixpkgs.nixlore.dev>
+Subject: Re: luaPackages.vicious: Missing Dependencies
+Date: Sat, 12 Feb 2022 11:44:39 +0000
+Message-ID: <158245.c1037170653@nixpkgs.nixlore.dev>
+In-Reply-To: <158245@nixpkgs.nixlore.dev>
+References: <158245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158165#issuecomment-1037119182
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158245#issuecomment-1037170653
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR was a draft so I decided to remove the draft flag instead of merging. I also rebased the PR on top of `release-21.11`.
+> > Most users don't use all of the widgets offered by vicious, so it makes sense to have all of them available by default
+> 
+> This reasoning isn't sound, it only makes sense if most people use most of the widgets. E.g. cmus and notmuch would be unnecessarily pulled. Since Vicious is a Lua module, build time is marginal, I strongly suggest disabling optional dependencies by default.
+
+Totally makes sense. I also agree.
