@@ -1,58 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] python3Packages.tellduslive: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:24 +0000
-Message-ID: <159553.patch.a95f4be804cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] python3Packages.pymfy: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:25 +0000
+Message-ID: <159553.patch.31e92b268f43@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/a95f4be804cf02e56a33ca10e3e84441f3bef5fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/31e92b268f43c992127ef46af8f286d3cef70a6e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tellduslive/default.nix          | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymfy/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tellduslive/default.nix b/pkgs/development/python-modules/tellduslive/default.nix
-index 5a6a84af8392..f933553dcdbe 100644
---- a/pkgs/development/python-modules/tellduslive/default.nix
-+++ b/pkgs/development/python-modules/tellduslive/default.nix
-@@ -3,12 +3,16 @@
- , docopt
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/pymfy/default.nix b/pkgs/development/python-modules/pymfy/default.nix
+index ab5b21e8881d..e48966e9da06 100644
+--- a/pkgs/development/python-modules/pymfy/default.nix
++++ b/pkgs/development/python-modules/pymfy/default.nix
+@@ -6,13 +6,14 @@
+ , pytestCheckHook
+ , pythonOlder
  , requests
 -, requests_oauthlib
 +, requests-oauthlib
-+, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "tellduslive";
-   version = "0.10.11";
-+  format = "setuptools";
+   pname = "pymfy";
+   version = "0.11.0";
+   format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "molobrakos";
-@@ -20,12 +24,15 @@ buildPythonPackage rec {
+@@ -22,11 +23,13 @@ buildPythonPackage rec {
+     sha256 = "0wpjwjmywfyqgwvfa5kwcjpaljc32qa088kk88nl9nqdvc31mzhv";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
    propagatedBuildInputs = [
-     docopt
      requests
 -    requests_oauthlib
 +    requests-oauthlib
    ];
  
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "tellduslive" ];
-+
+   checkInputs = [
+@@ -34,7 +37,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "pymfy" ];
 +  pythonImportsCheck = [
-+    "tellduslive"
++    "pymfy"
 +  ];
  
    meta = with lib; {
-     description = "Python module to communicate with Telldus Live";
+     description = "Python client for the Somfy Open API";
