@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libbsd: 0.11.3 -> 0.11.5
-Date: Sat, 12 Feb 2022 09:50:08 +0000
-Message-ID: <159492.patch.373211d6a937@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libbsd: clarify licensing
+Date: Sat, 12 Feb 2022 09:50:09 +0000
+Message-ID: <159492.patch.82812a01ed29@nixpkgs.nixlore.dev>
 In-Reply-To: <159492@nixpkgs.nixlore.dev>
 References: <159492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159492/commits/373211d6a937e4f90fa237a471fecf00ef4f8e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159492/commits/82812a01ed29bd899e2f6e91244b59d94e11ab16
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream references:
+https://gitlab.freedesktop.org/libbsd/libbsd/-/blob/0.11.5/COPYING
 ---
- pkgs/development/libraries/libbsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libbsd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 745b34226e2d..973142a6c89b 100644
+index 973142a6c89b..8c8e47b98a4d 100644
 --- a/pkgs/development/libraries/libbsd/default.nix
 +++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libbsd";
--  version = "0.11.3";
-+  version = "0.11.5";
- 
-   src = fetchurl {
-     url = "https://libbsd.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "18a2bcl9z0zyxhrm1lfv4yhhz0589s6jz0s78apaq78mhj0wz5gz";
-+    sha256 = "sha256-GpyVJSVjXBu2dwyyLpabk42Oap15EjYrmO6DcFmbDv0=";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Common functions found on BSD systems";
+     homepage = "https://libbsd.freedesktop.org/";
+-    license = licenses.bsd3;
++    license = with licenses; [ beerware bsd2 bsd3 bsdOriginal isc mit ];
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ matthewbauer ];
    };
- 
-   outputs = [ "out" "dev" "man" ];
