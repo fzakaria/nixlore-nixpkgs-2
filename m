@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.luv: 0.5.10 -> 0.5.11
-Date: Sat, 12 Feb 2022 19:13:23 +0000
-Message-ID: <159627.patch.ad6d3e30fc65@nixpkgs.nixlore.dev>
-In-Reply-To: <159627@nixpkgs.nixlore.dev>
-References: <159627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashInteractive: set mainProgram
+Date: Sat, 12 Feb 2022 19:13:45 +0000
+Message-ID: <159628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159627/commits/ad6d3e30fc654cfc2cd1505465e0ab83e0963238
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159628
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/luv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+`nix run nixpkgs#bashInteractive` fails due to the change in pname.
 
-diff --git a/pkgs/development/ocaml-modules/luv/default.nix b/pkgs/development/ocaml-modules/luv/default.nix
-index fec487aeac20..4b11e8df9856 100644
---- a/pkgs/development/ocaml-modules/luv/default.nix
-+++ b/pkgs/development/ocaml-modules/luv/default.nix
-@@ -6,12 +6,12 @@
- 
- buildDunePackage rec {
-   pname = "luv";
--  version = "0.5.10";
-+  version = "0.5.11";
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/aantron/luv/releases/download/${version}/luv-${version}.tar.gz";
--    sha256 = "0zygir01d6vglfs4b3klnbg90glvyl9agq5xnzn8hmsb6d8z0jqp";
-+    sha256 = "sha256-zOz0cxGzhLi3Q36qyStNCz8JGXHtECQfZysMKiyKOkM=";
-   };
- 
-   postConfigure = ''
+###### Things done
+adding meta.mainProgram
+
+####### Related
+https://github.com/NixOS/nixpkgs/pull/151227
+https://github.com/NixOS/nixpkgs/issues/59209
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159628
+base-commit: 047e20219b8fa6f90927f3d03d0da666ba1934cd
