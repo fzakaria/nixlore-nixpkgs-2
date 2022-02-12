@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.4 -> 11.0.6
-Date: Sat, 12 Feb 2022 12:39:25 +0000
-Message-ID: <159000.c1037210410@nixpkgs.nixlore.dev>
-In-Reply-To: <159000@nixpkgs.nixlore.dev>
-References: <159000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-cli: 0.18.1 -> 0.20.2
+Date: Sat, 12 Feb 2022 12:47:15 +0000
+Message-ID: <158701.merged.1644670035@nixpkgs.nixlore.dev>
+In-Reply-To: <158701@nixpkgs.nixlore.dev>
+References: <158701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159000#issuecomment-1037210410
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158701
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, still no response. Something wrong with the PR? Maybe ping @fpletz
+Merged into master as 978bcc6012e7395be1b0e4cb86b458655b177552.
