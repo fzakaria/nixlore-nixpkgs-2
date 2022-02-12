@@ -1,32 +1,40 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/matomo: want, not require, database service
-Date: Sat, 12 Feb 2022 11:08:20 +0000
-Message-ID: <159509.patch.a0dcec2c5dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/matomo: /share -> /share/matomo
+Date: Sat, 12 Feb 2022 11:08:21 +0000
+Message-ID: <159509.patch.d9b16d96f711@nixpkgs.nixlore.dev>
 In-Reply-To: <159509@nixpkgs.nixlore.dev>
 References: <159509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/a0dcec2c5dd97bf727b8094a4a11b48a203dd94d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/d9b16d96f711805cb1e7d52d75f6145bf561a1a3
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Database may be running on a different host.
 ---
- nixos/modules/services/web-apps/matomo.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-apps/matomo.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index 3a02cd1504e9..8589b04e5111 100644
+index 8589b04e5111..f1c13e693e4a 100644
 --- a/nixos/modules/services/web-apps/matomo.nix
 +++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -165,7 +165,7 @@ in {
-       requiredBy = [ "${phpExecutionUnit}.service" ];
-       before = [ "${phpExecutionUnit}.service" ];
-       # the update part of the script can only work if the database is already up and running
--      requires = [ databaseService ];
-+      wants = [ databaseService ];
-       after = [ databaseService ];
-       path = [ cfg.package ];
-       environment.PIWIK_USER_PATH = dataDir;
+@@ -208,7 +208,7 @@ in {
+         # Use User-Private Group scheme to protect Matomo data, but allow administration / backup via 'matomo' group
+         # Copy config folder
+         chmod g+s "${dataDir}"
+-        cp -r "${cfg.package}/share/config" "${dataDir}/"
++        cp -r "${cfg.package}/share/matomo/config" "${dataDir}/"
+         mkdir -p "${dataDir}/misc"
+         chmod -R u+rwX,g+rwX,o-rwx "${dataDir}"
+ 
+@@ -295,7 +295,7 @@ in {
+       "${cfg.hostname}" = mkMerge [ cfg.nginx {
+         # don't allow to override the root easily, as it will almost certainly break Matomo.
+         # disadvantage: not shown as default in docs.
+-        root = mkForce "${cfg.package}/share";
++        root = mkForce "${cfg.package}/share/matomo";
+ 
+         # define locations here instead of as the submodule option's default
+         # so that they can easily be extended with additional locations if required
