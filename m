@@ -1,33 +1,47 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencbm: add meta.homepage
-Date: Sat, 12 Feb 2022 22:07:52 +0000
-Message-ID: <159672.patch.9f3ec2595603@nixpkgs.nixlore.dev>
-In-Reply-To: <159672@nixpkgs.nixlore.dev>
-References: <159672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium-desktop: remove duplicate desktop item
+Date: Sat, 12 Feb 2022 22:08:02 +0000
+Message-ID: <159673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159672/commits/9f3ec2595603a1c2d03c342027d4bb3eb1c77635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159673
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and use SPDX 3.0 license identifier
----
- pkgs/tools/misc/opencbm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/opencbm/default.nix b/pkgs/tools/misc/opencbm/default.nix
-index a53c2736bd94..434b3d421de2 100644
---- a/pkgs/tools/misc/opencbm/default.nix
-+++ b/pkgs/tools/misc/opencbm/default.nix
-@@ -45,7 +45,8 @@ stdenv.mkDerivation rec {
-       disk copier included. Successor of cbm4linux. Also supports the XU1541
-       and the XUM1541 devices (a.k.a. "ZoomFloppy").
-     '';
--    license = licenses.gpl2;
-+    homepage = "https://spiro.trikaliotis.net/opencbm";
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.sander ];
-   };
+It appears that the Trilium Desktop application creates its own desktop icon each time the application starts. This is in contrast with the `.desktop` file which is already created by the package itself.
+
+The `.desktop` file created by the application is not actually working, as it has the wrong `Exec` value.
+
+###### Things done
+
+Considering that the application creating its own icon in `~/.local/share/applications` is also a seemingly strange behavior, a patch was done to no longer create the desktop item at start-up.
+
+The application will still have the desktop item of the package.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159673
+base-commit: 26b32f1b24cb03f63c9868b0983c7eb38f0f63fd
