@@ -1,27 +1,27 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/40] python3Packages.pynello: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:22 +0000
-Message-ID: <159553.patch.34c928243bb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/40] python3Packages.ondilo: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:23 +0000
+Message-ID: <159553.patch.7a147fe459a8@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/34c928243bb6cbc5c1cddf5ec728e99fdb39f198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/7a147fe459a88d4160fc4c3f721179fbb60e95f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynello/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/ondilo/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynello/default.nix b/pkgs/development/python-modules/pynello/default.nix
-index 43852cbcd4c2..a7a75d7c5ddd 100644
---- a/pkgs/development/python-modules/pynello/default.nix
-+++ b/pkgs/development/python-modules/pynello/default.nix
-@@ -4,7 +4,7 @@
- , python-dateutil
+diff --git a/pkgs/development/python-modules/ondilo/default.nix b/pkgs/development/python-modules/ondilo/default.nix
+index 271243ab791e..c766e2cb158d 100644
+--- a/pkgs/development/python-modules/ondilo/default.nix
++++ b/pkgs/development/python-modules/ondilo/default.nix
+@@ -4,30 +4,35 @@
+ , oauthlib
  , pythonOlder
  , requests
 -, requests_oauthlib
@@ -29,16 +29,22 @@ index 43852cbcd4c2..a7a75d7c5ddd 100644
  }:
  
  buildPythonPackage rec {
-@@ -18,19 +18,21 @@ buildPythonPackage rec {
-     owner = "pschmitt";
+   pname = "ondilo";
+   version = "0.3.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "JeromeHXP";
      repo = pname;
      rev = version;
--    sha256 = "015rlccsn2vff9if82rjj2fza3bjbmawqhamc22wq40gq7pbfk5i";
-+    hash = "sha256-sUy37sEPEMyFYFVBzFVdcg31nZAyC+Ricm4LqxmjuQQ=";
+-    sha256 = "sha256-MI6K+41I/IVi+GRBdmRIHbljULDFLAwpo3W8tdxCOBM=";
++    hash = "sha256-MI6K+41I/IVi+GRBdmRIHbljULDFLAwpo3W8tdxCOBM=";
    };
  
    propagatedBuildInputs = [
-     python-dateutil
+     oauthlib
      requests
 -    requests_oauthlib
 +    requests-oauthlib
@@ -46,11 +52,11 @@ index 43852cbcd4c2..a7a75d7c5ddd 100644
  
    # Project has no tests
    doCheck = false;
- 
--  pythonImportsCheck = [ "pynello" ];
+-  pythonImportsCheck = [ "ondilo" ];
++
 +  pythonImportsCheck = [
-+    "pynello"
++    "ondilo"
 +  ];
  
    meta = with lib; {
-     description = "Python library for nello.io intercoms";
+     description = "Python package to access Ondilo ICO APIs";
