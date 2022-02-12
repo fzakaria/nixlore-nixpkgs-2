@@ -1,23 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] tor-browser-bundle-bin: 11.0.4 -> 11.0.6
-Date: Sat, 12 Feb 2022 13:36:35 +0000
-Message-ID: <159541.r880856554@nixpkgs.nixlore.dev>
-In-Reply-To: <159541@nixpkgs.nixlore.dev>
-References: <159541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 9.2.1 -> 9.3
+Date: Sat, 12 Feb 2022 13:36:48 +0000
+Message-ID: <159065.merged.1644673008@nixpkgs.nixlore.dev>
+In-Reply-To: <159065@nixpkgs.nixlore.dev>
+References: <159065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159541#pullrequestreview-880856554
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159065
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 159541` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tor-browser-bundle-bin
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Merged into master as 520836291d847595044aa50149625cd72fc1d398.
