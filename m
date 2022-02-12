@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 1.5.1 -> 1.6.0
-Date: Sat, 12 Feb 2022 18:52:57 +0000
-Message-ID: <159613.merged.1644691977@nixpkgs.nixlore.dev>
-In-Reply-To: <159613@nixpkgs.nixlore.dev>
-References: <159613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad-autoscaler: 0.3.4 -> 0.3.5
+Date: Sat, 12 Feb 2022 18:55:30 +0000
+Message-ID: <159615.r880881936@nixpkgs.nixlore.dev>
+In-Reply-To: <159615@nixpkgs.nixlore.dev>
+References: <159615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159613
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159615#pullrequestreview-880881936
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ef72b8d894066415f5ba914f42306982a3bef80.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 159615 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- nomad-autoscaler
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
