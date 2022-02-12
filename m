@@ -1,41 +1,76 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmdoc: init at 0.9.1
-Date: Sat, 12 Feb 2022 17:43:06 +0000
-Message-ID: <159599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmdoc: init at 0.9.1
+Date: Sat, 12 Feb 2022 17:43:07 +0000
+Message-ID: <159599.patch.ddf002c0ac03@nixpkgs.nixlore.dev>
+In-Reply-To: <159599@nixpkgs.nixlore.dev>
+References: <159599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159599/commits/ddf002c0ac03024d317bf1149290aacfe967a4e6
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a CommonMark to HTML renderer that I use for my personal website and maybe we'll use for Nixpkgs/NixOS manuals.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159599
-base-commit: e73b01f93a6ca0b689865861bc79b25d49961ae2
+ pkgs/tools/text/mmdoc/default.nix | 37 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/text/mmdoc/default.nix
+
+diff --git a/pkgs/tools/text/mmdoc/default.nix b/pkgs/tools/text/mmdoc/default.nix
+new file mode 100644
+index 000000000000..e30020d15d9b
+--- /dev/null
++++ b/pkgs/tools/text/mmdoc/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmark-gfm
++, xxd
++, fastJson
++, libzip
++, ninja
++, meson
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mmdoc";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "ryantm";
++    repo = "mmdoc";
++    rev = version;
++    hash = "sha256-Lz2+vsXjz9BVOCI1vIrNTvZgh19OuvXEhnMw2QBZr1w=";
++  };
++
++  nativeBuildInputs = [ ninja meson pkg-config xxd ];
++
++  buildInputs = [ cmark-gfm fastJson libzip ];
++
++  doCheck = stdenv.isx86_64;
++
++  meta = with lib; {
++    description = "Minimal Markdown Documentation";
++    homepage = "https://github.com/ryantm/mmdoc";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ ryantm ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bafc7477c62e..6b6b5b424faa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23681,6 +23681,8 @@ with pkgs;
+ 
+   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
+ 
++  mmdoc = callPackage ../tools/text/mmdoc { };
++
+   documize-community = callPackage ../servers/documize-community { };
+ 
+   doge = callPackage ../misc/doge { };
