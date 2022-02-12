@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 2.1.3 -> 2.2.1
-Date: Sat, 12 Feb 2022 22:14:54 +0000
-Message-ID: <159047.c1037524531@nixpkgs.nixlore.dev>
-In-Reply-To: <159047@nixpkgs.nixlore.dev>
-References: <159047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.51.0 -> 1.52.0
+Date: Sat, 12 Feb 2022 22:58:07 +0000
+Message-ID: <158816.merged.1644706687@nixpkgs.nixlore.dev>
+In-Reply-To: <158816@nixpkgs.nixlore.dev>
+References: <158816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159047#issuecomment-1037524531
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158816
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devhell I think it's a good idea to update this to 2.2.1 to fix this problem https://github.com/Zettlr/Zettlr/issues/3174
+Merged into master as bbeef258edb5bc0a9c99eb8470aeb707e1ca1a59.
