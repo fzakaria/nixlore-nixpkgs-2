@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avro-c: 1.10.2 -> 1.11.0
-Date: Sat, 12 Feb 2022 13:40:29 +0000
-Message-ID: <159007.merged.1644673229@nixpkgs.nixlore.dev>
-In-Reply-To: <159007@nixpkgs.nixlore.dev>
-References: <159007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 4.6.1.0 -> 4.6.3.0
+Date: Sat, 12 Feb 2022 13:41:42 +0000
+Message-ID: <158940.merged.1644673302@nixpkgs.nixlore.dev>
+In-Reply-To: <158940@nixpkgs.nixlore.dev>
+References: <158940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158940
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d169b4282bfc76af261109c39e46a743cdf1f8.
+Merged into master as bb8b5b5eda5186cecb710c1d524e438189dc208d.
