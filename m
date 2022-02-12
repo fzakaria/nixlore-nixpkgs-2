@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf: init at 97.0-2
-Date: Fri, 11 Feb 2022 19:33:00 +0000
-Message-ID: <151439.rc804947580@nixpkgs.nixlore.dev>
-In-Reply-To: <151439.patch.82a7fac5af97@nixpkgs.nixlore.dev>
-References: <151439@nixpkgs.nixlore.dev> <151439.patch.82a7fac5af97@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 18:34:06 +0000
+Message-ID: <151439.rc805190506@nixpkgs.nixlore.dev>
+In-Reply-To: <151439.rc804947580@nixpkgs.nixlore.dev>
+References: <151439@nixpkgs.nixlore.dev> <151439.rc804947580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151439#discussion_r804947580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151439#discussion_r805190506
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    libName = "librewolf";
 > +  };
 
-```suggestion
-  };
-  librewolf-wayland = wrapFirefox librewolf-unwrapped { forceWayland = true; };
-```
-
-A wayland variant would be appreciated.
+Added the wayland variant
