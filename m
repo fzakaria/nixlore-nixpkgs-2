@@ -1,88 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/40] python3Packages.fitbit: clean-up and rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:32 +0000
-Message-ID: <159553.patch.f31dd24fac9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/40] python3Packages.python-google-nest: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:33 +0000
+Message-ID: <159553.patch.4618d624cfa7@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/f31dd24fac9dee04f980c5fa96b31bc3117b694b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/4618d624cfa7f16634dc5587981bce50b72003ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fitbit/default.nix         | 40 +++++++++++--------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+ .../python-modules/python-google-nest/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fitbit/default.nix b/pkgs/development/python-modules/fitbit/default.nix
-index b41ac0a4983a..3a1c76776774 100644
---- a/pkgs/development/python-modules/fitbit/default.nix
-+++ b/pkgs/development/python-modules/fitbit/default.nix
-@@ -1,41 +1,49 @@
- { lib
+diff --git a/pkgs/development/python-modules/python-google-nest/default.nix b/pkgs/development/python-modules/python-google-nest/default.nix
+index a1e612e1f74e..3d086fa2684e 100644
+--- a/pkgs/development/python-modules/python-google-nest/default.nix
++++ b/pkgs/development/python-modules/python-google-nest/default.nix
+@@ -2,7 +2,7 @@
  , buildPythonPackage
- , fetchFromGitHub
--, coverage
--, python-dateutil
- , freezegun
- , mock
-+, pytestCheckHook
-+, python-dateutil
-+, pythonOlder
- , requests-mock
+ , fetchPypi
+ , pythonOlder
 -, requests_oauthlib
--, sphinx
 +, requests-oauthlib
  }:
  
  buildPythonPackage rec {
-   pname = "fitbit";
-   version = "0.3.1";
-+  format = "setuptools";
+@@ -14,11 +14,11 @@ buildPythonPackage rec {
  
--  checkInputs = [ coverage freezegun mock requests-mock sphinx ];
--  propagatedBuildInputs = [ python-dateutil requests_oauthlib ];
-+  disabled = pythonOlder "3.7";
- 
--  # The source package on PyPi is missing files required for unit testing.
--  # https://github.com/orcasgit/python-fitbit/issues/148
-   src = fetchFromGitHub {
--    rev = version;
-     owner = "orcasgit";
-     repo = "python-fitbit";
--    sha256 = "1w2lpgf6bs5nbnmslppaf4lbhr9cj6grg0a525xv41jip7iy3vfn";
-+    rev = version;
-+    hash = "sha256-1u3h47lRBrJ7EUWBl5+RLGW4KHHqXqqrXbboZdy7VPA=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "y3BOhorVkJ3rFPifNOopLMqk6y1fHX5vxHGiqWvWHhE=";
++    hash = "sha256-y3BOhorVkJ3rFPifNOopLMqk6y1fHX5vxHGiqWvWHhE=";
    };
  
--  postPatch = ''
--    substituteInPlace requirements/test.txt \
--      --replace 'Sphinx>=1.2,<1.4' 'Sphinx' \
--      --replace 'coverage>=3.7,<4.0' 'coverage'
--  '';
-+  propagatedBuildInputs = [
-+    python-dateutil
+   propagatedBuildInputs = [
+-    requests_oauthlib
 +    requests-oauthlib
-+  ];
-+
-+  checkInputs = [
-+    freezegun
-+    mock
-+    pytestCheckHook
-+    requests-mock
-+  ];
-+
-+  pythonImportsCheck = [
-+    "fitbit"
-+  ];
+   ];
  
-   meta = with lib; {
-     description = "Fitbit API Python Client Implementation";
--    license = licenses.asl20;
-     homepage = "https://github.com/orcasgit/python-fitbit";
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ delroth ];
-   };
- }
+   # Project has no tests
