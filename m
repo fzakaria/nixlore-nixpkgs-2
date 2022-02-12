@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-buildtools: 5.0.0 -> 5.0.1
-Date: Sat, 12 Feb 2022 01:30:53 +0000
-Message-ID: <159397.patch.f018a19f7945@nixpkgs.nixlore.dev>
-In-Reply-To: <159397@nixpkgs.nixlore.dev>
-References: <159397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-planner: 2.7 -> 3.0.5
+Date: Sat, 12 Feb 2022 01:33:38 +0000
+Message-ID: <159249.c1036920857@nixpkgs.nixlore.dev>
+In-Reply-To: <159249@nixpkgs.nixlore.dev>
+References: <159249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159397/commits/f018a19f7945065d03eb46dc050e8f917c97de82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159249#issuecomment-1036920857
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/buildtools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated the PR description to hide the test instructions. Exising elementary-planner 2 users should **NOT** test or even try to launch 3.0.2 as it will drop all your existing data without warning as reported in:
 
-diff --git a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-index 1ab91ff4125c..b0375db8c65c 100644
---- a/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/buildtools/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "bazel-buildtools";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = "buildtools";
-     rev = version;
--    sha256 = "sha256-3f4EIk/0IlgGnGNIT8ag0ya2Xgac033Tb7LluxXarIw=";
-+    sha256 = "sha256-AIOfudFxr1obuxABEN0ggainci/EjbBrdgr2cjVu2Io=";
-   };
- 
-   vendorSha256 = "sha256-buMkRxVLlS2LBJGaGWeR41BsmE/0vgDS8s1VcRYN0fA=";
+- https://github.com/alainm23/planner/issues/849
+- https://github.com/alainm23/planner/issues/852
