@@ -1,83 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/40] python3Packages.mwclient: switch to pytestCheckHook
-Date: Sat, 12 Feb 2022 13:38:44 +0000
-Message-ID: <159553.patch.276e2f27132c@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/40] python3Packages.lmnotify: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:45 +0000
+Message-ID: <159553.patch.6f18cda23cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/276e2f27132cde0b89eb6ff6fa078d32760abd26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/6f18cda23cc67b47f846b96ce94c27ef1eac8af6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mwclient/default.nix       | 38 +++++++++++++++----
- 1 file changed, 31 insertions(+), 7 deletions(-)
+ .../python-modules/lmnotify/default.nix       | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
-index bffc4247632d..da260251e9f2 100644
---- a/pkgs/development/python-modules/mwclient/default.nix
-+++ b/pkgs/development/python-modules/mwclient/default.nix
-@@ -1,11 +1,21 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, requests, requests_oauthlib, six
--, pytest, pytestcache, pytest-cov, responses, mock
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, pytestCheckHook
-+, pythonOlder
-+, requests
+diff --git a/pkgs/development/python-modules/lmnotify/default.nix b/pkgs/development/python-modules/lmnotify/default.nix
+index 4e5526a424da..bf9d857dc74d 100644
+--- a/pkgs/development/python-modules/lmnotify/default.nix
++++ b/pkgs/development/python-modules/lmnotify/default.nix
+@@ -3,28 +3,39 @@
+ , fetchPypi
+ , oauthlib
+ , requests
+-, requests_oauthlib
 +, requests-oauthlib
-+, responses
-+, six
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-   version = "0.10.1";
-   pname = "mwclient";
+   pname = "lmnotify";
+   version = "0.0.6";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "mwclient";
-@@ -14,17 +24,31 @@ buildPythonPackage rec {
-     sha256 = "120snnsh9n5svfwkyj1w9jrxf99jnqm0jk282yypd3lpyca1l9hj";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-cCP7BU2f7QJe9gAI298cvkp3OGijvBv8G1RN7qfZ5PE=";
++    hash = "sha256-cCP7BU2f7QJe9gAI298cvkp3OGijvBv8G1RN7qfZ5PE=";
    };
  
--  checkInputs = [ pytest pytestcache pytest-cov responses mock ];
+-  propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
 +  propagatedBuildInputs = [
++    oauthlib
 +    requests
 +    requests-oauthlib
-+    six
 +  ];
  
--  propagatedBuildInputs = [ requests requests_oauthlib six ];
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+    responses
-+  ];
+-  doCheck = false; # no tests exist
++  # Module has no tests
++  doCheck = false;
  
--  checkPhase = ''
--    py.test
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace " --cov mwclient test" ""
-   '';
- 
+-  pythonImportsCheck = [ "lmnotify" ];
 +  pythonImportsCheck = [
-+    "mwclient"
++    "lmnotify"
 +  ];
-+
+ 
    meta = with lib; {
-     description = "Python client library to the MediaWiki API";
+     description = "Python package for sending notifications to LaMetric Time";
+     homepage = "https://github.com/keans/lmnotify";
+-    maintainers = with maintainers; [ rhoriguchi ];
      license = licenses.mit;
-     homepage = "https://github.com/mwclient/mwclient";
-+    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ rhoriguchi ];
    };
  }
