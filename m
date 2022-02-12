@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python unstable 2022-01-13
-Date: Fri, 11 Feb 2022 19:40:21 +0000
-Message-ID: <154969.c1036553197@nixpkgs.nixlore.dev>
-In-Reply-To: <154969@nixpkgs.nixlore.dev>
-References: <154969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix error output
+Date: Sat, 12 Feb 2022 05:29:36 +0000
+Message-ID: <155054.c1037001691@nixpkgs.nixlore.dev>
+In-Reply-To: <155054@nixpkgs.nixlore.dev>
+References: <155054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969#issuecomment-1036553197
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155054#issuecomment-1037001691
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solved by https://github.com/NixOS/nixpkgs/pull/159322
+It sounds like y'all already know, but this change masks the underlying OSError (in my case, it was ENOSPACE).
