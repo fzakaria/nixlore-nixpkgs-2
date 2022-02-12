@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 1.5.0 -> 1.6.0
-Date: Sat, 12 Feb 2022 13:35:58 +0000
-Message-ID: <159384.merged.1644672958@nixpkgs.nixlore.dev>
-In-Reply-To: <159384@nixpkgs.nixlore.dev>
-References: <159384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cache: 0.8.1 -> 0.8.2
+Date: Sat, 12 Feb 2022 13:36:16 +0000
+Message-ID: <159075.merged.1644672976@nixpkgs.nixlore.dev>
+In-Reply-To: <159075@nixpkgs.nixlore.dev>
+References: <159075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159384
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159075
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2954809a0335671432ab96aa91dd7bfe61a4ff8e.
+Merged into master as 91ff45106de3fe7df637cad6d5c6218e64fe4628.
