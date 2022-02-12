@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
-Date: Sat, 12 Feb 2022 20:08:40 +0000
-Message-ID: <159612.c1037441590@nixpkgs.nixlore.dev>
-In-Reply-To: <159612@nixpkgs.nixlore.dev>
-References: <159612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.32.1 -> 1.33.0
+Date: Sat, 12 Feb 2022 20:13:34 +0000
+Message-ID: <159609.merged.1644696814@nixpkgs.nixlore.dev>
+In-Reply-To: <159609@nixpkgs.nixlore.dev>
+References: <159609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1037441590
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159609
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/issues/141521#issuecomment-1008150858
+Merged into master as 4d702b8dde2bea3526934ef7bf9db2524b39d38b.
