@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ndpi: 4.0 -> 4.2
-Date: Sat, 12 Feb 2022 17:27:10 +0000
-Message-ID: <159597.patch.9bc1e2bb10b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ndpi: clarify meta.licenses
+Date: Sat, 12 Feb 2022 17:27:11 +0000
+Message-ID: <159597.patch.decd72f2639e@nixpkgs.nixlore.dev>
 In-Reply-To: <159597@nixpkgs.nixlore.dev>
 References: <159597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159597/commits/9bc1e2bb10b32750364f4037eb8f77f6a6e022db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159597/commits/decd72f2639e6bc65abeab4fc4a72a82c5aec237
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ndpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ndpi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/ndpi/default.nix b/pkgs/development/libraries/ndpi/default.nix
-index a45884f72dc6..36efb886d141 100644
+index 36efb886d141..2e8a997299f1 100644
 --- a/pkgs/development/libraries/ndpi/default.nix
 +++ b/pkgs/development/libraries/ndpi/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ndpi";
--  version = "4.0";
-+  version = "4.2";
- 
-   src = fetchFromGitHub {
-     owner = "ntop";
-     repo = "nDPI";
-     rev = version;
--    sha256 = "0snzvlracc6s7r2pgdn0jqcc7nxjxzcivsa579h90g5ibhhplv5x";
-+    sha256 = "sha256-ZWWuyPGl+hbrfXdtPvCBqMReuJ4FiGx+qiI7qCz6wtQ=";
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+       nDPI is a library for deep-packet inspection based on OpenDPI.
+     '';
+     homepage = "https://www.ntop.org/products/deep-packet-inspection/ndpi/";
+-    license = with licenses; lgpl3;
++    license = with licenses; [ lgpl3Plus bsd3 ];
+     maintainers = with maintainers; [ takikawa ];
+     platforms = with platforms; unix;
    };
- 
-   configureScript = "./autogen.sh";
