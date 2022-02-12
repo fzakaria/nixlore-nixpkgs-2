@@ -1,58 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/40] python3Packages.vdirsyncer: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:47 +0000
-Message-ID: <159553.patch.8e1f03ee6f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/40] beets: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:48 +0000
+Message-ID: <159553.patch.135299a1f4cb@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/8e1f03ee6f6676d442daed1f7ef218bb7cac1283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/135299a1f4cb677c26ff0c1bd44c3e1addf12a5c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vdirsyncer/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/audio/beets/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-index edb61ccb7034..52418b8fd24e 100644
---- a/pkgs/development/python-modules/vdirsyncer/default.nix
-+++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -7,7 +7,7 @@
- , click-threading
- , requests-toolbelt
- , requests
--, requests_oauthlib # required for google oauth sync
-+, requests-oauthlib
- , atomicwrites
- , hypothesis
- , pytestCheckHook
-@@ -17,13 +17,15 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.18.0";
-   pname = "vdirsyncer";
-+  version = "0.18.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-J7w+1R93STX7ujkpFcjI1M9jmuUaRLZ0aGtJoQJfwgE=";
-+    hash = "sha256-J7w+1R93STX7ujkpFcjI1M9jmuUaRLZ0aGtJoQJfwgE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,7 +34,7 @@ buildPythonPackage rec {
-     click-log
-     click-threading
-     requests
--    requests_oauthlib # required for google oauth sync
-+    requests-oauthlib
-     requests-toolbelt
-   ];
- 
+diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
+index 6789bd5f9622..0bdbe9d345db 100644
+--- a/pkgs/tools/audio/beets/default.nix
++++ b/pkgs/tools/audio/beets/default.nix
+@@ -129,7 +129,7 @@ in pythonPackages.buildPythonApplication rec {
+     gobject-introspection
+   ] ++ lib.optional enableAbsubmit         essentia-extractor
+     ++ lib.optional enableAcoustid         pythonPackages.pyacoustid
+-    ++ lib.optional enableBeatport         pythonPackages.requests_oauthlib
++    ++ lib.optional enableBeatport         pythonPackages.requests-oauthlib
+     ++ lib.optional enableConvert          ffmpeg
+     ++ lib.optional enableDiscogs          pythonPackages.discogs-client
+     ++ lib.optional (enableFetchart
