@@ -1,19 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: fix redis deprecation warning
-Date: Sat, 12 Feb 2022 12:48:05 +0000
-Message-ID: <158945.r880853254@nixpkgs.nixlore.dev>
-In-Reply-To: <158945@nixpkgs.nixlore.dev>
-References: <158945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeradius: 3.0.21 -> 3.0.25
+Date: Sat, 12 Feb 2022 12:50:03 +0000
+Message-ID: <158812.merged.1644670203@nixpkgs.nixlore.dev>
+In-Reply-To: <158812@nixpkgs.nixlore.dev>
+References: <158812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158945#pullrequestreview-880853254
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158812
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Merged into master as 95df3ea176d480268874f6f5a1ba7c094c63de29.
