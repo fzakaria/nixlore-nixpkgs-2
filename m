@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.92.1 -> 0.92.2
-Date: Sat, 12 Feb 2022 10:29:15 +0000
-Message-ID: <159499.patch.2186c8c58348@nixpkgs.nixlore.dev>
-In-Reply-To: <159499@nixpkgs.nixlore.dev>
-References: <159499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wazeroutecalculator: 0.14 -> 0.15
+Date: Sat, 12 Feb 2022 10:31:07 +0000
+Message-ID: <159497.c1037116292@nixpkgs.nixlore.dev>
+In-Reply-To: <159497@nixpkgs.nixlore.dev>
+References: <159497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159499/commits/2186c8c5834826ef71099a85becd5465768dd843
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159497#issuecomment-1037116292
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 159497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 3097de911715..81ee786aec6f 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.92.1";
-+  version = "0.92.2";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fOurAHMDOEDdPSo1qCa6es7D0EZ+Zgucm43xwzAPYPI=";
-+    sha256 = "sha256-kwqN/9H/ZI2eL09K/9bOMBWW9bow8LtKpbfxyfxIucA=";
-   };
- 
--  vendorSha256 = "sha256-ZIbpzddgC1EHKia1KGWhQCSD663/0tK36GytsRpUB9c=";
-+  vendorSha256 = "sha256-7dJUl0IxsLj0ds2jqtChNCQEBiK9PahG159IhyFxwdM=";
- 
-   doCheck = false;
- 
+  3 packages built:
+
+- home-assistant-component-tests.waze_travel_time
+- python310Packages.wazeroutecalculator
+- python39Packages.wazeroutecalculator
