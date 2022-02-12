@@ -1,39 +1,42 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libvirt: Fix virt-xml-validate
-Date: Sat, 12 Feb 2022 01:03:48 +0000
-Message-ID: <159390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libvirt: Formatting
+Date: Sat, 12 Feb 2022 01:03:49 +0000
+Message-ID: <159390.patch.d729d9e52c26@nixpkgs.nixlore.dev>
+In-Reply-To: <159390@nixpkgs.nixlore.dev>
+References: <159390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159390/commits/d729d9e52c26b5e625a86b7e8fb2cc8404e82340
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Consistent indentation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159390
-base-commit: 8f89db32523ac1a7105a8d439ff1cb8173a4c314
+ pkgs/development/libraries/libvirt/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index 6e7fc6127ec8..0658d47efc96 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -220,12 +220,12 @@ stdenv.mkDerivation rec {
+       binPath = [ iptables iproute2 pmutils numad numactl bridge-utils dmidecode dnsmasq ] ++ optionals enableIscsi [ openiscsi ];
+     in
+     ''
+-        substituteInPlace $out/libexec/libvirt-guests.sh \
+-          --replace 'ON_BOOT="start"'       'ON_BOOT=''${ON_BOOT:-start}' \
+-          --replace 'ON_SHUTDOWN="suspend"' 'ON_SHUTDOWN=''${ON_SHUTDOWN:-suspend}' \
+-          --replace "$out/bin"              '${gettext}/bin' \
+-          --replace 'lock/subsys'           'lock' \
+-          --replace 'gettext.sh'            'gettext.sh
++      substituteInPlace $out/libexec/libvirt-guests.sh \
++        --replace 'ON_BOOT="start"'       'ON_BOOT=''${ON_BOOT:-start}' \
++        --replace 'ON_SHUTDOWN="suspend"' 'ON_SHUTDOWN=''${ON_SHUTDOWN:-suspend}' \
++        --replace "$out/bin"              '${gettext}/bin' \
++        --replace 'lock/subsys'           'lock' \
++        --replace 'gettext.sh'            'gettext.sh
+       # Added in nixpkgs:
+       gettext() { "${gettext}/bin/gettext" "$@"; }
+       '
