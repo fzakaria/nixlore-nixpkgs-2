@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 2.2.1 -> 2.3.0
-Date: Sat, 12 Feb 2022 11:55:56 +0000
-Message-ID: <159519.patch.197b285e4212@nixpkgs.nixlore.dev>
-In-Reply-To: <159519@nixpkgs.nixlore.dev>
-References: <159519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.json-schema-for-humans: 0.39.5 -> 0.40
+Date: Sat, 12 Feb 2022 11:56:29 +0000
+Message-ID: <159512.c1037179003@nixpkgs.nixlore.dev>
+In-Reply-To: <159512@nixpkgs.nixlore.dev>
+References: <159512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159519/commits/197b285e4212e33a48169bcac716a59e8bcd13b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159512#issuecomment-1037179003
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 159512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 15a7275bd80d..ef3f5c58853d 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoPackage rec {
-   pname = "mob";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "remotemobprogramming";
-     repo = pname;
--    sha256 = "sha256-1yE3KFGY51m6OL4LYrz+BSCHQSnbQRSpB3EUqAzSr+M=";
-+    sha256 = "sha256-vrs8PHKZMQO9AAvvbs8Hfg9Mq3j9LgAwocnaPEPddw8=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built:
+
+- json-schema-for-humans (python39Packages.json-schema-for-humans)
+- python310Packages.json-schema-for-humans
