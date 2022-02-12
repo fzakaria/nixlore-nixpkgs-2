@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lazydocker_0.12_=E2=86=92_0.13?=
-Date: Sat, 12 Feb 2022 14:21:35 +0000
-Message-ID: <157067.merged.1644675695@nixpkgs.nixlore.dev>
-In-Reply-To: <157067@nixpkgs.nixlore.dev>
-References: <157067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] envoy: 1.17.3 -> 1.17.4
+Date: Sat, 12 Feb 2022 15:15:55 +0000
+Message-ID: <157169.c1037253817@nixpkgs.nixlore.dev>
+In-Reply-To: <157169@nixpkgs.nixlore.dev>
+References: <157169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157067
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157169#issuecomment-1037253817
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b53634e6f319bc00ac0bed9820ba7344a1b9f2.
+I used diffoscope to compare the outputs and found some differences, let's hope it works now..
