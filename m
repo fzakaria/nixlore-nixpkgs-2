@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libmodbus: 3.1.6 -> 3.1.7
-Date: Sat, 12 Feb 2022 11:16:35 +0000
-Message-ID: <159485.c1037150783@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 11:17:07 +0000
+Message-ID: <159485.c1037151172@nixpkgs.nixlore.dev>
 In-Reply-To: <159485@nixpkgs.nixlore.dev>
 References: <159485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159485#issuecomment-1037150783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159485#issuecomment-1037151172
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
