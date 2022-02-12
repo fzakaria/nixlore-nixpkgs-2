@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: discourage setting `phases`, document/encourage runHook instead.
-Date: Sat, 12 Feb 2022 06:34:39 +0000
-Message-ID: <159337.r880827508@nixpkgs.nixlore.dev>
-In-Reply-To: <159337@nixpkgs.nixlore.dev>
-References: <159337@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.elegy` build failure on x86_64-linux as of `70aa8d9e`
+Date: Sat, 12 Feb 2022 06:36:43 +0000
+Message-ID: <159456.c1037019043@nixpkgs.nixlore.dev>
+In-Reply-To: <159456@nixpkgs.nixlore.dev>
+References: <159456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159337#pullrequestreview-880827508
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159456#issuecomment-1037019043
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Text looks fine to me and I think it's good to be a bit more explicit about what to do with the phases.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Looks like this failure is caused by https://github.com/NixOS/nixpkgs/issues/159455. Closing in favor of that issue.
