@@ -1,19 +1,43 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Mechtecs" <Mechtecs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortune: 3.10.0 -> 3.12.0
-Date: Sat, 12 Feb 2022 01:37:09 +0000
-Message-ID: <159223.r880802671@nixpkgs.nixlore.dev>
-In-Reply-To: <159223@nixpkgs.nixlore.dev>
-References: <159223@nixpkgs.nixlore.dev>
+Subject: steam-fonts: SteamFonts.zip no longer available 404
+Date: Sat, 12 Feb 2022 01:42:26 +0000
+Message-ID: <159399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159223#pullrequestreview-880802671
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159399
+X-GitHub-Login: Mechtecs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-Tested.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: steam-fonts
+
+current version:  "1"
+desired version:
+
+###### Notify maintainers
+
+maintainers:
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+## nix file
+[steam/fonts.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/steam/fonts.nix)
+
+SteamFonts.zip is no longer available under the given URL.
+
+current URL: https://support.steampowered.com/downloads/1974-YFKL-4947/SteamFonts.zip
+
+File could be here: http://repo.steampowered.com/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159399
