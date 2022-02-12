@@ -1,58 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/40] gphotos-sync: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:49 +0000
-Message-ID: <159553.patch.f91f32ac2a36@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/40] python3Packages.pleroma-bot: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:50 +0000
+Message-ID: <159553.patch.c58c2a312b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/f91f32ac2a36288180f039edeb4269bc4eb2f64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/c58c2a312b6d60a8c554e96e51971a19960f6aa2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/gphotos-sync/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../python-modules/pleroma-bot/default.nix    | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
-index cce9c5b77b7b..515bfc31cf29 100644
---- a/pkgs/tools/backup/gphotos-sync/default.nix
-+++ b/pkgs/tools/backup/gphotos-sync/default.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchFromGitHub, python3Packages, ffmpeg }:
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+, ffmpeg
-+}:
+diff --git a/pkgs/development/python-modules/pleroma-bot/default.nix b/pkgs/development/python-modules/pleroma-bot/default.nix
+index 1dca45eca762..ed586a4474b8 100644
+--- a/pkgs/development/python-modules/pleroma-bot/default.nix
++++ b/pkgs/development/python-modules/pleroma-bot/default.nix
+@@ -4,30 +4,45 @@
+ , pytestCheckHook
+ , requests-mock
+ , oauthlib
+-, requests_oauthlib
++, requests-oauthlib
+ , requests
+ , pyaml
++, pythonOlder
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "gphotos-sync";
-@@ -17,10 +21,12 @@ python3Packages.buildPythonApplication rec {
-     exif
-     psutil
-     pyyaml
--    requests_oauthlib
+ buildPythonPackage rec {
+   pname = "pleroma-bot";
+   version = "0.8.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "robertoszek";
+-    repo = "pleroma-bot";
++    repo = pname;
+     rev = version;
+-    sha256 = "1q0xhgqq41zbqiawpd4kbdx41zhwxxp5ipn1c2rc8d7pjyb5p75w";
++    hash = "sha256-vJxblpf3NMSyYMHeWG7vHP5AeluTtMtVxOsHgvGDHeA=";
+   };
+ 
+-  propagatedBuildInputs = [ pyaml requests requests_oauthlib oauthlib ];
+-  checkInputs = [ pytestCheckHook requests-mock ];
++  propagatedBuildInputs = [
++    pyaml
++    requests
 +    requests-oauthlib
-   ];
- 
--  buildInputs = [ ffmpeg ];
-+  buildInputs = [
-+    ffmpeg
++    oauthlib
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    requests-mock
 +  ];
  
-   checkInputs = with python3Packages; [
-     pytestCheckHook
-@@ -41,8 +47,8 @@ python3Packages.buildPythonApplication rec {
+-  pythonImportsCheck = [ "pleroma_bot" ];
++  pythonImportsCheck = [
++    "pleroma_bot"
++  ];
  
    meta = with lib; {
-     description = "Google Photos and Albums backup with Google Photos Library API";
--    homepage    = "https://github.com/gilesknap/gphotos-sync";
--    license     = licenses.mit;
-+    homepage = "https://github.com/gilesknap/gphotos-sync";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ dnr ];
+-    homepage = "https://robertoszek.github.io/pleroma-bot/";
+     description = "Bot for mirroring one or multiple Twitter accounts in Pleroma/Mastodon";
++    homepage = "https://robertoszek.github.io/pleroma-bot/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ robertoszek ];
    };
- }
