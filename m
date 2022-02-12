@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: 1.51.0 -> 1.52.0
-Date: Sat, 12 Feb 2022 22:58:07 +0000
-Message-ID: <158816.merged.1644706687@nixpkgs.nixlore.dev>
+Date: Sat, 12 Feb 2022 23:13:03 +0000
+Message-ID: <158816.c1037562466@nixpkgs.nixlore.dev>
 In-Reply-To: <158816@nixpkgs.nixlore.dev>
 References: <158816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158816
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158816#issuecomment-1037562466
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbeef258edb5bc0a9c99eb8470aeb707e1ca1a59.
+Successfully created backport PR #159688 for `release-21.11`.
