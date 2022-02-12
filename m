@@ -1,42 +1,61 @@
-From: "Congee" <congeec@qq.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbw: 1.4.1 -> 1.4.3
-Date: Sat, 12 Feb 2022 13:20:40 +0000
-Message-ID: <159547.patch.c227ea541266@nixpkgs.nixlore.dev>
-In-Reply-To: <159547@nixpkgs.nixlore.dev>
-References: <159547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sasutils: init at 0.3.12
+Date: Sat, 12 Feb 2022 13:20:42 +0000
+Message-ID: <159548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159547/commits/c227ea541266afe76360c92ec1ad9246959475a4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159548
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 596543f23dd8de768081a744e6635814549a9f1e)
----
- pkgs/tools/security/rbw/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
-index 919fda9c67c5..9e3f0523473a 100644
---- a/pkgs/tools/security/rbw/default.nix
-+++ b/pkgs/tools/security/rbw/default.nix
-@@ -26,15 +26,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbw";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = pname;
--    sha256 = "sha256-RNdxAp3Q/xNrK1XcKZPMfuqxWzDtdhwT+nqG25SjJhI=";
-+    sha256 = "sha256-teeGKQNf+nuUcF9BcdiTV/ycENTbcGvPZZ34FdOO31k=";
-   };
- 
--  cargoSha256 = "sha256-I0KwHCmfYxgSF5IMHiPooaf2bypd6eYCOPSB+qnEBJY=";
-+  cargoSha256 = "sha256-Soquc3OuGlDsGSwNCvYOWQeraYpkzX1oJwmM03Rc3Jg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I wanted to see more information about my SAS disks than what `lsblk` or `lsscsi` can show.
+
+For example `sas_discover` shows how many drives are in each enclosure
+```
+[nix-shell:~/nixpkgs]$ sas_discover                                                                                                                                                  
+m5
+|--host7 
+|  |--3x--expander-7:1  
+|  |  |-- 16 x end_device -- disk
+|  |  `--  1 x end_device -- enclosure  
+|  `--4x--expander-7:0  
+|     |-- 16 x end_device -- disk
+|     `--  1 x end_device -- enclosure  
+|--host5 
+|  `--  4 x end_device -- disk
+|--host1 
+|  `--  4 x end_device -- disk
+`--host6 
+   `--  4 x end_device -- disk
+```
+and with extra `-v` flags it shows more details on individual drives.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159548
+base-commit: 26695cd7927776b63de501a294d1395012a71ee9
