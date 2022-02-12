@@ -1,40 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyhiveapi: 0.4.6 -> 0.5.1
-Date: Sat, 12 Feb 2022 20:45:24 +0000
-Message-ID: <159650.patch.4c024742b53e@nixpkgs.nixlore.dev>
-In-Reply-To: <159650@nixpkgs.nixlore.dev>
-References: <159650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscad: retry parallel building
+Date: Sat, 12 Feb 2022 20:47:08 +0000
+Message-ID: <159646.c1037467357@nixpkgs.nixlore.dev>
+In-Reply-To: <159646@nixpkgs.nixlore.dev>
+References: <159646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159650/commits/4c024742b53e24c7887678c04b98e1f4b52c50ab
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159646#issuecomment-1037467357
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhiveapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyhiveapi/default.nix b/pkgs/development/python-modules/pyhiveapi/default.nix
-index fb0b22cd4440..0218b77e116d 100644
---- a/pkgs/development/python-modules/pyhiveapi/default.nix
-+++ b/pkgs/development/python-modules/pyhiveapi/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyhiveapi";
--  version = "0.4.6";
-+  version = "0.5.1";
- 
-   format = "pyproject";
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Pyhass";
-     repo = "Pyhiveapi";
-     rev = "v${version}";
--    hash = "sha256-muUVZYBUloKRnAx7H8ry72eg85GzmnpTG8M/MfKcnGM=";
-+    hash = "sha256-/M1OjApc0l0EzNI4hs4KO6woCOmTPveTFCyj5MjM5EE=";
-   };
- 
-   postPatch = ''
+It would be nice either to have a reference to the build system overhaul by 2021.01, or more information on the attempt count when testing (says me who has failed to reproduce the problem last time, after rereading in the old conversation that even with high parallelism Hydra fails far from every time)
