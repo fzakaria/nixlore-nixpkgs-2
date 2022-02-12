@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: 1.4.1 -> 1.4.3
-Date: Sat, 12 Feb 2022 13:20:41 +0000
-Message-ID: <159015.c1037224326@nixpkgs.nixlore.dev>
-In-Reply-To: <159015@nixpkgs.nixlore.dev>
-References: <159015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.104 -> 3.0.107
+Date: Sat, 12 Feb 2022 13:38:37 +0000
+Message-ID: <159039.merged.1644673117@nixpkgs.nixlore.dev>
+In-Reply-To: <159039@nixpkgs.nixlore.dev>
+References: <159039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159015#issuecomment-1037224326
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159039
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #159547 for `release-21.11`.
+Merged into master as 5b82b9506776fe142a8911d65c9f6c5ad30ec933.
