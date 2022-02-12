@@ -1,29 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox does not take advantage of hardware acceleration even when aviable
-Date: Fri, 11 Feb 2022 08:22:43 +0000
-Message-ID: <157061.c1035971667@nixpkgs.nixlore.dev>
-In-Reply-To: <157061@nixpkgs.nixlore.dev>
-References: <157061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] envoy: 1.17.3 -> 1.17.4
+Date: Sat, 12 Feb 2022 12:54:58 +0000
+Message-ID: <157169.c1037217800@nixpkgs.nixlore.dev>
+In-Reply-To: <157169@nixpkgs.nixlore.dev>
+References: <157169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157061#issuecomment-1035971667
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157169#issuecomment-1037217800
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW, I'm using intel's vaapi and the only settings I had to change to get firefox video hardware acceleration were:
-> 
-> ```
-> "media.hardware-video-decoding.enabled" = true;
-> "media.hardware-video-decoding.force-enabled" = true;
-> ```
-> 
-> Work on wayland, with both `firefox` and `firefox-bin`. Checked with `MOZ_LOG="PlatformDecoderModule:5" firefox`.
-
-It doesn't work for me.
-I have tried intel-media-driver and vaapiIntel but no succes either.
-I have also noticed this line while opening firefox with
-MOZ_LOG="PlatformDecoderModule:5": 
-`[Child 17882: Main Thread]: D/PlatformDecoderModule FFMPEG: VA-API FFmpeg is disabled by platform
-`
+What's the status of this?
