@@ -1,78 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/40] python3Packages.mwoauth: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:40 +0000
-Message-ID: <159553.patch.2685758bd26f@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/40] python3Packages.django-allauth: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:41 +0000
+Message-ID: <159553.patch.247a5b0d18ae@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/2685758bd26f69bf3bdd64c5e6db89ef41acd3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/247a5b0d18ae197edac8e930534686de3cb2df67
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mwoauth/default.nix        | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .../python-modules/django-allauth/default.nix | 36 +++++++++++++------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mwoauth/default.nix b/pkgs/development/python-modules/mwoauth/default.nix
-index 8743329917e7..0a12052abc7e 100644
---- a/pkgs/development/python-modules/mwoauth/default.nix
-+++ b/pkgs/development/python-modules/mwoauth/default.nix
-@@ -1,40 +1,47 @@
- { lib
- , buildPythonPackage
--, six
-+, fetchPypi
-+, oauthlib
- , pyjwt
+diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
+index a68cfd6d9cdf..591d41a960cc 100644
+--- a/pkgs/development/python-modules/django-allauth/default.nix
++++ b/pkgs/development/python-modules/django-allauth/default.nix
+@@ -1,31 +1,45 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, requests, requests_oauthlib
+-, django, python3-openid, mock, coverage }:
++{ lib
++, buildPythonPackage
++, django
++, fetchFromGitHub
++, python3-openid
 +, pythonOlder
- , requests
--, oauthlib
--, requests_oauthlib
--, fetchPypi
++, requests
 +, requests-oauthlib
-+, six
- }:
++}:
  
  buildPythonPackage rec {
-   pname = "mwoauth";
-   version = "0.3.7";
+   pname = "django-allauth";
+   version = "0.47.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9e0d70a1fa6f452584de1cb853ae6c11f41233549f7839cfb879f99410f6ad46";
-+    hash = "sha256-ng1wofpvRSWE3hy4U65sEfQSM1SfeDnPuHn5lBD2rUY=";
+-  # no tests on PyPI
+   src = fetchFromGitHub {
+     owner = "pennersr";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-wKrsute6TCl331UrxNEBf/zTtGnyGHsOZQwdiicbg2o=";
++    hash = "sha256-wKrsute6TCl331UrxNEBf/zTtGnyGHsOZQwdiicbg2o=";
    };
  
-   propagatedBuildInputs = [
-     oauthlib
-     pyjwt
-     requests
--    requests_oauthlib
+-  propagatedBuildInputs = [ requests requests_oauthlib django python3-openid ];
+-
+-  checkInputs = [ coverage mock ];
++  propagatedBuildInputs = [
++    requests
 +    requests-oauthlib
-     six
-   ];
++    django
++    python3-openid
++  ];
  
-   postPatch = ''
-     # https://github.com/mediawiki-utilities/python-mwoauth/pull/43
--    substituteInPlace setup.py --replace "PyJWT>=1.0.1,<2.0.0" "PyJWT>=1.0.1"
-+    substituteInPlace setup.py \
-+      --replace "PyJWT>=1.0.1,<2.0.0" "PyJWT>=1.0.1"
-   '';
- 
-   # PyPI source has no tests included
-   # https://github.com/mediawiki-utilities/python-mwoauth/issues/44
++  # Tests requires a Django instance
    doCheck = false;
- 
--  pythonImportsCheck = [ "mwoauth" ];
+-  checkPhase = ''
+-    cd $NIX_BUILD_TOP/$sourceRoot
+-    coverage run manage.py test allauth
+-  '';
++
 +  pythonImportsCheck = [
-+    "mwoauth"
++    "allauth"
 +  ];
  
    meta = with lib; {
-     description = "Python library to perform OAuth handshakes with a MediaWiki installation";
+     description = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication";
+     homepage = "https://www.intenct.nl/projects/django-allauth";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
