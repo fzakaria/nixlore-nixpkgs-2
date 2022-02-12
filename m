@@ -1,31 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.awscrt: 0.13.2 -> 0.13.3
-Date: Sat, 12 Feb 2022 14:16:36 +0000
-Message-ID: <159431.rc805165585@nixpkgs.nixlore.dev>
-In-Reply-To: <159431.patch.fce5692a0537@nixpkgs.nixlore.dev>
-References: <159431@nixpkgs.nixlore.dev> <159431.patch.fce5692a0537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
+Date: Sat, 12 Feb 2022 14:18:25 +0000
+Message-ID: <159546.c1037238141@nixpkgs.nixlore.dev>
+In-Reply-To: <159546@nixpkgs.nixlore.dev>
+References: <159546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159431#discussion_r805165585
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#issuecomment-1037238141
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-> @@ -1,30 +1,56 @@
-> [...]
->    # Required to suppress -Werror
->    # https://github.com/NixOS/nixpkgs/issues/39687
-> -  hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
-> -
-> -  nativeBuildInputs = [ cmake ] ++
-> -    # gcc <10 is not supported, LLVM on darwin is just fine
-> -    lib.optionals (!stdenv.isDarwin && stdenv.isAarch64) [ gcc10 perl ];
-> +  hardeningDisable = lib.optional stdenv.cc.isClang [
+> Actually the A2DP sink seems to be working even without config now.
 
-See [this](https://github.com/NixOS/nixpkgs/blob/2f8c18fd4d5e3f5cfa96a378c3d64bdbc87a88b4/lib/lists.nix#L242-L270) for difference.
-
-```suggestion
-  hardeningDisable = lib.optionals stdenv.cc.isClang [
-```
+I confirm this, with Wireplumber, the A2DP sink is working without extra configs for me too. My speakers, bluetooth headphone and (external) microfone are properly handled, defaults are sane. Really good.
