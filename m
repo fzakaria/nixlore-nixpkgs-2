@@ -1,17 +1,19 @@
-From: "smunix" <smunix@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python unstable 2022-01-13
-Date: Sat, 12 Feb 2022 09:07:47 +0000
-Message-ID: <154969.c1037077954@nixpkgs.nixlore.dev>
-In-Reply-To: <154969@nixpkgs.nixlore.dev>
-References: <154969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgadmin4: init at 6.3
+Date: Sat, 12 Feb 2022 12:24:38 +0000
+Message-ID: <154764.c1037199070@nixpkgs.nixlore.dev>
+In-Reply-To: <154764@nixpkgs.nixlore.dev>
+References: <154764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154969#issuecomment-1037077954
-X-GitHub-Login: smunix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#issuecomment-1037199070
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I created #159255, which fixes the problem.
+Result of `nixpkgs-review pr 154764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks @Luflosi
+  1 package built:
+
+- pgadmin4
