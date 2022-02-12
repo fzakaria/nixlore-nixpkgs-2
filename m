@@ -1,76 +1,62 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/matomo: fix identation
-Date: Sat, 12 Feb 2022 11:08:17 +0000
-Message-ID: <159509.patch.335b021f3a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] matomo: move to /share/matomo
+Date: Sat, 12 Feb 2022 11:08:18 +0000
+Message-ID: <159509.patch.ac07c86210e6@nixpkgs.nixlore.dev>
 In-Reply-To: <159509@nixpkgs.nixlore.dev>
 References: <159509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/335b021f3a1a57ef2d4fda88ad3d65e6124b7fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509/commits/ac07c86210e68d2d3e7e55dfc6d0a78e3e45dbc6
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`/share` shouldn't be used as a root directory.
 ---
- nixos/modules/services/web-apps/matomo.nix | 38 +++++++++++-----------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+ pkgs/servers/web-apps/matomo/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index c6d4ed6d39de..5133a8c411d8 100644
---- a/nixos/modules/services/web-apps/matomo.nix
-+++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -113,13 +113,13 @@ in {
-           }
+diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
+index ec8a73a307e1..53f14aa7858b 100644
+--- a/pkgs/servers/web-apps/matomo/default.nix
++++ b/pkgs/servers/web-apps/matomo/default.nix
+@@ -61,22 +61,22 @@ let
          '';
-         description = ''
--            With this option, you can customize an nginx virtualHost which already has sensible defaults for Matomo.
--            Either this option or the webServerUser option is mandatory.
--            Set this to {} to just enable the virtualHost if you don't need any customization.
--            If enabled, then by default, the <option>serverName</option> is
--            <literal>''${user}.''${config.networking.hostName}.''${config.networking.domain}</literal>,
--            SSL is active, and certificates are acquired via ACME.
--            If this is set to null (the default), no nginx virtualHost will be configured.
-+          With this option, you can customize an nginx virtualHost which already has sensible defaults for Matomo.
-+          Either this option or the webServerUser option is mandatory.
-+          Set this to {} to just enable the virtualHost if you don't need any customization.
-+          If enabled, then by default, the <option>serverName</option> is
-+          <literal>''${user}.''${config.networking.hostName}.''${config.networking.domain}</literal>,
-+          SSL is active, and certificates are acquired via ACME.
-+          If this is set to null (the default), no nginx virtualHost will be configured.
+ 
+         # TODO: future versions might rename the PIWIK_… variables to MATOMO_…
+-        # TODO: Move more unnecessary files from share/, especially using PIWIK_INCLUDE_PATH.
++        # TODO: Move more unnecessary files from share/matomo, especially using PIWIK_INCLUDE_PATH.
+         #       See https://forum.matomo.org/t/bootstrap-php/5926/10 and
+         #       https://github.com/matomo-org/matomo/issues/11654#issuecomment-297730843
+         installPhase = ''
+           runHook preInstall
+ 
+-          # copy everything to share/, used as webroot folder, and then remove what's known to be not needed
+-          mkdir -p $out/share
+-          cp -ra * $out/share/
++          # copy everything to share/matomo, used as webroot folder, and then remove what's known to be not needed
++          mkdir -p $out/share/matomo
++          cp -ra * $out/share/matomo
+           # tmp/ is created by matomo in PIWIK_USER_PATH
+-          rmdir $out/share/tmp
++          rmdir $out/share/matomo/tmp
+           # config/ needs to be accessed by PIWIK_USER_PATH anyway
+-          ln -s $out/share/config $out/
++          ln -s $out/share/matomo/config $out/
+ 
+           makeWrapper ${php}/bin/php $out/bin/matomo-console \
+-            --add-flags "$out/share/console"
++            --add-flags "$out/share/matomo/console"
+ 
+           runHook postInstall
          '';
-       };
-     };
-@@ -186,20 +186,20 @@ in {
-           rm -rf ${dataDir}/tmp
-         fi
-         ln -sfT ${cfg.package} ${dataDir}/current-package
--        '';
-+      '';
-       script = ''
--            # Use User-Private Group scheme to protect Matomo data, but allow administration / backup via 'matomo' group
--            # Copy config folder
--            chmod g+s "${dataDir}"
--            cp -r "${cfg.package}/share/config" "${dataDir}/"
--            mkdir -p "${dataDir}/misc"
--            chmod -R u+rwX,g+rwX,o-rwx "${dataDir}"
-+        # Use User-Private Group scheme to protect Matomo data, but allow administration / backup via 'matomo' group
-+        # Copy config folder
-+        chmod g+s "${dataDir}"
-+        cp -r "${cfg.package}/share/config" "${dataDir}/"
-+        mkdir -p "${dataDir}/misc"
-+        chmod -R u+rwX,g+rwX,o-rwx "${dataDir}"
- 
--            # check whether user setup has already been done
--            if test -f "${dataDir}/config/config.ini.php"; then
--              # then execute possibly pending database upgrade
--              matomo-console core:update --yes
--            fi
-+        # check whether user setup has already been done
-+        if test -f "${dataDir}/config/config.ini.php"; then
-+          # then execute possibly pending database upgrade
-+          matomo-console core:update --yes
-+        fi
-       '';
-     };
- 
+@@ -96,7 +96,7 @@ let
+         # The filesToFix list may contain files that are exclusive to only one of the versions we build
+         # make sure to test for existence to avoid erroring on an incompatible version and failing
+         postFixup = ''
+-          pushd $out/share > /dev/null
++          pushd $out/share/matomo > /dev/null
+           for f in $filesToFix; do
+             if [ -f "$f" ]; then
+               length="$(wc -c "$f" | cut -d' ' -f1)"
