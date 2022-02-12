@@ -1,54 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/40] python3Packages.tweepy: rename requests-oauthlib
-Date: Sat, 12 Feb 2022 13:38:21 +0000
-Message-ID: <159553.patch.76c7d5fcdd9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/40] python3Packages.pynello: rename requests-oauthlib
+Date: Sat, 12 Feb 2022 13:38:22 +0000
+Message-ID: <159553.patch.34c928243bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <159553@nixpkgs.nixlore.dev>
 References: <159553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/76c7d5fcdd9c874b79cb89c959ad704357e6ad46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159553/commits/34c928243bb6cbc5c1cddf5ec728e99fdb39f198
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tweepy/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pynello/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tweepy/default.nix b/pkgs/development/python-modules/tweepy/default.nix
-index c97fd85a8be4..518aa8c04356 100644
---- a/pkgs/development/python-modules/tweepy/default.nix
-+++ b/pkgs/development/python-modules/tweepy/default.nix
-@@ -3,11 +3,11 @@
- , buildPythonPackage
- , fetchFromGitHub
- , oauthlib
--, requests
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/pynello/default.nix b/pkgs/development/python-modules/pynello/default.nix
+index 43852cbcd4c2..a7a75d7c5ddd 100644
+--- a/pkgs/development/python-modules/pynello/default.nix
++++ b/pkgs/development/python-modules/pynello/default.nix
+@@ -4,7 +4,7 @@
+ , python-dateutil
  , pythonOlder
-+, requests
-+, requests-oauthlib
- , vcrpy
--, pytestCheckHook
+ , requests
 -, requests_oauthlib
++, requests-oauthlib
  }:
  
  buildPythonPackage rec {
-@@ -21,14 +21,14 @@ buildPythonPackage rec {
-     owner = pname;
+@@ -18,19 +18,21 @@ buildPythonPackage rec {
+     owner = "pschmitt";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7ogsocRTMTO5yegyY7BADu9NrHK7zMMbihBu8oF4UlQ=";
-+    hash = "sha256-GUo8uvShyIOWWcO5T1JvV7DMC1W70YILx/hvHIGQg0o=";
+     rev = version;
+-    sha256 = "015rlccsn2vff9if82rjj2fza3bjbmawqhamc22wq40gq7pbfk5i";
++    hash = "sha256-sUy37sEPEMyFYFVBzFVdcg31nZAyC+Ricm4LqxmjuQQ=";
    };
  
    propagatedBuildInputs = [
-     aiohttp
-     oauthlib
+     python-dateutil
      requests
 -    requests_oauthlib
 +    requests-oauthlib
    ];
  
-   checkInputs = [
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pynello" ];
++  pythonImportsCheck = [
++    "pynello"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for nello.io intercoms";
