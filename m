@@ -1,31 +1,23 @@
-From: "michzappa" <michzappa@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f1viewer: 2.4.0 -> 2.5.0
-Date: Sat, 12 Feb 2022 11:57:13 +0000
-Message-ID: <159262.r880849784@nixpkgs.nixlore.dev>
-In-Reply-To: <159262@nixpkgs.nixlore.dev>
-References: <159262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: discourage setting `phases`, document/encourage runHook instead.
+Date: Sat, 12 Feb 2022 11:58:39 +0000
+Message-ID: <159337.rc805153476@nixpkgs.nixlore.dev>
+In-Reply-To: <159337.rc805126200@nixpkgs.nixlore.dev>
+References: <159337@nixpkgs.nixlore.dev> <159337.rc805126200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159262#pullrequestreview-880849784
-X-GitHub-Login: michzappa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159337#discussion_r805153476
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had tried to initially put 2.5.0 into nixpkgs but it doesn't build with the default version of golang at the moment:
-```
-error: builder for '/nix/store/3wimd2mw05f0wfgdhj5qp0zmniq0rcva-f1viewer-2.5.0.drv' failed with exit code 1;
-       last 8 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/7l5w2m3sbgfs41npi7v9igw2rrqa52cl-source
-       > source root is source
-       > patching sources
-       > configuring
-       > building
-       > Building subPackage .
-       > internal/ui/state.go:10:2: //go:build comment without // +build comment
-```
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -323,7 +323,7 @@ For information about how to run the updates, execute `nix-shell maintainers/scr
+>  
+>  This generic command invokes a number of *phases*. Package builds are split into phases to make it easier to override specific parts of the build (e.g., unpacking the sources or installing the binaries).
+>  
+> -Each phase can be overridden in its entirety either by setting the environment variable `namePhase` to a string containing some shell commands to be executed, or by redefining the shell function `namePhase`. The former is convenient to override a phase from the derivation, while the latter is convenient from a build script. However, typically one only wants to *add* some commands to a phase, e.g. by defining `postInstall` or `preFixup`, as skipping some of the default actions may have unexpected consequences. The default script for each phase is defined in the file `pkgs/stdenv/generic/setup.sh`.
+> +Each phase can be overridden in its entirety either by setting the environment variable `namePhase` to a string containing some shell commands to be executed, or by redefining the shell function `namePhase`. The former is convenient to override a phase from the derivation, while the latter is convenient from a build script. However, typically one only wants to *add* some commands to a phase, e.g. by defining `postInstall` or `preFixup`, as skipping some of the default actions may have unexpected consequences. The default script for each phase is defined in the file `pkgs/stdenv/generic/setup.sh`. When overriding a phase, for example `installPhase`, it is important to start with `runHook preInstall` and end it with `runHook postInstall`, otherwise `preInstall` and `postInstall` will not be run. Even if you don't use them directly, it is good practice to do so anyways for downstream users who would want to add a `postInstall` by overriding your derivation.
 
-I'm not actually a golang guy so I got stuck here, and since there aren't necessary features in 2.5.0 I stuck with 2.4.0.
-
-Also, the vendor SHA256 which was auto-generated did not work and will need to be changed. Not sure if this should be closed and then attempted again in the future (or maybe I'll try it manually).
+done
