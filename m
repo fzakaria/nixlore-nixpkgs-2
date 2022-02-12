@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosdepth: 0.3.2 -> 0.3.3
-Date: Sat, 12 Feb 2022 22:27:55 +0000
-Message-ID: <159562.merged.1644704875@nixpkgs.nixlore.dev>
-In-Reply-To: <159562@nixpkgs.nixlore.dev>
-References: <159562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: remove duplicate desktop item
+Date: Sat, 12 Feb 2022 22:30:46 +0000
+Message-ID: <159673.r880895927@nixpkgs.nixlore.dev>
+In-Reply-To: <159673@nixpkgs.nixlore.dev>
+References: <159673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159562
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159673#pullrequestreview-880895927
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ff9c00c4be6a5869d059cdc9aea0df01efd9f8a.
+Changes requested.
+
+This won't work because the package doesn't build Trilium from source (you applied the patch to the server application).
