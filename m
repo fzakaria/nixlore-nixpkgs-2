@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 1.7.2 -> 1.7.3
-Date: Sun, 13 Feb 2022 04:59:17 +0000
-Message-ID: <159280.r880937094@nixpkgs.nixlore.dev>
-In-Reply-To: <159280@nixpkgs.nixlore.dev>
-References: <159280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.6.4 -> 0.6.5
+Date: Sun, 13 Feb 2022 05:00:40 +0000
+Message-ID: <159281.r880937138@nixpkgs.nixlore.dev>
+In-Reply-To: <159281@nixpkgs.nixlore.dev>
+References: <159281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159280#pullrequestreview-880937094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159281#pullrequestreview-880937138
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159280 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 159281 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- dwm-status
+- earthly
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
