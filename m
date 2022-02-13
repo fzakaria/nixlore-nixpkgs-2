@@ -1,54 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.canopen: limit to later Python releases
-Date: Sun, 13 Feb 2022 07:06:53 +0000
-Message-ID: <159775.patch.17c7ed05c9b3@nixpkgs.nixlore.dev>
-In-Reply-To: <159775@nixpkgs.nixlore.dev>
-References: <159775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spago: 0.20.5 -> 0.20.7
+Date: Sun, 13 Feb 2022 07:07:50 +0000
+Message-ID: <159765.c1037872288@nixpkgs.nixlore.dev>
+In-Reply-To: <159765@nixpkgs.nixlore.dev>
+References: <159765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159775/commits/17c7ed05c9b32eff958492242fc129080ecef7fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159765#issuecomment-1037872288
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/canopen/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+@f-f Thought you might be interested in this.
 
-diff --git a/pkgs/development/python-modules/canopen/default.nix b/pkgs/development/python-modules/canopen/default.nix
-index efa67780a9e6..ccb3626e2f48 100644
---- a/pkgs/development/python-modules/canopen/default.nix
-+++ b/pkgs/development/python-modules/canopen/default.nix
-@@ -5,15 +5,19 @@
- , can
- , canmatrix
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "canopen";
-   version = "2.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-vMiqnqg/etpdoNregQOJd75SqTgCwmV2SXKesfggZdk=";
-+    hash = "sha256-vMiqnqg/etpdoNregQOJd75SqTgCwmV2SXKesfggZdk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +33,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "canopen" ];
-+  pythonImportsCheck = [
-+    "canopen"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/christiansandberg/canopen/";
+So this r-ryantm account is a bot that watches upstream repositories for new versions.  If it detects a new version, it knows how to automatically update the package in question here in Nixpkgs to the latest version (for `spago`, the bot knows how to run the script `pkgs/development/tools/purescript/spago/update.sh` to update `spago`).
+
+Then all the maintainers (for `spago`, mainly me?) have to do is just a few manual tests and merge in.  The bot makes it slightly easier to keep this package up to date than having to manually run `pkgs/development/tools/purescript/spago/update.sh` and open a PR.
+
+---------------------------------------------
+
+I've tested this by running `sudo nix-build -A spago.passthru.tests --option sandbox relaxed` and it appears that `spago` is working.
