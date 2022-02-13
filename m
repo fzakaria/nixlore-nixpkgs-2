@@ -1,20 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 8 -> 11
-Date: Sat, 12 Feb 2022 13:34:20 +0000
-Message-ID: <157413.c1037227475@nixpkgs.nixlore.dev>
-In-Reply-To: <157413@nixpkgs.nixlore.dev>
-References: <157413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-facebook: 2022-01-10 -> 0.3.3
+Date: Sun, 13 Feb 2022 04:04:22 +0000
+Message-ID: <157405.c1037744566@nixpkgs.nixlore.dev>
+In-Reply-To: <157405@nixpkgs.nixlore.dev>
+References: <157405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157413#issuecomment-1037227475
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157405#issuecomment-1037744566
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup ofborg still getting the same failure:
+**Reminder: Please review!**
 
-```
-/nix/store/h6bva8mkj6xfp7za4v3jpp59i58wqs9f-stdenv-linux/setup: eval: line 1359: unexpected EOF while looking for matching `"'
-builder for '/nix/store/ylzxfmfq6n8ng7wrdnajnddaa7n1r2pn-graphene-hardened-malloc-11-ld-preload-tests.drv' failed with exit code 2
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
