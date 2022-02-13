@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-mac-integration: 2.1.3 -> 3.0.1
-Date: Fri, 11 Feb 2022 17:32:28 +0000
-Message-ID: <134860.closed.1644600748@nixpkgs.nixlore.dev>
-In-Reply-To: <134860@nixpkgs.nixlore.dev>
-References: <134860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] binutils: 2.35.1 -> 2.38
+Date: Sun, 13 Feb 2022 14:18:56 +0000
+Message-ID: <134917.c1038150170@nixpkgs.nixlore.dev>
+In-Reply-To: <134917@nixpkgs.nixlore.dev>
+References: <134917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134860
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134917#issuecomment-1038150170
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Attempting at a minor refresh of `libbfd` patch (current one does not apply): https://github.com/NixOS/nixpkgs/pull/159852
