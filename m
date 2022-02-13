@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [21.11] python3Packages.pillow: add patches for CVE-2022-22817 (part 2) & CVE-2022-24303
-Date: Sun, 13 Feb 2022 00:12:42 +0000
-Message-ID: <158722.rc805218768@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 00:51:12 +0000
+Message-ID: <158722.rc805221253@nixpkgs.nixlore.dev>
 In-Reply-To: <158722.rc805217773@nixpkgs.nixlore.dev>
 References: <158722@nixpkgs.nixlore.dev> <158722.rc805217773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158722#discussion_r805218768
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158722#discussion_r805221253
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      url = "https://github.com/python-pillow/Pillow/commit/ca0b58521881b95e47ea49d960d13d1c3dac823d.patch";
 > +      sha256 = "13f61ab6a6nnzhig0jbsnlmkzvbslpaycrc2iiqmw91glxbw57bh";
 
-yeah was just trying to avoid the possibility of conflicts at this point.
+And I was just leaving a note to imply that I even looked at the patches before merging. :wink:
