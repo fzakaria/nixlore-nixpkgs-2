@@ -1,24 +1,29 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: OneDev
-Date: Sun, 13 Feb 2022 12:49:07 +0000
-Message-ID: <159837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3sup: init at 0.11.3
+Date: Sun, 13 Feb 2022 12:55:17 +0000
+Message-ID: <159589.rc805331088@nixpkgs.nixlore.dev>
+In-Reply-To: <159589.patch.dbd0e399b23a@nixpkgs.nixlore.dev>
+References: <159589@nixpkgs.nixlore.dev> <159589.patch.dbd0e399b23a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159837
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159589#discussion_r805331088
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-OneDev is a Super Easy All-In-One DevOps Platform with Git Management, Issue Tracking, and CI/CD. Simple yet Powerful.
+> diff --git a/pkgs/applications/networking/cluster/k3sup/default.nix b/pkgs/applications/networking/cluster/k3sup/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "alexellis";
+> +    repo = "k3sup";
+> +    rev = version;
+> +    sha256 = "sha256-6WYUmC2uVHFGLsfkA2EUOWmmo1dSKJzI4MEdRnlLgYY=";
+> +  };
+> +
+> +  buildInputs = [ makeWrapper ];
 
-**Metadata**
-
-* homepage URL: https://code.onedev.io/projects/160
-* source URL: https://code.onedev.io/projects/160
-* license: MIT
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/159837
+```suggestion
+  nativeBuildInputs = [ makeWrapper ];
+```
