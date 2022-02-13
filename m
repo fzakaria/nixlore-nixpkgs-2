@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed: 1.17 -> 1.18
-Date: Sun, 13 Feb 2022 21:02:17 +0000
-Message-ID: <159204.merged.1644786137@nixpkgs.nixlore.dev>
-In-Reply-To: <159204@nixpkgs.nixlore.dev>
-References: <159204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swag: 1.6.7 -> 1.7.9-p1
+Date: Sun, 13 Feb 2022 21:07:10 +0000
+Message-ID: <159483.r881043954@nixpkgs.nixlore.dev>
+In-Reply-To: <159483@nixpkgs.nixlore.dev>
+References: <159483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159204
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159483#pullrequestreview-881043954
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7a73b83cdf23951c548f20968eefa69080a8c9ae.
+Approved.
+
+- [x] matches upstream release
+- [x] built locally
+- [x] ran built program
+
+Reviewed-by: StephenWithPH <StephenWithPH@users.noreply.github.com>
