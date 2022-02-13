@@ -1,29 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3sup: init at 0.11.3
-Date: Sun, 13 Feb 2022 18:42:16 +0000
-Message-ID: <159589.rc805398833@nixpkgs.nixlore.dev>
-In-Reply-To: <159589.rc805240677@nixpkgs.nixlore.dev>
-References: <159589@nixpkgs.nixlore.dev> <159589.rc805240677@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 18:42:38 +0000
+Message-ID: <159589.c1038332364@nixpkgs.nixlore.dev>
+In-Reply-To: <159589@nixpkgs.nixlore.dev>
+References: <159589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159589#discussion_r805398833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159589#issuecomment-1038332364
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3sup/default.nix b/pkgs/applications/networking/cluster/k3sup/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/alexellis/k3sup";
-> +    description = "Bootstrap Kubernetes with k3s over SSH";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ welteki ];
-> +    platforms = [
-
-I'll do it.
-
-PR: https://github.com/NixOS/nixpkgs/pull/159882
+@ofborg eval
