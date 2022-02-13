@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] grafana: 8.3.5 -> 8.3.6
-Date: Sat, 12 Feb 2022 23:34:10 +0000
-Message-ID: <159102.merged.1644708850@nixpkgs.nixlore.dev>
-In-Reply-To: <159102@nixpkgs.nixlore.dev>
-References: <159102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] callaudiod: 0.1.1 -> 0.1.3
+Date: Sun, 13 Feb 2022 00:48:22 +0000
+Message-ID: <159089.c1037623662@nixpkgs.nixlore.dev>
+In-Reply-To: <159089@nixpkgs.nixlore.dev>
+References: <159089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159102
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159089#issuecomment-1037623662
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 1a1499ff6478821916ba64cdcf325446be39908b.
+I'm now running this on my Pinephone and it works fine: using Calls will change the audio profile from Hi-Fi to Voice Call.
