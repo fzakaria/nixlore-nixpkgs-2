@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] postgresqlPackages.timescaledb: 2.5.0 -> 2.5.1
-Date: Sun, 13 Feb 2022 11:06:20 +0000
-Message-ID: <159723.merged.1644750380@nixpkgs.nixlore.dev>
-In-Reply-To: <159723@nixpkgs.nixlore.dev>
-References: <159723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reviewdog: 0.13.1 -> 0.14.0
+Date: Sun, 13 Feb 2022 11:07:12 +0000
+Message-ID: <159733.merged.1644750432@nixpkgs.nixlore.dev>
+In-Reply-To: <159733@nixpkgs.nixlore.dev>
+References: <159733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159733
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as c28fb0a4671ff2715c1922719797615945e5b6a0.
+Merged into master as 265adab27c0fa34e1958cb60965617e734e73e0c.
