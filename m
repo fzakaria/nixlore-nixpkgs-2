@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domoticz: 2021.1 -> 2022.1
-Date: Sun, 13 Feb 2022 05:39:49 +0000
-Message-ID: <159184.r880939055@nixpkgs.nixlore.dev>
-In-Reply-To: <159184@nixpkgs.nixlore.dev>
-References: <159184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzrtp: 5.0.55 -> 5.1.0
+Date: Sun, 13 Feb 2022 05:42:42 +0000
+Message-ID: <159111.r880939183@nixpkgs.nixlore.dev>
+In-Reply-To: <159111@nixpkgs.nixlore.dev>
+References: <159111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159184#pullrequestreview-880939055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159111#pullrequestreview-880939183
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159184 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 159111 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- domoticz
+- bzrtp
+- liblinphone
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
