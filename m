@@ -1,41 +1,69 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitmux: init at 0.7.6
-Date: Sun, 13 Feb 2022 18:11:33 +0000
-Message-ID: <159872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitmux: init at 0.7.6
+Date: Sun, 13 Feb 2022 18:11:34 +0000
+Message-ID: <159872.patch.bc83c2c57a71@nixpkgs.nixlore.dev>
+In-Reply-To: <159872@nixpkgs.nixlore.dev>
+References: <159872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159872/commits/bc83c2c57a71cbd6a44618ac0d939b647665adbe
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This changes adds [gitmux](https://github.com/arl/gitmux), a tool to display git repository info in your tmux status bar.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159872
-base-commit: daf1cd5b36663d09b2b1e5198319d970bc90d894
+ .../version-management/gitmux/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/version-management/gitmux/default.nix
+
+diff --git a/pkgs/applications/version-management/gitmux/default.nix b/pkgs/applications/version-management/gitmux/default.nix
+new file mode 100644
+index 000000000000..c8551e767038
+--- /dev/null
++++ b/pkgs/applications/version-management/gitmux/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++with lib;
++
++buildGoModule rec {
++  pname = "gitmux";
++  version = "0.7.6";
++
++  src = fetchFromGitHub {
++    owner = "arl";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-y4G+uYT+7N/bGUDOPkMgy1amD6oBIgGQyhSAEb1kCQs";
++  };
++
++  vendorSha256 = "sha256-znoONkvLYBgH44MiyR7bZwvf7htNSTCAMfWT52gDO4Q=";
++
++  ldflags = [ "-X main.version=${version}" ];
++
++  proxyVendor = true;
++
++  doCheck = false;
++
++  meta = {
++    description = "Gitmux shows git status in your tmux status bar";
++    homepage = "https://github.com/arl/gitmux";
++    license = licenses.mit;
++    maintainers = with maintainers; [ qbit ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5598d98409d5..5d81a34dba0c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5926,6 +5926,8 @@ with pkgs;
+ 
+   gitea = callPackage ../applications/version-management/gitea { };
+ 
++  gitmux = callPackage ../applications/version-management/gitmux { };
++
+   gokart = callPackage ../development/tools/gokart { };
+ 
+   gl2ps = callPackage ../development/libraries/gl2ps { };
