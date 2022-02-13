@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-23 -> 7.1.0-24
-Date: Sun, 13 Feb 2022 22:41:26 +0000
-Message-ID: <159904.c1038460288@nixpkgs.nixlore.dev>
-In-Reply-To: <159904@nixpkgs.nixlore.dev>
-References: <159904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/CODEOWNERS: add rust docs
+Date: Sun, 13 Feb 2022 22:56:04 +0000
+Message-ID: <159907.merged.1644792964@nixpkgs.nixlore.dev>
+In-Reply-To: <159907@nixpkgs.nixlore.dev>
+References: <159907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159904#issuecomment-1038460288
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159907
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- imagemagick
-- imagemagickBig
-- imagemagick_light
-- perlPackages.ImageMagick
-- python38.pkgs.Wand
-- python39.pkgs.Wand
+Merged into master as 8a5a31ec0b1054d3cafacb13ab05efc0a74961cc.
