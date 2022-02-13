@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] postfix: 3.6.4 -> 3.6.5
-Date: Sun, 13 Feb 2022 17:50:30 +0000
-Message-ID: <159870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.6.4 -> 3.6.5
+Date: Sun, 13 Feb 2022 17:50:31 +0000
+Message-ID: <159687.c1038296085@nixpkgs.nixlore.dev>
+In-Reply-To: <159687@nixpkgs.nixlore.dev>
+References: <159687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159687#issuecomment-1038296085
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #159687.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/159870
-base-commit: 840bd34563866ad5d6ab97689d9420e2e1b14dc0
+Successfully created backport PR #159870 for `release-21.11`.
