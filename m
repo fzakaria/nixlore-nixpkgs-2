@@ -1,26 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support onewire component
-Date: Sun, 13 Feb 2022 21:45:54 +0000
-Message-ID: <159906.c1038445180@nixpkgs.nixlore.dev>
-In-Reply-To: <159906@nixpkgs.nixlore.dev>
-References: <159906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] gitlab: 14.7.1 -> 14.7.2
+Date: Sun, 13 Feb 2022 21:46:01 +0000
+Message-ID: <159908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159906#issuecomment-1038445180
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159908
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #159559.
 
-  1 package failed to build:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.pi1wire
-
-  4 packages built:
-
-- home-assistant-component-tests.onewire
-- python310Packages.pyownet
-- python39Packages.pi1wire
-- python39Packages.pyownet
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159908
+base-commit: 840bd34563866ad5d6ab97689d9420e2e1b14dc0
