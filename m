@@ -1,40 +1,75 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support onewire component
-Date: Sun, 13 Feb 2022 21:40:20 +0000
-Message-ID: <159906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pi1wire: init at 0.2.0
+Date: Sun, 13 Feb 2022 21:40:21 +0000
+Message-ID: <159906.patch.3066715a5afc@nixpkgs.nixlore.dev>
+In-Reply-To: <159906@nixpkgs.nixlore.dev>
+References: <159906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159906/commits/3066715a5afc55b5e39c636cccf71f40e987e7dd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-support 80% of all Home Assistant components :tada:
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159906
-base-commit: 8a64ba7e7e2efac95e24dcd7a2b0e995619b4613
+ .../python-modules/pi1wire/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pi1wire/default.nix
+
+diff --git a/pkgs/development/python-modules/pi1wire/default.nix b/pkgs/development/python-modules/pi1wire/default.nix
+new file mode 100644
+index 000000000000..993c715999b2
+--- /dev/null
++++ b/pkgs/development/python-modules/pi1wire/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pi1wire";
++  version = "0.2.0";
++
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "ushiboy";
++    repo = "pi1wire";
++    rev = "v${version}";
++    hash = "sha256-70w71heHWR5yArl+HuNAlzL2Yq/CL0iMNMiQw5qovls=";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    "test_find_all_sensors" # flaky
++  ];
++
++  pythonImportsCheck = [ "pi1wire" ];
++
++  meta = with lib; {
++    description = "1Wire Sensor Library for Raspberry PI";
++    homepage = "https://github.com/ushiboy/pi1wire";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 09e150fc6717..6b0987543051 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6024,6 +6024,8 @@ in {
+ 
+   phx-class-registry = callPackage ../development/python-modules/phx-class-registry { };
+ 
++  pi1wire = callPackage ../development/python-modules/pi1wire { };
++
+   piccata = callPackage ../development/python-modules/piccata { };
+ 
+   pickleshare = callPackage ../development/python-modules/pickleshare { };
