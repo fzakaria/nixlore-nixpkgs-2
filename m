@@ -1,27 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rustPlatform.bindgenHook: init
-Date: Sun, 13 Feb 2022 21:51:43 +0000
-Message-ID: <159899.rc805420302@nixpkgs.nixlore.dev>
-In-Reply-To: <159899.rc805417494@nixpkgs.nixlore.dev>
-References: <159899@nixpkgs.nixlore.dev> <159899.rc805417494@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 21:51:52 +0000
+Message-ID: <159899.rc805420316@nixpkgs.nixlore.dev>
+In-Reply-To: <159899.rc805416036@nixpkgs.nixlore.dev>
+References: <159899@nixpkgs.nixlore.dev> <159899.rc805416036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899#discussion_r805420302
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899#discussion_r805420316
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -368,6 +368,15 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +## Compiling packages that use the `bindgen` crate {#compiling-with-rust-bindgen}
-> +
-> +`bindgen` is a crate that is used to generate ffi binding to C/C++ libraries. It can be used by upstream build systems either as an executable (available as `rust-bindgen`) or directly as a crate in `build.rs`.
-> +In the latter case, the build will fail while bindgen is looking for libclang.so:
-> +```
-> +thread 'main' panicked at 'Unable to find libclang: ...
-> +```
-> +To allow bindgen to find libclang and all the libraries in `buildInputs`, add `rustBindgenHook` to `nativeBuildInputs`.
+> diff --git a/pkgs/development/tools/rust/bindgen/hook.sh b/pkgs/development/tools/rust/bindgen/hook.sh
+> @@ -0,0 +1,9 @@
+> +# populates LIBCLANG_PATH and BINDGEN_EXTRA_CLANG_ARGS for rust projects that depend on the bindgen crate
 
-TBH I think it would be somewhat confusing for it separate when it is mostly going to be used with `rustPlatform` anyway just to set some env vars and it doesn't depend on `pkgs.bindgen`?
+done
