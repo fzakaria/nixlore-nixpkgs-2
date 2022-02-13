@@ -1,25 +1,29 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] epgstation: 1.7.5 -> 2.6.20
-Date: Sun, 13 Feb 2022 18:40:12 +0000
-Message-ID: <159865.rc805398545@nixpkgs.nixlore.dev>
-In-Reply-To: <159865@nixpkgs.nixlore.dev>
-References: <159865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3sup: init at 0.11.3
+Date: Sun, 13 Feb 2022 18:42:16 +0000
+Message-ID: <159589.rc805398833@nixpkgs.nixlore.dev>
+In-Reply-To: <159589.rc805240677@nixpkgs.nixlore.dev>
+References: <159589@nixpkgs.nixlore.dev> <159589.rc805240677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159865#discussion_r805398545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159589#discussion_r805398833
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.editorconfig b/.editorconfig
-> @@ -61,6 +61,9 @@ trim_trailing_whitespace = unset
->  [nixos/modules/services/networking/ircd-hybrid/*.{conf,in}]
->  trim_trailing_whitespace = unset
->  
-> +[nixos/modules/services/video/epgstation/streaming.json]
-> +insert_final_newline = unset
+> diff --git a/pkgs/applications/networking/cluster/k3sup/default.nix b/pkgs/applications/networking/cluster/k3sup/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/alexellis/k3sup";
+> +    description = "Bootstrap Kubernetes with k3s over SSH";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ welteki ];
+> +    platforms = [
 
-Why can't the file have a final newline? Adding a permanent exclusion here should only be a last resort.
+I'll do it.
 
-Most of the files listed in `.editorconfig` are basically just TODOs that haven't been fixed yet.
+PR: https://github.com/NixOS/nixpkgs/pull/159882
