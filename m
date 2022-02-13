@@ -1,17 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-23 -> 7.1.0-24
-Date: Sun, 13 Feb 2022 21:44:21 +0000
-Message-ID: <159904.r881047576@nixpkgs.nixlore.dev>
-In-Reply-To: <159904@nixpkgs.nixlore.dev>
-References: <159904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support onewire component
+Date: Sun, 13 Feb 2022 21:45:54 +0000
+Message-ID: <159906.c1038445180@nixpkgs.nixlore.dev>
+In-Reply-To: <159906@nixpkgs.nixlore.dev>
+References: <159906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159904#pullrequestreview-881047576
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159906#issuecomment-1038445180
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 159906` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Should be cherry picked from commit https://github.com/NixOS/nixpkgs/commit/5a07a32f30cb7154324ba09dc21fc7ee41ce6afe.
+  1 package failed to build:
+
+- python310Packages.pi1wire
+
+  4 packages built:
+
+- home-assistant-component-tests.onewire
+- python310Packages.pyownet
+- python39Packages.pi1wire
+- python39Packages.pyownet
