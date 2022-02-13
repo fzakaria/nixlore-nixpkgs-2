@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_inkscape:_1.1.1_=E2=86=92_1.1.2?=
-Date: Sun, 13 Feb 2022 09:23:12 +0000
-Message-ID: <158835.merged.1644744192@nixpkgs.nixlore.dev>
-In-Reply-To: <158835@nixpkgs.nixlore.dev>
-References: <158835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 2.1.3 -> 2.2.1
+Date: Sun, 13 Feb 2022 10:03:20 +0000
+Message-ID: <159047.c1037980341@nixpkgs.nixlore.dev>
+In-Reply-To: <159047@nixpkgs.nixlore.dev>
+References: <159047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158835
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159047#issuecomment-1037980341
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8436842aaf7f3b6bbe7fe2d755ab0d6cc75155bf.
+> @devhell I think it's a good idea to update this to 2.2.1 to fix this problem https://github.com/Zettlr/Zettlr/issues/3174
+
+Ah, I didn't see that release until now. I'll update it, thank you!
