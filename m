@@ -1,43 +1,65 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alejandra: unstable-2022-02-10 -> unstable 2022-02-12
-Date: Sun, 13 Feb 2022 01:13:06 +0000
-Message-ID: <159705.patch.2b909b814249@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.kamadorueda.alejandra: init at 1.0.0
+Date: Sun, 13 Feb 2022 01:13:07 +0000
+Message-ID: <159705.patch.2004b62d4471@nixpkgs.nixlore.dev>
 In-Reply-To: <159705@nixpkgs.nixlore.dev>
 References: <159705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159705/commits/2b909b814249edfc3a559f09fbe1a12bd993defb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159705/commits/2004b62d44713fd5b6bcf3d47059f27955232934
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/nix/alejandra/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/misc/vscode-extensions/default.nix | 29 +++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/pkgs/tools/nix/alejandra/default.nix b/pkgs/tools/nix/alejandra/default.nix
-index 92abdce68880..108316c56e0e 100644
---- a/pkgs/tools/nix/alejandra/default.nix
-+++ b/pkgs/tools/nix/alejandra/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 54081b4c7401..3db0f9d95267 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -14,6 +14,7 @@
+ , moreutils
+ , racket-minimal
+ , clojure-lsp
++, alejandra
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "alejandra";
--  version = "unstable-2022-02-10";
-+  version = "unstable-2022-02-12";
+ let
+@@ -1231,6 +1232,34 @@ let
+         };
+       };
  
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "alejandra";
--    rev = "0c095ed50d3bbfd50f9f97832f7ac8092a8c1289";
--    hash = "sha256-eIPyrL8C3qQbEahoryS70cJ4FbXDdPQuWaM2jD2BbI0=";
-+    rev = "bfda2490bcb6f7dab2d15f033f65441af283d48d";
-+    hash = "sha256-D7dCtwwQcrSnC7MjoqB0ogCsCmrthqy+TqbqbJUT6zE=";
-   };
- 
--  cargoSha256 = "sha256-DyE0TV/dHbDFkFvF9h0+qi+p2XD8lDZzsUByfOt/UjA=";
-+  cargoSha256 = "sha256-Gos0ku4wR0jP1FQLYBVMqZN4qW0Tx45qpIL99s6a+t8=";
- 
-   meta = with lib; {
-     description = "The Uncompromising Nix Code Formatter";
++      kamadorueda.alejandra = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "alejandra";
++          publisher = "kamadorueda";
++          version = "1.0.0";
++          sha256 = "sha256-COlEjKhm8tK5XfOjrpVUDQ7x3JaOLiYoZ4MdwTL8ktk=";
++        };
++        nativeBuildInputs = [ jq moreutils ];
++        postInstall = ''
++          cd "$out/$installPrefix"
++
++          jq -e '
++            .contributes.configuration.properties."alejandra.program".default =
++              "${alejandra}/bin/alejandra" |
++            .contributes.configurationDefaults."alejandra.program" =
++              "${alejandra}/bin/alejandra"
++          ' \
++          < package.json \
++          | sponge package.json
++        '';
++        meta = with lib; {
++          description = "The Uncompromising Nix Code Formatter";
++          homepage = "https://github.com/kamadorueda/alejandra";
++          license = licenses.unlicense;
++          maintainers = with maintainers; [ kamadorueda ];
++        };
++      };
++
+       kubukoz.nickel-syntax = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "nickel-syntax";
