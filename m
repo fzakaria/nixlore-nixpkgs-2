@@ -1,39 +1,42 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] helvum: use rustPlatform.bindgenHook
-Date: Sun, 13 Feb 2022 21:03:23 +0000
-Message-ID: <159899.patch.7e29b55e9d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ashpd-demo: use rustPlatform.bindgenHook
+Date: Sun, 13 Feb 2022 21:03:24 +0000
+Message-ID: <159899.patch.a6898bc12057@nixpkgs.nixlore.dev>
 In-Reply-To: <159899@nixpkgs.nixlore.dev>
 References: <159899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899/commits/7e29b55e9d4c09ed7d045bcb2593ed025ad95107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899/commits/a6898bc1205701671eddfc67f80f643165253e7f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/helvum/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/tools/ashpd-demo/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
-index dc8bf5302649..798af97ab32f 100644
---- a/pkgs/applications/audio/helvum/default.nix
-+++ b/pkgs/applications/audio/helvum/default.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/ashpd-demo/default.nix b/pkgs/development/tools/ashpd-demo/default.nix
+index f6842dacec9e..9d873b8461f1 100644
+--- a/pkgs/development/tools/ashpd-demo/default.nix
++++ b/pkgs/development/tools/ashpd-demo/default.nix
+@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
      rustPlatform.cargoSetupHook
-     rustPlatform.rust.cargo
      rustPlatform.rust.rustc
+     wrapGAppsHook4
 +    rustPlatform.bindgenHook
+     desktop-file-utils
+     glib # for glib-compile-schemas
+   ];
+@@ -63,11 +64,6 @@ stdenv.mkDerivation rec {
+     libshumate
    ];
  
-   buildInputs = [
-@@ -49,8 +50,6 @@ stdenv.mkDerivation rec {
-     pipewire
-   ];
- 
--  LIBCLANG_PATH = "${libclang.lib}/lib";
+-  # libspa-sys requires this for bindgen
+-  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+-  # <spa-0.2/spa/utils/defs.h> included by libspa-sys requires <stdbool.h>
+-  BINDGEN_EXTRA_CLANG_ARGS = "-I${llvmPackages.libclang.lib}/lib/clang/${lib.getVersion llvmPackages.clang}/include -I${glibc.dev}/include";
 -
-   meta = with lib; {
-     description = "A GTK patchbay for pipewire";
-     homepage = "https://gitlab.freedesktop.org/pipewire/helvum";
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = pname;
