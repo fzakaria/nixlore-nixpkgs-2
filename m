@@ -1,27 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 2.6 -> 2.7
-Date: Sun, 13 Feb 2022 06:29:53 +0000
-Message-ID: <159240.r880941642@nixpkgs.nixlore.dev>
-In-Reply-To: <159240@nixpkgs.nixlore.dev>
-References: <159240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpic: 2021.01.01 -> 2021.11.01
+Date: Sun, 13 Feb 2022 06:30:53 +0000
+Message-ID: <159140.r880941710@nixpkgs.nixlore.dev>
+In-Reply-To: <159140@nixpkgs.nixlore.dev>
+References: <159140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159240#pullrequestreview-880941642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159140#pullrequestreview-880941710
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-regressions
+LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/159240
+Result of nixpkgs-review pr 159140 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-2 packages failed to build:
-spring springLobby
+- dpic
 
-25 packages built:
-asciidoc-full asciidoc-full-with-plugins clevis disorderfs fop hal-hardware-analyzer igraph rep luksmeta python310Packages.explorerscript python310Packages.igraph python310Packages.kmapper python310Packages.skytemple-dtef python310Packages.skytemple-files python310Packages.skytemple-ssb-debugger python39Packages.explorerscript python39Packages.igraph python39Packages.kmapper python39Packages.scikit-tda python39Packages.skytemple-dtef python39Packages.skytemple-files python39Packages.skytemple-ssb-debugger skytemple tang udiskie
-```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
