@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aws-lambda-builders: 1.10.0 -> 1.11.0
-Date: Sun, 13 Feb 2022 05:18:56 +0000
-Message-ID: <159160.r880938035@nixpkgs.nixlore.dev>
-In-Reply-To: <159160@nixpkgs.nixlore.dev>
-References: <159160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tweepy: 4.4.0 -> 4.5.0
+Date: Sun, 13 Feb 2022 05:19:20 +0000
+Message-ID: <159157.r880938054@nixpkgs.nixlore.dev>
+In-Reply-To: <159157@nixpkgs.nixlore.dev>
+References: <159157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159160#pullrequestreview-880938035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159157#pullrequestreview-880938054
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,12 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159160 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 159157 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
 
-- aws-sam-cli
-- python310Packages.aws-lambda-builders
-- python39Packages.aws-lambda-builders
+- python310Packages.pyalgotrade
+- python310Packages.tweepy
+- python39Packages.pyalgotrade
+- python39Packages.tweepy
+- semiphemeral
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
