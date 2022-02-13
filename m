@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-jira: 8.20.1 -> 8.21.0
-Date: Sun, 13 Feb 2022 06:17:14 +0000
-Message-ID: <159032.r880940893@nixpkgs.nixlore.dev>
-In-Reply-To: <159032@nixpkgs.nixlore.dev>
-References: <159032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rtabmap: init at unstable-2022-02-07
+Date: Sun, 13 Feb 2022 06:17:27 +0000
+Message-ID: <158778.rc805277510@nixpkgs.nixlore.dev>
+In-Reply-To: <158778.rc804625233@nixpkgs.nixlore.dev>
+References: <158778@nixpkgs.nixlore.dev> <158778.rc804625233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159032#pullrequestreview-880940893
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158778#discussion_r805277510
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/rtabmap/default.nix b/pkgs/applications/video/rtabmap/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    owner = "introlab";
+> +    repo = "rtabmap";
+> +    rev = "f584f42ea423c44138aa0668b5c8eb18f2978fe2";
+> +    sha256 = "sha256-xotOcaz5XrmzwEKuVEQZoeq6fEVbACK7PSUW9kULH40=";
+> +  };
+> +
+> +  patches = [
+> +    # Our Qt5 seems to be missing PrintSupport.. I think?
 
-LGTM
-
-Result of nixpkgs-review pr 159032 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- atlassian-jira
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+(Sorry about all the duplicates in case you're seeing them, Firefox went crazy under low-memory conditions)
