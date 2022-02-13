@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rauc: 1.5.1 -> 1.6
-Date: Sun, 13 Feb 2022 02:32:30 +0000
-Message-ID: <159728.patch.5ed3fa48800f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rauc: use SPDX3 license identifier
+Date: Sun, 13 Feb 2022 02:32:31 +0000
+Message-ID: <159728.patch.c3c120dd2ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <159728@nixpkgs.nixlore.dev>
 References: <159728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159728/commits/5ed3fa48800fbe017895793f886efe41415976f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159728/commits/c3c120dd2ef8da51b2a0eaacd7750ba40de136b9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rauc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/rauc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/rauc/default.nix b/pkgs/tools/misc/rauc/default.nix
-index 667ce3cabe41..db6458027061 100644
+index db6458027061..c99f2a460838 100644
 --- a/pkgs/tools/misc/rauc/default.nix
 +++ b/pkgs/tools/misc/rauc/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rauc";
--  version = "1.5.1";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-AIizbD2jaZ5SY0K/hwpHdGE20KEhWC53LWUiVYs9Oiw=";
-+    sha256 = "sha256-HBeH9vzzfY7pG88xyoL+NJ78LMGphCAfyZiOxFSJnnc=";
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Safe and secure software updates for embedded Linux";
+     homepage = "https://rauc.io";
+-    license = licenses.lgpl21;
++    license = licenses.lgpl21Only;
+     maintainers = with maintainers; [ emantor ];
+     platforms = with platforms; linux;
    };
- 
-   passthru = {
