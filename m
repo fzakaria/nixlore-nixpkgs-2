@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 1.8.12 -> 2.1.0
-Date: Sun, 13 Feb 2022 18:28:35 +0000
-Message-ID: <159702.merged.1644776915@nixpkgs.nixlore.dev>
-In-Reply-To: <159702@nixpkgs.nixlore.dev>
-References: <159702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmux: init at 0.7.6
+Date: Sun, 13 Feb 2022 18:29:18 +0000
+Message-ID: <159872.c1038323449@nixpkgs.nixlore.dev>
+In-Reply-To: <159872@nixpkgs.nixlore.dev>
+References: <159872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159702
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159872#issuecomment-1038323449
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c68d3198a6c2256ec0a70a114bd9a5ea491dba2d.
+gitmux was already packaged in #154304 :eyes:
