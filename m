@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lv2: reduce closure
-Date: Sun, 13 Feb 2022 19:52:58 +0000
-Message-ID: <159875.rc805406863@nixpkgs.nixlore.dev>
-In-Reply-To: <159875.patch.2137cc73fac9@nixpkgs.nixlore.dev>
-References: <159875@nixpkgs.nixlore.dev> <159875.patch.2137cc73fac9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] epgstation: 1.7.5 -> 2.6.20
+Date: Sun, 13 Feb 2022 19:53:41 +0000
+Message-ID: <159865.rc805406948@nixpkgs.nixlore.dev>
+In-Reply-To: <159865.rc805398545@nixpkgs.nixlore.dev>
+References: <159865@nixpkgs.nixlore.dev> <159865.rc805398545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159875#discussion_r805406863
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159865#discussion_r805406948
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/lv2/default.nix b/pkgs/development/libraries/audio/lv2/default.nix
-> @@ -1,19 +1,29 @@
-> [...]
-> +, pipewire
-> +}:
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -61,6 +61,9 @@ trim_trailing_whitespace = unset
+>  [nixos/modules/services/networking/ircd-hybrid/*.{conf,in}]
+>  trim_trailing_whitespace = unset
 >  
->  stdenv.mkDerivation rec {
->    pname = "lv2";
->    version = "1.18.2";
->  
-> +  outputs = [ "out" "dev" ];
+> +[nixos/modules/services/video/epgstation/streaming.json]
+> +insert_final_newline = unset
 
-Yeah, looks like mostly tooling. Probably also need `outputBin = "dev";`.
+It's an auto-generated file and should never be edited by hand, so I thought it'd be easier to add exceptions rather than perform ad-hoc adjustments to the generated output each time it trips up EditorConfig.
