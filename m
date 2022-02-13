@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: Don't glob in prefix/suffix
-Date: Sun, 13 Feb 2022 14:03:52 +0000
-Message-ID: <159394.merged.1644761032@nixpkgs.nixlore.dev>
-In-Reply-To: <159394@nixpkgs.nixlore.dev>
-References: <159394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.bitbucket: reintroduce
+Date: Sun, 13 Feb 2022 14:22:34 +0000
+Message-ID: <159374.c1038152552@nixpkgs.nixlore.dev>
+In-Reply-To: <159374@nixpkgs.nixlore.dev>
+References: <159374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159394
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159374#issuecomment-1038152552
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 184432f4b6b943f42cbe531de29d4a140af3a4b5.
+Thanks for putting in the work. I'm happy to defer to @arcnmx's judgement and merge this. As the situation evolves, we can still switch things around. Or even support multiple versions of the provider now that we have access to the full namespace.
