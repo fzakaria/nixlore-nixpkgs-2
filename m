@@ -1,28 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sad: 0.4.17 -> 0.4.20
-Date: Sun, 13 Feb 2022 17:33:42 +0000
-Message-ID: <159740.r881023883@nixpkgs.nixlore.dev>
-In-Reply-To: <159740@nixpkgs.nixlore.dev>
-References: <159740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.canopen: 1.2.1 -> 2.0.0
+Date: Sun, 13 Feb 2022 17:34:04 +0000
+Message-ID: <159775.r881023917@nixpkgs.nixlore.dev>
+In-Reply-To: <159775@nixpkgs.nixlore.dev>
+References: <159775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159740#pullrequestreview-881023883
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159775#pullrequestreview-881023917
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/159740#issuecomment-1038284013)
-- [ ] all depending packages build
-- [x] tested on x86_64
-```bash
-...ew/pr-159740]$ ./results/sad/bin/sad 
-error: The following required arguments were not provided:
-    <PATTERN>
-[...]
-```
-Change looks good to me.
+LGTM
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Result of nixpkgs-review pr 159775 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.canopen
+- python39Packages.canopen
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
