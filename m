@@ -1,15 +1,27 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma: 5.23.5 -> 5.24.0
-Date: Sun, 13 Feb 2022 14:09:09 +0000
-Message-ID: <159849.closed.1644761349@nixpkgs.nixlore.dev>
-In-Reply-To: <159849@nixpkgs.nixlore.dev>
-References: <159849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3sup: init at 0.11.3
+Date: Sun, 13 Feb 2022 14:10:49 +0000
+Message-ID: <159589.rc805340862@nixpkgs.nixlore.dev>
+In-Reply-To: <159589.rc805240677@nixpkgs.nixlore.dev>
+References: <159589@nixpkgs.nixlore.dev> <159589.rc805240677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159849
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159589#discussion_r805340862
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/cluster/k3sup/default.nix b/pkgs/applications/networking/cluster/k3sup/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/alexellis/k3sup";
+> +    description = "Bootstrap Kubernetes with k3s over SSH";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ welteki ];
+> +    platforms = [
+
+Removed them as requested. Not entirely clear to me, should I open another PR to remove them from `arkade` and `faas-cli` or will you do that?
