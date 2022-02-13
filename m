@@ -1,41 +1,90 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.cypherpunkpay: init at 1.0.15
-Date: Sun, 13 Feb 2022 19:01:23 +0000
-Message-ID: <159879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.monero: init at 1.0.1
+Date: Sun, 13 Feb 2022 19:01:24 +0000
+Message-ID: <159879.patch.55b00e72d433@nixpkgs.nixlore.dev>
+In-Reply-To: <159879@nixpkgs.nixlore.dev>
+References: <159879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159879/commits/55b00e72d4331f1920c2b1727ea25df738359ab0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- new package - https://cypherpunkpay.org
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159879
-base-commit: 1a523e4778ab24df74be58bd2f2e7d0853ac0735
+ .../python-modules/monero/default.nix         | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/monero/default.nix
+
+diff --git a/pkgs/development/python-modules/monero/default.nix b/pkgs/development/python-modules/monero/default.nix
+new file mode 100644
+index 000000000000..907e54417d6d
+--- /dev/null
++++ b/pkgs/development/python-modules/monero/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pycryptodomex
++, pysocks
++, pynacl
++, requests
++, six
++, varint
++, pytestCheckHook
++, pytest-cov
++, responses
++}:
++
++buildPythonPackage rec {
++  pname = "monero";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "monero-ecosystem";
++    repo = "monero-python";
++    rev = "v${version}";
++    sha256 = "sha256-ZjAShIeGVVIKlwgSNPVSN7eaqhKu3wEpDP9wgBMOyZU=";
++  };
++
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace 'pynacl~=1.4' 'pynacl>=1.4' \
++      --replace 'ipaddress' ""
++  '';
++
++  pythonImportsCheck = [ "monero" ];
++
++  propagatedBuildInputs = [
++    pycryptodomex
++    pynacl
++    pysocks
++    requests
++    six
++    varint
++  ];
++
++  checkInputs = [ pytestCheckHook pytest-cov responses ];
++
++  meta = with lib; {
++    description = "Comprehensive Python module for handling Monero";
++    homepage = "https://github.com/monero-ecosystem/monero-python";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ prusnak ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4037d1b86f60..d00c9439daa7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5241,6 +5241,8 @@ in {
+ 
+   mohawk = callPackage ../development/python-modules/mohawk { };
+ 
++  monero = callPackage ../development/python-modules/monero { };
++
+   mongomock = callPackage ../development/python-modules/mongomock { };
+ 
+   mongodict = callPackage ../development/python-modules/mongodict { };
