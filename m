@@ -1,144 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ormar: 0.10.23 -> 0.10.24
-Date: Sun, 13 Feb 2022 13:16:45 +0000
-Message-ID: <159841.patch.66da079bd12e@nixpkgs.nixlore.dev>
-In-Reply-To: <159841@nixpkgs.nixlore.dev>
-References: <159841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postman: 9.7.1 -> 9.13.0
+Date: Sun, 13 Feb 2022 13:17:19 +0000
+Message-ID: <159842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159841/commits/66da079bd12eb48fe45ed9c111243cbc17b12e0f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159842
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ormar/default.nix          | 72 +++++++++++--------
- 1 file changed, 42 insertions(+), 30 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ormar/default.nix b/pkgs/development/python-modules/ormar/default.nix
-index fee9af147154..d5b9b7cf88e8 100644
---- a/pkgs/development/python-modules/ormar/default.nix
-+++ b/pkgs/development/python-modules/ormar/default.nix
-@@ -1,37 +1,39 @@
- { lib
--, buildPythonPackage
--, pythonOlder
--, fetchFromGitHub
--, poetry-core
--, databases
--, pydantic
--, sqlalchemy
--, asyncpg
--, psycopg2
- , aiomysql
-+, aiopg
- , aiosqlite
-+, asyncpg
-+, buildPythonPackage
- , cryptography
--, orjson
--, typing-extensions
-+, databases
-+, fastapi
-+, fetchFromGitHub
- , importlib-metadata
--, aiopg
- , mysqlclient
-+, orjson
-+, poetry-core
-+, psycopg2
-+, pydantic
- , pymysql
--, pytestCheckHook
- , pytest-asyncio
--, fastapi
-+, pytestCheckHook
-+, pythonOlder
-+, sqlalchemy
-+, typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "ormar";
--  version = "0.10.23";
-+  version = "0.10.24";
-   format = "pyproject";
-+
-   disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "collerek";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ILJvJyd56lqlKq7+mUz26LvusYb5AOOfoA7OgNq2fT0=";
-+    hash = "sha256-zKugeGDcYDI4VKspJPWeZCBubTqMxxfOVQCuF4pC49E=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,16 +41,15 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    databases
--    pydantic
--    sqlalchemy
--    asyncpg
--    psycopg2
-     aiomysql
-     aiosqlite
-+    asyncpg
-     cryptography
--
-+    databases
-     orjson
-+    psycopg2
-+    pydantic
-+    sqlalchemy
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     typing-extensions
-     importlib-metadata
-@@ -56,24 +57,35 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     aiomysql
--    aiosqlite
-     aiopg
-+    aiosqlite
-     asyncpg
--
--    psycopg2
-+    fastapi
-     mysqlclient
-+    psycopg2
-     pymysql
--
--    pytestCheckHook
-     pytest-asyncio
--    fastapi
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'SQLAlchemy = ">=1.3.18,<=1.4.29"' 'SQLAlchemy = ">=1.3.18"' \
-+      --replace 'databases = ">=0.3.2,!=0.5.0,!=0.5.1,!=0.5.2,!=0.5.3,<0.5.5"' 'databases = ">=0.5.5"'
-+  '';
-+
-+  disabledTests = [
-+    # TypeError: Object of type bytes is not JSON serializable
-+    "test_bulk_operations_with_json"
-   ];
- 
--  pythonImportsCheck = [ "ormar" ];
-+  pythonImportsCheck = [
-+    "ormar"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/collerek/ormar";
--    description = "A simple async ORM with fastapi in mind and pydantic validation.";
-+    description = "Async ORM with fastapi in mind and pydantic validation";
-     license = licenses.mit;
-     maintainers = with maintainers; [ andreasfelix ];
-   };
+https://github.com/NixOS/nixpkgs/pull/159776 had a build problem.
+
+###### Things done
+
+Added `libxshmfence` and carried the changes from `ryantm` bot.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159842
+base-commit: 71f8f348c4f99ec038c178d0ededd8e775bec4bb
