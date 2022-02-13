@@ -1,16 +1,24 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] chrome-remote-desktop: init at unstable-2022-02-03
-Date: Sun, 13 Feb 2022 19:59:12 +0000
-Message-ID: <157962.c1038390002@nixpkgs.nixlore.dev>
-In-Reply-To: <157962@nixpkgs.nixlore.dev>
-References: <157962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black: 21.12b0 -> 22.1.0
+Date: Sun, 13 Feb 2022 20:43:35 +0000
+Message-ID: <157800.rc805412603@nixpkgs.nixlore.dev>
+In-Reply-To: <157800.patch.29f5475244ef@nixpkgs.nixlore.dev>
+References: <157800@nixpkgs.nixlore.dev> <157800.patch.29f5475244ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157962#issuecomment-1038390002
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157800#discussion_r805412603
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok, I read this message, but I misunderstood it because it was labeled as "WARNING" and not as or "ERROR" (or similar).
-I thought it was a non-fatal notice to the user, and that it was something else which stopped execution.
+> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+> @@ -71,7 +74,7 @@ buildPythonPackage rec {
+>      typed-ast # required for tests and python2 extra
+>      uvloop
+>    ] ++ lib.optional (pythonOlder "3.7") dataclasses
+
+```suggestion
+  ]
+```
+We don't have Python 3.6 anymore.
