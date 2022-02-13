@@ -1,65 +1,50 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "SaintRyoh" <SaintRyoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.kamadorueda.alejandra: init at 1.0.0
-Date: Sun, 13 Feb 2022 01:13:07 +0000
-Message-ID: <159705.patch.2004b62d4471@nixpkgs.nixlore.dev>
-In-Reply-To: <159705@nixpkgs.nixlore.dev>
-References: <159705@nixpkgs.nixlore.dev>
+Subject: AzureDataStudio Crashes when saving or opening files
+Date: Sun, 13 Feb 2022 01:18:09 +0000
+Message-ID: <159706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159705/commits/2004b62d44713fd5b6bcf3d47059f27955232934
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159706
+X-GitHub-Login: SaintRyoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 29 +++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+### Describe the bug
+I'm using azuredatastudio 1.33.1. The Application will terminate whenever I try to open a file.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 54081b4c7401..3db0f9d95267 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -14,6 +14,7 @@
- , moreutils
- , racket-minimal
- , clojure-lsp
-+, alejandra
- }:
- 
- let
-@@ -1231,6 +1232,34 @@ let
-         };
-       };
- 
-+      kamadorueda.alejandra = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "alejandra";
-+          publisher = "kamadorueda";
-+          version = "1.0.0";
-+          sha256 = "sha256-COlEjKhm8tK5XfOjrpVUDQ7x3JaOLiYoZ4MdwTL8ktk=";
-+        };
-+        nativeBuildInputs = [ jq moreutils ];
-+        postInstall = ''
-+          cd "$out/$installPrefix"
-+
-+          jq -e '
-+            .contributes.configuration.properties."alejandra.program".default =
-+              "${alejandra}/bin/alejandra" |
-+            .contributes.configurationDefaults."alejandra.program" =
-+              "${alejandra}/bin/alejandra"
-+          ' \
-+          < package.json \
-+          | sponge package.json
-+        '';
-+        meta = with lib; {
-+          description = "The Uncompromising Nix Code Formatter";
-+          homepage = "https://github.com/kamadorueda/alejandra";
-+          license = licenses.unlicense;
-+          maintainers = with maintainers; [ kamadorueda ];
-+        };
-+      };
-+
-       kubukoz.nickel-syntax = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "nickel-syntax";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. be using nixos, and a window manager. (not a desktop environment)
+2. install azuredatastudio with "nix-env -iA azuredatastudio"
+3. Attempt to save or upload a document.
+
+### Expected behavior
+A dialog will pop up asking where to save/open the file.
+
+### Actual behavior
+Program terminates
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Notify maintainers
+
+@avdv
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.2, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.335526.6c4b9f1a2fd, nixos-unstable-22.05pre349657.5bb20f9dc70"`
+ - channels(matt): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159706
