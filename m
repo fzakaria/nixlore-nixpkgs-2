@@ -1,15 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.7.1 -> 14.7.2
-Date: Sun, 13 Feb 2022 21:46:03 +0000
-Message-ID: <159559.c1038445219@nixpkgs.nixlore.dev>
-In-Reply-To: <159559@nixpkgs.nixlore.dev>
-References: <159559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support onewire component
+Date: Sun, 13 Feb 2022 21:46:26 +0000
+Message-ID: <159906.rc805419680@nixpkgs.nixlore.dev>
+In-Reply-To: <159906.patch.3066715a5afc@nixpkgs.nixlore.dev>
+References: <159906@nixpkgs.nixlore.dev> <159906.patch.3066715a5afc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159559#issuecomment-1038445219
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159906#discussion_r805419680
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #159908 for `release-21.11`.
+> diff --git a/pkgs/development/python-modules/pi1wire/default.nix b/pkgs/development/python-modules/pi1wire/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "pi1wire" ];
+> +
+> +  meta = with lib; {
+> +    description = "1Wire Sensor Library for Raspberry PI";
+> +    homepage = "https://github.com/ushiboy/pi1wire";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ dotlambda ];
+
+```suggestion
+    maintainers = with maintainers; [ dotlambda ];
+    broken = pythonAtLeast "3.10";
+```
