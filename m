@@ -1,19 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rustPlatform.bindgenHook: init
-Date: Sun, 13 Feb 2022 21:51:52 +0000
-Message-ID: <159899.rc805420316@nixpkgs.nixlore.dev>
-In-Reply-To: <159899.rc805416036@nixpkgs.nixlore.dev>
-References: <159899@nixpkgs.nixlore.dev> <159899.rc805416036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.30.0 -> 5.31.1
+Date: Sun, 13 Feb 2022 21:52:03 +0000
+Message-ID: <159905.merged.1644789123@nixpkgs.nixlore.dev>
+In-Reply-To: <159905@nixpkgs.nixlore.dev>
+References: <159905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899#discussion_r805420316
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159905
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/bindgen/hook.sh b/pkgs/development/tools/rust/bindgen/hook.sh
-> @@ -0,0 +1,9 @@
-> +# populates LIBCLANG_PATH and BINDGEN_EXTRA_CLANG_ARGS for rust projects that depend on the bindgen crate
-
-done
+Merged into master as 81d622ae4ea0ee00d7aaef4c4bfa3ce378a31278.
