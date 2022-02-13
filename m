@@ -1,39 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zram: discard pages when freed
-Date: Sun, 13 Feb 2022 16:52:11 +0000
-Message-ID: <159863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zram: discard pages when freed
+Date: Sun, 13 Feb 2022 16:52:12 +0000
+Message-ID: <159863.patch.4a4b82bec032@nixpkgs.nixlore.dev>
+In-Reply-To: <159863@nixpkgs.nixlore.dev>
+References: <159863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159863/commits/4a4b82bec0329ee9c5e4310172a13cc50b8e8e6b
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159863
-base-commit: da210873dbb76e13c088c621f41253a32efee4f6
+ nixos/modules/config/zram.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
+index 1f513b7e4dae..24358eaa49a1 100644
+--- a/nixos/modules/config/zram.nix
++++ b/nixos/modules/config/zram.nix
+@@ -195,6 +195,7 @@ in
+           {
+             device = "/dev/${dev}";
+             priority = cfg.priority;
++            discardPolicy = "both"; # Wouldn't free backing pages after unswap otherwise
+           };
+       in map useZramSwap devices;
+ 
