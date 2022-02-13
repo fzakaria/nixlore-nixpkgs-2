@@ -1,19 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lv2: reduce closure
-Date: Sun, 13 Feb 2022 21:04:47 +0000
-Message-ID: <159875.c1038428125@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 21:06:34 +0000
+Message-ID: <159875.c1038429208@nixpkgs.nixlore.dev>
 In-Reply-To: <159875@nixpkgs.nixlore.dev>
 References: <159875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159875#issuecomment-1038428125
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159875#issuecomment-1038429208
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the code, I would expect it to work if we pass the correct `includedir` flag to waf:
-> 
-> https://github.com/lv2/lv2/blob/6cefc7df1a6158c79d23029df183c09b10b88cad/wscript#L347-L355
+Yeah, the relativization is ugly but seems to work:
 
-We should probably fix this as the `wafHook` level, but that would be a staging commit
+```patch
+--- a/pkgs/development/libraries/audio/lv2/default.nix
++++ b/pkgs/development/libraries/audio/lv2/default.nix
+@@ -18,7 +18,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config wafHook ];
+   buildInputs = [ libsndfile python3 ];
+ 
+-  wafConfigureFlags = lib.optionals stdenv.isDarwin [ "--lv2dir=${placeholder "out"}/lib/lv2" ];
++  wafConfigureFlags = [
++    "--includedir=${placeholder "dev"}/include"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "--lv2dir=${placeholder "out"}/lib/lv2"
++  ];
+ 
+   passthru.tests = {
+     inherit pipewire;
+```
