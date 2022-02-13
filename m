@@ -1,19 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rustPlatform.bindgenHook: init
-Date: Sun, 13 Feb 2022 21:18:23 +0000
-Message-ID: <159899.rc805416628@nixpkgs.nixlore.dev>
-In-Reply-To: <159899.rc805416036@nixpkgs.nixlore.dev>
-References: <159899@nixpkgs.nixlore.dev> <159899.rc805416036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_xournalpp:_1.1.0_=E2=86=92_1.1.1?=
+Date: Sun, 13 Feb 2022 21:19:27 +0000
+Message-ID: <159902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899#discussion_r805416628
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159902
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/bindgen/hook.sh b/pkgs/development/tools/rust/bindgen/hook.sh
-> @@ -0,0 +1,9 @@
-> +# populates LIBCLANG_PATH and BINDGEN_EXTRA_CLANG_ARGS for rust projects that depend on the bindgen crate
+###### Motivation for this change
+[Changelog](https://github.com/xournalpp/xournalpp/blob/v1.1.1/CHANGELOG.md)
 
-the logic shares a lot with the sibling wrapper.sh, so it makes sense to me to leave them together. But if you prefer it this way, I can change.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159902
+base-commit: 22d850e66d226a28a5cf7a1ed54db5252b48fd3c
