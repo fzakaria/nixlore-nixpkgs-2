@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal: 1.12.0 -> 1.14.5
-Date: Sun, 13 Feb 2022 09:56:29 +0000
-Message-ID: <159799.patch.4892a1fea933@nixpkgs.nixlore.dev>
-In-Reply-To: <159799@nixpkgs.nixlore.dev>
-References: <159799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 2.5.4 -> 2.6.0
+Date: Sun, 13 Feb 2022 09:58:47 +0000
+Message-ID: <159598.c1037977525@nixpkgs.nixlore.dev>
+In-Reply-To: <159598@nixpkgs.nixlore.dev>
+References: <159598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159799/commits/4892a1fea933a2bce33f28b42a554aa6de45e46d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159598#issuecomment-1037977525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/temporal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 159598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/temporal/default.nix b/pkgs/applications/networking/cluster/temporal/default.nix
-index a03f69a9fc0a..b002e60964f8 100644
---- a/pkgs/applications/networking/cluster/temporal/default.nix
-+++ b/pkgs/applications/networking/cluster/temporal/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "temporal";
--  version = "1.12.0";
-+  version = "1.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "temporal";
-     rev = "v${version}";
--    sha256 = "1gdks7pzaqrsdihh2m3v597x0dw2qww95jlznj0h112jgicanimj";
-+    sha256 = "sha256-unRJkJzi1l7GGkLMb3clIaumcb1Jsi1mUox9kevqIjg=";
-   };
- 
--  vendorSha256 = "sha256-dGmd6tCUKoK4uwhB5kXGOpXemtLn0VssabDE4iQWEAw=";
-+  vendorSha256 = "sha256-k9F1cY1FCNLPGoCd/i4dg7CfPsuiq6Y9nni8v69Lra8=";
- 
-   # Errors:
-   #  > === RUN   TestNamespaceHandlerGlobalNamespaceDisabledSuite
+  1 package built:
+
+- nuclei
