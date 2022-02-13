@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.2.0 -> 1.2.1
-Date: Sun, 13 Feb 2022 04:24:49 +0000
-Message-ID: <159412.r880935465@nixpkgs.nixlore.dev>
-In-Reply-To: <159412@nixpkgs.nixlore.dev>
-References: <159412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.92.1 -> 0.92.2
+Date: Sun, 13 Feb 2022 04:25:15 +0000
+Message-ID: <159499.r880935490@nixpkgs.nixlore.dev>
+In-Reply-To: <159499@nixpkgs.nixlore.dev>
+References: <159499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159412#pullrequestreview-880935465
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159499#pullrequestreview-880935490
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Result of nixpkgs-review pr 159412 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- btop
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
