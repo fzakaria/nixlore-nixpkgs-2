@@ -1,36 +1,28 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faas-cli: remove unnecessary platforms
-Date: Sun, 13 Feb 2022 19:17:54 +0000
-Message-ID: <159882.patch.5a9cccffeafe@nixpkgs.nixlore.dev>
-In-Reply-To: <159882@nixpkgs.nixlore.dev>
-References: <159882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dino: 0.2.2 -> 0.3.0
+Date: Sun, 13 Feb 2022 19:23:11 +0000
+Message-ID: <159859.rc805403586@nixpkgs.nixlore.dev>
+In-Reply-To: <159859.patch.64c2db945d29@nixpkgs.nixlore.dev>
+References: <159859@nixpkgs.nixlore.dev> <159859.patch.64c2db945d29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159882/commits/5a9cccffeafe27506c4b2a8f535ddda59ff8171e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159859#discussion_r805403586
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/faas-cli/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -13,17 +13,18 @@
+>  , pcre
+>  , qrencode
+>  , icu
+> +, gspell, srtp, libnice, gnutls, gst_all_1
 
-diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
-index 236404e94722..c4b0b6569533 100644
---- a/pkgs/development/tools/faas-cli/default.nix
-+++ b/pkgs/development/tools/faas-cli/default.nix
-@@ -38,13 +38,5 @@ buildGoModule rec {
-     description = "Official CLI for OpenFaaS ";
-     license = licenses.mit;
-     maintainers = with maintainers; [ welteki ];
--    platforms = [
--      "x86_64-linux"
--      "x86_64-darwin"
--      "aarch64-linux"
--      "aarch64-darwin"
--      "armv7l-linux"
--      "armv6l-linux"
--    ];
-   };
- }
+This may not be right, but as I was working on upgrade myself,   and noticed that other derivations refer to gstreamer, et. al. directly, e.g. in `top-level-packages.nix`:
+
+```
+    monado = callPackage ../applications/graphics/monado {
+    ▏ inherit (gst_all_1) gstreamer gst-plugins-base;
+    };
+```
