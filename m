@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Sun, 13 Feb 2022 10:21:37 +0000
-Message-ID: <133431.c1037991703@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 13:50:11 +0000
+Message-ID: <133431.rc805338099@nixpkgs.nixlore.dev>
+In-Reply-To: <133431.patch.e110983ed3c6@nixpkgs.nixlore.dev>
+References: <133431@nixpkgs.nixlore.dev> <133431.patch.e110983ed3c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-1037991703
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#discussion_r805338099
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainer pings, just to be sure:
-- @abbradar: `zeroc-ice-36` removed
-- @Hodapp87, @kovirobi: `libfive` marked as broken
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -119,6 +119,16 @@ callPackage ./common.nix { inherit stdenv; } {
+> [...]
+>        rm -rf $out/var $bin/bin/sln
+> +
+> +      # Backwards-compatibility to fix e.g.
+> +      # "configure: error: Pthreads are required to build libgomp" during `gcc`-build
+> +      # because it's not actually needed anymore to link against `pthreads` since
+> +      # it's now part of `libc.so.6` itself, but the gcc build breaks if
+> +      # this doesn't work.
+> +      ln -sf $out/lib/libpthread.so.0 $out/lib/libpthread.so
+
+Upstream recommends installing empty `.a` files like `libpthread.a` for future bianries to avoid dynamic linking against these libraries.
