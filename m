@@ -1,23 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20220127 -> pre20220207
-Date: Sun, 13 Feb 2022 17:01:06 +0000
-Message-ID: <158455.c1038262923@nixpkgs.nixlore.dev>
-In-Reply-To: <158455@nixpkgs.nixlore.dev>
-References: <158455@nixpkgs.nixlore.dev>
+Subject: Re: v8 fails to build on darwin
+Date: Sun, 13 Feb 2022 23:38:51 +0000
+Message-ID: <158076.c1038477532@nixpkgs.nixlore.dev>
+In-Reply-To: <158076@nixpkgs.nixlore.dev>
+References: <158076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158455#issuecomment-1038262923
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158076#issuecomment-1038477532
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- hydra-unstable
-
-  1 package built:
-
-- nixVersions.unstable
+With `NIX_DEBUG` something adjacent seems to break so I don't even get to the LINK stage:
+```
+../../../../../../nix/store/8d4x83q2l01szzcb4azp2lns0yna0yw8-llvmCcAndBintools/bin/clang++: /nix/store/z6rd8wq02azalrlm2m5k08iy53klg624-bash-5.1-p12/bin/bash: bad interpreter: No such file or directory
+```
+but:
+```
+$ ls -la /nix/store/z6rd8wq02azalrlm2m5k08iy53klg624-bash-5.1-p12/bin/bash
+-r-xr-xr-x  1 root  nixbld  839536  1 Jan  1970 /nix/store/z6rd8wq02azalrlm2m5k08iy53klg624-bash-5.1-p12/bin/bash
+```
+trying other things...
