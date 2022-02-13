@@ -1,43 +1,64 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prisma 3.8.0 -> 3.9.2
-Date: Sun, 13 Feb 2022 19:29:42 +0000
-Message-ID: <159883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prisma 3.8.0 -> 3.9.2
+Date: Sun, 13 Feb 2022 19:29:43 +0000
+Message-ID: <159883.patch.3b387cbce010@nixpkgs.nixlore.dev>
+In-Reply-To: <159883@nixpkgs.nixlore.dev>
+References: <159883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159883/commits/3b387cbce0103b617c058984a3d8e83a6ced08aa
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog: https://github.com/prisma/prisma/releases
-
-The engines need to stay in 3.9.0, patches are only to the javascript code.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159883
-base-commit: e3454119194995a29ec9aab071c5f472f1913d23
+ pkgs/development/node-packages/default.nix                 | 4 ++--
+ pkgs/development/tools/database/prisma-engines/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 9572ddef5d35..c7830f05743d 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -332,11 +332,11 @@ let
+     prisma = super.prisma.override rec {
+       nativeBuildInputs = [ pkgs.makeWrapper ];
+ 
+-      inherit (pkgs.prisma-engines) version;
++      version = "3.9.2";
+ 
+       src = fetchurl {
+         url = "https://registry.npmjs.org/prisma/-/prisma-${version}.tgz";
+-        sha512 = "sha512-xLmVyO/L6C4ZdHzHqiJVq3ZfDWSym29x75JcwJx746ps61UcNEg4ozSwN9ud7UjXLntdXe1xDLNOUO1lc7LN5g==";
++        sha512 = "sha512-i9eK6cexV74OgeWaH3+e6S07kvC9jEZTl6BqtBH398nlCU0tck7mE9dicY6YQd+euvMjjCtY89q4NgmaPnUsSg==";
+       };
+       postInstall = with pkgs; ''
+         wrapProgram "$out/bin/prisma" \
+diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+index eee49d1c6fcc..7efef5d3fa33 100644
+--- a/pkgs/development/tools/database/prisma-engines/default.nix
++++ b/pkgs/development/tools/database/prisma-engines/default.nix
+@@ -10,19 +10,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "prisma-engines";
+-  version = "3.8.0";
++  version = "3.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma-engines";
+     rev = version;
+-    sha256 = "sha256-pP5gNWRucr2rJqBPBt4Y/akf7tABFWhmr3EWC3/kj+g=";
++    sha256 = "sha256-mA4WmMTAg5YHdMKhxj6cZL+44QuRB8QDI5jkkpYiUP8=";
+   };
+ 
+   # Use system openssl.
+   OPENSSL_NO_VENDOR = 1;
+ 
+-  cargoSha256 = "sha256-F105SOFWEhFVGMmPOEdBZwhNHCYkRh1HI7fESzL2uQw=";
++  cargoSha256 = "sha256-eEnlVPZYnHgOgG1MMfl6ss6g6AYBYQEGChublY1an7k=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
