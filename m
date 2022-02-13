@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocm-device-libs: 4.5.2 -> 5.0.0
-Date: Sun, 13 Feb 2022 21:48:46 +0000
-Message-ID: <159909.patch.0098ccb8f825@nixpkgs.nixlore.dev>
-In-Reply-To: <159909@nixpkgs.nixlore.dev>
-References: <159909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support onewire component
+Date: Sun, 13 Feb 2022 21:51:02 +0000
+Message-ID: <159906.c1038446630@nixpkgs.nixlore.dev>
+In-Reply-To: <159906@nixpkgs.nixlore.dev>
+References: <159906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159909/commits/0098ccb8f8251cc8b277eddfbd9c270b3adde52c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159906#issuecomment-1038446630
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocm-device-libs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+=================================== FAILURES ===================================
+____________________________ test_find_all_sensors _____________________________
 
-diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
-index 13a326581117..d8e4715f7410 100644
---- a/pkgs/development/libraries/rocm-device-libs/default.nix
-+++ b/pkgs/development/libraries/rocm-device-libs/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rocm-device-libs";
--  version = "4.5.2";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "RadeonOpenCompute";
-     repo = "ROCm-Device-Libs";
-     rev = "rocm-${version}";
--    hash = "sha256-UeunsDRLhmsDOzesiEgYIzYotwecehB6VswshzdRwjw=";
-+    hash = "sha256-CEpI0vX5kUbSmpe/ZTCFnfDuy6i9D+UsCZiX4/U0X8g=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+temp_dir_path = '/build/570e3b80-832c-411a-bca9-3292a0bb366e'
+
+    def test_find_all_sensors(temp_dir_path):
+        os.mkdir(os.path.join(temp_dir_path, '28-000000654321'))
+        os.mkdir(os.path.join(temp_dir_path, '28-000000987654'))
+
+        p = Pi1Wire(base_path=temp_dir_path)
+        r = p.find_all_sensors()
+        assert len(r) == 2
+>       assert r[0].mac_address == '28000000654321'
+E       AssertionError: assert '28000000987654' == '28000000654321'
+E         - 28000000654321
+E         ?            ---
+E         + 28000000987654
+E         ?         +++
+
+tests/test_finder.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_finder.py::test_find_all_sensors - AssertionError: assert '...
+========================= 1 failed, 6 passed in 0.11s ==========================
+builder for '/nix/store/shppw8nkwp2d8g7lakfljbxlr8scs31x-python3.10-pi1wire-0.2.0.drv' failed with exit code 1
+````
