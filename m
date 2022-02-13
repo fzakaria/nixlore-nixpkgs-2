@@ -1,42 +1,45 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ashpd-demo: use rustPlatform.bindgenHook
-Date: Sun, 13 Feb 2022 21:03:24 +0000
-Message-ID: <159899.patch.a6898bc12057@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] matrix-conduit: use rustPlatform.bindgenHook
+Date: Sun, 13 Feb 2022 21:03:25 +0000
+Message-ID: <159899.patch.f3027942a4fb@nixpkgs.nixlore.dev>
 In-Reply-To: <159899@nixpkgs.nixlore.dev>
 References: <159899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899/commits/a6898bc1205701671eddfc67f80f643165253e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899/commits/f3027942a4fbc43df98f73aa3616cfa061502af8
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ashpd-demo/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/servers/matrix-conduit/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/ashpd-demo/default.nix b/pkgs/development/tools/ashpd-demo/default.nix
-index f6842dacec9e..9d873b8461f1 100644
---- a/pkgs/development/tools/ashpd-demo/default.nix
-+++ b/pkgs/development/tools/ashpd-demo/default.nix
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-     rustPlatform.cargoSetupHook
-     rustPlatform.rust.rustc
-     wrapGAppsHook4
+diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
+index cde926de2696..c2cb3123b747 100644
+--- a/pkgs/servers/matrix-conduit/default.nix
++++ b/pkgs/servers/matrix-conduit/default.nix
+@@ -14,21 +14,14 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-fpjzc2HiWP6nV8YZOwxsIOhy4ht/tQqcvCkcLMIFUaQ=";
+ 
+   nativeBuildInputs = with pkgs; [
+-    clang
+-    llvmPackages.libclang
 +    rustPlatform.bindgenHook
-     desktop-file-utils
-     glib # for glib-compile-schemas
-   ];
-@@ -63,11 +64,6 @@ stdenv.mkDerivation rec {
-     libshumate
    ];
  
--  # libspa-sys requires this for bindgen
--  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
--  # <spa-0.2/spa/utils/defs.h> included by libspa-sys requires <stdbool.h>
--  BINDGEN_EXTRA_CLANG_ARGS = "-I${llvmPackages.libclang.lib}/lib/clang/${lib.getVersion llvmPackages.clang}/include -I${glibc.dev}/include";
+   buildInputs = with pkgs; [
+     pkg-config
+-    clangStdenv
+-    llvmPackages.libclang.lib
+     rocksdb
+   ];
+ 
+-  preBuild = with pkgs; ''
+-    export LIBCLANG_PATH="${llvmPackages.libclang.lib}/lib";
+-  '';
 -
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = pname;
+   cargoBuildFlags = "--bin conduit";
+ 
+   meta = with lib; {
