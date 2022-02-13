@@ -1,41 +1,69 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkmm4: 4.4.0 -> 4.6.0
-Date: Sun, 13 Feb 2022 06:52:39 +0000
-Message-ID: <158902.c1037863087@nixpkgs.nixlore.dev>
-In-Reply-To: <158902@nixpkgs.nixlore.dev>
-References: <158902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rtabmap: init at unstable-2022-02-07
+Date: Sun, 13 Feb 2022 08:00:03 +0000
+Message-ID: <158778.c1037904916@nixpkgs.nixlore.dev>
+In-Reply-To: <158778@nixpkgs.nixlore.dev>
+References: <158778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158902#issuecomment-1037863087
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158778#issuecomment-1037904916
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/gtkmm/4.6/gtkmm-4.6.0.news) look okay:
+Result of `nixpkgs-review pr 158778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> ## 4.6.0 (stable):
->
-> - Gdk:
->   * Deprecate Gdk::Cairo::draw_from_gl().
->   * Display: Add create_gl_context().
->   * Texture: Add create_from_filename(), create_from_bytes(), save_to_png_bytes(), save_to_tiff(), save_to_tiff_bytes().
->   * GLContext: Deprecate set_use_es() and unset_use_es(). Add set/get/property_allowed_apis() and get/property_api(). (Kjell Ahlstedt)
->
-> - Gtk:
->   * DropDown: Add set/get/property_show_arrow().
->   * FlowBox: Add prepend(), append().
->   * Label: Add set/get/property_natural_wrap_mode().
->   * MenuButton: Add set/unset/get/property_child().
->   * Settings: Add property_gtk_hint_font_metrics().
->   * TextChildAnchor: Add create(replacement_character).
->   * TextTag: Add properties line_height(), text_transform(), word(), sentence(), line_height_set(), text_transform_set(), word_set(), sentence_set().
->   * TreeExpander: Add set/get/property_indent_for_icon().
->   * Window: Add property_titlebar(). (Kjell Ahlstedt)
->
-> - Documentation:
->   * Gtk::Object: Change deprecated `pack_start` to `append`. (LI Daobing) Merge request !65 <https://gitlab.gnome.org/GNOME/gtkmm/merge_requests/65>
->
-> - Build:
->   * MSVC build: Support Visual Studio 2022. NMake Makefiles: Fix header installation. (Chun-wei Fan)
->   * Require pangomm-2.48 >= 2.50.0, gtk4 >= 4.6.0 (Kjell Ahlstedt)
+  20 packages failed to build:
+
+- appcsxcad
+- cloudcompare
+- f3d
+- freecad
+- gdcm
+- libsForQt5.qcsxcad
+- libsForQt512.qcsxcad
+- libsForQt514.qcsxcad
+- octavePackages.dicom
+- openems
+- pcl
+- python310Packages.dicom2nifti
+- python310Packages.gdcm
+- python310Packages.python-csxcad
+- python310Packages.python-openems
+- python39Packages.dicom2nifti
+- python39Packages.gdcm
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- rtabmap
+
+  28 packages built:
+
+- ants
+- c3d
+- csxcad
+- elastix
+- ezminc
+- horizon-eda
+- inkcut
+- inkscape-extensions.inkcut
+- itk
+- itk4
+- mirtk
+- mrtrix
+- opencascade
+- python310Packages.enamlx
+- python310Packages.mayavi
+- python310Packages.pythonocc-core
+- python310Packages.vtk
+- python39Packages.enamlx
+- python39Packages.mayavi
+- python39Packages.pythonocc-core
+- python39Packages.vtk
+- simpleitk
+- smesh
+- vtk
+- vtkWithQt5
+- vtk_7
+- vtk_9
+- vtk_9_withQt5
