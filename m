@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitmux: inti at 0.7.10
-Date: Sun, 13 Feb 2022 18:30:18 +0000
-Message-ID: <154304.c1038324117@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 19:06:28 +0000
+Message-ID: <154304.rc805401663@nixpkgs.nixlore.dev>
 In-Reply-To: <154304@nixpkgs.nixlore.dev>
 References: <154304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1038324117
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#discussion_r805401663
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be best to squash the commits.
+> diff --git a/pkgs/applications/misc/gitmux/default.nix b/pkgs/applications/misc/gitmux/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  vendorSha256 = "sha256-cgQg/ZyKlEQfayoETeKWTEidhvt8dsxrHfPYLgdv8gY=";
+> +
+> +  # GitHub source does contain a regression test for the module
+> +  # but it requires networking as it git clones a repo from github
+> +  doCheck = false;
+> +
+> +  prePatch = ''
+> +    substituteInPlace gitmux.go --replace '<<development version>>' "${version}"
+
+This `prePatch` should be replaced with a `ldflags = [ "-X main.version=${version}" ];` line.
