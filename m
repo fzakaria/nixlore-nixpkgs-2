@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 8.2.4227 -> 8.2.4350
-Date: Sun, 13 Feb 2022 12:37:06 +0000
-Message-ID: <159833.patch.a7cf36f84118@nixpkgs.nixlore.dev>
-In-Reply-To: <159833@nixpkgs.nixlore.dev>
-References: <159833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alejandra: 2022-02-10 -> 2022-02-12, add vscode extension
+Date: Sun, 13 Feb 2022 12:37:12 +0000
+Message-ID: <159705.rc805328413@nixpkgs.nixlore.dev>
+In-Reply-To: <159705.patch.2004b62d4471@nixpkgs.nixlore.dev>
+References: <159705@nixpkgs.nixlore.dev> <159705.patch.2004b62d4471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159833/commits/a7cf36f84118aa503e09a1b188f6cbba63dd4cd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159705#discussion_r805328413
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+> @@ -1,4 +1,5 @@
+> -{ config
+> +{ alejandra
+> +, config
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 0cb09814c0f0..13c5c49db482 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.2.4227";
-+  version = "8.2.4350";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "sha256-Xj4ymkrWY5GWpQhEDYtPtaRovBa6j19dW9GWg9WSdig=";
-+    sha256 = "sha256-+fCyLZi9+9r7tYoRQsVESkcoHHtM7vrVuOGdJi/9iF0=";
-   };
- 
-   enableParallelBuilding = true;
+I'm also in favor of sorting this alphabetically, but our current approach is to sort them by order of use.
