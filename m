@@ -1,90 +1,68 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.monero: init at 1.0.1
-Date: Sun, 13 Feb 2022 19:01:24 +0000
-Message-ID: <159879.patch.55b00e72d433@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pypng: init at 0.0.21
+Date: Sun, 13 Feb 2022 19:01:25 +0000
+Message-ID: <159879.patch.96ba8a65a1ab@nixpkgs.nixlore.dev>
 In-Reply-To: <159879@nixpkgs.nixlore.dev>
 References: <159879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159879/commits/55b00e72d4331f1920c2b1727ea25df738359ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159879/commits/96ba8a65a1ab2518fd8df11276685ad7a182df97
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/monero/default.nix         | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/monero/default.nix
+ .../python-modules/pypng/default.nix          | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypng/default.nix
 
-diff --git a/pkgs/development/python-modules/monero/default.nix b/pkgs/development/python-modules/monero/default.nix
+diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
 new file mode 100644
-index 000000000000..907e54417d6d
+index 000000000000..968e9310318a
 --- /dev/null
-+++ b/pkgs/development/python-modules/monero/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pypng/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pycryptodomex
-+, pysocks
-+, pynacl
-+, requests
-+, six
-+, varint
 +, pytestCheckHook
-+, pytest-cov
-+, responses
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "monero";
-+  version = "1.0.1";
++  pname = "pypng";
++  version = "0.0.21";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "monero-ecosystem";
-+    repo = "monero-python";
-+    rev = "v${version}";
-+    sha256 = "sha256-ZjAShIeGVVIKlwgSNPVSN7eaqhKu3wEpDP9wgBMOyZU=";
++    owner = "drj11";
++    repo = "pypng";
++    rev = "${pname}-${version}";
++    sha256 = "sha256-JU1GCSTm2s6Kczn6aRcF5DizPJVpizNtnAMJxTBi9vo=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace 'pynacl~=1.4' 'pynacl>=1.4' \
-+      --replace 'ipaddress' ""
-+  '';
++  pythonImportsCheck = [ "png" ];
 +
-+  pythonImportsCheck = [ "monero" ];
-+
-+  propagatedBuildInputs = [
-+    pycryptodomex
-+    pynacl
-+    pysocks
-+    requests
-+    six
-+    varint
-+  ];
-+
-+  checkInputs = [ pytestCheckHook pytest-cov responses ];
++  checkInputs = [ pytestCheckHook ];
 +
 +  meta = with lib; {
-+    description = "Comprehensive Python module for handling Monero";
-+    homepage = "https://github.com/monero-ecosystem/monero-python";
-+    license = licenses.bsd3;
++    description = "Pure Python library for PNG image encoding/decoding";
++    homepage = "https://github.com/drj11/pypng";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ prusnak ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4037d1b86f60..d00c9439daa7 100644
+index d00c9439daa7..15d5b1b9e109 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5241,6 +5241,8 @@ in {
+@@ -7424,6 +7424,8 @@ in {
+     inherit (pkgs) jq;
+   };
  
-   mohawk = callPackage ../development/python-modules/mohawk { };
- 
-+  monero = callPackage ../development/python-modules/monero { };
++  pypng = callPackage ../development/python-modules/pypng { };
 +
-   mongomock = callPackage ../development/python-modules/mongomock { };
+   phonemizer = callPackage ../development/python-modules/phonemizer { };
  
-   mongodict = callPackage ../development/python-modules/mongodict { };
+   pyopencl = callPackage ../development/python-modules/pyopencl {
