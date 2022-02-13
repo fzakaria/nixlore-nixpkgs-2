@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] callaudiod: 0.1.1 -> 0.1.3
-Date: Sun, 13 Feb 2022 05:06:50 +0000
-Message-ID: <159089.merged.1644728810@nixpkgs.nixlore.dev>
-In-Reply-To: <159089@nixpkgs.nixlore.dev>
-References: <159089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gretl: 2021d -> 2022a
+Date: Sun, 13 Feb 2022 05:08:06 +0000
+Message-ID: <159294.r880937461@nixpkgs.nixlore.dev>
+In-Reply-To: <159294@nixpkgs.nixlore.dev>
+References: <159294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159089
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159294#pullrequestreview-880937461
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66aafec276323b1418894e2d8ce28776c2d447c3.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 159294 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- gretl
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
