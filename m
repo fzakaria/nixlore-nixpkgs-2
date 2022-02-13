@@ -1,28 +1,15 @@
 From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dino: 0.2.2 -> 0.3.0
-Date: Sun, 13 Feb 2022 19:23:11 +0000
-Message-ID: <159859.rc805403586@nixpkgs.nixlore.dev>
-In-Reply-To: <159859.patch.64c2db945d29@nixpkgs.nixlore.dev>
-References: <159859@nixpkgs.nixlore.dev> <159859.patch.64c2db945d29@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 19:23:32 +0000
+Message-ID: <159859.r881031438@nixpkgs.nixlore.dev>
+In-Reply-To: <159859@nixpkgs.nixlore.dev>
+References: <159859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159859#discussion_r805403586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159859#pullrequestreview-881031438
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-> @@ -13,17 +13,18 @@
->  , pcre
->  , qrencode
->  , icu
-> +, gspell, srtp, libnice, gnutls, gst_all_1
-
-This may not be right, but as I was working on upgrade myself,   and noticed that other derivations refer to gstreamer, et. al. directly, e.g. in `top-level-packages.nix`:
-
-```
-    monado = callPackage ../applications/graphics/monado {
-    ▏ inherit (gst_all_1) gstreamer gst-plugins-base;
-    };
-```
+Thanks for working on it.
