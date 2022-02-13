@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "bitonic" <bitonic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 3.15.9 -> 3.16.6
-Date: Fri, 11 Feb 2022 17:24:24 +0000
-Message-ID: <135386.closed.1644600264@nixpkgs.nixlore.dev>
-In-Reply-To: <135386@nixpkgs.nixlore.dev>
-References: <135386@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica stuck on initialization
+Date: Sun, 13 Feb 2022 19:04:29 +0000
+Message-ID: <135068.c1038353127@nixpkgs.nixlore.dev>
+In-Reply-To: <135068@nixpkgs.nixlore.dev>
+References: <135068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135386
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135068#issuecomment-1038353127
+X-GitHub-Login: bitonic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@herberteuler this is my change: https://gist.github.com/bitonic/75db0139605839706b346ca7f43ef308 , see post above. Apparently @armeenm also fixed it in a different way, although my python version is much faster. In fact I'm tempted to just replace autoPatchelf with that version, if I have the time.
