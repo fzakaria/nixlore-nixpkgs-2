@@ -1,29 +1,17 @@
 From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde-rounded-corners: init at 2021-11-06
-Date: Sun, 13 Feb 2022 23:31:41 +0000
-Message-ID: <150947.rc805432552@nixpkgs.nixlore.dev>
-In-Reply-To: <150947.patch.90b0e30b3a9a@nixpkgs.nixlore.dev>
-References: <150947@nixpkgs.nixlore.dev> <150947.patch.90b0e30b3a9a@nixpkgs.nixlore.dev>
+Date: Sun, 13 Feb 2022 23:32:58 +0000
+Message-ID: <150947.r881059754@nixpkgs.nixlore.dev>
+In-Reply-To: <150947@nixpkgs.nixlore.dev>
+References: <150947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150947#discussion_r805432552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150947#pullrequestreview-881059754
 X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/kde-rounded-corners.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/kde-rounded-corners.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +      kinit
-> +      kwin
-> +      xorg.libXdmcp
-> +      libepoxy
-> +    ];
-> +
-> +    meta = with lib; {
-> +      description = "Kwin effect making have rounded corners";
+Changes requested.
 
-```suggestion
-      description = "A Kwin effect which rounds the corners of windows";
-```
+I haven't tested it as yet, however, these things need changing
