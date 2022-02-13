@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 0.35.0 -> 0.36.0
-Date: Sun, 13 Feb 2022 04:22:08 +0000
-Message-ID: <159409.r880935351@nixpkgs.nixlore.dev>
-In-Reply-To: <159409@nixpkgs.nixlore.dev>
-References: <159409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krapslog: 0.3.1 -> 0.3.2
+Date: Sun, 13 Feb 2022 04:22:40 +0000
+Message-ID: <159415.r880935377@nixpkgs.nixlore.dev>
+In-Reply-To: <159415@nixpkgs.nixlore.dev>
+References: <159415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159409#pullrequestreview-880935351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159415#pullrequestreview-880935377
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 159409 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 159415 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- k6
+- krapslog
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
