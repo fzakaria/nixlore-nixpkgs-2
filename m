@@ -1,33 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Extensions.protobuf: 3.19.1 -> 3.19.4
-Date: Sun, 13 Feb 2022 07:02:13 +0000
-Message-ID: <159772.patch.a47b16d09707@nixpkgs.nixlore.dev>
-In-Reply-To: <159772@nixpkgs.nixlore.dev>
-References: <159772@nixpkgs.nixlore.dev>
+Subject: Write tests for nixos-install.
+Date: Sun, 13 Feb 2022 07:03:57 +0000
+Message-ID: <159773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159772/commits/a47b16d09707e7dc328a86e83340b6e406fc1803
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159773
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/protobuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/php-packages/protobuf/default.nix b/pkgs/development/php-packages/protobuf/default.nix
-index 2d4a1af9af6c..b24a8f025e50 100644
---- a/pkgs/development/php-packages/protobuf/default.nix
-+++ b/pkgs/development/php-packages/protobuf/default.nix
-@@ -3,8 +3,8 @@
- buildPecl {
-   pname = "protobuf";
- 
--  version = "3.19.1";
--  sha256 = "sha256-kAPNPnvbCrmGITM3Hjpsn62TASV8eNCizFN8+1+I6bY=";
-+  version = "3.19.4";
-+  sha256 = "sha256-ijo+UZz+Hh3F8FUJmcUIbKBLkv4t4CWIrbRUfUp7Zbo=";
- 
-   buildInputs = [ pcre2 ];
- 
+On several occasions I've had issues where the installer doesn't work on unstable, trying to repair a broken system and have a core package break under this scenario, especially reverting to stable and compile a new custom kernel just to get my system to boot again is really frustrating and a waste of time.
+
+see:
+https://github.com/NixOS/nixpkgs/issues/156121
+
+and:
+```
+copying channel...
+installing the boot loader...
+setting up /etc...
+Running in chroot, ignoring request.
+Copied "/nix/store/24ljibki63lxk0m11qnw8fh9smh64g3x-systemd-249.7/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/systemd/systemd-bootx64.efi".
+Copied "/nix/store/24ljibki63lxk0m11qnw8fh9smh64g3x-systemd-249.7/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
+Random seed file /boot/loader/random-seed successfully written (512 bytes).
+Created EFI boot entry "Linux Boot Manager".
+mktemp: failed to create file via template ‘/mnt/tmp.p7wN2peYyL/tmp.XXXXXXXXXX’: No such file or directory
+Traceback (most recent call last):
+  File "/nix/store/g66xbwwxlxbxnfq6i1zzdc2nbqydsw28-systemd-boot", line 305, in <module>
+    main()
+  File "/nix/store/g66xbwwxlxbxnfq6i1zzdc2nbqydsw28-systemd-boot", line 293, in main
+    subprocess.check_call("/nix/store/si4frm8y336b00animvm77mkmqmc3k9d-copy-extra-files")
+  File "/nix/store/afi0ysqw20yiiw2gr2d28dx40bc4ddf8-python3-3.9.10/lib/python3.9/subprocess.py", line 373, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '/nix/store/si4frm8y336b00animvm77mkmqmc3k9d-copy-extra-files' returned non-zero exit status 1.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159773
