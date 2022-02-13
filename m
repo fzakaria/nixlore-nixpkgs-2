@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.5.1 -> 2.5.2
-Date: Sun, 13 Feb 2022 02:20:45 +0000
-Message-ID: <159593.c1037681685@nixpkgs.nixlore.dev>
-In-Reply-To: <159593@nixpkgs.nixlore.dev>
-References: <159593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20211222 -> 20220122
+Date: Sun, 13 Feb 2022 02:23:23 +0000
+Message-ID: <159671.c1037683184@nixpkgs.nixlore.dev>
+In-Reply-To: <159671@nixpkgs.nixlore.dev>
+References: <159671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159593#issuecomment-1037681685
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159671#issuecomment-1037683184
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 159671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-159593-to-release-21.11 origin/release-21.11
-cd .worktree/backport-159593-to-release-21.11
-git checkout -b backport-159593-to-release-21.11
-ancref=$(git merge-base 21c90df5e804cb81e1f274fdd8c52f2eb3be68f1 db885e4c25e0ad5f4b543c3139a526e78ae5097c)
-git cherry-pick -x $ancref..db885e4c25e0ad5f4b543c3139a526e78ae5097c
-```
+  9 packages built:
+
+- adapta-gtk-theme
+- image_optim
+- jpeg-archive
+- last
+- parallel
+- parallel-full
+- plata-theme
+- profile-cleaner
+- tebreak
