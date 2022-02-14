@@ -1,22 +1,32 @@
-From: "treed" <treed@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airsonic: fix services.airsonic.listenAddress doc
-Date: Mon, 14 Feb 2022 21:35:45 +0000
-Message-ID: <158421.rc806257731@nixpkgs.nixlore.dev>
-In-Reply-To: <158421.rc800265522@nixpkgs.nixlore.dev>
-References: <158421@nixpkgs.nixlore.dev> <158421.rc800265522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudnn: init cudnn_8_3 at 8.3.0
+Date: Mon, 14 Feb 2022 22:16:16 +0000
+Message-ID: <158218.c1039626504@nixpkgs.nixlore.dev>
+In-Reply-To: <158218@nixpkgs.nixlore.dev>
+References: <158218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158421#discussion_r806257731
-X-GitHub-Login: treed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158218#issuecomment-1039626504
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
-> @@ -38,9 +38,6 @@ in {
->          default = "127.0.0.1";
->          description = ''
->            The host name or IP address on which to bind Airsonic.
-> -          Only relevant if you have multiple network interfaces and want
+Result of `nixpkgs-review pr 158218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Cool, LGTM
+  6 packages failed to build:
+
+- cudnn_cudatoolkit_11 (cudnn_cudatoolkit_11_4)
+- cudnn_cudatoolkit_11_0
+- katagoWithCuda
+- python310Packages.cupy
+- python39Packages.cupy
+- python39Packages.tensorflowWithCuda
+
+  5 packages built:
+
+- cudnn_cudatoolkit_11_1
+- cudnn_cudatoolkit_11_2
+- cudnn_cudatoolkit_11_3
+- python310Packages.jaxlibWithCuda
+- python39Packages.jaxlibWithCuda
