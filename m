@@ -1,17 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 2.1.3 -> 2.2.1
-Date: Mon, 14 Feb 2022 15:19:28 +0000
-Message-ID: <159047.r881785478@nixpkgs.nixlore.dev>
-In-Reply-To: <159047@nixpkgs.nixlore.dev>
-References: <159047@nixpkgs.nixlore.dev>
+Subject: Re: vimdot not displaying graph on darwin
+Date: Mon, 14 Feb 2022 15:42:31 +0000
+Message-ID: <158764.c1039238530@nixpkgs.nixlore.dev>
+In-Reply-To: <158764@nixpkgs.nixlore.dev>
+References: <158764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159047#pullrequestreview-881785478
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158764#issuecomment-1039238530
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tfmoraes <tfmoraes@users.noreply.github.com>
+No idea. You can try going through the list skipping the obvious file formats? Maybe Tk creates some kind of a window (maybe it needs something of Tcl/Tk in $PATH)
