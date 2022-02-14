@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.lwt=5Freact:_1.0.1_=E2=86=92_1.1.?= =?utf-8?q?5?=
-Date: Mon, 14 Feb 2022 05:45:54 +0000
-Message-ID: <158443.merged.1644817554@nixpkgs.nixlore.dev>
-In-Reply-To: <158443@nixpkgs.nixlore.dev>
-References: <158443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pydevccu: 0.1.1 -> 0.1.3, python3Packages.hahomematic: 0.32.3 -> 0.32.4
+Date: Mon, 14 Feb 2022 07:22:33 +0000
+Message-ID: <158290.c1038740501@nixpkgs.nixlore.dev>
+In-Reply-To: <158290@nixpkgs.nixlore.dev>
+References: <158290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158443
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158290#issuecomment-1038740501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 722df186c64fce5d3fd5820b9e392a61d4538106.
+Result of `nixpkgs-review pr 158290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.hahomematic
+- python310Packages.pydevccu
+- python39Packages.hahomematic
+- python39Packages.pydevccu
