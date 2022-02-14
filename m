@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ser2net: 4.3.4 -> 3.5.4
-Date: Fri, 11 Feb 2022 14:02:33 +0000
-Message-ID: <146137.closed.1644588153@nixpkgs.nixlore.dev>
-In-Reply-To: <146137@nixpkgs.nixlore.dev>
-References: <146137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] fetchurl: Support URLs with spaces in them
+Date: Mon, 14 Feb 2022 14:37:55 +0000
+Message-ID: <146118.closed.1644849475@nixpkgs.nixlore.dev>
+In-Reply-To: <146118@nixpkgs.nixlore.dev>
+References: <146118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146137
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146118
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
