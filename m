@@ -1,17 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.treeo: 0.4.0 -> 0.0.9
-Date: Mon, 14 Feb 2022 16:07:59 +0000
-Message-ID: <159933.c1039267244@nixpkgs.nixlore.dev>
-In-Reply-To: <159933@nixpkgs.nixlore.dev>
-References: <159933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: remove duplicate desktop item
+Date: Mon, 14 Feb 2022 16:11:30 +0000
+Message-ID: <159673.c1039271429@nixpkgs.nixlore.dev>
+In-Reply-To: <159673@nixpkgs.nixlore.dev>
+References: <159673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159933#issuecomment-1039267244
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159673#issuecomment-1039271429
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm missing something but I don't see any indication that 0.4.0 was an accident in the release notes. Is there a reference for this?
+> This won't work because the package doesn't build Trilium from source (you applied the patch to the server application).
 
-Compare the version history on PyPI with the one on GitHub.
+You're absolutely right. Strangely enough, it worked when testing it. Perhaps the patch is not needed at all anymore.
+I'll check and come back with an answer.
