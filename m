@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypoint: 0.4.1 -> 0.7.1
-Date: Sun, 13 Feb 2022 20:27:53 +0000
-Message-ID: <155027.merged.1644784073@nixpkgs.nixlore.dev>
-In-Reply-To: <155027@nixpkgs.nixlore.dev>
-References: <155027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] (k)vdo: init
+Date: Mon, 14 Feb 2022 09:38:56 +0000
+Message-ID: <154981.rc805658167@nixpkgs.nixlore.dev>
+In-Reply-To: <154981.rc805349857@nixpkgs.nixlore.dev>
+References: <154981@nixpkgs.nixlore.dev> <154981.rc805349857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r805658167
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 319c2ef91eceef64de8d5742e0423b0feb73b141.
+> diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+> @@ -7,17 +7,18 @@ in {
+>    options.services.lvm = {
+>      package = mkOption {
+>        type = types.package;
+> -      default = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
+
+Well, I am not sure what dmeventd does, but it seems plausible that when it enabled you need to use a build of LVM that includes it…
