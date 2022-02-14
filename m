@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.2.1 -> 1.3.0
-Date: Mon, 14 Feb 2022 03:01:19 +0000
-Message-ID: <159136.c1038575794@nixpkgs.nixlore.dev>
-In-Reply-To: <159136@nixpkgs.nixlore.dev>
-References: <159136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.823 -> 2.0.829
+Date: Mon, 14 Feb 2022 03:15:35 +0000
+Message-ID: <159529.c1038585401@nixpkgs.nixlore.dev>
+In-Reply-To: <159529@nixpkgs.nixlore.dev>
+References: <159529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159136#issuecomment-1038575794
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159529#issuecomment-1038585401
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks like this broke darwin because of a missing framework (Foundation), I'm going to try to make a PR soon hopefully.
+Result of `nixpkgs-review pr 159529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkov
