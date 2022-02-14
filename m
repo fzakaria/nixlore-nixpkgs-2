@@ -1,19 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 1.99.1 -> 2.0.0
-Date: Mon, 14 Feb 2022 10:26:25 +0000
-Message-ID: <159481.r881429692@nixpkgs.nixlore.dev>
-In-Reply-To: <159481@nixpkgs.nixlore.dev>
-References: <159481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ntopng: bump, use a separate user and redis instance
+Date: Mon, 14 Feb 2022 10:32:03 +0000
+Message-ID: <159538.rc805704667@nixpkgs.nixlore.dev>
+In-Reply-To: <159538.rc805576467@nixpkgs.nixlore.dev>
+References: <159538@nixpkgs.nixlore.dev> <159538.rc805576467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159481#pullrequestreview-881429692
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159538#discussion_r805704667
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/ntopng.nix b/nixos/modules/services/networking/ntopng.nix
+> @@ -95,7 +95,7 @@ in
+>    config = mkIf cfg.enable {
+>  
+>      # ntopng uses redis for data storage
+> -    services.redis.enable = true;
+> +    services.redis.servers."".enable = true;
 
-Changes LGTM, there is also https://github.com/linuxwacom/libwacom/releases/tag/libwacom-2.1.0 now.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Uh, you are right -- forgot to set it when testing.
