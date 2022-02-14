@@ -1,48 +1,41 @@
-From: "Paul Nicholson" <brenix@gmail.com>
+From: "tusj" <tusj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.7.1 -> 1.8.0
-Date: Mon, 14 Feb 2022 18:17:18 +0000
-Message-ID: <160020.patch.8da6cba8b814@nixpkgs.nixlore.dev>
-In-Reply-To: <160020@nixpkgs.nixlore.dev>
-References: <160020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fava: 1.19 -> 1.21
+Date: Mon, 14 Feb 2022 18:21:46 +0000
+Message-ID: <160021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160020/commits/8da6cba8b8142414c7f6b883891b3eb9ed93543f
-X-GitHub-Login: brenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160021
+X-GitHub-Login: tusj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/velero/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update to latest version.
 
-diff --git a/pkgs/applications/networking/cluster/velero/default.nix b/pkgs/applications/networking/cluster/velero/default.nix
-index d373316b19ff..7626b70be807 100644
---- a/pkgs/applications/networking/cluster/velero/default.nix
-+++ b/pkgs/applications/networking/cluster/velero/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "velero";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "velero";
-     rev = "v${version}";
--    sha256 = "sha256-Jz3Tp5FqpmPuBscRB0KleQxtCvB43qmeLZNtGPnjuL0=";
-+    sha256 = "sha256-tQGAzQFrpCUAEzdd5vr4j2oIb6TKeN9DQm96TdP0n40=";
-   };
- 
-   ldflags = [
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitTreeState=clean"
-   ];
- 
--  vendorSha256 = "sha256-fX9FeoIkxxSi3dl5W2MZLz5vN1VHkPNpTBGRxGP5Qx8=";
-+  vendorSha256 = "sha256-DyQ+MHRNZFg80Yz/SCxhnF4NVbIsyhz4mApx0+kgHoA=";
- 
-   excludedPackages = [ "issue-template-gen" "crd-gen" "release-tools" "velero-restic-restore-helper" "v1" "v1beta1" ];
- 
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160021
+base-commit: 44fdce9eab5aff41e26affd3d3678332f21e5297
