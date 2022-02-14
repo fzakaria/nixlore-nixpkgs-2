@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] talosctl: 0.14.1 -> 0.14.2, install completion
-Date: Mon, 14 Feb 2022 15:01:33 +0000
-Message-ID: <159043.merged.1644850893@nixpkgs.nixlore.dev>
-In-Reply-To: <159043@nixpkgs.nixlore.dev>
-References: <159043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 2.1.3 -> 2.2.1
+Date: Mon, 14 Feb 2022 15:19:28 +0000
+Message-ID: <159047.r881785478@nixpkgs.nixlore.dev>
+In-Reply-To: <159047@nixpkgs.nixlore.dev>
+References: <159047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159043
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159047#pullrequestreview-881785478
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 007c8d90118b060556cebeb045b3cf1561650b1d.
+Approved.
+
+Reviewed-by: tfmoraes <tfmoraes@users.noreply.github.com>
