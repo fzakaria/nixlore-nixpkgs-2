@@ -1,68 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exportarr: init at 1.0.0
-Date: Mon, 14 Feb 2022 15:56:32 +0000
-Message-ID: <160002.patch.1cf8ad26f35e@nixpkgs.nixlore.dev>
-In-Reply-To: <160002@nixpkgs.nixlore.dev>
-References: <160002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flexget: override jsonschema
+Date: Mon, 14 Feb 2022 16:04:43 +0000
+Message-ID: <160003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160002/commits/1cf8ad26f35eb9a9946ce272e9457c72118ac7e4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160003
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/onedr0p/exportarr/releases/tag/v1.0.0
----
- .../monitoring/prometheus/exportarr.nix       | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/exportarr.nix
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/167066653)
 
-diff --git a/pkgs/servers/monitoring/prometheus/exportarr.nix b/pkgs/servers/monitoring/prometheus/exportarr.nix
-new file mode 100644
-index 000000000000..672d6bf5cfad
---- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/exportarr.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+let
-+  pname = "exportarr";
-+  version = "1.0.0";
-+in
-+buildGoModule {
-+  inherit pname version;
-+
-+  src = fetchFromGitHub {
-+    owner = "onedr0p";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-KpMHrAQQuUDS7+Am2JPV8PXFvyNOotDLBvhVWYokmFs=";
-+  };
-+
-+  vendorSha256 ="sha256:08fqj9w265q9w7ns7ni85v7jjd4c763v7y2xyvlzrw8lff9rjdc8";
-+
-+  meta = with lib; {
-+    description = "AIO Prometheus Exporter for Sonarr, Radarr or Lidarr";
-+    homepage = "https://github.com/onedr0p/exportarr";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7bd3080f591..20e3c81f6fee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21702,6 +21702,7 @@ with pkgs;
- 
-   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
- 
-+  exportarr = callPackage ../servers/monitoring/prometheus/exportarr.nix { };
-   prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
-   prometheus = callPackage ../servers/monitoring/prometheus { };
-   prometheus-alertmanager = callPackage ../servers/monitoring/prometheus/alertmanager.nix { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160003
+base-commit: 007c8d90118b060556cebeb045b3cf1561650b1d
