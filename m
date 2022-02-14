@@ -1,22 +1,21 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.concurrent-log-handler: 0.9.19 -> 0.9.20
-Date: Mon, 14 Feb 2022 20:03:53 +0000
-Message-ID: <159936.c1039500634@nixpkgs.nixlore.dev>
-In-Reply-To: <159936@nixpkgs.nixlore.dev>
-References: <159936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lv2: reduce closure
+Date: Mon, 14 Feb 2022 20:06:03 +0000
+Message-ID: <159875.rc806197771@nixpkgs.nixlore.dev>
+In-Reply-To: <159875.patch.2137cc73fac9@nixpkgs.nixlore.dev>
+References: <159875@nixpkgs.nixlore.dev> <159875.patch.2137cc73fac9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159936#issuecomment-1039500634
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159875#discussion_r806197771
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/audio/lv2/default.nix b/pkgs/development/libraries/audio/lv2/default.nix
+> @@ -1,18 +1,32 @@
+> -{ lib, stdenv, fetchurl, gtk2, libsndfile, pkg-config, python3, wafHook }:
 
-  4 packages built:
+If we're dropping `gtk2` from `buildInputs`, shouldn't we also drop it here?
 
-- chia
-- paperless-ng
-- python310Packages.concurrent-log-handler
-- python39Packages.concurrent-log-handler
+Also, this probably supersedes #151292 then (cc @cheriimoya).
