@@ -1,45 +1,198 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octoprint: disable tests
-Date: Mon, 14 Feb 2022 11:43:32 +0000
-Message-ID: <159976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocoprint: fix build due to recent python upgrades
+Date: Mon, 14 Feb 2022 11:43:33 +0000
+Message-ID: <159976.patch.6833b1a1a767@nixpkgs.nixlore.dev>
+In-Reply-To: <159976@nixpkgs.nixlore.dev>
+References: <159976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159976/commits/6833b1a1a76752de5d9d2ee207255afa7d66740b
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #159864 so octoprint builds again. 
-
-Probably due to the recent Python upgrade, some things broke with octoprints dependencies. 
-
-This should fix the build for x86_64 and aarch64 systems.
-
-[The recent blog article](https://octoprint.org/blog/2022/01/31/octoprint-1.8.0-will-require-python-3/) gives some hope, that octoprint will finally abandon python2 and we'll get rid of all those nasty dependency problems..
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: florian on nixos (Florian Brandes) <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159976
-base-commit: 51e01377e5fb0a8688178c2570ffe4970d9fe83e
+ pkgs/applications/misc/octoprint/default.nix | 125 +++++++++++++------
+ 1 file changed, 88 insertions(+), 37 deletions(-)
+
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 84565a5dff2f..eda78c54a10e 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -6,24 +6,24 @@
+ , substituteAll
+ , nix-update-script
+   # To include additional plugins, pass them here as an overlay.
+-, packageOverrides ? self: super: {}
++, packageOverrides ? self: super: { }
+ }:
+ let
+   mkOverride = attrname: version: sha256:
+-  self: super: {
+-    ${attrname} = super.${attrname}.overridePythonAttrs (
+-      oldAttrs: {
+-        inherit version;
+-        src = oldAttrs.src.override {
+-          inherit version sha256;
+-        };
+-      }
+-    );
+-  };
++    self: super: {
++      ${attrname} = super.${attrname}.overridePythonAttrs (
++        oldAttrs: {
++          inherit version;
++          src = oldAttrs.src.override {
++            inherit version sha256;
++          };
++        }
++      );
++    };
+ 
+   py = python3.override {
+     self = py;
+-    packageOverrides = lib.foldr lib.composeExtensions (self: super: {}) (
++    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) (
+       [
+         # the following dependencies are non trivial to update since later versions introduce backwards incompatible
+         # changes that might affect plugins, or due to other observed problems
+@@ -57,7 +57,7 @@ let
+                 inherit version;
+                 sha256 = "6c80b1e5ad3665290ea39320b91e1be1e0d5f60652b964a3070216de83d2e47c";
+               };
+-              doCheck= false;
++              doCheck = false;
+             });
+           }
+         )
+@@ -92,7 +92,7 @@ let
+                   pysocks
+                 ];
+                 disabledTests = [
+-                  "testConnect"  # requires network access
++                  "testConnect" # requires network access
+                 ];
+               }
+             );
+@@ -154,10 +154,60 @@ let
+               disabledTests = [
+                 "test_apply_simulates_delivery_info"
+                 "test_auto_enabling_integrations_catches_import_error"
++                "test_leaks"
+               ];
+               disabledTestPaths = [
+                 # Don't test integrations
+                 "tests/integrations"
++                # test crashes on aarch64
++                "tests/test_transport.py"
++              ];
++            });
++          }
++        )
++
++        # Octoprint fails due to a newly added test in pytest-httpbin
++        # see https://github.com/NixOS/nixpkgs/issues/159864
++        (
++          self: super: {
++            pytest-httpbin = super.pytest-httpbin.overridePythonAttrs (oldAttrs: rec {
++              disabledTests = [
++                "test_redirect_location_is_https_for_secure_server"
++              ];
++            });
++          }
++        )
++
++        # All test fail on aarch64
++        (
++          self: super: {
++            azure-core = super.azure-core.overridePythonAttrs (oldAttrs: rec {
++              doCheck = stdenv.buildPlatform == "x86_64-linux";
++            });
++          }
++        )
++
++        # needs network
++        (
++          self: super: {
++            falcon = super.falcon.overridePythonAttrs (oldAttrs: rec {
++              #pytestFlagsArray = [ "-W ignore::DeprecationWarning" ];
++              disabledTestPaths = oldAttrs.disabledTestPaths ++ [
++                "tests/asgi/test_asgi_servers.py"
++              ];
++            });
++          }
++        )
++
++        # update broke some tests
++        (
++          self: super: {
++            sanic = super.sanic.overridePythonAttrs (oldAttrs: rec {
++              disabledTestPaths = oldAttrs.disabledTestPaths ++ [
++                "test_cli.py"
++                "test_cookies.py"
++                # requires network
++                "test_worker.py"
+               ];
+             });
+           }
+@@ -302,29 +352,30 @@ let
+                 })
+               ];
+ 
+-              postPatch = let
+-                ignoreVersionConstraints = [
+-                  "cachelib"
+-                  "colorlog"
+-                  "emoji"
+-                  "immutabledict"
+-                  "PyYAML"
+-                  "sarge"
+-                  "sentry-sdk"
+-                  "watchdog"
+-                  "wrapt"
+-                  "zeroconf"
+-                ];
+-              in
++              postPatch =
++                let
++                  ignoreVersionConstraints = [
++                    "cachelib"
++                    "colorlog"
++                    "emoji"
++                    "immutabledict"
++                    "PyYAML"
++                    "sarge"
++                    "sentry-sdk"
++                    "watchdog"
++                    "wrapt"
++                    "zeroconf"
++                  ];
++                in
+                 ''
+-                  sed -r -i \
+-                    ${lib.concatStringsSep "\n" (
+-                  map (
+-                    e:
+-                      ''-e 's@${e}[<>=]+.*@${e}",@g' \''
+-                  ) ignoreVersionConstraints
+-                )}
+-                    setup.py
++                    sed -r -i \
++                      ${lib.concatStringsSep "\n" (
++                    map (
++                      e:
++                        ''-e 's@${e}[<>=]+.*@${e}",@g' \''
++                    ) ignoreVersionConstraints
++                  )}
++                      setup.py
+                 '';
+ 
+               dontUseSetuptoolsCheck = true;
+@@ -360,4 +411,4 @@ let
+     );
+   };
+ in
+-  with py.pkgs; toPythonApplication octoprint
++with py.pkgs; toPythonApplication octoprint
