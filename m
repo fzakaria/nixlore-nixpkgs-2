@@ -1,31 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iconnconfig: init at 0.5.2-beta
-Date: Thu, 20 Jan 2022 23:58:26 +0000
-Message-ID: <99598.rc789240408@nixpkgs.nixlore.dev>
-In-Reply-To: <99598.patch.553cf9640681@nixpkgs.nixlore.dev>
-References: <99598@nixpkgs.nixlore.dev> <99598.patch.553cf9640681@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade python sip
+Date: Mon, 14 Feb 2022 22:27:59 +0000
+Message-ID: <99936.c1039636145@nixpkgs.nixlore.dev>
+In-Reply-To: <99936@nixpkgs.nixlore.dev>
+References: <99936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99598#discussion_r789240408
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99936#issuecomment-1039636145
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/iconnconfig/default.nix b/pkgs/applications/audio/iconnconfig/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, fetchgit
-> +, qmake
-> +, alsaLib
-> +, libusb1
-> +}:
-> +
-> +mkDerivation rec {
-> +  pname = "IConnConfig";
+@doronbehar it seems `sip` now points to sip 6.5.0, and there's a `sip_4` pointing to 4.19.25, so I guess this is solved?
 
-```suggestion
-  pname = "iconnconfig";
-```
-
-the attr and pname should ideally match.
+However, it seems right now a lot of packages using `sip` are broken in weird ways - see https://github.com/NixOS/nixpkgs/issues/114051 and https://github.com/NixOS/nixpkgs/issues/120203, for example.
