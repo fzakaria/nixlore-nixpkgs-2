@@ -1,22 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xournalpp:_1.1.0_=E2=86=92_1.1.1?=
-Date: Mon, 14 Feb 2022 16:27:01 +0000
-Message-ID: <159902.rc806019923@nixpkgs.nixlore.dev>
-In-Reply-To: <159902.rc805895461@nixpkgs.nixlore.dev>
-References: <159902@nixpkgs.nixlore.dev> <159902.rc805895461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin: 0.0.10 -> 0.0.11
+Date: Mon, 14 Feb 2022 16:32:54 +0000
+Message-ID: <159915.r881892142@nixpkgs.nixlore.dev>
+In-Reply-To: <159915@nixpkgs.nixlore.dev>
+References: <159915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159902#discussion_r806019923
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159915#pullrequestreview-881892142
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
-> @@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
->      homepage    = "https://xournalpp.github.io/";
-> +    changelog   = "https://github.com/xournalpp/xournalpp/blob/v${version}/CHANGELOG.md";
+Approved.
 
-But link is not pinned in such case, for example it can be renamed/removed on master.
+@fiksn confirmed on Darwin as well.
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
