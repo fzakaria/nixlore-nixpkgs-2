@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.puremagic: 1.11 -> 1.12
-Date: Mon, 14 Feb 2022 02:34:25 +0000
-Message-ID: <159930.patch.cdf3103d9ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.puremagic: limit support for Python releases
+Date: Mon, 14 Feb 2022 02:34:26 +0000
+Message-ID: <159930.patch.9c7de13a7302@nixpkgs.nixlore.dev>
 In-Reply-To: <159930@nixpkgs.nixlore.dev>
 References: <159930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159930/commits/cdf3103d9ba9c0f68aeed5f31d71d66d142cadac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159930/commits/9c7de13a7302ea5b85b9112940ffd5ecda94f0f1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/puremagic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/puremagic/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
-index 25c79a83c437..1695d36fcb44 100644
+index 1695d36fcb44..e5d91f38fa2f 100644
 --- a/pkgs/development/python-modules/puremagic/default.nix
 +++ b/pkgs/development/python-modules/puremagic/default.nix
-@@ -5,11 +5,11 @@
+@@ -1,11 +1,15 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "puremagic";
--  version = "1.11";
-+  version = "1.12";
+   version = "1.12";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "09d762b9d83c65a83617ee57a3532eb10663f394c1caf81390516c5b1cc0fc6b";
-+    sha256 = "sha256-jAuuwImSExc2KjD6yi6WeMkdXpfOAE3Gp8HGaeBUeDg=";
-   };
- 
+@@ -15,12 +19,14 @@ buildPythonPackage rec {
    # test data not included on pypi
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "puremagic" ];
++  pythonImportsCheck = [
++    "puremagic"
++  ];
+ 
+   meta = with lib; {
+-    description = "Pure python implementation of magic file detection";
+-    license = licenses.mit;
++    description = "Implementation of magic file detection";
+     homepage = "https://github.com/cdgriffith/puremagic";
++    license = licenses.mit;
+     maintainers = with maintainers; [ globin ];
+   };
+ }
