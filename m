@@ -1,43 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libguestfs:_1.44.1_=E2=86=92_1.46.2?=
-Date: Mon, 14 Feb 2022 09:44:27 +0000
-Message-ID: <159966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_libguestfs:_1.44.1_=E2=86=92_1.46.2?=
+Date: Mon, 14 Feb 2022 09:44:28 +0000
+Message-ID: <159966.patch.793693d8db56@nixpkgs.nixlore.dev>
+In-Reply-To: <159966@nixpkgs.nixlore.dev>
+References: <159966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159966/commits/793693d8db56fee33e3f48886d27154274e19da1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.13
-
-cc maintainer @offlinehacker
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159966
-base-commit: 879495ed009a724f0db5609a79c8e4d08d7d2611
+ .../development/libraries/libguestfs/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
+index 1ad302e439f8..49e76a94b001 100644
+--- a/pkgs/development/libraries/libguestfs/default.nix
++++ b/pkgs/development/libraries/libguestfs/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, autoreconfHook, makeWrapper
+-, ncurses, cpio, gperf, cdrkit, flex, bison, qemu, pcre, augeas, libxml2
++{ lib, stdenv, fetchurl, pkg-config, autoreconfHook, makeWrapper
++, ncurses, cpio, gperf, cdrkit, flex, bison, qemu, pcre2, augeas, libxml2
+ , acl, libcap, libcap_ng, libconfig, systemd, fuse, yajl, libvirt, hivex, db
+ , gmp, readline, file, numactl, libapparmor, jansson
+ , getopt, perlPackages, ocamlPackages
+@@ -12,11 +12,11 @@ assert javaSupport -> jdk != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libguestfs";
+-  version = "1.44.1";
++  version = "1.46.2";
+ 
+   src = fetchurl {
+     url = "https://libguestfs.org/download/${lib.versions.majorMinor version}-stable/${pname}-${version}.tar.gz";
+-    sha256 = "09dhmlbfdwirlmkasa28x69vqs5xndq0lnng6b4if76s6bfxrdvj";
++    sha256 = "0sq092irlj2jf64m7hjx23hn5k4iypqxmlyn9g2z0q0xab56ksp6";
+   };
+ 
+   strictDeps = true;
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     ++ (with ocamlPackages; [ ocaml findlib ]);
+   buildInputs = [
+     ncurses jansson
+-    pcre augeas libxml2 acl libcap libcap_ng libconfig
++    pcre2 augeas libxml2 acl libcap libcap_ng libconfig
+     systemd fuse yajl libvirt gmp readline file hivex db
+     numactl libapparmor perlPackages.ModuleBuild
+     libtirpc
+@@ -53,13 +53,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (!javaSupport) [ "--without-java" ];
+   patches = [
+     ./libguestfs-syms.patch
+-    # Set HAVE_RPM, HAVE_DPKG, HAVE_PACMAN
+-    (fetchpatch {
+-      url = "https://github.com/libguestfs/libguestfs/commit/210959cc344d6a4a1e3afa26d276b130651def74.patch";
+-      sha256 = "121l58mk2mwhhqc3rcisdw3di7y729b30hyffc8a50mq5k7fvsdb";
+-     })
+   ];
+-  NIX_CFLAGS_COMPILE="-I${libxml2.dev}/include/libxml2/";
+   installFlags = [ "REALLY_INSTALL=yes" ];
+   enableParallelBuilding = true;
+ 
