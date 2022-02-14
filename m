@@ -1,47 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: add some reverse dependencies to passthru.tests
-Date: Mon, 14 Feb 2022 22:04:34 +0000
-Message-ID: <160057.patch.e6fe53cc808e@nixpkgs.nixlore.dev>
-In-Reply-To: <160057@nixpkgs.nixlore.dev>
-References: <160057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris-modules: rename name to pname
+Date: Mon, 14 Feb 2022 22:10:57 +0000
+Message-ID: <160058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160057/commits/e6fe53cc808ef5e394274eb14ea8242e3ad02fc4
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160058
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/harfbuzz/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Motivation for this change
+#103997
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 1e36f1e7f0f7..be0b45a21739 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -21,6 +21,12 @@
- , gtk-doc
- , docbook-xsl-nons
- , docbook_xml_dtd_43
-+# for passthru.tests
-+, gimp
-+, gtk3
-+, gtk4
-+, mapnik
-+, qt5
- }:
- 
- let
-@@ -99,6 +105,11 @@ stdenv.mkDerivation {
-     ''}
-   '';
- 
-+  passthru.tests = {
-+    inherit gimp gtk3 gtk4 mapnik;
-+    inherit (qt5) qtbase;
-+  };
-+
-   meta = with lib; {
-     description = "An OpenType text shaping engine";
-     homepage = "https://harfbuzz.github.io/";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160058
+base-commit: e5823f77b3c8c4058bcea9634156769635f8b61e
