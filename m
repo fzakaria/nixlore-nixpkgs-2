@@ -1,41 +1,36 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coreboot-toolchain: Update to version 4.16
-Date: Mon, 14 Feb 2022 12:52:10 +0000
-Message-ID: <159983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coreboot-toolchain: Fix update script
+Date: Mon, 14 Feb 2022 12:52:11 +0000
+Message-ID: <159983.patch.c1cb95b42154@nixpkgs.nixlore.dev>
+In-Reply-To: <159983@nixpkgs.nixlore.dev>
+References: <159983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159983/commits/c1cb95b42154f73a9931aa83980478ec34016001
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+coreboot-toolchain is a package set now and contains the toolchains for
+various platforms. Thus, fix the update script by renaming the package
+name to `coreboot-toolchain.i386`.
 
-Update to version 4.16.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159983
-base-commit: 005a18f6bda9376fe8f92b324db4ac05cd5387de
+ pkgs/development/tools/misc/coreboot-toolchain/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/update.sh b/pkgs/development/tools/misc/coreboot-toolchain/update.sh
+index d4c348a5d0c7..3acf22e2cd7d 100755
+--- a/pkgs/development/tools/misc/coreboot-toolchain/update.sh
++++ b/pkgs/development/tools/misc/coreboot-toolchain/update.sh
+@@ -8,7 +8,7 @@ fi
+ 
+ pkg_dir="$(dirname "$0")"
+ 
+-src="$(nix-build . --no-out-link -A coreboot-toolchain.src)"
++src="$(nix-build . --no-out-link -A coreboot-toolchain.i386.src)"
+ urls=$($src/util/crossgcc/buildgcc -u)
+ 
+ tmp=$(mktemp)
