@@ -1,66 +1,40 @@
-From: "Sindre Devik" <sindre.devik@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fava: 1.19 -> 1.21
-Date: Mon, 14 Feb 2022 18:21:48 +0000
-Message-ID: <160021.patch.583b77796f29@nixpkgs.nixlore.dev>
-In-Reply-To: <160021@nixpkgs.nixlore.dev>
-References: <160021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flux-led: 0.28.24 -> 0.28.25
+Date: Mon, 14 Feb 2022 18:24:09 +0000
+Message-ID: <160022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160021/commits/583b77796f292c35ce6fa9ae1169571f93c0ef30
-X-GitHub-Login: tusj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160022
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/fava/default.nix    |  8 +++++---
- pkgs/applications/office/fava/setup.py.patch | 10 ++++++++++
- 2 files changed, 15 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/office/fava/setup.py.patch
+###### Motivation for this change
+https://github.com/Danielhiversen/flux_led/releases/
 
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index 92f48eb91b82..1651386e5617 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -2,13 +2,15 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fava";
--  version = "1.19";
-+  version = "1.21";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "def7c0210bf0ce8dfffdb46ce21b3efcf71eba5a4e903565258419e4c53c2d43";
-+    sha256 = "d1a1422848e65e7eb275d80d322f6de2bcea1dc37b5412e8cf72c483d6a998d6";
-   };
- 
-+  patches = [ ./setup.py.patch ];
-+
-   nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -44,6 +46,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://beancount.github.io/fava";
-     changelog = "https://beancount.github.io/fava/changelog.html";
-     license = licenses.mit;
--    maintainers = with maintainers; [ bhipple ];
-+    maintainers = with maintainers; [ bhipple tusj ];
-   };
- }
-diff --git a/pkgs/applications/office/fava/setup.py.patch b/pkgs/applications/office/fava/setup.py.patch
-new file mode 100644
-index 000000000000..77089e871f1b
---- /dev/null
-+++ b/pkgs/applications/office/fava/setup.py.patch
-@@ -0,0 +1,10 @@
-+diff --git a/setup.py b/setup.py
-+new file mode 100644
-+index 0000000..7f1a176
-+--- /dev/null
-++++ b/setup.py
-+@@ -0,0 +1,4 @@
-++from setuptools import setup
-++
-++if __name__ == "__main__":
-++    setup()
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160022
+base-commit: 076b65f0047fa1c7896fd78a5b7ed1e9d4c3ec7c
