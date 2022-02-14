@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jax: 0.2.28 -> 0.3.0
-Date: Mon, 14 Feb 2022 21:48:40 +0000
-Message-ID: <159099.merged.1644875320@nixpkgs.nixlore.dev>
-In-Reply-To: <159099@nixpkgs.nixlore.dev>
-References: <159099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.0.1 -> 1.0.2
+Date: Mon, 14 Feb 2022 22:56:33 +0000
+Message-ID: <159330.merged.1644879393@nixpkgs.nixlore.dev>
+In-Reply-To: <159330@nixpkgs.nixlore.dev>
+References: <159330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159099
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159330
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f066827d11883350dff58a211993f2bbfaf6a0.
+Merged into master as 13df7994ee965fbebb5f8d1d18e1aa5d44f339d5.
