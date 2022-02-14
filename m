@@ -1,40 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuwii" <kuwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.greeclimate: 1.0.2 -> 1.0.3
-Date: Mon, 14 Feb 2022 05:06:26 +0000
-Message-ID: <159939.patch.dc4d6ca55111@nixpkgs.nixlore.dev>
-In-Reply-To: <159939@nixpkgs.nixlore.dev>
-References: <159939@nixpkgs.nixlore.dev>
+Subject: Unable to build spice-gtk package: Python module pyparsing not found
+Date: Mon, 14 Feb 2022 05:15:07 +0000
+Message-ID: <159940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159939/commits/dc4d6ca551113c86656fba362f17c8ec093a4776
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159940
+X-GitHub-Login: kuwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/greeclimate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/greeclimate/default.nix b/pkgs/development/python-modules/greeclimate/default.nix
-index 408fd93f1f6e..a5119751ae63 100644
---- a/pkgs/development/python-modules/greeclimate/default.nix
-+++ b/pkgs/development/python-modules/greeclimate/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "greeclimate";
--  version = "1.0.2";
-+  version = "1.0.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "cmroche";
-     repo = "greeclimate";
-     rev = "v${version}";
--    hash = "sha256-Y8IgqrU8zzV020qwyyb57Tp2j7laQ3JsCOCYBuf8vsQ=";
-+    hash = "sha256-z8X/AZx5Vam7nqYTjhhyXz7E23Crf5vLlNhWXLGSMcs=";
-   };
- 
-   postPatch = ''
+When `spice-gtk` is in `environment.systemPackages`, `nixos-rebuild` will fail at building the package.
+
+Related logs:
+
+```
+spice-common| Program python3 found: YES (/nix/store/afi0ysqw20yiiw2gr2d28dx40bc4ddf8-python3-3.9.10/bin/python3.9)
+spice-common| Message: Checking for python module six
+spice-common| Message: Checking for python module pyparsing
+
+subprojects/spice-common/meson.build:140:6: ERROR: Problem encountered: Python module pyparsing not found
+
+A full log can be found at /build/spice-gtk-0.37/build/meson-logs/meson-log.txt
+error: builder for '/nix/store/mgs5j3b4baqjw322k7gfhx8if3wgssq3-spice-gtk-0.37.drv' failed with exit code 1
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `spice-gtk` to `environment.systemPackages` of configurations.
+2. Update channel by `sudo nix-channel --update`.
+3. Rebuild system by `sudo nixos-rebuild boot`.
+4. The error occurs.
+
+### Expected behavior
+
+The rebuild process should success without error.
+
+### Screenshots
+
+![Screenshot_20220214_130543](https://user-images.githubusercontent.com/10705175/153803810-bdaac02b-3fab-4c57-8d14-ef2ad8b26a07.png)
+
+### Notify maintainers
+
+@xeji
+
+### Metadata
+
+Output of `nix-shell -p nix-info --run "nix-info -m"`:
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.98, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/159940
