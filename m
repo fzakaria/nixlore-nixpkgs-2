@@ -1,27 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
-Date: Mon, 14 Feb 2022 18:57:21 +0000
-Message-ID: <157622.rc806148367@nixpkgs.nixlore.dev>
-In-Reply-To: <157622.rc796196909@nixpkgs.nixlore.dev>
-References: <157622@nixpkgs.nixlore.dev> <157622.rc796196909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 2.8.0.beta11 -> 2.9.0.beta1
+Date: Mon, 14 Feb 2022 20:42:35 +0000
+Message-ID: <157646.c1039537500@nixpkgs.nixlore.dev>
+In-Reply-To: <157646@nixpkgs.nixlore.dev>
+References: <157646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#discussion_r806148367
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157646#issuecomment-1039537500
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -810,6 +810,16 @@ self: super: {
-> [...]
->  
-> +  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
-> +  # https://github.com/NixOS/nixpkgs/issues/157609
-> +  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
-> +    src = old.src.overrideAttrs (_: {
-> +      sha256 = if stdenv.isDarwin
-> +        then "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5"
-> +        else "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
-
-@jonringer, no particular rush, but just wanted to poke you to make sure this thread didn't get dropped.
+This is still working fine for me and there is a new version, so I'm going to merge this and open a PR for the new version. If there's other issues uncovered we can fix them on that one.
