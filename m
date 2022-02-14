@@ -1,34 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] python3Packages.hypothesmith: configure parallel build
-Date: Mon, 14 Feb 2022 23:34:17 +0000
-Message-ID: <160067.patch.bef19b759f00@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] isso: fix check phase
+Date: Mon, 14 Feb 2022 23:34:18 +0000
+Message-ID: <160067.patch.83c88278c3c8@nixpkgs.nixlore.dev>
 In-Reply-To: <160067@nixpkgs.nixlore.dev>
 References: <160067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160067/commits/bef19b759f000cd0b2c83665f621cc54c4430188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160067/commits/83c88278c3c845d7183c3280ce975a6d36f375eb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Including pytest-xdist without configuring it has no effect...
 ---
- pkgs/development/python-modules/hypothesmith/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/servers/isso/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hypothesmith/default.nix b/pkgs/development/python-modules/hypothesmith/default.nix
-index d1a6625e8c7b..8fe65b3f4d7b 100644
---- a/pkgs/development/python-modules/hypothesmith/default.nix
-+++ b/pkgs/development/python-modules/hypothesmith/default.nix
-@@ -18,6 +18,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/servers/isso/default.nix b/pkgs/servers/isso/default.nix
+index f02fc8df3b1b..4368663ef796 100644
+--- a/pkgs/servers/isso/default.nix
++++ b/pkgs/servers/isso/default.nix
+@@ -50,7 +50,9 @@ with python3Packages; buildPythonApplication rec {
+   checkInputs = [ nose ];
  
-   checkInputs = [ black parso pytestCheckHook pytest-cov pytest-xdist ];
+   checkPhase = ''
+-    ${python.interpreter} setup.py nosetests
++    runHook preCheck
++    ${python.interpreter} -m nose
++    runHook postCheck
+   '';
  
-+  pytestFlagsArray = [
-+    "--numprocesses $NIX_BUILD_CORES"
-+  ];
-+
-   pythonImportsCheck = [ "hypothesmith" ];
- 
-   meta = with lib; {
+   passthru.tests = { inherit (nixosTests) isso; };
