@@ -1,15 +1,15 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux_zen: 5.15.11-zen1 -> v5.16.4-zen1
-Date: Sun, 13 Feb 2022 16:37:34 +0000
-Message-ID: <155391.closed.1644770254@nixpkgs.nixlore.dev>
-In-Reply-To: <155391@nixpkgs.nixlore.dev>
-References: <155391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: add support for passing custom build options when using the shard builder
+Date: Mon, 14 Feb 2022 03:08:10 +0000
+Message-ID: <155444.c1038580079@nixpkgs.nixlore.dev>
+In-Reply-To: <155444@nixpkgs.nixlore.dev>
+References: <155444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155391
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155444#issuecomment-1038580079
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixes #118025
