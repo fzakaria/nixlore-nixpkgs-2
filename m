@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] (k)vdo: init
-Date: Mon, 14 Feb 2022 15:54:38 +0000
-Message-ID: <154981.rc805986926@nixpkgs.nixlore.dev>
+Date: Mon, 14 Feb 2022 16:00:57 +0000
+Message-ID: <154981.rc805993590@nixpkgs.nixlore.dev>
 In-Reply-To: <154981.rc805349857@nixpkgs.nixlore.dev>
 References: <154981@nixpkgs.nixlore.dev> <154981.rc805349857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r805986926
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r805993590
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        type = types.package;
 > -      default = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
 
-It shouldn't be, that's what line 44 does. It's in `(mkIf cfg.dmeventd.enable { […] }`. Then line 89 sets the lvm2_vdo package when vdo is enabled. I think (and hope) I have all the priorities in order here, but vdo (999) should override mkDefault, should override mkOptionDefault.
-
-We use dmeventd to automatically (try to) grow thinpools, once they become too full. I guess I could try to put that into a nixos test.
+Oh right. Well, I guess having a vdo test if vdo includes dmevents could indeed be convincing (then if something breaks dmeventd, maybe the issue will be convertible to a test).
