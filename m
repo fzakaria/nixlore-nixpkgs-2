@@ -1,36 +1,57 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] coreboot-toolchain: Fix update script
-Date: Mon, 14 Feb 2022 12:52:11 +0000
-Message-ID: <159983.patch.c1cb95b42154@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coreboot-toolchain: 4.15 -> 4.16
+Date: Mon, 14 Feb 2022 12:52:12 +0000
+Message-ID: <159983.patch.953c9a5d6e16@nixpkgs.nixlore.dev>
 In-Reply-To: <159983@nixpkgs.nixlore.dev>
 References: <159983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159983/commits/c1cb95b42154f73a9931aa83980478ec34016001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159983/commits/953c9a5d6e162ee35455f13b77d2c4d279356223
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-coreboot-toolchain is a package set now and contains the toolchains for
-various platforms. Thus, fix the update script by renaming the package
-name to `coreboot-toolchain.i386`.
-
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/development/tools/misc/coreboot-toolchain/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/misc/coreboot-toolchain/default.nix | 4 ++--
+ pkgs/development/tools/misc/coreboot-toolchain/stable.nix  | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/update.sh b/pkgs/development/tools/misc/coreboot-toolchain/update.sh
-index d4c348a5d0c7..3acf22e2cd7d 100755
---- a/pkgs/development/tools/misc/coreboot-toolchain/update.sh
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/update.sh
-@@ -8,7 +8,7 @@ fi
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+index d746a6d1ff33..c49fb15610e3 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+@@ -17,12 +17,12 @@ let
  
- pkg_dir="$(dirname "$0")"
+     stdenvNoCC.mkDerivation rec {
+       pname = "coreboot-toolchain-${arch}";
+-      version = "4.15";
++      version = "4.16";
  
--src="$(nix-build . --no-out-link -A coreboot-toolchain.src)"
-+src="$(nix-build . --no-out-link -A coreboot-toolchain.i386.src)"
- urls=$($src/util/crossgcc/buildgcc -u)
- 
- tmp=$(mktemp)
+       src = fetchgit {
+         url = "https://review.coreboot.org/coreboot";
+         rev = version;
+-        sha256 = "1qsb2ca22h5f0iwc254qsfm7qcn8967ir8aybdxa1pakgmnfsyp9";
++        sha256 = "073n8yid3v0l9wgwnrdqrlgzaj9mnhs33a007dgr7xq3z0iw3i52";
+         fetchSubmodules = false;
+         leaveDotGit = true;
+         postFetch = ''
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
+index 9460353873e4..64ee3da1ad92 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
+@@ -35,10 +35,10 @@
+     };
+   }
+   {
+-    name = "acpica-unix2-20210331.tar.gz";
++    name = "acpica-unix2-20211217.tar.gz";
+     archive = fetchurl {
+-      sha256 = "1h98pvc9iy1c49cid0ppjwk5zsy2m1xbvfqb72pkwkrd4rn35arx";
+-      url = "https://acpica.org/sites/acpica/files/acpica-unix2-20210331.tar.gz";
++      sha256 = "0521hmaw2zhi0mpgnaf2i83dykfgql4bx98cg7xqy8wmj649z194";
++      url = "https://acpica.org/sites/acpica/files/acpica-unix2-20211217.tar.gz";
+     };
+   }
+   {
