@@ -1,40 +1,63 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n: 0.163.0 -> 0.163.1
-Date: Mon, 14 Feb 2022 13:05:20 +0000
-Message-ID: <159984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: 0.163.0 -> 0.163.1
+Date: Mon, 14 Feb 2022 13:05:21 +0000
+Message-ID: <159984.patch.aa7a86be624f@nixpkgs.nixlore.dev>
+In-Reply-To: <159984@nixpkgs.nixlore.dev>
+References: <159984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159984/commits/aa7a86be624f58097cf06f88af6015fd2c327914
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Emergency upstream hotfix for broken OAuth logins.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/159984
-base-commit: a96df5ae43521ed26f5b0b8c4018b21d3e97f73c
+ .../networking/n8n/node-packages.nix             | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/n8n/node-packages.nix b/pkgs/applications/networking/n8n/node-packages.nix
+index 231297c6b7b9..ed813881a111 100644
+--- a/pkgs/applications/networking/n8n/node-packages.nix
++++ b/pkgs/applications/networking/n8n/node-packages.nix
+@@ -7015,13 +7015,13 @@ let
+         sha1 = "021e4d9c7705f21bbf37d03ceb58767402774c64";
+       };
+     };
+-    "url-parse-1.5.5" = {
++    "url-parse-1.5.6" = {
+       name = "url-parse";
+       packageName = "url-parse";
+-      version = "1.5.5";
++      version = "1.5.6";
+       src = fetchurl {
+-        url = "https://registry.npmjs.org/url-parse/-/url-parse-1.5.5.tgz";
+-        sha512 = "LYNZ15yZDI+HPHUji/yJpj+MnWvQuPZIOJ+gDtHM6gJq33bbmXLfgODIic6SE8tLLes5KWPjZnI3dWlPG6JiTg==";
++        url = "https://registry.npmjs.org/url-parse/-/url-parse-1.5.6.tgz";
++        sha512 = "xj3QdUJ1DttD1LeSfvJlU1eiF1RvBSBfUu8GplFGdUzSO28y5yUtEl7wb//PI4Af6qh0o/K8545vUmucRrfWsw==";
+       };
+     };
+     "utf7-1.0.2" = {
+@@ -7462,10 +7462,10 @@ in
+   n8n = nodeEnv.buildNodePackage {
+     name = "n8n";
+     packageName = "n8n";
+-    version = "0.163.0";
++    version = "0.163.1";
+     src = fetchurl {
+-      url = "https://registry.npmjs.org/n8n/-/n8n-0.163.0.tgz";
+-      sha512 = "7znPwaONZgCGJKfkjkHP/zTsPiSf7+Wun6TjQ9j/NmyMiPku99EiwDtH3lW5GFCcy+Doo4GUVMqXpEM8GOcNVw==";
++      url = "https://registry.npmjs.org/n8n/-/n8n-0.163.1.tgz";
++      sha512 = "lhup+qIy3cG0oWvBuOWi57Tn3F2k5NBD00KJ3ilKgnk4VsY+LmAca2xvyZNKvlRPa9i++3ukG6XioPTDuXylgw==";
+     };
+     dependencies = [
+       (sources."@azure/abort-controller-1.0.5" // {
+@@ -8627,7 +8627,7 @@ in
+           sources."punycode-1.3.2"
+         ];
+       })
+-      sources."url-parse-1.5.5"
++      sources."url-parse-1.5.6"
+       (sources."utf7-1.0.2" // {
+         dependencies = [
+           sources."semver-5.3.0"
