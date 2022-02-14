@@ -1,19 +1,19 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epgstation crashes on startup
-Date: Sun, 13 Feb 2022 17:43:03 +0000
-Message-ID: <157148.c1038291074@nixpkgs.nixlore.dev>
-In-Reply-To: <157148@nixpkgs.nixlore.dev>
-References: <157148@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/15]_=F0=9F=8F=A1_home-assistant:_spring_cleaning?=
+Date: Mon, 14 Feb 2022 01:56:11 +0000
+Message-ID: <157213.c1038544853@nixpkgs.nixlore.dev>
+In-Reply-To: <157213@nixpkgs.nixlore.dev>
+References: <157213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157148#issuecomment-1038291074
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213#issuecomment-1038544853
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally got a working PR for EPGStation v2 at #159865. There are a some incompatibilities with the current version, so it's probably best to try it out in a separate nixos-container (or create a backup).
+I have walked through these changes with @maralorn and I'm thankful for this feedback. :pray: 
 
-The changes are outlined in the following release notes:
+I now consider this set of changes ready for the final review period. :hourglass: 
 
-https://github.com/NixOS/nixpkgs/pull/159865/files#diff-c4e7867373180169c0f6ba7aaa78186824f470175414d11efb7e72ad900fa666
+If you have any input on the changes that are in the given scope right now, post them ASAP.
