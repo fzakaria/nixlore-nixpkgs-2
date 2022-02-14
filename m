@@ -1,27 +1,38 @@
-From: "tournemire" <tournemire@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dino: 0.2.2 -> 0.3.0
-Date: Mon, 14 Feb 2022 17:52:01 +0000
-Message-ID: <159859.rc806098314@nixpkgs.nixlore.dev>
-In-Reply-To: <159859.rc805400607@nixpkgs.nixlore.dev>
-References: <159859@nixpkgs.nixlore.dev> <159859.rc805400607@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/37] haskellPackages: update stackage and hackage
+Date: Mon, 14 Feb 2022 17:52:05 +0000
+Message-ID: <160015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159859#discussion_r806098314
-X-GitHub-Login: tournemire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160015
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-> @@ -56,6 +57,13 @@ stdenv.mkDerivation rec {
-> [...]
->      librsvg
-> +    gspell
-> +    srtp
-> +    libnice
-> +    gnutls
-> +    gst_all_1.gstreamer
-> +    gst_all_1.gst-plugins-base
-> +    gst_all_1.gst-plugins-good
+### This Merge
 
-Thank you. As I don't have a test setup myself, I'm going to rely on your input for this.
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #158410. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160015
+base-commit: b480ae19aace772edb26926096770dfe745b19bc
