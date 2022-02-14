@@ -1,58 +1,57 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vengi-tools: 0.0.17 -> 0.0.18
-Date: Mon, 14 Feb 2022 11:09:53 +0000
-Message-ID: <159975.patch.7d87dadcea02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "vengi-tools: remove failing roundtrip test"
+Date: Mon, 14 Feb 2022 11:09:54 +0000
+Message-ID: <159975.patch.97879bb90d12@nixpkgs.nixlore.dev>
 In-Reply-To: <159975@nixpkgs.nixlore.dev>
 References: <159975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159975/commits/7d87dadcea02862b5c934d0f3b4114bf612b0bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159975/commits/97879bb90d12acba027cc9a5d4e0a588429e95d2
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 50dae31a148317bdf892cffb4e6b03d038cb2b49.
 ---
- .../graphics/vengi-tools/default.nix          | 22 ++-----------------
- 1 file changed, 2 insertions(+), 20 deletions(-)
+ .../applications/graphics/vengi-tools/default.nix |  4 +---
+ .../vengi-tools/test-voxconvert-roundtrip.nix     | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
 
 diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
-index 70cbabb4e796..182f9a4f064e 100644
+index 182f9a4f064e..eb5033a4a97c 100644
 --- a/pkgs/applications/graphics/vengi-tools/default.nix
 +++ b/pkgs/applications/graphics/vengi-tools/default.nix
-@@ -29,33 +29,15 @@
+@@ -87,9 +87,7 @@ stdenv.mkDerivation rec {
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "vengi-tools";
--  version = "0.0.17";
-+  version = "0.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "mgerhardy";
-     repo = "vengi";
-     rev = "v${version}";
--    sha256 = "sha256-h+R9L0BBD3NSFWUh43g4V2LBcNyqVInBeJiOLY03nRk=";
-+    sha256 = "sha256-Ur1X5FhOa87jbjWBXievBfCHW+qP/8bqLiyKAC8+KU4=";
+   passthru.tests = {
+-    # There used to be a roundtrip test here, but it started failing on 0.0.17
+-    # Relevant upstream ticket:
+-    # https://github.com/mgerhardy/vengi/issues/113
++    voxconvert-roundtrip = callPackage ./test-voxconvert-roundtrip.nix {};
+     voxconvert-all-formats = callPackage ./test-voxconvert-all-formats.nix {};
+     run-voxedit = nixosTests.vengi-tools;
    };
- 
--  # Patch from the project's author for fixing an issue with AnimationShaders.h
--  # not being included when turning off some components
--  patches = [(writeText "vengi-tools-fix-build.patch" ''
--    diff --git a/src/modules/voxelworldrender/CMakeLists.txt b/src/modules/voxelworldrender/CMakeLists.txt
--    index aebe5f97b..903e62b37 100644
--    --- a/src/modules/voxelworldrender/CMakeLists.txt
--    +++ b/src/modules/voxelworldrender/CMakeLists.txt
--    @@ -27,7 +27,7 @@ set(FILES
--            voxel/models/plants/3.qb
--            voxel/models/plants/4.qb
--     )
--    -engine_add_module(TARGET ''${LIB} SRCS ''${SRCS} ''${SRCS_SHADERS} FILES ''${FILES} DEPENDENCIES frontend voxelrender)
--    +engine_add_module(TARGET ''${LIB} SRCS ''${SRCS} ''${SRCS_SHADERS} FILES ''${FILES} DEPENDENCIES animation frontend voxelrender)
--     generate_shaders(''${LIB} world water postprocess)
--
--     set(TEST_SRCS
--  '')];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+diff --git a/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix b/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
+new file mode 100644
+index 000000000000..3d324d2c38d4
+--- /dev/null
++++ b/pkgs/applications/graphics/vengi-tools/test-voxconvert-roundtrip.nix
+@@ -0,0 +1,15 @@
++{ stdenv
++, vengi-tools
++}:
++
++stdenv.mkDerivation {
++  name = "vengi-tools-test-voxconvert-roundtrip";
++  meta.timeout = 10;
++  buildCommand = ''
++    ${vengi-tools}/bin/vengi-voxconvert --input ${vengi-tools}/share/vengi-voxedit/chr_knight.qb --output chr_knight.vox
++    ${vengi-tools}/bin/vengi-voxconvert --input chr_knight.vox --output chr_knight.qb
++    ${vengi-tools}/bin/vengi-voxconvert --input chr_knight.qb --output chr_knight1.vox
++    diff chr_knight.vox chr_knight1.vox
++    touch $out
++  '';
++}
