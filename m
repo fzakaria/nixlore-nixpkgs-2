@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ibis-framework: relax atpublic constraint
-Date: Mon, 14 Feb 2022 16:05:11 +0000
-Message-ID: <160001.c1039263864@nixpkgs.nixlore.dev>
-In-Reply-To: <160001@nixpkgs.nixlore.dev>
-References: <160001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.treeo: 0.4.0 -> 0.0.9
+Date: Mon, 14 Feb 2022 16:07:59 +0000
+Message-ID: <159933.c1039267244@nixpkgs.nixlore.dev>
+In-Reply-To: <159933@nixpkgs.nixlore.dev>
+References: <159933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160001#issuecomment-1039263864
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159933#issuecomment-1039267244
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Maybe I'm missing something but I don't see any indication that 0.4.0 was an accident in the release notes. Is there a reference for this?
 
-  2 packages built:
-
-- python310Packages.ibis-framework
-- python39Packages.ibis-framework
+Compare the version history on PyPI with the one on GitHub.
