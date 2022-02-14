@@ -1,15 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
-Date: Mon, 14 Feb 2022 13:09:29 +0000
-Message-ID: <152113.c1039066961@nixpkgs.nixlore.dev>
-In-Reply-To: <152113@nixpkgs.nixlore.dev>
-References: <152113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
+Date: Mon, 14 Feb 2022 17:53:21 +0000
+Message-ID: <152160.c1039379902@nixpkgs.nixlore.dev>
+In-Reply-To: <152160@nixpkgs.nixlore.dev>
+References: <152160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1039066961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#issuecomment-1039379902
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a family member try this out and they remarked that it was missing a `.desktop` file. If the upstream does not provide one, one should be created using `makeDesktopItem`.
+Updated to 1.2.2. Needed to pin uvicorn to stay compatible with asgiref. Fixed django-auth-ldap (#160012) which got broken in the latest python-updates cycle.
+
+And still gunicorn is crashing in the NixOS test. Would love for more eyes on this.
