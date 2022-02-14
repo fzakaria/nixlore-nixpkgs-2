@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pywizlight: 0.5.6 -> 0.5.8
-Date: Mon, 14 Feb 2022 07:04:11 +0000
-Message-ID: <159948.patch.5d383596c244@nixpkgs.nixlore.dev>
-In-Reply-To: <159948@nixpkgs.nixlore.dev>
-References: <159948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.treeo: 0.4.0 -> 0.0.9
+Date: Mon, 14 Feb 2022 07:14:01 +0000
+Message-ID: <159933.c1038732382@nixpkgs.nixlore.dev>
+In-Reply-To: <159933@nixpkgs.nixlore.dev>
+References: <159933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159948/commits/5d383596c24410a3efbe5cad3a5480fe83b185df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159933#issuecomment-1038732382
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywizlight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> just confused re the version downgrade. o/w LGTM. if the 0.0.9 version is actually newer than 0.4.0, I think it my actually be preferable to just move to an `unstable-yyyy-mm-dd` version.
 
-diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
-index e02fb8fd835f..91dabf40e93d 100644
---- a/pkgs/development/python-modules/pywizlight/default.nix
-+++ b/pkgs/development/python-modules/pywizlight/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pywizlight";
--  version = "0.5.6";
-+  version = "0.5.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sbidy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-yXEtBztfXlpM5DHSy8z+iuWsQxoAQKa9v/8lYod/gvQ=";
-+    sha256 = "sha256-8VDneIfZ2o96fOdSRxDbbGg6rEsqdNTyfT7amnEYvBI=";
-   };
- 
-   propagatedBuildInputs = [
+The previous version was accidentally called 0.4.0 instead of 0.0.4. See https://github.com/cgarciae/treeo/releases and https://pypi.org/project/treeo/#history.
+So 0.0.9 is the most recent version.
+I don't see why we should deviate from upstream versioning.
