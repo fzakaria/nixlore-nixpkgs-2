@@ -1,19 +1,21 @@
-From: "ndl" <ndl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.treeo: 0.4.0 -> 0.0.9
-Date: Mon, 14 Feb 2022 20:58:06 +0000
-Message-ID: <159933.r882176584@nixpkgs.nixlore.dev>
-In-Reply-To: <159933@nixpkgs.nixlore.dev>
-References: <159933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lv2: reduce closure
+Date: Mon, 14 Feb 2022 21:01:13 +0000
+Message-ID: <159875.rc806235440@nixpkgs.nixlore.dev>
+In-Reply-To: <159875.rc806197771@nixpkgs.nixlore.dev>
+References: <159875@nixpkgs.nixlore.dev> <159875.rc806197771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159933#pullrequestreview-882176584
-X-GitHub-Login: ndl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159875#discussion_r806235440
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/audio/lv2/default.nix b/pkgs/development/libraries/audio/lv2/default.nix
+> @@ -1,18 +1,32 @@
+> -{ lib, stdenv, fetchurl, gtk2, libsndfile, pkg-config, python3, wafHook }:
 
-Using `0.0.9` instead of `0.4.0` looks the right step, thanks for catching the issue!
+I'm not dropping it anymore.
 
-The only issue is with propagating `jaxlib`, please revert that part and I'll approve the rest.
+Exclusion of gtk2 also makes generation of some extensions not possible.
