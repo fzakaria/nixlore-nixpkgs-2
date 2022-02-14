@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add dataFolder option to vaultwarden service
-Date: Mon, 14 Feb 2022 20:10:47 +0000
-Message-ID: <159973.r882133291@nixpkgs.nixlore.dev>
-In-Reply-To: <159973@nixpkgs.nixlore.dev>
-References: <159973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.28.24 -> 0.28.25
+Date: Mon, 14 Feb 2022 20:11:06 +0000
+Message-ID: <160022.merged.1644869466@nixpkgs.nixlore.dev>
+In-Reply-To: <160022@nixpkgs.nixlore.dev>
+References: <160022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159973#pullrequestreview-882133291
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160022
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Additional to the suggested change bellow you should wrap the `StateDirectory` directive in a `mkIf (cfg.dataDir == "/var/lib/vaultwarden")` condition so you aren't creating a directory for no reason.
+Merged into master as c066c3a115f52f4d0fe0f97105a5919aa036fcf0.
