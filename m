@@ -1,20 +1,20 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon (Gala) spamming logs with assertion failures (clutter_paint_volume_set_width)
-Date: Mon, 14 Feb 2022 12:45:31 +0000
-Message-ID: <159981.c1039044517@nixpkgs.nixlore.dev>
-In-Reply-To: <159981@nixpkgs.nixlore.dev>
-References: <159981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.xxh: 0.8.8 -> 0.8.9
+Date: Mon, 14 Feb 2022 12:45:38 +0000
+Message-ID: <159971.c1039044618@nixpkgs.nixlore.dev>
+In-Reply-To: <159971@nixpkgs.nixlore.dev>
+References: <159971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159981#issuecomment-1039044517
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159971#issuecomment-1039044618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I am reading this correctly, Gala uses the Mutter fork of Clutter.
+Result of `nixpkgs-review pr 159971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Here are the asserts that I am hitting:
+  2 packages built:
 
-* https://gitlab.gnome.org/GNOME/mutter/-/blob/b7f7b82b891a702aa55b33ba8a33054829b92509/clutter/clutter/clutter-paint-volume.c#L257
-* https://gitlab.gnome.org/GNOME/mutter/-/blob/b7f7b82b891a702aa55b33ba8a33054829b92509/clutter/clutter/clutter-paint-volume.c#L350
+- python310Packages.xxh
+- xxh (python39Packages.xxh)
