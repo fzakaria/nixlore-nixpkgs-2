@@ -1,45 +1,31 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smpeg: rename name to pname&version
-Date: Mon, 14 Feb 2022 19:08:23 +0000
-Message-ID: <160027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smpeg: rename name to pname&version
+Date: Mon, 14 Feb 2022 19:08:24 +0000
+Message-ID: <160027.patch.449cde714d46@nixpkgs.nixlore.dev>
+In-Reply-To: <160027@nixpkgs.nixlore.dev>
+References: <160027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160027/commits/449cde714d46dc6766781a7e30e4a1cd1bbd375b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-```
-$ ./maintainers/scripts/rebuild-amount.sh  HEAD^
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-     17 x86_64-darwin
-    121 x86_64-linux
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160027
-base-commit: c8fce94f429a8638c8147ccef07cf89f15c8e29a
+ pkgs/development/libraries/smpeg/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/smpeg/default.nix b/pkgs/development/libraries/smpeg/default.nix
+index 83b4b2193c03..b671f47bf8cc 100644
+--- a/pkgs/development/libraries/smpeg/default.nix
++++ b/pkgs/development/libraries/smpeg/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchsvn, SDL, autoconf, automake, libtool, gtk2, m4, pkg-config, libGLU, libGL, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "smpeg-svn${version}";
++  pname = "smpeg-svn";
+   version = "390";
+ 
+   src = fetchsvn {
