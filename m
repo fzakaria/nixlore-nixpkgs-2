@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 0.162.0 -> 0.163.0
-Date: Mon, 14 Feb 2022 01:57:11 +0000
-Message-ID: <159823.merged.1644803831@nixpkgs.nixlore.dev>
-In-Reply-To: <159823@nixpkgs.nixlore.dev>
-References: <159823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] linuxPackages.*: various fixes related to cross compilation
+Date: Mon, 14 Feb 2022 02:00:02 +0000
+Message-ID: <159925.c1038546254@nixpkgs.nixlore.dev>
+In-Reply-To: <159925@nixpkgs.nixlore.dev>
+References: <159925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159823
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925#issuecomment-1038546254
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5da457e98508fb20465723e5d1f34bd02bb5e1.
+Shall we also clarify the usage of `kernel.moduleBuildDependencies`, previously it only contains `libelf` for kernel 4.14+, however it is mostly passed as `nativeBuildInputs`, which does not seem appropriate, but `libelf` seems to be extraneous anyway.
