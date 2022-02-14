@@ -1,67 +1,73 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/37] haskellPackages.http-client-restricted: pin to 0.0.4 for stackage compat
-Date: Mon, 14 Feb 2022 17:52:39 +0000
-Message-ID: <160015.patch.9b4f621741de@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/37] haskellPackages.utc: mark as broken
+Date: Mon, 14 Feb 2022 17:52:40 +0000
+Message-ID: <160015.patch.8c50dc598f37@nixpkgs.nixlore.dev>
 In-Reply-To: <160015@nixpkgs.nixlore.dev>
 References: <160015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160015/commits/9b4f621741dec9e9d8a3444f0a3b776707d9d14a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160015/commits/8c50dc598f375089177c5ea6b40482b5dd9d68ec
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/main.yaml         |  2 ++
- .../haskell-modules/hackage-packages.nix        | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
+utc has been unmaintained for a while now (last commit was 2016). We
+duct taped it to keep it compiling, but now System.Clock is no longer
+importable safely. I think it's time to lay it to rest, as it also has
+some severe bugs causing it to produce incorrect results.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 7ab2a4a2725e..2ecfb76784d5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -134,6 +134,8 @@ default-package-overrides:
-   # On the recommendation of hnix author:
-   # https://github.com/NixOS/nixpkgs/pull/154461#issuecomment-1015511883
-   - hnix < 0.15
-+  # needs http-client >= 0.7.11 which isn't part of Stackage LTS 18
-+  - http-client-restricted < 0.0.5
+It's a bit sad, as I think it would be the better time library. Maybe
+I'll try to become the hackage maintainer at some point [1].
+
+[1]: https://github.com/lpeterse/haskell-utc/issues/8#issuecomment-786653135
+---
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 -------
+ .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix      | 2 ++
+ 3 files changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2ce217ab5f75..4cf5867c6571 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1268,13 +1268,6 @@ self: super: {
+   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
+   reflex-dom-core = doDistribute (unmarkBroken (dontCheck (doJailbreak super.reflex-dom-core)));
  
- extra-packages:
-   - base16-bytestring < 1               # required for cabal-install etc.
+-  # add unreleased commit fixing version constraint as a patch
+-  # Can be removed if https://github.com/lpeterse/haskell-utc/issues/8 is resolved
+-  utc = appendPatch (pkgs.fetchpatch {
+-    url = "https://github.com/lpeterse/haskell-utc/commit/e4502c08591e80d411129bb7c0414539f6302aaf.diff";
+-    sha256 = "0v6kv1d4syjzgzc2s7a76c6k4vminlcq62n7jg3nn9xd00gwmmv7";
+-  }) super.utc;
+-
+   # Tests disabled because they assume to run in the whole jsaddle repo and not the hackage tarbal of jsaddle-warp.
+   jsaddle-warp = dontCheck super.jsaddle-warp;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3cf0c166cc50..af10c05cbaad 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5243,6 +5243,7 @@ broken-packages:
+   - urxml
+   - users-mysql-haskell
+   - users-persistent
++  - utc
+   - utf
+   - utf8-prelude
+   - utf8-validator
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 3b34aa8a5a52..35126e03a8f7 100644
+index 35126e03a8f7..64277ad5e26c 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -148411,6 +148411,22 @@ self: {
-      }) {};
- 
-   "http-client-restricted" = callPackage
-+    ({ mkDerivation, base, connection, data-default, http-client
-+     , http-client-tls, network, network-bsd, utf8-string
-+     }:
-+     mkDerivation {
-+       pname = "http-client-restricted";
-+       version = "0.0.4";
-+       sha256 = "0jljvfjbdjxj61m6nznysbh9y7nszrzmdv0i8ndxgshnmc19q9h1";
-+       libraryHaskellDepends = [
-+         base connection data-default http-client http-client-tls network
-+         network-bsd utf8-string
-+       ];
-+       description = "restricting the servers that http-client will use";
-+       license = lib.licenses.mit;
-+     }) {};
-+
-+  "http-client-restricted_0_0_5" = callPackage
-     ({ mkDerivation, base, connection, data-default, http-client
-      , http-client-tls, network, network-bsd, utf8-string
-      }:
-@@ -148424,6 +148440,7 @@ self: {
+@@ -289023,7 +289023,9 @@ self: {
         ];
-        description = "restricting the servers that http-client will use";
+        description = "A pragmatic time and date library";
         license = lib.licenses.mit;
 +       hydraPlatforms = lib.platforms.none;
+        maintainers = with lib.maintainers; [ sternenseemann ];
++       broken = true;
       }) {};
  
-   "http-client-session" = callPackage
+   "utf" = callPackage
