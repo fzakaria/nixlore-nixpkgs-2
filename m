@@ -1,27 +1,23 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/cloudflared: init
-Date: Sat, 12 Feb 2022 23:44:48 +0000
-Message-ID: <141330.rc805216884@nixpkgs.nixlore.dev>
-In-Reply-To: <141330.rc730252299@nixpkgs.nixlore.dev>
-References: <141330@nixpkgs.nixlore.dev> <141330.rc730252299@nixpkgs.nixlore.dev>
+Subject: Re: gnome ISO: limit exceeded
+Date: Mon, 14 Feb 2022 20:39:43 +0000
+Message-ID: <141521.c1039535209@nixpkgs.nixlore.dev>
+In-Reply-To: <141521@nixpkgs.nixlore.dev>
+References: <141521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141330#discussion_r805216884
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141521#issuecomment-1039535209
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      enable = mkEnableOption "cloudflared";
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.cloudflared;
-> +        description = "The cloudflared package to use";
-> +        example = literalExpression ''pkgs.cloudflared'';
-> +      };
-> +      config = mkOption {
+You can run `nix-tree` on the closure that the image is built from:
 
-Thanks for citing the RFC. That's authoritative.
+```sh
+nix-tree "$(nix-build -E '(import nixos/lib/eval-config.nix {
+  modules = [
+    nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
+  ];
+}).config.isoImage.storeContents')"
+```
