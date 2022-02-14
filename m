@@ -1,26 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-pytz: 2021.3.4 -> 2021.3.5
-Date: Mon, 14 Feb 2022 08:15:21 +0000
-Message-ID: <159951.c1038781259@nixpkgs.nixlore.dev>
-In-Reply-To: <159951@nixpkgs.nixlore.dev>
-References: <159951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.puremagic: 1.11 -> 1.12
+Date: Mon, 14 Feb 2022 08:17:15 +0000
+Message-ID: <159930.r881279300@nixpkgs.nixlore.dev>
+In-Reply-To: <159930@nixpkgs.nixlore.dev>
+References: <159930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159951#issuecomment-1038781259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159930#pullrequestreview-881279300
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.ridwell
-- home-assistant-component-tests.simplisafe
-- python310Packages.aioridwell
-- python310Packages.simplisafe-python
-- python310Packages.types-pytz
-- python39Packages.aioridwell
-- python39Packages.simplisafe-python
-- python39Packages.types-pytz
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
