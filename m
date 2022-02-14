@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] duckdb: enable extensions
-Date: Mon, 14 Feb 2022 10:33:38 +0000
-Message-ID: <159526.c1038921277@nixpkgs.nixlore.dev>
-In-Reply-To: <159526@nixpkgs.nixlore.dev>
-References: <159526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlist: 0.0.1 -> 1.0.0
+Date: Mon, 14 Feb 2022 10:36:05 +0000
+Message-ID: <159427.merged.1644834965@nixpkgs.nixlore.dev>
+In-Reply-To: <159427@nixpkgs.nixlore.dev>
+References: <159427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159526#issuecomment-1038921277
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159427
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Would you mind reviewing this?
+Merged into master as cff9c152445474fd6c1c7c7e757d762780f18b7c.
