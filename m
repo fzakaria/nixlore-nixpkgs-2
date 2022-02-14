@@ -1,19 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Mon, 14 Feb 2022 14:21:46 +0000
-Message-ID: <159546.r881697967@nixpkgs.nixlore.dev>
-In-Reply-To: <159546@nixpkgs.nixlore.dev>
-References: <159546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-dateutil: init at 2.8.9
+Date: Mon, 14 Feb 2022 16:08:59 +0000
+Message-ID: <159247.rc806001535@nixpkgs.nixlore.dev>
+In-Reply-To: <159247.rc805036201@nixpkgs.nixlore.dev>
+References: <159247@nixpkgs.nixlore.dev> <159247.rc805036201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#pullrequestreview-881697967
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159247#discussion_r806001535
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/types-dateutil/default.nix b/pkgs/development/python-modules/types-dateutil/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "2.8.9";
+> +  format = "setuptools";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-kPlaa21Pq6NZKH8XosrlEczJ1KvImwGWm9rBGFgVwF0=";
+> +  };
+> +
 
-i was able to connect to my bluetooth headset
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+Will do.
