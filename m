@@ -1,43 +1,58 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vengi-tools: 0.0.17 -> 0.0.18
-Date: Mon, 14 Feb 2022 11:09:52 +0000
-Message-ID: <159975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vengi-tools: 0.0.17 -> 0.0.18
+Date: Mon, 14 Feb 2022 11:09:53 +0000
+Message-ID: <159975.patch.7d87dadcea02@nixpkgs.nixlore.dev>
+In-Reply-To: <159975@nixpkgs.nixlore.dev>
+References: <159975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159975/commits/7d87dadcea02862b5c934d0f3b4114bf612b0bee
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/vengi-tools/default.nix          | 22 ++-----------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-Please also take a look at https://github.com/NixOS/nixpkgs/pull/158116
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/159975
-base-commit: 314b254c8fd6b9b62ab8a20beedb9ce1b1175609
+diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
+index 70cbabb4e796..182f9a4f064e 100644
+--- a/pkgs/applications/graphics/vengi-tools/default.nix
++++ b/pkgs/applications/graphics/vengi-tools/default.nix
+@@ -29,33 +29,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vengi-tools";
+-  version = "0.0.17";
++  version = "0.0.18";
+ 
+   src = fetchFromGitHub {
+     owner = "mgerhardy";
+     repo = "vengi";
+     rev = "v${version}";
+-    sha256 = "sha256-h+R9L0BBD3NSFWUh43g4V2LBcNyqVInBeJiOLY03nRk=";
++    sha256 = "sha256-Ur1X5FhOa87jbjWBXievBfCHW+qP/8bqLiyKAC8+KU4=";
+   };
+ 
+-  # Patch from the project's author for fixing an issue with AnimationShaders.h
+-  # not being included when turning off some components
+-  patches = [(writeText "vengi-tools-fix-build.patch" ''
+-    diff --git a/src/modules/voxelworldrender/CMakeLists.txt b/src/modules/voxelworldrender/CMakeLists.txt
+-    index aebe5f97b..903e62b37 100644
+-    --- a/src/modules/voxelworldrender/CMakeLists.txt
+-    +++ b/src/modules/voxelworldrender/CMakeLists.txt
+-    @@ -27,7 +27,7 @@ set(FILES
+-            voxel/models/plants/3.qb
+-            voxel/models/plants/4.qb
+-     )
+-    -engine_add_module(TARGET ''${LIB} SRCS ''${SRCS} ''${SRCS_SHADERS} FILES ''${FILES} DEPENDENCIES frontend voxelrender)
+-    +engine_add_module(TARGET ''${LIB} SRCS ''${SRCS} ''${SRCS_SHADERS} FILES ''${FILES} DEPENDENCIES animation frontend voxelrender)
+-     generate_shaders(''${LIB} world water postprocess)
+-
+-     set(TEST_SRCS
+-  '')];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
