@@ -1,47 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vengi-tools: 0.0.17 -> 0.0.18
-Date: Mon, 14 Feb 2022 08:32:01 +0000
-Message-ID: <159955.patch.ac2f9fde0db5@nixpkgs.nixlore.dev>
-In-Reply-To: <159955@nixpkgs.nixlore.dev>
-References: <159955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.advantage-air: 0.2.6 -> 0.3.0
+Date: Mon, 14 Feb 2022 08:32:54 +0000
+Message-ID: <159956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159955/commits/ac2f9fde0db515e2b9fa30dbf9b3f9a3965667db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/vengi-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.3.0
 
-diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
-index 70cbabb4e796..431c06bca17a 100644
---- a/pkgs/applications/graphics/vengi-tools/default.nix
-+++ b/pkgs/applications/graphics/vengi-tools/default.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vengi-tools";
--  version = "0.0.17";
-+  version = "0.0.18";
- 
-   src = fetchFromGitHub {
-     owner = "mgerhardy";
-     repo = "vengi";
-     rev = "v${version}";
--    sha256 = "sha256-h+R9L0BBD3NSFWUh43g4V2LBcNyqVInBeJiOLY03nRk=";
-+    sha256 = "sha256-Ur1X5FhOa87jbjWBXievBfCHW+qP/8bqLiyKAC8+KU4=";
-   };
- 
-   # Patch from the project's author for fixing an issue with AnimationShaders.h
-@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru.tests = {
--    # There used to be a roundtrip test here, but it started failing on 0.0.17
-+    # There used to be a roundtrip test here, but it started failing on 0.0.18
-     # Relevant upstream ticket:
-     # https://github.com/mgerhardy/vengi/issues/113
-     voxconvert-all-formats = callPackage ./test-voxconvert-all-formats.nix {};
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/159956
+base-commit: 365c4903c666cc862dc6893ef656eac754242f8c
