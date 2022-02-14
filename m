@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 6.46 -> 6.47
-Date: Mon, 14 Feb 2022 22:59:35 +0000
-Message-ID: <159686.merged.1644879575@nixpkgs.nixlore.dev>
-In-Reply-To: <159686@nixpkgs.nixlore.dev>
-References: <159686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: 8.2.1719 -> 8.2.3455
+Date: Mon, 14 Feb 2022 23:00:23 +0000
+Message-ID: <159735.c1039657422@nixpkgs.nixlore.dev>
+In-Reply-To: <159735@nixpkgs.nixlore.dev>
+References: <159735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159686
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159735#issuecomment-1039657422
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6f8c93cafef60541277c924fe5f4d70d8000d0a.
+@leungbk What do you mean by "color escape sequences would be displayed literally"? I just tried taking your PR and building it with the `fzf-vim` plugin enabled and the `:FZF` command looks fine to me, in both the GUI and the terminal versions.
