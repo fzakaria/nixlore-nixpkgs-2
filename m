@@ -1,19 +1,15 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplctag: 2.4.12 -> 2.5.0
-Date: Mon, 14 Feb 2022 23:10:06 +0000
-Message-ID: <160029.r882291891@nixpkgs.nixlore.dev>
-In-Reply-To: <160029@nixpkgs.nixlore.dev>
-References: <160029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zef: 0.13.6 -> 0.13.7
+Date: Mon, 14 Feb 2022 23:19:29 +0000
+Message-ID: <159818.merged.1644880769@nixpkgs.nixlore.dev>
+In-Reply-To: <159818@nixpkgs.nixlore.dev>
+References: <159818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160029#pullrequestreview-882291891
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159818
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: storvik <storvik@users.noreply.github.com>
+Merged into master as a31699dce9a2d5b432a41a7499e088240d1086c8.
