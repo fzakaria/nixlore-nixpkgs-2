@@ -1,31 +1,41 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.concurrent-log-handler: fix homepage
-Date: Mon, 14 Feb 2022 20:29:11 +0000
-Message-ID: <160038.patch.8588dbf2cc5c@nixpkgs.nixlore.dev>
-In-Reply-To: <160038@nixpkgs.nixlore.dev>
-References: <160038@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.torch:_0.13_=E2=86=92_0.14?=
+Date: Mon, 14 Feb 2022 20:31:06 +0000
+Message-ID: <160039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160038/commits/8588dbf2cc5c04281058b4a52095931020099b3f
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160039
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/concurrent-log-handler/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/concurrent-log-handler/default.nix b/pkgs/development/python-modules/concurrent-log-handler/default.nix
-index 5880cdf961e7..0f171e264397 100644
---- a/pkgs/development/python-modules/concurrent-log-handler/default.nix
-+++ b/pkgs/development/python-modules/concurrent-log-handler/default.nix
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python logging handler that allows multiple processes to safely write to the same log file concurrently";
--    homepage = "https://www.chia.net/";
-+    homepage = "https://pypi.org/project/concurrent-log-handler";
-     license = licenses.asl20;
-     maintainers = teams.chia.members;
-   };
+Compatibility with OCaml 4.13
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160039
+base-commit: 708ab975c6f2776fcd436c695b825dd3e839acca
