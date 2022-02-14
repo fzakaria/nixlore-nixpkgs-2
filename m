@@ -1,33 +1,40 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AzureDataStudio Crashes when saving or opening files
-Date: Mon, 14 Feb 2022 21:55:27 +0000
-Message-ID: <159706.c1039607788@nixpkgs.nixlore.dev>
-In-Reply-To: <159706@nixpkgs.nixlore.dev>
-References: <159706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openboard: fix build with latest poppler
+Date: Mon, 14 Feb 2022 21:55:58 +0000
+Message-ID: <160055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159706#issuecomment-1039607788
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160055
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could also reproduce the problem with azuredatastudio 1.33.0.
+###### Motivation for this change
+https://hydra.nixos.org/build/167225229
 
-```console
-$ nix-shell -p azuredatastudio
-$ azuredatastudio --version
-1.33.0
-6783aa6967e8c6d086b6f04e5fbf527659981389
-x64
-$ azuredatastudio --verbose
-...
-(azuredatastudio:36225): GLib-GIO-ERROR **: 22:32:13.070: Settings schema 'org.gtk.Settings.FileChooser' does not contain a key named 'show-type-column'
-```
-The error message points to a mismatch between the currently active gsettings schema and the GTK+ version azuredatastudio uses.
+###### Things done
 
-The workaround reported [here](https://discourse.nixos.org/t/gtk-file-dialog-causes-segfaults-glib-gio-error-settings-schema-org-gtk-settings-filechooser-does-not-contain-a-key-named-show-type-column/6853/2) worked for me:
-```console
-$ mkdir -p ~/.local/share/glib-2.0/schemas
-$ cp -pi  /nix/store/g2xxryy86xk29p8dgxggzz1q3qb1bhcm-gtk+3-3.24.30/share/gsettings-schemas/gtk+3-3.24.30/glib-2.0/schemas/gschemas.compiled ~/.local/share/glib-2.0/schema/
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160055
+base-commit: b0f066827d11883350dff58a211993f2bbfaf6a0
