@@ -1,77 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.findimports: init at 2.2.0
-Date: Mon, 14 Feb 2022 22:29:54 +0000
-Message-ID: <160062.patch.a023ae01ccbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] circup: init at 1.0.3
+Date: Mon, 14 Feb 2022 22:29:55 +0000
+Message-ID: <160062.patch.75a3c2b9eea3@nixpkgs.nixlore.dev>
 In-Reply-To: <160062@nixpkgs.nixlore.dev>
 References: <160062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160062/commits/a023ae01ccbe652b477e2bce596cc23ad3f9e00f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160062/commits/75a3c2b9eea32398f7cc865b6facb3c80cddebfe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/findimports/default.nix    | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/findimports/default.nix
+ pkgs/development/tools/circup/default.nix | 52 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/tools/circup/default.nix
 
-diff --git a/pkgs/development/python-modules/findimports/default.nix b/pkgs/development/python-modules/findimports/default.nix
+diff --git a/pkgs/development/tools/circup/default.nix b/pkgs/development/tools/circup/default.nix
 new file mode 100644
-index 000000000000..44f1a29a8f2f
+index 000000000000..d0e727d0af29
 --- /dev/null
-+++ b/pkgs/development/python-modules/findimports/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/tools/circup/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, python
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "findimports";
-+  version = "2.2.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "circup";
++  version = "1.0.3";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.6";
-+
 +  src = fetchFromGitHub {
-+    owner = "mgedmin";
++    owner = "adafruit";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-p13GVDXDOzOiTnRgtF7UxN1vwZRMa7wVEXJQrFQV7RU=";
++    hash = "sha256-1UNruZgA7Z0G1t3GLffiA/p+gjPYBPpdn5QqQk6D/o0=";
 +  };
 +
-+  pythonImportsCheck = [
-+    "findimports"
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools-scm
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} testsuite.py
-+    runHook postCheck
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
++    click
++    findimports
++    requests
++    semver
++    setuptools
++    update_checker
++  ];
++
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  postBuild = ''
++    export HOME=$(mktemp -d);
 +  '';
 +
++  pythonImportsCheck = [
++    " circup "
++  ];
++
 +  meta = with lib; {
-+    description = "Module for the analysis of Python import statements";
-+    homepage = "https://github.com/mgedmin/findimports";
-+    license = with licenses; [ gpl2Only /* or */ gpl3Only ];
++    description = "CircuitPython library updater";
++    homepage = "https://github.com/adafruit/circup";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index defea641afa5..2f1e1741ec52 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2837,6 +2837,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70a1cad5fb49..2a76a830f971 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4382,6 +4382,8 @@ with pkgs;
  
-   finalfusion = callPackage ../development/python-modules/finalfusion { };
+   checkmate = callPackage ../development/tools/checkmate { };
  
-+  findimports = callPackage ../development/python-modules/findimports { };
++  circup = callPackage ../development/tools/circup { };
 +
-   fingerprints = callPackage ../development/python-modules/fingerprints { };
+   civetweb = callPackage ../development/libraries/civetweb { };
  
-   finitude = callPackage ../development/python-modules/finitude { };
+   ckb-next = libsForQt5.callPackage ../tools/misc/ckb-next { };
