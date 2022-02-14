@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: disable tests
-Date: Mon, 14 Feb 2022 12:32:06 +0000
-Message-ID: <159976.c1039033370@nixpkgs.nixlore.dev>
-In-Reply-To: <159976@nixpkgs.nixlore.dev>
-References: <159976@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon (Gala) spamming logs with assertion failures (clutter_paint_volume_set_width)
+Date: Mon, 14 Feb 2022 12:34:37 +0000
+Message-ID: <159981.c1039035648@nixpkgs.nixlore.dev>
+In-Reply-To: <159981@nixpkgs.nixlore.dev>
+References: <159981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159976#issuecomment-1039033370
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159981#issuecomment-1039035648
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Here is what I understand so far:
 
-  1 package built:
+[Clutter](https://wiki.gnome.org/Projects/Clutter) is, basically, a drawing library, somewhere in-between OpenGL/Cairo and GTK. It is deprecated btw, but it is sort of micro-maintained, and also there is a fork of it used in Mutter.
 
-- octoprint
+I think Gala uses Clutter for something (painting stuff?).
