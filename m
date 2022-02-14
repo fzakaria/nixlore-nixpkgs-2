@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oshka: 0.4.0 -> 0.4.1
-Date: Mon, 14 Feb 2022 09:22:37 +0000
-Message-ID: <159664.c1038847560@nixpkgs.nixlore.dev>
+Date: Mon, 14 Feb 2022 09:22:59 +0000
+Message-ID: <159664.r881352235@nixpkgs.nixlore.dev>
 In-Reply-To: <159664@nixpkgs.nixlore.dev>
 References: <159664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159664#issuecomment-1038847560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159664#pullrequestreview-881352235
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- oshka
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
