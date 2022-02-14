@@ -1,44 +1,44 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/35] digimend: prepend kernel.makeFlags to makeFlags
-Date: Mon, 14 Feb 2022 01:52:22 +0000
-Message-ID: <159925.patch.98bd4307a601@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/35] dpdk-kmods: prepend kernel.makeFlags to makeFlags
+Date: Mon, 14 Feb 2022 01:52:23 +0000
+Message-ID: <159925.patch.694eef94d79a@nixpkgs.nixlore.dev>
 In-Reply-To: <159925@nixpkgs.nixlore.dev>
 References: <159925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925/commits/98bd4307a60172e92b12cbc03f6f4efaaca423f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925/commits/694eef94d79a6bd6170f0109c22f8e6d8e6f0938
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/digimend/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/dpdk-kmods/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/digimend/default.nix b/pkgs/os-specific/linux/digimend/default.nix
-index 6b5f66f825bd..e26509d3a7cb 100644
---- a/pkgs/os-specific/linux/digimend/default.nix
-+++ b/pkgs/os-specific/linux/digimend/default.nix
-@@ -13,8 +13,6 @@ stdenv.mkDerivation rec {
-     sha256 = "1l54j85540386a8aypqka7p5hy1b63cwmpsscv9rmmf10f78v8mm";
-   };
+diff --git a/pkgs/os-specific/linux/dpdk-kmods/default.nix b/pkgs/os-specific/linux/dpdk-kmods/default.nix
+index a188336cbe50..694e508dcd01 100644
+--- a/pkgs/os-specific/linux/dpdk-kmods/default.nix
++++ b/pkgs/os-specific/linux/dpdk-kmods/default.nix
+@@ -11,6 +11,9 @@ stdenv.mkDerivation rec {
  
--  INSTALL_MOD_PATH = "\${out}";
--
-   postPatch = ''
-     sed 's/udevadm /true /' -i Makefile
-     sed 's/depmod /true /' -i Makefile
-@@ -38,10 +36,11 @@ stdenv.mkDerivation rec {
-     rm -r $out/lib/udev
+   hardeningDisable = [ "pic" ];
+ 
++  makeFlags = kernel.makeFlags ++ [
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++  ];
+   KSRC = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+@@ -18,10 +21,9 @@ stdenv.mkDerivation rec {
+   preBuild = "cd linux/igb_uio";
+ 
+   installPhase = ''
+-    make -C ${KSRC} M=$(pwd) modules_install
++    make -C ${KSRC} M=$(pwd) modules_install $makeFlags
    '';
  
--  makeFlags = [
-+  makeFlags = kernel.makeFlags ++ [
-     "KVERSION=${kernel.modDirVersion}"
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-     "DESTDIR=${placeholder "out"}"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-   ];
+-  INSTALL_MOD_PATH = placeholder "out";
+   enableParallelBuilding = true;
  
    meta = with lib; {
