@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-multi-rtmp: 0.2.7.1 -> 0.2.8.1
-Date: Mon, 14 Feb 2022 13:46:31 +0000
-Message-ID: <159610.r881651292@nixpkgs.nixlore.dev>
-In-Reply-To: <159610@nixpkgs.nixlore.dev>
-References: <159610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.xxh: 0.8.8 -> 0.8.9
+Date: Mon, 14 Feb 2022 13:47:15 +0000
+Message-ID: <159971.c1039107180@nixpkgs.nixlore.dev>
+In-Reply-To: <159971@nixpkgs.nixlore.dev>
+References: <159971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159610#pullrequestreview-881651292
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159971#issuecomment-1039107180
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-There's no GH release for `0.2.8.1` but the changes since `0.2.8` seem fine
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Tested running on my system and it works
