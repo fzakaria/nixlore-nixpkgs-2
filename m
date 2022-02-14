@@ -1,39 +1,23 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-o: 1.23.0 -> 1.23.1
-Date: Mon, 14 Feb 2022 08:20:49 +0000
-Message-ID: <159953.patch.86a3fab2c054@nixpkgs.nixlore.dev>
-In-Reply-To: <159953@nixpkgs.nixlore.dev>
-References: <159953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobuoy: 0.56.0 -> 0.56.1
+Date: Mon, 14 Feb 2022 08:27:31 +0000
+Message-ID: <159760.rc805599545@nixpkgs.nixlore.dev>
+In-Reply-To: <159760.patch.f8df8821280a@nixpkgs.nixlore.dev>
+References: <159760@nixpkgs.nixlore.dev> <159760.patch.f8df8821280a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159953/commits/86a3fab2c054618e97d2b38b4189d1a811ab897e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159760#discussion_r805599545
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+> @@ -5,7 +5,7 @@ let rev = "0665cd322b11bb40c2774776de765c38d8104bed";
+>  in
+>  buildGoModule rec {
+>    pname = "sonobuoy";
+> -  version = "0.56.0"; # Do not forget to update `rev` above
+> +  version = "0.56.1"; # Do not forget to update `rev` above
 
-diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
-index 36ce5c3ade28..87b91196f882 100644
---- a/pkgs/applications/virtualization/cri-o/default.nix
-+++ b/pkgs/applications/virtualization/cri-o/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "cri-o";
--  version = "1.23.0";
-+  version = "1.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "cri-o";
-     repo = "cri-o";
-     rev = "v${version}";
--    sha256 = "sha256-F6eWC1GhPJRyra7U80tBxfokY1PIJmsuF3H9536tPxA=";
-+    sha256 = "sha256-A59Bgt0u8jzpTijT5vcO8JREL7Elx1mWnwddAuRHn5c=";
-   };
-   vendorSha256 = null;
- 
+We have to change the `rev` above as well :)
