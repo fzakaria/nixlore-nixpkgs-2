@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flexget: override jsonschema
-Date: Mon, 14 Feb 2022 16:18:15 +0000
-Message-ID: <160003.c1039279338@nixpkgs.nixlore.dev>
-In-Reply-To: <160003@nixpkgs.nixlore.dev>
-References: <160003@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xournalpp:_1.1.0_=E2=86=92_1.1.1?=
+Date: Mon, 14 Feb 2022 16:27:01 +0000
+Message-ID: <159902.rc806019923@nixpkgs.nixlore.dev>
+In-Reply-To: <159902.rc805895461@nixpkgs.nixlore.dev>
+References: <159902@nixpkgs.nixlore.dev> <159902.rc805895461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160003#issuecomment-1039279338
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159902#discussion_r806019923
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+> @@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
+>      homepage    = "https://xournalpp.github.io/";
+> +    changelog   = "https://github.com/xournalpp/xournalpp/blob/v${version}/CHANGELOG.md";
 
-  1 package built:
-
-- flexget
+But link is not pinned in such case, for example it can be renamed/removed on master.
