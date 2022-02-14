@@ -1,44 +1,82 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-auth-ldap: fix build
-Date: Mon, 14 Feb 2022 17:15:01 +0000
-Message-ID: <160012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-auth-ldap: fix build
+Date: Mon, 14 Feb 2022 17:15:02 +0000
+Message-ID: <160012.patch.1a36fd0e325e@nixpkgs.nixlore.dev>
+In-Reply-To: <160012@nixpkgs.nixlore.dev>
+References: <160012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160012/commits/1a36fd0e325ef82282febb6ed191d05169e00314
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Fix the build.
-
 Add additional hints to get tests going, but they're still failing with
 missing LDAP schemas somewhere.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160012
-base-commit: a97e45feaee3804734699279257c42b7083130fe
+ .../django-auth-ldap/default.nix              | 34 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
+index 2a858d838357..ffd4796f2a57 100644
+--- a/pkgs/development/python-modules/django-auth-ldap/default.nix
++++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
+@@ -2,30 +2,50 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy27
++
++# buildtime
++, setuptools-scm
++
++# runtime
+ , ldap
+ , django
+-, mock
+-, setuptools-scm
++
++# tests
++, python
++, pkgs
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-auth-ldap";
+   version = "4.0.0";
++  format = "pyproject";
++
+   disabled = isPy27;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "276f79e624ce083ce13f161387f65ff1c0efe83ef8a42f2b9830d43317b15239";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [ ldap django ];
++  propagatedBuildInputs = [
++    django
++    ldap
++  ];
+ 
+-  checkInputs = [ mock ];
+-
+-  # django.core.exceptions.ImproperlyConfigured: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings
++  # ValueError: SCHEMADIR is None, ldap schemas are missing.
+   doCheck = false;
+ 
++  checkPhase = ''
++    runHook preCheck
++    export PATH=${pkgs.openldap}/bin:${pkgs.openldap}/libexec:$PATH
++    ${python.interpreter} -m django test --settings tests.settings
++    runHook postCheck
++  '';
++
+   pythonImportsCheck = [ "django_auth_ldap" ];
+ 
+   meta = with lib; {
