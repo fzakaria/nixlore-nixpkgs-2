@@ -1,45 +1,32 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/35] v4l2loopback: prepend kernel.makeFlags to makeFlags and some cleanup
-Date: Mon, 14 Feb 2022 01:52:40 +0000
-Message-ID: <159925.patch.0b302ffa47ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/35] rtw88: prepend kernel.makeFlags to makeFlags, pass moduleBuildDependencies
+Date: Mon, 14 Feb 2022 01:52:41 +0000
+Message-ID: <159925.patch.123882b6aaf0@nixpkgs.nixlore.dev>
 In-Reply-To: <159925@nixpkgs.nixlore.dev>
 References: <159925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925/commits/0b302ffa47ed8c80ed8bb652ce3b77991aec7977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925/commits/123882b6aaf030cad964b0778fcaceeaca1328e7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/v4l2loopback/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/rtw88/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-index c1aa7be2af6b..095d873e66cb 100644
---- a/pkgs/os-specific/linux/v4l2loopback/default.nix
-+++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
-@@ -16,12 +16,9 @@ stdenv.mkDerivation rec {
-   preBuild = ''
-     substituteInPlace Makefile --replace "modules_install" "INSTALL_MOD_PATH=$out modules_install"
-     sed -i '/depmod/d' Makefile
--    export PATH=${kmod}/sbin:$PATH
-   '';
+diff --git a/pkgs/os-specific/linux/rtw88/default.nix b/pkgs/os-specific/linux/rtw88/default.nix
+index c3f849df1181..529ee621892b 100644
+--- a/pkgs/os-specific/linux/rtw88/default.nix
++++ b/pkgs/os-specific/linux/rtw88/default.nix
+@@ -14,7 +14,8 @@ stdenv.mkDerivation {
+     hash = "sha256-PRzWXC1lre8gt1GfVdnaG836f5YK57P9a8tG20yef0w=";
+   };
  
--  nativeBuildInputs = kernel.moduleBuildDependencies;
--
--  buildInputs = [ kmod ];
-+  nativeBuildInputs = [ kmod ] ++ kernel.moduleBuildDependencies;
+-  makeFlags = [ "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++  makeFlags = kernel.makeFlags ++ [ "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
  
-   postInstall = ''
-     make install-utils PREFIX=$bin
-@@ -29,7 +26,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
-   outputs = [ "out" "bin" ];
- 
--  makeFlags = [
-+  makeFlags = kernel.makeFlags ++ [
-     "KERNELRELEASE=${kernel.modDirVersion}"
-     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ];
