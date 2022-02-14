@@ -1,31 +1,35 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/35] vhba: prepend kernel.makeFlags to makeFlags
-Date: Mon, 14 Feb 2022 01:52:38 +0000
-Message-ID: <159925.patch.e2c5168db4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/35] veikk-linux-driver: prepend kernel.makeFlags to makeFlags
+Date: Mon, 14 Feb 2022 01:52:39 +0000
+Message-ID: <159925.patch.d3943a84afc5@nixpkgs.nixlore.dev>
 In-Reply-To: <159925@nixpkgs.nixlore.dev>
 References: <159925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925/commits/e2c5168db4cd9e31596f88af110b89802fa6b35b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159925/commits/d3943a84afc5a39eb3f7559d48b3fc31283a3af9
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/cdemu/vhba.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/veikk-linux-driver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/emulators/cdemu/vhba.nix b/pkgs/applications/emulators/cdemu/vhba.nix
-index aeadcf5c1c1d..40792c81ac1c 100644
---- a/pkgs/applications/emulators/cdemu/vhba.nix
-+++ b/pkgs/applications/emulators/cdemu/vhba.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-csWowcRSgF5M74yv787MLSXOGXrkxnODCCgC5a3Nd7Y=";
-   };
+diff --git a/pkgs/os-specific/linux/veikk-linux-driver/default.nix b/pkgs/os-specific/linux/veikk-linux-driver/default.nix
+index a1019d7b7fd6..8cf4896ae027 100644
+--- a/pkgs/os-specific/linux/veikk-linux-driver/default.nix
++++ b/pkgs/os-specific/linux/veikk-linux-driver/default.nix
+@@ -15,9 +15,9 @@ stdenv.mkDerivation rec {
  
--  makeFlags = [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" "INSTALL_MOD_PATH=$(out)" ];
-+  makeFlags = kernel.makeFlags ++ [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" "INSTALL_MOD_PATH=$(out)" ];
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+   buildInputs = [ kernel ];
  
-   meta = with lib; {
+-  buildPhase = ''
+-    make BUILD_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
+-  '';
++  makeFlags = kernel.makeFlags ++ [
++    "BUILD_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++  ];
+ 
+   installPhase = ''
+     mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/veikk
