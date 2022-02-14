@@ -1,19 +1,23 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon (Gala) spamming logs with assertion failures (clutter_paint_volume_set_width)
-Date: Mon, 14 Feb 2022 12:34:37 +0000
-Message-ID: <159981.c1039035648@nixpkgs.nixlore.dev>
-In-Reply-To: <159981@nixpkgs.nixlore.dev>
-References: <159981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] psi-plus: 1.5.1596 -> 1.5.1600
+Date: Mon, 14 Feb 2022 12:44:33 +0000
+Message-ID: <159979.r881576525@nixpkgs.nixlore.dev>
+In-Reply-To: <159979@nixpkgs.nixlore.dev>
+References: <159979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159981#issuecomment-1039035648
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159979#pullrequestreview-881576525
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is what I understand so far:
+Approved.
 
-[Clutter](https://wiki.gnome.org/Projects/Clutter) is, basically, a drawing library, somewhere in-between OpenGL/Cairo and GTK. It is deprecated btw, but it is sort of micro-maintained, and also there is a fork of it used in Mutter.
+Result of `nixpkgs-review pr 159979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think Gala uses Clutter for something (painting stuff?).
+  1 package built:
+
+- psi-plus
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
