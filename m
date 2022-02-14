@@ -1,40 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Python updates 2022-02-15
-Date: Mon, 14 Feb 2022 23:45:36 +0000
-Message-ID: <160067.c1039690954@nixpkgs.nixlore.dev>
-In-Reply-To: <160067@nixpkgs.nixlore.dev>
-References: <160067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] setzer: 0.4.2 -> 0.4.3
+Date: Mon, 14 Feb 2022 23:46:43 +0000
+Message-ID: <160068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160067#issuecomment-1039690954
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160068
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic evals checks fail in pytest. Bisected to setuptools 60.9.0 bump, so I stuck with 60.8.2 for now and reported the test failures upstream. https://github.com/pytest-dev/pytest/issues/9688
-```
-_____________________________ test_version_verbose _____________________________
+###### Motivation for this change
 
-pytester = <Pytester PosixPath('/build/pytest-of-nixbld/pytest-0/test_version_verbose0')>
-pytestconfig = <_pytest.config.Config object at 0x7ffff6a56580>
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ffff39d9ca0>
+###### Things done
 
-    def test_version_verbose(pytester: Pytester, pytestconfig, monkeypatch) -> None:
-        monkeypatch.delenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD")
-        result = pytester.runpytest("--version", "--version")
-        assert result.ret == 0
-        result.stderr.fnmatch_lines([f"*pytest*{pytest.__version__}*imported from*"])
-        if pytestconfig.pluginmanager.list_plugin_distinfo():
->           result.stderr.fnmatch_lines(["*setuptools registered plugins:", "*at*"])
-E           Failed: nomatch: '*setuptools registered plugins:'
-E               and: 'This is pytest version 6.2.5, imported from /nix/store/jfn7276vsd1l8daa1g14g5qdhdjzn419-python3.9-pytest-6.2.5/lib/python3.9/site-packages/pytest/__init__.py'
-E           remains unmatched: '*setuptools registered plugins:'
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-/build/pytest-6.2.5/testing/test_helpconfig.py:12: Failed
------------------------------ Captured stderr call -----------------------------
-This is pytest version 6.2.5, imported from /nix/store/jfn7276vsd1l8daa1g14g5qdhdjzn419-python3.9-pytest-6.2.5/lib/python3.9/site-packages/pytest/__init__.py
-=========================== short test summary info ============================
-FAILED testing/test_helpconfig.py::test_version_verbose - Failed: nomatch: '*...
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160068
+base-commit: a31699dce9a2d5b432a41a7499e088240d1086c8
