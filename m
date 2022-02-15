@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-clasp: use nodePackages."@google/clasp"
-Date: Tue, 15 Feb 2022 01:56:22 +0000
-Message-ID: <157930.c1039767854@nixpkgs.nixlore.dev>
-In-Reply-To: <157930@nixpkgs.nixlore.dev>
-References: <157930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xf86_input_wacom: 0.40.0 -> 0.99.1
+Date: Tue, 15 Feb 2022 03:42:59 +0000
+Message-ID: <157941.c1039822243@nixpkgs.nixlore.dev>
+In-Reply-To: <157941@nixpkgs.nixlore.dev>
+References: <157941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157930#issuecomment-1039767854
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157941#issuecomment-1039822243
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, any chance you could review this PR, or poke the appropriate person?
+https://github.com/linuxwacom/xf86-input-wacom/releases/tag/xf86-input-wacom-1.0.0
