@@ -1,15 +1,15 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310 is broken on x86_64-darwin
-Date: Tue, 15 Feb 2022 06:50:24 +0000
-Message-ID: <154120.c1039917244@nixpkgs.nixlore.dev>
-In-Reply-To: <154120@nixpkgs.nixlore.dev>
-References: <154120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.22 -> 1.23
+Date: Tue, 15 Feb 2022 07:56:46 +0000
+Message-ID: <154060.closed.1644911806@nixpkgs.nixlore.dev>
+In-Reply-To: <154060@nixpkgs.nixlore.dev>
+References: <154060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154120#issuecomment-1039917244
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154060
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl are there any ideas why is this happening?
+Closed without merging.
