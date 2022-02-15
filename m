@@ -1,87 +1,82 @@
 From: "Etienne JEAN" <et.jean@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.logical-unification: init at 0.4.5
-Date: Tue, 15 Feb 2022 12:24:00 +0000
-Message-ID: <160155.patch.798468570779@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.cons: init at 0.4.5
+Date: Tue, 15 Feb 2022 12:24:01 +0000
+Message-ID: <160155.patch.b5ce29f490b5@nixpkgs.nixlore.dev>
 In-Reply-To: <160155@nixpkgs.nixlore.dev>
 References: <160155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155/commits/798468570779b3d9c4a349e02e50e80e34e6421f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155/commits/b5ce29f490b5c9c4b195ee8df6d0aceceb11971f
 X-GitHub-Login: Etjean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../logical-unification/default.nix           | 48 +++++++++++++++++++
+ .../python-modules/cons/default.nix           | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/logical-unification/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cons/default.nix
 
-diff --git a/pkgs/development/python-modules/logical-unification/default.nix b/pkgs/development/python-modules/logical-unification/default.nix
+diff --git a/pkgs/development/python-modules/cons/default.nix b/pkgs/development/python-modules/cons/default.nix
 new file mode 100644
-index 000000000000..b89fcb25339e
+index 000000000000..2977051d87b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/logical-unification/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/cons/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, toolz
-+, multipledispatch
++, logical-unification
 +, pytestCheckHook
 +, pytest-html
-+, pytest-benchmark
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "logical-unification";
++  pname = "cons";
 +  version = "0.4.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "pythological";
-+    repo = "unification";
-+    rev = "707cf4a39e27a4a8bf06b7e7dce7223085574e65";
-+    sha256 = "sha256-3wqO0pWWFRQeoGNvbSDdLNYFyjNnv+O++F7+vTBUJoI=";
++    repo = "python-cons";
++    rev = "fbeedfc8a3d1bff4ba179d492155cdd55538365e";
++    sha256 = "sha256-ivHFep9iYPvyiBIZKMAzqrLGnQkeuxd0meYMZwZFFH0=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    toolz
-+    multipledispatch
++    logical-unification
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +    pytest-html
-+    pytest-benchmark  # Needed for the `--benchmark-skip` flag
 +  ];
 +
 +  pytestFlagsArray = [
-+    "--benchmark-skip"
 +    "--html=testing-report.html"
 +    "--self-contained-html"
 +  ];
 +
-+  pythonImportsCheck = [ "unification" ];
++  pythonImportsCheck = [ "cons" ];
 +
 +  meta = with lib; {
-+    description = "Straightforward unification in Python that's extensible via generic functions";
-+    homepage = "https://github.com/pythological/unification";
-+    changelog = "https://github.com/pythological/unification/releases";
-+    license = licenses.bsd3;
++    description = "An implementation of Lisp/Scheme-like cons in Python";
++    homepage = "https://github.com/pythological/python-cons";
++    changelog = "https://github.com/pythological/python-cons/releases";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ Etjean ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index defea641afa5..5e0f19028a8e 100644
+index 5e0f19028a8e..d83860f5273a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4759,6 +4759,8 @@ in {
+@@ -1807,6 +1807,8 @@ in {
  
-   logfury = callPackage ../development/python-modules/logfury { };
+   connexion = callPackage ../development/python-modules/connexion { };
  
-+  logical-unification = callPackage ../development/python-modules/logical-unification { };
++  cons = callPackage ../development/python-modules/cons { };
 +
-   logilab_astng = callPackage ../development/python-modules/logilab_astng { };
+   consonance = callPackage ../development/python-modules/consonance { };
  
-   logilab_common = callPackage ../development/python-modules/logilab/common.nix { };
+   constantly = callPackage ../development/python-modules/constantly { };
