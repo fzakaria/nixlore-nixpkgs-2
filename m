@@ -1,31 +1,17 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhomfly: fix pname
-Date: Tue, 15 Feb 2022 20:30:25 +0000
-Message-ID: <160209.patch.4ec82c7bab3c@nixpkgs.nixlore.dev>
-In-Reply-To: <160209@nixpkgs.nixlore.dev>
-References: <160209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] icecat-bin: mark as insecure
+Date: Tue, 15 Feb 2022 20:32:54 +0000
+Message-ID: <160185.r883616593@nixpkgs.nixlore.dev>
+In-Reply-To: <160185@nixpkgs.nixlore.dev>
+References: <160185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160209/commits/4ec82c7bab3c04d1963852b53b8352b9a56b8d3e
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160185#pullrequestreview-883616593
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/libhomfly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/science/math/libhomfly/default.nix b/pkgs/development/libraries/science/math/libhomfly/default.nix
-index b756109aa8fc..cd9f06499de7 100644
---- a/pkgs/development/libraries/science/math/libhomfly/default.nix
-+++ b/pkgs/development/libraries/science/math/libhomfly/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   version = "1.02r5";
--  pname = "llibhomfly";
-+  pname = "libhomfly";
- 
-   src = fetchFromGitHub {
-     owner = "miguelmarco";
+Reviewed-by: risicle <risicle@users.noreply.github.com>
