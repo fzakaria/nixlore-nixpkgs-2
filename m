@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: 1.33.0 -> 1.33.1
-Date: Tue, 15 Feb 2022 18:48:01 +0000
-Message-ID: <160199.patch.1f5edc07a233@nixpkgs.nixlore.dev>
-In-Reply-To: <160199@nixpkgs.nixlore.dev>
-References: <160199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: avoid Array::Compare dependency
+Date: Tue, 15 Feb 2022 18:54:22 +0000
+Message-ID: <160176.r883487958@nixpkgs.nixlore.dev>
+In-Reply-To: <160176@nixpkgs.nixlore.dev>
+References: <160176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160199/commits/1f5edc07a23371c84761e80e6fb4580a052e9b38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160176#pullrequestreview-883487958
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 8a797e8ab13c..79f829ffdfb1 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -16,14 +16,14 @@ with lib;
- let
-   go-d-plugin = callPackage ./go.d.plugin.nix {};
- in stdenv.mkDerivation rec {
--  version = "1.33.0";
-+  version = "1.33.1";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${version}";
--    sha256 = "sha256-/1rLcfWbrg8gq5AnoSD5cBusc0WGJBc+i/sLyLwM/eY=";
-+    sha256 = "sha256-4rx8EHtOSd/lHcSHZCtiXkjJjL7B175cVGvFOZ9Bzi8=";
-     fetchSubmodules = true;
-   };
- 
+Can't comment on Perl, but it definitely fixes the cross issue!
+
+Reviewed-by: ius <ius@users.noreply.github.com>
