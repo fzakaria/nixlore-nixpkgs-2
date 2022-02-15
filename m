@@ -1,75 +1,73 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] tiny8086: refactor
-Date: Tue, 15 Feb 2022 13:11:22 +0000
-Message-ID: <160165.patch.8ff85d5a9de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] tinyemu: 2018-09-23 -> 2019-12-21
+Date: Tue, 15 Feb 2022 13:11:23 +0000
+Message-ID: <160165.patch.cb50e4d9a95e@nixpkgs.nixlore.dev>
 In-Reply-To: <160165@nixpkgs.nixlore.dev>
 References: <160165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160165/commits/8ff85d5a9de5436009345523b0b9087282a2beb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160165/commits/cb50e4d9a95e8b8331267846786897008b5b0e81
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/tiny8086/default.nix            | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../emulators/tinyemu/default.nix             | 36 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/emulators/tiny8086/default.nix b/pkgs/applications/emulators/tiny8086/default.nix
-index 60d69432cde6..a0cc6bd7929b 100644
---- a/pkgs/applications/emulators/tiny8086/default.nix
-+++ b/pkgs/applications/emulators/tiny8086/default.nix
-@@ -24,32 +24,33 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "8086tiny" ];
+diff --git a/pkgs/applications/emulators/tinyemu/default.nix b/pkgs/applications/emulators/tinyemu/default.nix
+index 17cee52a64e0..c32fd24fe477 100644
+--- a/pkgs/applications/emulators/tinyemu/default.nix
++++ b/pkgs/applications/emulators/tinyemu/default.nix
+@@ -1,23 +1,41 @@
+-{ lib, stdenv, fetchurl, openssl, curl, SDL }:
++{ lib
++, stdenv
++, fetchurl
++, SDL
++, curl
++, openssl
++}:
  
-   postBuild = lib.optionalString localBios ''
--    (
--      cd bios_source
--      nasm -f bin bios.asm -o bios
--    )
-+    pushd bios_source
-+    nasm -f bin bios.asm -o bios
-+    popd
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/8086tiny $out/share/doc/8086tiny/images
-+    runHook preInstall
- 
-+    mkdir -p $out/bin $out/share/8086tiny $out/share/doc/8086tiny/images
-     install -m 755 8086tiny $out/bin
-     install -m 644 fd.img $out/share/8086tiny/8086tiny-floppy.img
-     install -m 644 bios_source/bios.asm $out/share/8086tiny/8086tiny-bios-src.asm
-     install -m 644 docs/8086tiny.css $out/share/doc/8086tiny
-     install -m 644 docs/doc.html $out/share/doc/$name
- 
--    for i in docs/images/\*.gif; do
--      install -m 644 $i $out/share/doc/8086tiny/images
-+    for image in docs/images/\*.gif; do
-+      install -m 644 $image $out/share/doc/8086tiny/images
-     done
- 
--    ${if localBios then
--      "install -m 644 bios_source/bios $out/share/8086tiny/8086tiny-bios"
--    else
--      "install -m 644 bios $out/share/8086tiny/8086tiny-bios"}
-+    install -m 644 ${lib.optionalString localBios "bios_source/"}bios \
-+      $out/share/8086tiny/8086tiny-bios
+ stdenv.mkDerivation rec {
+   pname = "tinyemu";
+-  version = "2018-09-23";
++  version = "2019-12-21";
 +
-+    runHook postInstall
+   src = fetchurl {
+     url = "https://bellard.org/tinyemu/${pname}-${version}.tar.gz";
+-    sha256 = "0d6payyqf4lpvmmzvlpq1i8wpbg4sf3h6llsw0xnqdgq3m9dan4v";
++    hash = "sha256-voNR8hIYGbMXL87c5csYJvoSyH2ht+2Y8mnT6AKgVVU=";
+   };
+-  buildInputs = [ openssl curl SDL ];
++
++  buildInputs = [
++    SDL
++    curl
++    openssl
++  ];
++
+   makeFlags = [ "DESTDIR=$(out)" "bindir=/bin" ];
++
+   preInstall = ''
+     mkdir -p "$out/bin"
    '';
- 
-   meta = with lib; {
-+    homepage = "https://github.com/adriancable/8086tiny";
-     description = "An open-source small 8086 emulator";
-     longDescription = ''
-       8086tiny is a tiny, open-source (MIT), portable (little-endian hosts)
-@@ -60,7 +61,6 @@ stdenv.mkDerivation rec {
-       8086tiny is based on an IOCCC 2013 winning entry. In fact that is the
-       "unobfuscated" version :)
-     '';
--    homepage = "https://github.com/adriancable/8086tiny";
-     license = licenses.mit;
-     maintainers = [ maintainers.AndersonTorres ];
-     platforms = platforms.linux;
+-  meta = {
++
++  meta = with lib; {
+     homepage = "https://bellard.org/tinyemu/";
+     description = "A system emulator for the RISC-V and x86 architectures";
+-    longDescription = "TinyEMU is a system emulator for the RISC-V and x86 architectures. Its purpose is to be small and simple while being complete.";
+-    license = with lib.licenses; [ mit bsd2 ];
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ jhhuh ];
++    longDescription = ''
++      TinyEMU is a system emulator for the RISC-V and x86 architectures. Its
++      purpose is to be small and simple while being complete.
++    '';
++    license = with licenses; [ mit bsd2 ];
++    maintainers = with maintainers; [ jhhuh AndersonTorres ];
++    platforms = platforms.linux;
+   };
+ }
