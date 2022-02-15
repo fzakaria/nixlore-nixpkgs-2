@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-todo: unstable-2022-01-01 -> unstable-2022-02-01
-Date: Tue, 15 Feb 2022 13:11:52 +0000
-Message-ID: <158896.merged.1644930712@nixpkgs.nixlore.dev>
-In-Reply-To: <158896@nixpkgs.nixlore.dev>
-References: <158896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: rename name to pname&version
+Date: Tue, 15 Feb 2022 13:20:38 +0000
+Message-ID: <158960.rc806822917@nixpkgs.nixlore.dev>
+In-Reply-To: <158960.rc806698239@nixpkgs.nixlore.dev>
+References: <158960@nixpkgs.nixlore.dev> <158960.rc806698239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158896
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158960#discussion_r806822917
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c5210039bf5f7de0bf3b1999b187aa9c5f6a4ec.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -13,7 +13,7 @@
+>  stdenv.mkDerivation rec {
+>    # Note the revision needs to be adjusted.
+>    version = "6.3";
+> -  name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+> +  pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+
+but having the `-abi5-compat` behind the version does not feel right for me.
+the only point where this option is used: [`pkgs/development/embedded/arduino/arduino-core/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/embedded/arduino/arduino-core/default.nix#L49)
