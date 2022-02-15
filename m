@@ -1,41 +1,127 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "paki23" <pk93@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [WIP] soundux: init at 0.2.7
-Date: Tue, 15 Feb 2022 15:42:16 +0000
-Message-ID: <160181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soundux: init at 0.2.7
+Date: Tue, 15 Feb 2022 15:42:17 +0000
+Message-ID: <160181.patch.ee6da3a57824@nixpkgs.nixlore.dev>
+In-Reply-To: <160181@nixpkgs.nixlore.dev>
+References: <160181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181/commits/ee6da3a578246efa5482a4efdced14d043f32553
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+soundux: made it work(?)
 
-###### Things done
+soundux: added desktop file
 
-Builds succeeds and the programs run.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+soundux: formatting
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160181
-base-commit: 5c1c4de7dafd4d0314f819e4f78fc6422b3ebb2e
+ pkgs/applications/audio/soundux/default.nix | 83 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/applications/audio/soundux/default.nix
+
+diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
+new file mode 100644
+index 000000000000..75fc9227dd02
+--- /dev/null
++++ b/pkgs/applications/audio/soundux/default.nix
+@@ -0,0 +1,83 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, ninja
++, pkg-config
++, makeWrapper
++, wrapGAppsHook
++, libappindicator-gtk3
++, openssl
++, pipewire
++, pulseaudio
++, webkitgtk
++, xorg
++, libpulseaudio
++, libwnck3
++, makeDesktopItem
++, downloaderSupport ? true
++, ffmpeg
++, youtube-dl
++}:
++
++let
++  downloaderPath = lib.makeBinPath [ ffmpeg youtube-dl ];
++  # Soundux loads pipewire, pulse and libwnck optionally during runtime
++  dynamicLibraries = lib.makeLibraryPath [ libpulseaudio pipewire libwnck3 ];
++in
++stdenv.mkDerivation rec {
++  pname = "soundux";
++  version = "0.2.7";
++
++  src = fetchFromGitHub {
++    owner = "Soundux";
++    repo = "Soundux";
++    rev = version;
++    fetchSubmodules = true;
++    sha256 = "15kd9vl7inn8zm5cqzjkb6zb9xk2xxwpkm7fx1za3dy9m61sq839";
++  };
++
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
++
++  dontWrapGApps = true;
++
++  installPhase = ''
++    mkdir -p $out/opt $out/bin $out/share
++    cp -r dist soundux-${version} $out/opt
++    ln -s "${desktopItem}/share/applications" $out/share/
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = pname;
++    exec = pname;
++    icon = pname;
++    desktopName = "Soundux";
++    genericName = meta.description;
++    categories = [ "Audio" ];
++  };
++
++  postFixup = ''
++    makeWrapper $out/opt/soundux-${version} $out/bin/soundux \
++      --prefix LD_LIBRARY_PATH ":" ${dynamicLibraries} \
++      "''${gappsWrapperArgs[@]}" \
++      ${lib.optionalString downloaderSupport "--prefix PATH \":\" " + downloaderPath}
++  '';
++
++  nativeBuildInputs = [ cmake ninja pkg-config makeWrapper wrapGAppsHook ];
++  buildInputs = [
++    libappindicator-gtk3
++    openssl
++    pipewire
++    pulseaudio
++    webkitgtk
++    xorg.libX11
++    xorg.libXtst
++  ];
++
++  meta = with lib; {
++    homepage = "https://soundux.rocks/";
++    description = "A cross-platform soundboard";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23880ad0816b..2d4fb251c3b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10417,6 +10417,8 @@ with pkgs;
+ 
+   srsran = callPackage ../applications/radio/srsran {  };
+ 
++  soundux = callPackage ../applications/audio/soundux { };
++
+   sourcehut = callPackage ../applications/version-management/sourcehut { };
+ 
+   sshfs-fuse = callPackage ../tools/filesystems/sshfs-fuse { };
