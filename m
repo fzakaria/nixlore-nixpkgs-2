@@ -1,79 +1,104 @@
 From: "Etienne JEAN" <et.jean@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.numba-scipy: init at 0.3.0
-Date: Tue, 15 Feb 2022 12:24:04 +0000
-Message-ID: <160155.patch.312682158485@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.aesara: init at 2.4.0
+Date: Tue, 15 Feb 2022 12:24:05 +0000
+Message-ID: <160155.patch.a7ca974dbd0c@nixpkgs.nixlore.dev>
 In-Reply-To: <160155@nixpkgs.nixlore.dev>
 References: <160155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155/commits/31268215848522d81eee25a7771966c79d9c3b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155/commits/a7ca974dbd0cb2420b13b4a34491c3dc157d0b07
 X-GitHub-Login: Etjean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numba-scipy/default.nix    | 40 +++++++++++++++++++
+ .../python-modules/aesara/default.nix         | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/numba-scipy/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aesara/default.nix
 
-diff --git a/pkgs/development/python-modules/numba-scipy/default.nix b/pkgs/development/python-modules/numba-scipy/default.nix
+diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
 new file mode 100644
-index 000000000000..c8f84cbf43f5
+index 000000000000..06836fba5812
 --- /dev/null
-+++ b/pkgs/development/python-modules/numba-scipy/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/aesara/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, numpy
 +, scipy
++, filelock
++, etuples
++, logical-unification
++, minikanren
++, cons
 +, numba
++, numba-scipy
++, libgpuarray
++, sympy
++, cython
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "numba-scipy";
-+  version = "0.3.0";
++  pname = "aesara";
++  version = "2.4.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-qJeoWiG1LdtFB9cME1d8xVaC0BXGDJEYjCOEdHvSkmQ=";
++  src = fetchFromGitHub {
++    owner = "aesara-devs";
++    repo = "aesara";
++    rev = "38d7a813646c1e350170c46bafade0e7d0e2427c";
++    sha256 = "sha256-933bM15BZi4sTjnIOGAg5dc5tXVWQ9lFzktOtzj5DNQ=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    scipy
-+    numba
++  buildInputs = [
++    cython
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "scipy>=0.16,<=1.6.2" "scipy>=0.16,<=1.7.3"
-+  '';
++  propagatedBuildInputs = [
++    numpy
++    scipy
++    filelock
++    etuples
++    logical-unification
++    minikanren
++    cons
++    numba
++    numba-scipy
++    libgpuarray
++    sympy
++  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "numba" ];
++  preBuild = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  pythonImportsCheck = [ "aesara" ];
 +
 +  meta = with lib; {
-+    description = "Extends Numba to make it aware of SciPy";
-+    homepage = "https://github.com/numba/numba-scipy";
-+    changelog = "https://github.com/numba/numba-scipy/blob/master/CHANGE_LOG";
-+    license = licenses.bsd2;
++    description = "Python library to define, optimize, and efficiently evaluate mathematical expressions involving multi-dimensional arrays";
++    homepage = "https://github.com/aesara-devs/aesara";
++    changelog = "https://github.com/aesara-devs/aesara/releases";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ Etjean ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a7218ed8377..64550f510c0c 100644
+index 64550f510c0c..f4b86ca44111 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5554,6 +5554,8 @@ in {
+@@ -222,6 +222,8 @@ in {
  
-   numba = callPackage ../development/python-modules/numba { };
+   aenum = callPackage ../development/python-modules/aenum { };
  
-+  numba-scipy = callPackage ../development/python-modules/numba-scipy { };
++  aesara = callPackage ../development/python-modules/aesara { };
 +
-   numcodecs = callPackage ../development/python-modules/numcodecs { };
+   afdko = callPackage ../development/python-modules/afdko { };
  
-   numericalunits = callPackage ../development/python-modules/numericalunits { };
+   affine = callPackage ../development/python-modules/affine { };
