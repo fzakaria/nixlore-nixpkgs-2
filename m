@@ -1,27 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyqt5_sip: init at 12.9.1
-Date: Tue, 15 Feb 2022 11:30:52 +0000
-Message-ID: <160125.rc806733207@nixpkgs.nixlore.dev>
-In-Reply-To: <160125.rc806693181@nixpkgs.nixlore.dev>
-References: <160125@nixpkgs.nixlore.dev> <160125.rc806693181@nixpkgs.nixlore.dev>
+Subject: Akonadi Does Not Work
+Date: Tue, 15 Feb 2022 11:31:44 +0000
+Message-ID: <160145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160125#discussion_r806733207
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160145
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqt/sip.nix b/pkgs/development/python-modules/pyqt/sip.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "PyQt5_sip";
+### Description
 
-> normalised it should look like this.
+I apologize for the dreaded title type, but nothing else describes the problem I have.
 
-Done.
+I follow the `master` branch of `nixpkgs` with my system flake configuration. Yesterday, I decided to install KMail. I entered `kmail` in my list  of system applications and rebuilt the system. The application itself works ... except for the Akonadi program. Which means KMail is useless.
+
+I then proceeded to search the internet for anything that could make Akonadi start properly and nothing worked. Even more suspiciously, there are no recent reports of broken Akonadi on NixOS. The most significant potential problem with my configuration would be its purity as it is built from a flake.
+
+### Path Forward
+
+I am not able to think of anything, that I could immediately post as supporting information. How can I even begin to help explore this problem? I am completely in the dark when it comes to KDE troubleshooting.
+
+### Maintainers
+
+@ttuegel @vandenoever @nyanloutre
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160145
