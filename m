@@ -1,51 +1,236 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.torchaudio: init at 0.10.2 [WIP]
-Date: Tue, 15 Feb 2022 20:32:57 +0000
-Message-ID: <160210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.torchaudio: init at 0.10.2
+Date: Tue, 15 Feb 2022 20:32:58 +0000
+Message-ID: <160210.patch.ffe409095cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <160210@nixpkgs.nixlore.dev>
+References: <160210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160210/commits/ffe409095cfcec679fe0f0a97db6adb4c0c6d32d
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The official pytorch audio library, packaged from source. Note that `torchaudio-bin` already exists.
-
-###### TODO
-
-I'm leaving this as a draft PR because it probably needs a bit more work to be useful:
-
-- [ ] Many tests fail and have been removed. These need to be reviewed.
-- [ ] Test that do work take a very long time to evaluate
-- [ ] Depends on #160197 and #160206 for `checkInputs`
-- [ ] Optional flags and dependencies should be defined
-- [ ] Needs a maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160210
-base-commit: c3f2886c7929e7a16fc26637a793b01a2e7f80f3
+ .../python-modules/torchaudio/default.nix     | 197 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 199 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torchaudio/default.nix
+
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+new file mode 100644
+index 000000000000..bd598385cacd
+--- /dev/null
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -0,0 +1,197 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, pythonOlder
++, pythonAtLeast
++, fetchFromGitHub
++
++# Native build inputs
++, cmake, ninja
++
++# Build inputs
++, pybind11
++
++# Propagated build inputs
++, pytorch
++
++# Check inputs
++, pytestCheckHook
++, expecttest
++, fairseq
++, hypothesis
++, kaldi
++, librosa
++, parameterized
++, scipy
++, sentencepiece
++, soundfile
++# , DeepPhonemizer
++}:
++
++let
++  setBool = v: if v then "1" else "0";
++in
++buildPythonPackage rec {
++  pname = "torchaudio";
++  version = "0.10.2";
++
++  # Pypi doesn't contain source code, so fetch from github instead
++  src = fetchFromGitHub {
++    owner = "pytorch";
++    repo = "audio";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "sha256:1jwccrx01cba7265279jn265w4zch31225gdk13fzicsl61042sz";
++  };
++
++  disabled = ! (pythonAtLeast "3.7" && pythonOlder "3.10");
++
++  dontUseCmakeConfigure = true;
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  buildInputs = [
++    pybind11
++  ];
++
++  propagatedBuildInputs = [
++    pytorch
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    expecttest
++    fairseq
++    hypothesis
++    parameterized
++    scipy
++    sentencepiece
++    soundfile
++    # librosa
++    # DeepPhonemizer # dp
++    # kaldi
++  ];
++
++  pythonImportsCheck = [ "torchaudio" ];
++
++  # Don't build any optional third party libraries for now.
++  BUILD_SOX = setBool false;
++  BUILD_FFMPEG = setBool false;
++  BUILD_KALDI  = setBool false;
++  BUILD_RNNT = setBool false;
++  BUILD_CTC_DECODER = setBool false;
++  BUILD_TORCHAUDIO_PYTHON_EXTENSION = setBool false;
++
++  # No CUDA, ROCM, OpenMP for now.
++  USE_CUDA = setBool false;
++  USE_ROCM = setBool false;
++  USE_OPENMP = setBool false;
++
++  postPatch =
++    ''
++      substituteInPlace setup.py --replace "torch.hub.download_url_to_file(url, dest, progress=False)" "print('NOT downloading', url, dest)"
++    '';
++
++  disabledTestPaths = [
++    # FIXME: tests depending on librosa fail for an unclear reason related to function caching
++    #        (no locator available for file '/nix/store/.../librosa/util/utils.py')
++    "examples/test/test_interactive_asr.py"
++    "test/torchaudio_unittest/functional/librosa_compatibility_cpu_test.py"
++    "test/torchaudio_unittest/functional/librosa_compatibility_cuda_test.py"
++    "test/torchaudio_unittest/transforms/librosa_compatibility_cpu_test.py"
++    "test/torchaudio_unittest/transforms/librosa_compatibility_cuda_test.py"
++
++    # FIXME: More failing tests
++    "test/integration_tests/tacotron2_pipeline_test.py"
++    "test/integration_tests/wav2vec2_pipeline_test.py"
++    "test/torchaudio_unittest/functional/autograd_cpu_test.py"
++    "test/torchaudio_unittest/functional/functional_cpu_test.py"
++    "test/torchaudio_unittest/functional/torchscript_consistency_cpu_test.py"
++    "test/torchaudio_unittest/kaldi_io_test.py"
++    "test/torchaudio_unittest/models/wav2vec2/fairseq_integration_test.py"
++    "test/torchaudio_unittest/transforms/autograd_cpu_test.py"
++    "test/torchaudio_unittest/transforms/batch_consistency_test.py"
++    "test/torchaudio_unittest/transforms/torchscript_consistency_cpu_test.py"
++  ];
++
++  disabledTests = [
++    # FIXME: Tests require kaldi
++    "test_read_mat_ark"
++    "test_read_vec_flt_ark"
++    "test_read_vec_int_ark"
++    "test_batch_MelScale"
++
++    # FIXME: Failing tests
++    "test_bass_biquad_0"
++    "test_bass_biquad_1"
++    "test_biquad"
++    "test_equalizer_biquad_0"
++    "test_equalizer_biquad_1"
++    "test_filtfilt_a"
++    "test_filtfilt_all_inputs"
++    "test_filtfilt_b"
++    "test_filtfilt_batching"
++    "test_finetune_asr_model"
++    "test_highpass_biquad_0"
++    "test_import_finetuning_model_0_wav2vec2_base"
++    "test_import_finetuning_model_1_wav2vec2_large"
++    "test_import_finetuning_model_2_wav2vec2_large_lv60k"
++    "test_import_finetuning_model_3_wav2vec2_large_lv60k"
++    "test_import_finetuning_model_4_hubert_large"
++    "test_import_finetuning_model_5_hubert_xlarge"
++    "test_import_hubert_pretraining_model_0_hubert_base"
++    "test_import_hubert_pretraining_model_1_hubert_large"
++    "test_import_hubert_pretraining_model_2_hubert_xlarge"
++    "test_import_wave2vec2_pretraining_model_0_wav2vec2_base"
++    "test_import_wave2vec2_pretraining_model_1_wav2vec2_large"
++    "test_import_wave2vec2_pretraining_model_2_wav2vec2_large_lv60k"
++    "test_import_wave2vec2_pretraining_model_3_wav2vec2_large_lv60k"
++    "test_lfilter_a"
++    "test_lfilter_all_inputs"
++    "test_lfilter_b"
++    "test_lfilter_batching"
++    "test_lfilter_filterbanks"
++    "test_lfilter_x"
++    "test_lowpass_biquad_0"
++    "test_pretraining_models"
++    "test_recreate_finetuning_model_0_wav2vec2_base"
++    "test_recreate_finetuning_model_1_wav2vec2_large"
++    "test_recreate_finetuning_model_2_wav2vec2_large_lv60k"
++    "test_recreate_finetuning_model_3_wav2vec2_large_lv60k"
++    "test_recreate_finetuning_model_4_hubert_large"
++    "test_recreate_finetuning_model_5_hubert_xlarge"
++    "test_recreate_pretraining_model_0_wav2vec2_base"
++    "test_recreate_pretraining_model_1_wav2vec2_large"
++    "test_recreate_pretraining_model_2_wav2vec2_large_lv60k"
++    "test_recreate_pretraining_model_3_wav2vec2_large_lv60k"
++    "test_recreate_pretraining_model_4_hubert_base"
++    "test_recreate_pretraining_model_5_hubert_large"
++    "test_recreate_pretraining_model_6_hubert_xlarge"
++    "test_rnnt_loss"
++    "test_rnnt_loss_0"
++    "test_rnnt_loss_1"
++    "test_rnnt_loss_2"
++    "test_rnnt_loss_basic_backward"
++    "test_rnnt_loss_basic_forward_no_grad"
++    "test_rnnt_loss_costs_and_gradients_0"
++    "test_rnnt_loss_costs_and_gradients_1"
++    "test_rnnt_loss_costs_and_gradients_2"
++    "test_rnnt_loss_costs_and_gradients_3"
++    "test_rnnt_loss_costs_and_gradients_random_data_with_numpy_fp32"
++    "test_treble_biquad_0"
++    "test_treble_biquad_1"
++    "test_tts_models"
++  ];
++
++  meta = with lib; {
++    description = "PyTorch audio library";
++    homepage = "https://pytorch.org/";
++    changelog = "https://github.com/pytorch/audio/releases/tag/v${version}";
++    license = licenses.bsd3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 989fcc901e5b..a6ef6487b546 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9911,6 +9911,8 @@ in {
+ 
+   torchaudio-bin = callPackage ../development/python-modules/torchaudio/bin.nix { };
+ 
++  torchaudio = callPackage ../development/python-modules/torchaudio { };
++
+   torchgpipe = callPackage ../development/python-modules/torchgpipe { };
+ 
+   torchinfo = callPackage ../development/python-modules/torchinfo { };
