@@ -1,15 +1,36 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.12.0 -> 1.17.0
-Date: Tue, 15 Feb 2022 11:51:43 +0000
-Message-ID: <159658.merged.1644925903@nixpkgs.nixlore.dev>
-In-Reply-To: <159658@nixpkgs.nixlore.dev>
-References: <159658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.nose2: 0.10.0 -> 0.11.0
+Date: Tue, 15 Feb 2022 11:52:19 +0000
+Message-ID: <159946.c1040183159@nixpkgs.nixlore.dev>
+In-Reply-To: <159946@nixpkgs.nixlore.dev>
+References: <159946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159658
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159946#issuecomment-1040183159
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6d36b3cf0eba27098272cc776134977560ccee3.
+Result of `nixpkgs-review pr 159946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python310Packages.mailman
+- python310Packages.mailman-hyperkitty
+
+  13 packages built:
+
+- mailman
+- nvmet-cli
+- python310Packages.flufl_bounce
+- python310Packages.milc
+- python310Packages.nose2
+- python310Packages.pymanopt
+- python39Packages.flufl_bounce
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
+- python39Packages.milc
+- python39Packages.nose2
+- python39Packages.pymanopt
+- qmk
