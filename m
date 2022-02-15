@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 6.3.2 -> 6.3.3
-Date: Tue, 15 Feb 2022 13:42:33 +0000
-Message-ID: <158552.merged.1644932553@nixpkgs.nixlore.dev>
-In-Reply-To: <158552@nixpkgs.nixlore.dev>
-References: <158552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lswt: init at 1.0.4
+Date: Tue, 15 Feb 2022 20:00:41 +0000
+Message-ID: <158529.c1040734257@nixpkgs.nixlore.dev>
+In-Reply-To: <158529@nixpkgs.nixlore.dev>
+References: <158529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158552
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158529#issuecomment-1040734257
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f781cee0d9395639071987c0104a0e9d1f5e1321.
+Tested with sway 1.7 from nixos-unstable, seems good to go. Not sure who to tag for review.
