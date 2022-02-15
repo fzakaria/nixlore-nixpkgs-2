@@ -1,17 +1,15 @@
-From: "chuahou" <chuahou@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stork: 1.3.0 -> 1.4.0
-Date: Tue, 15 Feb 2022 20:10:40 +0000
-Message-ID: <157416.c1040742994@nixpkgs.nixlore.dev>
-In-Reply-To: <157416@nixpkgs.nixlore.dev>
-References: <157416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artim-dark: init at unstable-2021-12-29
+Date: Tue, 15 Feb 2022 23:57:30 +0000
+Message-ID: <157436.merged.1644969450@nixpkgs.nixlore.dev>
+In-Reply-To: <157436@nixpkgs.nixlore.dev>
+References: <157436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157416#issuecomment-1040742994
-X-GitHub-Login: chuahou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 you previously mentioned possibly disabling the Darwin build, do you think we should do that? That would make any Darwin users after the merge be unable to use this package, right?
-
-Alternatively, do you know anyone who might know what to do to fix this for Darwin we can ping?
+Merged into master as c374a5dd496f0acb95ab44fe54241195ea6b55b9.
