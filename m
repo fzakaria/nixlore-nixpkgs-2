@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rednotebook: 2.22 -> 2.23
-Date: Tue, 15 Feb 2022 01:43:02 +0000
-Message-ID: <160082.patch.3c7add9237cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rednotebook: add meta.changelog
+Date: Tue, 15 Feb 2022 01:43:03 +0000
+Message-ID: <160082.patch.19bc301b4336@nixpkgs.nixlore.dev>
 In-Reply-To: <160082@nixpkgs.nixlore.dev>
 References: <160082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160082/commits/3c7add9237cfd492e33a113e0a3abe869fbe2d31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160082/commits/19bc301b43360095f01e196bd19ba1efe5b982a5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and use SPDX 3.0 license identifier
 ---
- pkgs/applications/editors/rednotebook/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/rednotebook/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
-index 4e4835783e46..221701164197 100644
+index 221701164197..e5bdc28b80ef 100644
 --- a/pkgs/applications/editors/rednotebook/default.nix
 +++ b/pkgs/applications/editors/rednotebook/default.nix
-@@ -5,13 +5,13 @@
+@@ -36,8 +36,9 @@ buildPythonApplication rec {
  
- buildPythonApplication rec {
-   pname = "rednotebook";
--  version = "2.22";
-+  version = "2.23";
- 
-   src = fetchFromGitHub {
-     owner = "jendrikseipp";
-     repo = "rednotebook";
-     rev = "v${version}";
--    sha256 = "11n970ad0j57vlll5j30ngkrfyil23v1b29ickbnblcldvjbgwa5";
-+    sha256 = "sha256-CLQWbwwJnr6Al223GvV1hVNK13p2iAyjNF7PhdaU9N0=";
+   meta = with lib; {
+     homepage = "https://rednotebook.sourceforge.io/";
++    changelog = "https://github.com/jendrikseipp/rednotebook/blob/v${version}/CHANGELOG.md";
+     description = "A modern journal that includes a calendar navigation, customizable templates, export functionality and word clouds";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ orivej tstrobel ];
    };
- 
-   # We have not packaged tests.
+ }
