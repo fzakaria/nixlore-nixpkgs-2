@@ -1,15 +1,28 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] discourse: 2.8.0.beta11 -> 2.9.0.beta1
-Date: Tue, 15 Feb 2022 18:43:58 +0000
-Message-ID: <160044.merged.1644950638@nixpkgs.nixlore.dev>
-In-Reply-To: <160044@nixpkgs.nixlore.dev>
-References: <160044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regbot: 0.3.8 -> 0.3.10
+Date: Tue, 15 Feb 2022 18:52:47 +0000
+Message-ID: <159731.r883486304@nixpkgs.nixlore.dev>
+In-Reply-To: <159731@nixpkgs.nixlore.dev>
+References: <159731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160044
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159731#pullrequestreview-883486304
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 991b145894af3ff547bcf4354b71203d1de0a771.
+Approved.
+
+Result of `nixpkgs-review pr 159731` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- regbot
+- regclient
+- regctl
+- regsync
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
