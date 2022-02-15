@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: rename name to pname&version
-Date: Tue, 15 Feb 2022 10:48:22 +0000
-Message-ID: <158960.rc806698239@nixpkgs.nixlore.dev>
-In-Reply-To: <158960.patch.8b36aaf032a1@nixpkgs.nixlore.dev>
-References: <158960@nixpkgs.nixlore.dev> <158960.patch.8b36aaf032a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 2.1.3 -> 2.2.1
+Date: Tue, 15 Feb 2022 10:51:59 +0000
+Message-ID: <159047.c1040128329@nixpkgs.nixlore.dev>
+In-Reply-To: <159047@nixpkgs.nixlore.dev>
+References: <159047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158960#discussion_r806698239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159047#issuecomment-1040128329
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -13,7 +13,7 @@
->  stdenv.mkDerivation rec {
->    # Note the revision needs to be adjusted.
->    version = "6.3";
-> -  name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
-> +  pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
-
-I am not sure if this should be moved to version.
+@SuperSandro2000 would you be happy to merge this please? Thank you. :beers:
