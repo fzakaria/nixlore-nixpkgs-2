@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable parallel builds by default (at least `enableParallelBuilding = true`)
-Date: Sat, 05 Feb 2022 18:44:31 +0000
-Message-ID: <142338.c1030678268@nixpkgs.nixlore.dev>
-In-Reply-To: <142338@nixpkgs.nixlore.dev>
-References: <142338@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio 15.0
+Date: Tue, 15 Feb 2022 12:14:25 +0000
+Message-ID: <142546.c1040201871@nixpkgs.nixlore.dev>
+In-Reply-To: <142546@nixpkgs.nixlore.dev>
+References: <142546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142338#issuecomment-1030678268
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142546#issuecomment-1040201871
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rfc-make-stdenv-to-build-in-parallel-by-default/15684/8
+See #160097
