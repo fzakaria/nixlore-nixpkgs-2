@@ -1,123 +1,87 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] libgit2: rename directory to expected name
-Date: Tue, 15 Feb 2022 11:57:30 +0000
-Message-ID: <160149.patch.1310f227e84e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] libgit2: 1.3.0 -> 1.4.0, update meta
+Date: Tue, 15 Feb 2022 11:57:31 +0000
+Message-ID: <160149.patch.fca1c9165c7a@nixpkgs.nixlore.dev>
 In-Reply-To: <160149@nixpkgs.nixlore.dev>
 References: <160149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160149/commits/1310f227e84edaaa2d0377e116463a6a313dd10a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160149/commits/fca1c9165c7a005ac662d39298828490e36a9c6e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Enable SSH backend which several libraries depend on which was disabled by default for some reason.
 ---
- pkgs/development/libraries/git2/default.nix   | 38 -------------------
- .../development/libraries/libgit2/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 39 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/development/libraries/git2/default.nix
- create mode 100644 pkgs/development/libraries/libgit2/default.nix
+ .../development/libraries/libgit2/default.nix | 40 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
-deleted file mode 100644
-index 35ef9fba1051..000000000000
---- a/pkgs/development/libraries/git2/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index 35ef9fba1051..dc12e643cb75 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -1,23 +1,42 @@
 -{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, python3
 -, zlib, libssh2, openssl, pcre, http-parser
 -, libiconv, Security
--}:
--
--stdenv.mkDerivation rec {
--  pname = "libgit2";
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, pkg-config
++, python3
++, zlib
++, libssh2
++, openssl
++, pcre
++, http-parser
++, libiconv
++, Security
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgit2";
 -  version = "1.3.0";
 -  # keep the version in sync with python3.pkgs.pygit2 and libgit2-glib
--
--  src = fetchFromGitHub {
--    owner = "libgit2";
--    repo = "libgit2";
--    rev = "v${version}";
++  version = "1.4.0";
++  # also check the following packages for updates: python3.pkgs.pygit2 and libgit2-glib
+ 
+   src = fetchFromGitHub {
+     owner = "libgit2";
+     repo = "libgit2";
+     rev = "v${version}";
 -    sha256 = "sha256-7atNkOBzX+nU1gtFQEaE+EF1L+eex+Ajhq2ocoJY920=";
--  };
--
--  cmakeFlags = [
--    "-DTHREADSAFE=ON"
--    "-DUSE_HTTP_PARSER=system"
--  ];
--
--  nativeBuildInputs = [ cmake python3 pkg-config ];
--
--  buildInputs = [ zlib libssh2 openssl pcre http-parser ]
--    ++ lib.optional stdenv.isDarwin Security;
--
--  propagatedBuildInputs = lib.optional (!stdenv.isLinux) libiconv;
--
--  doCheck = false; # hangs. or very expensive?
--
--  meta = {
++    sha256 = "sha256-21t7fD/5O+HIHUDEv8MqloDmAIm9sSpJYqreCD3Co2k=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/libgit2/libgit2/commit/8bc9eda779b2e2602fc74944aba5d39198e0642f.patch";
++      sha256 = "sha256-r2i4+WsrxIpSwH0g/AikBdAajBncXb1zz0uOQB0h1Jk=";
++    })
++  ];
++
+   cmakeFlags = [
+     "-DTHREADSAFE=ON"
+     "-DUSE_HTTP_PARSER=system"
++    "-DUSE_SSH=ON"
+   ];
+ 
+   nativeBuildInputs = [ cmake python3 pkg-config ];
+@@ -30,9 +49,10 @@ stdenv.mkDerivation rec {
+   doCheck = false; # hangs. or very expensive?
+ 
+   meta = {
 -    description = "The Git linkable library";
 -    homepage = "https://libgit2.github.com/";
 -    license = lib.licenses.gpl2;
 -    platforms = with lib.platforms; all;
--  };
--}
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-new file mode 100644
-index 000000000000..35ef9fba1051
---- /dev/null
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, python3
-+, zlib, libssh2, openssl, pcre, http-parser
-+, libiconv, Security
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libgit2";
-+  version = "1.3.0";
-+  # keep the version in sync with python3.pkgs.pygit2 and libgit2-glib
-+
-+  src = fetchFromGitHub {
-+    owner = "libgit2";
-+    repo = "libgit2";
-+    rev = "v${version}";
-+    sha256 = "sha256-7atNkOBzX+nU1gtFQEaE+EF1L+eex+Ajhq2ocoJY920=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DTHREADSAFE=ON"
-+    "-DUSE_HTTP_PARSER=system"
-+  ];
-+
-+  nativeBuildInputs = [ cmake python3 pkg-config ];
-+
-+  buildInputs = [ zlib libssh2 openssl pcre http-parser ]
-+    ++ lib.optional stdenv.isDarwin Security;
-+
-+  propagatedBuildInputs = lib.optional (!stdenv.isLinux) libiconv;
-+
-+  doCheck = false; # hangs. or very expensive?
-+
-+  meta = {
-+    description = "The Git linkable library";
-+    homepage = "https://libgit2.github.com/";
-+    license = lib.licenses.gpl2;
-+    platforms = with lib.platforms; all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0e362e7b1f1..0f63099ce1f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16717,7 +16717,7 @@ with pkgs;
- 
-   icon-lang = callPackage ../development/interpreters/icon-lang { };
- 
--  libgit2 = callPackage ../development/libraries/git2 {
-+  libgit2 = callPackage ../development/libraries/libgit2 {
-     inherit (darwin.apple_sdk.frameworks) Security;
++    description = "Linkable library implementation of Git that you can use in your application";
++    homepage = "https://libgit2.org/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ];
    };
- 
+ }
