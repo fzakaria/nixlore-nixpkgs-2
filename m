@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formula: init at 2.0
-Date: Tue, 15 Feb 2022 20:16:47 +0000
-Message-ID: <157626.c1040749413@nixpkgs.nixlore.dev>
-In-Reply-To: <157626@nixpkgs.nixlore.dev>
-References: <157626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrlichtmt: init at 1.9.0mt4; minetest: use irrlichtmt, add deprecation warning aliases for _4
+Date: Tue, 15 Feb 2022 21:34:19 +0000
+Message-ID: <157623.c1040816558@nixpkgs.nixlore.dev>
+In-Reply-To: <157623@nixpkgs.nixlore.dev>
+References: <157623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157626#issuecomment-1040749413
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157623#issuecomment-1040816558
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed hash. I'll merge after another LGTM.
+I've rebased/cherrypicked the relevant bits onto current master. Tested out the x86_64-linux touchscreen build and it's good.
