@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flux-led: 0.28.25 -> 0.28.26
-Date: Tue, 15 Feb 2022 07:50:39 +0000
-Message-ID: <160114.patch.18d9d6600dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <160114@nixpkgs.nixlore.dev>
-References: <160114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: 4.1.2 -> 4.1.3
+Date: Tue, 15 Feb 2022 07:52:25 +0000
+Message-ID: <160066.rc806542332@nixpkgs.nixlore.dev>
+In-Reply-To: <160066.patch.8a439961242c@nixpkgs.nixlore.dev>
+References: <160066@nixpkgs.nixlore.dev> <160066.patch.8a439961242c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160114/commits/18d9d6600dbe1d5904d8169d3eb92d3f8d225941
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160066#discussion_r806542332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flux-led/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+> @@ -22,6 +22,11 @@ buildGoModule rec {
+>  
+>    doCheck = !stdenv.isDarwin;
+>  
+> +  postInstall = ''
+> +    mkdir -p $out/share/man/man1
+> +    $out/bin/gotop --create-manpage | gzip > $out/share/man/man1/gotop.1.gz
+> +  '';
 
-diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
-index 371e02d4fed3..873b26a29f9d 100644
---- a/pkgs/development/python-modules/flux-led/default.nix
-+++ b/pkgs/development/python-modules/flux-led/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "flux-led";
--  version = "0.28.25";
-+  version = "0.28.26";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "flux_led";
-     rev = version;
--    sha256 = "sha256-aM4GdDzg561woFio5pHQIdwDiGkWCEVUz0BP6DLBY4E=";
-+    sha256 = "sha256-t8SE+TU9OW/iQHVLbEdTgX4azXendKSgJQ4/QpDSkL8=";
-   };
- 
-   propagatedBuildInputs = [
+Perhaps `installManPage` can help here.
