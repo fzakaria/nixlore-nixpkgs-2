@@ -1,416 +1,115 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] hydra: remove unnecessary indentation
-Date: Tue, 15 Feb 2022 19:53:07 +0000
-Message-ID: <160202.patch.8e0f8074b85c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] hydra-unstable -> hydra_unstable
+Date: Tue, 15 Feb 2022 19:53:08 +0000
+Message-ID: <160202.patch.0c6017869a16@nixpkgs.nixlore.dev>
 In-Reply-To: <160202@nixpkgs.nixlore.dev>
 References: <160202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160202/commits/8e0f8074b85c082e10a41ad38e63168ddb91f09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160202/commits/0c6017869a16bbc241d7d65cb1f16d21587e1de5
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/misc/hydra/unstable.nix | 388 +++++++++---------
- 1 file changed, 194 insertions(+), 194 deletions(-)
+ maintainers/scripts/haskell/hydra-report.hs                   | 2 +-
+ .../modules/services/continuous-integration/hydra/default.nix | 4 ++--
+ nixos/tests/hydra/default.nix                                 | 2 +-
+ pkgs/development/tools/misc/hydra/unstable.nix                | 2 +-
+ pkgs/top-level/aliases.nix                                    | 1 +
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ pkgs/top-level/release-haskell.nix                            | 2 +-
+ 7 files changed, 8 insertions(+), 7 deletions(-)
 
+diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+index 360b9f2058de..6f154d90f06f 100755
+--- a/maintainers/scripts/haskell/hydra-report.hs
++++ b/maintainers/scripts/haskell/hydra-report.hs
+@@ -1,6 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell -p "haskellPackages.ghcWithPackages (p: [p.aeson p.req])"
+-#! nix-shell -p hydra-unstable
++#! nix-shell -p hydra_unstable
+ #! nix-shell -i runhaskell
+ 
+ {-
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index cc5de97d6d10..39eff5794367 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -99,8 +99,8 @@ in
+ 
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.hydra-unstable;
+-        defaultText = literalExpression "pkgs.hydra-unstable";
++        default = pkgs.hydra_unstable;
++        defaultText = literalExpression "pkgs.hydra_unstable";
+         description = "The Hydra package.";
+       };
+ 
+diff --git a/nixos/tests/hydra/default.nix b/nixos/tests/hydra/default.nix
+index ef5e677953dc..063fab20c8e4 100644
+--- a/nixos/tests/hydra/default.nix
++++ b/nixos/tests/hydra/default.nix
+@@ -11,7 +11,7 @@ let
+   inherit (import ./common.nix { inherit system; }) baseConfig;
+ 
+   hydraPkgs = {
+-    inherit (pkgs) hydra-unstable;
++    inherit (pkgs) hydra_unstable;
+   };
+ 
+   makeHydraTest = with pkgs.lib; name: package: makeTest {
 diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
-index 3c1ac457d584..e3934a5e74a6 100644
+index e3934a5e74a6..629d3c840913 100644
 --- a/pkgs/development/tools/misc/hydra/unstable.nix
 +++ b/pkgs/development/tools/misc/hydra/unstable.nix
-@@ -50,199 +50,199 @@
- , libressl
- }:
+@@ -229,7 +229,7 @@ stdenv.mkDerivation rec {
  
--  let
--    perlDeps = buildEnv {
--      name = "hydra-perl-deps";
--      paths = with perlPackages; lib.closePropagation [
--        AuthenSASL
--        CatalystActionREST
--        CatalystAuthenticationStoreDBIxClass
--        CatalystAuthenticationStoreLDAP
--        CatalystDevel
--        CatalystPluginAccessLog
--        CatalystPluginAuthorizationRoles
--        CatalystPluginCaptcha
--        CatalystPluginPrometheusTiny
--        CatalystPluginSessionStateCookie
--        CatalystPluginSessionStoreFastMmap
--        CatalystPluginStackTrace
--        CatalystPluginUnicodeEncoding
--        CatalystTraitForRequestProxyBase
--        CatalystViewDownload
--        CatalystViewJSON
--        CatalystViewTT
--        CatalystXRoleApplicator
--        CatalystXScriptServerStarman
--        CryptPassphrase
--        CryptPassphraseArgon2
--        CryptRandPasswd
--        DataDump
--        DateTime
--        DBDPg
--        DBDSQLite
--        DigestSHA1
--        EmailMIME
--        EmailSender
--        FileSlurper
--        FileWhich
--        git
--        IOCompress
--        IPCRun
--        IPCRun3
--        JSON
--        JSONMaybeXS
--        JSONXS
--        ListSomeUtils
--        LWP
--        LWPProtocolHttps
--        ModulePluggable
--        NetAmazonS3
--        NetPrometheus
--        NetStatsd
--        PadWalker
--        ParallelForkManager
--        PerlCriticCommunity
--        PrometheusTinyShared
--        ReadonlyX
--        SetScalar
--        SQLSplitStatement
--        Starman
--        StringCompareConstantTime
--        SysHostnameLong
--        TermSizeAny
--        TermReadKey
--        Test2Harness
--        TestMore
--        TestPostgreSQL
--        TextDiff
--        TextTable
--        UUID4Tiny
--        YAML
--        XMLSimple
--        nix.perl-bindings
--      ];
--    };
--  in
--  stdenv.mkDerivation rec {
--    pname = "hydra";
--
--    version = "2022-02-07";
--
--    src = fetchFromGitHub {
--      owner = "NixOS";
--      repo = "hydra";
--      rev = "517dce285a851efd732affc084c7083aed2e98cd";
--      sha256 = "sha256-abWhd/VLNse3Gz7gcVbFANJLAhHV4nbOKjhVDmq/Zmg=";
--    };
--
--    buildInputs = [
--      makeWrapper
--      autoconf
--      automake
--      libtool
--      unzip
--      nukeReferences
--      sqlite
--      libpqxx_6
--      top-git
--      mercurial
--      darcs
--      subversion
--      breezy
--      openssl
--      bzip2
--      libxslt
--      perlDeps
--      perl
--      nix
--      postgresql # for running the tests
--      nlohmann_json
--      boost
--      pixz
--    ];
--
--    hydraPath = lib.makeBinPath ([
--      sqlite
--      subversion
--      openssh
--      nix
--      coreutils
--      findutils
--      pixz
--      gzip
--      bzip2
--      xz
--      gnutar
--      unzip
-+let
-+  perlDeps = buildEnv {
-+    name = "hydra-perl-deps";
-+    paths = with perlPackages; lib.closePropagation [
-+      AuthenSASL
-+      CatalystActionREST
-+      CatalystAuthenticationStoreDBIxClass
-+      CatalystAuthenticationStoreLDAP
-+      CatalystDevel
-+      CatalystPluginAccessLog
-+      CatalystPluginAuthorizationRoles
-+      CatalystPluginCaptcha
-+      CatalystPluginPrometheusTiny
-+      CatalystPluginSessionStateCookie
-+      CatalystPluginSessionStoreFastMmap
-+      CatalystPluginStackTrace
-+      CatalystPluginUnicodeEncoding
-+      CatalystTraitForRequestProxyBase
-+      CatalystViewDownload
-+      CatalystViewJSON
-+      CatalystViewTT
-+      CatalystXRoleApplicator
-+      CatalystXScriptServerStarman
-+      CryptPassphrase
-+      CryptPassphraseArgon2
-+      CryptRandPasswd
-+      DataDump
-+      DateTime
-+      DBDPg
-+      DBDSQLite
-+      DigestSHA1
-+      EmailMIME
-+      EmailSender
-+      FileSlurper
-+      FileWhich
-       git
--      top-git
--      mercurial /*darcs*/
--      gnused
--      breezy
--    ] ++ lib.optionals stdenv.isLinux [ rpm dpkg cdrkit ]);
--
--    nativeBuildInputs = [ autoreconfHook pkg-config mdbook ];
--
--    configureFlags = [ "--with-docbook-xsl=${docbook_xsl}/xml/xsl/docbook" ];
--
--    checkInputs = [
--      cacert
--      foreman
--      glibcLocales
--      python3
--      libressl.nc
-+      IOCompress
-+      IPCRun
-+      IPCRun3
-+      JSON
-+      JSONMaybeXS
-+      JSONXS
-+      ListSomeUtils
-+      LWP
-+      LWPProtocolHttps
-+      ModulePluggable
-+      NetAmazonS3
-+      NetPrometheus
-+      NetStatsd
-+      PadWalker
-+      ParallelForkManager
-+      PerlCriticCommunity
-+      PrometheusTinyShared
-+      ReadonlyX
-+      SetScalar
-+      SQLSplitStatement
-+      Starman
-+      StringCompareConstantTime
-+      SysHostnameLong
-+      TermSizeAny
-+      TermReadKey
-+      Test2Harness
-+      TestMore
-+      TestPostgreSQL
-+      TextDiff
-+      TextTable
-+      UUID4Tiny
-+      YAML
-+      XMLSimple
-+      nix.perl-bindings
-     ];
--
--    NIX_CFLAGS_COMPILE = "-pthread";
--
--    shellHook = ''
--      PATH=$(pwd)/src/script:$(pwd)/src/hydra-eval-jobs:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
--      PERL5LIB=$(pwd)/src/lib:$PERL5LIB;
--    '';
--
--    enableParallelBuilding = true;
--
--    preCheck = ''
--      patchShebangs .
--      export LOGNAME=''${LOGNAME:-foo}
--      # set $HOME for bzr so it can create its trace file
--      export HOME=$(mktemp -d)
--    '';
--
--    postInstall = ''
--      mkdir -p $out/nix-support
--      for i in $out/bin/*; do
--          read -n 4 chars < $i
--          if [[ $chars =~ ELF ]]; then continue; fi
--          wrapProgram $i \
--              --prefix PERL5LIB ':' $out/libexec/hydra/lib:$PERL5LIB \
--              --prefix PATH ':' $out/bin:$hydraPath \
--              --set-default HYDRA_RELEASE ${version} \
--              --set HYDRA_HOME $out/libexec/hydra \
--              --set NIX_RELEASE ${nix.name or "unknown"}
--      done
--    ''; # */
--
--    dontStrip = true;
--
--    doCheck = true;
--
--    passthru = {
--      inherit perlDeps;
--      tests.basic = nixosTests.hydra.hydra-unstable;
--    };
--
--    patches = [
--      (fetchpatch {
--        url = "https://github.com/NixOS/hydra/commit/5ae26aa7604f714dcc73edcb74fe71ddc8957f6c.patch";
--        sha256 = "sha256-wkbWo8SFbT3qwVxwkKQWpQT5Jgb1Bb51yiLTlFdDN/I=";
--      })
--    ];
--
--    meta = with lib; {
--      description = "Nix-based continuous build system";
--      license = licenses.gpl3;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ lheckemann mindavi das_j ];
--    };
--  }
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "hydra";
-+
-+  version = "2022-02-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "NixOS";
-+    repo = "hydra";
-+    rev = "517dce285a851efd732affc084c7083aed2e98cd";
-+    sha256 = "sha256-abWhd/VLNse3Gz7gcVbFANJLAhHV4nbOKjhVDmq/Zmg=";
-+  };
-+
-+  buildInputs = [
-+    makeWrapper
-+    autoconf
-+    automake
-+    libtool
-+    unzip
-+    nukeReferences
-+    sqlite
-+    libpqxx_6
-+    top-git
-+    mercurial
-+    darcs
-+    subversion
-+    breezy
-+    openssl
-+    bzip2
-+    libxslt
-+    perlDeps
-+    perl
-+    nix
-+    postgresql # for running the tests
-+    nlohmann_json
-+    boost
-+    pixz
-+  ];
-+
-+  hydraPath = lib.makeBinPath ([
-+    sqlite
-+    subversion
-+    openssh
-+    nix
-+    coreutils
-+    findutils
-+    pixz
-+    gzip
-+    bzip2
-+    xz
-+    gnutar
-+    unzip
-+    git
-+    top-git
-+    mercurial /*darcs*/
-+    gnused
-+    breezy
-+  ] ++ lib.optionals stdenv.isLinux [ rpm dpkg cdrkit ]);
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config mdbook ];
-+
-+  configureFlags = [ "--with-docbook-xsl=${docbook_xsl}/xml/xsl/docbook" ];
-+
-+  checkInputs = [
-+    cacert
-+    foreman
-+    glibcLocales
-+    python3
-+    libressl.nc
-+  ];
-+
-+  NIX_CFLAGS_COMPILE = "-pthread";
-+
-+  shellHook = ''
-+    PATH=$(pwd)/src/script:$(pwd)/src/hydra-eval-jobs:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
-+    PERL5LIB=$(pwd)/src/lib:$PERL5LIB;
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  preCheck = ''
-+    patchShebangs .
-+    export LOGNAME=''${LOGNAME:-foo}
-+    # set $HOME for bzr so it can create its trace file
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/nix-support
-+    for i in $out/bin/*; do
-+        read -n 4 chars < $i
-+        if [[ $chars =~ ELF ]]; then continue; fi
-+        wrapProgram $i \
-+            --prefix PERL5LIB ':' $out/libexec/hydra/lib:$PERL5LIB \
-+            --prefix PATH ':' $out/bin:$hydraPath \
-+            --set-default HYDRA_RELEASE ${version} \
-+            --set HYDRA_HOME $out/libexec/hydra \
-+            --set NIX_RELEASE ${nix.name or "unknown"}
-+    done
-+  ''; # */
-+
-+  dontStrip = true;
-+
-+  doCheck = true;
-+
-+  passthru = {
-+    inherit perlDeps;
-+    tests.basic = nixosTests.hydra.hydra-unstable;
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/NixOS/hydra/commit/5ae26aa7604f714dcc73edcb74fe71ddc8957f6c.patch";
-+      sha256 = "sha256-wkbWo8SFbT3qwVxwkKQWpQT5Jgb1Bb51yiLTlFdDN/I=";
-+    })
-+  ];
-+
-+  meta = with lib; {
-+    description = "Nix-based continuous build system";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ lheckemann mindavi das_j ];
-+  };
-+}
+   passthru = {
+     inherit perlDeps;
+-    tests.basic = nixosTests.hydra.hydra-unstable;
++    tests.basic = nixosTests.hydra.hydra_unstable;
+   };
+ 
+   patches = [
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index e5e2cc5637c3..992418f51164 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -470,6 +470,7 @@ mapAliases ({
+   htmlTidy = html-tidy; # Added 2014-12-06
+   ht-rust = xh; # Added 2021-02-13
+   hydra-flakes = throw "hydra-flakes: Flakes support has been merged into Hydra's master. Please use `hydra-unstable` now."; # Added 2020-04-06
++  hydra-unstable = hydra_unstable; # added 2022-01-27
+ 
+   ### I ###
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7d906bb2c720..8b07f63ce8ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17241,7 +17241,7 @@ with pkgs;
+ 
+   hwloc = callPackage ../development/libraries/hwloc {};
+ 
+-  hydra-unstable = callPackage ../development/tools/misc/hydra/unstable.nix { nix = nix_2_4; };
++  hydra_unstable = callPackage ../development/tools/misc/hydra/unstable.nix { nix = nix_2_4; };
+ 
+   hydra-cli = callPackage ../development/tools/misc/hydra-cli { };
+ 
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 82828a3d611e..de8beaeba14c 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -4,7 +4,7 @@
+   https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+ 
+   To debug this expression you can use `hydra-eval-jobs` from
+-  `pkgs.hydra-unstable` which prints the jobset description
++  `pkgs.hydra_unstable` which prints the jobset description
+   to `stdout`:
+ 
+   $ hydra-eval-jobs -I . pkgs/top-level/release-haskell.nix
