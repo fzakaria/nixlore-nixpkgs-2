@@ -1,27 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyqt5_sip: init at 12.9.1
-Date: Tue, 15 Feb 2022 10:50:06 +0000
-Message-ID: <160125.rc806699775@nixpkgs.nixlore.dev>
-In-Reply-To: <160125.rc806692947@nixpkgs.nixlore.dev>
-References: <160125@nixpkgs.nixlore.dev> <160125.rc806692947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: 4.6.0 -> 4.6.1
+Date: Tue, 15 Feb 2022 10:50:39 +0000
+Message-ID: <160122.r882802171@nixpkgs.nixlore.dev>
+In-Reply-To: <160122@nixpkgs.nixlore.dev>
+References: <160122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160125#discussion_r806699775
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160122#pullrequestreview-882802171
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqt/sip.nix b/pkgs/development/python-modules/pyqt/sip.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "LyTymbRMURwjeWqvu7WBv96/eNCQVle3zuIUG0mCAw4=";
-> +  };
-> +
-> +  # There is no test code and the check phase fails with:
-> +  # > error: could not create 'PyQt5/sip.cpython-38-x86_64-linux-gnu.so': No such file or directory
-> +  doCheck = false;
+Approved.
 
-The package outputs contain (except metadata) only a single .so binary.
+Changelog looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
