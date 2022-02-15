@@ -1,37 +1,19 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kappanhang: correct pulseaudio dependency
-Date: Tue, 15 Feb 2022 13:37:40 +0000
-Message-ID: <160172.patch.80a483e8d825@nixpkgs.nixlore.dev>
-In-Reply-To: <160172@nixpkgs.nixlore.dev>
-References: <160172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloak: specify platforms
+Date: Tue, 15 Feb 2022 13:38:32 +0000
+Message-ID: <160168.c1040285266@nixpkgs.nixlore.dev>
+In-Reply-To: <160168@nixpkgs.nixlore.dev>
+References: <160168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160172/commits/80a483e8d8251571a867e3f6e591760448fd5926
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160168#issuecomment-1040285266
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/kappanhang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> No platforms specified so far.
 
-diff --git a/pkgs/applications/radio/kappanhang/default.nix b/pkgs/applications/radio/kappanhang/default.nix
-index a236de8d9468..bcabbd8d91e5 100644
---- a/pkgs/applications/radio/kappanhang/default.nix
-+++ b/pkgs/applications/radio/kappanhang/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, pkg-config, pulseaudio }:
-+{ lib, buildGoModule, fetchFromGitHub, pkg-config, libpulseaudio }:
- 
- buildGoModule rec {
-   pname = "kappanhang";
-@@ -12,7 +12,7 @@ buildGoModule rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ pulseaudio ];
-+  buildInputs = [ libpulseaudio ];
- 
-   vendorSha256 = "1srjngcis42wfskwfqxxj101y9xyzrans1smy53bh1c9zm856xha";
- 
+buildRustPackage defaults to rust's platforms (`platforms.linux ++ platforms.darwin`), which has been set here:
+
+https://github.com/NixOS/nixpkgs/blob/9ec2ae338b52a0e4b95274220576129a3bb7a371/pkgs/build-support/rust/build-rust-package/default.nix#L156-L159
