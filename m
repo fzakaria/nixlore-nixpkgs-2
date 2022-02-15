@@ -1,19 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediaelch: fix loading of libmediainfo
-Date: Tue, 15 Feb 2022 20:00:06 +0000
-Message-ID: <160200.c1040733721@nixpkgs.nixlore.dev>
-In-Reply-To: <160200@nixpkgs.nixlore.dev>
-References: <160200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.expecttest: init at 0.1.3
+Date: Tue, 15 Feb 2022 20:05:20 +0000
+Message-ID: <160197.c1040738359@nixpkgs.nixlore.dev>
+In-Reply-To: <160197@nixpkgs.nixlore.dev>
+References: <160197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160200#issuecomment-1040733721
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160197#issuecomment-1040738359
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mediaelch
+Should be good to merge, I just didn't bother to update release notes. Tested by using in other packages not currently present in nixpkgs (as a `checkInput`).
