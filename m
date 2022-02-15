@@ -1,74 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Unkn0wnCat" <Unkn0wnCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: init at 5.4.0
-Date: Tue, 15 Feb 2022 15:46:21 +0000
-Message-ID: <160102.c1040432573@nixpkgs.nixlore.dev>
-In-Reply-To: <160102@nixpkgs.nixlore.dev>
-References: <160102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plasma-theme-switcher: init at 0.1
+Date: Tue, 15 Feb 2022 16:00:06 +0000
+Message-ID: <160183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160102#issuecomment-1040432573
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160183
+X-GitHub-Login: Unkn0wnCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[ 40%] Linking CXX shared module libXrdCksCalczcrc32-5.so
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:345:25: error: no member named 'ticket_flags' in 'krb5_creds'
-           if (!(Creds->ticket_flags & TKT_FLG_FORWARDABLE))
-                 ~~~~~  ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:345:40: error: use of undeclared identifier 'TKT_FLG_FORWARDABLE'
-           if (!(Creds->ticket_flags & TKT_FLG_FORWARDABLE))
-                                       ^
-[ 40%] Built target XrdCksCalczcrc32-5
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:501:43: error: no member named 'enc_part2' in 'krb5_ticket'
-                                  Ticket->enc_part2->client,
-                                  ~~~~~~  ^
-[ 40%] Building CXX object src/CMakeFiles/XrdServer.dir/XrdXrootd/XrdXrootdPgwBadCS.cc.o
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:801:38: error: use of undeclared identifier 'krb5_princ_component'
-                                     krb5_princ_component(krb_context, krb_principal, 0),
-                                     ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:828:42: error: no member named 'enc_part2' in 'krb5_ticket'
-                                 Ticket->enc_part2->client)))
-                                 ~~~~~~  ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:860:14: error: no member named 'addrtype' in 'HostAddress'
-       ipadd.addrtype = ADDRTYPE_INET6;
-       ~~~~~ ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:860:25: error: use of undeclared identifier 'ADDRTYPE_INET6'
-       ipadd.addrtype = ADDRTYPE_INET6;
-                        ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:861:14: error: no member named 'length' in 'HostAddress'
-       ipadd.length = sizeof(ip->sin6_addr);
-       ~~~~~ ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:862:14: error: no member named 'contents' in 'HostAddress'
-       ipadd.contents = (krb5_octet *)&ip->sin6_addr;
-       ~~~~~ ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:862:26: error: use of undeclared identifier 'krb5_octet'
-       ipadd.contents = (krb5_octet *)&ip->sin6_addr;
-                         ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:862:38: error: expected expression
-       ipadd.contents = (krb5_octet *)&ip->sin6_addr;
-                                     ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:865:14: error: no member named 'addrtype' in 'HostAddress'
-       ipadd.addrtype = ADDRTYPE_INET;
-       ~~~~~ ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:865:25: error: use of undeclared identifier 'ADDRTYPE_INET'
-       ipadd.addrtype = ADDRTYPE_INET;
-                        ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:866:14: error: no member named 'length' in 'HostAddress'
-       ipadd.length = sizeof(ip->sin_addr);
-       ~~~~~ ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:867:14: error: no member named 'contents' in 'HostAddress'
-       ipadd.contents = (krb5_octet *)&ip->sin_addr;
-       ~~~~~ ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:867:26: error: use of undeclared identifier 'krb5_octet'
-       ipadd.contents = (krb5_octet *)&ip->sin_addr;
-                         ^
-/tmp/nix-build-xrootd-5.4.0.drv-0/source/src/XrdSeckrb5/XrdSecProtocolkrb5.cc:867:38: error: expected expression
-       ipadd.contents = (krb5_octet *)&ip->sin_addr;
-                                     ^
-17 errors generated.
-make[2]: *** [src/CMakeFiles/XrdSeckrb5-5.dir/build.make:76: src/CMakeFiles/XrdSeckrb5-5.dir/XrdSeckrb5/XrdSecProtocolkrb5.cc.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1138: src/CMakeFiles/XrdSeckrb5-5.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-```
+###### Motivation for this change
+
+The package "plasma-theme-switcher" allows for easily modifying the Plasma desktop theme. This is useful for use with NixOS as color schemes or themes can be set from scripts in the global configuration.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] ~~Tested, as applicable:~~ Not testable w/o full Plasma environment.
+  - ~~[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~
+  - ~~and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)~~
+  - ~~or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)~~
+  - ~~made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages~~
+- [x] ~~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~~ Nothing depends on this.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160183
+base-commit: 045060389fda8dddcc038193baeb379867631acc
