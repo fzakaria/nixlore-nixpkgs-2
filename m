@@ -1,17 +1,29 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
-Date: Tue, 15 Feb 2022 21:15:00 +0000
-Message-ID: <160133.c1040799681@nixpkgs.nixlore.dev>
-In-Reply-To: <160133@nixpkgs.nixlore.dev>
-References: <160133@nixpkgs.nixlore.dev>
+Subject: Packaging request: webkitgtk_5_0
+Date: Tue, 15 Feb 2022 21:21:38 +0000
+Message-ID: <160219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1040799681
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160219
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might as well disable the tests instead though?
+**Project description**
+there is already package `webkitgtk` and `webkitgtk_4_1`.
+There is a new version `webkitgtk_5_0`, which is missing in nixpkgs. I think this comes with `gtk4`.
+maybe having a look at the [arch-linux-build](https://github.com/archlinux/svntogit-packages/blob/packages/webkit2gtk-5.0/trunk/PKGBUILD) is helpfull.
 
-I'm not sure where pbcopy and pbpaste would come from. Maybe they need to be impure buildInputs?
+ping to the gnome-team:
+@hedning, @jtojnar, @dasj19, @maxeaubrey
+
+**Metadata**
+
+* homepage URL: https://webkitgtk.org/
+* source URL: same as `webkitgtk`
+* license: bsd2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160219
