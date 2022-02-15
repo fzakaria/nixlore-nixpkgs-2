@@ -1,14 +1,18 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] shellhub-agent: 0.8.2 -> 0.9.0
-Date: Tue, 15 Feb 2022 00:28:44 +0000
-Message-ID: <160073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] virt-viewer: 9.0 -> 11; libgovirt: init at 0.3.8
+Date: Tue, 15 Feb 2022 00:45:31 +0000
+Message-ID: <160074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160073
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160074
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+###### Motivation for this change
+
+Update virt-viewer to latest, add missing package for dependency of said newer version
 
 ###### Things done
 
@@ -18,7 +22,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
+- [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -33,5 +37,5 @@ Content-Transfer-Encoding: 8bit
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160073
-base-commit: 1feb1a2d5ae40bcabfe8f19989eafed5ce021515
+GitHub: https://github.com/NixOS/nixpkgs/pull/160074
+base-commit: 4687b2ed82c90c135595cc0487b12d643991d542
