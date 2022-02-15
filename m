@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
-Date: Tue, 15 Feb 2022 13:24:54 +0000
-Message-ID: <155290.merged.1644931494@nixpkgs.nixlore.dev>
-In-Reply-To: <155290@nixpkgs.nixlore.dev>
-References: <155290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: backwards-compatible executable alias `lex`
+Date: Tue, 15 Feb 2022 18:12:08 +0000
+Message-ID: <155208.merged.1644948728@nixpkgs.nixlore.dev>
+In-Reply-To: <155208@nixpkgs.nixlore.dev>
+References: <155208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155208
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ec2ae338b52a0e4b95274220576129a3bb7a371.
+Merged into staging as 96f797b2e552741829f6461ad8d8a78a57241041.
