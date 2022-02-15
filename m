@@ -1,19 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mypy-boto3-s3: 1.20.49 -> 1.21.0
-Date: Tue, 15 Feb 2022 08:05:53 +0000
-Message-ID: <160087.r882597212@nixpkgs.nixlore.dev>
-In-Reply-To: <160087@nixpkgs.nixlore.dev>
-References: <160087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyowm: 3.2.0 -> 3.3.0
+Date: Tue, 15 Feb 2022 08:07:22 +0000
+Message-ID: <160101.c1039975990@nixpkgs.nixlore.dev>
+In-Reply-To: <160101@nixpkgs.nixlore.dev>
+References: <160101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160087#pullrequestreview-882597212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160101#issuecomment-1039975990
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 160101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  3 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- home-assistant-component-tests.openweathermap
+- python310Packages.pyowm
+- python39Packages.pyowm
