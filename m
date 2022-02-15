@@ -1,27 +1,23 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Akonadi Does Not Work
-Date: Tue, 15 Feb 2022 22:10:14 +0000
-Message-ID: <160145.c1040846784@nixpkgs.nixlore.dev>
-In-Reply-To: <160145@nixpkgs.nixlore.dev>
-References: <160145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediaelch: fix loading of libmediainfo
+Date: Tue, 15 Feb 2022 22:11:59 +0000
+Message-ID: <160200.rc807360327@nixpkgs.nixlore.dev>
+In-Reply-To: <160200.rc807315678@nixpkgs.nixlore.dev>
+References: <160200@nixpkgs.nixlore.dev> <160200.rc807315678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160145#issuecomment-1040846784
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160200#discussion_r807360327
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feels like a problem with your session's D-Bus instance - something I've seen a few years ago, where legacy startup scripts start a D-Bus instance, then systemd's user-session instance also registers as session D-Bus...
+> diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+> @@ -38,6 +40,10 @@ mkDerivation rec {
+>      substituteInPlace MediaElch.pro --replace "/usr" "$out"
+>    '';
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/MediaElch --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libmediainfo ]}"
 
-Some services are activated via D-Bus, some via systemd's D-Bus…
-
-Are there existing Akonadi processes around?
-```
-pgrep -U ${USER} -ai akonadi
-```
-
-Is there another D-Bus instance around not cooperating with systemd?
-```
-pgrep -U ${USER} -ai dbus
-```
+with `patchelf  --add-needed ${libmediainfo}/lib/libmediainfo.so.0  $out/bin/MediaElch` it does not compile: `patchelf: not an ELF executable`
