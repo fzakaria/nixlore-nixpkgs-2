@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fragments: 1.5 -> 2.0.2
-Date: Tue, 15 Feb 2022 13:21:01 +0000
-Message-ID: <158706.rc806823214@nixpkgs.nixlore.dev>
-In-Reply-To: <158706.rc802046263@nixpkgs.nixlore.dev>
-References: <158706@nixpkgs.nixlore.dev> <158706.rc802046263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 472 -> 473
+Date: Tue, 15 Feb 2022 13:24:12 +0000
+Message-ID: <158826.merged.1644931452@nixpkgs.nixlore.dev>
+In-Reply-To: <158826@nixpkgs.nixlore.dev>
+References: <158826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158706#discussion_r806823214
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158826
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
-> @@ -1,76 +1,82 @@
-> [...]
-> -    sha256 = "0x1kafhlgyi65l4w67c24r8mpvasg3q3c4wlgnjc9sxvp6ki7xbn";
-> +    sha256 = "sha256-3/v+MK7Zzn2tnUOe5cW35I5nJ+EsMUaqzTr25EloJ/k=";
->    };
->  
->    patches = [
-> -    # Fix dependency resolution
-> -    ./dependency-resolution.patch
-> +    ./remove_meson_postinstall.patch
-
-The patch is part of 2.0.2.
+Merged into master as 608688305ca86e373ccf04857956c58a99956dcb.
