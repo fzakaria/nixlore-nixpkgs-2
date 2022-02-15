@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-clasp: use nodePackages."@google/clasp"
-Date: Tue, 15 Feb 2022 10:53:07 +0000
-Message-ID: <157930.merged.1644922387@nixpkgs.nixlore.dev>
-In-Reply-To: <157930@nixpkgs.nixlore.dev>
-References: <157930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] readline: 8.1p0 -> 8.1p2, bash: 5.1p12 -> 5.1p16
+Date: Tue, 15 Feb 2022 11:03:21 +0000
+Message-ID: <157688.merged.1644923001@nixpkgs.nixlore.dev>
+In-Reply-To: <157688@nixpkgs.nixlore.dev>
+References: <157688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157688
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 050e4e5859c5337f3caf06481854780dc8abfe44.
+Merged into staging as ed96cc2f19250aeee2495fcf78f021df53b8192e.
