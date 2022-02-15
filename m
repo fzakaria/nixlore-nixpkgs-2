@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.0.1 -> 1.0.2
-Date: Mon, 14 Feb 2022 22:56:33 +0000
-Message-ID: <159330.merged.1644879393@nixpkgs.nixlore.dev>
-In-Reply-To: <159330@nixpkgs.nixlore.dev>
-References: <159330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
+Date: Tue, 15 Feb 2022 00:59:03 +0000
+Message-ID: <159226.c1039736332@nixpkgs.nixlore.dev>
+In-Reply-To: <159226@nixpkgs.nixlore.dev>
+References: <159226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159330
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1039736332
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13df7994ee965fbebb5f8d1d18e1aa5d44f339d5.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
