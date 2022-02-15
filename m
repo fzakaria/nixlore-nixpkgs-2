@@ -1,41 +1,89 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/proxmox-lxc: init
-Date: Tue, 15 Feb 2022 18:20:22 +0000
-Message-ID: <160195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/proxmox-lxc: init
+Date: Tue, 15 Feb 2022 18:20:23 +0000
+Message-ID: <160195.patch.19f7856b391b@nixpkgs.nixlore.dev>
+In-Reply-To: <160195@nixpkgs.nixlore.dev>
+References: <160195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160195/commits/19f7856b391b77d72c56fa8a2400fd6caf42e9e9
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Support is being added to Proxmox for NixOS LXCs
-https://lists.proxmox.com/pipermail/pve-devel/2022-February/051767.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160195
-base-commit: 4e81ceed3bb0a68b25414b5d931563ea30272c2c
+ nixos/modules/virtualisation/proxmox-lxc.nix | 64 ++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/proxmox-lxc.nix
+
+diff --git a/nixos/modules/virtualisation/proxmox-lxc.nix b/nixos/modules/virtualisation/proxmox-lxc.nix
+new file mode 100644
+index 000000000000..3913b474afbe
+--- /dev/null
++++ b/nixos/modules/virtualisation/proxmox-lxc.nix
+@@ -0,0 +1,64 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++{
++  options.proxmoxLXC = {
++    privileged = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to enable privileged mounts
++      '';
++    };
++    manageNetwork = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to manage network interfaces through nix options
++        When false, systemd-networkd is enabled to accept network
++        configuration from proxmox.
++      '';
++    };
++  };
++
++  config =
++    let
++      cfg = config.proxmoxLXC;
++    in
++    {
++      system.build.tarball = pkgs.callPackage ../../lib/make-system-tarball.nix {
++        storeContents = [{
++          object = config.system.build.toplevel;
++          symlink = "none";
++        }];
++
++        contents = [{
++          source = config.system.build.toplevel + "/init";
++          target = "/sbin/init";
++        }];
++
++        extraCommands = "mkdir -p root etc/systemd/network";
++      };
++
++      boot = {
++        isContainer = true;
++        loader.initScript.enable = true;
++      };
++
++      networking = mkIf (!cfg.manageNetwork) {
++        useDHCP = false;
++        useHostResolvConf = false;
++        useNetworkd = true;
++      };
++
++      services.openssh = {
++        enable = mkDefault true;
++        startWhenNeeded = mkDefault true;
++      };
++
++      systemd.mounts = mkIf (!cfg.privileged)
++        [{ where = "/sys/kernel/debug"; enable = false; }];
++
++    };
++}
