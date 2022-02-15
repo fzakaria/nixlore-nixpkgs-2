@@ -1,19 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Emulators upgrades and refactors
-Date: Tue, 15 Feb 2022 18:39:09 +0000
-Message-ID: <160165.c1040637658@nixpkgs.nixlore.dev>
-In-Reply-To: <160165@nixpkgs.nixlore.dev>
-References: <160165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyquil: 3.0.1 -> 3.1.0
+Date: Tue, 15 Feb 2022 18:40:06 +0000
+Message-ID: <160193.c1040638469@nixpkgs.nixlore.dev>
+In-Reply-To: <160193@nixpkgs.nixlore.dev>
+References: <160193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160165#issuecomment-1040637658
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160193#issuecomment-1040638469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't it better to create a `pkgs/applications/emulators/` category?
+Result of `nixpkgs-review pr 160193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The top-level `pkgs/misc` should contain _less_ things I think.
-It's always possible to suggest a new tree under `applications` or `tools`.
-Even using `pkgs/applications/misc` or `pkgs/tools/misc` seems less indiscriminate than the top-level misc.
+  6 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.pyquil
