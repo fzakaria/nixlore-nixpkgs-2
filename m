@@ -1,67 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.p1monitor: update supported Python releases
-Date: Tue, 15 Feb 2022 11:18:32 +0000
-Message-ID: <160139.patch.7f2880d976ff@nixpkgs.nixlore.dev>
-In-Reply-To: <160139@nixpkgs.nixlore.dev>
-References: <160139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [RFH] lens: build from source instead of appimage
+Date: Tue, 15 Feb 2022 11:19:08 +0000
+Message-ID: <160140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160139/commits/7f2880d976ff446945b8f0daa18d322e312b96a3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160140
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/p1monitor/default.nix      | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+I'd like to convert from AppImage to build from source to check if it solves the permission error or not. I am facing a problem as I couldn't figure out how to make the derivation install the binary, it doesn't seem to generate it.
 
-diff --git a/pkgs/development/python-modules/p1monitor/default.nix b/pkgs/development/python-modules/p1monitor/default.nix
-index af28ea45a633..7a8bc9fd050b 100644
---- a/pkgs/development/python-modules/p1monitor/default.nix
-+++ b/pkgs/development/python-modules/p1monitor/default.nix
-@@ -15,21 +15,15 @@ buildPythonPackage rec {
-   version = "1.1.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "klaasnicolaas";
-     repo = "python-p1monitor";
-     rev = "v${version}";
--    sha256 = "1ciaclgq4aknldjqlqa08jcab28sbqrjxy5nqqwlnb2wlprg5ijz";
-+    hash = "sha256-X8by8qVcLEs5xrb4LjNeGomlmERAYYplo3Yqgh9lKrI=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace '"0.0.0"' '"${version}"' \
--      --replace 'addopts = "--cov"' ""
--  '';
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -45,10 +39,18 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "p1monitor" ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace '"0.0.0"' '"${version}"' \
-+      --replace 'addopts = "--cov"' ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "p1monitor"
-+  ];
- 
-   meta = with lib; {
--    description = "Python client for the P1 Monitor";
-+    description = "Module for interacting with the P1 Monitor";
-     homepage = "https://github.com/klaasnicolaas/python-p1monitor";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160140
+base-commit: 4ab80e60db232f3cf187009b26c3361409c2eafe
