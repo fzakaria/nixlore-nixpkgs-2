@@ -1,88 +1,39 @@
-From: "David Wilemski" <david@wilemski.org>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/loki: Add optional environment file configuration
-Date: Tue, 15 Feb 2022 03:42:11 +0000
-Message-ID: <160090.patch.753cdef72ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <160090@nixpkgs.nixlore.dev>
-References: <160090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xf86_input_wacom: 0.40.0 -> 1.0.0
+Date: Tue, 15 Feb 2022 04:20:47 +0000
+Message-ID: <160091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160090/commits/753cdef72ae1b7acfcf1c48cb2589c858e9e35b8
-X-GitHub-Login: davidwilemski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160091
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Loki has a flag, -config.expand-env, which will expand values in the
-config file from environment variables at runtime. This is useful for
-keeping secrets out of config, however there was no easy way to inject
-those environment variables. This adds support for doing so using
-systemd's EnvironmentFile support.
----
- nixos/modules/services/monitoring/loki.nix | 40 +++++++++++++++-------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/monitoring/loki.nix b/nixos/modules/services/monitoring/loki.nix
-index ebac70c30c22..39eefd6d6d58 100644
---- a/nixos/modules/services/monitoring/loki.nix
-+++ b/nixos/modules/services/monitoring/loki.nix
-@@ -1,7 +1,7 @@
- { config, lib, pkgs, ... }:
- 
- let
--  inherit (lib) escapeShellArgs mkEnableOption mkIf mkOption types;
-+  inherit (lib) escapeShellArgs mkEnableOption mkIf mkMerge mkOption types;
- 
-   cfg = config.services.loki;
- 
-@@ -54,6 +54,15 @@ in {
-       '';
-     };
- 
-+    environmentFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = ''
-+        Specify a file containing environment variables to set when running Loki.
-+      '';
-+    };
-+
-+
-     extraFlags = mkOption {
-       type = types.listOf types.str;
-       default = [];
-@@ -97,18 +106,23 @@ in {
-         conf = if cfg.configFile == null
-                then prettyJSON cfg.configuration
-                else cfg.configFile;
--      in
--      {
--        ExecStart = "${pkgs.grafana-loki}/bin/loki --config.file=${conf} ${escapeShellArgs cfg.extraFlags}";
--        User = cfg.user;
--        Restart = "always";
--        PrivateTmp = true;
--        ProtectHome = true;
--        ProtectSystem = "full";
--        DevicePolicy = "closed";
--        NoNewPrivileges = true;
--        WorkingDirectory = cfg.dataDir;
--      };
-+      in mkMerge [
-+        {
-+          ExecStart = "${pkgs.grafana-loki}/bin/loki --config.file=${conf} ${escapeShellArgs cfg.extraFlags}";
-+          User = cfg.user;
-+          Restart = "always";
-+          PrivateTmp = true;
-+          ProtectHome = true;
-+          ProtectSystem = "full";
-+          DevicePolicy = "closed";
-+          NoNewPrivileges = true;
-+          WorkingDirectory = cfg.dataDir;
-+        }
-+
-+        (mkIf (cfg.environmentFile != null) {
-+          EnvironmentFile = cfg.environmentFile;
-+        })
-+      ];
-     };
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160091
+base-commit: 8668f940c5fc6163f1381e45765de74578a02453
