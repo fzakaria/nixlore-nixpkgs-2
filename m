@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvm: 0.7.0 -> 0.8.0
-Date: Tue, 15 Feb 2022 12:08:57 +0000
-Message-ID: <159816.merged.1644926937@nixpkgs.nixlore.dev>
-In-Reply-To: <159816@nixpkgs.nixlore.dev>
-References: <159816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lilv: reduce closure size
+Date: Tue, 15 Feb 2022 12:14:34 +0000
+Message-ID: <159873.r882895323@nixpkgs.nixlore.dev>
+In-Reply-To: <159873@nixpkgs.nixlore.dev>
+References: <159873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159816
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159873#pullrequestreview-882895323
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ed032a266359e05265c1257f3782c7c7a51d63.
+Approved.
+
+LGTM.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
