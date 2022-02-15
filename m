@@ -1,19 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 5.2.2 -> 5.3.0
-Date: Tue, 15 Feb 2022 12:25:50 +0000
-Message-ID: <159527.r882907617@nixpkgs.nixlore.dev>
-In-Reply-To: <159527@nixpkgs.nixlore.dev>
-References: <159527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
+Date: Tue, 15 Feb 2022 12:28:00 +0000
+Message-ID: <159226.c1040214475@nixpkgs.nixlore.dev>
+In-Reply-To: <159226@nixpkgs.nixlore.dev>
+References: <159226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159527#pullrequestreview-882907617
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1040214475
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 159226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  11 packages built:
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+- apkleaks
+- diffoscope
+- ghidra
+- gradle (gradle_7)
+- gscan2pdf
+- jadx
+- key
+- kotlin-language-server
+- pdfchain
+- pdftk
+- scenic-view
