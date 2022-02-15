@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] enlightenment.efl: 1.26.1 -> 1.26.2; enlightenment.enlightenment: 0.25.1 -> 0.25.3
-Date: Tue, 15 Feb 2022 18:50:35 +0000
-Message-ID: <158798.merged.1644951035@nixpkgs.nixlore.dev>
-In-Reply-To: <158798@nixpkgs.nixlore.dev>
-References: <158798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speex: patch zero division vector in wave header parser
+Date: Tue, 15 Feb 2022 20:07:07 +0000
+Message-ID: <158978.r883589737@nixpkgs.nixlore.dev>
+In-Reply-To: <158978@nixpkgs.nixlore.dev>
+References: <158978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158798
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158978#pullrequestreview-883589737
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 979ddc97aed76de916c7719a0be63f2609253ddf.
+Approved.
+
+LGTM. Built on nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
