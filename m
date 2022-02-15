@@ -1,17 +1,24 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macvim: 8.2.1719 -> 8.2.3455
-Date: Tue, 15 Feb 2022 07:44:35 +0000
-Message-ID: <159735.c1039952465@nixpkgs.nixlore.dev>
-In-Reply-To: <159735@nixpkgs.nixlore.dev>
-References: <159735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile_3_0: 3.0.7 -> 3.0.8
+Date: Tue, 15 Feb 2022 07:48:33 +0000
+Message-ID: <160051.c1039955886@nixpkgs.nixlore.dev>
+In-Reply-To: <160051@nixpkgs.nixlore.dev>
+References: <160051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159735#issuecomment-1039952465
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160051#issuecomment-1039955886
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it looks like you didn't really change much besides adding `-DMACOS_X_DARWIN`?
+> Build failure on aarch64-darwin: http://ix.io/3PEf
+> 
+> ```
+> ...
+> checking size of size_t... configure: error: in `/private/tmp/nix-build-guile-3.0.8.drv-0/guile-3.0.8':
+> configure: error: cannot compute sizeof (size_t)
+> See `config.log' for more details
+> ```
 
-That was actually there before. I didn't need to change the diff in any meaningful way.
+Can you extract `config.log`? I tried to build `guile_3_0` on clang-linux and it seemed to configure successfully here.
