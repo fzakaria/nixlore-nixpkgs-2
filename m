@@ -1,294 +1,168 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pulseaudio-hsphfpd: drop
-Date: Tue, 15 Feb 2022 05:12:06 +0000
-Message-ID: <160097.patch.41150c34fe67@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pulseaudio-modules-bt: drop
+Date: Tue, 15 Feb 2022 05:12:07 +0000
+Message-ID: <160097.patch.d196bc6798a1@nixpkgs.nixlore.dev>
 In-Reply-To: <160097@nixpkgs.nixlore.dev>
 References: <160097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160097/commits/41150c34fe67464592e334a2c6163e3efd5f548e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160097/commits/d196bc6798a14620426fd8d28720a22976af6d08
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This module has been abandoned by its upstream developer, and no longer
+works with pulseaudio 15.0. It has been superseded by pulseaudio's
+native bluetooth support.
 ---
- pkgs/servers/pulseaudio/correct-ldflags.patch |  13 --
- pkgs/servers/pulseaudio/pali.nix              | 219 ------------------
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   4 -
- 4 files changed, 1 insertion(+), 236 deletions(-)
- delete mode 100644 pkgs/servers/pulseaudio/correct-ldflags.patch
- delete mode 100644 pkgs/servers/pulseaudio/pali.nix
+ .../audio/pulseaudio-modules-bt/default.nix   | 91 -------------------
+ .../fix-install-path.patch                    | 11 ---
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  5 -
+ 4 files changed, 1 insertion(+), 107 deletions(-)
+ delete mode 100644 pkgs/applications/audio/pulseaudio-modules-bt/default.nix
+ delete mode 100644 pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch
 
-diff --git a/pkgs/servers/pulseaudio/correct-ldflags.patch b/pkgs/servers/pulseaudio/correct-ldflags.patch
+diff --git a/pkgs/applications/audio/pulseaudio-modules-bt/default.nix b/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
 deleted file mode 100644
-index 174cb8b4f746..000000000000
---- a/pkgs/servers/pulseaudio/correct-ldflags.patch
+index 331bce3e8be3..000000000000
+--- a/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/meson.build b/meson.build
--index 45df103f0..d57d13172 100644
----- a/meson.build
--+++ b/meson.build
--@@ -342,7 +342,7 @@ cdata.set('MESON_BUILD', 1)
-- # On ELF systems we don't want the libraries to be unloaded since we don't clean them up properly,
-- # so we request the nodelete flag to be enabled.
-- # On other systems, we don't really know how to do that, but it's welcome if somebody can tell.
---nodelete_link_args = ['-Wl,-z,nodelete']
--+nodelete_link_args = cc.get_supported_link_arguments(['-Wl,-z,nodelete'])
-- 
-- # Code coverage
-- 
-diff --git a/pkgs/servers/pulseaudio/pali.nix b/pkgs/servers/pulseaudio/pali.nix
-deleted file mode 100644
-index b07c2fd4ac70..000000000000
---- a/pkgs/servers/pulseaudio/pali.nix
-+++ /dev/null
-@@ -1,219 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, fetchFromGitLab
--, meson
--, ninja
+@@ -1,91 +0,0 @@
+-{ stdenv
+-, runCommand
+-, fetchFromGitHub
+-, pulseaudio
 -, pkg-config
--, libsndfile
+-, ffmpeg
+-, patchelf
+-, fdk_aac
 -, libtool
--, makeWrapper
--, perlPackages
--, xorg
--, libcap
--, alsa-lib
--, glib
--, dconf
--, avahi
--, libjack2
--, libasyncns
--, lirc
+-, ldacbt
+-, cmake
+-, bluez
 -, dbus
 -, sbc
--, bluez5
--, udev
--, openssl
--, fftwFloat
--, soxr
--, speexdsp
--, systemd
--, webrtc-audio-processing
--, gtk3
--, tdb
--, orc
--, check
--, gettext
--, gst_all_1
--, libopenaptx
--
--, x11Support ? true
--
--, # Whether to support the JACK sound system as a backend.
--  jackaudioSupport ? false
--
--, airtunesSupport ? true
--
--, bluetoothSupport ? true
--
--, remoteControlSupport ? true
--
--, zeroconfSupport ? true
--
--, # Whether to build only the library.
--  libOnly ? false
--
--# Building from Git source
--, fromGit ? true
--
--, CoreServices
--, AudioUnit
--, Cocoa
+-, lib
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "${if libOnly then "lib" else ""}pulseaudio-hsphfpd";
--  version = "13.99.2";
+-let
+-  pulseSources = runCommand "pulseaudio-sources" {} ''
+-    mkdir $out
+-    if [ -d ${pulseaudio.src} ]; then
+-      ln -s ${pulseaudio.src}/* $out/
+-    else
+-      tar -xf ${pulseaudio.src}
+-      mv pulseaudio*/* $out/
+-    fi
+-  '';
 -
--  outputs = [ "out" "dev" ];
+-in stdenv.mkDerivation rec {
+-  pname = "pulseaudio-modules-bt";
+-  version = "1.4";
 -
--  # https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/merge_requests/288
--  src = fetchFromGitLab {
--    domain = "gitlab.freedesktop.org";
--    owner = "pali";
--    repo = "pulseaudio";
--    rev = "5336b39e7e03cf50386e719e287a712b59730eb8";
--    sha256 = "0vc0i5rzkns3xw6y2q0c94p2qdi5k3mgjvhicgq1b0py2qxmji16";
+-  src = fetchFromGitHub {
+-    owner = "EHfive";
+-    repo = "pulseaudio-modules-bt";
+-    rev = "v${version}";
+-    sha256 = "0bzg6x405j39axnkvc6n6vkl1hv1frk94y1i9sl170081bk23asd";
 -  };
 -
 -  patches = [
--    ./add-option-for-installation-sysconfdir.patch
--    ./correct-ldflags.patch
+-    ./fix-install-path.patch
 -  ];
--
--  # Says it should be v${version} but it's parsing logic is broken
--  preConfigure = lib.optionalString fromGit ''
--    sed -i "s@version : run_command.*@version: '${version}',@" meson.build
--  '';
 -
 -  nativeBuildInputs = [
--    gettext
--    makeWrapper
--    meson
--    ninja
 -    pkg-config
--    perlPackages.perl
--    perlPackages.XMLParser
+-    patchelf
+-    cmake
 -  ];
--
--  checkInputs = [
--    check
--  ];
--
--  propagatedBuildInputs = lib.optional stdenv.isLinux libcap;
 -
 -  buildInputs = [
--    libopenaptx
--    fftwFloat
--    libsndfile
+-    pulseaudio
+-    ffmpeg
+-    fdk_aac
 -    libtool
--    orc
--    soxr
--    speexdsp
--    tdb
--    sbc
--    gst_all_1.gst-plugins-base
--  ] ++ lib.optionals bluetoothSupport [
--    bluez5
--  ] ++ lib.optionals stdenv.isLinux [
+-    ldacbt
+-    bluez
 -    dbus
--    glib
--    gtk3
--    libasyncns
--  ] ++ lib.optionals stdenv.isDarwin [
--    AudioUnit
--    Cocoa
--    CoreServices
--  ] ++ lib.optionals (!libOnly) (
--    lib.optionals x11Support [
--      xorg.libXi
--      xorg.libXtst
--      xorg.xlibsWrapper
--    ] ++ lib.optionals stdenv.isLinux [
--      alsa-lib
--      systemd
--      udev
--    ] ++ lib.optional airtunesSupport openssl
--    ++ lib.optional jackaudioSupport libjack2
--    ++ lib.optional remoteControlSupport lirc
--    ++ lib.optional zeroconfSupport avahi
--    ++ [ webrtc-audio-processing ]
--  );
+-    sbc
+-  ];
 -
--  mesonFlags = [
--    "--localstatedir=/var"
--    "--sysconfdir=/etc"
--    "-Daccess_group=audio"
--    "-Dbashcompletiondir=${placeholder "out"}/share/bash-completions/completions"
--    "-Dman=false" # TODO: needs xmltoman; also doesn't check for this
--    "-Dsysconfdir_install=${placeholder "out"}/etc"
--    "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
--    "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
--    "-Dzshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
--  ] ++ lib.optionals (!stdenv.isLinux) [
--    "-Dasyncns=disabled"
--    "-Ddbus=disabled"
--    "-Dglib=disabled"
--    "-Dgsettings=disabled"
--    "-Dgtk=disabled"
--  ] ++ lib.optionals (!stdenv.isLinux || libOnly) [
--    "-Dalsa=disabled"
--    "-Dsystemd=disabled"
--    "-Dudev=disabled"
--  ] ++ lib.optional libOnly "-Dwebrtc-aec=disabled"
--    ++ lib.optional (!x11Support) "-Dx11=disabled"
--    ++ lib.optional (!bluetoothSupport) "-Dbluez5=false"
--    ++ lib.optional (!airtunesSupport) "-Dopenssl=disabled"
--    ++ lib.optional (!jackaudioSupport) "-Djack=disabled"
--    ++ lib.optional (!remoteControlSupport) "-Dlirc=disabled"
--    ++ lib.optional (!zeroconfSupport) "-Davahi=disabled"
--    ++ lib.optional (!doCheck) "-Dtests=false";
+-  postPatch = ''
+-    # Upstream bundles pulseaudio as a submodule
+-    rm -r pa
+-    ln -s ${pulseSources} pa
 -
--  # To create ~/.config/pulse
--  preCheck = ''
--    export HOME=$(mktemp -d)
+-    # Pulseaudio version is detected with a -rebootstrapped suffix which build system assumptions
+-    substituteInPlace config.h.in --replace PulseAudio_VERSION ${pulseaudio.version}
+-    substituteInPlace CMakeLists.txt --replace '${"\${PULSE_DIR}"}' ${pulseaudio.pulseDir}
+-
+-    # Fraunhofer recommends to enable afterburner but upstream has it set to false by default
+-    substituteInPlace src/modules/bluetooth/a2dp/a2dp_aac.c \
+-      --replace "info->aac_afterburner = false;" "info->aac_afterburner = true;"
 -  '';
 -
--  doCheck = true;
--
--  # not sure what the best practices are here -- can't seem to find a way
--  # for the compiler to bring in stdlib and stdio (etc.) properly
--  # the alternative is to copy the files from /usr/include to src, but there are
--  # probably a large number of files that would need to be copied (I stopped
--  # after the seventh)
--  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I/usr/include";
--
--  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework CoreServices -framework Cocoa -framework AudioUnit";
--
--  postInstall = ''
--    moveToOutput lib/cmake "$dev"
--    rm -f $out/bin/qpaeq # this is packaged by the "qpaeq" package now, because of missing deps
--  '' + lib.optionalString libOnly ''
--    rm -rf $out/{bin,share,etc,lib/{pulse-*,systemd}}
+-  postFixup = ''
+-    for so in $out/lib/pulse-${pulseaudio.version}/modules/*.so; do
+-      orig_rpath=$(patchelf --print-rpath "$so")
+-      patchelf \
+-        --set-rpath "${ldacbt}/lib:${lib.getLib ffmpeg}/lib:$out/${pulseaudio.pulseDir}/modules:$orig_rpath" \
+-        "$so"
+-    done
 -  '';
--
--  preFixup = lib.optionalString (stdenv.isLinux && !libOnly) ''
--    wrapProgram $out/libexec/pulse/gsettings-helper \
--     --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/${pname}-${version}" \
--     --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"
--  '';
--
--  passthru = {
--    pulseDir = "lib/pulse-" + lib.versions.majorMinor version;
--  };
 -
 -  meta = with lib; {
--    description = "A featureful, general-purpose sound server";
--    homepage = "http://www.pulseaudio.org/";
--    license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ lovek323 ];
--    platforms = platforms.unix;
--    longDescription = ''
--      PulseAudio is a sound system for POSIX OSes, meaning that it is
--      a proxy for your sound applications. It allows you to do advanced
--      operations on your sound data as it passes between your application
--      and your hardware. Things like transferring the audio to a different machine,
--      changing the sample format or channel count and mixing several sounds into one
--      are easily achieved using a sound server.
--    '';
+-    homepage = "https://github.com/EHfive/pulseaudio-modules-bt";
+-    description = "LDAC, aptX, aptX HD, AAC codecs (A2DP Audio) support for Linux PulseAudio";
+-    platforms = platforms.linux;
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ adisbladis ];
 -  };
 -}
+diff --git a/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch b/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch
+deleted file mode 100644
+index 7cdb7de4dd13..000000000000
+--- a/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 8d20dbf..63fe7ba 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -213,5 +213,4 @@ INSTALL(TARGETS
+-         module-bluez5-device
+-         module-bluetooth-discover
+-         module-bluetooth-policy
+--        LIBRARY DESTINATION ${PulseAudio_modlibexecdir})
+--
+-+        LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/${PULSE_DIR}/modules/)
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 70e3bd958aaf..03395a42a37e 100644
+index 03395a42a37e..68e4bd6556fe 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -985,6 +985,7 @@ mapAliases ({
-   proglodyte-wasm = throw "proglodyte-wasm has been removed from nixpkgs, because it is unmaintained since 5 years with zero github stars"; # Added 2021-06-30
+@@ -986,6 +986,7 @@ mapAliases ({
    proj_5 = throw "Proj-5 has been removed from nixpkgs, use proj instead"; # Added 2021-04-12
    prometheus-cups-exporter = throw "outdated and broken by design; removed by developer"; # Added 2021-03-16
-+  pulseaudio-hsphfpd = throw "pulseaudio-hsphfpd upstream has been abandoned"; # Added 2022-03-23
+   pulseaudio-hsphfpd = throw "pulseaudio-hsphfpd upstream has been abandoned"; # Added 2022-03-23
++  pulseaudio-modules-bt = throw "pulseaudio-modules-bt has been abandoned, and is superseded by pulseaudio's native bt functionality"; # Added 2022-04-01
    pulseaudioLight = throw "'pulseaudioLight' has been renamed to/replaced by 'pulseaudio'"; # Converted to throw 2022-02-22
    pulseeffects = throw "Use pulseeffects-legacy if you use PulseAudio and easyeffects if you use PipeWire"; # Added 2021-02-13
    pulseeffects-pw = easyeffects; # Added 2021-07-07
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64698a80b06f..7153ffa59780 100644
+index 7153ffa59780..4919644931e4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21705,10 +21705,6 @@ with pkgs;
+@@ -22402,11 +22402,6 @@ with pkgs;
+     withExperimental = true;
+   };
  
-   hsphfpd = callPackage ../servers/pulseaudio/hsphfpd.nix { };
- 
--  pulseaudio-hsphfpd = callPackage ../servers/pulseaudio/pali.nix {
--    inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+-  pulseaudio-modules-bt = callPackage ../applications/audio/pulseaudio-modules-bt {
+-    # pulseaudio-modules-bt is most likely to be used with pulseaudioFull
+-    pulseaudio = pulseaudioFull;
 -  };
 -
-   pulseaudio = callPackage ../servers/pulseaudio ({
-     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
-   });
+   bluez = bluez5;
+ 
+   inherit (python3Packages) bedup;
