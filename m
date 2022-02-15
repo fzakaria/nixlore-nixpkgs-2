@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: refine assertion requiring pth support in clang
-Date: Tue, 15 Feb 2022 03:02:36 +0000
-Message-ID: <159990.merged.1644894156@nixpkgs.nixlore.dev>
-In-Reply-To: <159990@nixpkgs.nixlore.dev>
-References: <159990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macvim: 8.2.1719 -> 8.2.3455
+Date: Tue, 15 Feb 2022 03:14:31 +0000
+Message-ID: <159735.c1039807540@nixpkgs.nixlore.dev>
+In-Reply-To: <159735@nixpkgs.nixlore.dev>
+References: <159735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159990
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159735#issuecomment-1039807540
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8668f940c5fc6163f1381e45765de74578a02453.
+@leungbk I just can't reproduce this issue. I've tried with both macOS Terminal.app and with Kitty in case there was some terminal difference, and I tried using `nix-shell --pure` too in case the environment mattered. Both `vim` and `mvim` worked correctly every time.
