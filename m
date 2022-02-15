@@ -1,19 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.11.2 -> 0.11.3
-Date: Tue, 15 Feb 2022 09:51:50 +0000
-Message-ID: <160124.c1040069651@nixpkgs.nixlore.dev>
-In-Reply-To: <160124@nixpkgs.nixlore.dev>
-References: <160124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-initial-setup: 41.2 -> 41.4
+Date: Tue, 15 Feb 2022 09:52:45 +0000
+Message-ID: <160128.r882729358@nixpkgs.nixlore.dev>
+In-Reply-To: <160128@nixpkgs.nixlore.dev>
+References: <160128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160124#issuecomment-1040069651
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160128#pullrequestreview-882729358
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/41.2...41.4
+Fixes build with meson 0.61
 
-- cargo-deny
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
