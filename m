@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: avoid Array::Compare dependency
-Date: Tue, 15 Feb 2022 14:33:16 +0000
-Message-ID: <160176.rc806894853@nixpkgs.nixlore.dev>
-In-Reply-To: <160176.patch.3d713efe41eb@nixpkgs.nixlore.dev>
-References: <160176@nixpkgs.nixlore.dev> <160176.patch.3d713efe41eb@nixpkgs.nixlore.dev>
+Date: Tue, 15 Feb 2022 14:39:31 +0000
+Message-ID: <160176.rc806901732@nixpkgs.nixlore.dev>
+In-Reply-To: <160176.rc806894853@nixpkgs.nixlore.dev>
+References: <160176@nixpkgs.nixlore.dev> <160176.rc806894853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160176#discussion_r806894853
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160176#discussion_r806901732
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      my ($a, $b) = @_;
 > +      return join("\0", @$a) eq join("\0", @$b);
 
-Incredible that I used a third-party library for this…
-
-Little nit, perlcritic complains about `@$`: https://metacpan.org/pod/Perl::Critic::Policy::References::ProhibitDoubleSigils
+I'd say it's completely reasonable to use Array::Compare. Updated, gotta make perlcritic happy :-)
