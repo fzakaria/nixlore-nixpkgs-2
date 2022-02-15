@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plocate: 1.1.14 -> 1.1.15
-Date: Tue, 15 Feb 2022 10:47:35 +0000
-Message-ID: <159995.c1040124431@nixpkgs.nixlore.dev>
-In-Reply-To: <159995@nixpkgs.nixlore.dev>
-References: <159995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.nose2: 0.10.0 -> 0.11.0
+Date: Tue, 15 Feb 2022 10:59:27 +0000
+Message-ID: <159946.r882812781@nixpkgs.nixlore.dev>
+In-Reply-To: <159946@nixpkgs.nixlore.dev>
+References: <159946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159995#issuecomment-1040124431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159946#pullrequestreview-882812781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ofborg says the patch does not apply anymore:
+Approved.
 
-Please drop it. It was upstreamed https://git.sesse.net/?p=plocate;a=commit;h=4e307280d6eef34742087419577156628ced9498
+Change looks good to me.
+
+`mailman` will be removed.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
