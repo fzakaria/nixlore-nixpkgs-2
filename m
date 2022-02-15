@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.11.2 -> 0.11.3
-Date: Tue, 15 Feb 2022 09:57:56 +0000
-Message-ID: <160124.r882736337@nixpkgs.nixlore.dev>
-In-Reply-To: <160124@nixpkgs.nixlore.dev>
-References: <160124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jdatetime: 3.8.2 -> 4.0.0
+Date: Tue, 15 Feb 2022 10:06:36 +0000
+Message-ID: <160106.r882747549@nixpkgs.nixlore.dev>
+In-Reply-To: <160106@nixpkgs.nixlore.dev>
+References: <160106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160124#pullrequestreview-882736337
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160106#pullrequestreview-882747549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Change looks good to me.
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
