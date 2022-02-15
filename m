@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.expecttest: init at 0.1.3
-Date: Tue, 15 Feb 2022 21:08:25 +0000
-Message-ID: <160197.rc807316461@nixpkgs.nixlore.dev>
+Date: Tue, 15 Feb 2022 21:08:28 +0000
+Message-ID: <160197.rc807316514@nixpkgs.nixlore.dev>
 In-Reply-To: <160197.patch.da2b767621fd@nixpkgs.nixlore.dev>
 References: <160197@nixpkgs.nixlore.dev> <160197.patch.da2b767621fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160197#discussion_r807316461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160197#discussion_r807316514
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,40 @@
 > [...]
 > +
-> +  checkPhase = "${python.interpreter} test_expecttest.py";
-> +
 > +  pythonImportsCheck = [ "expecttest" ];
 > +
 > +  meta = with lib; {
 > +    description = ''This library implements expect tests (also known as "golden" tests).'';
 > +    homepage = "github.com/ezyang/expecttest";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [  ];
 
-```suggestion
-    homepage = "https://github.com/ezyang/expecttest";
-```
+New packages needs a maintainer.
