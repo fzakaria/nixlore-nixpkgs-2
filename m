@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
-Date: Tue, 15 Feb 2022 14:47:40 +0000
-Message-ID: <158716.c1040359922@nixpkgs.nixlore.dev>
-In-Reply-To: <158716@nixpkgs.nixlore.dev>
-References: <158716@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_coqPackages.VST:_2.8_=E2=86=92_2.9?=
+Date: Tue, 15 Feb 2022 15:32:00 +0000
+Message-ID: <158753.c1040416621@nixpkgs.nixlore.dev>
+In-Reply-To: <158753@nixpkgs.nixlore.dev>
+References: <158753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1040359922
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158753#issuecomment-1040416621
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.24.1 just dropped, probably worth getting that in before merging.
+@GrahamcOfBorg build coqPackages_8_15.ITree
