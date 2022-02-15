@@ -1,21 +1,24 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
-Date: Tue, 15 Feb 2022 10:07:30 +0000
-Message-ID: <159226.c1040084543@nixpkgs.nixlore.dev>
-In-Reply-To: <159226@nixpkgs.nixlore.dev>
-References: <159226@nixpkgs.nixlore.dev>
+Date: Tue, 15 Feb 2022 11:06:06 +0000
+Message-ID: <159226.rc806713340@nixpkgs.nixlore.dev>
+In-Reply-To: <159226.patch.f7e01145afe0@nixpkgs.nixlore.dev>
+References: <159226@nixpkgs.nixlore.dev> <159226.patch.f7e01145afe0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1040084543
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#discussion_r806713340
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The PR template has this item:
-> 
-> > Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-> 
-> That command should do what you need, I think?
+> diff --git a/pkgs/applications/science/logic/key/default.nix b/pkgs/applications/science/logic/key/default.nix
+> @@ -38,7 +38,8 @@ let
+>          | sh
+>      '';
+>      outputHashMode = "recursive";
+> -    outputHash = "sha256-1TWySkS8w7L6Q+V946kcLOnM4hL3fieFvLrF5BZAlh4=";
+> +    outputHashAlgo = "sha256";
+> +    outputHash = "sha256-GjBUwJxeyJA6vGrPQVtNpcHb4CJlNlY4kHt1PT21xjo=";
 
-Right. I was fantasizing about a solution that would automatically update the hashes in dependents. I should better take a closer look at `nixpkgs-review`. Sorry.
+isn't "sha256" already implied by the sri hash?
