@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ofono: 1.33 -> 1.34
-Date: Tue, 15 Feb 2022 11:40:33 +0000
-Message-ID: <159709.r882858571@nixpkgs.nixlore.dev>
-In-Reply-To: <159709@nixpkgs.nixlore.dev>
-References: <159709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplctag: 2.4.12 -> 2.5.0
+Date: Tue, 15 Feb 2022 11:41:22 +0000
+Message-ID: <160029.c1040174107@nixpkgs.nixlore.dev>
+In-Reply-To: <160029@nixpkgs.nixlore.dev>
+References: <160029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159709#pullrequestreview-882858571
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160029#issuecomment-1040174107
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@ofborg eval
