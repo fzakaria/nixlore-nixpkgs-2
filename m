@@ -1,17 +1,29 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Akonadi Does Not Work
-Date: Tue, 15 Feb 2022 23:39:55 +0000
-Message-ID: <160145.c1040909356@nixpkgs.nixlore.dev>
-In-Reply-To: <160145@nixpkgs.nixlore.dev>
-References: <160145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lint-js: init at 2.1.9
+Date: Tue, 15 Feb 2022 23:40:12 +0000
+Message-ID: <160081.rc807410056@nixpkgs.nixlore.dev>
+In-Reply-To: <160081.patch.fe1bcec6028e@nixpkgs.nixlore.dev>
+References: <160081@nixpkgs.nixlore.dev> <160081.patch.fe1bcec6028e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160145#issuecomment-1040909356
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160081#discussion_r807410056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really weird.... I expected some legacy script/application to be responsible to spawning the rogue `dbus-daemon`, but I can't really make sense of this - as if there's something in your `~/.bashrc`/`~/.bash_profile` which causes `dbus-daemon` to start even though there's already the other (properly started) instance.
+> diff --git a/pkgs/development/tools/quick-lint-js/default.nix b/pkgs/development/tools/quick-lint-js/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    owner = "quick-lint";
+> +    repo = "quick-lint-js";
+> +    rev = "${version}";
+> +    sha256 = "sha256-F21eli4HdLw3RComvocwBrcGfruIjO23E6+7a4+6vbs=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ninja ];
+> +  cmakeBuildType = "Release";
 
-Does `akonadictl start` work properly, if you kill all Akonadi-related processes and this conflicting `dbus-daemon`? (Keep in mind, that this is only temporary for better understanding the situation, you might be back to square one after restarting your session).
+```suggestion
+```
+This is the default.
