@@ -1,15 +1,16 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu-ea: 2156 -> 2432
-Date: Tue, 15 Feb 2022 17:26:17 +0000
-Message-ID: <156530.merged.1644945977@nixpkgs.nixlore.dev>
-In-Reply-To: <156530@nixpkgs.nixlore.dev>
-References: <156530@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Electron: Ozone/Wayland broken with wlroots 0.15
+Date: Tue, 15 Feb 2022 21:34:15 +0000
+Message-ID: <156352.c1040816503@nixpkgs.nixlore.dev>
+In-Reply-To: <156352@nixpkgs.nixlore.dev>
+References: <156352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156530
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156352#issuecomment-1040816503
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48ffab2d9a4d4a294f6b64804733a55c139c4bdc.
+@maxhille oh, the title should've mentioned Electron - Google Chrome is indeed fine (or was - I had issues with hardware accelerated rendering but it could depend on the GPU drivers).
+Anyway, I'll close this in favor of https://github.com/NixOS/nixpkgs/issues/158175 then (as mentioned earlier).
