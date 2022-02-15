@@ -1,45 +1,41 @@
-From: "Matthew Leach" <dev@mattleach.net>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] volk: fix build for apple silicon
-Date: Tue, 15 Feb 2022 12:15:25 +0000
-Message-ID: <160152.patch.a67172ebf667@nixpkgs.nixlore.dev>
-In-Reply-To: <160152@nixpkgs.nixlore.dev>
-References: <160152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] freedv: extend platform support
+Date: Tue, 15 Feb 2022 12:16:06 +0000
+Message-ID: <160153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160152/commits/a67172ebf667d248c85397835e1e5f9b47d6c4c1
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160153
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/volk/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/volk/default.nix b/pkgs/development/libraries/volk/default.nix
-index 40ae88bf71bb..bbc4189fff84 100644
---- a/pkgs/development/libraries/volk/default.nix
-+++ b/pkgs/development/libraries/volk/default.nix
-@@ -5,6 +5,7 @@
- , python3
- , enableModTool ? true
- , removeReferencesTo
-+, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-@@ -19,6 +20,14 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://raw.githubusercontent.com/macports/macports-ports/e83a55ef196d4283be438c052295b2fc44f3df5b/science/volk/files/patch-cpu_features-add-support-for-ARM64.diff";
-+      sha256 = "sha256-MNUntVvKZC4zuQsxGQCItaUaaQ1d31re2qjyPFbySmI=";
-+      extraPrefix = "";
-+    })
-+  ];
-+
-   cmakeFlags = lib.optionals (!enableModTool) [ "-DENABLE_MODTOOL=OFF" ];
-   postInstall = lib.optionalString (!stdenv.isDarwin) ''
-     ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc} $(readlink -f $out/lib/libvolk.so)
+FreeDV is a cross‐platform application. Upstream explicitly supports Windows, Linux and Mac OS X, but it should run on all unixoid systems.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- ~[ ] Tested, as applicable:~
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160153
+base-commit: 1c0b4be6828e50cc4b61aa6f92039840d004578e
