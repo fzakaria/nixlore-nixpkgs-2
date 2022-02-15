@@ -1,39 +1,63 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cl-wordle: 0.2.0 -> 0.4.0
-Date: Tue, 15 Feb 2022 16:19:06 +0000
-Message-ID: <160187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cl-wordle: 0.2.0 -> 0.4.0
+Date: Tue, 15 Feb 2022 16:19:07 +0000
+Message-ID: <160187.patch.9e0b3c024fb2@nixpkgs.nixlore.dev>
+In-Reply-To: <160187@nixpkgs.nixlore.dev>
+References: <160187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160187/commits/9e0b3c024fb2275ba118b70ce4deccddf879c63e
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160187
-base-commit: a40082270194f2068e6cfb4d26d53d511fc8c34b
+ pkgs/games/cl-wordle/default.nix    |  8 +++-----
+ pkgs/games/cl-wordle/rust-1-57.diff | 13 -------------
+ 2 files changed, 3 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/games/cl-wordle/rust-1-57.diff
+
+diff --git a/pkgs/games/cl-wordle/default.nix b/pkgs/games/cl-wordle/default.nix
+index 6426c058c377..1ad3487c3fed 100644
+--- a/pkgs/games/cl-wordle/default.nix
++++ b/pkgs/games/cl-wordle/default.nix
+@@ -2,16 +2,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cl-wordle";
+-  version = "0.2.0";
++  version = "0.4.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-M2ljFrfIOyM1Slwsk7ZJ+PhJIVSUvFcFck2Q2e9nOwc=";
++    sha256 = "sha256-z2XpXgOviBRcberwpxQ4ml1T04k5kMhG7wA0PAYWENg=";
+   };
+ 
+-  cargoSha256 = "sha256-bB6MzpJc8QS2+8GSS8RbSF5QcJyRT8FkmChpf1x2i/E=";
+-
+-  patches = [ ./rust-1-57.diff ];
++  cargoSha256 = "sha256-C7UMkhgez2CtddftARlwN1TjZ1N26NnZfpRiX1KkMEA=";
+ 
+   meta = with lib; {
+     description = "Wordle TUI in Rust";
+diff --git a/pkgs/games/cl-wordle/rust-1-57.diff b/pkgs/games/cl-wordle/rust-1-57.diff
+deleted file mode 100644
+index b4c5721d8509..000000000000
+--- a/pkgs/games/cl-wordle/rust-1-57.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/state.rs b/src/state.rs
+-index 5fac0a3..41cbde4 100644
+---- a/src/state.rs
+-+++ b/src/state.rs
+-@@ -74,7 +74,7 @@ impl State {
+-             'X'
+-         };
+- 
+--        write!(w, "{score}/6",)?;
+-+        write!(w, "{:?}/6", score)?;
+-         for Guess(_, m) in self.guesses() {
+-             write!(w, "\n{}", m)?;
+-         }
