@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pgadmin4: init at 5.4
-Date: Tue, 18 Jan 2022 20:19:05 +0000
-Message-ID: <128986.closed.1642537145@nixpkgs.nixlore.dev>
-In-Reply-To: <128986@nixpkgs.nixlore.dev>
-References: <128986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] icecat-bin: init at 60.7.0
+Date: Tue, 15 Feb 2022 12:22:20 +0000
+Message-ID: <128961.c1040209246@nixpkgs.nixlore.dev>
+In-Reply-To: <128961@nixpkgs.nixlore.dev>
+References: <128961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128961#issuecomment-1040209246
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why do we have this in nixpkgs? This is a 100% insecure version of Firefox not marked as such.
