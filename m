@@ -1,46 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smpeg: rename name to pname&version
-Date: Tue, 15 Feb 2022 05:32:31 +0000
-Message-ID: <160027.c1039876574@nixpkgs.nixlore.dev>
-In-Reply-To: <160027@nixpkgs.nixlore.dev>
-References: <160027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-tui: init at 0.1.0
+Date: Tue, 15 Feb 2022 05:50:04 +0000
+Message-ID: <159993.rc806465610@nixpkgs.nixlore.dev>
+In-Reply-To: <159993.patch.7c08af790f6b@nixpkgs.nixlore.dev>
+References: <159993@nixpkgs.nixlore.dev> <159993.patch.7c08af790f6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160027#issuecomment-1039876574
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159993#discussion_r806465610
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160027` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/virtualization/podman-tui/default.nix b/pkgs/applications/virtualization/podman-tui/default.nix
+> @@ -0,0 +1,42 @@
+> +{ lib
+> +, stdenv
 
-  2 packages marked as broken and skipped:
-
-- abuse
-- freedroid
-
-  6 packages failed to build:
-
-- ballAndPaddle
-- egoboo
-- freedink
-- gargoyle
-- onscripter-en
-- tecnoballz
-
-  14 packages built:
-
-- SDL_mixer
-- ecwolf
-- freeciv
-- freedroidrpg
-- frozen-bubble
-- hyperrogue
-- lbreakout2
-- perl532Packages.SDL
-- perl534Packages.SDL
-- powermanga
-- prboom
-- rott
-- rott-shareware
-- smpeg
+```suggestion
+```
