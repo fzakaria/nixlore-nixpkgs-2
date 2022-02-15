@@ -1,78 +1,93 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libgovirt: init at 0.3.8
-Date: Tue, 15 Feb 2022 00:45:33 +0000
-Message-ID: <160074.patch.0deb79e47b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] virt-viewer: Formatting
+Date: Tue, 15 Feb 2022 00:45:34 +0000
+Message-ID: <160074.patch.c027cb0041dd@nixpkgs.nixlore.dev>
 In-Reply-To: <160074@nixpkgs.nixlore.dev>
 References: <160074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160074/commits/0deb79e47b96975e51e303edf04f8bae2308fb7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160074/commits/c027cb0041ddbc73cc3e9894b97073c1cd6a9483
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In preparation for updating the version where a lot of deps will have to
+change, so that the *next* diff is small and understandable.
 ---
- .../virtualization/libgovirt/default.nix      | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/virtualization/libgovirt/default.nix
+ .../virtualization/virt-viewer/default.nix    | 53 ++++++++++++++++---
+ 1 file changed, 45 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
-new file mode 100644
-index 000000000000..bd92f7666abf
---- /dev/null
-+++ b/pkgs/applications/virtualization/libgovirt/default.nix
-@@ -0,0 +1,39 @@
+diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
+index 4fd56e0cae33..a7f9c4c37639 100644
+--- a/pkgs/applications/virtualization/virt-viewer/default.nix
++++ b/pkgs/applications/virtualization/virt-viewer/default.nix
+@@ -1,11 +1,31 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, shared-mime-info, wrapGAppsHook
+-, glib, gsettings-desktop-schemas, gtk-vnc, gtk3, libvirt, libvirt-glib, libxml2, vte
 +{ lib
 +, stdenv
 +, fetchurl
++, gdbm ? null
 +, glib
-+, librest
-+, libsoup
++, gsettings-desktop-schemas
++, gtk-vnc
++, gtk3
++, intltool
++, libcap ? null
++, libvirt
++, libvirt-glib
++, libxml2
 +, pkg-config
-+}:
-+
-+with lib;
-+
-+stdenv.mkDerivation rec {
-+  pname = "libgovirt";
-+  version = "0.3.8";
-+
-+  src = fetchurl {
-+    url = "https://download.gnome.org/sources/libgovirt/0.3/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-HckYYikXa9+p8l/Y+oLAoFi2pgwcyAfHUH7IqTwPHfg=";
-+  };
-+
-+  enableParallelBuilding = true;
-+
++, shared-mime-info
++, spice-gtk ? null
++, spice-protocol ? null
+ , spiceSupport ? true
+-, spice-gtk ? null, spice-protocol ? null, libcap ? null, gdbm ? null
++, vte
++, wrapGAppsHook
+ }:
+ 
+-assert spiceSupport ->
+-  spice-gtk != null && spice-protocol != null && libcap != null && gdbm != null;
++assert spiceSupport -> (
++  gdbm != null
++  && libcap != null
++  && spice-gtk != null
++  && spice-protocol != null
++);
+ 
+ with lib;
+ 
+@@ -19,11 +39,28 @@ stdenv.mkDerivation rec {
+     sha256 = "09a83mzyn3b4nd7wpa659g1zf1fjbzb79rk968bz6k5xl21k7d4i";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config intltool shared-mime-info wrapGAppsHook glib ];
 +  nativeBuildInputs = [
++    glib
++    intltool
 +    pkg-config
++    shared-mime-info
++    wrapGAppsHook
 +  ];
 +
-+  propagatedBuildInputs = [
-+    librest
-+    libsoup
-+  ];
-+
-+  meta = {
-+    homepage = "https://gitlab.gnome.org/GNOME/libgovirt";
-+    description = "GObject wrapper for the oVirt REST API";
-+    maintainers = [ maintainers.amarshall ];
-+    platforms = platforms.linux;
-+    license = licenses.lgpl21;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ccfe828dbc82..0ea5339ebc2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7052,6 +7052,8 @@ with pkgs;
+   buildInputs = [
+-    glib gsettings-desktop-schemas gtk-vnc gtk3 libvirt libvirt-glib libxml2 vte
++    glib
++    gsettings-desktop-schemas
++    gtk-vnc
++    gtk3
++    libvirt
++    libvirt-glib
++    libxml2
++    vte
+   ] ++ optionals spiceSupport [
+-    spice-gtk spice-protocol libcap gdbm
++    gdbm
++    libcap
++    spice-gtk
++    spice-protocol
+   ];
  
-   libcsptr = callPackage ../development/libraries/libcsptr { };
- 
-+  libgovirt = callPackage ../applications/virtualization/libgovirt { };
-+
-   libscrypt = callPackage ../development/libraries/libscrypt { };
- 
-   libcloudproviders = callPackage ../development/libraries/libcloudproviders { };
+   # Required for USB redirection PolicyKit rules file
