@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86_input_wacom: 0.40.0 -> 0.99.1
-Date: Tue, 15 Feb 2022 03:42:59 +0000
-Message-ID: <157941.closed.1644896579@nixpkgs.nixlore.dev>
-In-Reply-To: <157941@nixpkgs.nixlore.dev>
-References: <157941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black: 21.12b0 -> 22.1.0
+Date: Tue, 15 Feb 2022 05:25:43 +0000
+Message-ID: <157800.c1039873229@nixpkgs.nixlore.dev>
+In-Reply-To: <157800@nixpkgs.nixlore.dev>
+References: <157800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157941
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157800#issuecomment-1039873229
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@dotlambda Done.
