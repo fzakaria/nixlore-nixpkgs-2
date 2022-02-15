@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.expecttest: init at 0.1.3
-Date: Tue, 15 Feb 2022 21:08:28 +0000
-Message-ID: <160197.rc807316514@nixpkgs.nixlore.dev>
-In-Reply-To: <160197.patch.da2b767621fd@nixpkgs.nixlore.dev>
-References: <160197@nixpkgs.nixlore.dev> <160197.patch.da2b767621fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediaelch: fix loading of libmediainfo
+Date: Tue, 15 Feb 2022 21:08:37 +0000
+Message-ID: <160200.rc807316609@nixpkgs.nixlore.dev>
+In-Reply-To: <160200.rc807315678@nixpkgs.nixlore.dev>
+References: <160200@nixpkgs.nixlore.dev> <160200.rc807315678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160197#discussion_r807316514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160200#discussion_r807316609
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/expecttest/default.nix b/pkgs/development/python-modules/expecttest/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "expecttest" ];
-> +
-> +  meta = with lib; {
-> +    description = ''This library implements expect tests (also known as "golden" tests).'';
-> +    homepage = "github.com/ezyang/expecttest";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [  ];
+> diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+> @@ -38,6 +40,10 @@ mkDerivation rec {
+>      substituteInPlace MediaElch.pro --replace "/usr" "$out"
+>    '';
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/MediaElch --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libmediainfo ]}"
 
-New packages needs a maintainer.
+You can set `runtimeDependencies` to add libraries that are opened at runtime with `dlopen`.
