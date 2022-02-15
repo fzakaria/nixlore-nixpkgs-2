@@ -1,29 +1,19 @@
-From: "steinybot" <steinybot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: add support for Apple M1
-Date: Tue, 15 Feb 2022 08:24:56 +0000
-Message-ID: <160115.rc806566418@nixpkgs.nixlore.dev>
-In-Reply-To: <160115.patch.5497a9278617@nixpkgs.nixlore.dev>
-References: <160115@nixpkgs.nixlore.dev> <160115.patch.5497a9278617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.842 -> 2.0.845
+Date: Tue, 15 Feb 2022 08:29:17 +0000
+Message-ID: <160117.c1039993927@nixpkgs.nixlore.dev>
+In-Reply-To: <160117@nixpkgs.nixlore.dev>
+References: <160117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160115#discussion_r806566418
-X-GitHub-Login: steinybot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160117#issuecomment-1039993927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -95,13 +104,13 @@ let
-> [...]
->  
-> -  buildIdea = { name, version, src, license, description, wmClass, ... }:
-> +  buildIdea = { name, version, src, license, description, wmClass, product, ... }:
->      (mkJetBrainsProduct {
-> -      inherit name version src wmClass jdk;
-> -      product = "IDEA";
-> +      inherit name version src wmClass jdk product;
-> +      productShort = "IDEA";
+Result of `nixpkgs-review pr 160117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`product` was changed to be the full product name ("IntelliJ IDEA" or "IntelliJ IDEA CE"). This also matches the `*.app` file name on macOS. I _think_ this is still an ok value for `product` on Linux.
+  1 package built:
 
-Still need to keep the short version of the product name ("IDEA") which is used for things like file paths and is the same between different editions.
+- checkov
