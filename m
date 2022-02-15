@@ -1,34 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
-Date: Tue, 15 Feb 2022 11:48:50 +0000
-Message-ID: <160133.c1040180398@nixpkgs.nixlore.dev>
-In-Reply-To: <160133@nixpkgs.nixlore.dev>
-References: <160133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.p1monitor: update supported Python releases
+Date: Tue, 15 Feb 2022 11:49:25 +0000
+Message-ID: <160139.c1040180876@nixpkgs.nixlore.dev>
+In-Reply-To: <160139@nixpkgs.nixlore.dev>
+References: <160139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1040180398
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160139#issuecomment-1040180876
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also noticed the same problem when tried to deploy my updated home-manager config. The way I fixed it was this:
-
-```nix
-  mypython3 = let
-    packageOverrides = self: super: {
-      ipython = super.ipython.overridePythonAttrs(old: rec {
-        preCheck = old.preCheck + pkgs.lib.optionalString super.stdenv.isDarwin ''
-          # Fake the impure dependencies pbpaste and pbcopy
-          echo "#!${pkgs.stdenv.shell}" > pbcopy
-          echo "#!${pkgs.stdenv.shell}" > pbpaste
-          chmod a+x pbcopy pbpaste
-          export PATH=$(pwd):$PATH
-        '';
-      });
-    };
-  in pkgs.python3.override {inherit packageOverrides; self = mypython3;};
-
-```
-
-I noticed pandas uses the same "trick".
+Result of `nixpkgs-review pr 160139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
