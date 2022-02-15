@@ -1,19 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocenaudio: 3.11.2 -> 3.11.5
-Date: Tue, 15 Feb 2022 15:19:03 +0000
-Message-ID: <159656.r883148600@nixpkgs.nixlore.dev>
-In-Reply-To: <159656@nixpkgs.nixlore.dev>
-References: <159656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uniffi-bindgen: init at 0.17.0
+Date: Tue, 15 Feb 2022 16:02:24 +0000
+Message-ID: <159617.c1040458160@nixpkgs.nixlore.dev>
+In-Reply-To: <159617@nixpkgs.nixlore.dev>
+References: <159617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159656#pullrequestreview-883148600
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159617#issuecomment-1040458160
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 159617` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and run fine
+  1 package built:
 
-Reviewed-by: onny <onny@users.noreply.github.com>
+- uniffi-bindgen
