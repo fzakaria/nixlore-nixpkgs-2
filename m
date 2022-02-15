@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.importlib-metadata: 4.10.1 -> 4.11.0
-Date: Tue, 15 Feb 2022 08:23:05 +0000
-Message-ID: <159371.merged.1644913385@nixpkgs.nixlore.dev>
-In-Reply-To: <159371@nixpkgs.nixlore.dev>
-References: <159371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
+Date: Tue, 15 Feb 2022 08:27:39 +0000
+Message-ID: <159226.c1039992496@nixpkgs.nixlore.dev>
+In-Reply-To: <159226@nixpkgs.nixlore.dev>
+References: <159226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1039992496
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3cce0c34acb5ca0e44b2a33558e04117f38b6cf9.
+The PR template has this item:
+
+> Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+
+That command should do what you need, I think?
