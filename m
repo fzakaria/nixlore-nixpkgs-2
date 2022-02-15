@@ -1,15 +1,30 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-initial-setup: 41.2 -> 41.4
-Date: Tue, 15 Feb 2022 11:35:47 +0000
-Message-ID: <160128.merged.1644924947@nixpkgs.nixlore.dev>
-In-Reply-To: <160128@nixpkgs.nixlore.dev>
-References: <160128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-user-docs: 41.1 -> 41.2
+Date: Tue, 15 Feb 2022 11:36:07 +0000
+Message-ID: <160142.r882853974@nixpkgs.nixlore.dev>
+In-Reply-To: <160142@nixpkgs.nixlore.dev>
+References: <160142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160128
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160142#pullrequestreview-882853974
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7439d8fcfe5008cd5db676204c2eef6d65d2830.
+Approved.
+
+(https://ftp.gnome.org/pub/GNOME/sources/gnome-user-docs/41/gnome-user-docs-41.2.news)
+
+> 41.2
+> ====
+> * Added missing icon for network-wired-symbolic (Gunnar Hjalmarsson)
+> * Added Ubuntu note about GNOME Classic prerequisite (Gunnar Hjalmarsson)
+> * Updated translations:
+>   fr    (Charles Monzat)
+>   pl    (Piotr Drąg)
+>   sr    (Мирослав Николић)
+>   sv    (Anders Jonsson)
+>   uk    (Yuri Chornoivan)
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
