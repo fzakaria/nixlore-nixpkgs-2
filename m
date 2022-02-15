@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python3Packages.setuptools: 57.2.0 -> 60.5.0
-Date: Mon, 14 Feb 2022 23:40:40 +0000
-Message-ID: <155531.closed.1644882040@nixpkgs.nixlore.dev>
-In-Reply-To: <155531@nixpkgs.nixlore.dev>
-References: <155531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] input-remapper: init at unstable-2022-02-09 (and add nixos module)
+Date: Tue, 15 Feb 2022 02:28:49 +0000
+Message-ID: <155290.c1039785163@nixpkgs.nixlore.dev>
+In-Reply-To: <155290@nixpkgs.nixlore.dev>
+References: <155290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155531
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155290#issuecomment-1039785163
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+/marvin opt-in
+/status needs_reviewer
