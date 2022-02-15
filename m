@@ -1,42 +1,49 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "Yevhen Shymotiuk" <yshym@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wluma: 4.1.0 -> 4.1.2
-Date: Tue, 15 Feb 2022 21:46:08 +0000
-Message-ID: <160224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wluma: 4.1.0 -> 4.1.2
+Date: Tue, 15 Feb 2022 21:46:09 +0000
+Message-ID: <160224.patch.45ddcc04cd93@nixpkgs.nixlore.dev>
+In-Reply-To: <160224@nixpkgs.nixlore.dev>
+References: <160224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160224/commits/45ddcc04cd9350c64fbabda5c5d32539da9e549b
 X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest version: https://github.com/maximbaz/wluma/releases/tag/4.1.2
-It seems like we don't need to add any build parameters, because we have `vulkan-loader` vulkan dependency only, which is required (https://github.com/NixOS/nixpkgs/pull/156112#issuecomment-1031973946)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160224
-base-commit: 28ce47092ad45b283c0ae6c0a3d2e34e9c54b302
+ pkgs/tools/wayland/wluma/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/wayland/wluma/default.nix b/pkgs/tools/wayland/wluma/default.nix
+index 555e40384cef..52b88f8b3ebf 100644
+--- a/pkgs/tools/wayland/wluma/default.nix
++++ b/pkgs/tools/wayland/wluma/default.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wluma";
+-  version = "4.1.0";
++  version = "4.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "maximbaz";
+@@ -21,6 +21,8 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-kUYh4RmD4zRI3ZNZWl2oWcO0Ze5czLBXUgPMl/cLW/I=";
+   };
+ 
++  cargoSha256 = "sha256-0AeFFJd/eMuT1eNY+Vq8MEyItKNBsAlhKKa6CsttMIY=";
++
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
+@@ -37,8 +39,6 @@ rustPlatform.buildRustPackage rec {
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ vulkan-loader ]}"
+   '';
+ 
+-  cargoSha256 = "sha256-oOIL18gij7DdvgNOuaHtuyFemNBUB85Ouh/sdhKas+s=";
+-
+   meta = with lib; {
+     description = "Automatic brightness adjustment based on screen contents and ALS";
+     homepage = "https://github.com/maximbaz/wluma";
