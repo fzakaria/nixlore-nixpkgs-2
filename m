@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Python updates 2022-02-15
-Date: Tue, 15 Feb 2022 02:00:22 +0000
-Message-ID: <160067.c1039769828@nixpkgs.nixlore.dev>
-In-Reply-To: <160067@nixpkgs.nixlore.dev>
-References: <160067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: 1.30.2 -> 1.30.4
+Date: Tue, 15 Feb 2022 02:03:20 +0000
+Message-ID: <160072.c1039771327@nixpkgs.nixlore.dev>
+In-Reply-To: <160072@nixpkgs.nixlore.dev>
+References: <160072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160067#issuecomment-1039769828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160072#issuecomment-1039771327
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force pushed it away when I downgraded from 60.9.0 to 60.8.2, it wasn't really relevant and can be added back again later. Want to get one eval so we see what breaks.
+This change is weird but it does not affect us since we have not switched to building with Meson yet: https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/merge_requests/298
+
+We might be missing `help2man` dependency.
