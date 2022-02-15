@@ -1,45 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speex: patch zero division vector in wave header parser
-Date: Tue, 15 Feb 2022 20:11:50 +0000
-Message-ID: <160204.patch.4f165a6e3944@nixpkgs.nixlore.dev>
-In-Reply-To: <160204@nixpkgs.nixlore.dev>
-References: <160204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sacrebleu: init at 1.5.1
+Date: Tue, 15 Feb 2022 20:14:10 +0000
+Message-ID: <160205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160204/commits/4f165a6e394484457a3c8fce17d19ace07b8ce16
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160205
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-23903
-(cherry picked from commit 1eb584fc1521a352a6ff39c3605b218c6db1881f)
----
- pkgs/development/libraries/speex/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/speex/default.nix b/pkgs/development/libraries/speex/default.nix
-index 9633f435fb8e..ff59ea82f9be 100644
---- a/pkgs/development/libraries/speex/default.nix
-+++ b/pkgs/development/libraries/speex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, fftw, speexdsp }:
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, pkg-config, fftw, speexdsp }:
- 
- stdenv.mkDerivation rec {
-   name = "speex-1.2.0";
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-     sed -i '/AC_CONFIG_MACRO_DIR/i PKG_PROG_PKG_CONFIG' configure.ac
-   '';
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-23903.patch";
-+      url = "https://github.com/xiph/speex/commit/870ff845b32f314aec0036641ffe18aba4916887.patch";
-+      sha256 = "sha256-uEMDhDTw/LIWNPPCXW6kF+udBmNO88G/jJTojAA9fs8=";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" "doc" ];
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+A python data science library for computing BLEU scores.
+
+I haven't used it directly, but packaged it a test dependency for some other pytorch related packages.
+
+###### TODO
+
+I'll probably leave this as a draft PR since I don't have any interest in using this package for anything other than a check input.
+
+- [ ] Needs a maintainer
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160205
+base-commit: 9f7d08df91168280bfe51e3ab6c651bb0c43ffd8
