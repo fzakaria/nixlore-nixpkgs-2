@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archivebox: refactor and fix
-Date: Tue, 15 Feb 2022 07:18:02 +0000
-Message-ID: <158704.merged.1644909482@nixpkgs.nixlore.dev>
-In-Reply-To: <158704@nixpkgs.nixlore.dev>
-References: <158704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] php80: 8.0.14 -> 8.0.15
+Date: Tue, 15 Feb 2022 07:43:05 +0000
+Message-ID: <158560.c1039951459@nixpkgs.nixlore.dev>
+In-Reply-To: <158560@nixpkgs.nixlore.dev>
+References: <158560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158704
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158560#issuecomment-1039951459
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c66a2f30dae9c99dd2acdb376ffe70f3d3386a2.
+@GrahamcOfBorg build php80.extensions.sockets
+@GrahamcOfBorg build php81.extensions.sockets
+@GrahamcOfBorg build php80
+@GrahamcOfBorg test php80
