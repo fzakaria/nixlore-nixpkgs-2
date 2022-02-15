@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rates: 0.5.0 -> 0.6.0
-Date: Tue, 15 Feb 2022 23:39:23 +0000
-Message-ID: <160230.c1040909056@nixpkgs.nixlore.dev>
-In-Reply-To: <160230@nixpkgs.nixlore.dev>
-References: <160230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lint-js: init at 2.1.9
+Date: Tue, 15 Feb 2022 23:39:52 +0000
+Message-ID: <160081.rc807409893@nixpkgs.nixlore.dev>
+In-Reply-To: <160081.patch.fe1bcec6028e@nixpkgs.nixlore.dev>
+References: <160081@nixpkgs.nixlore.dev> <160081.patch.fe1bcec6028e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160230#issuecomment-1040909056
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160081#discussion_r807409893
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/quick-lint-js/default.nix b/pkgs/development/tools/quick-lint-js/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    rev = "${version}";
+> +    sha256 = "sha256-F21eli4HdLw3RComvocwBrcGfruIjO23E6+7a4+6vbs=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ninja ];
+> +  cmakeBuildType = "Release";
+> +  doCheck = true;
+> +  dontFixCmake = false;
 
-  1 package built:
-
-- rates
+```suggestion
+```
+that is the default.
