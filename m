@@ -1,22 +1,65 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] google-clasp: use nodePackages."@google/clasp"
-Date: Mon, 14 Feb 2022 23:25:08 +0000
-Message-ID: <157930.c1039676661@nixpkgs.nixlore.dev>
+Date: Tue, 15 Feb 2022 00:53:25 +0000
+Message-ID: <157930.c1039731777@nixpkgs.nixlore.dev>
 In-Reply-To: <157930@nixpkgs.nixlore.dev>
 References: <157930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157930#issuecomment-1039676661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157930#issuecomment-1039731777
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157930` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 157930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  15 packages marked as broken and skipped:
+  3 packages marked as broken and skipped:
 
 - hyperspace-cli
+- teleprompter
+- timedoctor
+
+  5 packages failed to build:
+
+- deltachat-desktop
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+
+  73 packages built:
+
+- antora
+- balanceofsatoshis
+- bitwarden-cli
+- castnow
+- code-server
+- commitlint
+- create-cycle-app
+- epgstation
+- fast-cli
+- flexoptix-app
+- flood
+- google-clasp
+- gtop
+- hueadm
+- imapnotify
+- iosevka
+- joplin
+- lumo
+- mastodon-bot
+- morgen
+- mx-puppet-discord
+- n8n
+- odoo
+- openmoji-black
+- openmoji-color
+- pm2
+- postcss-cli
+- pscid
+- pulp
+- pyright
 - python310Packages.batchspawner
 - python310Packages.dockerspawner
 - python310Packages.jupyterhub
@@ -31,45 +74,10 @@ Result of `nixpkgs-review pr 157930` run on x86_64-darwin [1](https://github.com
 - python39Packages.jupyterhub-systemdspawner
 - python39Packages.jupyterhub-tmpauthenticator
 - python39Packages.oauthenticator
-
-  6 packages failed to build:
-
-- deltachat-desktop
-- lumo
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.plugins.giphy
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-
-  46 packages built:
-
-- antora
-- balanceofsatoshis
-- bitwarden-cli
-- castnow
-- code-server
-- commitlint
-- create-cycle-app
-- epgstation
-- flood
-- google-clasp
-- gtop
-- hueadm
-- imapnotify
-- iosevka
-- joplin
-- mastodon-bot
-- mx-puppet-discord
-- n8n
-- openmoji-black
-- openmoji-color
-- pm2
-- postcss-cli
-- pscid
-- pulp
-- pyright
 - redoc-cli
 - reveal-md
+- slack
+- teams
 - theLoungePlugins.themes.abyss
 - thelounge
 - triton
@@ -85,7 +93,13 @@ Result of `nixpkgs-review pr 157930` run on x86_64-darwin [1](https://github.com
 - vimPlugins.coc-tslint
 - vimPlugins.coc-tslint-plugin
 - vimPlugins.coc-vetur
+- vscode
 - vscode-extensions.matklad.rust-analyzer
 - vscode-extensions.ms-python.vscode-pylance
 - vscode-extensions.vadimcn.vscode-lldb
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+- whalebird
 - zx
