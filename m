@@ -1,49 +1,95 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sacrebleu: init at 1.5.1
-Date: Tue, 15 Feb 2022 20:14:10 +0000
-Message-ID: <160205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sacrebleu: init at 1.5.1
+Date: Tue, 15 Feb 2022 20:14:11 +0000
+Message-ID: <160205.patch.64ab7ab9debb@nixpkgs.nixlore.dev>
+In-Reply-To: <160205@nixpkgs.nixlore.dev>
+References: <160205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160205/commits/64ab7ab9debb6d93311083a735419f837d8d6022
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A python data science library for computing BLEU scores.
-
-I haven't used it directly, but packaged it a test dependency for some other pytorch related packages.
-
-###### TODO
-
-I'll probably leave this as a draft PR since I don't have any interest in using this package for anything other than a check input.
-
-- [ ] Needs a maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160205
-base-commit: 9f7d08df91168280bfe51e3ab6c651bb0c43ffd8
+ .../python-modules/sacrebleu/default.nix      | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sacrebleu/default.nix
+
+diff --git a/pkgs/development/python-modules/sacrebleu/default.nix b/pkgs/development/python-modules/sacrebleu/default.nix
+new file mode 100644
+index 000000000000..81ffdb9193a5
+--- /dev/null
++++ b/pkgs/development/python-modules/sacrebleu/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++
++# Propagated build inputs
++, portalocker
++, regex
++, tabulate
++, numpy
++, colorama
++
++# Check inputs
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "sacrebleu";
++  version = "1.5.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256:0jxq311kkszpqm58bl043rcczdxjfqwwxyw313pxfpf45q6ly678";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "portalocker==" "portalocker>="
++  '';
++
++  propagatedBuildInputs = [
++    portalocker
++    regex
++    tabulate
++    numpy
++    colorama
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # all api tests require network access
++    "test/test_api.py"
++  ];
++
++  pythonImportsCheck = [ "sacrebleu" ];
++
++  meta = with lib; {
++    description = "Hassle-free computation of shareable, comparable, and reproducible BLEU, chrF, and TER scores";
++    homepage = "https://github.com/mjpost/sacrebleu";
++    changelog = "https://github.com/mjpost/sacrebleu/blob/v{version}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [  ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 989fcc901e5b..03e8b5d183c0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8813,6 +8813,8 @@ in {
+ 
+   sacremoses = callPackage ../development/python-modules/sacremoses { };
+ 
++  sacrebleu = callPackage ../development/python-modules/sacrebleu { };
++
+   safe = callPackage ../development/python-modules/safe { };
+ 
+   safety = callPackage ../development/python-modules/safety { };
