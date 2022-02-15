@@ -1,19 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbar: enable parallel building
-Date: Tue, 15 Feb 2022 21:13:19 +0000
-Message-ID: <160208.r883656330@nixpkgs.nixlore.dev>
-In-Reply-To: <160208@nixpkgs.nixlore.dev>
-References: <160208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icecat-bin: drop
+Date: Tue, 15 Feb 2022 21:13:33 +0000
+Message-ID: <160186.merged.1644959613@nixpkgs.nixlore.dev>
+In-Reply-To: <160186@nixpkgs.nixlore.dev>
+References: <160186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160208#pullrequestreview-883656330
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160186
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks! ofborg seems happy with it too, and I can't remember any specific issue with this package (why is this opt-in and not opt-out :/).
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Merged into master as 0c7b4385d388395116baa943f968797053df5427.
