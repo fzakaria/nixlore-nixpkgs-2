@@ -1,15 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyqt5_sip: init at 12.9.1
-Date: Tue, 15 Feb 2022 11:48:46 +0000
-Message-ID: <160125.c1040180349@nixpkgs.nixlore.dev>
-In-Reply-To: <160125@nixpkgs.nixlore.dev>
-References: <160125@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
+Date: Tue, 15 Feb 2022 11:48:50 +0000
+Message-ID: <160133.c1040180398@nixpkgs.nixlore.dev>
+In-Reply-To: <160133@nixpkgs.nixlore.dev>
+References: <160133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160125#issuecomment-1040180349
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1040180398
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will merge when ofborg is green.
+I also noticed the same problem when tried to deploy my updated home-manager config. The way I fixed it was this:
+
+```nix
+  mypython3 = let
+    packageOverrides = self: super: {
+      ipython = super.ipython.overridePythonAttrs(old: rec {
+        preCheck = old.preCheck + pkgs.lib.optionalString super.stdenv.isDarwin ''
+          # Fake the impure dependencies pbpaste and pbcopy
+          echo "#!${pkgs.stdenv.shell}" > pbcopy
+          echo "#!${pkgs.stdenv.shell}" > pbpaste
+          chmod a+x pbcopy pbpaste
+          export PATH=$(pwd):$PATH
+        '';
+      });
+    };
+  in pkgs.python3.override {inherit packageOverrides; self = mypython3;};
+
+```
+
+I noticed pandas uses the same "trick".
