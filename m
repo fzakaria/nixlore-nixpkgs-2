@@ -1,30 +1,27 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-bad: fix build on Darwin
-Date: Wed, 16 Feb 2022 02:09:01 +0000
-Message-ID: <160252.patch.abcc6adeb609@nixpkgs.nixlore.dev>
-In-Reply-To: <160252@nixpkgs.nixlore.dev>
-References: <160252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: init at 1.2.13
+Date: Wed, 16 Feb 2022 02:11:39 +0000
+Message-ID: <160251.rc807474424@nixpkgs.nixlore.dev>
+In-Reply-To: <160251.patch.c2fc98a4aa14@nixpkgs.nixlore.dev>
+References: <160251@nixpkgs.nixlore.dev> <160251.patch.c2fc98a4aa14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160252/commits/abcc6adeb6090247d7bb1ca5ec20e587be192070
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160251#discussion_r807474424
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "distrobox";
+> +  version = "1.2.13";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/89luca89/distrobox/archive/refs/tags/1.2.13.tar.gz";
+> +    sha256 = "00x6rrw1z2z2w1aw2l2v773n25rd25d8fmvz45i188gjp316kyq1";
+> +  };
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index e575173d7257..0e17e13e5818 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -272,7 +272,6 @@ stdenv.mkDerivation rec {
-     "-Ddirectfb=disabled"
-     "-Dflite=disabled"
-     "-Dkms=disabled" # renders to libdrm output
--    "-Dofa=disabled"
-     "-Dlv2=disabled"
-     "-Dsbc=disabled"
-     "-Dspandsp=disabled"
+Maybe we can use `fetchFromGitHub`?
