@@ -1,27 +1,17 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rnote: init at 0.3.4
-Date: Wed, 16 Feb 2022 13:42:51 +0000
-Message-ID: <156699.rc807983835@nixpkgs.nixlore.dev>
-In-Reply-To: <156699.rc807856777@nixpkgs.nixlore.dev>
-References: <156699@nixpkgs.nixlore.dev> <156699.rc807856777@nixpkgs.nixlore.dev>
+Date: Wed, 16 Feb 2022 15:46:23 +0000
+Message-ID: <156699.c1041781673@nixpkgs.nixlore.dev>
+In-Reply-To: <156699@nixpkgs.nixlore.dev>
+References: <156699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156699#discussion_r807983835
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156699#issuecomment-1041781673
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/rnote/default.nix b/pkgs/applications/graphics/rnote/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit src;
-> +    name = "${pname}-${version}";
-> +    hash = "sha256-vnLesWXdqNzlWNQsUVy03kfmcDNazQ1BbizQDoG1kgM=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cargo
+> @dotlambda Did the build problem go away?
 
-I get `error: attribute 'cargo' missing` here. Other examples in nixpkgs seem to either use `cargo`, `rust.cargo` or `rustPlatform.rust.cargo`. Is there some sort of a default?
+There was none, it was a false negative.
