@@ -1,19 +1,20 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20220107 -> 20220216
-Date: Wed, 16 Feb 2022 19:15:32 +0000
-Message-ID: <160353.c1042061783@nixpkgs.nixlore.dev>
-In-Reply-To: <160353@nixpkgs.nixlore.dev>
-References: <160353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] ungoogled-chromium: 98.0.4758.80 -> 98.0.4758.102
+Date: Wed, 16 Feb 2022 19:17:19 +0000
+Message-ID: <160356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160353#issuecomment-1042061783
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160356
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160353` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #160274.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- signalbackup-tools
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160356
+base-commit: 2128d0aa28edef51fd8fef38b132ffc0155595df
