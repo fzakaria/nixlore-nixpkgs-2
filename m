@@ -1,44 +1,41 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: init at 5.4.0
-Date: Wed, 16 Feb 2022 20:03:11 +0000
-Message-ID: <160102.c1042113607@nixpkgs.nixlore.dev>
-In-Reply-To: <160102@nixpkgs.nixlore.dev>
-References: <160102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] myrddin: mark as broken on darwin
+Date: Wed, 16 Feb 2022 20:07:22 +0000
+Message-ID: <160364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160102#issuecomment-1042113607
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160364
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for pushing yet again. Just found the way to build the testcases.
+###### Motivation for this change
 
-Would it cause problem to reference the upstream CD's way of calling the tests and "implement" it here?
+Never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/myrddin.x86_64-darwin
 
-```Nix
-  # These tests are specified in the test procedure of the upstream CD:
-  # https://github.com/xrootd/xrootd/blob/master/.github/workflows/build.yml#L90-L98
-  installCheckPhase = ''
-    runHook preInstallCheck
-    TEST_RUNNER="''${bin:-$out}"/bin/test-runner
-    XRD_CL_TESTS="$out/lib/libXrdClTests.so"
-    "$TEST_RUNNER" "$XRD_CL_TESTS" 'All Tests/UtilsTest/'
-    "$TEST_RUNNER" "$XRD_CL_TESTS" 'All Tests/SocketTest/'
-    "$TEST_RUNNER" "$XRD_CL_TESTS" 'All Tests/PollerTest/'
-    runHook postInstallCheck
-  '';
-```
+###### Things done
 
-Line 90-98 of the [`.github/workflows/build.yml`](https://github.com/xrootd/xrootd/blob/master/.github/workflows/build.yml#L90-L98) upstream:
-```yaml
-    - name: Run libXrdCl tests
-      run: |
-        cd ../build/tests
-        ./common/test-runner ./XrdClTests/libXrdClTests.so 'All Tests/UtilsTest/'
-        ./common/test-runner ./XrdClTests/libXrdClTests.so 'All Tests/SocketTest/'
-        ./common/test-runner ./XrdClTests/libXrdClTests.so 'All Tests/PollerTest/'
-        # ./common/test-runner ./XrdClTests/libXrdClTests.so 'All Tests/PostMasterTest/'
-        # ./common/test-runner ./XrdClTests/libXrdClTests.so 'All Tests/FileSystemTest/'
-        # ./common/test-runner ./XrdClTests/libXrdClTests.so 'All Tests/LocalFileHandlerTest/'
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160364
+base-commit: 5d7a9733a7f44f352285a78382bc9a0253231f1e
