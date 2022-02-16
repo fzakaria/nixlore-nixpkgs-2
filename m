@@ -1,39 +1,255 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Move misc/vscode-extensions to applications/editors/vscode/extensions
-Date: Wed, 16 Feb 2022 17:22:56 +0000
-Message-ID: <160344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Move misc/vscode-extensions to applications/editors/vscode/extensions
+Date: Wed, 16 Feb 2022 17:22:57 +0000
+Message-ID: <160344.patch.8f868e154ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <160344@nixpkgs.nixlore.dev>
+References: <160344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160344/commits/8f868e154ca265e38481ab15d28429f7ff72e0e4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160344
-base-commit: 5cc66fd553a839f9a248e58f027166102c09ccf2
+ .../_maintainers/update-bin-srcs-lib.sh       |  160 ++
+ .../vscode/extensions/cpptools/default.nix    |   99 +
+ .../extensions/cpptools/missing_elf_deps.sh   |   52 +
+ .../cpptools/package-activation-events.json   |   25 +
+ .../extensions/cpptools/update_helper.sh      |  168 ++
+ .../editors/vscode/extensions/default.nix     | 2213 +++++++++++++++++
+ .../vscode/extensions/language-packs.nix      |   89 +
+ .../extensions/mktplcExtRefToFetchArgs.nix    |    8 +
+ .../ms-dotnettools-csharp/default.nix         |  152 ++
+ .../rt-deps-bin-srcs.json                     |   94 +
+ .../ms-dotnettools-csharp/update-bin-srcs     |   21 +
+ .../extensions/ms-toolsai-jupyter/default.nix |   42 +
+ .../ms-vsliveshare-vsliveshare/default.nix    |  134 +
+ .../ms-vsliveshare-vsliveshare/noop-syslog.c  |    1 +
+ .../vscode/extensions/python/default.nix      |  128 +
+ .../extensions/python/extract-nuget.nix       |   15 +
+ .../vscode/extensions/remote-ssh/default.nix  |   54 +
+ .../vscode/extensions/rescript/default.nix    |   28 +
+ .../rescript/rescript-editor-analysis.nix     |   31 +
+ .../rust-analyzer/build-deps/package.json     |   26 +
+ .../extensions/rust-analyzer/default.nix      |   88 +
+ .../vscode/extensions/terraform/default.nix   |   20 +
+ .../terraform/fix-terraform-ls.patch          |   19 +
+ .../vscode/extensions/updateSettings.nix      |   39 +
+ .../vscode/extensions/updateSettingsTest.nix  |    6 +
+ .../extensions/update_installed_exts.sh       |   90 +
+ .../vscode-lldb/build-deps/package.json       |   23 +
+ .../cmake-build-extension-only.patch          |   36 +
+ .../vscode/extensions/vscode-lldb/default.nix |  104 +
+ .../vscode/extensions/vscode-lldb/lldb.nix    |   23 +
+ .../vscode-lldb/reset-cargo-config.patch      |   19 +
+ .../vscode/extensions/vscode-lldb/update.sh   |   44 +
+ .../vscode/extensions/vscode-utils.nix        |  100 +
+ .../editors/vscode/extensions/vscodeEnv.nix   |   86 +
+ .../vscode/extensions/vscodeEnvTest.nix       |   11 +
+ .../vscode/extensions/vscodeExts2nix.nix      |   44 +
+ .../extensions/vscodeWithConfiguration.nix    |   54 +
+ .../vscode/extensions/wakatime/default.nix    |   22 +
+ .../node-packages/node-packages.json          |    4 +-
+ .../node-packages/node-packages.nix           |    8 +-
+ .../_maintainers/update-bin-srcs-lib.sh       |  160 --
+ .../vscode-extensions/cpptools/default.nix    |   99 -
+ .../cpptools/missing_elf_deps.sh              |   52 -
+ .../cpptools/package-activation-events.json   |   25 -
+ .../cpptools/update_helper.sh                 |  168 --
+ pkgs/misc/vscode-extensions/default.nix       | 2213 -----------------
+ .../misc/vscode-extensions/language-packs.nix |   89 -
+ .../mktplcExtRefToFetchArgs.nix               |    8 -
+ .../ms-dotnettools-csharp/default.nix         |  152 --
+ .../rt-deps-bin-srcs.json                     |   94 -
+ .../ms-dotnettools-csharp/update-bin-srcs     |   21 -
+ .../ms-toolsai-jupyter/default.nix            |   42 -
+ .../ms-vsliveshare-vsliveshare/default.nix    |  134 -
+ .../ms-vsliveshare-vsliveshare/noop-syslog.c  |    1 -
+ .../misc/vscode-extensions/python/default.nix |  128 -
+ .../python/extract-nuget.nix                  |   15 -
+ .../vscode-extensions/remote-ssh/default.nix  |   54 -
+ .../vscode-extensions/rescript/default.nix    |   28 -
+ .../rescript/rescript-editor-analysis.nix     |   31 -
+ .../rust-analyzer/build-deps/package.json     |   26 -
+ .../rust-analyzer/default.nix                 |   88 -
+ .../vscode-extensions/terraform/default.nix   |   20 -
+ .../terraform/fix-terraform-ls.patch          |   19 -
+ .../misc/vscode-extensions/updateSettings.nix |   39 -
+ .../vscode-extensions/updateSettingsTest.nix  |    6 -
+ .../update_installed_exts.sh                  |   90 -
+ .../vscode-lldb/build-deps/package.json       |   23 -
+ .../cmake-build-extension-only.patch          |   36 -
+ .../vscode-extensions/vscode-lldb/default.nix |  104 -
+ .../vscode-extensions/vscode-lldb/lldb.nix    |   23 -
+ .../vscode-lldb/reset-cargo-config.patch      |   19 -
+ .../vscode-extensions/vscode-lldb/update.sh   |   44 -
+ pkgs/misc/vscode-extensions/vscode-utils.nix  |  100 -
+ pkgs/misc/vscode-extensions/vscodeEnv.nix     |   86 -
+ pkgs/misc/vscode-extensions/vscodeEnvTest.nix |   11 -
+ .../misc/vscode-extensions/vscodeExts2nix.nix |   44 -
+ .../vscodeWithConfiguration.nix               |   54 -
+ .../vscode-extensions/wakatime/default.nix    |   22 -
+ pkgs/top-level/all-packages.nix               |    6 +-
+ 79 files changed, 4377 insertions(+), 4377 deletions(-)
+ create mode 100755 pkgs/applications/editors/vscode/extensions/_maintainers/update-bin-srcs-lib.sh
+ create mode 100644 pkgs/applications/editors/vscode/extensions/cpptools/default.nix
+ create mode 100755 pkgs/applications/editors/vscode/extensions/cpptools/missing_elf_deps.sh
+ create mode 100644 pkgs/applications/editors/vscode/extensions/cpptools/package-activation-events.json
+ create mode 100755 pkgs/applications/editors/vscode/extensions/cpptools/update_helper.sh
+ create mode 100644 pkgs/applications/editors/vscode/extensions/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/language-packs.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/rt-deps-bin-srcs.json
+ create mode 100755 pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/update-bin-srcs
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/noop-syslog.c
+ create mode 100644 pkgs/applications/editors/vscode/extensions/python/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/python/extract-nuget.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/rescript/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json
+ create mode 100644 pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/terraform/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/terraform/fix-terraform-ls.patch
+ create mode 100644 pkgs/applications/editors/vscode/extensions/updateSettings.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/updateSettingsTest.nix
+ create mode 100755 pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/package.json
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/cmake-build-extension-only.patch
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/lldb.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscode-lldb/reset-cargo-config.patch
+ create mode 100755 pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscodeEnv.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscodeEnvTest.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscodeExts2nix.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/vscodeWithConfiguration.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/wakatime/default.nix
+ delete mode 100755 pkgs/misc/vscode-extensions/_maintainers/update-bin-srcs-lib.sh
+ delete mode 100644 pkgs/misc/vscode-extensions/cpptools/default.nix
+ delete mode 100755 pkgs/misc/vscode-extensions/cpptools/missing_elf_deps.sh
+ delete mode 100644 pkgs/misc/vscode-extensions/cpptools/package-activation-events.json
+ delete mode 100755 pkgs/misc/vscode-extensions/cpptools/update_helper.sh
+ delete mode 100644 pkgs/misc/vscode-extensions/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/language-packs.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/mktplcExtRefToFetchArgs.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/ms-dotnettools-csharp/rt-deps-bin-srcs.json
+ delete mode 100755 pkgs/misc/vscode-extensions/ms-dotnettools-csharp/update-bin-srcs
+ delete mode 100644 pkgs/misc/vscode-extensions/ms-toolsai-jupyter/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/noop-syslog.c
+ delete mode 100644 pkgs/misc/vscode-extensions/python/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/python/extract-nuget.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/remote-ssh/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/rescript/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/rescript/rescript-editor-analysis.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/rust-analyzer/build-deps/package.json
+ delete mode 100644 pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/terraform/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch
+ delete mode 100644 pkgs/misc/vscode-extensions/updateSettings.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/updateSettingsTest.nix
+ delete mode 100755 pkgs/misc/vscode-extensions/update_installed_exts.sh
+ delete mode 100644 pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
+ delete mode 100644 pkgs/misc/vscode-extensions/vscode-lldb/cmake-build-extension-only.patch
+ delete mode 100644 pkgs/misc/vscode-extensions/vscode-lldb/default.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/vscode-lldb/lldb.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/vscode-lldb/reset-cargo-config.patch
+ delete mode 100755 pkgs/misc/vscode-extensions/vscode-lldb/update.sh
+ delete mode 100644 pkgs/misc/vscode-extensions/vscode-utils.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/vscodeEnv.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/vscodeEnvTest.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/vscodeExts2nix.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix
+ delete mode 100644 pkgs/misc/vscode-extensions/wakatime/default.nix
+
+[nixlore: this patch is 338304 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/vscode/extensions/_maintainers/update-bin-srcs-lib.sh b/pkgs/applications/editors/vscode/extensions/_maintainers/update-bin-srcs-lib.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/cpptools/default.nix b/pkgs/applications/editors/vscode/extensions/cpptools/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/cpptools/missing_elf_deps.sh b/pkgs/applications/editors/vscode/extensions/cpptools/missing_elf_deps.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/cpptools/package-activation-events.json b/pkgs/applications/editors/vscode/extensions/cpptools/package-activation-events.json
+diff --git a/pkgs/applications/editors/vscode/extensions/cpptools/update_helper.sh b/pkgs/applications/editors/vscode/extensions/cpptools/update_helper.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/language-packs.nix b/pkgs/applications/editors/vscode/extensions/language-packs.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix b/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/rt-deps-bin-srcs.json b/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/rt-deps-bin-srcs.json
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/update-bin-srcs b/pkgs/applications/editors/vscode/extensions/ms-dotnettools-csharp/update-bin-srcs
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/noop-syslog.c b/pkgs/applications/editors/vscode/extensions/ms-vsliveshare-vsliveshare/noop-syslog.c
+diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/python/extract-nuget.nix b/pkgs/applications/editors/vscode/extensions/python/extract-nuget.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix b/pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/rescript/default.nix b/pkgs/applications/editors/vscode/extensions/rescript/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix b/pkgs/applications/editors/vscode/extensions/rescript/rescript-editor-analysis.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json b/pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/terraform/default.nix b/pkgs/applications/editors/vscode/extensions/terraform/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/terraform/fix-terraform-ls.patch b/pkgs/applications/editors/vscode/extensions/terraform/fix-terraform-ls.patch
+diff --git a/pkgs/applications/editors/vscode/extensions/updateSettings.nix b/pkgs/applications/editors/vscode/extensions/updateSettings.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/updateSettingsTest.nix b/pkgs/applications/editors/vscode/extensions/updateSettingsTest.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh b/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/package.json b/pkgs/applications/editors/vscode/extensions/vscode-lldb/build-deps/package.json
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/cmake-build-extension-only.patch b/pkgs/applications/editors/vscode/extensions/vscode-lldb/cmake-build-extension-only.patch
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/lldb.nix b/pkgs/applications/editors/vscode/extensions/vscode-lldb/lldb.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/reset-cargo-config.patch b/pkgs/applications/editors/vscode/extensions/vscode-lldb/reset-cargo-config.patch
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh b/pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vscodeEnv.nix b/pkgs/applications/editors/vscode/extensions/vscodeEnv.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vscodeEnvTest.nix b/pkgs/applications/editors/vscode/extensions/vscodeEnvTest.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vscodeExts2nix.nix b/pkgs/applications/editors/vscode/extensions/vscodeExts2nix.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/vscodeWithConfiguration.nix b/pkgs/applications/editors/vscode/extensions/vscodeWithConfiguration.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/wakatime/default.nix b/pkgs/applications/editors/vscode/extensions/wakatime/default.nix
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+diff --git a/pkgs/misc/vscode-extensions/_maintainers/update-bin-srcs-lib.sh b/pkgs/misc/vscode-extensions/_maintainers/update-bin-srcs-lib.sh
+diff --git a/pkgs/misc/vscode-extensions/cpptools/default.nix b/pkgs/misc/vscode-extensions/cpptools/default.nix
+diff --git a/pkgs/misc/vscode-extensions/cpptools/missing_elf_deps.sh b/pkgs/misc/vscode-extensions/cpptools/missing_elf_deps.sh
+diff --git a/pkgs/misc/vscode-extensions/cpptools/package-activation-events.json b/pkgs/misc/vscode-extensions/cpptools/package-activation-events.json
+diff --git a/pkgs/misc/vscode-extensions/cpptools/update_helper.sh b/pkgs/misc/vscode-extensions/cpptools/update_helper.sh
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+diff --git a/pkgs/misc/vscode-extensions/language-packs.nix b/pkgs/misc/vscode-extensions/language-packs.nix
+diff --git a/pkgs/misc/vscode-extensions/mktplcExtRefToFetchArgs.nix b/pkgs/misc/vscode-extensions/mktplcExtRefToFetchArgs.nix
+diff --git a/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix b/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/default.nix
+diff --git a/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/rt-deps-bin-srcs.json b/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/rt-deps-bin-srcs.json
+diff --git a/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/update-bin-srcs b/pkgs/misc/vscode-extensions/ms-dotnettools-csharp/update-bin-srcs
+diff --git a/pkgs/misc/vscode-extensions/ms-toolsai-jupyter/default.nix b/pkgs/misc/vscode-extensions/ms-toolsai-jupyter/default.nix
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/noop-syslog.c b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/noop-syslog.c
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+diff --git a/pkgs/misc/vscode-extensions/python/extract-nuget.nix b/pkgs/misc/vscode-extensions/python/extract-nuget.nix
+diff --git a/pkgs/misc/vscode-extensions/remote-ssh/default.nix b/pkgs/misc/vscode-extensions/remote-ssh/default.nix
+diff --git a/pkgs/misc/vscode-extensions/rescript/default.nix b/pkgs/misc/vscode-extensions/rescript/default.nix
+diff --git a/pkgs/misc/vscode-extensions/rescript/rescript-editor-analysis.nix b/pkgs/misc/vscode-extensions/rescript/rescript-editor-analysis.nix
+diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/build-deps/package.json b/pkgs/misc/vscode-extensions/rust-analyzer/build-deps/package.json
+diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+diff --git a/pkgs/misc/vscode-extensions/terraform/default.nix b/pkgs/misc/vscode-extensions/terraform/default.nix
+diff --git a/pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch b/pkgs/misc/vscode-extensions/terraform/fix-terraform-ls.patch
+diff --git a/pkgs/misc/vscode-extensions/updateSettings.nix b/pkgs/misc/vscode-extensions/updateSettings.nix
+diff --git a/pkgs/misc/vscode-extensions/updateSettingsTest.nix b/pkgs/misc/vscode-extensions/updateSettingsTest.nix
+diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json b/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/cmake-build-extension-only.patch b/pkgs/misc/vscode-extensions/vscode-lldb/cmake-build-extension-only.patch
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/default.nix
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/lldb.nix b/pkgs/misc/vscode-extensions/vscode-lldb/lldb.nix
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/reset-cargo-config.patch b/pkgs/misc/vscode-extensions/vscode-lldb/reset-cargo-config.patch
+diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/update.sh b/pkgs/misc/vscode-extensions/vscode-lldb/update.sh
+diff --git a/pkgs/misc/vscode-extensions/vscode-utils.nix b/pkgs/misc/vscode-extensions/vscode-utils.nix
+diff --git a/pkgs/misc/vscode-extensions/vscodeEnv.nix b/pkgs/misc/vscode-extensions/vscodeEnv.nix
+diff --git a/pkgs/misc/vscode-extensions/vscodeEnvTest.nix b/pkgs/misc/vscode-extensions/vscodeEnvTest.nix
+diff --git a/pkgs/misc/vscode-extensions/vscodeExts2nix.nix b/pkgs/misc/vscode-extensions/vscodeExts2nix.nix
+diff --git a/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix b/pkgs/misc/vscode-extensions/vscodeWithConfiguration.nix
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8f868e154ca265e38481ab15d28429f7ff72e0e4.patch
