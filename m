@@ -1,55 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_003/100]_gnome.gnome-desktop:_41.3_=E2=86=92_42.alpha.1?=
-Date: Wed, 16 Feb 2022 17:13:07 +0000
-Message-ID: <160343.patch.6d2d6f9594b4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_004/100]_gnome.gvfs:_1.48.1_=E2=86=92_1.49.90?=
+Date: Wed, 16 Feb 2022 17:13:08 +0000
+Message-ID: <160343.patch.47d3cf39e074@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/6d2d6f9594b46a2e13cdcb13c8bcc451deee85e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/47d3cf39e0743f40cf2764cdf6c53804fe937b44
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/41.3...42.alpha.1
----
- pkgs/development/libraries/gnome-desktop/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.48.1...1.49.90
 
-diff --git a/pkgs/development/libraries/gnome-desktop/default.nix b/pkgs/development/libraries/gnome-desktop/default.nix
-index 85a414e540a1..f3f221745b67 100644
---- a/pkgs/development/libraries/gnome-desktop/default.nix
-+++ b/pkgs/development/libraries/gnome-desktop/default.nix
-@@ -7,6 +7,7 @@
+Switches http/dav module to libsoup3, which is lighter,
+allowing us to enable it everywhere.
+
+This means we now depend on both libsoup3 and libsoup2
+but they are used by different programs (the latter,
+transitively via libgdata, by the google module)
+so it should be fine.
+---
+ pkgs/development/libraries/gvfs/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index c79f849d22f1..c61d75bd250d 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchurl
+ , meson
  , ninja
- , gnome
- , gtk3
-+, gtk4
- , glib
- , gettext
+@@ -17,6 +18,7 @@
+ , fuse3
+ , libcdio
  , libxml2
-@@ -26,13 +27,13 @@
++, libsoup_3
+ , libxslt
+ , docbook_xsl
+ , docbook_xml_dtd_42
+@@ -41,11 +43,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "41.3";
-+  version = "42.alpha.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gvfs";
+-  version = "1.48.1";
++  version = "1.49.90";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-jNHKq5MRgowEUkaMalBnqbxEY4NbI6FL5E6P2bAwAcY=";
-+    sha256 = "sha256-lxUTBDVAeqgptNWdwDb/XKOSTytO4X7FMBf2ar2gX+w=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1hlxl6368h6nyqp1888szxs9hnpcw98k3h23dgqi29xd38klzsmj";
++    sha256 = "Pj1lT6TWqASzppLPYHCdyop8HtlSMDakLYv3U5WLm2w=";
    };
  
-   patches = [
-@@ -63,6 +64,7 @@ stdenv.mkDerivation rec {
-     isocodes
-     wayland
-     gtk3
-+    gtk4
-     glib
-     libseccomp
-     systemd
+   postPatch = ''
+@@ -89,9 +91,8 @@ stdenv.mkDerivation rec {
+     libnfs
+     openssh
+     gsettings-desktop-schemas
+-    # TODO: a ligther version of libsoup to have FTP/HTTP support?
++    libsoup_3
+   ] ++ lib.optionals gnomeSupport [
+-    gnome.libsoup
+     gcr
+     glib-networking # TLS support
+     gnome-online-accounts
+@@ -106,7 +107,6 @@ stdenv.mkDerivation rec {
+     "-Dgcr=false"
+     "-Dgoa=false"
+     "-Dkeyring=false"
+-    "-Dhttp=false"
+     "-Dgoogle=false"
+   ] ++ lib.optionals (avahi == null) [
+     "-Ddnssd=false"
