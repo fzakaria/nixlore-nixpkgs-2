@@ -1,42 +1,71 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "Benedikt Tissot" <benedikt.tissot@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] projecteur: init at 0.9.2
-Date: Wed, 16 Feb 2022 20:25:50 +0000
-Message-ID: <160366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] projecteur: init at 0.9.2
+Date: Wed, 16 Feb 2022 20:25:51 +0000
+Message-ID: <160366.patch.1cc9cfa9c77c@nixpkgs.nixlore.dev>
+In-Reply-To: <160366@nixpkgs.nixlore.dev>
+References: <160366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160366/commits/1cc9cfa9c77c46b9c8bb59951d5481ebd17a22ab
 X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To use devices like the logitech spotlight for presentations,  suitable cursors and some extras are given by this application.
-Furthermore it includes the udev rules for some devices.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160366
-base-commit: f4aabde8580957e93118e45f3ad467bb5d9f131f
+ pkgs/os-specific/linux/projecteur/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/projecteur/default.nix
+
+diff --git a/pkgs/os-specific/linux/projecteur/default.nix b/pkgs/os-specific/linux/projecteur/default.nix
+new file mode 100644
+index 000000000000..63de7453935c
+--- /dev/null
++++ b/pkgs/os-specific/linux/projecteur/default.nix
+@@ -0,0 +1,32 @@
++{ lib, mkDerivation, fetchFromGitHub,
++  cmake, pkg-config,
++  qtbase, qtgraphicaleffects, wrapQtAppsHook }:
++mkDerivation rec {
++  pname = "projecteur";
++  version = "0.9.2";
++
++  src = fetchFromGitHub {
++    owner = "jahnf";
++    repo = "Projecteur";
++    rev = "v${version}";
++    fetchSubmodules = false;
++    sha256 = "sha256-kg6oYtJ4H5A6RNATBg+XvMfCb9FlhEBFjfxamGosMQg=";
++  };
++
++  buildInputs = [ qtbase qtgraphicaleffects ];
++  nativeBuildInputs = [ wrapQtAppsHook cmake pkg-config ];
++
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PREFIX:PATH=${placeholder "out"}"
++    "-DPACKAGE_TARGETS=OFF"
++    "-DCMAKE_INSTALL_UDEVRULESDIR=${placeholder "out"}/lib/udev/rules.d"
++  ];
++
++  meta = with lib; {
++    description = "Linux/X11 application for the Logitech Spotlight device (and similar devices).";
++    homepage = "https://github.com/jahnf/Projecteur";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ benneti ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6ef604a9691..68ae685b58c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22498,6 +22498,8 @@ with pkgs;
+ 
+   powerstat = callPackage ../os-specific/linux/powerstat { };
+ 
++  projecteur = libsForQt5.callPackage ../os-specific/linux/projecteur { };
++
+   smemstat = callPackage ../os-specific/linux/smemstat { };
+ 
+   tgt = callPackage ../tools/networking/tgt { };
