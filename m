@@ -1,19 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: fix build on Darwin
-Date: Wed, 16 Feb 2022 03:09:50 +0000
-Message-ID: <160252.r883891659@nixpkgs.nixlore.dev>
-In-Reply-To: <160252@nixpkgs.nixlore.dev>
-References: <160252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sageWithDoc: fix Sphinx warnings which break docgen
+Date: Wed, 16 Feb 2022 03:12:18 +0000
+Message-ID: <160220.r883892702@nixpkgs.nixlore.dev>
+In-Reply-To: <160220@nixpkgs.nixlore.dev>
+References: <160220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160252#pullrequestreview-883891659
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160220#pullrequestreview-883892702
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
+I reviewed the patch upstream. This is a non-functional and harmless change. Thank you for your prompt work as usual!
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Reviewed-by: omasanori <omasanori@users.noreply.github.com>
