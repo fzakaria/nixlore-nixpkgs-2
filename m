@@ -1,49 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_091/100]_gjs:_1.71.1_=E2=86=92_1.71.90?=
-Date: Wed, 16 Feb 2022 17:14:35 +0000
-Message-ID: <160343.patch.8b1959ff1659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_092/100]_glib:_2.71.2_=E2=86=92_2.71.3?=
+Date: Wed, 16 Feb 2022 17:14:36 +0000
+Message-ID: <160343.patch.d3857212b13c@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/8b1959ff1659482854009051bda9554150afae94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/d3857212b13c87d40501bcad3a9c68003eb0ab1b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gjs/-/compare/1.71.1...1.71.90
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.71.2...2.71.3
 ---
- pkgs/development/libraries/gjs/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index 7cf700768a14..ad5aa39916d7 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -30,13 +30,13 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "gjs";
--  version = "1.71.1";
-+  version = "1.71.90";
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 22458153a3e5..77902229f10e 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
  
-   outputs = [ "out" "dev" "installedTests" ];
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.71.2";
++  version = "2.71.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-8VrQ1Fp9MaGsTgdHkDjAU2cTzKPFSSyi8nMcBKOl8ek=";
-+    sha256 = "sha256-/g2pKtu4wiUkyWl79w650uW6JgNqTh4wZMNVq2xFUoU=";
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "33BYdnULlS6ygqjPFdvXfcYJFSo2aXS0klqSskT+Y+E=";
++    sha256 = "KIVJQEwm2z1Sz3o38vQrSVsxzP/OK0yyQ5pkCZx0A0M=";
    };
  
-   patches = [
-@@ -77,8 +77,7 @@ in stdenv.mkDerivation rec {
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-   ];
- 
--  # TODO: Cairo test fails
--  doCheck = false;
-+  doCheck = true;
- 
-   postPatch = ''
-     patchShebangs build/choose-tests-locale.sh
+   patches = optionals stdenv.isDarwin [
