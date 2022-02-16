@@ -1,53 +1,34 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] doc/release-notes: Mention GNOME 42
-Date: Wed, 16 Feb 2022 17:14:11 +0000
-Message-ID: <160343.patch.03c41ef772b9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_068/100]_vala=5F0=5F56:_0.55.3_=E2=86=92_0.55.90?=
+Date: Wed, 16 Feb 2022 17:14:12 +0000
+Message-ID: <160343.patch.9664785741ce@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/03c41ef772b9bd4aad949d4ea76ef0bf0b232dad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/9664785741ce66d1f4e7eefb3679d644c7646074
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/vala/-/compare/0.55.3...0.55.90
 ---
- .../manual/from_md/release-notes/rl-2205.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md      |  2 ++
- 2 files changed, 12 insertions(+)
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 51184ba0a2c6..645397ac5fb9 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -25,6 +25,16 @@
-           <literal>services.nginx.virtualHosts.*.enableACME</literal>).
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          GNOME has been upgraded to 42. Please take a look at their
-+          <link xlink:href="https://release.gnome.org/42/">Release
-+          Notes</link> for details. Notably, it replaces gedit with
-+          GNOME Text Editor, GNOME Terminal with GNOME Console (formerly
-+          King’s Cross), and GNOME Screenshot with a tool built into the
-+          Shell.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           PHP 8.1 is now available
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 9caec0ac07f5..2f142d4f42b7 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -11,6 +11,8 @@ In addition to numerous new and upgraded packages, this release has the followin
-   the option to use DNS-01 validation when using `enableACME` on
-   web server virtual hosts (e.g. `services.nginx.virtualHosts.*.enableACME`).
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 3bb0f4c9a4bd..5d70446b848a 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -100,8 +100,8 @@ in rec {
+   };
  
-+- GNOME has been upgraded to 42. Please take a look at their [Release Notes](https://release.gnome.org/42/) for details. Notably, it replaces gedit with GNOME Text Editor, GNOME Terminal with GNOME Console (formerly King’s Cross), and GNOME Screenshot with a tool built into the Shell.
-+
- - PHP 8.1 is now available
+   vala_0_56 = generic {
+-    version = "0.55.3";
+-    sha256 = "wWGF59HyF4NqfOvGSar+g1ULt7GS+9Mn7eOIzSwtUEk=";
++    version = "0.55.90";
++    sha256 = "jY49tFLkB3eeisTjsKWx2qVGDc6SDvN599dKNtMKXDM=";
+   };
  
- - Mattermost has been updated to extended support release 6.3, as the previously packaged extended support release 5.37 is [reaching its end of life](https://docs.mattermost.com/upgrade/extended-support-release.html).
+   vala = vala_0_54;
