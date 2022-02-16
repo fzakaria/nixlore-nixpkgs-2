@@ -1,22 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rustPlatform.bindgenHook: init
-Date: Wed, 16 Feb 2022 21:16:20 +0000
-Message-ID: <159899.rc808460276@nixpkgs.nixlore.dev>
-In-Reply-To: <159899.rc806581160@nixpkgs.nixlore.dev>
-References: <159899@nixpkgs.nixlore.dev> <159899.rc806581160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mariadb: updates (2nd try)
+Date: Wed, 16 Feb 2022 21:33:53 +0000
+Message-ID: <160053.merged.1645047233@nixpkgs.nixlore.dev>
+In-Reply-To: <160053@nixpkgs.nixlore.dev>
+References: <160053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159899#discussion_r808460276
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160053
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -464,6 +464,8 @@ you of the correct hash.
->    be disabled by setting `dontUseCargoParallelTests`.
->  * `cargoInstallHook`: install binaries and static/shared libraries
->    that were built using `cargoBuildHook`.
-> +* `rustBindgenHook`: for crates which use `bindgen` as a build dependency, lets
-
-renamed to bindgenHook
+Merged into master as d7a43269dbf1832f510795c11fbc9739e7cc5889.
