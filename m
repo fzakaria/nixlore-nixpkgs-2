@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mailchecker: 4.1.11 -> 4.1.12
-Date: Wed, 16 Feb 2022 12:41:25 +0000
-Message-ID: <160327.patch.2fcef71daaf7@nixpkgs.nixlore.dev>
-In-Reply-To: <160327@nixpkgs.nixlore.dev>
-References: <160327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: init at 1.2.13
+Date: Wed, 16 Feb 2022 12:46:05 +0000
+Message-ID: <160251.rc807915600@nixpkgs.nixlore.dev>
+In-Reply-To: <160251.patch.c2fc98a4aa14@nixpkgs.nixlore.dev>
+References: <160251@nixpkgs.nixlore.dev> <160251.patch.c2fc98a4aa14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160327/commits/2fcef71daaf710ada9031e25e37d44acdce8e36d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160251#discussion_r807915600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    install -D -m 0644 man/man1/distrobox-rm.1 $out/share/man/man1/distrobox-rm
+> +    install -D -m 0644 man/man1/distrobox-enter.1 $out/share/man/man1/distrobox-enter
+> +    install -D -m 0644 man/man1/distrobox-enter.1 $out/share/man/man1/distrobox-enter
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Use any linux distribution inside your terminal. Enable both backward and forward compatibility with software and freedom to use whatever distribution you’re more comfortable with.";
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index c78d5c7baeea..23146a4f5a7c 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "4.1.11";
-+  version = "4.1.12";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PmPl2P72K9VYby+Kkt4LOGXYPt7nhu43LEmuv4ha1yA=";
-+    hash = "sha256-AqpT2Mqo5bjmKsu6WzVw/+AUOaSwlDfmXO0ufB6uc8A=";
-   };
- 
-   # Module has no tests
+```suggestion
+    description = "Wrapper around podman or docker to create and start containers";
+```
+
+Long content should go to `longDescription`.
