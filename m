@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.32.0 -> 0.33
-Date: Wed, 16 Feb 2022 10:45:06 +0000
-Message-ID: <160308.closed.1645008306@nixpkgs.nixlore.dev>
-In-Reply-To: <160308@nixpkgs.nixlore.dev>
-References: <160308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] soundux: init at 0.2.7
+Date: Wed, 16 Feb 2022 10:47:03 +0000
+Message-ID: <160181.c1041354498@nixpkgs.nixlore.dev>
+In-Reply-To: <160181@nixpkgs.nixlore.dev>
+References: <160181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160308
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181#issuecomment-1041354498
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Slabity Sorry even with your fix still does not compile
