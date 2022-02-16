@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.aesara: init at 2.4.0
-Date: Wed, 16 Feb 2022 11:51:10 +0000
-Message-ID: <160155.r884416513@nixpkgs.nixlore.dev>
-In-Reply-To: <160155@nixpkgs.nixlore.dev>
-References: <160155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: init at 1.2.13
+Date: Wed, 16 Feb 2022 11:51:27 +0000
+Message-ID: <160251.rc807856213@nixpkgs.nixlore.dev>
+In-Reply-To: <160251.rc807474554@nixpkgs.nixlore.dev>
+References: <160251@nixpkgs.nixlore.dev> <160251.rc807474554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155#pullrequestreview-884416513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160251#discussion_r807856213
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    url = "https://github.com/89luca89/distrobox/archive/refs/tags/1.2.13.tar.gz";
+> +    sha256 = "00x6rrw1z2z2w1aw2l2v773n25rd25d8fmvz45i188gjp316kyq1";
+> +  };
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  passthru.updateScript = ./update.sh;
 
-Then please try fetching the source from github to get tests for everything. If you have trouble please paste the error and we can investigate it together.
+hm I dunno, I check it out and get back to you!
