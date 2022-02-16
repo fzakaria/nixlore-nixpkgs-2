@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3-balance-workspace: 1.8.5 -> 1.8.6
-Date: Wed, 16 Feb 2022 11:06:05 +0000
-Message-ID: <160314.patch.a6571e03de93@nixpkgs.nixlore.dev>
-In-Reply-To: <160314@nixpkgs.nixlore.dev>
-References: <160314@nixpkgs.nixlore.dev>
+Subject: Libreoffice + Langtool plugin: java.lang.NoClassDefFoundError: java/util/logging/Logger
+Date: Wed, 16 Feb 2022 11:08:09 +0000
+Message-ID: <160315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160314/commits/a6571e03de93d88a803b47e573d17105cc8dca39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160315
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/balance-workspace.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/window-managers/i3/balance-workspace.nix b/pkgs/applications/window-managers/i3/balance-workspace.nix
-index 4647f0a07217..f3c2e13fbdcb 100644
---- a/pkgs/applications/window-managers/i3/balance-workspace.nix
-+++ b/pkgs/applications/window-managers/i3/balance-workspace.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "i3-balance-workspace";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7b5d72b756f79878a058484825bb343b100433e00a01f80c9c6d1ccc9f4af57a";
-+    sha256 = "sha256-zJdn/Q6r60FQgfehtQfeDkmN0Rz3ZaqgNhiWvjyQFy0=";
-   };
- 
-   propagatedBuildInputs = [ i3ipc ];
+When using `libreoffice-fresh` with the [Languagetool plugin](https://extensions.libreoffice.org/en/extensions/show/languagetool) I get the following error.
+
+![image](https://user-images.githubusercontent.com/5932804/154251284-b983c013-0748-4df4-b20b-34e2ab19e406.png)
+
+I'm assuming this is caused by the following code. Since it doesn't include the `java.logging` module.
+
+https://github.com/NixOS/nixpkgs/blob/a03ae0e6d078cfdbb8404c3bff3622bd4e2f1c57/pkgs/applications/office/libreoffice/default.nix#L27-L29
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `libreoffice-fresh`
+1. Install the [Languagetool plugin](https://extensions.libreoffice.org/en/extensions/show/languagetool)
+1. Try to open Libreoffice Writer
+
+### Expected behavior
+
+The Languagetool plugin doesn't cause a runtime error.
+
+### Notify maintainers
+
+@Ma27 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.99, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160315
