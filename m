@@ -1,44 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiohue: 4.0.1 -> 4.1.2
-Date: Wed, 16 Feb 2022 15:34:36 +0000
-Message-ID: <160339.patch.1cec4dcac6e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: 2022.2.6 -> 2022.2.7
+Date: Wed, 16 Feb 2022 15:34:37 +0000
+Message-ID: <160339.patch.5b2c0489775a@nixpkgs.nixlore.dev>
 In-Reply-To: <160339@nixpkgs.nixlore.dev>
 References: <160339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160339/commits/1cec4dcac6e0eb520f01bd9c7a753653633cb1a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160339/commits/5b2c0489775ac4df369b78ff095a6ce5bfe9b9d8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant/core/releases/tag/2022.2.7
 ---
- pkgs/development/python-modules/aiohue/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index 2b0061875b75..342ca1665c77 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -3,15 +3,19 @@
- , fetchPypi
- , aiohttp
- , asyncio-throttle
-+, pythonOlder
- }:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 5f607c63f1bf..1162f38d2bc6 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "aiohue";
--  version = "4.0.1";
-+  version = "4.1.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
+ {
+-  version = "2022.2.6";
++  version = "2022.2.7";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index b000431fd1c7..2c5a8e1875b8 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -138,7 +138,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-wPqEubd+vUpdj7tM0CTPkW5kV4qlF19T+djlGrtA5h8=";
-+    hash = "sha256-V+de9tcZBLaUVpyFLKDH9jv8Nq+UuauxnurGHbGW8xY=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.2.6";
++  hassVersion = "2022.2.7";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -156,7 +156,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-UUiYp1YP+ak/2MncnGB0kE9+l2zQAyGjfD5srb5ArSI=";
++    hash = "sha256-jLam1FDN20/+o1Rq/GNd9VOVXJl8cCDoUxKCLY/ezpQ=";
    };
  
-   propagatedBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
