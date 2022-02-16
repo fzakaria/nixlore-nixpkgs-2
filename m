@@ -1,36 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abcmidi: 2022.01.28 -> 2022.02.13
-Date: Wed, 16 Feb 2022 01:30:35 +0000
-Message-ID: <160249.patch.e13978ceed5e@nixpkgs.nixlore.dev>
-In-Reply-To: <160249@nixpkgs.nixlore.dev>
-References: <160249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil-buku: init at 0.3.2
+Date: Wed, 16 Feb 2022 01:31:07 +0000
+Message-ID: <160192.rc807458443@nixpkgs.nixlore.dev>
+In-Reply-To: <160192.patch.d3f07498cd42@nixpkgs.nixlore.dev>
+References: <160192@nixpkgs.nixlore.dev> <160192.patch.d3f07498cd42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160249/commits/e13978ceed5e17f61c8eb4c46c09016a22f379b1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160192#discussion_r807458443
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/abcmidi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/oil/default.nix b/pkgs/applications/misc/oil/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    sha256 = "1nwas1v0z2sjfab8ada9k9pf4jw4jn79rzmmn4n69xlfzzf4npq6";
+> +  };
+> +
+> +  passthru.updateScript = [ ./update.sh ];
+> +
+> +  postUnpack = ''
+> +    sed -i 's/$LIBDIR/$LOCALLIB/g' oil-${version}/src/oil
+> +  '';
 
-diff --git a/pkgs/tools/audio/abcmidi/default.nix b/pkgs/tools/audio/abcmidi/default.nix
-index 7237ba880cef..87b8940026a0 100644
---- a/pkgs/tools/audio/abcmidi/default.nix
-+++ b/pkgs/tools/audio/abcmidi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abcMIDI";
--  version = "2022.01.28";
-+  version = "2022.02.13";
- 
-   src = fetchzip {
-     url = "https://ifdo.ca/~seymour/runabc/${pname}-${version}.zip";
--    hash = "sha256-+g5oKUfm6vRuRQfOx0QDueYMabgScL8Mfw5GJcXQztg=";
-+    hash = "sha256-iPeGcEDGvltXqJY50B+yDKYKRF4Oz9GQifn7Pqe8dG8=";
-   };
- 
-   meta = with lib; {
+You could set this to `$out/lib` directly, so we don't need to create an env var with `wrapProgram`. After a quick glance at the project it looks like only `LIBDIR` is used, so you do something like this, i think:
+```suggestion
+  postPatch = ''
+    substituteInPlace src/oil --replace \
+      "LIBDIR=/usr/local/lib/oil" "LIBDIR=${placeholder "out"}/lib"
+  '';
+```
