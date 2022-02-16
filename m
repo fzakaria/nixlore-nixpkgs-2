@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rinutils: 0.8.0 -> 0.10.0
-Date: Fri, 11 Feb 2022 17:11:06 +0000
-Message-ID: <137787.merged.1644599466@nixpkgs.nixlore.dev>
-In-Reply-To: <137787@nixpkgs.nixlore.dev>
-References: <137787@nixpkgs.nixlore.dev>
+Subject: Re: wineWowPackages do not build on darwin x86_64
+Date: Wed, 16 Feb 2022 00:54:51 +0000
+Message-ID: <137734.c1040953420@nixpkgs.nixlore.dev>
+In-Reply-To: <137734@nixpkgs.nixlore.dev>
+References: <137734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137787
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137734#issuecomment-1040953420
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 684877ab70b130e2cd630bd6b79f2427aa9ebf94.
+Since the 10.14 SDK, it’s not possible to link 32-bit applications on Darwin. While x86_64-darwin is currently using the 10.12 SDK, I don’t know whether it can link 32-bit applications either. The future will be using Wine’s new WoW64 support. However, from what I understand, it doesn’t yet support Darwin.
