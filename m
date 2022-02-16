@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] (k)vdo: init
-Date: Tue, 15 Feb 2022 23:09:59 +0000
-Message-ID: <154981.rc807394825@nixpkgs.nixlore.dev>
+Date: Wed, 16 Feb 2022 22:57:18 +0000
+Message-ID: <154981.rc808524150@nixpkgs.nixlore.dev>
 In-Reply-To: <154981.rc805349857@nixpkgs.nixlore.dev>
 References: <154981@nixpkgs.nixlore.dev> <154981.rc805349857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r807394825
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r808524150
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        type = types.package;
 > -      default = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
 
-You mean [like this](https://github.com/NixOS/nixpkgs/blob/cfbf8d6c96b7aee0cb75d0eca97bae8ae5f693a8/pkgs/os-specific/linux/vdo/default.nix) or something more sophisticated?
+I think it is a link to the wrong file? (package not test)
