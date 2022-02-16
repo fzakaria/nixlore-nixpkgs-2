@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpsm2: 11.2.203 -> 11.2.206
-Date: Wed, 16 Feb 2022 08:58:24 +0000
-Message-ID: <160077.merged.1645001904@nixpkgs.nixlore.dev>
-In-Reply-To: <160077@nixpkgs.nixlore.dev>
-References: <160077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: improve Darwin support
+Date: Wed, 16 Feb 2022 08:58:48 +0000
+Message-ID: <160256.r884162543@nixpkgs.nixlore.dev>
+In-Reply-To: <160256@nixpkgs.nixlore.dev>
+References: <160256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160077
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256#pullrequestreview-884162543
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c1486703e7e09df00a85a5dfc04065137f02beb4.
+Approved.
+
+I can't comment on any darwin specifics, but overall, this seems like a reasonable step forward.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
