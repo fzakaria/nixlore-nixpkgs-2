@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Unkn0wnCat" <Unkn0wnCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] chromium: 98.0.4758.80 -> 98.0.4758.102
-Date: Wed, 16 Feb 2022 20:15:16 +0000
-Message-ID: <160362.merged.1645042516@nixpkgs.nixlore.dev>
-In-Reply-To: <160362@nixpkgs.nixlore.dev>
-References: <160362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-theme-switcher: init at 0.1
+Date: Wed, 16 Feb 2022 20:16:37 +0000
+Message-ID: <160183.c1042139008@nixpkgs.nixlore.dev>
+In-Reply-To: <160183@nixpkgs.nixlore.dev>
+References: <160183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160362
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160183#issuecomment-1042139008
+X-GitHub-Login: Unkn0wnCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 9fe60667c86d63345340dd9e376b6594a2f52d36.
+Thanks @ajs124 and @IvarWithoutBones for helping me with this! I've learned a lot about Nix and NixOS in the process! 🙂
