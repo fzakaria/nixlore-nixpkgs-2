@@ -1,39 +1,31 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] abc-verifier: 2021.11.12 -> 2022.03.04
-Date: Wed, 16 Feb 2022 16:33:37 +0000
-Message-ID: <160342.patch.0e4d199cbdd6@nixpkgs.nixlore.dev>
-In-Reply-To: <160342@nixpkgs.nixlore.dev>
-References: <160342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.blis: 0.7.5 -> 0.7.6
+Date: Wed, 16 Feb 2022 17:04:17 +0000
+Message-ID: <160325.r884858104@nixpkgs.nixlore.dev>
+In-Reply-To: <160325@nixpkgs.nixlore.dev>
+References: <160325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160342/commits/0e4d199cbdd6ecd0d229a0ae1dccb016f37bad1b
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160325#pullrequestreview-884858104
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/abc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
-index fe73f4f4d6e2..60454ca9ce99 100644
---- a/pkgs/applications/science/logic/abc/default.nix
-+++ b/pkgs/applications/science/logic/abc/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname   = "abc-verifier";
--  version = "2021.11.12";
-+  version = "2022.03.04";
- 
-   src = fetchFromGitHub {
-     owner = "yosyshq";
-     repo  = "abc";
--    rev   = "f6fa2ddcfc89099726d60386befba874c7ac1e0d";
--    hash  = "sha256-0rvMPZ+kL0m/GjlCLx3eXYQ0osQ2wQiS3+csqPl3U9s=";
-+    rev   = "d7ecb23eeee9c9b4924182ce570c2e33eb18abff";
-+    hash  = "sha256-aufWRTggJNOaUFsjh5+HFDqEur+nuM0hZSsTfGptbks=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+LGTM
+
+Result of nixpkgs-review pr 160325 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+
+- python310Packages.blis
+- python310Packages.spacy
+- python310Packages.textacy
+- python310Packages.thinc
+- python39Packages.blis
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.thinc
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
