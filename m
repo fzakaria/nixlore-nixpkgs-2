@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-color-manager: 3.32.0 -> 3.36.0
-Date: Fri, 28 Jan 2022 17:38:27 +0000
-Message-ID: <106015.closed.1643391507@nixpkgs.nixlore.dev>
-In-Reply-To: <106015@nixpkgs.nixlore.dev>
-References: <106015@nixpkgs.nixlore.dev>
+Subject: Re: Package tools for dealing with signal backups
+Date: Wed, 16 Feb 2022 19:31:35 +0000
+Message-ID: <106038.c1042085521@nixpkgs.nixlore.dev>
+In-Reply-To: <106038@nixpkgs.nixlore.dev>
+References: <106038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106015
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106038#issuecomment-1042085521
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Resolved by: #150763.
