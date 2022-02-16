@@ -1,25 +1,27 @@
 From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil-buku: init at 0.3.2
-Date: Wed, 16 Feb 2022 18:37:30 +0000
-Message-ID: <160192.rc808339975@nixpkgs.nixlore.dev>
-In-Reply-To: <160192.rc807443822@nixpkgs.nixlore.dev>
-References: <160192@nixpkgs.nixlore.dev> <160192.rc807443822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: init at 1.2.13
+Date: Wed, 16 Feb 2022 18:38:51 +0000
+Message-ID: <160251.rc808341071@nixpkgs.nixlore.dev>
+In-Reply-To: <160251.rc807474424@nixpkgs.nixlore.dev>
+References: <160251@nixpkgs.nixlore.dev> <160251.rc807474424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160192#discussion_r808339975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160251#discussion_r808341071
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/oil/default.nix b/pkgs/applications/misc/oil/default.nix
-> @@ -0,0 +1,50 @@
-> +{ stdenv, lib, fetchurl, jq, peco, makeWrapper }:
-> +
+> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
 > +stdenv.mkDerivation rec {
-> +  pname = "oil-buku";
-> +  version = "0.3.2";
+> +  pname = "distrobox";
+> +  version = "1.2.13";
 > +
 > +  src = fetchurl {
+> +    url = "https://github.com/89luca89/distrobox/archive/refs/tags/1.2.13.tar.gz";
+> +    sha256 = "00x6rrw1z2z2w1aw2l2v773n25rd25d8fmvz45i188gjp316kyq1";
+> +  };
 
-hm is there a difference that justifies this change? bcs u not the first to suggest that.
+oaah this seems nice, I will try!
