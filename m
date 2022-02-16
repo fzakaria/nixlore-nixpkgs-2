@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artim-dark: init at unstable-2021-12-29
-Date: Tue, 15 Feb 2022 23:57:30 +0000
-Message-ID: <157436.merged.1644969450@nixpkgs.nixlore.dev>
-In-Reply-To: <157436@nixpkgs.nixlore.dev>
-References: <157436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: 0.9.8 -> 0.9.18
+Date: Wed, 16 Feb 2022 16:14:49 +0000
+Message-ID: <157500.c1041833914@nixpkgs.nixlore.dev>
+In-Reply-To: <157500@nixpkgs.nixlore.dev>
+References: <157500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157500#issuecomment-1041833914
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c374a5dd496f0acb95ab44fe54241195ea6b55b9.
+Result of `nixpkgs-review pr 157500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- infracost
