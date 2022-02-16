@@ -1,25 +1,19 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "a7p" <a7p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: libs to enable wayland native
-Date: Wed, 16 Feb 2022 21:35:30 +0000
-Message-ID: <160234.rc808473316@nixpkgs.nixlore.dev>
-In-Reply-To: <160234.patch.2da07afb00ee@nixpkgs.nixlore.dev>
-References: <160234@nixpkgs.nixlore.dev> <160234.patch.2da07afb00ee@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ng mail-fetching broken
+Date: Wed, 16 Feb 2022 21:38:05 +0000
+Message-ID: <160376.c1042334182@nixpkgs.nixlore.dev>
+In-Reply-To: <160376@nixpkgs.nixlore.dev>
+References: <160376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160234#discussion_r808473316
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-1042334182
+X-GitHub-Login: a7p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-> @@ -87,6 +88,7 @@ in stdenv.mkDerivation rec {
->      done
->      wrapProgram "$out/bin/vivaldi" \
->        --add-flags ${lib.escapeShellArg commandLineArgs} \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}" \
+> I'd appreciate, if you could open a bug report there.
 
-ozone is enabled by default starting with 93.0.4530.5 so this flag isn't needed
-https://www.reddit.com/r/swaywm/comments/nswd6w/ozonex11_is_now_the_default_in_chrome_unstable/
+but it's not a bug, it's just ignoring a dependency restriction on nixpkgs side. requirements and code regarding imap-tools is exactly the same in paperless-ng and paperless-ngx, also there's no pending PR in paperless-ngx that'd make it work with newer versions of imap-tools. Thank's for pointing me to paperless-ngx - the nature of the tool really requires longvivity.
 
-it could also be removed from other chromium-based program wrappers.
+I could create a PR overriding the used `imap-tools` version - is that the way to go?
