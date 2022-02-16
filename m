@@ -1,85 +1,51 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fprot: remove
-Date: Wed, 16 Feb 2022 20:55:40 +0000
-Message-ID: <160372.patch.a8a08ac27bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/doc: announce fprot removal
+Date: Wed, 16 Feb 2022 20:55:41 +0000
+Message-ID: <160372.patch.3cdd11d361ca@nixpkgs.nixlore.dev>
 In-Reply-To: <160372@nixpkgs.nixlore.dev>
 References: <160372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160372/commits/a8a08ac27bfcbcb101b70c3d1635d96849cb5256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160372/commits/3cdd11d361ca508a3304af34611ae71074e50258
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EoL and not supported since July 2021
-
-Official notice:
-https://kb.cyren.com/av-support/index.php?/Knowledgebase/Article/View/434/0/end-of-sale--end-of-life-for-f-prot-and-csam
 ---
- pkgs/tools/security/fprot/default.nix | 42 ---------------------------
- pkgs/top-level/all-packages.nix       |  2 --
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/tools/security/fprot/default.nix
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 3 +++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/tools/security/fprot/default.nix b/pkgs/tools/security/fprot/default.nix
-deleted file mode 100644
-index 6b930adcc26b..000000000000
---- a/pkgs/tools/security/fprot/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib, stdenv, fetchurl }:
--
--stdenv.mkDerivation {
--
--  pname = "f-prot";
--  version = "6.2.1";
--
--  src = fetchurl {
--    url = "http://files.f-prot.com/files/unix-trial/fp-Linux.x86.32-ws.tar.gz";
--    sha256 = "0qlsrkanf0inplwv1i6hqbimdg91syf5ggd1vahsm9lhivmnr0v5";
--  };
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp fpscan $out/bin
--
--    mkdir -p $out/opt/f-prot
--    cp fpupdate $out/opt/f-prot
--    cp product.data.default $out/opt/f-prot/product.data
--    cp license.key $out/opt/f-prot/
--    cp f-prot.conf.default $out/opt/f-prot/f-prot.conf
--    ln -s $out/opt/f-prot/fpupdate $out/bin/fpupdate
--
--    patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/opt/f-prot/fpupdate
--
--    mkdir -p $out/share/man/
--    mkdir -p $out/share/man/man1
--    cp doc/man/fpscan.1 $out/share/man/man1
--    mkdir -p $out/share/man/man5
--    cp doc/man/f-prot.conf.5 $out/share/man/man5
--    mkdir -p $out/share/man/man8
--    cp doc/man/fpupdate.8 $out/share/man/man8
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.f-prot.com";
--    description = "A popular proprietary antivirus program";
--    license = licenses.unfree;
--    maintainers = [ ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34d74f1edf67..2494c4031fa7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5542,8 +5542,6 @@ with pkgs;
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index a6bd453b35d9..4acf8195a8dd 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -553,6 +553,13 @@
+           <literal>tilp2</literal> was removed together with its module
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The F-PROT antivirus (<literal>fprot</literal> package) and
++          its service module were removed because it reached
++          <link xlink:href="https://kb.cyren.com/av-support/index.php?/Knowledgebase/Article/View/434/0/end-of-sale--end-of-life-for-f-prot-and-csam">end-of-life</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>bird1</literal> and its modules
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 8f5b4789a42c..366f0552589b 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -180,6 +180,9 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   fpm = callPackage ../tools/package-management/fpm { };
+ - `tilp2` was removed together with its module
  
--  fprot = callPackage ../tools/security/fprot { };
--
-   fprintd = callPackage ../tools/security/fprintd { };
++- The F-PROT antivirus (`fprot` package) and its service module were removed because it
++  reached [end-of-life](https://kb.cyren.com/av-support/index.php?/Knowledgebase/Article/View/434/0/end-of-sale--end-of-life-for-f-prot-and-csam).
++
+ - `bird1` and its modules `services.bird` as well as `services.bird6` have been removed. Upgrade to `services.bird2`.
  
-   fprintd-tod = callPackage ../tools/security/fprintd/tod.nix { };
+ - The options `networking.interfaces.<name>.ipv4.routes` and `networking.interfaces.<name>.ipv6.routes` are no longer ignored when using networkd instead of the default scripted network backend by setting `networking.useNetworkd` to `true`.
