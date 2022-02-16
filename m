@@ -1,64 +1,159 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] home-assistant-custom-components.prometheus-sensor: init at 1.0.0
-Date: Wed, 16 Feb 2022 17:24:12 +0000
-Message-ID: <160346.patch.047b9665f24c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] nixos/home-assistant: add customComponents support
+Date: Wed, 16 Feb 2022 17:24:13 +0000
+Message-ID: <160346.patch.f30192ae6ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <160346@nixpkgs.nixlore.dev>
 References: <160346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/047b9665f24c14e5dd0136a011e9d61afd582657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/f30192ae6ffb25cf74cfcfbc5beae3fa9b386bf4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Import 🔥 Prometheus query results into 🏡 Home Assistant 📈
-https://github.com/mweinelt/ha-prometheus-sensor
----
- .../custom-components/default.nix             |  1 +
- .../prometheus-sensor/default.nix             | 26 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/prometheus-sensor/default.nix
+Allows passing custom component packages, that get installed into
+home-assistant's state directory.
+Python depedencies, that are propagated from the custom component
+get passed into `extraPackages`, so they are available to
+home-assistant at runtime.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index babfe90af352..4a96b305964a 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -2,4 +2,5 @@
- }:
+This is implemented in a way, that allows coexistence with custom
+components not managed through the NixOS module.
+---
+ .../home-automation/home-assistant.nix        | 40 ++++++++++++-
+ .../custom-components/README.md               | 57 +++++++++++++++++++
+ 2 files changed, 95 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/README.md
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index dc5eb8401212..54fd3e17292f 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -63,7 +63,9 @@ let
+     # Respect overrides that already exist in the passed package and
+     # concat it with values passed via the module.
+     extraComponents = oldArgs.extraComponents or [] ++ extraComponents;
+-    extraPackages = ps: (oldArgs.extraPackages or (_: []) ps) ++ (cfg.extraPackages ps);
++    extraPackages = ps: (oldArgs.extraPackages or (_: []) ps)
++      ++ (cfg.extraPackages ps)
++      ++ (lib.concatMap (component: component.propagatedBuildInputs or []) cfg.customComponents);
+   }));
  
- {
-+  prometheus-sensor = callPackage ./prometheus-sensor {};
- }
-diff --git a/pkgs/servers/home-assistant/custom-components/prometheus-sensor/default.nix b/pkgs/servers/home-assistant/custom-components/prometheus-sensor/default.nix
+   # Create a directory that holds all lovelace modules
+@@ -152,6 +154,21 @@ in {
+       '';
+     };
+ 
++    customComponents = mkOption {
++      type = types.listOf types.package;
++      default = [];
++      example = literalExpression ''
++        with pkgs.home-assistant-custom-components; [
++          prometheus-sensor
++        ];
++      '';
++      description = lib.mdDoc ''
++        List of custom component packages to install.
++
++        Available components can be found below `pkgs.home-assistant-custom-components`.
++      '';
++    };
++
+     customLovelaceModules = mkOption {
+       type = types.listOf types.package;
+       default = [];
+@@ -449,10 +466,29 @@ in {
+         '' else ''
+           rm -f "${cfg.configDir}/www/nixos-lovelace-modules"
+         '';
++        copyCustomComponents = ''
++          mkdir -p "${cfg.configDir}/custom_components"
++
++          # remove components symlinked in from below the /nix/store
++          components="$(find "${cfg.configDir}/custom_components" -maxdepth 1 -type l)"
++          for component in "$components"; do
++            if [[ "$(readlink "$component")" =~ ^${escapeShellArg builtins.storeDir} ]]; then
++              rm "$component"
++            fi
++          done
++
++          # recreate symlinks for desired components
++          declare -a components=(${escapeShellArgs cfg.customComponents})
++          for component in "''${components[@]}"; do
++            path="$(dirname $(find "$component" -name "manifest.json"))"
++            ln -fns "$path" "${cfg.configDir}/custom_components/"
++          done
++        '';
+       in
+         (optionalString (cfg.config != null) copyConfig) +
+         (optionalString (cfg.lovelaceConfig != null) copyLovelaceConfig) +
+-        copyCustomLovelaceModules
++        copyCustomLovelaceModules +
++        copyCustomComponents
+       ;
+       environment.PYTHONPATH = package.pythonPath;
+       serviceConfig = let
+diff --git a/pkgs/servers/home-assistant/custom-components/README.md b/pkgs/servers/home-assistant/custom-components/README.md
 new file mode 100644
-index 000000000000..07bcd9abec1c
+index 000000000000..a7244b25c173
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/prometheus-sensor/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/servers/home-assistant/custom-components/README.md
+@@ -0,0 +1,57 @@
++# Packaging guidelines
++
++## buildHomeAssistantComponent
++
++Custom components should be packaged using the
++ `buildHomeAssistantComponent` function, that is provided at top-level.
++It builds upon `buildPythonPackage` but uses a custom install and check
++phase.
++
++Python runtime dependencies can be directly consumed as unqualified
++function arguments. Pass them into `propagatedBuildInputs`, for them to
++be available to Home Assistant.
++
++Out-of-tree components need to use python packages from
++`home-assistant.python.pkgs` as to not introduce conflicting package
++versions into the Python environment.
++
++
++**Example Boilerplate:**
++
++```nix
 +{ lib
++, buildHomeAssistantcomponent
 +, fetchFromGitHub
-+, buildHomeAssistantComponent
 +}:
 +
-+buildHomeAssistantComponent rec {
-+  pname = "prometheus-sensor";
-+  version = "1.0.0";
++buildHomeAssistantComponent {
++  # pname, version
 +
-+  src = fetchFromGitHub {
-+    owner = "mweinelt";
-+    repo = "ha-prometheus-sensor";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-10COLFXvmpm8ONLyx5c0yiQdtuP0SC2NKq/ZYHro9II=";
++  src = fetchFromGithub {
++    # owner, repo, rev, hash
 +  };
 +
-+  dontBuild = true;
++  propagatedBuildInputs = [
++    # python requirements, as specified in manifest.json
++  ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/mweinelt/ha-prometheus-sensor/blob/${version}/CHANGELOG.md";
-+    description = "Import prometheus query results into Home Assistant";
-+    homepage = "https://github.com/mweinelt/ha-prometheus-sensor";
-+    maintainers = with maintainers; [ hexa ];
-+    license = licenses.mit;
-+  };
++    # changelog, description, homepage, license, maintainers
++  }
 +}
++
++## Package name normalization
++
++Apply the same normalization rules as defined for python packages in
++[PEP503](https://peps.python.org/pep-0503/#normalized-names).
++The name should be lowercased and dots, underlines or multiple
++dashes should all be replaced by a single dash.
++
++## Manifest check
++
++The `buildHomeAssistantComponent` builder uses a hook to check whether
++the dependencies specified in the `manifest.json` are present and
++inside the specified version range.
++
++There shouldn't be a need to disable this hook, but you can set
++`dontCheckManifest` to `true` in the derivation to achieve that.
