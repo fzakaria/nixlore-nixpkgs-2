@@ -1,19 +1,25 @@
-From: "a7p" <a7p@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ng mail-fetching broken
-Date: Wed, 16 Feb 2022 21:38:05 +0000
-Message-ID: <160376.c1042334182@nixpkgs.nixlore.dev>
-In-Reply-To: <160376@nixpkgs.nixlore.dev>
-References: <160376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 2.88 -> 2.89
+Date: Wed, 16 Feb 2022 21:38:58 +0000
+Message-ID: <160085.r885174338@nixpkgs.nixlore.dev>
+In-Reply-To: <160085@nixpkgs.nixlore.dev>
+References: <160085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-1042334182
-X-GitHub-Login: a7p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160085#pullrequestreview-885174338
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd appreciate, if you could open a bug report there.
+Approved.
 
-but it's not a bug, it's just ignoring a dependency restriction on nixpkgs side. requirements and code regarding imap-tools is exactly the same in paperless-ng and paperless-ngx, also there's no pending PR in paperless-ngx that'd make it work with newer versions of imap-tools. Thank's for pointing me to paperless-ngx - the nature of the tool really requires longvivity.
+Result of `nixpkgs-review pr 160085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I could create a PR overriding the used `imap-tools` version - is that the way to go?
+  1 package built:
+
+- seaweedfs
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
