@@ -1,23 +1,15 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jmusicbot: add option services.jmusicbot.package
-Date: Tue, 15 Feb 2022 23:44:37 +0000
-Message-ID: <159073.rc807412048@nixpkgs.nixlore.dev>
-In-Reply-To: <159073.rc804280210@nixpkgs.nixlore.dev>
-References: <159073@nixpkgs.nixlore.dev> <159073.rc804280210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 3.8.0 -> 3.8.1
+Date: Wed, 16 Feb 2022 06:19:30 +0000
+Message-ID: <159339.merged.1644992370@nixpkgs.nixlore.dev>
+In-Reply-To: <159339@nixpkgs.nixlore.dev>
+References: <159339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159073#discussion_r807412048
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159339
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/jmusicbot.nix b/nixos/modules/services/audio/jmusicbot.nix
-> @@ -27,7 +34,7 @@ in
->        after = [ "network-online.target" ];
->        description = "Discord music bot that's easy to set up and run yourself!";
->        serviceConfig = mkMerge [{
-> -        ExecStart = "${pkgs.jmusicbot}/bin/JMusicBot";
-> +        ExecStart = "${package}/bin/JMusicBot";
-
-Thank you, you are right
+Merged into master as 4687b2ed82c90c135595cc0487b12d643991d542.
