@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.furo: 2022.1.2 -> 2022.2.14.1
-Date: Wed, 16 Feb 2022 11:58:29 +0000
-Message-ID: <160083.merged.1645012709@nixpkgs.nixlore.dev>
-In-Reply-To: <160083@nixpkgs.nixlore.dev>
-References: <160083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volk: fix build for apple silicon
+Date: Wed, 16 Feb 2022 12:00:10 +0000
+Message-ID: <160152.rc807865334@nixpkgs.nixlore.dev>
+In-Reply-To: <160152.rc807849627@nixpkgs.nixlore.dev>
+References: <160152@nixpkgs.nixlore.dev> <160152.rc807849627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160083
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160152#discussion_r807865334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1401b5c4e68a28267b53ef8a1534aa960f318d28.
+> diff --git a/pkgs/development/libraries/volk/default.nix b/pkgs/development/libraries/volk/default.nix
+> @@ -5,12 +5,19 @@
+> [...]
+>    pname = "volk";
+>    version = "2.5.0";
+>  
+> +  patches = lib.optional (stdenv.isDarwin && stdenv.isAarch64) [(fetchpatch {
+> +    url = "https://raw.githubusercontent.com/macports/macports-ports/e83a55ef196d4283be438c052295b2fc44f3df5b/science/volk/files/patch-cpu_features-add-support-for-ARM64.diff";
+> +    sha256 = "sha256-MNUntVvKZC4zuQsxGQCItaUaaQ1d31re2qjyPFbySmI=";
+> +    extraPrefix = "";
+> +  })];
+
+Prevent bitrot. Otherwise the next person updating the package might just ignore and forgot it and then someone needs to fix it for aarch64-darwin again.
