@@ -1,46 +1,50 @@
-From: "florentc" <florentc@users.noreply.github.com>
+From: "Florent C" <florentc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlaps: 1.4.3 -> 1.4.5
-Date: Wed, 16 Feb 2022 14:11:54 +0000
-Message-ID: <160332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlaps: 1.4.3 -> 1.4.5
+Date: Wed, 16 Feb 2022 14:11:55 +0000
+Message-ID: <160332.patch.762faa21a2f9@nixpkgs.nixlore.dev>
+In-Reply-To: <160332@nixpkgs.nixlore.dev>
+References: <160332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160332/commits/762faa21a2f98ecfaa4bce76a0e167311ccd4ce8
 X-GitHub-Login: florentc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-###### Motivation for this change
-
-Outdated package and broken link.
-
-###### Things done
-
-This updates tlaps to the most recent stable version and fixes the template for the url from which the sources are fetched. Previously, the tarball was fetched from the "current" remote directory from which old versions are eventually removed. The package was therefore broken. It also adds myself (florentc) as a maintainer.
-
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This updates tlaps to the most recent stable version and fixes the
+template for the url from which the sources are fetched. Previously, the
+tarball was fetched from the "current" remote directory from which old
+versions are eventually removed. The package was therefore broken.
+It also adds myself (florentc) as a maintainer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160332
-base-commit: ac790da212c350ed66864c80eba3d232a7f73ec3
+ pkgs/applications/science/logic/tlaplus/tlaps.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/tlaplus/tlaps.nix b/pkgs/applications/science/logic/tlaplus/tlaps.nix
+index 90a4aeb4f8ab..14b3055ab36b 100644
+--- a/pkgs/applications/science/logic/tlaplus/tlaps.nix
++++ b/pkgs/applications/science/logic/tlaplus/tlaps.nix
+@@ -11,10 +11,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tlaps";
+-  version = "1.4.3";
++  version = "1.4.5";
+   src = fetchurl {
+-    url = "https://tla.msr-inria.inria.fr/tlaps/dist/current/tlaps-${version}.tar.gz";
+-    sha256 = "1w5z3ns5xxmhmp8r4x2kjmy3clqam935gmvx82imyxrr1bamx6gf";
++    url = "https://tla.msr-inria.inria.fr/tlaps/dist/${version}/tlaps-${version}.tar.gz";
++    sha256 = "c296998acd14d5b93a8d5be7ee178007ef179957465966576bda26944b1b7fca";
+   };
+ 
+   buildInputs = [ ocaml isabelle cvc3 perl wget which ];
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://tla.msr-inria.inria.fr/tlaps/content/Home.html";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.unix;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ florentc ];
+   };
+ 
+ }
