@@ -1,15 +1,17 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus_sasl: 2.1.27 -> 2.1.28
-Date: Wed, 16 Feb 2022 02:20:17 +0000
-Message-ID: <158075.c1041024566@nixpkgs.nixlore.dev>
-In-Reply-To: <158075@nixpkgs.nixlore.dev>
-References: <158075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Wed, 16 Feb 2022 02:57:03 +0000
+Message-ID: <158534.c1041044156@nixpkgs.nixlore.dev>
+In-Reply-To: <158534@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158075#issuecomment-1041024566
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#issuecomment-1041044156
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream appears to be getting ready to put out a new stable release. It might be better to wait another week for that rather than apply patches to an older version.
+I pushed a couple of commits to enable vulkan-loader to build on Darwin, which is a dependency of vkd3d and needed for Wine to support Vulkan on Darwin.
+
+@Ralith Let me know if I should change my approach. I propagated the MoltenVK dependency because seemed like the easiest way to minimize the impact of enabling Darwin support in other packages that support MoltenVK upstream (but have it disabled currently in nixpkgs).
