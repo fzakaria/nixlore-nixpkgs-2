@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pitch-black: init at unstable-2019-07-23
-Date: Wed, 16 Feb 2022 10:40:28 +0000
-Message-ID: <156622.merged.1645008028@nixpkgs.nixlore.dev>
-In-Reply-To: <156622@nixpkgs.nixlore.dev>
-References: <156622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnote: init at 0.3.4
+Date: Wed, 16 Feb 2022 11:05:12 +0000
+Message-ID: <156699.rc807808368@nixpkgs.nixlore.dev>
+In-Reply-To: <156699.rc807340120@nixpkgs.nixlore.dev>
+References: <156699@nixpkgs.nixlore.dev> <156699.rc807340120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156699#discussion_r807808368
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58a1055438c7783b0d39f4d299d82bfc337f4216.
+> diff --git a/pkgs/applications/graphics/rnote/default.nix b/pkgs/applications/graphics/rnote/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    repo = "rnote";
+> +    rev = "v${version}";
+> +    sha256 = "5g5SQJc5aopYxtHNP5T85TtcazovrveUCnMhJ90p2t4=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit src;
+> +    name = "${pname}-${version}-cargo";
+
+Oh yeah, now that you mention it...
