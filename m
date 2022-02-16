@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlaplus: 1.7.1 -> 1.7.2
-Date: Wed, 16 Feb 2022 13:53:15 +0000
-Message-ID: <159808.merged.1645019595@nixpkgs.nixlore.dev>
-In-Reply-To: <159808@nixpkgs.nixlore.dev>
-References: <159808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom: 9 -> 9.1
+Date: Wed, 16 Feb 2022 14:01:27 +0000
+Message-ID: <159934.c1041521810@nixpkgs.nixlore.dev>
+In-Reply-To: <159934@nixpkgs.nixlore.dev>
+References: <159934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159808
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159934#issuecomment-1041521810
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83dc7a2714aa4d93a606b0ed36482b37898c1c1c.
+@lourkeur do you know if we should keep picom-unstable?
+
+I guess we can see if picom keeps it's pace with frequent releases after changes and after a couple more releases maybe we drop it?
