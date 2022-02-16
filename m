@@ -1,39 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] s6-man-pages, s6-networking-man-pages, execline-man-pages: update to latest releases
-Date: Wed, 16 Feb 2022 12:28:16 +0000
-Message-ID: <160326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] execline-man-pages: 2.8.1.0.3 -> 2.8.1.0.4
+Date: Wed, 16 Feb 2022 12:28:17 +0000
+Message-ID: <160326.patch.7584105947ac@nixpkgs.nixlore.dev>
+In-Reply-To: <160326@nixpkgs.nixlore.dev>
+References: <160326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160326/commits/7584105947ac56ffbf7fde864e90f5bfd8989987
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160326
-base-commit: 6016f1c26c4ba404b836358d7bd236debe38bd52
+ pkgs/data/documentation/execline-man-pages/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/documentation/execline-man-pages/default.nix b/pkgs/data/documentation/execline-man-pages/default.nix
+index ed4389cad6c9..1a9d9a87ab92 100644
+--- a/pkgs/data/documentation/execline-man-pages/default.nix
++++ b/pkgs/data/documentation/execline-man-pages/default.nix
+@@ -2,8 +2,8 @@
+ 
+ buildManPages {
+   pname = "execline-man-pages";
+-  version = "2.8.1.0.3";
+-  sha256 = "1n7c75lmyrjzzcbwjl6fxhfs4k29qlr66r1q35799h942cn4li7v";
++  version = "2.8.1.0.4";
++  sha256 = "1cxi09dlzvjbilmzgmr3xvwvx0l3s1874k3gr85kbjnvp1c1r6cd";
+   description = "Port of the documentation for the execline suite to mdoc";
+   maintainers = [ lib.maintainers.sternenseemann ];
+ }
