@@ -1,39 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] nixos/gnome: install gnome-console (kgx) instead of gnome-terminal
-Date: Wed, 16 Feb 2022 17:14:10 +0000
-Message-ID: <160343.patch.7addb1c0ec25@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] doc/release-notes: Mention GNOME 42
+Date: Wed, 16 Feb 2022 17:14:11 +0000
+Message-ID: <160343.patch.03c41ef772b9@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/7addb1c0ec2507b7ba69137e49a5ca5a16c03250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/03c41ef772b9bd4aad949d4ea76ef0bf0b232dad
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-build-meta/-/issues/457
 ---
- nixos/modules/services/x11/desktop-managers/gnome.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../manual/from_md/release-notes/rl-2205.section.xml   | 10 ++++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md      |  2 ++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 82ed5615de5d..4a54de5e766e 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -467,6 +467,7 @@ in
-             gnome-calendar
-             gnome-characters
-             gnome-clocks
-+            pkgs.gnome-console
-             gnome-contacts
-             gnome-font-viewer
-             gnome-logs
-@@ -495,7 +496,6 @@ in
-       programs.file-roller.enable = notExcluded pkgs.gnome.file-roller;
-       programs.geary.enable = notExcluded pkgs.gnome.geary;
-       programs.gnome-disks.enable = notExcluded pkgs.gnome.gnome-disk-utility;
--      programs.gnome-terminal.enable = notExcluded pkgs.gnome.gnome-terminal;
-       programs.seahorse.enable = notExcluded pkgs.gnome.seahorse;
-       services.gnome.sushi.enable = notExcluded pkgs.gnome.sushi;
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 51184ba0a2c6..645397ac5fb9 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -25,6 +25,16 @@
+           <literal>services.nginx.virtualHosts.*.enableACME</literal>).
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          GNOME has been upgraded to 42. Please take a look at their
++          <link xlink:href="https://release.gnome.org/42/">Release
++          Notes</link> for details. Notably, it replaces gedit with
++          GNOME Text Editor, GNOME Terminal with GNOME Console (formerly
++          King’s Cross), and GNOME Screenshot with a tool built into the
++          Shell.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           PHP 8.1 is now available
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 9caec0ac07f5..2f142d4f42b7 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -11,6 +11,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+   the option to use DNS-01 validation when using `enableACME` on
+   web server virtual hosts (e.g. `services.nginx.virtualHosts.*.enableACME`).
  
++- GNOME has been upgraded to 42. Please take a look at their [Release Notes](https://release.gnome.org/42/) for details. Notably, it replaces gedit with GNOME Text Editor, GNOME Terminal with GNOME Console (formerly King’s Cross), and GNOME Screenshot with a tool built into the Shell.
++
+ - PHP 8.1 is now available
+ 
+ - Mattermost has been updated to extended support release 6.3, as the previously packaged extended support release 5.37 is [reaching its end of life](https://docs.mattermost.com/upgrade/extended-support-release.html).
