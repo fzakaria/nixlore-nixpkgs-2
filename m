@@ -1,40 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2022.2.6 -> 2022.2.7
-Date: Wed, 16 Feb 2022 15:34:35 +0000
-Message-ID: <160339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiohue: 4.0.1 -> 4.1.2
+Date: Wed, 16 Feb 2022 15:34:36 +0000
+Message-ID: <160339.patch.1cec4dcac6e0@nixpkgs.nixlore.dev>
+In-Reply-To: <160339@nixpkgs.nixlore.dev>
+References: <160339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160339/commits/1cec4dcac6e0eb520f01bd9c7a753653633cb1a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/home-assistant/core/releases/tag/2022.2.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160339
-base-commit: 8aa520b21b56868310a94662a9f073dda5cbb933
+ pkgs/development/python-modules/aiohue/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index 2b0061875b75..342ca1665c77 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -3,15 +3,19 @@
+ , fetchPypi
+ , aiohttp
+ , asyncio-throttle
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiohue";
+-  version = "4.0.1";
++  version = "4.1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-wPqEubd+vUpdj7tM0CTPkW5kV4qlF19T+djlGrtA5h8=";
++    hash = "sha256-V+de9tcZBLaUVpyFLKDH9jv8Nq+UuauxnurGHbGW8xY=";
+   };
+ 
+   propagatedBuildInputs = [
