@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.15.0 -> 2.15.1
-Date: Wed, 16 Feb 2022 01:24:12 +0000
-Message-ID: <160247.patch.b4482e6bbb1b@nixpkgs.nixlore.dev>
-In-Reply-To: <160247@nixpkgs.nixlore.dev>
-References: <160247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghc9xx.aeson-diff: Fix build by jailbreaking
+Date: Wed, 16 Feb 2022 01:26:00 +0000
+Message-ID: <160196.rc807456367@nixpkgs.nixlore.dev>
+In-Reply-To: <160196.patch.76634b59e1e0@nixpkgs.nixlore.dev>
+References: <160196@nixpkgs.nixlore.dev> <160196.patch.76634b59e1e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160247/commits/b4482e6bbb1b91a7f2df33cc31d424da619af59e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160196#discussion_r807456367
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+> @@ -81,6 +81,7 @@ self: super: {
+>    extra = dontCheck super.extra;
+>  
+>    # Jailbreaks & Version Updates
+> +  aeson-diff = doJailbreak super.aeson-diff;
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index 67a7b03f180f..4ed12b5b1344 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.15.0";
-+  version = "2.15.1";
- 
-   subPackages = [ "cmd/vale" ];
-   outputs = [ "out" "data" ];
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     owner = "errata-ai";
-     repo = "vale";
-     rev = "v${version}";
--    sha256 = "sha256-HWekPMrQYTizyiRu9QSztZfZXsDmybXYarj6alGWJag=";
-+    sha256 = "sha256-akJgIS+jf2n9NC4A+/gNQR62BaJ6T9vvdxJggOTRHn8=";
-   };
- 
-   vendorSha256 = "sha256-2vYe943HHybOLcP8nDJe7RimMRIJdND2UPwtwB2mttE=";
+We generally try to add links directly in the code as comments, so that other people coming by know when things like `doJailbreak` can be removed.
+
+Would you be able to add a comment here (and the other file as well), pointing to https://github.com/thsutton/aeson-diff/pull/58 and saying that this `doJailbreak` can be removed when that PR is released to hackage?
+
+Also, we generally prefer Haskell-related PRs to go to the `haskell-updates` branch.
+
+If you make these changes, I think this looks good to merge in!
