@@ -1,53 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/tests/home-assistant: test custom things cleanup
-Date: Wed, 16 Feb 2022 17:24:16 +0000
-Message-ID: <160346.patch.c85cecedf171@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos/rl-2311: mention new home-assistant module features
+Date: Wed, 16 Feb 2022 17:24:17 +0000
+Message-ID: <160346.patch.6d05ad6a6ba5@nixpkgs.nixlore.dev>
 In-Reply-To: <160346@nixpkgs.nixlore.dev>
 References: <160346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/c85cecedf1716044bb67bf1b7b4d36b47a3cc75a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/6d05ad6a6ba5e9c4399c13c7fb18c423f74030c2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure we properly remove custom components and custom lovelace
-modules, when they're not configured anymore.
 ---
- nixos/tests/home-assistant.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
-index 0fa0d4987388..e97e8a467b18 100644
---- a/nixos/tests/home-assistant.nix
-+++ b/nixos/tests/home-assistant.nix
-@@ -124,6 +124,14 @@ in {
-       inheritParentConfig = true;
-       configuration.services.home-assistant.config.backup = {};
-     };
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 2b45bbac8766..8ebf51451b36 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -513,6 +513,8 @@ The module update takes care of the new config syntax and the data itself (user
+ 
+ - `services.bitcoind` now properly respects the `enable` option.
+ 
++- The Home Assistant module now offers support for installing custom components and lovelace modules. Available at [`services.home-assistant.customComponents`](#opt-services.home-assistant.customComponents) and [`services.home-assistant.customLovelaceModules`](#opt-services.home-assistant.customLovelaceModules).
 +
-+    specialisation.removeCustomThings = {
-+      inheritParentConfig = true;
-+      configuration.services.home-assistant = {
-+        customComponents = lib.mkForce [];
-+        customLovelaceModules = lib.mkForce [];
-+      };
-+    };
-   };
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
  
-   testScript = { nodes, ... }: let
-@@ -218,6 +226,13 @@ in {
-         for domain in ["backup"]:
-             assert f"Setup of domain {domain} took" in journal, f"{domain} setup missing"
- 
-+    with subtest("Check custom components and custom lovelace modules get removed"):
-+        cursor = get_journal_cursor()
-+        hass.succeed("${system}/specialisation/removeCustomThings/bin/switch-to-configuration test")
-+        hass.fail("grep -q 'mini-graph-card-bundle.js' '${configDir}/ui-lovelace.yaml'")
-+        hass.fail("test -f ${configDir}/custom_components/prometheus_sensor/manifest.json")
-+        wait_for_homeassistant(cursor)
-+
-     with subtest("Check that no errors were logged"):
-         hass.fail("journalctl -u home-assistant -o cat | grep -q ERROR")
- 
+ - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
