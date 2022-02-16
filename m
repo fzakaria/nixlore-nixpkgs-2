@@ -1,22 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] (k)vdo: init
-Date: Wed, 16 Feb 2022 23:26:41 +0000
-Message-ID: <154981.rc808539690@nixpkgs.nixlore.dev>
-In-Reply-To: <154981.rc805349857@nixpkgs.nixlore.dev>
-References: <154981@nixpkgs.nixlore.dev> <154981.rc805349857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-python.python: add support for darwin platforms
+Date: Wed, 16 Feb 2022 23:59:39 +0000
+Message-ID: <154793.c1042423898@nixpkgs.nixlore.dev>
+In-Reply-To: <154793@nixpkgs.nixlore.dev>
+References: <154793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r808539690
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154793#issuecomment-1042423898
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
-> @@ -7,17 +7,18 @@ in {
->    options.services.lvm = {
->      package = mkOption {
->        type = types.package;
-> -      default = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
-
-Hm, you said that dmeventd gets used when resizing happens? Does it happen here?
+Successfully created backport PR #160397 for `release-21.11`.
