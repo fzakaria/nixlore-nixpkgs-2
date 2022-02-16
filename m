@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-device-libs: drop default for cmakeBuildType
-Date: Wed, 16 Feb 2022 10:43:57 +0000
-Message-ID: <160232.merged.1645008237@nixpkgs.nixlore.dev>
-In-Reply-To: <160232@nixpkgs.nixlore.dev>
-References: <160232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mysql: harden default configuration
+Date: Wed, 16 Feb 2022 10:44:15 +0000
+Message-ID: <160310.c1041351998@nixpkgs.nixlore.dev>
+In-Reply-To: <160310@nixpkgs.nixlore.dev>
+References: <160310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310#issuecomment-1041351998
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b6f32a998b5cddbb39a1ca36802d9b696385f09.
+There is also a tiny style fix for release notes that I did while working on this -- will move to a different PR if this one is stalled. It's just so tiny I feel bad creating a separate one for it :)
