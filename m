@@ -1,43 +1,39 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Akonadi Does Not Work
-Date: Tue, 15 Feb 2022 23:51:52 +0000
-Message-ID: <160145.c1040915754@nixpkgs.nixlore.dev>
-In-Reply-To: <160145@nixpkgs.nixlore.dev>
-References: <160145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] virtuoso: drop
+Date: Wed, 16 Feb 2022 00:02:09 +0000
+Message-ID: <160237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160145#issuecomment-1040915754
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160237
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two observations:
+###### Motivation for this change
+splitting out parts of #150880
 
-1. I first started KMail and it spawned a new dbus process after I had killed the previous extra. Akonadi failed like always.
-2. There is progress when I cleaned the processes and started just akonadi.
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-[marek@obikawa-acer:~]$ akonadictl start --verbose
-org.kde.pim.akonadictl: Starting Akonadi Server...
-QSocketNotifier: Can only be used with threads started with QThread
-org.kde.pim.akonadictl:    done.
-Connecting to deprecated signal QDBusConnectionInterface::serviceOwnerChanged(QString,QString,QString)
-
-[marek@obikawa-acer:~]$ org.kde.pim.akonadiserver: Starting up the Akonadi Server...
-org.kde.pim.akonadiserver: Found mysql_install_db:  "/nix/store/8sw0fqxh0968ndarm2dlpv4pzasxlv8f-mariadb-server-10.6.5/bin/mysql_install_db"
-org.kde.pim.akonadiserver: Found mysqlcheck:  "/nix/store/8sw0fqxh0968ndarm2dlpv4pzasxlv8f-mariadb-server-10.6.5/bin/mysqlcheck"
-org.kde.pim.akonadiserver: Using mysqld: "/nix/store/8sw0fqxh0968ndarm2dlpv4pzasxlv8f-mariadb-server-10.6.5/bin/mysqld"
-org.kde.pim.akonadiserver: mysqld reports version 10.6.5 (MariaDB)
-org.kde.pim.akonadiserver: Found a mysqld pid file, checking whether the server is still running...
-org.kde.pim.akonadiserver: No mysqld process with specified PID is running. Removing the pidfile and starting a new instance...
-org.kde.pim.akonadiserver: Executing: "/nix/store/8sw0fqxh0968ndarm2dlpv4pzasxlv8f-mariadb-server-10.6.5/bin/mysqld" "--defaults-file=/home/marek/.local/share/akonadi/mysql.conf --datadir=/home/marek/.local/share/akonadi/db_data/ --socket=/run/user/1000/akonadi/mysql.socket --pid-file=/run/user/1000/akonadi/mysql.pid"
-org.kde.pim.akonadiserver: Executing:  "/nix/store/8sw0fqxh0968ndarm2dlpv4pzasxlv8f-mariadb-server-10.6.5/bin/mysqlcheck" "--defaults-file=/home/marek/.local/share/akonadi/mysql.conf --check-upgrade --auto-repair --socket=/run/user/1000/akonadi/mysql.socket akonadi"
-org.kde.pim.akonadicontrol: Service "org.kde.systemmonitor" owner changed from ":1.164" to ""
-org.kde.pim.akonadicontrol: Service "org.kde.systemmonitor" owner changed from "" to ":1.169"
-org.kde.pim.akonadicontrol: Service "org.kde.systemmonitor" owner changed from ":1.169" to ""
-```
-
-EDIT:
-
-Afterwards, I tried KMail again. And again, it led to creation of a new dbus process ( I just realized, that it was reported as zombie, and its parent was 1674; and finally, after looking again it disappeared. ) KMail is still dysfunctional regardless of anything.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160237
+base-commit: c374a5dd496f0acb95ab44fe54241195ea6b55b9
