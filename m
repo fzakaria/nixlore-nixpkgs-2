@@ -1,36 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scp: 0.14.2 -> 0.14.3
-Date: Wed, 16 Feb 2022 17:09:33 +0000
-Message-ID: <160329.r884865280@nixpkgs.nixlore.dev>
-In-Reply-To: <160329@nixpkgs.nixlore.dev>
-References: <160329@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
+Date: Wed, 16 Feb 2022 17:13:04 +0000
+Message-ID: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160329#pullrequestreview-884865280
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://discourse.gnome.org/t/gnome-42-released/9255
+http://release.gnome.org/42
+[Introducing GNOME 42 - YouTube](https://youtu.be/du-2QpWbiLU)
 
-LGTM
+https://github.com/NixOS/nixpkgs/projects/44
 
-Result of nixpkgs-review pr 160329 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  14 packages built:
+This time starting a bit early.
 
-- ansible (python39Packages.ansible-core)
-- ansible-lint (python39Packages.ansible-lint)
-- ansible_2_10 (python39Packages.ansible-base)
-- ansible_2_11
-- azure-cli
-- python310Packages.ansible-base
-- python310Packages.ansible-core
-- python310Packages.ansible-lint
-- python310Packages.junos-eznc
-- python310Packages.robotframework-sshlibrary
-- python310Packages.scp
-- python39Packages.junos-eznc
-- python39Packages.robotframework-sshlibrary
-- python39Packages.scp
+-----
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Main pain points:
+
+- ~~libsoup3 migration https://gitlab.gnome.org/GNOME/libsoup/-/issues/218~~ does not look ready for this cycle, let’s stay on libsoup 2 when possible
+- gtk4 migration https://gitlab.gnome.org/GNOME/Initiatives/-/issues/26
+
+Processes can only link against one version of the library (even transitively), or there will be symbol clashes!
+
+----
+
+cc @NixOS/gnome 
+
+https://hydra.nixos.org/jobset/nixpkgs/gnome
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160343
+base-commit: 7bd96c43cf54088e660967940f6d02056e0c0c8e
