@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine64: improve Darwin support
-Date: Wed, 16 Feb 2022 13:13:31 +0000
-Message-ID: <160256.rc807948547@nixpkgs.nixlore.dev>
-In-Reply-To: <160256.rc807689481@nixpkgs.nixlore.dev>
-References: <160256@nixpkgs.nixlore.dev> <160256.rc807689481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mysql: harden default configuration
+Date: Wed, 16 Feb 2022 13:20:59 +0000
+Message-ID: <160310.c1041485095@nixpkgs.nixlore.dev>
+In-Reply-To: <160310@nixpkgs.nixlore.dev>
+References: <160310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256#discussion_r807948547
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310#issuecomment-1041485095
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-> @@ -15,9 +15,24 @@ let
-> [...]
->    prevConfigFlags = configureFlags;
-> +  setupHook = makeSetupHook {
-> +    name = "darwin-mingw-hook";
-> +    substitutions = {
-> +      darwinSuffixSalt = stdenv.cc.suffixSalt;
-> +      mingwGccsSuffixSalts = map (gcc: gcc.suffixSalt) mingwGccs;
-> +    };
-> +  } ./setup-hook.sh;
-
-I’ve updated the PR to do both. Thanks for the feedback!
+I went down the strange rabbit hole of MySQL installations security, and implemented two more options -- to remove default `test` database with full access from any user, and to remove default anonymous users.
