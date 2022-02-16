@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdtoolkit: init at 3.3.1
-Date: Wed, 16 Feb 2022 01:38:53 +0000
-Message-ID: <160040.rc807461576@nixpkgs.nixlore.dev>
-In-Reply-To: <160040.patch.e94f50a04463@nixpkgs.nixlore.dev>
-References: <160040@nixpkgs.nixlore.dev> <160040.patch.e94f50a04463@nixpkgs.nixlore.dev>
+Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
+Date: Wed, 16 Feb 2022 01:45:39 +0000
+Message-ID: <159612.c1041006685@nixpkgs.nixlore.dev>
+In-Reply-To: <159612@nixpkgs.nixlore.dev>
+References: <159612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160040#discussion_r807461576
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1041006685
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gdtoolkit/default.nix b/pkgs/development/python-modules/gdtoolkit/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  # Tests cannot be run because they need network to install additional dependencies using pip and tox
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "gdtoolkit" "gdtoolkit.formatter" "gdtoolkit.linter" "gdtoolkit.parser" ];
-> +
-> +  meta = {
-
-It looks like `meta.maintainers` is missing, which is required for new packages
+By the way, as more and more apps switch to GTK 4, we will need to ship `webkitgtk_5_0` ABI variant so there will need to be two webkit versions anyway (unless everything manages to switch this cycle).
