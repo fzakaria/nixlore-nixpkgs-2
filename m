@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signalbackup-tools: 20220107 -> 20220216
-Date: Wed, 16 Feb 2022 19:04:39 +0000
-Message-ID: <160353.c1042046426@nixpkgs.nixlore.dev>
+Date: Wed, 16 Feb 2022 19:06:11 +0000
+Message-ID: <160353.c1042048396@nixpkgs.nixlore.dev>
 In-Reply-To: <160353@nixpkgs.nixlore.dev>
 References: <160353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160353#issuecomment-1042046426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160353#issuecomment-1042048396
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160353` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 160353` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
