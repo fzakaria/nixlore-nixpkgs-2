@@ -1,78 +1,109 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/kubernetes: use kubectl from kubernetes
-Date: Wed, 16 Feb 2022 00:47:57 +0000
-Message-ID: <160241.patch.ed4faf5780a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kubernetes: only build on linux
+Date: Wed, 16 Feb 2022 00:47:58 +0000
+Message-ID: <160241.patch.5df99027f9d7@nixpkgs.nixlore.dev>
 In-Reply-To: <160241@nixpkgs.nixlore.dev>
 References: <160241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160241/commits/ed4faf5780a1cbcb8150e97f53e975cca015f30e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160241/commits/5df99027f9d7ccaa4f37404ef18cac66f6d3b535
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- also clarify kubectl wrapper naming
+- don't build kubectl, symlink from pkgs.kubectl
+- use GOFLAGS and disallowedReferences
+- move pause to installPhase
 ---
- nixos/modules/services/cluster/kubernetes/pki.nix | 2 +-
- nixos/tests/kubernetes/base.nix                   | 4 ++--
- nixos/tests/kubernetes/rbac.nix                   | 4 ++--
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ .../networking/cluster/kubernetes/default.nix | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index 88bde4e91557..7d9198d20e8c 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -266,7 +266,7 @@ in
-           in
-           ''
-             export KUBECONFIG=${clusterAdminKubeconfig}
--            ${kubectl}/bin/kubectl apply -f ${concatStringsSep " \\\n -f " files}
-+            ${kubernetes}/bin/kubectl apply -f ${concatStringsSep " \\\n -f " files}
-           '';
-         })]);
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index adad3ae679d7..dce4befe24d2 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, removeReferencesTo
+ , which
+ , go
+ , makeWrapper
+ , rsync
+ , installShellFiles
++, kubectl
+ , nixosTests
  
-diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
-index f0c72084be5c..d4410beb937e 100644
---- a/nixos/tests/kubernetes/base.nix
-+++ b/nixos/tests/kubernetes/base.nix
-@@ -18,7 +18,7 @@ let
-         ${master.ip}  api.${domain}
-         ${concatMapStringsSep "\n" (machineName: "${machines.${machineName}.ip}  ${machineName}.${domain}") (attrNames machines)}
-       '';
--      kubectl = with pkgs; runCommand "wrap-kubectl" { buildInputs = [ makeWrapper ]; } ''
-+      wrapKubectl = with pkgs; runCommand "wrap-kubectl" { buildInputs = [ makeWrapper ]; } ''
-         mkdir -p $out/bin
-         makeWrapper ${pkgs.kubernetes}/bin/kubectl $out/bin/kubectl --set KUBECONFIG "/etc/kubernetes/cluster-admin.kubeconfig"
-       '';
-@@ -48,7 +48,7 @@ let
-                 };
-               };
-               programs.bash.enableCompletion = true;
--              environment.systemPackages = [ kubectl ];
-+              environment.systemPackages = [ wrapKubectl ];
-               services.flannel.iface = "eth1";
-               services.kubernetes = {
-                 proxy.hostname = "${masterName}.${domain}";
-diff --git a/nixos/tests/kubernetes/rbac.nix b/nixos/tests/kubernetes/rbac.nix
-index ca73562256e4..9e73fbbd32a8 100644
---- a/nixos/tests/kubernetes/rbac.nix
-+++ b/nixos/tests/kubernetes/rbac.nix
-@@ -76,7 +76,7 @@ let
-     }];
-   });
- 
--  kubectl = pkgs.runCommand "copy-kubectl" { buildInputs = [ pkgs.kubernetes ]; } ''
-+  copyKubectl = pkgs.runCommand "copy-kubectl" { } ''
-     mkdir -p $out/bin
-     cp ${pkgs.kubernetes}/bin/kubectl $out/bin/kubectl
-   '';
-@@ -84,7 +84,7 @@ let
-   kubectlImage = pkgs.dockerTools.buildImage {
-     name = "kubectl";
-     tag = "latest";
--    contents = [ kubectl pkgs.busybox kubectlPod2 ];
-+    contents = [ copyKubectl pkgs.busybox kubectlPod2 ];
-     config.Entrypoint = ["/bin/sh"];
+ , components ? [
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Ccf+9mwDv1Fs0+xN8yDkUjh4A3aGox7rBGesyYtkUDs=";
    };
  
+-  nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync installShellFiles ];
++  nativeBuildInputs = [ makeWrapper which go rsync installShellFiles ];
+ 
+   outputs = [ "out" "man" "pause" ];
+ 
+@@ -51,12 +51,10 @@ stdenv.mkDerivation rec {
+ 
+   WHAT = lib.concatStringsSep " " ([
+     "cmd/kubeadm"
+-    "cmd/kubectl"
+   ] ++ components);
+ 
+   postBuild = ''
+     ./hack/update-generated-docs.sh
+-    (cd build/pause/linux && cc pause.c -o pause)
+   '';
+ 
+   installPhase = ''
+@@ -65,9 +63,14 @@ stdenv.mkDerivation rec {
+       install -D _output/local/go/bin/''${p##*/} -t $out/bin
+     done
+ 
+-    install -D build/pause/linux/pause -t $pause/bin
++    cc build/pause/linux/pause.c -o pause
++    install -D pause -t $pause/bin
++
++    rm docs/man/man1/kubectl*
+     installManPage docs/man/man1/*.[1-9]
+ 
++    ln -s ${kubectl}/bin/kubectl $out/bin/kubectl
++
+     # Unfortunately, kube-addons-main.sh only looks for the lib file in either the
+     # current working dir or in /opt. We have to patch this for now.
+     substitute cluster/addons/addon-manager/kube-addons-main.sh $out/bin/kube-addons \
+@@ -79,24 +82,22 @@ stdenv.mkDerivation rec {
+ 
+     cp cluster/addons/addon-manager/kube-addons.sh $out/bin/kube-addons-lib.sh
+ 
+-    for tool in kubeadm kubectl; do
+-      installShellCompletion --cmd $tool \
+-        --bash <($out/bin/$tool completion bash) \
+-        --zsh <($out/bin/$tool completion zsh)
+-    done
++    installShellCompletion --cmd kubeadm \
++      --bash <($out/bin/kubeadm completion bash) \
++      --zsh <($out/bin/kubeadm completion zsh)
+     runHook postInstall
+   '';
+ 
+-  preFixup = ''
+-    find $out/bin $pause/bin -type f -exec remove-references-to -t ${go} '{}' +
+-  '';
++  disallowedReferences = [ go ];
++
++  GOFLAGS = [ "-trimpath" ];
+ 
+   meta = with lib; {
+     description = "Production-Grade Container Scheduling and Management";
+     license = licenses.asl20;
+     homepage = "https://kubernetes.io";
+     maintainers = with maintainers; [ ] ++ teams.kubernetes.members;
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+   };
+ 
+   passthru.tests = nixosTests.kubernetes;
