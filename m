@@ -1,24 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
-Date: Wed, 16 Feb 2022 16:33:48 +0000
-Message-ID: <159226.rc808205354@nixpkgs.nixlore.dev>
-In-Reply-To: <159226.rc806713340@nixpkgs.nixlore.dev>
-References: <159226@nixpkgs.nixlore.dev> <159226.rc806713340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ntopng: bump, use a separate user and redis instance
+Date: Wed, 16 Feb 2022 17:53:13 +0000
+Message-ID: <159538.c1041933641@nixpkgs.nixlore.dev>
+In-Reply-To: <159538@nixpkgs.nixlore.dev>
+References: <159538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#discussion_r808205354
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159538#issuecomment-1041933641
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/key/default.nix b/pkgs/applications/science/logic/key/default.nix
-> @@ -38,7 +38,8 @@ let
->          | sh
->      '';
->      outputHashMode = "recursive";
-> -    outputHash = "sha256-1TWySkS8w7L6Q+V946kcLOnM4hL3fieFvLrF5BZAlh4=";
-> +    outputHashAlgo = "sha256";
-> +    outputHash = "sha256-GjBUwJxeyJA6vGrPQVtNpcHb4CJlNlY4kHt1PT21xjo=";
+I reported this issue to upstream: https://github.com/ntop/ntopng/commit/0aa580e1a45f248fffe6d11729ce40571f08e187, and patch is already available.
 
-Thanks for the tip. I'll use `lib.fakeHash` in the future.
+Overall this PR updates ntopng and creates a separate user for ntopng and separate Redis instance.
