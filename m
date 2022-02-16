@@ -1,27 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobox: init at 1.2.13
-Date: Wed, 16 Feb 2022 11:51:27 +0000
-Message-ID: <160251.rc807856213@nixpkgs.nixlore.dev>
-In-Reply-To: <160251.rc807474554@nixpkgs.nixlore.dev>
-References: <160251@nixpkgs.nixlore.dev> <160251.rc807474554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 15.8.1 -> 15.9
+Date: Wed, 16 Feb 2022 11:52:32 +0000
+Message-ID: <160262.closed.1645012352@nixpkgs.nixlore.dev>
+In-Reply-To: <160262@nixpkgs.nixlore.dev>
+References: <160262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160251#discussion_r807856213
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    url = "https://github.com/89luca89/distrobox/archive/refs/tags/1.2.13.tar.gz";
-> +    sha256 = "00x6rrw1z2z2w1aw2l2v773n25rd25d8fmvz45i188gjp316kyq1";
-> +  };
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  passthru.updateScript = ./update.sh;
-
-hm I dunno, I check it out and get back to you!
+Closed without merging.
