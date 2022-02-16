@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/15]_=F0=9F=8F=A1_home-assistant:_spring_cleaning?=
-Date: Tue, 15 Feb 2022 23:40:22 +0000
-Message-ID: <157213.merged.1644968422@nixpkgs.nixlore.dev>
-In-Reply-To: <157213@nixpkgs.nixlore.dev>
-References: <157213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 4.3.1 -> 4.3.2
+Date: Wed, 16 Feb 2022 17:04:11 +0000
+Message-ID: <157073.r884857950@nixpkgs.nixlore.dev>
+In-Reply-To: <157073@nixpkgs.nixlore.dev>
+References: <157073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157213
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157073#pullrequestreview-884857950
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e43b87552d411864d840204d2ad7685364ba7852.
+Approved.
+
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/157073
+
+1 package failed to build:
+ib-controller
+
+3 packages built:
+run-scaled xpra xpraWithNvenc
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
