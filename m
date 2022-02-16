@@ -1,29 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-theme-switcher: init at 0.1
-Date: Wed, 16 Feb 2022 01:45:00 +0000
-Message-ID: <160183.rc807464003@nixpkgs.nixlore.dev>
-In-Reply-To: <160183.patch.50e6588e384b@nixpkgs.nixlore.dev>
-References: <160183@nixpkgs.nixlore.dev> <160183.patch.50e6588e384b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: 1.30.2 -> 1.30.4
+Date: Wed, 16 Feb 2022 01:46:59 +0000
+Message-ID: <160072.merged.1644976019@nixpkgs.nixlore.dev>
+In-Reply-To: <160072@nixpkgs.nixlore.dev>
+References: <160072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160183#discussion_r807464003
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160072
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plasma-theme-switcher/default.nix b/pkgs/applications/misc/plasma-theme-switcher/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  buildInputs = [ qtbase kdeFrameworks.plasma-framework ];
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    extra-cmake-modules
-> +  ];
-> +
-> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_INSTALL_PREFIX=" ];
-
-`DCMAKE_BUILD_TYPE` is implicitly set by cmake already. Also, I dont think the `DCMAKE_INSTALL_PREFIX` option does anything, since `installPhase` is overwritten.
-```suggestion
-```
+Merged into staging as 6407cb37d98a3287d9e65c343746ce062f916eb0.
