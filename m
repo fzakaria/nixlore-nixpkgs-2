@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.22.0 -> 0.23.0
-Date: Wed, 16 Feb 2022 21:25:17 +0000
-Message-ID: <160146.merged.1645046717@nixpkgs.nixlore.dev>
-In-Reply-To: <160146@nixpkgs.nixlore.dev>
-References: <160146@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ng mail-fetching broken
+Date: Wed, 16 Feb 2022 21:26:04 +0000
+Message-ID: <160376.c1042325328@nixpkgs.nixlore.dev>
+In-Reply-To: <160376@nixpkgs.nixlore.dev>
+References: <160376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160146
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-1042325328
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 825458c16a9c8dcdaf04c26e702229023a76c825.
+There is a new fork of paperless-ng called [paperless-ngx](https://github.com/paperless-ngx/paperless-ngx).
+I'd appreciate, if you could open a bug report there. 
+If the new fork gets enough traction, I'll submit a PR here to point to the new version.
