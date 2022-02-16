@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
-Date: Wed, 16 Feb 2022 03:19:52 +0000
-Message-ID: <160133.c1041054821@nixpkgs.nixlore.dev>
-In-Reply-To: <160133@nixpkgs.nixlore.dev>
-References: <160133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: improve Darwin support
+Date: Wed, 16 Feb 2022 03:22:49 +0000
+Message-ID: <160256.c1041056348@nixpkgs.nixlore.dev>
+In-Reply-To: <160256@nixpkgs.nixlore.dev>
+References: <160256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1041054821
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256#issuecomment-1041056348
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think the real pbcopy should EVER be called by a nix build.
+I should also add that sane support and netapi probably should build on Darwin, but the packages required for those features don’t currently build. I don’t really need Samba support, but I do plan on fixing sane-backends, so I can use it with my ScanSnap scanner (it’s available in MacPorts, so I assume it can be made to build on Darwin but just hasn’t).
