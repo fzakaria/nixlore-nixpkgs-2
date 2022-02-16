@@ -1,37 +1,55 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_baobab:_42.beta_=E2=86=92_42.rc?=
-Date: Wed, 16 Feb 2022 17:14:29 +0000
-Message-ID: <160343.patch.c78b2de16f51@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_poppler:_22.01.0_=E2=86=92_22.03.0?=
+Date: Wed, 16 Feb 2022 17:14:30 +0000
+Message-ID: <160343.patch.70222ad792b1@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/c78b2de16f512466ca7571a62308211169e7db6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/70222ad792b1e47ccb8fff298eadf93e80b07880
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/baobab/-/compare/42.beta...42.rc
+https://lists.freedesktop.org/archives/poppler/2022-February/015055.html
+https://lists.freedesktop.org/archives/poppler/2022-March/015089.html
 ---
- pkgs/desktops/gnome/core/baobab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/poppler/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/baobab/default.nix b/pkgs/desktops/gnome/core/baobab/default.nix
-index 188b83e59125..1e62dfe20470 100644
---- a/pkgs/desktops/gnome/core/baobab/default.nix
-+++ b/pkgs/desktops/gnome/core/baobab/default.nix
-@@ -19,11 +19,11 @@
- 
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 6fa07bcaf806..5547e492a65b 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -18,6 +18,7 @@
+ , ninja
+ , openjpeg
+ , pkg-config
++, python3
+ , scribusUnstable
+ , texlive
+ , zlib
+@@ -34,19 +35,20 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "baobab";
--  version = "42.beta";
-+  version = "42.rc";
+   pname = "poppler-${suffix}";
+-  version = "22.01.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
++  version = "22.03.0"; # beware: updates often break cups-filters build, check texlive and scribusUnstable too!
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "iVtRFak12WbKJo7yrLwYd9jfZFZ9uNAlTC4qerRnGCY=";
-+    sha256 = "ZUGjFQBG8fcIcYOWKBt2qpmzNqIcynCe/xPGk1klJDU=";
+     url = "https://poppler.freedesktop.org/poppler-${version}.tar.xz";
+-    sha256 = "sha256-fTSTBWtbhkE+XGk8LK4CxcBs2OYY0UwsMeLIS2eyMT4=";
++    sha256 = "sha256-cox4upTXWlX2tjVdT72qb0mTTZYWvljl5nmpz9CYDh4=";
    };
  
    nativeBuildInputs = [
+     cmake
+     ninja
+     pkg-config
++    python3
+   ];
+ 
+   buildInputs = [
