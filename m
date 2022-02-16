@@ -1,103 +1,109 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] pantheon.file-roller: drop
-Date: Wed, 16 Feb 2022 17:14:27 +0000
-Message-ID: <160343.patch.0f97d73b749b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_at-spi2-core:_2.42.0_=E2=86=92_2.43.92?=
+Date: Wed, 16 Feb 2022 17:14:28 +0000
+Message-ID: <160343.patch.097fd04fb8df@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/0f97d73b749be36e47b69b27f3c7ff8e20614da0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/097fd04fb8dfadde46572eed41a0e1f2ffdfd44c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vanilla file-roller already support dark style
-preference in Pantheon, so no need to keep the package.
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_42_0...AT_SPI2_CORE_2_43_92
 ---
- .../services/x11/desktop-managers/pantheon.nix     |  1 -
- pkgs/desktops/gnome/apps/file-roller/default.nix   | 14 --------------
- pkgs/desktops/pantheon/default.nix                 |  4 ++--
- 3 files changed, 2 insertions(+), 17 deletions(-)
+ .../libraries/at-spi2-core/default.nix        | 56 ++++++++++++-------
+ 1 file changed, 37 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 8ff9b0b756d3..1a5cf32de7f7 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -222,7 +222,6 @@ in
-       programs.evince.enable = mkDefault true;
-       programs.evince.package = pkgs.pantheon.evince;
-       programs.file-roller.enable = mkDefault true;
--      programs.file-roller.package = pkgs.pantheon.file-roller;
- 
-       # Settings from elementary-default-settings
-       environment.etc."gtk-3.0/settings.ini".source = "${pkgs.pantheon.elementary-default-settings}/etc/gtk-3.0/settings.ini";
-diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
-index ea9eb8dfd38f..982309e68b3b 100644
---- a/pkgs/desktops/gnome/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
+diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+index 66b0c13646b5..e62b2f8dd470 100644
+--- a/pkgs/development/libraries/at-spi2-core/default.nix
++++ b/pkgs/development/libraries/at-spi2-core/default.nix
+@@ -1,48 +1,66 @@
+-{ lib, stdenv
++{ lib
++, stdenv
  , fetchurl
--, fetchpatch
- , desktop-file-utils
- , gettext
- , glibcLocales
-@@ -22,9 +21,7 @@
- , libarchive
- , libnotify
- , nautilus
--, pantheon
- , unzip
--, withPantheon ? false
+-
+ , meson
+ , ninja
+ , pkg-config
+ , gobject-introspection
+ , gsettings-desktop-schemas
+ , makeWrapper
+-
+ , dbus
+ , glib
+ , dconf
+ , libX11
+-, libXtst # at-spi2-core can be build without X support, but due it is a client-side library, GUI-less usage is a very rare case
++, libXtst
+ , libXi
+ , libXext
+-
+-, gnome # To pass updateScript
++, gnome
  }:
  
  stdenv.mkDerivation rec {
-@@ -36,15 +33,6 @@ stdenv.mkDerivation rec {
-     sha256 = "Bi5rSO1re8o9ONAoY9apsBP0zNNbpvvjXFaYeQDf7Ok=";
+   pname = "at-spi2-core";
+-  version = "2.42.0";
++  version = "2.43.92";
++
++  outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "11p3lvmbm0hfck3p5xwxxycln8x0cf7l68jjz6an2g7sjh7a2pab";
++    sha256 = "jXTuEnhOtCU34v1sGWT/J+xXHh6wh9Y8F8xDceyuhyM=";
    };
  
--  patches = lib.optionals withPantheon [
--    # Make this respect dark mode settings from Pantheon
--    # https://github.com/elementary/fileroller/
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/elementary/fileroller/f183eac36c68c9c9441e72294d4e305cf5fe36ed/fr-application-prefers-color-scheme.patch";
--      sha256 = "sha256-d/sqf4Oen9UrzYqru7Ck15o/6g6WfxRDH/iAGFXgYAA=";
--    })
--  ];
--
-   LANG = "en_US.UTF-8"; # postinstall.py
- 
-   nativeBuildInputs = [
-@@ -71,8 +59,6 @@ stdenv.mkDerivation rec {
-     libarchive
-     libnotify
-     nautilus
--  ] ++ lib.optionals withPantheon [
--    pantheon.granite
-   ];
- 
-   PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index 09ccf8d8f71d..8e0de85cdaf6 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -85,8 +85,6 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   evince = pkgs.evince.override { withPantheon = true; };
- 
--  file-roller = pkgs.gnome.file-roller.override { withPantheon = true; };
--
-   sideload = callPackage ./apps/sideload { };
- 
-   #### DESKTOP
-@@ -244,6 +242,8 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   extra-elementary-contracts = throw "extra-elementary-contracts has been removed as all contracts have been upstreamed."; # added 2021-12-01
- 
-+  file-roller = pkgs.gnome.file-roller; # added 2022-03-12
+-  outputs = [ "out" "dev" ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    makeWrapper
++  ];
 +
-   notes-up = throw "The ‘pantheon.notes-up’ alias was removed on 2022-02-02, please use ‘pkgs.notes-up’ directly."; # added 2021-12-18
++  buildInputs = [
++    libX11
++    # at-spi2-core can be build without X support, but due it is a client-side library, GUI-less usage is a very rare case
++    libXtst
++    libXi
++    # libXext is a transitive dependency of libXi
++    libXext
++  ];
  
- }
+-  nativeBuildInputs = [ meson ninja pkg-config gobject-introspection makeWrapper ];
+-  # libXext is a transitive dependency of libXi
+-  buildInputs = [ libX11 libXtst libXi libXext ];
+   # In atspi-2.pc dbus-1 glib-2.0
+-  propagatedBuildInputs = [ dbus glib ];
++  propagatedBuildInputs = [
++    dbus
++    glib
++  ];
+ 
+-  doCheck = false; # fails with "AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?"
++  # fails with "AT-SPI: Couldn't connect to accessibility bus. Is at-spi-bus-launcher running?"
++  doCheck = false;
+ 
+-  # Provide dbus-daemon fallback when it is not already running when
+-  # at-spi2-bus-launcher is executed. This allows us to avoid
+-  # including the entire dbus closure in libraries linked with
+-  # the at-spi2-core libraries.
+-  mesonFlags = [ "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon" ];
++  mesonFlags = [
++    # Provide dbus-daemon fallback when it is not already running when
++    # at-spi2-bus-launcher is executed. This allows us to avoid
++    # including the entire dbus closure in libraries linked with
++    # the at-spi2-core libraries.
++    "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon"
++  ];
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
