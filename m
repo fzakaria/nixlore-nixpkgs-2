@@ -1,22 +1,15 @@
-From: "Unkn0wnCat" <Unkn0wnCat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-theme-switcher: init at 0.1
-Date: Wed, 16 Feb 2022 11:55:07 +0000
-Message-ID: <160183.rc807860154@nixpkgs.nixlore.dev>
-In-Reply-To: <160183.rc807462842@nixpkgs.nixlore.dev>
-References: <160183@nixpkgs.nixlore.dev> <160183.rc807462842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.furo: 2022.1.2 -> 2022.2.14.1
+Date: Wed, 16 Feb 2022 11:58:29 +0000
+Message-ID: <160083.merged.1645012709@nixpkgs.nixlore.dev>
+In-Reply-To: <160083@nixpkgs.nixlore.dev>
+References: <160083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160183#discussion_r807860154
-X-GitHub-Login: Unkn0wnCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160083
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -6332,6 +6332,12 @@
->      githubId = 209729;
->      name = "Kevin Griffin";
->    };
-> +  kevink = {
-
-It's split now! :)
+Merged into master as 1401b5c4e68a28267b53ef8a1534aa960f318d28.
