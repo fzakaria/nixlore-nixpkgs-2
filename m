@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/tracker:_Define_env_var_so_it_can_find_mi?= =?utf-8?q?ners=E2=80=99_subcommands?=
-Date: Wed, 16 Feb 2022 09:42:05 +0000
-Message-ID: <153398.c1041298364@nixpkgs.nixlore.dev>
-In-Reply-To: <153398@nixpkgs.nixlore.dev>
-References: <153398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] many python3Packages unbreak build on python 3.10
+Date: Wed, 16 Feb 2022 13:44:20 +0000
+Message-ID: <153432.c1041506262@nixpkgs.nixlore.dev>
+In-Reply-To: <153432@nixpkgs.nixlore.dev>
+References: <153432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153398#issuecomment-1041298364
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153432#issuecomment-1041506262
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+PR no longer needed
 
-https://discourse.nixos.org/t/gnome-tracker-broken/16783/2
+Thanks @mweinelt and other python contributors!
