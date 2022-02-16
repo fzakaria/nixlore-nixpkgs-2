@@ -1,15 +1,23 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vivaldi: libs to enable wayland native
-Date: Wed, 16 Feb 2022 21:30:19 +0000
-Message-ID: <160234.c1042328469@nixpkgs.nixlore.dev>
-In-Reply-To: <160234@nixpkgs.nixlore.dev>
-References: <160234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lucky: 0.26.0 -> 0.29.0
+Date: Wed, 16 Feb 2022 21:32:02 +0000
+Message-ID: <160127.r885168116@nixpkgs.nixlore.dev>
+In-Reply-To: <160127@nixpkgs.nixlore.dev>
+References: <160127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160234#issuecomment-1042328469
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160127#pullrequestreview-885168116
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't make the libs optional as suggested in #126652, not sure if anyone has opinions there. IMO they should at least default to enabled so the cached build works with wayland.
+Result of `nixpkgs-review pr 160127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lucky-cli
+
+It builds and works.
+
+There is no `meta.homepage` defined?
