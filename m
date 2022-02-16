@@ -1,58 +1,81 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] home-assistant: custom components and lovelace modules
-Date: Wed, 16 Feb 2022 17:24:06 +0000
-Message-ID: <160346@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] home-assistant: allow symlinks in static folder
+Date: Wed, 16 Feb 2022 17:24:07 +0000
+Message-ID: <160346.patch.d4914b6d157c@nixpkgs.nixlore.dev>
+In-Reply-To: <160346@nixpkgs.nixlore.dev>
+References: <160346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/d4914b6d157ca82a478e76e44c1c7f530d43f587
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Custom components
-  - [x] Package set
-  - [x] Installation into `/var/lib/hass/custom_components/`
-  - [x] Pruning of unspecified components
-  - [x] Coexistence with manually installed components
-    - we only purge components, that are symlinked into the nix store
-  - [x] Propagation of python dependencies
-  - [x] buildHomeAssistantComponent with manifest checks
- 	 - https://github.com/graham33/nur-packages/blob/master/pkgs/build-support/build-home-assistant-custom-component/default.nix
-- Custom Lovelace modules
-  - [x] Package set
-  - [x] Installation into `/var/lib/hass/www/nixos-lovelace-modules/`
-  - [x] Pruning of unspecified modules
-  - [x] Referencing modules in lovelace resources
-    - https://www.home-assistant.io/dashboards/dashboards/#resources
-
-###### Motivation for this change
-Things that were split out of #157213, because they are in a rough shape and need refinement, even though they work.
-
-@graham33 This is what I have so far. <del>Nothing here is set in stone.</del>
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Home Assistant by default does not follow symlinks in its static
+folders, which doesn't mix well with serving anything from the nix
+store.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160346
-base-commit: 32a49bf4b8c1c1ac153af545f1979281953c1f2c
+ pkgs/servers/home-assistant/default.nix       |  4 ++
+ .../patches/static-symlinks.patch             | 37 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/patches/static-symlinks.patch
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3fb3e244928c..c782d36d87f2 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -396,6 +396,10 @@ in python.pkgs.buildPythonApplication rec {
+ 
+   # leave this in, so users don't have to constantly update their downstream patch handling
+   patches = [
++    # Follow symlinks in /var/lib/hass/www
++    ./patches/static-symlinks.patch
++
++    # Patch path to ffmpeg binary
+     (substituteAll {
+       src = ./patches/ffmpeg-path.patch;
+       ffmpeg = "${lib.getBin ffmpeg-headless}/bin/ffmpeg";
+diff --git a/pkgs/servers/home-assistant/patches/static-symlinks.patch b/pkgs/servers/home-assistant/patches/static-symlinks.patch
+new file mode 100644
+index 000000000000..7784a60f6b2a
+--- /dev/null
++++ b/pkgs/servers/home-assistant/patches/static-symlinks.patch
+@@ -0,0 +1,37 @@
++diff --git a/homeassistant/components/frontend/__init__.py b/homeassistant/components/frontend/__init__.py
++index 2ec991750f..9a937006ce 100644
++--- a/homeassistant/components/frontend/__init__.py
+++++ b/homeassistant/components/frontend/__init__.py
++@@ -383,7 +383,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
++ 
++     local = hass.config.path("www")
++     if os.path.isdir(local):
++-        hass.http.register_static_path("/local", local, not is_dev)
+++        hass.http.register_static_path("/local", local, not is_dev, follow_symlinks=True)
++ 
++     # Can be removed in 2023
++     hass.http.register_redirect("/config/server_control", "/developer-tools/yaml")
++diff --git a/homeassistant/components/http/__init__.py b/homeassistant/components/http/__init__.py
++index 122b7b79ce..3cf2b7e0db 100644
++--- a/homeassistant/components/http/__init__.py
+++++ b/homeassistant/components/http/__init__.py
++@@ -411,16 +411,16 @@ class HomeAssistantHTTP:
++         )
++ 
++     def register_static_path(
++-        self, url_path: str, path: str, cache_headers: bool = True
+++        self, url_path: str, path: str, cache_headers: bool = True, follow_symlinks: bool = False
++     ) -> None:
++         """Register a folder or file to serve as a static path."""
++         if os.path.isdir(path):
++             if cache_headers:
++                 resource: CachingStaticResource | web.StaticResource = (
++-                    CachingStaticResource(url_path, path)
+++                    CachingStaticResource(url_path, path, follow_symlinks=follow_symlinks)
++                 )
++             else:
++-                resource = web.StaticResource(url_path, path)
+++                resource = web.StaticResource(url_path, path, follow_symlinks=follow_symlinks)
++             self.app.router.register_resource(resource)
++             self.app["allow_configured_cors"](resource)
++             return
