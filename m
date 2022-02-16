@@ -1,76 +1,74 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_013/100]_librsvg:_2.52.6_=E2=86=92_2.53.1?=
-Date: Wed, 16 Feb 2022 17:13:17 +0000
-Message-ID: <160343.patch.5003674a9fc1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_014/100]_tracker:_3.2.1_=E2=86=92_3.3.0.beta?=
+Date: Wed, 16 Feb 2022 17:13:18 +0000
+Message-ID: <160343.patch.52396f0c870e@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/5003674a9fc1b22f3f58c6196995860d8b2c9409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/52396f0c870e76ab826af15ed1730c23d4d88f06
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.52.6...2.53.1
----
- pkgs/development/libraries/librsvg/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+https://gitlab.gnome.org/GNOME/tracker/-/compare/3.2.1...3.3.0.beta
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 81cad37351a5..e9b7a67e558f 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -16,6 +16,8 @@
- , rustc
- , rust
- , cargo
-+, gi-docgen
-+, python3
- , gnome
- , vala
- , withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
-@@ -25,13 +27,15 @@
+Increase test timeouts for “tracker:functional / ontology-changes”
+---
+ pkgs/development/libraries/tracker/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 68a29919f0aa..1fd66ea9c61a 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , gettext
+ , meson
+ , ninja
+@@ -31,13 +30,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "librsvg";
--  version = "2.52.6";
-+  version = "2.53.1";
+   pname = "tracker";
+-  version = "3.2.1";
++  version = "3.3.0.beta";
  
--  outputs = [ "out" "dev" "installedTests" ];
-+  outputs = [ "out" "dev" "installedTests" ] ++ lib.optionals withIntrospection [
-+    "devdoc"
-+  ];
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "o/k5oeajpgQIJEYy0DI/jDsg60t7AAU24uW9k7jv+q0=";
-+    sha256 = "uo4EAHR0nzhFRFxWAuCQLzAHoYsHTPDMahDI3cWmUyI=";
+-    sha256 = "GEfgiznm5h2EhzWqH5f32WwDggFlP6DXy56Bs365wDo=";
++    sha256 = "JvOoH1FOWsz8mBcpWAOK9Mw421rdp2u7yaB8gnorGjs=";
    };
  
-   cargoVendorDir = "vendor";
-@@ -45,10 +49,12 @@ stdenv.mkDerivation rec {
-     pkg-config
-     rustc
-     cargo
-+    python3.pkgs.docutils
-     vala
-     rustPlatform.cargoSetupHook
-   ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-+    gi-docgen
+   patches = [
+@@ -45,13 +44,6 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit asciidoc;
+     })
+-
+-    # Filter out hidden (wrapped) subcommands
+-    # https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/481
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/8c28c24e447f13da8cf804cd7a00f9b909c5d3f9.patch";
+-      sha256 = "EYo1nOtEr4semaPC5wk6A7bliRXu8qsBHaltd0DEI6Y=";
+-    })
    ];
  
-   buildInputs = [
-@@ -119,6 +125,11 @@ stdenv.mkDerivation rec {
-     mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
-   '';
+   nativeBuildInputs = [
+@@ -119,7 +111,9 @@ stdenv.mkDerivation rec {
  
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+     dbus-run-session \
+       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+-      meson test --print-errorlogs
++      meson test \
++        --timeout-multiplier 2 \
++        --print-errorlogs
+ 
+     runHook postCheck
+   '';
