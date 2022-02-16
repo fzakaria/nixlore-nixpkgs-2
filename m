@@ -1,28 +1,27 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot chroot to a different CPU architecture using `boot.binfmt.emulatedSystems`
-Date: Wed, 16 Feb 2022 12:20:38 +0000
-Message-ID: <160300.c1041433252@nixpkgs.nixlore.dev>
-In-Reply-To: <160300@nixpkgs.nixlore.dev>
-References: <160300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingo: init at 0.5.2
+Date: Wed, 16 Feb 2022 12:21:27 +0000
+Message-ID: <160180.rc807887353@nixpkgs.nixlore.dev>
+In-Reply-To: <160180.rc807843574@nixpkgs.nixlore.dev>
+References: <160180@nixpkgs.nixlore.dev> <160180.rc807843574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160300#issuecomment-1041433252
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160180#discussion_r807887353
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't check if nixpkgs can build `qemu_full` statically - but even if we can, you'd still need to manually copy/bind-mount that closure into the chroot.
+> diff --git a/pkgs/development/tools/bingo/default.nix b/pkgs/development/tools/bingo/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    sha256 = "sha256-4D8YaA/AH1gIp5iwD7WEAdBl73sqwHpfOe7bnxVcRcw=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-xrz9FpwZd+FboVVTWSqGHRguGwrwE9cSFEEtulzbfDQ=";
+> +
+> +  patches = [
+> +    # Skip e2e tests.
+> +    ./e2e_test.patch
 
-Manually copying isn't needed for other distributions as host, at least for Debian and Arch Linux I've tested.
-
-```shellsession
-root@debian:~# apt install qemu-user-static binfmt-support systemd-container
-root@debian:~# mkdir /mnt/gentoo-arm64 && cd /mnt/gentoo-arm64
-root@debian:/mnt/gentoo-arm64# wget https://bouncer.gentoo.org/fetch/root/all/releases/amd64/autobuilds/20220214T095322Z/stage3-amd64-systemd-20220214T095322Z.tar.xz
-root@debian:/mnt/gentoo-arm64# tar xf stage3-arm64-systemd-20220213T235221Z.tar.xz
-root@debian:/mnt/gentoo-arm64# systemd-nspawn -D /mnt/gentoo-arm64/ -M gentoo-arm64
-Spawning container gentoo-arm64 on /mnt/gentoo-arm64.
-Press ^] three times within 1s to kill container.
-gentoo-arm64 ~ # 
-```
+I see. Nice.
