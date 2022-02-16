@@ -1,19 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles: 2022.1.14-trento-4 -> 2022.2.14-trento
-Date: Tue, 15 Feb 2022 20:07:35 +0000
-Message-ID: <155130.r883590175@nixpkgs.nixlore.dev>
-In-Reply-To: <155130@nixpkgs.nixlore.dev>
-References: <155130@nixpkgs.nixlore.dev>
+Subject: Re: Easyeffects not starting on PlasmaWayland
+Date: Wed, 16 Feb 2022 06:42:21 +0000
+Message-ID: <155276.c1041163617@nixpkgs.nixlore.dev>
+In-Reply-To: <155276@nixpkgs.nixlore.dev>
+References: <155276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155130#pullrequestreview-883590175
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155276#issuecomment-1041163617
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Was able to launch and start epic game store.
-
-Reviewed-by: asbachb <asbachb@users.noreply.github.com>
+Does this happen with the latest version?
