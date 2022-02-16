@@ -1,78 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_052/100]_gnome.gnome-weather:_41.0_=E2=86=92_42.beta?=
-Date: Wed, 16 Feb 2022 17:13:56 +0000
-Message-ID: <160343.patch.2564d3eb9216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_gnome.nautilus:_41.2_=E2=86=92_42.beta?=
+Date: Wed, 16 Feb 2022 17:13:57 +0000
+Message-ID: <160343.patch.9f4254750353@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/2564d3eb9216101b6397211941d602adfbc6a775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/9f425475035365e7ece80ff3fde6a2d726c1a100
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-weather/-/compare/41.0...42.beta
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/41.2...42.beta
 ---
- .../gnome/apps/gnome-weather/default.nix         | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/desktops/gnome/core/nautilus/default.nix | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-weather/default.nix b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
-index aa192a6a3b65..88495c9a2373 100644
---- a/pkgs/desktops/gnome/apps/gnome-weather/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
-@@ -3,8 +3,8 @@
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index 3f61f55db1dc..50aec269f978 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, stdenv
++{ lib
++, stdenv
  , fetchurl
- , pkg-config
- , gnome
--, gtk3
--, libhandy
-+, gtk4
-+, libadwaita
- , wrapGAppsHook
- , gjs
- , gobject-introspection
-@@ -12,18 +12,17 @@
+-, fetchpatch
  , meson
  , ninja
- , geoclue2
--, gnome-desktop
- , python3
- , gsettings-desktop-schemas
- }:
+ , pkg-config
+@@ -35,13 +35,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-weather";
--  version = "41.0";
+   pname = "nautilus";
+-  version = "41.2";
 +  version = "42.beta";
  
+   outputs = [ "out" "dev" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-weather/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "1vidwq768xnrnr24jcfbpwjczz7vm5zmaiv41nb75q4p8avlwqg5";
-+    sha256 = "veAxQbZcSq4qofvOdH7zmkAvbOMrQXzw4dYXC3jxfho=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "hyKFscQKbuQYzile0RX1Qn2nCQfYItlbz1FnXVSYgis=";
++    sha256 = "z6TYKgbtYMvsB3i2d7wi7gaws/vfwTLKhwoL8LJmQjE=";
    };
  
-   nativeBuildInputs = [
-@@ -35,11 +34,10 @@ stdenv.mkDerivation rec {
+   patches = [
+@@ -53,17 +53,6 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit tracker;
+     })
+-
+-    # Fix build with latest libportal
+-    # https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/749
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/nautilus/-/commit/55cfd66ccca391fc144f5863ff6bfc1f3b137e2d.patch";
+-      sha256 = "xSb9l7xxEYpAwmdmeWT/t7Z9Ck3DPtsODzbReQW/Q70=";
+-      excludes = [
+-        "build-aux/flatpak/org.gnome.Nautilus.json"
+-        "build-aux/flatpak/org.gnome.Nautilus.yml"
+-      ];
+-    })
    ];
  
-   buildInputs = [
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-     gjs
-     gobject-introspection
--    gnome-desktop
-     libgweather
-     gnome.adwaita-icon-theme
-     geoclue2
-@@ -70,7 +68,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://wiki.gnome.org/Apps/Weather";
-     description = "Access current weather conditions and forecasts";
-     maintainers = teams.gnome.members;
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
- }
+   nativeBuildInputs = [
