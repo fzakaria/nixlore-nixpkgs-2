@@ -1,39 +1,91 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_gnome.gnome-desktop:_42.alpha.1_=E2=86=92_42.be?= =?utf-8?q?ta?=
-Date: Wed, 16 Feb 2022 17:14:19 +0000
-Message-ID: <160343.patch.338a586a9a45@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_gnome.gnome-music:_41.0_=E2=86=92_42.beta?=
+Date: Wed, 16 Feb 2022 17:14:20 +0000
+Message-ID: <160343.patch.ddd4f1e9956d@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/338a586a9a45f44ec583e51224d03071a7991b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/ddd4f1e9956d1d1a028dbb6b59386556dcbc939c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/42.alpha.1...42.beta
+https://gitlab.gnome.org/GNOME/gnome-music/-/compare/41.0...42.beta
 ---
- pkgs/development/libraries/gnome-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome/apps/gnome-music/default.nix        | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-desktop/default.nix b/pkgs/development/libraries/gnome-desktop/default.nix
-index f3f221745b67..ba2fb9573b06 100644
---- a/pkgs/development/libraries/gnome-desktop/default.nix
-+++ b/pkgs/development/libraries/gnome-desktop/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+index 96ec321fa4a9..bad7091b6c79 100644
+--- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+@@ -15,7 +15,7 @@
+ , grilo
+ , grilo-plugins
+ , pkg-config
+-, gtk3
++, gtk4
+ , pango
+ , glib
+ , desktop-file-utils
+@@ -23,21 +23,20 @@
+ , itstool
+ , gnome
+ , gst_all_1
+-, libdazzle
+ , libsoup
+-, libhandy
++, libadwaita
+ , gsettings-desktop-schemas
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "42.alpha.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
+-  version = "41.0";
 +  version = "42.beta";
  
-   outputs = [ "out" "dev" "devdoc" ];
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-lxUTBDVAeqgptNWdwDb/XKOSTytO4X7FMBf2ar2gX+w=";
-+    sha256 = "sha256-l6hYliu9Q7pS9tQPVfMdKdwvTQYV2NbXoYzBcnzIiKY=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "1llz2aqa3n3ivwl7i09pgylsbgrfzb872vcj1k7pvivxm1kkbcb9";
++    sha256 = "NABOz5+LNH2wA/LfDTs4MaiWj0sJJjxTWsSYPebzBNU=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -54,7 +53,7 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   buildInputs = [
+-    gtk3
++    gtk4
+     pango
+     glib
+     libmediaart
+@@ -66,9 +65,8 @@ python3.pkgs.buildPythonApplication rec {
+     grilo
+     grilo-plugins
+     libnotify
+-    libdazzle
+     libsoup
+-    libhandy
++    libadwaita
+     gsettings-desktop-schemas
+     tracker
+   ] ++ (with gst_all_1; [
+@@ -85,13 +83,6 @@ python3.pkgs.buildPythonApplication rec {
+     pygobject3
+   ];
+ 
+-  postPatch = ''
+-    for f in meson_post_conf.py meson_post_install.py; do
+-      chmod +x $f
+-      patchShebangs $f
+-    done
+-  '';
+-
+   # Prevent double wrapping, let the Python wrapper use the args in preFixup.
+   dontWrapGApps = true;
+ 
