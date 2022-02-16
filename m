@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] (k)vdo: init
-Date: Wed, 16 Feb 2022 22:59:24 +0000
-Message-ID: <154981.rc808525289@nixpkgs.nixlore.dev>
+Date: Wed, 16 Feb 2022 23:26:41 +0000
+Message-ID: <154981.rc808539690@nixpkgs.nixlore.dev>
 In-Reply-To: <154981.rc805349857@nixpkgs.nixlore.dev>
 References: <154981@nixpkgs.nixlore.dev> <154981.rc805349857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r808525289
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154981#discussion_r808539690
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        type = types.package;
 > -      default = if cfg.dmeventd.enable then pkgs.lvm2_dmeventd else pkgs.lvm2;
 
-Right, sorry. https://github.com/NixOS/nixpkgs/blob/cfbf8d6c96b7aee0cb75d0eca97bae8ae5f693a8/nixos/tests/lvm2/vdo.nix
+Hm, you said that dmeventd gets used when resizing happens? Does it happen here?
