@@ -1,39 +1,23 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 473 -> 474
-Date: Wed, 16 Feb 2022 23:22:42 +0000
-Message-ID: <160391.patch.3997d8b9b66e@nixpkgs.nixlore.dev>
-In-Reply-To: <160391@nixpkgs.nixlore.dev>
-References: <160391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iso4217: 1.7 -> 1.8
+Date: Wed, 16 Feb 2022 23:25:01 +0000
+Message-ID: <160390.c1042406195@nixpkgs.nixlore.dev>
+In-Reply-To: <160390@nixpkgs.nixlore.dev>
+References: <160390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160391/commits/3997d8b9b66e1e46c15ad955969d138264ae15f8
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160390#issuecomment-1042406195
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 160390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 89db615da5dc..12e605f80c4f 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "473";
-+  version = "474";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     rev = "v${version}";
--    sha256 = "sha256-eSnN9+9xJ1CeJm/jWw4jZq5OkgXC0p0KmxQ8bhnp9W4=";
-+    sha256 = "sha256-NeTHq8zlgBajw/eogwpabqeU0b7cp83Frqy6kisrths=";
-   };
- 
-   nativeBuildInputs = [
+  5 packages built:
+
+- home-assistant-component-tests.efergy
+- python310Packages.iso4217
+- python310Packages.pyefergy
+- python39Packages.iso4217
+- python39Packages.pyefergy
