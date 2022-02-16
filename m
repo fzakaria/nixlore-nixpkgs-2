@@ -1,45 +1,59 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/manual: add a full stop to PHP release notes entry
-Date: Wed, 16 Feb 2022 10:36:29 +0000
-Message-ID: <160310.patch.6492d0924cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/mysql: capitalize commands
+Date: Wed, 16 Feb 2022 10:36:30 +0000
+Message-ID: <160310.patch.5456397598fe@nixpkgs.nixlore.dev>
 In-Reply-To: <160310@nixpkgs.nixlore.dev>
 References: <160310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310/commits/6492d0924cb32e2854862fa5536d3dfb2b436337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310/commits/5456397598fe7a05baa70982ae791f028abc2e87
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We had some commands in lower case and some in upper; let's make them
+all upper case.
 ---
- nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 2 +-
- nixos/doc/manual/release-notes/rl-2205.section.md          | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/mysql.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index c234cda499f8..12e32f27c3c0 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -27,7 +27,7 @@
-       </listitem>
-       <listitem>
-         <para>
--          PHP 8.1 is now available
-+          PHP 8.1 is now available.
-         </para>
-       </listitem>
-       <listitem>
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 567a6d6780a1..0acaa1ee2360 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -11,7 +11,7 @@ In addition to numerous new and upgraded packages, this release has the followin
-   the option to use DNS-01 validation when using `enableACME` on
-   web server virtual hosts (e.g. `services.nginx.virtualHosts.*.enableACME`).
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 625b31d081c9..8b591108f4be 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -406,10 +406,10 @@ in
+               # Create initial databases
+               if ! test -e "${cfg.dataDir}/${database.name}"; then
+                   echo "Creating initial database: ${database.name}"
+-                  ( echo 'create database `${database.name}`;'
++                  ( echo 'CREATE DATABASE `${database.name}`;'
  
--- PHP 8.1 is now available
-+- PHP 8.1 is now available.
+                     ${optionalString (database.schema != null) ''
+-                    echo 'use `${database.name}`;'
++                    echo 'USE `${database.name}`;'
  
- - Mattermost has been updated to extended support release 6.3, as the previously packaged extended support release 5.37 is [reaching its end of life](https://docs.mattermost.com/upgrade/extended-support-release.html).
-   Migrations may take a while, see the [changelog](https://docs.mattermost.com/install/self-managed-changelog.html#release-v6-3-extended-support-release)
+                     # TODO: this silently falls through if database.schema does not exist,
+                     # we should catch this somehow and exit, but can't do it here because we're in a subshell.
+@@ -429,7 +429,7 @@ in
+               ''
+                 # Set up the replication master
+ 
+-                ( echo "use mysql;"
++                ( echo "USE mysql;"
+                   echo "CREATE USER '${cfg.replication.masterUser}'@'${cfg.replication.slaveHost}' IDENTIFIED WITH mysql_native_password;"
+                   echo "SET PASSWORD FOR '${cfg.replication.masterUser}'@'${cfg.replication.slaveHost}' = PASSWORD('${cfg.replication.masterPassword}');"
+                   echo "GRANT REPLICATION SLAVE ON *.* TO '${cfg.replication.masterUser}'@'${cfg.replication.slaveHost}';"
+@@ -440,9 +440,9 @@ in
+               ''
+                 # Set up the replication slave
+ 
+-                ( echo "stop slave;"
+-                  echo "change master to master_host='${cfg.replication.masterHost}', master_user='${cfg.replication.masterUser}', master_password='${cfg.replication.masterPassword}';"
+-                  echo "start slave;"
++                ( echo "STOP SLAVE;"
++                  echo "CHANGE MASTER TO master_host='${cfg.replication.masterHost}', master_user='${cfg.replication.masterUser}', master_password='${cfg.replication.masterPassword}';"
++                  echo "START SLAVE;"
+                 ) | ${cfg.package}/bin/mysql -u ${superUser} -N
+               ''}
+ 
