@@ -1,41 +1,44 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] tests/step-ca: give name, fix acme usage
-Date: Wed, 16 Feb 2022 19:23:24 +0000
-Message-ID: <160358.patch.5e3760087552@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] tests/peertube: update redis usage
+Date: Wed, 16 Feb 2022 19:23:25 +0000
+Message-ID: <160358.patch.bedff1b44601@nixpkgs.nixlore.dev>
 In-Reply-To: <160358@nixpkgs.nixlore.dev>
 References: <160358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160358/commits/5e37600875527179d781a400b3f8346eeb3bd143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160358/commits/bedff1b4460105946fd14f6931cc8f7af9e26029
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/step-ca.nix | 5 +++--
+ nixos/tests/web-apps/peertube.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/step-ca.nix b/nixos/tests/step-ca.nix
-index b22bcb060f2b..a855b590232d 100644
---- a/nixos/tests/step-ca.nix
-+++ b/nixos/tests/step-ca.nix
-@@ -9,6 +9,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
-     '';
-   in
-   {
-+    name = "step-ca";
-     nodes =
-       {
-         caserver =
-@@ -42,8 +43,8 @@ import ./make-test-python.nix ({ pkgs, ... }:
+diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
+index 38b31f6c3325..0ceb0b392422 100644
+--- a/nixos/tests/web-apps/peertube.nix
++++ b/nixos/tests/web-apps/peertube.nix
+@@ -30,10 +30,11 @@ import ../make-test-python.nix ({pkgs, ...}:
+         '';
+       };
  
-         caclient =
-           { config, pkgs, ... }: {
--            security.acme.server = "https://caserver:8443/acme/acme/directory";
--            security.acme.email = "root@example.org";
-+            security.acme.defaults.server = "https://caserver:8443/acme/acme/directory";
-+            security.acme.defaults.email = "root@example.org";
-             security.acme.acceptTerms = true;
+-      services.redis = {
++      services.redis.servers.peertube = {
+         enable = true;
+         bind = "0.0.0.0";
+         requirePass = "turrQfaQwnanGbcsdhxy";
++        port = 6379;
+       };
+     };
  
-             security.pki.certificateFiles = [ "${test-certificates}/root_ca.crt" ];
+@@ -109,7 +110,7 @@ import ../make-test-python.nix ({pkgs, ...}:
+     start_all()
+ 
+     database.wait_for_unit("postgresql.service")
+-    database.wait_for_unit("redis.service")
++    database.wait_for_unit("redis-peertube.service")
+ 
+     database.wait_for_open_port(5432)
+     database.wait_for_open_port(6379)
