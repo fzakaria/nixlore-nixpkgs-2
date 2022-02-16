@@ -1,51 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.screen: fix build
-Date: Wed, 16 Feb 2022 21:18:31 +0000
-Message-ID: <160374.patch.66b9fe83dec3@nixpkgs.nixlore.dev>
-In-Reply-To: <160374@nixpkgs.nixlore.dev>
-References: <160374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Python updates 2022-02-15
+Date: Wed, 16 Feb 2022 21:18:48 +0000
+Message-ID: <160067.c1042319931@nixpkgs.nixlore.dev>
+In-Reply-To: <160067@nixpkgs.nixlore.dev>
+References: <160067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160374/commits/66b9fe83dec343fedf5b43e276582bfff6af9914
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160067#issuecomment-1042319931
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was causing the build to fail.
+On macos 10.15:
+```
+python/_brotli.cc:5:10: fatal error: 'vector' file not found
+#include <vector>
+         ^~~~~~~~
+1 error generated.
+error: command '/nix/store/18i795dcmzx2jlc7560nf65qybp0y41p-clang-wrapper-11.1.0/bin/clang' failed with exit code 1
+builder for '/nix/store/nrwlr2r5j85w2armqm1qhbabbmckipzw-python3.9-brotli-1.0.9.drv' failed with exit code 1
+```
+appears to be caused by the setuptools bump.
 
-The description of the gist the patch is from says:
-
-> Patch for GNU Screen HEAD on OS X, which disables the error message
-> "/var/run/utmp: No such file or directory" on launch.
-
-I don't see that message with pkgsMusl.screen, so I think we don't
-need the patch any more.
----
- pkgs/tools/misc/screen/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
-
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index e7e0e420810d..884d5317cb8c 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, ncurses, utmp, pam ? null }:
-+{ lib, stdenv, fetchurl, autoreconfHook, ncurses, utmp, pam ? null }:
- 
- stdenv.mkDerivation rec {
-   pname = "screen";
-@@ -16,13 +16,6 @@ stdenv.mkDerivation rec {
-     "--enable-colors256"
-   ];
- 
--  patches = lib.optional stdenv.hostPlatform.isMusl
--    (fetchpatch {
--      url = "https://gist.githubusercontent.com/yujinakayama/4608863/raw/76b9f89af5e5a2e97d9a0f36aac989fb56cf1447/gistfile1.diff";
--      sha256 = "0f9bf83p8zdxaa1pr75jyf5g8xr3r8kv7cyzzbpraa1q4j15ss1p";
--      stripLen = 1;
--    });
--
-   nativeBuildInputs = [
-     autoreconfHook
-   ];
+Edit: similar failure for `protobuf`:
+```
+building 'google.protobuf.pyext._message' extension
+clang-11: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
+In file included from google/protobuf/pyext/descriptor.cc:33:
+In file included from ./google/protobuf/pyext/descriptor.h:39:
+../src/google/protobuf/descriptor.h:57:10: fatal error: 'atomic' file not found
+#include <atomic>
+         ^~~~~~~~
+1 error generated.
+```
+...both google projects
