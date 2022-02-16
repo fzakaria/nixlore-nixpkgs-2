@@ -1,98 +1,96 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_libsecret:_0.20.4_=E2=86=92_0.20.5?=
-Date: Wed, 16 Feb 2022 17:14:14 +0000
-Message-ID: <160343.patch.0222931643ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] tree-wide: Modernize moving gi-docgen-built docs to devdoc output
+Date: Wed, 16 Feb 2022 17:14:15 +0000
+Message-ID: <160343.patch.100ae90d517d@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/0222931643ea81af4d48d1fb4b2c91e2d73e7b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/100ae90d517dd243d16b89edf16805bf5d8ad874
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libsecret/-/compare/0.20.4...0.20.5
+Since DevHelp 41, it no longer needs to be stored in `share/devhelp`.
 ---
- .../libraries/libsecret/default.nix           | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/gdk-pixbuf/default.nix |  9 +++++----
+ pkgs/development/libraries/gtk/4.x.nix            | 10 +++-------
+ pkgs/development/libraries/pango/default.nix      |  9 +++------
+ 3 files changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-index e91329b26bea..9e8be02aa63a 100644
---- a/pkgs/development/libraries/libsecret/default.nix
-+++ b/pkgs/development/libraries/libsecret/default.nix
-@@ -2,6 +2,8 @@
- , lib
- , fetchurl
- , glib
-+, meson
-+, ninja
- , pkg-config
- , gettext
- , libxslt
-@@ -11,7 +13,7 @@
- , libgcrypt
- , gobject-introspection
- , vala
--, gtk-doc
-+, gi-docgen
- , gnome
- , gjs
- , libintl
-@@ -21,25 +23,27 @@
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index 3182a4b39988..74f0c7c09c79 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -111,10 +111,6 @@ stdenv.mkDerivation rec {
+     '' + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+       # We need to install 'loaders.cache' in lib/gdk-pixbuf-2.0/2.10.0/
+       $dev/bin/gdk-pixbuf-query-loaders --update-cache
+-    '' + lib.optionalString withGtkDoc ''
+-      # So that devhelp can find this.
+-      mkdir -p "$devdoc/share/devhelp"
+-      mv "$out/share/doc" "$devdoc/share/devhelp/books"
+     '';
  
- stdenv.mkDerivation rec {
-   pname = "libsecret";
--  version = "0.20.4";
-+  version = "0.20.5";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0a4xnfmraxchd9cq5ai66j12jv2vrgjmaaxz25kl031jvda4qnij";
-+    sha256 = "P7PONA/NfbVNh8iT5pv8Kx9uTUsnkGX/5m2snw/RK00=";
-   };
- 
-   nativeBuildInputs = [
-+    meson
-+    ninja
-     pkg-config
-     gettext
--    libxslt
-+    libxslt # for xsltproc for building man pages
-     docbook-xsl-nons
-     docbook_xml_dtd_42
-     libintl
-     gobject-introspection
-     vala
--    gtk-doc
-+    gi-docgen
-     glib
-   ];
- 
-@@ -60,12 +64,6 @@ stdenv.mkDerivation rec {
-     gjs
-   ];
- 
--  configureFlags = [
--    "--with-libgcrypt-prefix=${libgcrypt.dev}"
--  ];
--
--  enableParallelBuilding = true;
--
-   # needs to run after install because typelibs point to absolute paths
-   doInstallCheck = false; # Failed to load shared library '/force/shared/libmock_service.so.0' referenced by the typelib
- 
-@@ -80,6 +78,11 @@ stdenv.mkDerivation rec {
-       make check
+   # The fixDarwinDylibNames hook doesn't patch binaries.
+@@ -124,6 +120,11 @@ stdenv.mkDerivation rec {
+     done
    '';
  
-+  postFixup = ''
++  postFixup = lib.optionalString withGtkDoc ''
 +    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
 +    moveToOutput "share/doc" "$devdoc"
 +  '';
 +
+   # The tests take an excessive amount of time (> 1.5 hours) and memory (> 6 GB).
+   inherit doCheck;
+ 
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 6da3fc769ea6..1f61793de5b9 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -202,13 +202,6 @@ stdenv.mkDerivation rec {
+     for f in $dev/bin/gtk4-encode-symbolic-svg; do
+       wrapProgram $f --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
+     done
+-
+-  '' + lib.optionalString x11Support ''
+-    # So that DevHelp can find this.
+-    # TODO: Remove this with DevHelp 41.
+-    mkdir -p "$devdoc/share/devhelp/books"
+-    mv "$out/share/doc/"* "$devdoc/share/devhelp/books"
+-    rmdir -p --ignore-fail-on-non-empty "$out/share/doc"
+   '';
+ 
+   # Wrap demos
+@@ -219,6 +212,9 @@ stdenv.mkDerivation rec {
+       wrapProgram $dev/bin/$program \
+         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
+     done
++  '' + lib.optionalString x11Support ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
+   '';
+ 
    passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 3033b7df4e3d..0e6e1d33ba36 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -84,12 +84,9 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # test-font: FAIL
+ 
+-  postInstall = lib.optionalString withDocs ''
+-    # So that devhelp can find this.
+-    # https://gitlab.gnome.org/GNOME/pango/merge_requests/293/diffs#note_1058448
+-    mkdir -p "$devdoc/share/devhelp"
+-    mv "$out/share/doc/pango/reference" "$devdoc/share/devhelp/books"
+-    rmdir -p --ignore-fail-on-non-empty "$out/share/doc/pango"
++  postFixup = lib.optionalString withDocs ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
+   '';
+ 
+   passthru = {
