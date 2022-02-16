@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frugal: 3.14.13 -> 3.14.14
-Date: Wed, 16 Feb 2022 21:23:57 +0000
-Message-ID: <160154.merged.1645046637@nixpkgs.nixlore.dev>
-In-Reply-To: <160154@nixpkgs.nixlore.dev>
-References: <160154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: init at 5.4.0
+Date: Wed, 16 Feb 2022 21:24:27 +0000
+Message-ID: <160102.rc808465888@nixpkgs.nixlore.dev>
+In-Reply-To: <160102.rc808446773@nixpkgs.nixlore.dev>
+References: <160102@nixpkgs.nixlore.dev> <160102.rc808446773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160154
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160102#discussion_r808465888
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb26c1c637e6fe80e2f40c8eaa8c5255b0a41efe.
+> diff --git a/pkgs/tools/networking/xrootd/test-runner.nix b/pkgs/tools/networking/xrootd/test-runner.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, xrootd
+> +}:
+> +
+> +xrootd.overrideAttrs (oldAttrs: {
+> +  passthru.tests = lib.removeAttrs "test-runner" (oldAttrs.passthru.tests or { });
+> +
+> +  cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
+> +    "-DENABLE_TESTS=TRUE"
+
+Let me rephrase. Why not just build the package once with the test enabled?
