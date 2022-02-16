@@ -1,41 +1,88 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_010/100]_jsonrpc-glib:_3.40.0_=E2=86=92_3.41.0?=
-Date: Wed, 16 Feb 2022 17:13:14 +0000
-Message-ID: <160343.patch.3b7f73443eeb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_011/100]_libhandy:_1.5.0_=E2=86=92_1.5.90?=
+Date: Wed, 16 Feb 2022 17:13:15 +0000
+Message-ID: <160343.patch.7a3e89c7f5fd@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/3b7f73443eeb3215e50d8b2ee53fc41a755d1f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/7a3e89c7f5fd806875c66a9c57f84f4e6f4717a0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/jsonrpc-glib/-/compare/3.40.0...3.41.0
+https://gitlab.gnome.org/GNOME/libhandy/-/compare/1.5.0...1.5.90
 ---
- pkgs/development/libraries/jsonrpc-glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libhandy/default.nix            | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/jsonrpc-glib/default.nix b/pkgs/development/libraries/jsonrpc-glib/default.nix
-index 7618110e86c4..4f5821ad254b 100644
---- a/pkgs/development/libraries/jsonrpc-glib/default.nix
-+++ b/pkgs/development/libraries/jsonrpc-glib/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, meson, ninja, glib, json-glib, pkg-config, gobject-introspection, vala, gtk-doc, docbook_xsl, docbook_xml_dtd_43, gnome }:
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 63c494999a93..6c58d68341ff 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -6,16 +6,13 @@
+ , pkg-config
+ , gobject-introspection
+ , vala
+-, gtk-doc
+-, docbook-xsl-nons
+-, docbook_xml_dtd_43
++, gi-docgen
+ , glib
+ , gsettings-desktop-schemas
+ , gtk3
+ , enableGlade ? false
+ , glade
+ , xvfb-run
+-, libxml2
+ , gdk-pixbuf
+ , librsvg
+ , hicolor-icon-theme
+@@ -28,7 +25,7 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "jsonrpc-glib";
--  version = "3.40.0";
-+  version = "3.41.0";
+   pname = "libhandy";
+-  version = "1.5.0";
++  version = "1.5.90";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   outputs = [
+     "out"
+@@ -41,15 +38,12 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "wuPRYlfHJmzTkBiE4iN1V1v2Go4fZ1lsiODYeucNDvQ=";
-+    sha256 = "fE5qW4w3KWMs7MMS3BFjxNACQ9MukFKOVOxQOKI6fCE=";
+-    sha256 = "sha256-RmueAmwfnrO2WWb1MNl3A6ghLar5EXSMFF6cuEPb1v4=";
++    sha256 = "sha256-acE3tXgik1OTcbzb0VuRzB8PSi9U2b3jszmGB6WIkKI=";
    };
  
-   mesonFlags = [
+   nativeBuildInputs = [
+-    docbook_xml_dtd_43
+-    docbook-xsl-nons
+     gobject-introspection
+-    gtk-doc
+-    libxml2
++    gi-docgen
+     meson
+     ninja
+     pkg-config
+@@ -59,7 +53,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gdk-pixbuf
+     gtk3
+-    libxml2
+   ] ++ lib.optionals enableGlade [
+     glade
+   ];
+@@ -106,6 +99,11 @@ stdenv.mkDerivation rec {
+     runHook postCheck
+   '';
+ 
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
