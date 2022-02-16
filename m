@@ -1,79 +1,71 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_048/100]_gnome.gnome-software:_41.3_=E2=86=92_42.beta?=
-Date: Wed, 16 Feb 2022 17:13:52 +0000
-Message-ID: <160343.patch.598947ae7211@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_049/100]_gnome.gnome-sound-recorder:_40.0_=E2=86=92_42.b?= =?utf-8?q?eta?=
+Date: Wed, 16 Feb 2022 17:13:53 +0000
+Message-ID: <160343.patch.f06dbfae4331@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/598947ae72113db41d7283a7c4a97858d15236fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/f06dbfae4331f48b383afa4073074fbc4d755e75
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-software/-/compare/41.3...42.beta
+https://gitlab.gnome.org/GNOME/gnome-sound-recorder/-/compare/40.0...42.beta
 ---
- .../desktops/gnome/core/gnome-software/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../gnome/apps/gnome-sound-recorder/default.nix   | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-software/default.nix b/pkgs/desktops/gnome/core/gnome-software/default.nix
-index aa9058ad410a..6c956bb4f116 100644
---- a/pkgs/desktops/gnome/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-software/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-sound-recorder/default.nix b/pkgs/desktops/gnome/apps/gnome-sound-recorder/default.nix
+index 29f7aa6e9ee4..d18992c14347 100644
+--- a/pkgs/desktops/gnome/apps/gnome-sound-recorder/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-sound-recorder/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchurl
+ , pkg-config
+ , gettext
+@@ -6,7 +7,7 @@
+ , wrapGAppsHook
+ , gjs
  , glib
- , appstream
- , libsoup
--, libhandy
-+, libadwaita
- , polkit
- , isocodes
- , gspell
-@@ -21,7 +21,7 @@
- , gobject-introspection
- , flatpak
- , fwupd
 -, gtk3
 +, gtk4
- , gsettings-desktop-schemas
- , gnome-desktop
- , libxmlb
-@@ -42,11 +42,11 @@ in
+ , gdk-pixbuf
+ , gst_all_1
+ , gnome
+@@ -14,16 +15,16 @@
+ , ninja
+ , python3
+ , desktop-file-utils
+-, libhandy
++, libadwaita
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-software";
--  version = "41.4";
+   pname = "gnome-sound-recorder";
+-  version = "40.0";
 +  version = "42.beta";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "evhzzkcs8racUbyevGG4Nt+8z9b0Jwbj7TqpCaruxGU=";
-+    sha256 = "vGxp+8L0IMjQA604lu6Coe8GpIFWS5E69StzFxf7TXY=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "00b55vsfzx877b7mj744abzjws7zclz71wbvh0axsrbl9l84ranl";
++    sha256 = "wKXhOnuXryq4aZechRketErQ6l9Iqc56ORGnsKZVwpA=";
    };
  
-   patches = [
-@@ -73,12 +73,12 @@ stdenv.mkDerivation rec {
-   ];
- 
+   nativeBuildInputs = [
+@@ -40,9 +41,9 @@ stdenv.mkDerivation rec {
    buildInputs = [
+     gjs
+     glib
 -    gtk3
 +    gtk4
-     glib
-     packagekit
-     appstream
-     libsoup
+     gdk-pixbuf
 -    libhandy
 +    libadwaita
-     gsettings-desktop-schemas
-     gnome-desktop
-     gspell
-@@ -97,6 +97,8 @@ stdenv.mkDerivation rec {
-     "-Dgudev=false"
-     # FIXME: package malcontent parental controls
-     "-Dmalcontent=false"
-+    # Needs flatpak to upgrade
-+    "-Dsoup2=true"
-   ] ++ lib.optionals (!withFwupd) [
-     "-Dfwupd=false"
-   ];
+   ] ++ (with gst_all_1; [
+     gstreamer
+     gst-plugins-base
