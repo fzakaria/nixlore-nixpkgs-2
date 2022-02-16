@@ -1,13 +1,13 @@
-From: "gares" <gares@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update elpi 1.14
-Date: Wed, 16 Feb 2022 16:43:46 +0000
-Message-ID: <158612.rc808218146@nixpkgs.nixlore.dev>
+Date: Wed, 16 Feb 2022 16:45:34 +0000
+Message-ID: <158612.rc808220348@nixpkgs.nixlore.dev>
 In-Reply-To: <158612.rc808212790@nixpkgs.nixlore.dev>
 References: <158612@nixpkgs.nixlore.dev> <158612.rc808212790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158612#discussion_r808218146
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158612#discussion_r808220348
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    ] null;
 > +  release."1.13.0".sha256     = "sha256-BZPVL8ymjrE9kVGyf6bpc+GA2spS5JBpkUtZi04nPis=";
 
-Hum, I did push before seeing this suggestion, using the hash printed by CI. Hope it is still ok.
+You had put the same hash for the two tarballs (elpi and coq-elpi).
