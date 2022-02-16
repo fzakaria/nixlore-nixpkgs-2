@@ -1,54 +1,76 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_012/100]_libadwaita:_1.0.2_=E2=86=92_1.1.beta?=
-Date: Wed, 16 Feb 2022 17:13:16 +0000
-Message-ID: <160343.patch.5f5078bea988@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_013/100]_librsvg:_2.52.6_=E2=86=92_2.53.1?=
+Date: Wed, 16 Feb 2022 17:13:17 +0000
+Message-ID: <160343.patch.5003674a9fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/5f5078bea988e67ebac5be6f26116b0bbf34f0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/5003674a9fc1b22f3f58c6196995860d8b2c9409
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.0.2...1.1.beta
+https://gitlab.gnome.org/GNOME/librsvg/-/compare/2.52.6...2.53.1
 ---
- pkgs/development/libraries/libadwaita/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/librsvg/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 856ec30bccb2..bd19c79a3028 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 81cad37351a5..e9b7a67e558f 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -16,6 +16,8 @@
+ , rustc
+ , rust
+ , cargo
++, gi-docgen
++, python3
+ , gnome
+ , vala
+ , withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
+@@ -25,13 +27,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.0.2";
-+  version = "1.1.beta";
+   pname = "librsvg";
+-  version = "2.52.6";
++  version = "2.53.1";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    hash = "sha256-D7Qq8yAWkr/G5I4k8G1+viJkEJSrCBAg31Q+g3U9FcQ=";
-+    hash = "sha256-D1hJMidnGtCC+6gz6lqp+qL+9UVzIRL7IjGptwk/X+M=";
+-  outputs = [ "out" "dev" "installedTests" ];
++  outputs = [ "out" "dev" "installedTests" ] ++ lib.optionals withIntrospection [
++    "devdoc"
++  ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "o/k5oeajpgQIJEYy0DI/jDsg60t7AAU24uW9k7jv+q0=";
++    sha256 = "uo4EAHR0nzhFRFxWAuCQLzAHoYsHTPDMahDI3cWmUyI=";
    };
  
-   nativeBuildInputs = [
-@@ -91,6 +91,12 @@ stdenv.mkDerivation rec {
-     mv $out/share/{doc,gtk-doc}
+   cargoVendorDir = "vendor";
+@@ -45,10 +49,12 @@ stdenv.mkDerivation rec {
+     pkg-config
+     rustc
+     cargo
++    python3.pkgs.docutils
+     vala
+     rustPlatform.cargoSetupHook
+   ] ++ lib.optionals withIntrospection [
+     gobject-introspection
++    gi-docgen
+   ];
+ 
+   buildInputs = [
+@@ -119,6 +125,11 @@ stdenv.mkDerivation rec {
+     mv $GDK_PIXBUF/loaders.cache.tmp $GDK_PIXBUF/loaders.cache
    '';
  
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = pname;
-+    };
-+  };
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
 +
-   meta = with lib; {
-     description = "Library to help with developing UI for mobile devices using GTK/GNOME";
-     homepage = "https://gitlab.gnome.org/GNOME/libadwaita";
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
