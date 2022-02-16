@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-linkcheck: init at 0.7.6
-Date: Sat, 12 Feb 2022 21:25:24 +0000
-Message-ID: <151457.merged.1644701124@nixpkgs.nixlore.dev>
-In-Reply-To: <151457@nixpkgs.nixlore.dev>
-References: <151457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] s2n-tls: 1.3.0 -> 1.3.4
+Date: Wed, 16 Feb 2022 07:38:17 +0000
+Message-ID: <151273.c1041199190@nixpkgs.nixlore.dev>
+In-Reply-To: <151273@nixpkgs.nixlore.dev>
+References: <151273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151457
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151273#issuecomment-1041199190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2baa946c10b12685f3879bfeec93dad2e179745.
+Successfully created backport PR #160282 for `release-21.11`.
