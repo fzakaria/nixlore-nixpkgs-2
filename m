@@ -1,30 +1,15 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Mon, 07 Feb 2022 15:37:00 +0000
-Message-ID: <91218.c1031604039@nixpkgs.nixlore.dev>
+Date: Wed, 16 Feb 2022 20:15:50 +0000
+Message-ID: <91218.c1042133551@nixpkgs.nixlore.dev>
 In-Reply-To: <91218@nixpkgs.nixlore.dev>
 References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-1031604039
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-1042133551
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could anybody summarise what the status in NixOS 21.11 is?
-> 
-> Is screen sharing (individual-window, and whole-screen respectively) supposed/reported to work in Firefox and Chromium?
-
-@nh2, Firefox works for me with 
-```
-  xdg.portal.wlr.enable = true;
-  services.dbus.enable = true; # unsure if necessary; have not tested without it
-
-  environment.sessionVariables = {
-    MOZ_ENABLE_WAYLAND = "1";
-  };
-```
-on sway.
-
-No-go with `chromium --enable-features=UseOzonePlatform --ozone-platform=wayland`: I can share chromium tabs, but sharing a screen forwards a blank one.
+Under sway 1.7 (nixos-unstable) with `xdg.portal.wlr` I am able to share my screen under both FF and `NIXOS_OZONE_WL=1 chromium`. One gotcha that may be confusing people is that xdpw looks in the env for a screen chooser (slurp, wofi, etc). If slurp is present, it's necessary to click in the desired output to start the stream, see https://github.com/emersion/xdg-desktop-portal-wlr/issues/121
