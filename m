@@ -1,49 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aiohue: use source from GitHub (prep. for tests)
-Date: Wed, 16 Feb 2022 08:20:08 +0000
-Message-ID: <160291.patch.1455d8597107@nixpkgs.nixlore.dev>
-In-Reply-To: <160291@nixpkgs.nixlore.dev>
-References: <160291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] gnome.gedit: 40.1 -> 41.0
+Date: Wed, 16 Feb 2022 08:23:22 +0000
+Message-ID: <160290.r884117459@nixpkgs.nixlore.dev>
+In-Reply-To: <160290@nixpkgs.nixlore.dev>
+References: <160290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160291/commits/1455d859710711e436dff0c22c1d3f58ad497633
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160290#pullrequestreview-884117459
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohue/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index 342ca1665c77..59b0505a3728 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -1,8 +1,9 @@
- { lib
--, buildPythonPackage
--, fetchPypi
- , aiohttp
- , asyncio-throttle
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
- , pythonOlder
- }:
- 
-@@ -13,9 +14,11 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-V+de9tcZBLaUVpyFLKDH9jv8Nq+UuauxnurGHbGW8xY=";
-+  src = fetchFromGitHub {
-+    owner = "home-assistant-libs";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-DTB6q9TGKd+aGtkVZcJS7XioK5Wwl0GGpAdk2P3igEM=";
-   };
- 
-   propagatedBuildInputs = [
+(https://ftp.gnome.org/pub/GNOME/sources/gedit/41/gedit-41.alpha.news)
+
+News in 41.alpha, 2021-07-17
+----------------------------
+* **Replace use of Tepl and AMTK**
+* Use sourceview4 in the snap build
+* Enable OpenLink plugin by default
+* Warn when trying to open a big file and allow to cancel
+* Port open-selector to GDateTime
+* Allow disabling gspell and python options
+* Fix parsing of font-family strgins when they contain whitespace
+* Translation updates.
+
+
+(https://ftp.gnome.org/pub/GNOME/sources/gedit/41/gedit-41.news)
+
+News in 41, 2022-02-14
+----------------------------
+* Fix some crashes, one when opening files, another when
+  deleting the open folder with the file browser plugin active
+* Fix buttons in the color scheme selector dialog
+* Build fixes
+* Improve symbolic icon coloring
+* Improve Save As behavior when saving error infobar is showing
+* Translation updates
+* Note that gnome-text-editor will be GNOME's recommended text
+  editor beginning with the GNOME 42 release next month
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
