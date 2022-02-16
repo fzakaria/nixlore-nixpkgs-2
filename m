@@ -1,41 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] containerd: 1.5.9 -> 1.6.0
-Date: Wed, 16 Feb 2022 06:19:46 +0000
-Message-ID: <160268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] containerd: 1.5.9 -> 1.6.0
+Date: Wed, 16 Feb 2022 06:19:47 +0000
+Message-ID: <160268.patch.ecad3ccde8c1@nixpkgs.nixlore.dev>
+In-Reply-To: <160268@nixpkgs.nixlore.dev>
+References: <160268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160268/commits/ecad3ccde8c1ea05e77bbd83d83dadd3eefdbc11
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containerd/containerd/releases/tag/v1.6.0
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160268
-base-commit: 4687b2ed82c90c135595cc0487b12d643991d542
+ pkgs/applications/virtualization/containerd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index a41dde4c9519..450397c9282a 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule rec {
+   pname = "containerd";
+-  version = "1.5.9";
++  version = "1.6.0";
+ 
+   outputs = [ "out" "man" ];
+ 
+@@ -18,7 +18,7 @@ buildGoModule rec {
+     owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "sha256-v5seKJMfZUVMbydxKiTSy0OSwen6I/3DrGJnL2DyqHg=";
++    sha256 = "sha256-0Fbmtb7Ec6WcA7ARtgdBK5i7yAq2t3iXtfLb/MZcKJA=";
+   };
+ 
+   vendorSha256 = null;
