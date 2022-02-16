@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Unkn0wnCat" <Unkn0wnCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: 15.8.1 -> 15.9.1
-Date: Wed, 16 Feb 2022 11:52:39 +0000
-Message-ID: <160245.merged.1645012359@nixpkgs.nixlore.dev>
-In-Reply-To: <160245@nixpkgs.nixlore.dev>
-References: <160245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-theme-switcher: init at 0.1
+Date: Wed, 16 Feb 2022 11:55:07 +0000
+Message-ID: <160183.rc807860154@nixpkgs.nixlore.dev>
+In-Reply-To: <160183.rc807462842@nixpkgs.nixlore.dev>
+References: <160183@nixpkgs.nixlore.dev> <160183.rc807462842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160245
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160183#discussion_r807860154
+X-GitHub-Login: Unkn0wnCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 045060389fda8dddcc038193baeb379867631acc.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6332,6 +6332,12 @@
+>      githubId = 209729;
+>      name = "Kevin Griffin";
+>    };
+> +  kevink = {
+
+It's split now! :)
