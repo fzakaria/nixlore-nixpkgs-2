@@ -1,59 +1,44 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/mysql: add `dropInitialAnonymousUsers` option
+Subject: [PATCH 1/1] mautrix-whatsapp: 0.2.3 -> 0.2.4
 Date: Wed, 16 Feb 2022 10:36:33 +0000
-Message-ID: <160310.patch.d42b60fe42d8@nixpkgs.nixlore.dev>
-In-Reply-To: <160310@nixpkgs.nixlore.dev>
-References: <160310@nixpkgs.nixlore.dev>
+Message-ID: <160311.patch.d9c6b1fc1f76@nixpkgs.nixlore.dev>
+In-Reply-To: <160311@nixpkgs.nixlore.dev>
+References: <160311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310/commits/d42b60fe42d809aaa5fa091706d44f6b5c628b9a
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160311/commits/d9c6b1fc1f76239315203ae4eb463d51802ddc7c
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/mysql.nix | 23 ++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 5fbe2b3adbd3..ddd207445d1c 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -152,6 +152,21 @@ in
-         '';
-       };
+diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
+index a56ef8c835e6..92f6d1f15ac7 100644
+--- a/pkgs/servers/mautrix-whatsapp/default.nix
++++ b/pkgs/servers/mautrix-whatsapp/default.nix
+@@ -2,18 +2,18 @@
  
-+      dropInitialAnonymousUsers = mkOption {
-+        type = types.bool;
-+        default = true;
-+        example = false;
-+        description = ''
-+          By default, a MySQL installation has an anonymous user, allowing anyone
-+          to log into MySQL without having to have a user account created for
-+          them. This is intended only for testing. You should remove them
-+          before moving into a production environment.
-+
-+          This option will drop anonymous users on the first run of MySQL server.
-+          It won't affect users on existing servers.
-+        '';
-+      };
-+
-       initialDatabases = mkOption {
-         type = types.listOf (types.submodule {
-           options = {
-@@ -426,6 +441,14 @@ in
-               ) | ${cfg.package}/bin/mysql -u ${superUser} -N
-             ''}
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "0.2.3";
++  version = "0.2.4";
  
-+            # https://github.com/twitter-forks/mysql/blob/master/scripts/mysql_secure_installation.sh#L157
-+            ${optionalString cfg.dropInitialAnonymousUsers ''
-+              echo "Removing anonymous users"
-+              ( echo "DELETE FROM mysql.user WHERE User=''\'''\';"
-+                echo "FLUSH PRIVILEGES;"
-+              ) | ${cfg.package}/bin/mysql -u ${superUser} -N
-+            ''}
-+
-             ${concatMapStrings (database: ''
-               # Create initial databases
-               if ! test -e "${cfg.dataDir}/${database.name}"; then
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "whatsapp";
+     rev = "v${version}";
+-    sha256 = "sha256-vMRmxu1TNCw5c+PuSdAPdMJpZGLdcCTzpTNz/AFrWi8=";
++    sha256 = "lBAnMrU292URrZIxPvPIAO50GAFvvZHfUjKMYxZwGb8=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorSha256 = "sha256-bvbZ7Tnd6s6zr9trN4egR/9KV5cU09mQI+U1UxyYzlE=";
++  vendorSha256 = "KiNABUZ92gYprTdNAKKMjygr0BzQGVYVPRPMxvYi1VQ=";
+ 
+   doCheck = false;
+ 
