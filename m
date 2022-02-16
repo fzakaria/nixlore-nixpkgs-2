@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-gtk: 3.22.0 -> 4.0.0
-Date: Wed, 16 Feb 2022 19:35:11 +0000
-Message-ID: <160360.patch.581628a7f43c@nixpkgs.nixlore.dev>
-In-Reply-To: <160360@nixpkgs.nixlore.dev>
-References: <160360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yalesmartalarmclient: 0.3.7 -> 0.3.8
+Date: Wed, 16 Feb 2022 19:36:14 +0000
+Message-ID: <160335.r885052131@nixpkgs.nixlore.dev>
+In-Reply-To: <160335@nixpkgs.nixlore.dev>
+References: <160335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160360/commits/581628a7f43c8da1f83ce03f7b3c04e8393c91c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160335#pullrequestreview-885052131
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index 03f4b223803c..7ba5838faba1 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-gtk";
--  version = "3.22.0";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     rev = "v${version}";
--    sha256 = "sha256-BarbO25c103YImOOnjVgwgqpa3mUVvndgJeUHRf2I60=";
-+    sha256 = "sha256-l9lR5MVHWiRz5RG/I/nXRY4GQSSaXXP7PlRNoAu9+yo=";
-   };
- 
-   hardeningDisable = [ "format" ];
+LGTM
+
+Result of nixpkgs-review pr 160335 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant-component-tests.yale_smart_alarm
+- python310Packages.yalesmartalarmclient
+- python39Packages.yalesmartalarmclient
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
