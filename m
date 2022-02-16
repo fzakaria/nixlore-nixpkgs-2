@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] help2man: 1.48.5 -> 1.49.1
-Date: Wed, 16 Feb 2022 10:04:54 +0000
-Message-ID: <160309.patch.febc317da585@nixpkgs.nixlore.dev>
-In-Reply-To: <160309@nixpkgs.nixlore.dev>
-References: <160309@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
+Date: Wed, 16 Feb 2022 10:11:47 +0000
+Message-ID: <160133.c1041324575@nixpkgs.nixlore.dev>
+In-Reply-To: <160133@nixpkgs.nixlore.dev>
+References: <160133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160309/commits/febc317da58544dddf9d7d7cfcfeb8414bb8aba4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1041324575
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/help2man/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-index 4521eee95a21..f7d1667dfa24 100644
---- a/pkgs/development/tools/misc/help2man/default.nix
-+++ b/pkgs/development/tools/misc/help2man/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "help2man";
--  version = "1.48.5";
-+  version = "1.49.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-ZznkyqQuau0zmb5Dh8p5OZZAlnM06RcohjuOqpIlgr4=";
-+    sha256 = "sha256-/ZmmZOxL6ahqDdiXGZifFPNnqcB5110OHXHhinu1GwM=";
-   };
- 
-   strictDeps = true;
+Sure it seems unnecessary. But stubbing them out this way doesn't seem very useful.
+It seems more honest to disable all tests involving pbpaste/pbcopy.
+Alternatively we could stub them out with an identical interface and have them store the "clipboard" in a temporary file or something.
