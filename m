@@ -1,17 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot chroot to a different CPU architecture using `boot.binfmt.emulatedSystems`
-Date: Wed, 16 Feb 2022 11:40:37 +0000
-Message-ID: <160300.c1041400819@nixpkgs.nixlore.dev>
-In-Reply-To: <160300@nixpkgs.nixlore.dev>
-References: <160300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingo: init at 0.5.2
+Date: Wed, 16 Feb 2022 11:43:05 +0000
+Message-ID: <160180.rc807847814@nixpkgs.nixlore.dev>
+In-Reply-To: <160180.rc807843574@nixpkgs.nixlore.dev>
+References: <160180@nixpkgs.nixlore.dev> <160180.rc807843574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160300#issuecomment-1041400819
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160180#discussion_r807847814
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking around at https://unix.stackexchange.com/a/177122, it seems like chroot to non-native architectures only works if you copy the qemu-you-use-for-binfmt into your to-be-chrooted-into path, and all of its dependencies - which is why people usually use a static qemu executable for that.
+> diff --git a/pkgs/development/tools/bingo/default.nix b/pkgs/development/tools/bingo/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    sha256 = "sha256-4D8YaA/AH1gIp5iwD7WEAdBl73sqwHpfOe7bnxVcRcw=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-xrz9FpwZd+FboVVTWSqGHRguGwrwE9cSFEEtulzbfDQ=";
+> +
+> +  patches = [
+> +    # Skip e2e tests.
+> +    ./e2e_test.patch
 
-I didn't check if nixpkgs can build `qemu_full` statically - but even if we can, you'd still need to manually copy/bind-mount that closure into the chroot.
+or do `rm` on the deleted file.
