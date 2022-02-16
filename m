@@ -1,37 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_090/100]_evolution-ews:_3.43.2_=E2=86=92_3.43.3?=
-Date: Wed, 16 Feb 2022 17:14:34 +0000
-Message-ID: <160343.patch.52e90c9d2ffa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_091/100]_gjs:_1.71.1_=E2=86=92_1.71.90?=
+Date: Wed, 16 Feb 2022 17:14:35 +0000
+Message-ID: <160343.patch.8b1959ff1659@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/52e90c9d2ffa74254f061b1a47cddc78c49afba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/8b1959ff1659482854009051bda9554150afae94
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.43.2...3.43.3
+https://gitlab.gnome.org/GNOME/gjs/-/compare/1.71.1...1.71.90
 ---
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gjs/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index 3ae1f5933b05..7044e2261731 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index 7cf700768a14..ad5aa39916d7 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -30,13 +30,13 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "gjs";
+-  version = "1.71.1";
++  version = "1.71.90";
  
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.43.2";
-+  version = "3.43.3";
+   outputs = [ "out" "dev" "installedTests" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "m6P26aa3DgK0hHXQLaoj5b2iEQZQcuOYBlL1ngeGxf8=";
-+    sha256 = "pSix3sk72OawjujEoJMpihJZYAW9Bn0/AM1EKTgWg0w=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-8VrQ1Fp9MaGsTgdHkDjAU2cTzKPFSSyi8nMcBKOl8ek=";
++    sha256 = "sha256-/g2pKtu4wiUkyWl79w650uW6JgNqTh4wZMNVq2xFUoU=";
    };
  
-   nativeBuildInputs = [ cmake gettext intltool pkg-config ];
+   patches = [
+@@ -77,8 +77,7 @@ in stdenv.mkDerivation rec {
+     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+   ];
+ 
+-  # TODO: Cairo test fails
+-  doCheck = false;
++  doCheck = true;
+ 
+   postPatch = ''
+     patchShebangs build/choose-tests-locale.sh
