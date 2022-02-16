@@ -1,32 +1,34 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update Nextcloud
-Date: Wed, 16 Feb 2022 06:38:39 +0000
-Message-ID: <160270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nextcloud23: 23.0.1 -> 23.0.2
+Date: Wed, 16 Feb 2022 06:38:40 +0000
+Message-ID: <160270.patch.f4c0c776826a@nixpkgs.nixlore.dev>
+In-Reply-To: <160270@nixpkgs.nixlore.dev>
+References: <160270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160270/commits/f4c0c776826a58d4f7c9a3096da7d52a43bd855f
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/nextcloud/server/releases/tag/v23.0.2
-
-https://github.com/nextcloud/server/releases/tag/v21.0.9
-
-https://github.com/nextcloud/server/releases/tag/v22.2.5
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160270
-base-commit: 4687b2ed82c90c135595cc0487b12d643991d542
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index a530a58e9000..7191c008357e 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -56,8 +56,8 @@ in {
+   };
+ 
+   nextcloud23 = generic {
+-    version = "23.0.1";
+-    sha256 = "047pnkp49rf0a9gl03dwkkdgzmdsf88m79mzq04bwmgkb3a3qxay";
++    version = "23.0.2";
++    sha256 = "sha256-ngJGLTjqq2RX/KgHe9Rv54w6qtRC6RpuEuMvp9UbxO4=";
+   };
+   # tip: get she sha with:
+   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
