@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-rs-cli: init 0.12.0
-Date: Wed, 16 Feb 2022 13:11:01 +0000
-Message-ID: <160250.c1041476669@nixpkgs.nixlore.dev>
-In-Reply-To: <160250@nixpkgs.nixlore.dev>
-References: <160250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: improve Darwin support
+Date: Wed, 16 Feb 2022 13:13:31 +0000
+Message-ID: <160256.rc807948547@nixpkgs.nixlore.dev>
+In-Reply-To: <160256.rc807689481@nixpkgs.nixlore.dev>
+References: <160256@nixpkgs.nixlore.dev> <160256.rc807689481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160250#issuecomment-1041476669
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256#discussion_r807948547
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+> @@ -15,9 +15,24 @@ let
+> [...]
+>    prevConfigFlags = configureFlags;
+> +  setupHook = makeSetupHook {
+> +    name = "darwin-mingw-hook";
+> +    substitutions = {
+> +      darwinSuffixSalt = stdenv.cc.suffixSalt;
+> +      mingwGccsSuffixSalts = map (gcc: gcc.suffixSalt) mingwGccs;
+> +    };
+> +  } ./setup-hook.sh;
 
-  1 package built:
-
-- probe-rs-cli
+I’ve updated the PR to do both. Thanks for the feedback!
