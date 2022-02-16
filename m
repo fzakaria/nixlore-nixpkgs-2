@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: 2.1.2 -> 2.1.3
-Date: Wed, 16 Feb 2022 11:20:26 +0000
-Message-ID: <160296.merged.1645010426@nixpkgs.nixlore.dev>
-In-Reply-To: <160296@nixpkgs.nixlore.dev>
-References: <160296@nixpkgs.nixlore.dev>
+Subject: Re: Libreoffice + Langtool plugin: java.lang.NoClassDefFoundError: java/util/logging/Logger
+Date: Wed, 16 Feb 2022 11:24:07 +0000
+Message-ID: <160315.c1041387359@nixpkgs.nixlore.dev>
+In-Reply-To: <160315@nixpkgs.nixlore.dev>
+References: <160315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160296
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160315#issuecomment-1041387359
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d368818be78777debf7edad2c70368232189f25.
+>I'm assuming this is caused by the following code.
+>
+>https://github.com/NixOS/nixpkgs/blob/a03ae0e6d078cfdbb8404c3bff3622bd4e2f1c57/pkgs/applications/office/libreoffice/default.nix#L27-L29
+
+Hm, jre_minimal tests seem to confirm it; does adding "java.logging" there help?
