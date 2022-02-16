@@ -1,41 +1,82 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pipenv-poetry-migrate: init at 0.2.0
-Date: Wed, 16 Feb 2022 21:34:05 +0000
-Message-ID: <160378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pipenv-poetry-migrate: init at 0.2.0
+Date: Wed, 16 Feb 2022 21:34:06 +0000
+Message-ID: <160378.patch.ca3704931f82@nixpkgs.nixlore.dev>
+In-Reply-To: <160378@nixpkgs.nixlore.dev>
+References: <160378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160378/commits/ca3704931f821a8b846a903648d5a81d838bcad3
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add pipenv-poetry-migrate. A tool to easily migrate a Pipenv file to poetry.
-
 Signed-off-by: florian on nixos (Florian Brandes) <florian.brandes@posteo.de>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160378
-base-commit: d7a43269dbf1832f510795c11fbc9739e7cc5889
+ .../pipenv-poetry-migrate/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+
+diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+new file mode 100644
+index 000000000000..6f359d3bc9a7
+--- /dev/null
++++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, poetry
++, rich
++, setuptools
++}:
++
++buildPythonPackage rec {
++  version = "0.2.0";
++  pname = "pipenv-poetry-migrate";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "yhino";
++    repo = "pipenv-poetry-migrate";
++    rev = "v${version}";
++    hash = "sha256-2/e6uGwpUvzxXlz+51gUriE054bgNeJNyLDCIyiGflM=";
++  };
++
++  propagatedBuildInputs = [
++    poetry
++    rich
++    setuptools
++  ];
++
++  postPatch = ''
++  substituteInPlace pyproject.toml --replace 'rich = "^9.6.1"' 'rich = ">9"'
++  '';
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "This is simple migration script, migrate pipenv to poetry";
++    homepage = "https://github.com/yhino/pipenv-poetry-migrate";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 65704adecf1a..78793328d275 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6082,6 +6082,8 @@ in {
+ 
+   pipdate = callPackage ../development/python-modules/pipdate { };
+ 
++  pipenv-poetry-migrate = callPackage ../development/python-modules/pipenv-poetry-migrate { };
++
+   pip-tools = callPackage ../development/python-modules/pip-tools { };
+ 
+   pipx = callPackage ../development/python-modules/pipx { };
