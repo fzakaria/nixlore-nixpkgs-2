@@ -1,76 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] home-assistant-custom-lovelace-modules.mini-graph-card: init at 0.11.0
-Date: Wed, 16 Feb 2022 17:24:09 +0000
-Message-ID: <160346.patch.e4f3fd5b0eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] home-assistant-custom-lovelace-modules.mini-media-player: init at 1.16.5
+Date: Wed, 16 Feb 2022 17:24:10 +0000
+Message-ID: <160346.patch.b1ddeedea67a@nixpkgs.nixlore.dev>
 In-Reply-To: <160346@nixpkgs.nixlore.dev>
 References: <160346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/e4f3fd5b0eb48d121bdf3c8db655a3df8053c4a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346/commits/b1ddeedea67a49e0abe3e5422dab34625281c0f1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimalistic graph card for Home Assistant Lovelace UI
-https://github.com/kalkih/mini-graph-card
+Minimalistic media card for Home Assistant Lovelace UI
+https://github.com/kalkih/mini-media-player
 ---
- .../custom-lovelace-modules/default.nix       |  1 +
- .../mini-graph-card/default.nix               | 38 +++++++++++++++++++
+ .../custom-lovelace-modules/default.nix       |  2 +
+ .../mini-media-player/default.nix             | 37 +++++++++++++++++++
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix
 
 diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-index babfe90af352..34e3f5f46dae 100644
+index 34e3f5f46dae..4bb1e63b5f7f 100644
 --- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
 +++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-@@ -2,4 +2,5 @@
- }:
+@@ -3,4 +3,6 @@
  
  {
-+  mini-graph-card = callPackage ./mini-graph-card {};
+   mini-graph-card = callPackage ./mini-graph-card {};
++
++  mini-media-player = callPackage ./mini-media-player {};
  }
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix
 new file mode 100644
-index 000000000000..60942d5f4ed2
+index 000000000000..6945b18bde20
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-graph-card/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mini-media-player/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildNpmPackage
 +, fetchFromGitHub
 +}:
 +
 +buildNpmPackage rec {
-+  pname = "mini-graph-card";
-+  version = "0.11.0";
++  pname = "mini-media-player";
++  version = "1.16.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "kalkih";
-+    repo = "mini-graph-card";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-AC4VawRtWTeHbFqDJ6oQchvUu08b4F3ManiPPXpyGPc=";
++    repo = "mini-media-player";
++    rev = "v${version}";
++    hash = "sha256-ydkY7Qx2GMh4CpvvBAQubJ7PlxSscDZRJayn82bOczM=";
 +  };
 +
-+  npmDepsHash = "sha256-0ErOTkcCnMqMTsTkVL320SxZaET/izFj9GiNWC2tQtQ=";
++  npmDepsHash = "sha256-v9NvZOrQPMOoG3LKACnu79jKgZtcnGiopWad+dFbplw=";
 +
 +  installPhase = ''
 +    runHook preInstall
 +
 +    mkdir $out
-+    cp -v dist/mini-graph-card-bundle.js $out/
++    cp -v ./dist/mini-media-player-bundle.js $out/
 +
 +    runHook postInstall
 +  '';
 +
-+  passthru.entrypoint = "mini-graph-card-bundle.js";
++  passthru.entrypoint = "mini-media-player-bundle.js";
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/kalkih/mini-graph-card/releases/tag/v${version}";
-+    description = "Minimalistic graph card for Home Assistant Lovelace UI";
-+    homepage = "https://github.com/kalkih/mini-graph-card";
-+    maintainers = with maintainers; [ hexa ];
++    changelog = "https://github.com/kalkih/mini-media-player/releases/tag/v${version}";
++    description = "Minimalistic media card for Home Assistant Lovelace UI";
++    homepage = "https://github.com/kalkih/mini-media-player";
 +    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-+
