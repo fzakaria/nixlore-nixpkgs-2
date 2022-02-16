@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus_sasl: 2.1.27 -> 2.1.28
-Date: Wed, 16 Feb 2022 16:18:11 +0000
-Message-ID: <158075.c1041837345@nixpkgs.nixlore.dev>
-In-Reply-To: <158075@nixpkgs.nixlore.dev>
-References: <158075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] MoltenVK: init at 1.1.7
+Date: Wed, 16 Feb 2022 21:26:34 +0000
+Message-ID: <158534.rc808467307@nixpkgs.nixlore.dev>
+In-Reply-To: <158534.patch.f609108c871c@nixpkgs.nixlore.dev>
+References: <158534@nixpkgs.nixlore.dev> <158534.patch.f609108c871c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158075#issuecomment-1041837345
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158534#discussion_r808467307
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream appears to be getting ready to put out a new stable release. It might be better to wait another week for that rather than apply patches to an older version.
+> diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+> @@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
+>      });
+>  
+>    nativeBuildInputs = [ cmake pkg-config ];
+> -  buildInputs = [ libX11 libxcb libXrandr vulkan-headers wayland ];
+> +  buildInputs = [ vulkan-headers ]
+> +    ++ lib.optionals (!stdenv.isDarwin) [ libX11 libxcb libXrandr wayland ];
+> +  propagatedBuildInputs = lib.optional stdenv.isDarwin darwin.moltenvk;
 
-Sure we can wait for this but you don't know if the release is usable right at start.
-
-Anyhow, this needs to target staging.
+MoltenVK is an ICD; it should not be a direct dependency of vulkan-loader, for the same reason that e.g. mesa isn't. If a package depends on vulkan-loader, then it relies on vulkan-loader to search the environment at *runtime* to find a suitable ICD. On NixOS this is mediated via `addOpenGLRunpath.driverLink` below. If that doesn't already work on darwin, a similar mechanism should be developed; perhaps instead supply `-DSYSCONFDIR=${moltenvk}/share`, though in the long run a mechanism which admits other ICDs (e.g. llvmpipe) would be preferred.
