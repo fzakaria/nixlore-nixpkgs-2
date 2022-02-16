@@ -1,27 +1,25 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volk: fix build for apple silicon
-Date: Wed, 16 Feb 2022 11:49:14 +0000
-Message-ID: <160152.rc807854197@nixpkgs.nixlore.dev>
-In-Reply-To: <160152.rc807849627@nixpkgs.nixlore.dev>
-References: <160152@nixpkgs.nixlore.dev> <160152.rc807849627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.aesara: init at 2.4.0
+Date: Wed, 16 Feb 2022 11:49:39 +0000
+Message-ID: <160155.rc807854626@nixpkgs.nixlore.dev>
+In-Reply-To: <160155.patch.a7ca974dbd0c@nixpkgs.nixlore.dev>
+References: <160155@nixpkgs.nixlore.dev> <160155.patch.a7ca974dbd0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160152#discussion_r807854197
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155#discussion_r807854626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/volk/default.nix b/pkgs/development/libraries/volk/default.nix
-> @@ -5,12 +5,19 @@
-> [...]
->    pname = "volk";
->    version = "2.5.0";
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5054,6 +5062,8 @@ in {
 >  
-> +  patches = lib.optional (stdenv.isDarwin && stdenv.isAarch64) [(fetchpatch {
-> +    url = "https://raw.githubusercontent.com/macports/macports-ports/e83a55ef196d4283be438c052295b2fc44f3df5b/science/volk/files/patch-cpu_features-add-support-for-ARM64.diff";
-> +    sha256 = "sha256-MNUntVvKZC4zuQsxGQCItaUaaQ1d31re2qjyPFbySmI=";
-> +    extraPrefix = "";
-> +  })];
+>    minidump = callPackage ../development/python-modules/minidump { };
+>  
+> +  miniKanren = callPackage ../development/python-modules/miniKanren { };
 
-Is there a reason that we want this patch to apply to all systems, not just `aarch64-darwin`?
+```suggestion
+  minikanren = callPackage ../development/python-modules/minikanren { };
+```
+also please update pname.
