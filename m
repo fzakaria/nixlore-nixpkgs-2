@@ -1,36 +1,31 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zettlr: 2.2.1 -> 2.2.2
-Date: Wed, 16 Feb 2022 12:57:57 +0000
-Message-ID: <160328.patch.26826a0dab54@nixpkgs.nixlore.dev>
-In-Reply-To: <160328@nixpkgs.nixlore.dev>
-References: <160328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs-cli: init 0.12.0
+Date: Wed, 16 Feb 2022 13:04:57 +0000
+Message-ID: <160250.rc807937526@nixpkgs.nixlore.dev>
+In-Reply-To: <160250.patch.ea8a687c3ef3@nixpkgs.nixlore.dev>
+References: <160250@nixpkgs.nixlore.dev> <160250.patch.ea8a687c3ef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160328/commits/26826a0dab54ab030606e95acd4e2b8cb1b7c4f9
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160250#discussion_r807937526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zettlr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/probe-rs-cli/default.nix b/pkgs/development/tools/rust/probe-rs-cli/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  cargoSha256 = "sha256-aXSJMSGNl2fzob1j/qiPHHZLisYQeU1gUO5cYbzSHYA=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
+> +
+> +  meta = with lib; {
+> +    description = "A cli for on chip debugging and flashing of ARM chips.";
 
-diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-index 012c18c19183..794967609152 100644
---- a/pkgs/applications/misc/zettlr/default.nix
-+++ b/pkgs/applications/misc/zettlr/default.nix
-@@ -10,11 +10,11 @@
- # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
- let
-   pname = "zettlr";
--  version = "2.2.1";
-+  version = "2.2.2";
-   name = "${pname}-${version}";
-   src = fetchurl {
-     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
--    sha256 = "sha256-nO5omfUdWQcvWmYfoGBHRpGZ6ihEeB6hyvyWeWVizbY=";
-+    sha256 = "sha256-gCnIEwnwlX7Wy9sjJVtKx8HhtPAoPMUOKvl71TQn6Ew=";
-   };
-   appimageContents = appimageTools.extractType2 {
-     inherit name src;
+```suggestion
+    description = "CLI tool for on-chip debugging and flashing of ARM chips";
+```
+
+see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
