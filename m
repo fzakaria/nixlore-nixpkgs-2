@@ -1,34 +1,118 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_068/100]_vala=5F0=5F56:_0.55.3_=E2=86=92_0.55.90?=
-Date: Wed, 16 Feb 2022 17:14:12 +0000
-Message-ID: <160343.patch.9664785741ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libsecret: clean up
+Date: Wed, 16 Feb 2022 17:14:13 +0000
+Message-ID: <160343.patch.046c9e05a029@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/9664785741ce66d1f4e7eefb3679d644c7646074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343/commits/046c9e05a029fa953bd899c39bd0b4f52bf61ab1
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vala/-/compare/0.55.3...0.55.90
 ---
- pkgs/development/compilers/vala/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libsecret/default.nix           | 70 ++++++++++++++-----
+ 1 file changed, 53 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 3bb0f4c9a4bd..5d70446b848a 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -100,8 +100,8 @@ in rec {
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 18f00a0933c3..e91329b26bea 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -1,29 +1,64 @@
+-{ lib, stdenv, fetchurl, fetchpatch, glib, pkg-config, gettext, libxslt, python3
+-, docbook_xsl, docbook_xml_dtd_42 , libgcrypt, gobject-introspection, vala
+-, gtk-doc, gnome, gjs, libintl, dbus, xvfb-run }:
++{ stdenv
++, lib
++, fetchurl
++, glib
++, pkg-config
++, gettext
++, libxslt
++, python3
++, docbook-xsl-nons
++, docbook_xml_dtd_42
++, libgcrypt
++, gobject-introspection
++, vala
++, gtk-doc
++, gnome
++, gjs
++, libintl
++, dbus
++, xvfb-run
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsecret";
+   version = "0.20.4";
+ 
++  outputs = [ "out" "dev" "devdoc" ];
++
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+     sha256 = "0a4xnfmraxchd9cq5ai66j12jv2vrgjmaaxz25kl031jvda4qnij";
    };
  
-   vala_0_56 = generic {
--    version = "0.55.3";
--    sha256 = "wWGF59HyF4NqfOvGSar+g1ULt7GS+9Mn7eOIzSwtUEk=";
-+    version = "0.55.90";
-+    sha256 = "jY49tFLkB3eeisTjsKWx2qVGDc6SDvN599dKNtMKXDM=";
-   };
+-  postPatch = ''
+-    patchShebangs .
+-  '';
++  nativeBuildInputs = [
++    pkg-config
++    gettext
++    libxslt
++    docbook-xsl-nons
++    docbook_xml_dtd_42
++    libintl
++    gobject-introspection
++    vala
++    gtk-doc
++    glib
++  ];
  
-   vala = vala_0_54;
+-  outputs = [ "out" "dev" "devdoc" ];
++  buildInputs = [
++    libgcrypt
++  ];
+ 
+-  propagatedBuildInputs = [ glib ];
+-  nativeBuildInputs = [
+-    pkg-config gettext libxslt docbook_xsl docbook_xml_dtd_42 libintl
+-    gobject-introspection vala gtk-doc glib
++  propagatedBuildInputs = [
++    glib
++  ];
++
++  installCheckInputs = [
++    python3
++    python3.pkgs.dbus-python
++    python3.pkgs.pygobject3
++    xvfb-run
++    dbus
++    gjs
+   ];
+-  buildInputs = [ libgcrypt ];
+-  # optional: build docs with gtk-doc? (probably needs a flag as well)
+ 
+   configureFlags = [
+     "--with-libgcrypt-prefix=${libgcrypt.dev}"
+@@ -31,12 +66,13 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  installCheckInputs = [
+-    python3 python3.pkgs.dbus-python python3.pkgs.pygobject3 xvfb-run dbus gjs
+-  ];
+-
+   # needs to run after install because typelibs point to absolute paths
+   doInstallCheck = false; # Failed to load shared library '/force/shared/libmock_service.so.0' referenced by the typelib
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
+   installCheckPhase = ''
+     export NO_AT_BRIDGE=1
+     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
