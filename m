@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 0.11.0 -> 0.11.2
-Date: Wed, 16 Feb 2022 11:34:27 +0000
-Message-ID: <160318.patch.d3a6338cbc62@nixpkgs.nixlore.dev>
-In-Reply-To: <160318@nixpkgs.nixlore.dev>
-References: <160318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bingo: init at 0.5.2
+Date: Wed, 16 Feb 2022 11:38:57 +0000
+Message-ID: <160180.rc807843574@nixpkgs.nixlore.dev>
+In-Reply-To: <160180.patch.aa5baf4dc304@nixpkgs.nixlore.dev>
+References: <160180@nixpkgs.nixlore.dev> <160180.patch.aa5baf4dc304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160318/commits/d3a6338cbc627cf64995f47c6ae9b8611f016649
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160180#discussion_r807843574
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/just/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/bingo/default.nix b/pkgs/development/tools/bingo/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    sha256 = "sha256-4D8YaA/AH1gIp5iwD7WEAdBl73sqwHpfOe7bnxVcRcw=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-xrz9FpwZd+FboVVTWSqGHRguGwrwE9cSFEEtulzbfDQ=";
+> +
+> +  patches = [
+> +    # Skip e2e tests.
+> +    ./e2e_test.patch
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index 69ba88905ffa..59b61135fae6 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "0.11.0";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-QQ0qRzbbH6lGjW50T67dXU7MLnEw3C9dcJ6ZlnSeh/U=";
-+    sha256 = "sha256-9lC3vegfxEACoX25ebcLQU453IYy1zQf1K84YyLEnlU=";
-   };
- 
--  cargoSha256 = "sha256-ZTfaRU1f0K/wprbDxba07cesgP70ZGR1xwwuyhdtTKw=";
-+  cargoSha256 = "sha256-cTAbAnSqvrc6e9NtbiV7caj1JnQReWMUhCQoFXZ7Nbs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+Probably easier to set `doCheck = false` than keeping a 1300 line patch around.
