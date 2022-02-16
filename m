@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde/frameworks: 5.90 -> 5.91
-Date: Wed, 16 Feb 2022 02:09:01 +0000
-Message-ID: <159950.merged.1644977341@nixpkgs.nixlore.dev>
-In-Reply-To: <159950@nixpkgs.nixlore.dev>
-References: <159950@nixpkgs.nixlore.dev>
+Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
+Date: Wed, 16 Feb 2022 03:09:37 +0000
+Message-ID: <159612.c1041050013@nixpkgs.nixlore.dev>
+In-Reply-To: <159612@nixpkgs.nixlore.dev>
+References: <159612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159950
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1041050013
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9397e20abf934545fb4d18f913af63b2dd1f51ca.
+`strip` would shave 27 MB from `libwebkit2gtk-4.1.so.0.0.5` and `libjavascriptcoregtk-4.1.so.0.0.5`. We could probably save truckloads of space with some stdenv-wide equivalent of Debian’s `dh_strip`.
