@@ -1,19 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.16.1 -> 0.17.0
-Date: Wed, 16 Feb 2022 10:55:49 +0000
-Message-ID: <160312.c1041362451@nixpkgs.nixlore.dev>
-In-Reply-To: <160312@nixpkgs.nixlore.dev>
-References: <160312@nixpkgs.nixlore.dev>
+Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
+Date: Wed, 16 Feb 2022 10:58:28 +0000
+Message-ID: <160289.c1041364521@nixpkgs.nixlore.dev>
+In-Reply-To: <160289@nixpkgs.nixlore.dev>
+References: <160289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160312#issuecomment-1041362451
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-1041364521
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> It seems to be related to remote builds.
 
-  1 package built:
+Hmm, I don't use remote builds though
 
-- nerdctl
+> I have to `sudo kill -9` the processes
+
+Which processes? `killall -9 nix-daemon` did kill/restart them, but didn't solve the problem for me.
