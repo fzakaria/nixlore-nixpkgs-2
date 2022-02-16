@@ -1,33 +1,21 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ionide.ionide-fsharp: 5.10.1 -> 5.11.0
-Date: Wed, 16 Feb 2022 13:24:05 +0000
-Message-ID: <160330.patch.cf1c05d8ca21@nixpkgs.nixlore.dev>
-In-Reply-To: <160330@nixpkgs.nixlore.dev>
-References: <160330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 1.6 -> 1.7
+Date: Wed, 16 Feb 2022 13:42:42 +0000
+Message-ID: <160203.c1041504839@nixpkgs.nixlore.dev>
+In-Reply-To: <160203@nixpkgs.nixlore.dev>
+References: <160203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160330/commits/cf1c05d8ca217e9aee793eeac725515a679ee246
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160203#issuecomment-1041504839
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 3db0f9d95267..76a26f70eaed 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1073,8 +1073,8 @@ let
-         mktplcRef = {
-           name = "Ionide-fsharp";
-           publisher = "Ionide";
--          version = "5.10.1";
--          sha256 = "sha256-LkWWgyh4khPyUgekVeO8ZzPK+1gTrS8d9Yz6/kHomr8=";
-+          version = "5.11.0";
-+          sha256 = "sha256-MBIG2E0snnqIdx4BUswb4PBg2QuWK/Eyz0DuQfjAPfw=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/Ionide.Ionide-fsharp/changelog";
+For the binary check, looks correct:
+```
+$ /nix/store/ljz3qyqdq7cbdy1qh7sf53i1bya3d9g3-p2pool-1.7/bin/p2pool
+2022-02-16 13:25:54.6961 Log started
+P2Pool v1.7 (built with GCC/10.3.0 on Jan  1 1980)
+...
+```
