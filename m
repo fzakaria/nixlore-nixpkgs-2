@@ -1,42 +1,15 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 0.16.1 -> 0.17.0
-Date: Wed, 16 Feb 2022 10:49:14 +0000
-Message-ID: <160312.patch.52d0b3fa5a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <160312@nixpkgs.nixlore.dev>
-References: <160312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mysql: harden default configuration
+Date: Wed, 16 Feb 2022 10:51:53 +0000
+Message-ID: <160310.c1041359191@nixpkgs.nixlore.dev>
+In-Reply-To: <160310@nixpkgs.nixlore.dev>
+References: <160310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160312/commits/52d0b3fa5a3d4454130eee15c47ce553df866251
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160310#issuecomment-1041359191
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index bcbc8439c2f2..9a3a5f3a3d5f 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "0.16.1";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-s116SwgOj5xzfoz/iw17xubEKzPUx912QHk1+C6YhE8=";
-+    sha256 = "sha256-6v4oZmP/FBtHAdnxnbd/HFZln2LGOVGtMc1GyRV2aqs=";
-   };
- 
--  vendorSha256 = "sha256-VvK4pHmV1WkIzQDHiFVzjurigP3F4xYl0DJCnImSx3s=";
-+  vendorSha256 = "sha256-joCJ4acSmClBJLZkW8DFeb0oha1Zowcpoaw6Elu+HrY=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+@TredwellGit let's remove "security" label -- this is more about defaults I think, and most MySQL users are already protected by our firewall. Just so that people who fast-pass security PRs won't misuse their time.
