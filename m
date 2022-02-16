@@ -1,17 +1,26 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ng mail-fetching broken
-Date: Wed, 16 Feb 2022 21:26:04 +0000
-Message-ID: <160376.c1042325328@nixpkgs.nixlore.dev>
-In-Reply-To: <160376@nixpkgs.nixlore.dev>
-References: <160376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediaelch: fix loading of libmediainfo
+Date: Wed, 16 Feb 2022 21:27:17 +0000
+Message-ID: <160200.rc808467797@nixpkgs.nixlore.dev>
+In-Reply-To: <160200.rc807315678@nixpkgs.nixlore.dev>
+References: <160200@nixpkgs.nixlore.dev> <160200.rc807315678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160376#issuecomment-1042325328
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160200#discussion_r808467797
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a new fork of paperless-ng called [paperless-ngx](https://github.com/paperless-ngx/paperless-ngx).
-I'd appreciate, if you could open a bug report there. 
-If the new fork gets enough traction, I'll submit a PR here to point to the new version.
+> diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+> @@ -38,6 +40,10 @@ mkDerivation rec {
+>      substituteInPlace MediaElch.pro --replace "/usr" "$out"
+>    '';
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/MediaElch --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libmediainfo ]}"
+
+its a c++ project, so it has to be compiled. But due to the QT-application it gets wrapped. the last line int the wrapper calls:
+```
+exec -a "$0" "/nix/store/5ksgxdrgyiaxj8ijcvfnzvbsidmi2kfw-mediaelch-2.8.14/bin/.MediaElch-wrapped"  "$@"
+```
