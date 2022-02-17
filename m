@@ -1,15 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: 6.10.0 -> 6.15.5
-Date: Thu, 17 Feb 2022 23:06:23 +0000
-Message-ID: <159026.merged.1645139183@nixpkgs.nixlore.dev>
-In-Reply-To: <159026@nixpkgs.nixlore.dev>
-References: <159026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: 3.15.3 -> 3.15.4
+Date: Thu, 17 Feb 2022 23:55:27 +0000
+Message-ID: <158938.r886690950@nixpkgs.nixlore.dev>
+In-Reply-To: <158938@nixpkgs.nixlore.dev>
+References: <158938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159026
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158938#pullrequestreview-886690950
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4befe7a89f7cf3081eb0fd8cdb1eb83ab1152b9d.
+Approved.
+
+Result of `nixpkgs-review pr 158938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- SPAdes
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
