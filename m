@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omniorb: 4.2.4 -> 4.3.0
-Date: Thu, 17 Feb 2022 13:07:12 +0000
-Message-ID: <159693.c1042930832@nixpkgs.nixlore.dev>
-In-Reply-To: <159693@nixpkgs.nixlore.dev>
-References: <159693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mariadb: updates (2nd try)
+Date: Thu, 17 Feb 2022 13:32:18 +0000
+Message-ID: <160053.c1042953116@nixpkgs.nixlore.dev>
+In-Reply-To: <160053@nixpkgs.nixlore.dev>
+References: <160053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159693#issuecomment-1042930832
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160053#issuecomment-1042953116
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One less user of Python 2.x -> #148779
+This broke darwin build.  OfBorg reported it, too.  It will be blocking the `nixpkgs-unstable` channel.
+https://hydra.nixos.org/job/nixpkgs/trunk/mariadb.x86_64-darwin
