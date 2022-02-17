@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtest86-efi: 8.4 -> 9.3.1000
-Date: Thu, 17 Feb 2022 17:24:38 +0000
-Message-ID: <147574.c1043214328@nixpkgs.nixlore.dev>
-In-Reply-To: <147574@nixpkgs.nixlore.dev>
-References: <147574@nixpkgs.nixlore.dev>
+Subject: Re: Infer: Static Analysis suite by Facebook
+Date: Thu, 17 Feb 2022 19:25:33 +0000
+Message-ID: <148048.c1043333035@nixpkgs.nixlore.dev>
+In-Reply-To: <148048@nixpkgs.nixlore.dev>
+References: <148048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147574#issuecomment-1043214328
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148048#issuecomment-1043333035
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #160490 for `release-21.11`.
+@dbueno Haven't gotten past the custom clang build yet, or had time to work on this for a couple of months, but feel free to try if you want.
