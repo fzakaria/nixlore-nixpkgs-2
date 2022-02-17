@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 104: fail2ban-0.11.1: 1 advisory [8.1]
-Date: Tue, 08 Feb 2022 11:12:21 +0000
-Message-ID: <132115.closed.1644318741@nixpkgs.nixlore.dev>
-In-Reply-To: <132115@nixpkgs.nixlore.dev>
-References: <132115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Introduce `types.raw` and `types.unconditional`
+Date: Thu, 17 Feb 2022 17:13:06 +0000
+Message-ID: <132448.c1043202608@nixpkgs.nixlore.dev>
+In-Reply-To: <132448@nixpkgs.nixlore.dev>
+References: <132448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132115
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132448#issuecomment-1043202608
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR is a bit too convoluted with too many separate changes. I split off the `emptyValue` fixes into https://github.com/NixOS/nixpkgs/pull/160487
+
+I also thought about it some more: Making options default to the `emptyValue` of their `type` is a bit weird and might break some assumptions. Specifically currently there's the assumption that users get an error when a type is not set but it's used, which would kind of not be a thing anymore for values with such a default. So I'm not doing that in the above PR
