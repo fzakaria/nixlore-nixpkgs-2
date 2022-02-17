@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmusicbot: fix starting on java 17
-Date: Thu, 17 Feb 2022 01:36:52 +0000
-Message-ID: <160375.merged.1645061812@nixpkgs.nixlore.dev>
-In-Reply-To: <160375@nixpkgs.nixlore.dev>
-References: <160375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libgit2: 1.3.0 -> 1.4.0
+Date: Thu, 17 Feb 2022 01:37:43 +0000
+Message-ID: <160149.merged.1645061863@nixpkgs.nixlore.dev>
+In-Reply-To: <160149@nixpkgs.nixlore.dev>
+References: <160149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160149
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6365818f9f26a6288a3fab70736cdd1be6c4481.
+Merged into master as 18d06230cedf1471ef086220203d5a1ca08c542a.
