@@ -1,39 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yambar: mesonFeatureFlag with descriptive argument names
-Date: Thu, 17 Feb 2022 03:14:05 +0000
-Message-ID: <160416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yambar: mesonFeatureFlag with descriptive argument names
+Date: Thu, 17 Feb 2022 03:14:06 +0000
+Message-ID: <160416.patch.9d07a91aebe9@nixpkgs.nixlore.dev>
+In-Reply-To: <160416@nixpkgs.nixlore.dev>
+References: <160416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160416/commits/9d07a91aebe96b9b9df5c71d059fa72f65cfc766
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160416
-base-commit: aa278c508d54ad518ad81f567f93efbac859ef0b
+ pkgs/applications/misc/yambar/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+index 3b915cae5ffa..88b5046d1797 100644
+--- a/pkgs/applications/misc/yambar/default.nix
++++ b/pkgs/applications/misc/yambar/default.nix
+@@ -27,7 +27,8 @@
+ 
+ let
+   # Courtesy of sternenseemann and FRidh
+-  mesonFeatureFlag = opt: b: "-D${opt}=${if b then "enabled" else "disabled"}";
++  mesonFeatureFlag = feature: flag:
++    "-D${feature}=${if flag then "enabled" else "disabled"}";
+ in
+ stdenv.mkDerivation rec {
+   pname = "yambar";
+@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
+     owner = "dnkl";
+     repo = "yambar";
+     rev = version;
+-    sha256 = "0d8n9hvmxj7759pfqssqcl9wvb986qsph8bnjsjm9bf97mflhy6d";
++    hash = "sha256-zXhIXT3JrVSllnYheDU2KK3NE2VYa+xuKufIXjdMFjU=";
+   };
+ 
+   nativeBuildInputs = [
