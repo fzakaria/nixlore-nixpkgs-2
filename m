@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] detect-secrets: 1.1.0 -> 1.2.0
-Date: Thu, 17 Feb 2022 05:04:27 +0000
-Message-ID: <160425.patch.4b128f8af03b@nixpkgs.nixlore.dev>
-In-Reply-To: <160425@nixpkgs.nixlore.dev>
-References: <160425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: init at 5.4.0
+Date: Thu, 17 Feb 2022 05:04:53 +0000
+Message-ID: <160102.rc808678630@nixpkgs.nixlore.dev>
+In-Reply-To: <160102.rc808446773@nixpkgs.nixlore.dev>
+References: <160102@nixpkgs.nixlore.dev> <160102.rc808446773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160425/commits/4b128f8af03b6494c15900b63a8e0db0874431df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160102#discussion_r808678630
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/detect-secrets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/xrootd/test-runner.nix b/pkgs/tools/networking/xrootd/test-runner.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, xrootd
+> +}:
+> +
+> +xrootd.overrideAttrs (oldAttrs: {
+> +  passthru.tests = lib.removeAttrs "test-runner" (oldAttrs.passthru.tests or { });
+> +
+> +  cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
+> +    "-DENABLE_TESTS=TRUE"
 
-diff --git a/pkgs/development/python-modules/detect-secrets/default.nix b/pkgs/development/python-modules/detect-secrets/default.nix
-index ef19b9a913b0..308ab7094880 100644
---- a/pkgs/development/python-modules/detect-secrets/default.nix
-+++ b/pkgs/development/python-modules/detect-secrets/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "detect-secrets";
--  version = "1.1.0";
-+  version = "1.2.0";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "Yelp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dG2YaWXAMINxBGKNMlVfGTR9QHdnepiZmN+G88X4Wak=";
-+    sha256 = "sha256-qHYq5rWlYPIgWfAyghVCsKi9//U6tGzd0mwyTbvh5vA=";
-     leaveDotGit = true;
-   };
- 
+The menu stated in section [installCheckPhase](https://nixos.org/manual/nixpkgs/stable/#ssec-installCheck-phase)
+
+> It is often better to add tests that are not part of the source distribution to passthru.tests (see [Section 7.1.12, “tests”](https://nixos.org/manual/nixpkgs/stable/#var-meta-tests)). This avoids adding overhead to every build and enables us to run them independently.
+
+Should I enable the test from the cmakeFlags of the original package by default, and just run the test without rebuilding in the testing package?
