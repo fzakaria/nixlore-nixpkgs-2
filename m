@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azpainter: 2.1.6 -> 3.0.4
-Date: Wed, 16 Feb 2022 20:07:54 +0000
-Message-ID: <157548.merged.1645042074@nixpkgs.nixlore.dev>
-In-Reply-To: <157548@nixpkgs.nixlore.dev>
-References: <157548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeema: init at 1.7.0
+Date: Thu, 17 Feb 2022 04:28:00 +0000
+Message-ID: <157362.c1042563578@nixpkgs.nixlore.dev>
+In-Reply-To: <157362@nixpkgs.nixlore.dev>
+References: <157362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157548
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157362#issuecomment-1042563578
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e155371d1e56c9906e9c31e06403b042b955a88d.
+@aaronjheng I guess this needs a rebase now?
