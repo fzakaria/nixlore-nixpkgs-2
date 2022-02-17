@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volk: fix build for apple silicon
-Date: Thu, 17 Feb 2022 07:10:51 +0000
-Message-ID: <160152.c1042639054@nixpkgs.nixlore.dev>
-In-Reply-To: <160152@nixpkgs.nixlore.dev>
-References: <160152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_510.47.03_=E2=86=92_510.54?=
+Date: Thu, 17 Feb 2022 07:12:40 +0000
+Message-ID: <160407.r885520163@nixpkgs.nixlore.dev>
+In-Reply-To: <160407@nixpkgs.nixlore.dev>
+References: <160407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160152#issuecomment-1042639054
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160407#pullrequestreview-885520163
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 it'd have been nice if you had read the comment I left, indicating that perhaps this PR could have been superseded by #160121. Plus, the ofborg build for volk on aarch64-darwin failed.
+Approved.
+
+Reviewed-by: michaeladler <michaeladler@users.noreply.github.com>
