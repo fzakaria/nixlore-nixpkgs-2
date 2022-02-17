@@ -1,22 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
-Date: Thu, 17 Feb 2022 12:19:15 +0000
-Message-ID: <160289.c1042891938@nixpkgs.nixlore.dev>
-In-Reply-To: <160289@nixpkgs.nixlore.dev>
-References: <160289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Add xdg-utils/bin to PATH
+Date: Thu, 17 Feb 2022 12:21:03 +0000
+Message-ID: <160462.c1042893434@nixpkgs.nixlore.dev>
+In-Reply-To: <160462@nixpkgs.nixlore.dev>
+References: <160462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-1042891938
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160462#issuecomment-1042893434
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin 
+~~Tagging listed maintainers to see if they'd like to give it a thumbs up/down/feedback: @ixmatus @primeos @equirosa~~
+EDIT: Forgot `ofborg` did this, sorry for noise =/
 
-> I can repro
+Things to keep in mind:
+- https://discourse.nixos.org/t/making-xdg-open-more-resilient/16777/5
+- Slack's package does the same as done in this PR
+- Search results of "discord link" in nixpkgs issues seem to always conclude with "install xdg-utils".
 
-How?
-
-Here's a fix for a deadlock involving CurlDownloader and the interrupt handlers. May or may not be related. Does it repro with this fix applied?
- - https://github.com/NixOS/nix/pull/6052
+Ref. last point; I wrote this PR in the spirit of adhering to the hermetic philosophy of Nix/NixOS.
