@@ -1,23 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: rename name to pname&version
-Date: Thu, 17 Feb 2022 14:33:28 +0000
-Message-ID: <158960.rc809112882@nixpkgs.nixlore.dev>
-In-Reply-To: <158960.rc806698239@nixpkgs.nixlore.dev>
-References: <158960@nixpkgs.nixlore.dev> <158960.rc806698239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: jdk improvements
+Date: Thu, 17 Feb 2022 14:45:09 +0000
+Message-ID: <158640.rc809126471@nixpkgs.nixlore.dev>
+In-Reply-To: <158640.patch.c72b0cdab845@nixpkgs.nixlore.dev>
+References: <158640@nixpkgs.nixlore.dev> <158640.patch.c72b0cdab845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158960#discussion_r809112882
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158640#discussion_r809126471
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -13,7 +13,7 @@
->  stdenv.mkDerivation rec {
->    # Note the revision needs to be adjusted.
->    version = "6.3";
-> -  name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
-> +  pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+> diff --git a/pkgs/applications/editors/jetbrains/common.nix b/pkgs/applications/editors/jetbrains/common.nix
+> @@ -82,10 +82,10 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+>          libnotify
+>        ] ++ extraLdPath)}" \
+>        ${lib.concatStringsSep " " extraWrapperArgs} \
+> -      --set JDK_HOME "$jdk" \
 
-imo it should be in the pname instead of version
+Doesn't this mean jetbrains will always pick up a JDK_HOME if set?
+
+I think that's not desired. jetbrains should runwith whatever SDK it is shipped with (that's guaranteed to be compatible)
