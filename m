@@ -1,21 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo2-cli: init at 0.1.1
-Date: Wed, 16 Feb 2022 20:48:51 +0000
-Message-ID: <155172.c1042297293@nixpkgs.nixlore.dev>
-In-Reply-To: <155172@nixpkgs.nixlore.dev>
-References: <155172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mopidy-ytmusic: 0.3.2 -> 0.3.5
+Date: Thu, 17 Feb 2022 02:33:15 +0000
+Message-ID: <155508.c1042507938@nixpkgs.nixlore.dev>
+In-Reply-To: <155508@nixpkgs.nixlore.dev>
+References: <155508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155172#issuecomment-1042297293
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155508#issuecomment-1042507938
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone tried "solo2 update"?
+Result of `nixpkgs-review pr 155508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It doesn't seem to do anything for me after "Tap button on key to confirm, or replug to abort..." and I hit the button and the light turns off.
+  1 package built:
 
-EDIT: is `70-solo2.rules` installed?
-
-EDIT: I made a PR https://github.com/NixOS/nixpkgs/pull/160379
+- mopidy-ytmusic
