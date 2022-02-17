@@ -1,94 +1,92 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytorch-pfn-extras: init at 0.5.6
-Date: Thu, 17 Feb 2022 08:58:29 +0000
-Message-ID: <160441.patch.47f62faffe5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ffcv: init at 0.0.3
+Date: Thu, 17 Feb 2022 08:58:30 +0000
+Message-ID: <160441.patch.00dc6dd7e730@nixpkgs.nixlore.dev>
 In-Reply-To: <160441@nixpkgs.nixlore.dev>
 References: <160441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160441/commits/47f62faffe5c0f72e5bccbc65ef3a32d2b1ca48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160441/commits/00dc6dd7e73037adb482a817817a29264f6326bf
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytorch-pfn-extras/default.nix            | 55 +++++++++++++++++++
+ .../python-modules/ffcv/default.nix           | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ffcv/default.nix
 
-diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+diff --git a/pkgs/development/python-modules/ffcv/default.nix b/pkgs/development/python-modules/ffcv/default.nix
 new file mode 100644
-index 000000000000..46bd35b9cfb8
+index 000000000000..2aee132e294f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/ffcv/default.nix
+@@ -0,0 +1,53 @@
 +{ buildPythonPackage
 +, fetchFromGitHub
 +, lib
-+, numpy
-+, onnx
-+, pytestCheckHook
-+, pytorch
-+, typing-extensions
++, libjpeg
++, numba
++, opencv4
++, pandas
++, pkgconfig
++, pytorch-pfn-extras
++, terminaltables
++, tqdm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytorch-pfn-extras";
-+  version = "0.5.6";
++  pname = "ffcv";
++  version = "0.0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "pfnet";
++    owner = "libffcv";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1ch4vhz3zjanj5advqsj51yy7idrp8yvydvcg4ymwa3wsfjrx58g";
++    # See https://github.com/libffcv/ffcv/issues/158.
++    rev = "131d56235eca3f1497bb84eeaec82c3434ef25d8";
++    sha256 = "0f7q2x48lknnf98mqaa35my05qwvdgv0h8l9lpagdw6yhx0a6p2x";
 +  };
 +
-+  propagatedBuildInputs = [ numpy pytorch typing-extensions ];
++  # See https://github.com/libffcv/ffcv/issues/159.
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'assertpy'," "" \
++      --replace "'fastargs'," "" \
++      --replace "'imgcat'," "" \
++      --replace "'matplotlib'," "" \
++      --replace "'psutil'," "" \
++      --replace "'sklearn'," "" \
++      --replace "'webdataset'," ""
++  '';
 +
-+  checkInputs = [ onnx pytestCheckHook ];
++  buildInputs = [ libjpeg pkgconfig ];
++  propagatedBuildInputs = [ opencv4 numba pandas pytorch-pfn-extras terminaltables tqdm ];
 +
-+  pythonImportsCheck = [ "pytorch_pfn_extras" ];
++  # `ffcv._libffcv*.so` cannot be loaded in the nix build environment for some
++  # reason. See https://github.com/NixOS/nixpkgs/pull/160441#issuecomment-1045204722.
++  doCheck = false;
 +
-+  disabledTestPaths = [
-+    # Requires optuna which is currently (2022-02-16) marked as broken.
-+    "tests/pytorch_pfn_extras_tests/test_config_types.py"
-+
-+    # Requires CUDA access which is not possible in the nix environment.
-+    "tests/pytorch_pfn_extras_tests/cuda_tests/test_allocator.py"
-+    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_batchnorm.py"
-+    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_conv.py"
-+    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_linear.py"
-+    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy.py"
-+    "tests/pytorch_pfn_extras_tests/profiler_tests/test_record.py"
-+    "tests/pytorch_pfn_extras_tests/runtime_tests/test_to.py"
-+    "tests/pytorch_pfn_extras_tests/test_handler.py"
-+    "tests/pytorch_pfn_extras_tests/test_logic.py"
-+    "tests/pytorch_pfn_extras_tests/test_reporter.py"
-+    "tests/pytorch_pfn_extras_tests/training_tests/test_trainer.py"
-+    "tests/pytorch_pfn_extras_tests/utils_tests/test_checkpoint.py"
-+    "tests/pytorch_pfn_extras_tests/utils_tests/test_comparer.py"
-+    "tests/pytorch_pfn_extras_tests/utils_tests/test_new_comparer.py"
-+  ];
++  pythonImportsCheck = [ "ffcv" ];
 +
 +  meta = with lib; {
-+    description = "Supplementary components to accelerate research and development in PyTorch";
-+    homepage = "https://github.com/pfnet/pytorch-pfn-extras";
-+    license = licenses.mit;
++    description = "FFCV: Fast Forward Computer Vision";
++    homepage = "https://ffcv.io";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ samuela ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8feee2e01230..f918f0fe2f1e 100644
+index f918f0fe2f1e..f6a82b4530d2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8227,6 +8227,8 @@ in {
- 
-   pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
- 
-+  pytorch-pfn-extras = callPackage ../development/python-modules/pytorch-pfn-extras { };
-+
-   pytorchWithCuda = self.pytorch.override {
-     cudaSupport = true;
+@@ -2821,6 +2821,8 @@ in {
+     hdf5 = pkgs.hdf5_1_10;
    };
+ 
++  ffcv = callPackage ../development/python-modules/ffcv { };
++
+   ffmpeg-python = callPackage ../development/python-modules/ffmpeg-python { };
+ 
+   ffmpeg-progress-yield = callPackage ../development/python-modules/ffmpeg-progress-yield { };
