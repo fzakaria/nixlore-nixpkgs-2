@@ -1,17 +1,24 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fcitx5 doesn't work on GNOME Wayland
-Date: Thu, 17 Feb 2022 08:25:43 +0000
-Message-ID: <129442.c1042689152@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 08:25:46 +0000
+Message-ID: <129442.c1042689183@nixpkgs.nixlore.dev>
 In-Reply-To: <129442@nixpkgs.nixlore.dev>
 References: <129442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-1042689152
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129442#issuecomment-1042689183
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried that too. The issue seems to be that the wrong Addon Config Dir was being read, so I opened an issue at https://github.com/NixOS/nixpkgs/issues/160437.
+@sagehane 
+If you can't find Mozc by searching `mozc`, then restart Fcitx5 daemon by running 
 
-I do find it weird that nobody else other than me seems to have encountered it. I wonder if I'm doing something wrong.
+```sh
+fcitx5 -r
+```
+
+and try again.
+
+If this won't fix your issue, it's entirely a different issue.
