@@ -1,62 +1,40 @@
 From: "Jean-Francois Chevrette" <jfchevrette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jless: init at 0.7.1
-Date: Thu, 17 Feb 2022 23:57:28 +0000
-Message-ID: <160524.patch.66753d7d1b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] add jfchevrette to maintainers
+Date: Thu, 17 Feb 2022 23:57:29 +0000
+Message-ID: <160524.patch.7e15e4663186@nixpkgs.nixlore.dev>
 In-Reply-To: <160524@nixpkgs.nixlore.dev>
 References: <160524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160524/commits/66753d7d1b50bf4277ce28d36bcecb9ebbe71b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160524/commits/7e15e46631863a0fd7c18d35c04263a9a18e5a12
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e646b64ebbfd11f901e6a601a1ad422cd71f2da3)
+(cherry picked from commit 359687c5b0ea6c2509c013693d51360bf0c90fe3)
 ---
- pkgs/development/tools/jless/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/jless/default.nix
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/tools/jless/default.nix b/pkgs/development/tools/jless/default.nix
-new file mode 100644
-index 000000000000..563002e9fcb9
---- /dev/null
-+++ b/pkgs/development/tools/jless/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "jless";
-+  version = "0.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "PaulJuliusMartinez";
-+    repo = "jless";
-+    rev = "v${version}";
-+    sha256 = "sha256-gBqyo/N/qF6HCTUrSKNVLiL1fc/JTfip1kNpNCBzRT8=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9d6910aff4a2..6221a48c4568 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5417,6 +5417,16 @@
+     githubId = 143075;
+     name = "James Felix Black";
+   };
++  jfchevrette = {
++    email = "jfchevrette@gmail.com";
++    github = "jfchevrette";
++    githubId = 3001;
++    name = "Jean-Francois Chevrette";
++    keys = [{
++      longkeyid = "rsa4096/0x67A0585801290DC6";
++      fingerprint = "B612 96A9 498E EECD D5E9  C0F0 67A0 5858 0129 0DC6";
++    }];
 +  };
-+
-+  cargoSha256 = "sha256-PbX61RVbrI2kTuyXK+LhQdJDvNo3KjIQH5eBbL6iUBM=";
-+
-+  meta = with lib; {
-+    description = "A command-line pager for JSON data";
-+    homepage = "https://github.com/PaulJuliusMartinez/jless";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jfchevrette ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42f6e5aa73c3..bb1a6831bf68 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6609,6 +6609,8 @@ with pkgs;
- 
-   jl = haskellPackages.callPackage ../development/tools/jl { };
- 
-+  jless = callPackage ../development/tools/jless { };
-+
-   jmespath = callPackage ../development/tools/jmespath { };
- 
-   jmtpfs = callPackage ../tools/filesystems/jmtpfs { };
+   jflanglois = {
+     email = "yourstruly@julienlanglois.me";
+     github = "jflanglois";
