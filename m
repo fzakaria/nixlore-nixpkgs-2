@@ -1,24 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Packaging request] cryptsetup-suspend
-Date: Thu, 17 Feb 2022 16:00:54 +0000
-Message-ID: <160481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discourse: 2.9.0.beta1 -> 2.9.0.beta2
+Date: Thu, 17 Feb 2022 16:09:04 +0000
+Message-ID: <160242.rc809218506@nixpkgs.nixlore.dev>
+In-Reply-To: <160242.rc807445497@nixpkgs.nixlore.dev>
+References: <160242@nixpkgs.nixlore.dev> <160242.rc807445497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160481
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160242#discussion_r809218506
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[cryptsetup-suspend](https://blog.freesources.org/posts/2020/08/cryptsetup-suspend/) is a project which enables disc encryption on suspend to ram.
+> diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+> @@ -166,8 +166,13 @@ let
+> [...]
+>        nodePackages.uglify-js
+>        nodePackages.terser
+> +      oxipng
+>      ];
+>  
+> +    # Without this set we get this error message:
+> +    # > Error running ember build
+> +    EMBER_CLI_PROD_ASSETS = 0;
 
-**Metadata**
-
-* homepage URL: https://blog.freesources.org/posts/2020/08/cryptsetup-suspend/
-* source URL: https://salsa.debian.org/cryptsetup-team/cryptsetup/-/tree/debian/experimental
-* license: gpl2+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/160481
+Probably related to not building ember assets: when I deploy this version to one of my servers it still says it is on 2.9.0.beta1
