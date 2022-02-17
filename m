@@ -1,41 +1,38 @@
-From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
+From: "Wilson E. Husin" <wilson@husin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ko: 0.9.3 -> 0.10.0
-Date: Thu, 17 Feb 2022 19:18:42 +0000
-Message-ID: <160493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ko: 0.9.3 -> 0.10
+Date: Thu, 17 Feb 2022 19:18:43 +0000
+Message-ID: <160493.patch.ad7ab733597a@nixpkgs.nixlore.dev>
+In-Reply-To: <160493@nixpkgs.nixlore.dev>
+References: <160493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160493/commits/ad7ab733597a3c55c1d267e3aa33685a4e0db9e1
 X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `ko` to `0.10`, which contains built-in SBOM creation.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160493
-base-commit: dcbacb0f628f7974cf07ef4ebb4c283ecf3b7055
+ pkgs/development/tools/ko/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
+index ab206a090bb1..a7562429db59 100644
+--- a/pkgs/development/tools/ko/default.nix
++++ b/pkgs/development/tools/ko/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "ko";
+-  version = "0.9.3";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-cIrlhhk5Lt0Qt7q7rKw8EXrJqZWZEjrEUyHOvHiT6bs=";
++    sha256 = "sha256-Xhe5WNHQ+Oa1m/6VwC3zCwWzXRc1spSfPp4jySsOcuU=";
+   };
+   vendorSha256 = null;
+ 
