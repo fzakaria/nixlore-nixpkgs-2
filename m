@@ -1,28 +1,41 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5: `fcitx5-with-addons` should wrap other commands
-Date: Thu, 17 Feb 2022 08:47:38 +0000
-Message-ID: <160437.c1042706345@nixpkgs.nixlore.dev>
-In-Reply-To: <160437@nixpkgs.nixlore.dev>
-References: <160437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove mjlbach
+Date: Thu, 17 Feb 2022 08:49:12 +0000
+Message-ID: <160439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160437#issuecomment-1042706345
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160439
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, okay. I just assumed the `fcitx5-diagnose` was doing it's job.
+###### Motivation for this change
 
-Using the default service by `systemctl <command> --user` works, yes. I wasn't aware of this and manually started the process with `fcitx5-remote`, and in that case, `mozc` doesn't seem to be loaded.
+https://github.com/NixOS/nixpkgs/issues/153804#issuecomment-1007239589
 
-For starting it manually, it seems like starting Fcitx with `fcitx5 --enable mozc` seems to make `mozc` available.
+###### Things done
 
-I made sure I did `pkill fcitx5` every time I started a new Fcitx instance to test for behavior.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Edit:
 ---
-
-So, clearly, my original understanding of the "bug" was wrong. Now my question is, is it intended behavior for Mozc (and presumably other addons) to not be loaded when running it manually?
-
-I find this annoying because if I'm understanding this right, if I ever accidentally start Fcitx manually, Mozc will be considered an invalid input method and thus would be deleted from my configs, and I would need to reconfigure it again.
+GitHub: https://github.com/NixOS/nixpkgs/pull/160439
+base-commit: b2de46276d01a88d068aa9b04bba387d2e7c991d
