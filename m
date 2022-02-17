@@ -1,40 +1,94 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ffcv: init at 0.0.3
-Date: Thu, 17 Feb 2022 08:58:28 +0000
-Message-ID: <160441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytorch-pfn-extras: init at 0.5.6
+Date: Thu, 17 Feb 2022 08:58:29 +0000
+Message-ID: <160441.patch.47f62faffe5c@nixpkgs.nixlore.dev>
+In-Reply-To: <160441@nixpkgs.nixlore.dev>
+References: <160441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160441/commits/47f62faffe5c0f72e5bccbc65ef3a32d2b1ca48a
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Introduce `python3Packages.ffcv`. FFCV is an exciting new data loading library for computer vision applications.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160441
-base-commit: a632c843a7f38350b30b03909e364f98f34966c9
+ .../pytorch-pfn-extras/default.nix            | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+
+diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+new file mode 100644
+index 000000000000..46bd35b9cfb8
+--- /dev/null
++++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+@@ -0,0 +1,55 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++, numpy
++, onnx
++, pytestCheckHook
++, pytorch
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "pytorch-pfn-extras";
++  version = "0.5.6";
++
++  src = fetchFromGitHub {
++    owner = "pfnet";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1ch4vhz3zjanj5advqsj51yy7idrp8yvydvcg4ymwa3wsfjrx58g";
++  };
++
++  propagatedBuildInputs = [ numpy pytorch typing-extensions ];
++
++  checkInputs = [ onnx pytestCheckHook ];
++
++  pythonImportsCheck = [ "pytorch_pfn_extras" ];
++
++  disabledTestPaths = [
++    # Requires optuna which is currently (2022-02-16) marked as broken.
++    "tests/pytorch_pfn_extras_tests/test_config_types.py"
++
++    # Requires CUDA access which is not possible in the nix environment.
++    "tests/pytorch_pfn_extras_tests/cuda_tests/test_allocator.py"
++    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_batchnorm.py"
++    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_conv.py"
++    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_linear.py"
++    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy.py"
++    "tests/pytorch_pfn_extras_tests/profiler_tests/test_record.py"
++    "tests/pytorch_pfn_extras_tests/runtime_tests/test_to.py"
++    "tests/pytorch_pfn_extras_tests/test_handler.py"
++    "tests/pytorch_pfn_extras_tests/test_logic.py"
++    "tests/pytorch_pfn_extras_tests/test_reporter.py"
++    "tests/pytorch_pfn_extras_tests/training_tests/test_trainer.py"
++    "tests/pytorch_pfn_extras_tests/utils_tests/test_checkpoint.py"
++    "tests/pytorch_pfn_extras_tests/utils_tests/test_comparer.py"
++    "tests/pytorch_pfn_extras_tests/utils_tests/test_new_comparer.py"
++  ];
++
++  meta = with lib; {
++    description = "Supplementary components to accelerate research and development in PyTorch";
++    homepage = "https://github.com/pfnet/pytorch-pfn-extras";
++    license = licenses.mit;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8feee2e01230..f918f0fe2f1e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8227,6 +8227,8 @@ in {
+ 
+   pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
+ 
++  pytorch-pfn-extras = callPackage ../development/python-modules/pytorch-pfn-extras { };
++
+   pytorchWithCuda = self.pytorch.override {
+     cudaSupport = true;
+   };
