@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Introduce `types.raw`
-Date: Thu, 17 Feb 2022 18:56:14 +0000
-Message-ID: <160489.rc809369468@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 18:58:42 +0000
+Message-ID: <160489.rc809371371@nixpkgs.nixlore.dev>
 In-Reply-To: <160489.rc809330457@nixpkgs.nixlore.dev>
 References: <160489@nixpkgs.nixlore.dev> <160489.rc809330457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160489#discussion_r809369468
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160489#discussion_r809371371
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -            type = types.lazyAttrsOf types.unspecified;
 > +            type = types.lazyAttrsOf types.raw;
 
-I must have read too much into "raw".
-The tests demonstrate it clearly.
+I guess the confusion comes from https://github.com/NixOS/nixpkgs/pull/132448 where `types.raw` originally worked like that, not doing any processing at all, but I [changed that](https://github.com/NixOS/nixpkgs/pull/132448#issuecomment-941143993) after discussing it with you :)
 
-Perhaps the docs can clarify that it's not entirely raw?
+I think mentioning that in the docs is a good idea
