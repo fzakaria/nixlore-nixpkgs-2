@@ -1,45 +1,22 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.2.3 -> 0.2.4
-Date: Thu, 17 Feb 2022 21:46:34 +0000
-Message-ID: <160509.patch.8332344e31ae@nixpkgs.nixlore.dev>
-In-Reply-To: <160509@nixpkgs.nixlore.dev>
-References: <160509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydantic: cythonize
+Date: Thu, 17 Feb 2022 21:48:17 +0000
+Message-ID: <160456.c1043486286@nixpkgs.nixlore.dev>
+In-Reply-To: <160456@nixpkgs.nixlore.dev>
+References: <160456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160509/commits/8332344e31ae37159c08b604a9a08651da4eeb34
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160456#issuecomment-1043486286
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d9c6b1fc1f76239315203ae4eb463d51802ddc7c)
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 33175de7eee4..ea9d4da6ccca 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGo117Module rec {
-   pname = "mautrix-whatsapp";
--  version = "0.2.3";
-+  version = "0.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    sha256 = "sha256-vMRmxu1TNCw5c+PuSdAPdMJpZGLdcCTzpTNz/AFrWi8=";
-+    sha256 = "lBAnMrU292URrZIxPvPIAO50GAFvvZHfUjKMYxZwGb8=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-aX2dWoctVjx13eAu/5DWku5GFxFBuP/RRBs1+7CStDU=";
-+  vendorSha256 = "sha256-wenJP6DC/POEtFDbUFOIuVz1fN0LVXZFvs2e2KvrsQM=";
- 
-   doCheck = false;
- 
+> Fails on master with
+>
+> ```
+> ERROR: Could not find a version that satisfies the requirement typing-extensions<4.0.0,>=3.10.0; python_version < "3.10" (from typical) (from versions: none)
+> ERROR: No matching distribution found for typing-extensions<4.0.0,>=3.10.0; python_version < "3.10"
+> builder for '/nix/store/wipqv5zxns8h2kq63crbpbi350grp32m-python3.9-typical-2.8.0.drv' failed with exit code 1
+> ```
+`typical` fails with Python 3.9, but builds with Python 3.10 on master.
