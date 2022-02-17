@@ -1,27 +1,27 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins: update
-Date: Thu, 17 Feb 2022 16:44:18 +0000
-Message-ID: <160484.patch.3e27c943c9bd@nixpkgs.nixlore.dev>
-In-Reply-To: <160484@nixpkgs.nixlore.dev>
-References: <160484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaytools: init at 0.1.0
+Date: Thu, 17 Feb 2022 16:45:07 +0000
+Message-ID: <160084.rc809255536@nixpkgs.nixlore.dev>
+In-Reply-To: <160084.rc806395326@nixpkgs.nixlore.dev>
+References: <160084@nixpkgs.nixlore.dev> <160084.rc806395326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160484/commits/3e27c943c9bd9ba1067feb54120567f1488cf05c
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160084#discussion_r809255536
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- pkgs/applications/editors/vim/plugins/update.py --github-token=$GITHUB_TOKEN --input-names pkgs/applications/editors/vim/plugins/lua-plugin-names
----
- .../editors/vim/plugins/generated.nix         | 12181 +---------------
- .../editors/vim/plugins/lua-plugin-names      |     3 +
- 2 files changed, 44 insertions(+), 12140 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/plugins/lua-plugin-names
+> diff --git a/pkgs/tools/wayland/swaytools/default.nix b/pkgs/tools/wayland/swaytools/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  passthru.updateScript = ./update.py;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/tmccombs/swaytools";
+> +    description = "Collection of simple tools for sway (and i3)";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ atila ];
+> +    platforms = platforms.all;
 
-[nixlore: this patch is 408594 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-diff --git a/pkgs/applications/editors/vim/plugins/lua-plugin-names b/pkgs/applications/editors/vim/plugins/lua-plugin-names
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3e27c943c9bd9ba1067feb54120567f1488cf05c.patch
+Oh thx for the review, I'll do it asap.
