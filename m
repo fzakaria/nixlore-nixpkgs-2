@@ -1,19 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solo2-cli: install udev file
-Date: Thu, 17 Feb 2022 00:23:03 +0000
-Message-ID: <160379.r885294394@nixpkgs.nixlore.dev>
-In-Reply-To: <160379@nixpkgs.nixlore.dev>
-References: <160379@nixpkgs.nixlore.dev>
+Subject: Re: Fetching paths from cache.nixos.org can get 'stuck'
+Date: Thu, 17 Feb 2022 00:25:04 +0000
+Message-ID: <160289.c1042439210@nixpkgs.nixlore.dev>
+In-Reply-To: <160289@nixpkgs.nixlore.dev>
+References: <160289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160379#pullrequestreview-885294394
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160289#issuecomment-1042439210
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can repro
 
-One small thing but otherwise this looks great, thanks!
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+@edolstra @roberth
