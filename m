@@ -1,22 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: install with poetry
-Date: Thu, 17 Feb 2022 11:53:24 +0000
-Message-ID: <160132.rc808968484@nixpkgs.nixlore.dev>
-In-Reply-To: <160132.rc806812541@nixpkgs.nixlore.dev>
-References: <160132@nixpkgs.nixlore.dev> <160132.rc806812541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flake/nixosSystem: pass the final lib to eval-config.nix
+Date: Thu, 17 Feb 2022 11:58:53 +0000
+Message-ID: <160459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160132#discussion_r808968484
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160459
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-> @@ -136,6 +145,7 @@ buildPythonPackage rec {
->  
->      wait
->  
-> +    # TODO: remove when 3.0.0 is released
+Extracted from https://github.com/NixOS/nixpkgs/pull/157056. The `makeExtensible` fix isn't strictly necessary for this but seems reasonable regardless.
 
-Done. Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160459
+base-commit: 8eaf3b2c6421f3c69af4aec2e83d212546c58d93
