@@ -1,25 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: pass always -B and -L together to avoid mixing parts of libc
-Date: Thu, 17 Feb 2022 04:51:54 +0000
-Message-ID: <158047.c1042573807@nixpkgs.nixlore.dev>
-In-Reply-To: <158047@nixpkgs.nixlore.dev>
-References: <158047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] steam: many fixes
+Date: Thu, 17 Feb 2022 07:29:32 +0000
+Message-ID: <157907.c1042650455@nixpkgs.nixlore.dev>
+In-Reply-To: <157907@nixpkgs.nixlore.dev>
+References: <157907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158047#issuecomment-1042573807
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1042650455
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi @lovesegfault  If you have the cycles to spare, I would *really, deeply* appreciate instead making the bootstrap tools not throw everything together, in combined bin / inc / lib dirs. If we organized it like a little mini Nix store, with a separate dirs per each item, we would flat out avoid sketchy ordering problems altogether, and it would better line up with the other bootstrapping we do.
-
-This would also pave the way for both of
-
-- https://github.com/NixOS/nixpkgs/pull/31414
-- https://github.com/NixOS/nixpkgs/pull/132343
-- More generally making the native bootstrapping follow the cross patterns and be more "automatic"
-
-especially the former, which failed precisely because of these sorts of issues!
-
-I have been meaning to do this for years, but never found the time. It would be a game changer to see this first step done!
+For me, unlike @tfmoraes, it does load and I can start up a Proton game but it uses llvmpipe (software rendering) which is incredibly slow. Reverting NixOS/nixpkgs#158276 does fix it.
