@@ -1,40 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyeconet: 0.1.14 -> 0.1.15
-Date: Thu, 17 Feb 2022 08:03:50 +0000
-Message-ID: <160435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyeconet: 0.1.14 -> 0.1.15
+Date: Thu, 17 Feb 2022 08:03:51 +0000
+Message-ID: <160435.patch.42b14bb360c7@nixpkgs.nixlore.dev>
+In-Reply-To: <160435@nixpkgs.nixlore.dev>
+References: <160435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160435/commits/42b14bb360c7ee65bfadd0926f8721072406519b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/w1ll1am23/pyeconet/blob/master/CHANGELOG.md#0115
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160435
-base-commit: 416bb684c0c984ccdd9fbde54c4392270cfd3683
+ pkgs/development/python-modules/pyeconet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
+index bf878fd5acbc..b417b4d6b25a 100644
+--- a/pkgs/development/python-modules/pyeconet/default.nix
++++ b/pkgs/development/python-modules/pyeconet/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyeconet";
+-  version = "0.1.14";
++  version = "0.1.15";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-x0mkC2k65VrDhv7UavgDUuRWIQoAJMDtA7jNXNUJuVg=";
++    sha256 = "sha256-zxD2sjKWB/bmxwpVFgkKTngMhr4bVuW+qkSt+pbxqPY=";
+   };
+ 
+   propagatedBuildInputs = [
