@@ -1,45 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxslt: Fix use-after-free in xsltApplyTemplates
-Date: Thu, 17 Feb 2022 13:55:20 +0000
-Message-ID: <160470.patch.54806020fa4f@nixpkgs.nixlore.dev>
-In-Reply-To: <160470@nixpkgs.nixlore.dev>
-References: <160470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chispa: init at 0.8.3
+Date: Thu, 17 Feb 2022 13:55:30 +0000
+Message-ID: <160387.rc809072922@nixpkgs.nixlore.dev>
+In-Reply-To: <160387.rc808630989@nixpkgs.nixlore.dev>
+References: <160387@nixpkgs.nixlore.dev> <160387.rc808630989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160470/commits/54806020fa4f85a73d5580d5c3d1faaca1785286
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160387#discussion_r809072922
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-30560
----
- pkgs/development/libraries/libxslt/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/chispa/default.nix b/pkgs/development/python-modules/chispa/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "sha256-dKiBdJNnPAJQp4OPtUjBPMqZSLNCDhfQ6OwJyHtvTrw=";
+> +  };
+> +
+> +  nativeBuildInputs = [ poetry ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/MrPowers/chispa";
+> +    description = "PySpark test helper methods with beautiful error messages.";
 
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index 3993b3f73e1f..dd49650e222e 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- , pkg-config
- , libxml2, findXMLCatalogs, gettext, python, libgcrypt
- , cryptoSupport ? false
-@@ -14,6 +14,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0zrzz6kjdyavspzik6fbkpvfpbd25r2qg6py5nnjaabrsr3bvccq";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Fixes use-after-free in xsltApplyTemplates
-+      name = "CVE-2021-30560.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxslt/-/commit/50f9c9cd3b7dfe9b3c8c795247752d1fdcadcac8.patch";
-+      hash = "sha256-XJD9SBo8xzztQQ6g13h4IzID7HV7u3xWSQdb2rVCJBQ=";
-+    })
-+  ];
-+
-   outputs = [ "bin" "dev" "out" "man" "doc" ] ++ lib.optional pythonSupport "py";
- 
-   nativeBuildInputs = [
+Thanks for reviewing!
