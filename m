@@ -1,41 +1,59 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Hydras & Co. 0.6 release.
-Date: Thu, 17 Feb 2022 15:20:17 +0000
-Message-ID: <160479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] coqPackages.LibHyps: init at 2.0.4.1
+Date: Thu, 17 Feb 2022 15:20:18 +0000
+Message-ID: <160479.patch.c28bb9afdcac@nixpkgs.nixlore.dev>
+In-Reply-To: <160479@nixpkgs.nixlore.dev>
+References: <160479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160479/commits/c28bb9afdcac1f221be7c05d64d03aa838936fd5
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/coq-community/hydra-battles/releases/tag/v0.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160479
-base-commit: 1c772b4772893cbd77019f3fb63af220bd5bb4ef
+ .../coq-modules/LibHyps/default.nix           | 21 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/LibHyps/default.nix
+
+diff --git a/pkgs/development/coq-modules/LibHyps/default.nix b/pkgs/development/coq-modules/LibHyps/default.nix
+new file mode 100644
+index 000000000000..36272ff207f5
+--- /dev/null
++++ b/pkgs/development/coq-modules/LibHyps/default.nix
+@@ -0,0 +1,21 @@
++{ lib, mkCoqDerivation, coq, version ? null }:
++
++with lib;
++mkCoqDerivation {
++  pname = "LibHyps";
++  owner = "Matafou";
++  inherit version;
++  defaultVersion = if (versions.range "8.11" "8.15") coq.version then "2.0.4.1" else null;
++  release = {
++    "2.0.4.1".sha256 = "09p89701zhrfdmqlpxw3mziw8yylj1w1skb4b0xpbdwd1vsn4k3h";
++  };
++
++  configureScript = "./configure.sh";
++
++  releaseRev = (v: "libhyps-${v}");
++
++  meta = {
++    description = "Hypotheses manipulation library";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 704457453779..6bb5590977f9 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -58,6 +58,7 @@ let
+       iris = callPackage ../development/coq-modules/iris {};
+       itauto = callPackage ../development/coq-modules/itauto { };
+       ITree = callPackage ../development/coq-modules/ITree { };
++      LibHyps = callPackage ../development/coq-modules/LibHyps {};
+       ltac2 = callPackage ../development/coq-modules/ltac2 {};
+       math-classes = callPackage ../development/coq-modules/math-classes { };
+       mathcomp = callPackage ../development/coq-modules/mathcomp {};
