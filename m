@@ -1,120 +1,42 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fcitx5: `fcitx5-with-addons` should wrap other commands
-Date: Thu, 17 Feb 2022 08:23:52 +0000
-Message-ID: <160437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gigalixir: disable failing test
+Date: Thu, 17 Feb 2022 08:24:42 +0000
+Message-ID: <160438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160437
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160438
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
----
+###### Motivation for this change
+Test requires network access
 
-I realized that my understanding of the "bug" initially described on this issue was wrong.
+Found while running `nix-review` of #160422.
 
-The issue I have is that `fcitx5-with-addons` only wraps around `fcitx5`, so other commands would be oblivious to addons on the system. See https://github.com/NixOS/nixpkgs/issues/160437#issuecomment-1042755001
+###### Things done
 
-An example of when this can be problematic:
-1. Configure Fcitx to use an IME provided by an addon, like Mozc
-2. Start Fcitx with `fcitx5-remote` or `fcitx5-configtool`
-3. Mozc won't be recognized as a valid input method, and will be deleted from your config
-
-Also, you just won't be able to use Mozc in this scenario until you kill the Fcitx process and start it again "properly".
-
-Old stuff:
----
-
-### Describe the bug
-`fcitx5`'s Addon Config Dir seems to default to `/nix/store/<fcitx5>/share/fcitx/addon` instead of `/nix/store/<fcitx5-with-addons>/share/fcitx5/addon/`.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-Install `fcitx5` by setting `i18n.inputMethod.enabled = "fcitx5"`
-
-This can be confirmed by the outputs of `fcitx5-diagnose`:
-```
-$ fcitx-diagnose
-<omitted>
-# Configuration:
-## Fcitx Addons:
-1.  Addon Config Dir:
-
-    Found fcitx5 addon config directory: `/nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon`.
-<omitted>
-```
-### Expected behavior
-It should instead default to `/nix/store/<fcitx5-with-addons>/share/fcitx5/addon/`, as it would break optional plugins like `fcitx5-mozc`.
-
-### Additional context
-Content of `fcitx5`:
-```sh-session
-$ ls -lA /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon
-total 72
--r--r--r-- 2 root root 586 Jan  1  1970 classicui.conf
--r--r--r-- 2 root root 399 Jan  1  1970 clipboard.conf
--r--r--r-- 2 root root 271 Jan  1  1970 dbus.conf
--r--r--r-- 2 root root 356 Jan  1  1970 dbusfrontend.conf
--r--r--r-- 2 root root 320 Jan  1  1970 fcitx4frontend.conf
--r--r--r-- 2 root root 350 Jan  1  1970 ibusfrontend.conf
--r--r--r-- 2 root root 666 Jan  1  1970 imselector.conf
--r--r--r-- 2 root root 358 Jan  1  1970 keyboard.conf
--r--r--r-- 2 root root 480 Jan  1  1970 kimpanel.conf
--r--r--r-- 2 root root 779 Jan  1  1970 notificationitem.conf
--r--r--r-- 2 root root 646 Jan  1  1970 notifications.conf
--r--r--r-- 2 root root 369 Jan  1  1970 quickphrase.conf
--r--r--r-- 2 root root 278 Jan  1  1970 spell.conf
--r--r--r-- 2 root root 817 Jan  1  1970 unicode.conf
--r--r--r-- 2 root root 275 Jan  1  1970 wayland.conf
--r--r--r-- 2 root root 464 Jan  1  1970 waylandim.conf
--r--r--r-- 2 root root 210 Jan  1  1970 xcb.conf
--r--r--r-- 2 root root 595 Jan  1  1970 xim.conf
-```
-Contents of `fcitx5-with-addons` with `fcitx5-mozc` installed:
-```sh-session
-$ ls -lA /nix/store/24p7w05im9zfa29c4vl4rsmm38xb3pxs-fcitx5-with-addons-5.0.14/share/fcitx5/addon/
-total 0
-lrwxrwxrwx 2 root root 91 Jan  1  1970 classicui.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/classicui.conf
-lrwxrwxrwx 2 root root 91 Jan  1  1970 clipboard.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/clipboard.conf
-lrwxrwxrwx 2 root root 86 Jan  1  1970 dbus.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/dbus.conf
-lrwxrwxrwx 2 root root 94 Jan  1  1970 dbusfrontend.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/dbusfrontend.conf
-lrwxrwxrwx 2 root root 96 Jan  1  1970 fcitx4frontend.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/fcitx4frontend.conf
-lrwxrwxrwx 2 root root 94 Jan  1  1970 ibusfrontend.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/ibusfrontend.conf
-lrwxrwxrwx 2 root root 91 Jan  1  1970 imeapi.conf -> /nix/store/hzkw9j6h3zdgbnq0nxc1xwc85q7b8nkm-fcitx5-lua-5.0.6/share/fcitx5/addon/imeapi.conf
-lrwxrwxrwx 2 root root 92 Jan  1  1970 imselector.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/imselector.conf
-lrwxrwxrwx 2 root root 90 Jan  1  1970 keyboard.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/keyboard.conf
-lrwxrwxrwx 2 root root 90 Jan  1  1970 kimpanel.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/kimpanel.conf
-lrwxrwxrwx 2 root root 99 Jan  1  1970 luaaddonloader.conf -> /nix/store/hzkw9j6h3zdgbnq0nxc1xwc85q7b8nkm-fcitx5-lua-5.0.6/share/fcitx5/addon/luaaddonloader.conf
-lrwxrwxrwx 2 root root 98 Jan  1  1970 mozc.conf -> /nix/store/vwiaxsza9s8xmw1r1vdyjcmdmwyll07q-fcitx5-mozc-2.26.4220.102/share/fcitx5/addon/mozc.conf
-lrwxrwxrwx 2 root root 98 Jan  1  1970 notificationitem.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/notificationitem.conf
-lrwxrwxrwx 2 root root 95 Jan  1  1970 notifications.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/notifications.conf
-lrwxrwxrwx 2 root root 93 Jan  1  1970 quickphrase.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/quickphrase.conf
-lrwxrwxrwx 2 root root 87 Jan  1  1970 spell.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/spell.conf
-lrwxrwxrwx 2 root root 89 Jan  1  1970 unicode.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/unicode.conf
-lrwxrwxrwx 2 root root 89 Jan  1  1970 wayland.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/wayland.conf
-lrwxrwxrwx 2 root root 91 Jan  1  1970 waylandim.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/waylandim.conf
-lrwxrwxrwx 2 root root 85 Jan  1  1970 xcb.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/xcb.conf
-lrwxrwxrwx 2 root root 85 Jan  1  1970 xim.conf -> /nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/share/fcitx5/addon/xim.conf
-```
-### Notify maintainers
-
-@poscat0x04, I guess?
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.7, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0`
- - channels(root): `"nixos"`
- - channels(plumeus): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160437
+GitHub: https://github.com/NixOS/nixpkgs/pull/160438
+base-commit: bca2c203392383c6fdfcb9f5f9256b98b5ec8280
