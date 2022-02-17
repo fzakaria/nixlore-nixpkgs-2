@@ -1,25 +1,22 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5: `fcitx5-with-addons` should wrap other commands
-Date: Thu, 17 Feb 2022 08:33:39 +0000
-Message-ID: <160437.c1042695224@nixpkgs.nixlore.dev>
-In-Reply-To: <160437@nixpkgs.nixlore.dev>
-References: <160437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dict2xml: 1.7.0 -> 1.7.1
+Date: Thu, 17 Feb 2022 08:33:52 +0000
+Message-ID: <160413.c1042695404@nixpkgs.nixlore.dev>
+In-Reply-To: <160413@nixpkgs.nixlore.dev>
+References: <160413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160437#issuecomment-1042695224
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160413#issuecomment-1042695404
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a wrapper under fcitx5-with-addons which set environment variable `FCITX_ADDON_DIRS` to the external addons dir.
+Result of `nixpkgs-review pr 160413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-And the fcitx5-diagnose is a simple bash script which is not set such variable and doesn't check that environment variable so this dir is not printed by it.
+  4 packages built:
 
-If you want to ensure whether an addon is loaded, please check the output of fcitx5 (stdout, systemd log or others)
-
-P.S. Addons such as rime and chinese-extra-addons can work in the master branch which is tested in prs. Mozc should be the same.
-
-I suggest you rebuild your nixos again and then, restart fcitx5 daemon (`systemctl restart --user fcitx5-daemon`. `systemctl reload` may also be needed.) if you use the default service or do things like this.
-
-If you use `fcitx5 -r` to open a new fcitx5 service, you should make sure that fcitx5 is not the old one by `realpath $(which fcitx5)`
+- python310Packages.dict2xml
+- python310Packages.xml2rfc
+- python39Packages.dict2xml
+- xml2rfc (python39Packages.xml2rfc)
