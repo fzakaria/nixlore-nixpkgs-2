@@ -1,15 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove mjlbach
-Date: Thu, 17 Feb 2022 11:45:49 +0000
-Message-ID: <160439.c1042865086@nixpkgs.nixlore.dev>
-In-Reply-To: <160439@nixpkgs.nixlore.dev>
-References: <160439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.asyncrun-vim: init at 2022-02-03
+Date: Thu, 17 Feb 2022 11:46:53 +0000
+Message-ID: <160443.merged.1645098413@nixpkgs.nixlore.dev>
+In-Reply-To: <160443@nixpkgs.nixlore.dev>
+References: <160443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160439#issuecomment-1042865086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160443
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I dont mind removing him from the different packages but it's too sad to see @mjlbach getting erased from maintainers/maintainer-list.nix,  is there no hope to see you again ?
+Merged into master as 0e6dd09d2420ff6d6c084e2e1a14c3404d871421.
