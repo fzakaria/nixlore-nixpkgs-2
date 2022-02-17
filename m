@@ -1,21 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xml2rfc: 3.12.1 -> 3.12.2
-Date: Thu, 17 Feb 2022 07:34:10 +0000
-Message-ID: <160429.r885537069@nixpkgs.nixlore.dev>
-In-Reply-To: <160429@nixpkgs.nixlore.dev>
-References: <160429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 0.1.0 -> 0.2.0
+Date: Thu, 17 Feb 2022 07:44:45 +0000
+Message-ID: <160432.r885546377@nixpkgs.nixlore.dev>
+In-Reply-To: <160432@nixpkgs.nixlore.dev>
+References: <160432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160429#pullrequestreview-885537069
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160432#pullrequestreview-885546377
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- announcement: https://mailarchive.ietf.org/arch/msg/xml2rfc/lKF-lG2CcslxrGHXCociBWqQazw/
-- changelog: https://github.com/ietf-tools/xml2rfc/blob/main/CHANGELOG.md
-- tried converting a simple document
+```
+2 packages built:
+alejandra vscode-extensions.kamadorueda.alejandra
+```
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
