@@ -1,30 +1,23 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
-Date: Thu, 17 Feb 2022 18:37:48 +0000
-Message-ID: <157056.rc809355297@nixpkgs.nixlore.dev>
-In-Reply-To: <157056.rc809325176@nixpkgs.nixlore.dev>
-References: <157056@nixpkgs.nixlore.dev> <157056.rc809325176@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 18:48:00 +0000
+Message-ID: <157056.c1043296408@nixpkgs.nixlore.dev>
+In-Reply-To: <157056@nixpkgs.nixlore.dev>
+References: <157056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#discussion_r809355297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#issuecomment-1043296408
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -107,7 +107,7 @@ rec {
->    # Same as `makeExtensible` but the name of the extending attribute is
->    # customized.
->    makeExtensibleWithCustomName = extenderName: rattrs:
-> -    fix' rattrs // {
-> +    fix' (self: rattrs self // {
->        ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
-> -   };
-> +    });
+> > The type `lazyAttrsOf unspecified` for `nixpkgs.lib` is the most precise I could make it. With `attrsOf` we get warnings from trying to evaluate deprecated attributes, and with `anything` instead of `unspecified` there's a weird infinite recursion.
+> 
+> I believe with #160489, `types.raw` would be an appropriate type, or `types.lazyAttrsOf types.raw` if you want to make sure it's at least an attribute set
 
-I'd prefer not to change this definition, but add a new definition instead. That way usages can switch one by one. It seems likely to break existing code.
+It should be `unique`, to avoid combining methods of composition that do not interact well.
 
-Also, a cleaner solution would be to pass the "extend" function to `rattrs` so it can choose where to put it. That way, we don't need an `extenderName` arg, and no dynamic attrset. I think you'll want to use a `let` instead of `fix'`, but that's clearer and faster anyway.
-
-Another point in this space is [lib.encapsulate](https://github.com/NixOS/nixpkgs/pull/158781); also a new function. Although maybe `lib` does not need an internal / `public` distinction. Probably?
+    unique
+      { message = "`lib` is not suitable for plain attrset merging, as it does not interact well with the `extend` function. Any fixes to `lib` should be applied by invoking `extend` on the original `lib` value."; }
+      (lazyAttrsOf raw)
