@@ -1,72 +1,46 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `Failed to open` systemd service file warning in `switch-to-configuration`
-Date: Thu, 17 Feb 2022 09:39:26 +0000
-Message-ID: <160445@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5: `fcitx5-with-addons` should wrap other commands
+Date: Thu, 17 Feb 2022 09:42:51 +0000
+Message-ID: <160437.c1042755001@nixpkgs.nixlore.dev>
+In-Reply-To: <160437@nixpkgs.nixlore.dev>
+References: <160437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160445
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160437#issuecomment-1042755001
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+>How do you start your fcitx5?
 
-Switching NIxOS configurations when using `networking.wireguard.interfaces` produces the following warning:
-```
-Failed to open /etc/systemd/system/wireguard-wg0-peer-Ks9y…BIx3d.service: No such file or directory at /run/current-system/specialisation/spec/bin/switch-to-configuration line 137.
-Failed to open /nix/store/6m1ckayw2n6i7aqbzqd9qr7cm6iwp66h-nixos-system-machine-22.05.git.86a0c32d907/etc/systemd/system/wireguard-wg0-peer-Ks9y…SBIx3d.service: No such file or directory at /run/current-system/specialisation/spec/bin/switch-to-configuration line 137.
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. Checkout `nixpkgs` b2de46276d01a88d068aa9b04bba387d2e7c991d (current master)
-2. Create `switch-to-configuration-test.nix` file in the `nixpkgs` directory with the following content:
-```nix
-import ./nixos/tests/make-test-python.nix {
-  name = "switch-to-configuration";
-  machine = let keys = import ./nixos/tests/wireguard/snakeoil-keys.nix; in
-    {
-      networking.wireguard.interfaces.wg0 = {
-        inherit (keys.peer0) privateKey;
-
-        peers = [{ allowedIPs = [ "0.0.0.0/0" ]; inherit (keys.peer1) publicKey; }];
-      };
-
-      specialisation.spec.configuration = { };
-    };
-
-  testScript = ''
-    machine.wait_for_unit("multi-user.target")
-    out = machine.succeed("/run/current-system/specialisation/spec/bin/switch-to-configuration test 2>&1 | tee -a /dev/stderr")
-    assert 'Failed to open' not in out
-  '';
-}
-```
-3. Run `nix build -f ./switch-to-configuration-test.nix`
-4. The test fails and produces the `Failed to open` warning
-
-### Expected behavior
-
-`switch-to-configuration` should not produce warnings.
-
-### Additional context
-
-It looks like `switch-to-configuration` currently can't handle service file names containing a `\`.
-
-```
-wireguard-wg0-peer-Ks9yRJIi-0vYgRmn14mIOQRwkcUGBujYINbMpik2SBIx3d.service  # file switch-to-configuration is accessing
-wireguard-wg0-peer-Ks9yRJIi-0vYgRmn14mIOQRwkcUGBujYINbMpik2SBI\x3d.service # actual service file
-```
-
-I tracked the first failing commit down to #157329.
-
-The warning seems to not create any problems for me at the moment and all services are running.
-
-### Notify maintainers
-
-@dasJ
+I've been using `fcitx5-remote` because... well, I didn't know what to do. Should've used `fcitx5` in hindsight
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160445
+
+I rebooted my system to make sure that's not the issue, and I think I finally have a better understanding of what's going on.
+
+```sh-session
+$ realpath $(which fcitx5)
+/nix/store/24p7w05im9zfa29c4vl4rsmm38xb3pxs-fcitx5-with-addons-5.0.14/bin/fcitx5
+
+$ realpath $(which fcitx5-remote)
+/nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/bin/fcitx5-remote
+
+$ realpath $(which fcitx5-configtool)
+/nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/bin/fcitx5-configtool
+
+$ realpath $(which fcitx5-diagnose)
+/nix/store/gzvzx5cz4s15g4dkg8vyn960v8smmkc4-fcitx5-5.0.14/bin/fcitx5-diagnose
+
+$ realpath $(which fcitx5-config-qt)
+/nix/store/7ar2w3i2w6bba5ndq5hndd2d7q89vsjb-fcitx5-configtool-5.0.11/bin/fcitx5-config-qt
+```
+
+It seems like the one with addons isn't called when I start Fcitx using anything but `fcitx5` ~~(and `fcitx5-config-qt`?)~~. So, using `fcitx5-configtool` before Fcitx has started, and clicking on this prompt would cause the issue I described above:
+
+![image](https://user-images.githubusercontent.com/74805176/154448383-7bb97597-3bb2-4669-8c07-b9f8d01e77d8.png)
+
+---
+
+I think it's somewhat plausible that a person might attempt to run `fcitx5-configtool` when `fcitx5` isn't running, click that button without knowing the consequences, and get burned.
