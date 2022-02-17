@@ -1,41 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.georss-ign-sismologia-client: 0.4 -> 0.5
-Date: Thu, 17 Feb 2022 11:01:34 +0000
-Message-ID: <160450.patch.94f5b5d6f87d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.georss-qld-bushfire-alert-client: add format
+Date: Thu, 17 Feb 2022 11:01:35 +0000
+Message-ID: <160450.patch.f671740894b5@nixpkgs.nixlore.dev>
 In-Reply-To: <160450@nixpkgs.nixlore.dev>
 References: <160450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160450/commits/94f5b5d6f87d1f9192abfba7ae19fec9ad6a9dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160450/commits/f671740894b55b5d118f1ea86e5f194c9b682580
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../georss-ign-sismologia-client/default.nix           | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../georss-qld-bushfire-alert-client/default.nix          | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix b/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
-index e87c766c0caf..ae923138d295 100644
---- a/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
-+++ b/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
-@@ -8,14 +8,16 @@
- 
+diff --git a/pkgs/development/python-modules/georss-qld-bushfire-alert-client/default.nix b/pkgs/development/python-modules/georss-qld-bushfire-alert-client/default.nix
+index 954e4a6237fb..e7ecd23b3c6e 100644
+--- a/pkgs/development/python-modules/georss-qld-bushfire-alert-client/default.nix
++++ b/pkgs/development/python-modules/georss-qld-bushfire-alert-client/default.nix
+@@ -9,13 +9,15 @@
  buildPythonPackage rec {
-   pname = "georss-ign-sismologia-client";
--  version = "0.4";
-+  version = "0.5";
+   pname = "georss-qld-bushfire-alert-client";
+   version = "0.5";
 +  format = "setuptools";
 +
    disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-georss-ign-sismologia-client";
+     repo = "python-georss-qld-bushfire-alert-client";
      rev = "v${version}";
--    sha256 = "sha256-g7lZC5ZiJV8dNZJceLROqyBRZSuqaivGFhaQrKe4B7g=";
-+    hash = "sha256-i3VdxntFwieCmB4ihHRSCV5YKDyYytl3XnU/G1LwLhg=";
+-    sha256 = "sha256-G7rIoG48MTWngtXCT5xzcjntzsYxtVWVhXflLsWY/dk=";
++    hash = "sha256-G7rIoG48MTWngtXCT5xzcjntzsYxtVWVhXflLsWY/dk=";
    };
  
    propagatedBuildInputs = [
@@ -43,10 +41,10 @@ index e87c766c0caf..ae923138d295 100644
      pytestCheckHook
    ];
  
--  pythonImportsCheck = [ "georss_ign_sismologia_client" ];
+-  pythonImportsCheck = [ "georss_qld_bushfire_alert_client" ];
 +  pythonImportsCheck = [
-+    "georss_ign_sismologia_client"
++    "georss_qld_bushfire_alert_client"
 +  ];
  
    meta = with lib; {
-     description = "Python library for accessing the IGN Sismologia GeoRSS feed";
+     description = "Python library for accessing Queensland Bushfire Alert feed";
