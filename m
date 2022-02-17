@@ -1,17 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-(devedition|beta)-bin: 96.0b3 -> 98.0b5
-Date: Thu, 17 Feb 2022 21:24:21 +0000
-Message-ID: <160420.c1043463319@nixpkgs.nixlore.dev>
-In-Reply-To: <160420@nixpkgs.nixlore.dev>
-References: <160420@nixpkgs.nixlore.dev>
+Subject: Re: perl5.34.0-Net-SSLeay-1.88: perl is loading libcrypto in an unsafe way
+Date: Thu, 17 Feb 2022 21:28:50 +0000
+Message-ID: <160258.c1043466596@nixpkgs.nixlore.dev>
+In-Reply-To: <160258@nixpkgs.nixlore.dev>
+References: <160258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160420#issuecomment-1043463319
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160258#issuecomment-1043466596
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can backport if you want, tag me and I'll merge it for you.
-
-Also, welcome!
+I tested a cherry-picked version of @bobrik’s patch in #160228 yesterday and found that it worked for me so, since it’s merged now, you should hopefully be good to go!
