@@ -1,64 +1,64 @@
-From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ombi: 4.3.3 -> 4.10.2
-Date: Thu, 17 Feb 2022 22:50:29 +0000
-Message-ID: <160515.patch.04a2e17e32fd@nixpkgs.nixlore.dev>
-In-Reply-To: <160515@nixpkgs.nixlore.dev>
-References: <160515@nixpkgs.nixlore.dev>
+Subject: mariadb fails to start with kernel 5.16.8 and btrfs
+Date: Thu, 17 Feb 2022 22:53:59 +0000
+Message-ID: <160516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160515/commits/04a2e17e32fd8e4cdae1e273008ae3cba7b4728e
-X-GitHub-Login: andreisergiu98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160516
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ombi/default.nix | 8 ++++----
- pkgs/servers/ombi/update.sh   | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+### Describe the bug
+On NixOS 21.11 Mariadb is broken with underlying btrfs and kernel 5.16.8 (`boot.kernelPackages = pkgs.linuxPackages_latest;`).
 
-diff --git a/pkgs/servers/ombi/default.nix b/pkgs/servers/ombi/default.nix
-index 1e63b44450e7..a99349d8c0db 100644
---- a/pkgs/servers/ombi/default.nix
-+++ b/pkgs/servers/ombi/default.nix
-@@ -10,14 +10,14 @@ let
-     "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   hash = {
--    x64-linux_hash = "sha256-BLtoT6UHsur+jFp4KBlE10/Z/V6RDy0k16H10IC98WQ=";
--    arm64-linux_hash = "sha256-s8EV/VqiUXWRTNxacx4sy6r+TIAqkqhESAYYa9s0uAQ=";
--    x64-osx_hash = "sha256-woXFYmX+499NTtWmmGBpZ12PxTUazJ8klA6IPQIDjLE=";
-+    x64-linux_hash = "sha256-O/dfLZst7RFnqDZj8UX6ejL2EBjGnCBY3e8JB3peRgY=";
-+    arm64-linux_hash = "sha256-DkCOK1A7L1gMqY/XPIJFFz7qvUvxA6aJa24Hrh3dT/U=";
-+    x64-osx_hash = "sha256-4N0/FTVhxUooauhh+7u527aViSBILiCb+a4cI17QTAg=";
-   }."${arch}-${os}_hash";
- 
- in stdenv.mkDerivation rec {
-   pname = "ombi";
--  version = "4.3.3";
-+  version = "4.10.2";
- 
-   sourceRoot = ".";
- 
-diff --git a/pkgs/servers/ombi/update.sh b/pkgs/servers/ombi/update.sh
-index a549a9f1731d..9b49180b6f11 100755
---- a/pkgs/servers/ombi/update.sh
-+++ b/pkgs/servers/ombi/update.sh
-@@ -15,7 +15,7 @@ updateHash()
- 
-     url="https://github.com/Ombi-app/Ombi/releases/download/v$version/$os-$arch.tar.gz"
-     hash=$(nix-prefetch-url --type sha256 $url)
--    sriHash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $hash)"
-+    sriHash="$(nix hash to-sri --type sha256 $hash)"
- 
-     sed -i "s|$hashKey = \"[a-zA-Z0-9\/+-=]*\";|$hashKey = \"$sriHash\";|g" "$dirname/default.nix"
- }
-@@ -25,7 +25,7 @@ updateVersion()
-     sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/default.nix"
- }
- 
--currentVersion=$(cd $dirname && nix eval --raw '(with import ../../.. {}; ombi.version)')
-+currentVersion=$(cd $dirname && nix eval --raw -f ../../.. ombi.version)
- 
- latestTag=$(curl https://api.github.com/repos/Ombi-App/Ombi/releases/latest | jq -r ".tag_name")
- latestVersion="$(expr $latestTag : 'v\(.*\)')"
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install new NixOS 21.11 on btrfs and with empty /var/lib/mysql
+2. ```
+   boot.kernelPackages = pkgs.linuxPackages_latest;
+   services.mysql = {
+     enable = true;
+     package = pkgs.mariadb;
+   };
+   ```
+3. `nixos-rebuild switch`
+4. Start of mysql hangs and never comes up.
+
+### Expected behavior
+Mariadb starts normal.
+
+### Screenshots
+https://gist.github.com/hax404/0b4b285b16f7dcfc99db9eb18e8c7689
+
+### Known Workarounds
+ - Don't use linuxPackages_latest, instead use kernel 5.10
+ - `services.mysql.settings.mysqld.innodb_use_native_aio = "OFF";`
+
+### Additional context
+Using git bisect, I found the commit https://github.com/NixOS/nixpkgs/commit/937cf30e7e7fff70b1ec6d1e8948d21aa8b24854 from PR https://github.com/NixOS/nixpkgs/pull/145117
+
+Problems with newer kernels than 5.10 are known https://mariadb.com/kb/en/mariadb-1065-release-notes/#innodb
+
+Also tested Mariadb 10.6.7 from PR https://github.com/NixOS/nixpkgs/pull/160384
+
+### Notify maintainers
+
+@thoughtpolice @ajs124
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.8, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.336020.2128d0aa28e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160516
