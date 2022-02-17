@@ -1,40 +1,66 @@
-From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
+From: "Calvin Kim" <calvin@kcalvinalvin.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.compdb: init at 0.2.0
-Date: Thu, 17 Feb 2022 18:27:54 +0000
-Message-ID: <160492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.compdb: init at 0.2.0
+Date: Thu, 17 Feb 2022 18:27:55 +0000
+Message-ID: <160492.patch.771332fa6104@nixpkgs.nixlore.dev>
+In-Reply-To: <160492@nixpkgs.nixlore.dev>
+References: <160492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160492/commits/771332fa61041c32baa4591fb8b967b2fbafbac1
 X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Init compdb, a compilation database helper at 0.2.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160492
-base-commit: e29f5841abe2f9c16bccc764dbb443a91a148a57
+ .../python-modules/compdb/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/compdb/default.nix
+
+diff --git a/pkgs/development/python-modules/compdb/default.nix b/pkgs/development/python-modules/compdb/default.nix
+new file mode 100644
+index 000000000000..260974976b9d
+--- /dev/null
++++ b/pkgs/development/python-modules/compdb/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "compdb";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "Sarcasm";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0ssq26hp7590zpygxmbyx5z0mqbcajbk94rwlipymj9qsam9s8wy";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "compdb" ];
++
++  meta = with lib; {
++    description = "The compilation database Swiss army knife";
++    license = licenses.mit;
++    homepage = "https://github.com/Sarcasm/compdb";
++    maintainers = with maintainers; [ kcalvinalvin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f77b3f265a5f..c17f30419265 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1597,6 +1597,8 @@ in {
+ 
+   CommonMark = callPackage ../development/python-modules/commonmark { };
+ 
++  compdb = callPackage ../development/python-modules/compdb { };
++
+   compiledb = callPackage ../development/python-modules/compiledb { };
+ 
+   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
