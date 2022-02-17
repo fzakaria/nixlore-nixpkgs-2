@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Thu, 17 Feb 2022 13:21:16 +0000
-Message-ID: <159546.rc809041199@nixpkgs.nixlore.dev>
-In-Reply-To: <159546.patch.e67dd381d336@nixpkgs.nixlore.dev>
-References: <159546@nixpkgs.nixlore.dev> <159546.patch.e67dd381d336@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 13:24:07 +0000
+Message-ID: <159546.rc809043998@nixpkgs.nixlore.dev>
+In-Reply-To: <159546.rc809041199@nixpkgs.nixlore.dev>
+References: <159546@nixpkgs.nixlore.dev> <159546.rc809041199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r809041199
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r809043998
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        defaultText = literalExpression "config.services.pipewire.enable";
 > +        default = false;
 
-Should this generate a deprecation warning if enabled?
+I'm honestly not sure. Maybe once Wireplumber gets some more testing?
