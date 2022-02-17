@@ -1,53 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydantic: cythonize
-Date: Thu, 17 Feb 2022 11:38:40 +0000
-Message-ID: <160456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydantic: cythonize
+Date: Thu, 17 Feb 2022 11:38:41 +0000
+Message-ID: <160456.patch.ac247ed8315b@nixpkgs.nixlore.dev>
+In-Reply-To: <160456@nixpkgs.nixlore.dev>
+References: <160456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160456/commits/ac247ed8315bead7d1c5d32a8058790149e6ad50
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Compiling pydantic with cython is supposed to give a 30-50% performance
 benefit.
-```
+
 >>> import pydantic
 >>> pydantic.compiled
 True
-```
+
 https://pydantic-docs.helpmanual.io/install/#compiled-with-cython
-
-Increases the resulting closure size from 1012K to 8.9M and the build time from <10s to a couple of minutes.
-
-Parallel build is supposed to be exposed via `CYTHON_NTHREADS`, but that's not working at all.
-
-cc @Net-Mist
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160456
-base-commit: d98007c59a36cec1d7e186367b59241be07882a3
+ pkgs/development/python-modules/pydantic/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 1072a4e24422..8ac9eeca2a83 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -1,5 +1,7 @@
+ { lib
+ , buildPythonPackage
++, cython
++, devtools
+ , email_validator
+ , fetchFromGitHub
+ , pytest-mock
+@@ -7,7 +9,6 @@
+ , python-dotenv
+ , pythonOlder
+ , typing-extensions
+-, ujson
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,11 +23,15 @@ buildPythonPackage rec {
+     sha256 = "sha256-C4WP8tiMRFmkDkQRrvP3yOSM2zN8pHJmX9cdANIckpM=";
+   };
+ 
++  nativeBuildInputs = [
++    cython
++  ];
++
+   propagatedBuildInputs = [
++    devtools
+     email_validator
+     python-dotenv
+     typing-extensions
+-    ujson
+   ];
+ 
+   checkInputs = [
