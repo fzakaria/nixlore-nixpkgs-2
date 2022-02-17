@@ -1,42 +1,36 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3-balance-workspace: 1.8.5 -> 1.8.6
-Date: Thu, 17 Feb 2022 19:55:10 +0000
-Message-ID: <160497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3-balance-workspace: 1.8.5 -> 1.8.6
+Date: Thu, 17 Feb 2022 19:55:11 +0000
+Message-ID: <160497.patch.7c33beec6eec@nixpkgs.nixlore.dev>
+In-Reply-To: <160497@nixpkgs.nixlore.dev>
+References: <160497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160497/commits/7c33beec6eec92ce73de6e9de73e023d6ba40d38
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates the `i3-balance-workspace` package to the latest available
-version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160497
-base-commit: dcbacb0f628f7974cf07ef4ebb4c283ecf3b7055
+ pkgs/applications/window-managers/i3/balance-workspace.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/i3/balance-workspace.nix b/pkgs/applications/window-managers/i3/balance-workspace.nix
+index 4647f0a07217..f3c2e13fbdcb 100644
+--- a/pkgs/applications/window-managers/i3/balance-workspace.nix
++++ b/pkgs/applications/window-managers/i3/balance-workspace.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "i3-balance-workspace";
+-  version = "1.8.5";
++  version = "1.8.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7b5d72b756f79878a058484825bb343b100433e00a01f80c9c6d1ccc9f4af57a";
++    sha256 = "sha256-zJdn/Q6r60FQgfehtQfeDkmN0Rz3ZaqgNhiWvjyQFy0=";
+   };
+ 
+   propagatedBuildInputs = [ i3ipc ];
