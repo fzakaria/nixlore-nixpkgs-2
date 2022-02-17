@@ -1,82 +1,39 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/tests: Add tests for emptyValue
-Date: Thu, 17 Feb 2022 17:03:00 +0000
-Message-ID: <160487.patch.b333395be543@nixpkgs.nixlore.dev>
-In-Reply-To: <160487@nixpkgs.nixlore.dev>
-References: <160487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cardinal: init at 22.02
+Date: Thu, 17 Feb 2022 17:06:17 +0000
+Message-ID: <160488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160487/commits/b333395be54397a62e6befe2bc91664f53306b41
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160488
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/modules.sh              |  9 ++++++++
- lib/tests/modules/emptyValues.nix | 36 +++++++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 lib/tests/modules/emptyValues.nix
+###### Motivation for this change
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 590937da5b8f..88d152d39352 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -284,6 +284,15 @@ checkConfigOutput '^"a b"$' config.resultFoo ./declare-variants.nix ./define-var
- checkConfigOutput '^"a y z"$' config.resultFooBar ./declare-variants.nix ./define-variant.nix
- checkConfigOutput '^"a b c"$' config.resultFooFoo ./declare-variants.nix ./define-variant.nix
- 
-+## emptyValue's
-+checkConfigOutput "[ ]" config.list.a ./emptyValues.nix
-+checkConfigOutput "{ }" config.attrs.a ./emptyValues.nix
-+checkConfigOutput "null" config.null.a ./emptyValues.nix
-+checkConfigOutput "{ }" config.submodule.a ./emptyValues.nix
-+# These types don't have empty values
-+checkConfigError 'The option .int.a. is used but not defined' config.int.a ./emptyValues.nix
-+checkConfigError 'The option .nonEmptyList.a. is used but not defined' config.nonEmptyList.a ./emptyValues.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/emptyValues.nix b/lib/tests/modules/emptyValues.nix
-new file mode 100644
-index 000000000000..77825de3281a
---- /dev/null
-+++ b/lib/tests/modules/emptyValues.nix
-@@ -0,0 +1,36 @@
-+{ lib, ... }:
-+let
-+  inherit (lib) types;
-+in {
-+
-+  options = {
-+    int = lib.mkOption {
-+      type = types.lazyAttrsOf types.int;
-+    };
-+    list = lib.mkOption {
-+      type = types.lazyAttrsOf (types.listOf types.int);
-+    };
-+    nonEmptyList = lib.mkOption {
-+      type = types.lazyAttrsOf (types.nonEmptyListOf types.int);
-+    };
-+    attrs = lib.mkOption {
-+      type = types.lazyAttrsOf (types.attrsOf types.int);
-+    };
-+    null = lib.mkOption {
-+      type = types.lazyAttrsOf (types.nullOr types.int);
-+    };
-+    submodule = lib.mkOption {
-+      type = types.lazyAttrsOf (types.submodule {});
-+    };
-+  };
-+
-+  config = {
-+    int.a = lib.mkIf false null;
-+    list.a = lib.mkIf false null;
-+    nonEmptyList.a = lib.mkIf false null;
-+    attrs.a = lib.mkIf false null;
-+    null.a = lib.mkIf false null;
-+    submodule.a = lib.mkIf false null;
-+  };
-+
-+}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160488
+base-commit: a67c25d5f665674aeb462c36d80fed0f0557e3a7
