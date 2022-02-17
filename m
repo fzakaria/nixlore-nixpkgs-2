@@ -1,40 +1,73 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipfs-cluster: 0.14.4 -> 0.14.5
-Date: Thu, 17 Feb 2022 12:07:25 +0000
-Message-ID: <160460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipfs-cluster: 0.14.4 -> 0.14.5
+Date: Thu, 17 Feb 2022 12:07:26 +0000
+Message-ID: <160460.patch.a4022a6f9f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <160460@nixpkgs.nixlore.dev>
+References: <160460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160460/commits/a4022a6f9f4bfc56392666a60ab11bfdbcff5625
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/ipfs/ipfs-cluster/releases/tag/v0.14.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The patch removes a flaky test, see https://github.com/ipfs/ipfs-cluster/issues/1586.
+Also build ipfs-cluster with Go 1.17 as it builds fine and upstream is even using that version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160460
-base-commit: 02cfe6827a2a19341fe7e2ffdf13c8994141105a
+ .../networking/ipfs-cluster/default.nix         | 17 +++++++++++++----
+ pkgs/top-level/all-packages.nix                 |  4 +---
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+index d66efa86a7f9..de4bb988d768 100644
+--- a/pkgs/applications/networking/ipfs-cluster/default.nix
++++ b/pkgs/applications/networking/ipfs-cluster/default.nix
+@@ -1,18 +1,27 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
+ 
+ buildGoModule rec {
+   pname = "ipfs-cluster";
+-  version = "0.14.4";
++  version = "0.14.5";
+ 
+-  vendorSha256 = "sha256-4j6aPs17YNXyPIRr5NshAPYIfNM08GlYV13jnGtJzQc=";
++  vendorSha256 = "sha256-ykUjq7Svp3+kUNnFkwsBlC+C4nws6Yvu3bk2Wb4c8vY=";
+ 
+   src = fetchFromGitHub {
+     owner = "ipfs";
+     repo = "ipfs-cluster";
+     rev = "v${version}";
+-    sha256 = "sha256-82t3sHMKZiV6sYnW72N94qfRZ/aMkavj+hiAyg5viHQ=";
++    sha256 = "sha256-Xb7QbBmCJKgokxvdbtWxtnNIS/iUsYFLlRzgfoABAq8=";
+   };
+ 
++  # Remove patch when updating to >0.14.5
++  patches = [
++    (fetchpatch {
++      name = "remove-distribution-test.patch";
++      url = "https://github.com/ipfs/ipfs-cluster/pull/1589/commits/49825d1df76f848806f1d76abce5e279221cc8c5.patch";
++      sha256 = "sha256-mM2rc4ai/qhbvxnoRw5jO7BTRlD2/Tp037EuqqS49DE=";
++    })
++  ];
++
+   meta = with lib; {
+     description = "Allocate, replicate, and track Pins across a cluster of IPFS daemons";
+     homepage = "https://cluster.ipfs.io/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c243f738b80..50a74c281e33 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6726,9 +6726,7 @@ with pkgs;
+   ipfs = callPackage ../applications/networking/ipfs {
+     buildGoModule = buildGo116Module;
+   };
+-  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
+-    buildGoModule = buildGo116Module;
+-  };
++  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
+ 
+   ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix {
+     buildGoModule = buildGo116Module;
