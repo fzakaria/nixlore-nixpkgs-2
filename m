@@ -1,31 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] home-assistant: update component-packages
-Date: Thu, 17 Feb 2022 09:38:11 +0000
-Message-ID: <160444.patch.63259c079540@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.onvif-zeep-async: init at 1.2.0
+Date: Thu, 17 Feb 2022 09:38:12 +0000
+Message-ID: <160444.patch.6683e21a7e0a@nixpkgs.nixlore.dev>
 In-Reply-To: <160444@nixpkgs.nixlore.dev>
 References: <160444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160444/commits/63259c07954081abe897471f1797692e115d6a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160444/commits/6683e21a7e0a83a4ac913b807ed4dc17d17b426f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../onvif-zeep-async/default.nix              | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onvif-zeep-async/default.nix
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index bdf0ed345bba..0eab26abd9b8 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -613,7 +613,7 @@
-     "ondilo_ico" = ps: with ps; [ aiohttp-cors ondilo ];
-     "onewire" = ps: with ps; [ pi1wire pyownet ];
-     "onkyo" = ps: with ps; [ onkyo-eiscp ];
--    "onvif" = ps: with ps; [ ha-ffmpeg ]; # missing inputs: WSDiscovery onvif-zeep-async
-+    "onvif" = ps: with ps; [ wsdiscovery ha-ffmpeg ]; # missing inputs: onvif-zeep-async
-     "open_meteo" = ps: with ps; [ open-meteo ];
-     "openalpr_cloud" = ps: with ps; [ ];
-     "openalpr_local" = ps: with ps; [ ];
+diff --git a/pkgs/development/python-modules/onvif-zeep-async/default.nix b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+new file mode 100644
+index 000000000000..5e9a86acc6bd
+--- /dev/null
++++ b/pkgs/development/python-modules/onvif-zeep-async/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, httpx
++, pythonOlder
++, zeep
++}:
++
++buildPythonPackage rec {
++  pname = "onvif-zeep-async";
++  version = "1.2.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-O4H6oL9cFvgX6whoESA7eRI6+VoT1ncRk/tehQT1WcM=";
++  };
++
++  propagatedBuildInputs = [
++    httpx
++    zeep
++  ];
++
++  pythonImportsCheck = [
++    "onvif"
++  ];
++
++  # Tests are not shipped
++  doCheck = false;
++
++  meta = with lib; {
++    description = "ONVIF Client Implementation in Python";
++    homepage = "https://github.com/hunterjm/python-onvif-zeep-async";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 79546b0b82fa..ee3409bea0b4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5645,6 +5645,8 @@ in {
+ 
+   onnx = callPackage ../development/python-modules/onnx { };
+ 
++  onvif-zeep-async = callPackage ../development/python-modules/onvif-zeep-async { };
++
+   oocsi = callPackage ../development/python-modules/oocsi { };
+ 
+   open-garage = callPackage ../development/python-modules/open-garage { };
