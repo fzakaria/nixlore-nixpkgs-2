@@ -1,33 +1,20 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/modules: Use types.raw for _module.args
-Date: Thu, 17 Feb 2022 17:19:26 +0000
-Message-ID: <160489.patch.ff13cd5d3e39@nixpkgs.nixlore.dev>
-In-Reply-To: <160489@nixpkgs.nixlore.dev>
-References: <160489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] memtest86-efi: 8.4 -> 9.3.1000
+Date: Thu, 17 Feb 2022 17:24:37 +0000
+Message-ID: <160490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160489/commits/ff13cd5d3e39fb6dbe456e92e28beb7e8f637f3c
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160490
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/53458, as types.raw
-doesn't allow setting multiple values
----
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #147574.
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index f1125aca0a35..e9fc1007fc20 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -138,7 +138,7 @@ rec {
-             # support for that, in turn it's lazy in its values. This means e.g.
-             # a `_module.args.pkgs = import (fetchTarball { ... }) {}` won't
-             # start a download when `pkgs` wasn't evaluated.
--            type = types.lazyAttrsOf types.unspecified;
-+            type = types.lazyAttrsOf types.raw;
-             internal = true;
-             description = "Arguments passed to each module.";
-           };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160490
+base-commit: cf381cc106e23b7456af7bd35e6237090d8b3122
