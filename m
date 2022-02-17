@@ -1,15 +1,26 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardinal: init at unstable-2022-01-29
-Date: Thu, 17 Feb 2022 17:07:13 +0000
-Message-ID: <149739.closed.1645117633@nixpkgs.nixlore.dev>
-In-Reply-To: <149739@nixpkgs.nixlore.dev>
-References: <149739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce `types.optionType` and use it for `freeformType`
+Date: Thu, 17 Feb 2022 19:45:19 +0000
+Message-ID: <149689.rc809411803@nixpkgs.nixlore.dev>
+In-Reply-To: <149689.rc767169154@nixpkgs.nixlore.dev>
+References: <149689@nixpkgs.nixlore.dev> <149689.rc767169154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149739
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149689#discussion_r809411803
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -493,6 +497,31 @@ rec {
+>        modules = toList modules;
+>      };
+>  
+> +    # The type of a type!
+> +    type = mkOptionType {
+> +      name = "type";
+> +      description = "type";
+> +      check = isAttrs;
+
+I think it's fine to be a bit on the verbose side, especially also because `types.type` is kind of weird to see, aligning that with `mkOptionType` should make it a bit more obvious. I'll improve the `check` and change the name to `types.optionType`
