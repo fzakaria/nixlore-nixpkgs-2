@@ -1,21 +1,24 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-21.11] types.singleLineStr: strings that don't contain '\n'"
-Date: Thu, 17 Feb 2022 16:22:58 +0000
-Message-ID: <160474.r886220209@nixpkgs.nixlore.dev>
-In-Reply-To: <160474@nixpkgs.nixlore.dev>
-References: <160474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-keycloak: 0.26.1 -> 0.27.0
+Date: Thu, 17 Feb 2022 16:23:21 +0000
+Message-ID: <160461.r886220757@nixpkgs.nixlore.dev>
+In-Reply-To: <160461@nixpkgs.nixlore.dev>
+References: <160461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160474#pullrequestreview-886220209
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160461#pullrequestreview-886220757
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-didn't at all expect this would cause any noticable amount of trouble. would argue that existing configs are actually subtly broken, but breaking a lot of them isn't acceptable
+LGTM
 
-:+1: for revert
+Result of nixpkgs-review pr 160461 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+- python310Packages.python-keycloak
+- python39Packages.python-keycloak
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
