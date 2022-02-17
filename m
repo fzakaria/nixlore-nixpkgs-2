@@ -1,27 +1,27 @@
 From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] v2raya: init at unstable-2022-02-06
-Date: Thu, 17 Feb 2022 11:48:42 +0000
-Message-ID: <158554.rc808964812@nixpkgs.nixlore.dev>
-In-Reply-To: <158554.patch.105528cfad1e@nixpkgs.nixlore.dev>
-References: <158554@nixpkgs.nixlore.dev> <158554.patch.105528cfad1e@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 11:51:50 +0000
+Message-ID: <158554.rc808967269@nixpkgs.nixlore.dev>
+In-Reply-To: <158554.patch.0caf6579ab15@nixpkgs.nixlore.dev>
+References: <158554@nixpkgs.nixlore.dev> <158554.patch.0caf6579ab15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#discussion_r808964812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#discussion_r808967269
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +, v2ray
-> +, v2ray-geoip
-> +, v2ray-domain-list-community
-> +, symlinkJoin
-> +}:
-> +let
-> +  pname = "v2raya";
-> +  version = "unstable-2022-02-06";
+> +  options = {
+> +    services.v2raya = {
+> +      enable = lib.options.mkEnableOption "the v2rayA service";
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf config.services.v2raya.enable {
+> +    environment.systemPackages = [ pkgs.v2raya ];
 
-v2rayA has [releases](https://github.com/v2rayA/v2rayA/releases). Why is the unstable one used?
+Is it necessary to add v2rayA into global environment? This module is about a service instead of a program.
