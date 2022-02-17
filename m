@@ -1,27 +1,15 @@
-From: "shiryel" <shiryel@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdtoolkit: init at 3.3.1
-Date: Thu, 17 Feb 2022 03:47:25 +0000
-Message-ID: <160040.rc808651985@nixpkgs.nixlore.dev>
-In-Reply-To: <160040.rc807461576@nixpkgs.nixlore.dev>
-References: <160040@nixpkgs.nixlore.dev> <160040.rc807461576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbfd: update build-components-separately.patch for 2.38
+Date: Thu, 17 Feb 2022 04:21:26 +0000
+Message-ID: <159852.merged.1645071686@nixpkgs.nixlore.dev>
+In-Reply-To: <159852@nixpkgs.nixlore.dev>
+References: <159852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160040#discussion_r808651985
-X-GitHub-Login: shiryel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159852
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gdtoolkit/default.nix b/pkgs/development/python-modules/gdtoolkit/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  # Tests cannot be run because they need network to install additional dependencies using pip and tox
-> +  doCheck = false;
-> +  pythonImportsCheck = [ "gdtoolkit" "gdtoolkit.formatter" "gdtoolkit.linter" "gdtoolkit.parser" ];
-> +
-> +  meta = {
-
-done :)
+Merged into binutils-2.37 as ddce0a3b3623b7186e478b65c12f46bec1141353.
