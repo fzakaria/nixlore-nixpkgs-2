@@ -1,50 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyhumps: add patch to fix naming
-Date: Thu, 17 Feb 2022 10:23:27 +0000
-Message-ID: <160448.patch.1f13314a661f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyoverkiz: init at 1.3.5
+Date: Thu, 17 Feb 2022 10:23:28 +0000
+Message-ID: <160448.patch.aff8e0c87d21@nixpkgs.nixlore.dev>
 In-Reply-To: <160448@nixpkgs.nixlore.dev>
 References: <160448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160448/commits/1f13314a661f3d61b3f3a7b1258109bad211cd07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160448/commits/aff8e0c87d21950a1674510ab84f92e643369f50
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pyhumps/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/pyoverkiz/default.nix      | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyoverkiz/default.nix
 
-diff --git a/pkgs/development/python-modules/pyhumps/default.nix b/pkgs/development/python-modules/pyhumps/default.nix
-index 3b6dd18665b5..51d5b8bce5ec 100644
---- a/pkgs/development/python-modules/pyhumps/default.nix
-+++ b/pkgs/development/python-modules/pyhumps/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-@@ -28,11 +29,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    # https://github.com/nficano/humps/pull/240
--    substituteInPlace pyproject.toml \
--      --replace 'version = "3.0.2"' 'version = "${version}"'
--  '';
-+  patches = [
-+    # Fix naming, https://github.com/nficano/humps/pull/246
-+    (fetchpatch {
-+      name = "fix-naming.patch";
-+      url = "https://github.com/nficano/humps/commit/118f6bce785d170b10dd3afee467d26dcc8b425d.patch";
-+      sha256 = "sha256-oQxkLsihnHZlHiZEupwG9Dr1Ss1w+KjDsBtbEVDced4=";
-+    })
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+new file mode 100644
+index 000000000000..00380f341fcb
+--- /dev/null
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, aiohttp
++, attrs
++, backoff
++, boto3
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pyhumps
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, warrant-lite
++}:
++
++buildPythonPackage rec {
++  pname = "pyoverkiz";
++  version = "1.3.5";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "iMicknl";
++    repo = "python-overkiz-api";
++    rev = "v${version}";
++    hash = "sha256-KxZYluXa15RojAyNe5hA8Yf/Q9/mVl+b0TrDGRE6iuM=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
 +  ];
++
++  propagatedBuildInputs = [
++    attrs
++    aiohttp
++    backoff
++    pyhumps
++    boto3
++    warrant-lite
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "pyoverkiz"
++  ];
++
++  meta = with lib; {
++    description = "Module to interact with the Somfy TaHoma API or other OverKiz APIs";
++    homepage = "https://github.com/iMicknl/python-overkiz-api";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8feee2e01230..64b5eafd4d33 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6149,6 +6149,8 @@ in {
  
-   pythonImportsCheck = [
-     "humps"
+   pynx584 = callPackage ../development/python-modules/pynx584 { };
+ 
++  pyoverkiz = callPackage ../development/python-modules/pyoverkiz { };
++
+   pyownet = callPackage ../development/python-modules/pyownet { };
+ 
+   pypoint = callPackage ../development/python-modules/pypoint { };
