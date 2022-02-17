@@ -1,31 +1,26 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] README: make supporters badge grammatical
-Date: Thu, 17 Feb 2022 16:59:30 +0000
-Message-ID: <160486.patch.572dfec8b35c@nixpkgs.nixlore.dev>
-In-Reply-To: <160486@nixpkgs.nixlore.dev>
-References: <160486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Minor fixes for `emptyValue`s
+Date: Thu, 17 Feb 2022 17:02:58 +0000
+Message-ID: <160487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160486/commits/572dfec8b35c1af94019bfe1f897abdd07948f2c
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160487
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Split off from https://github.com/NixOS/nixpkgs/pull/132448 since it's mostly separate change.
 
-diff --git a/README.md b/README.md
-index d91a6228c57b..082469876b75 100644
---- a/README.md
-+++ b/README.md
-@@ -4,7 +4,7 @@
- 
- <p align="center">
-   <a href="https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md"><img src="https://img.shields.io/github/contributors-anon/NixOS/nixpkgs" alt="Contributors badge" /></a>
--  <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=Supporter&color=brightgreen" alt="Open Collective supporters" /></a>
-+  <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=supporters&color=brightgreen" alt="Open Collective supporters" /></a>
- </p>
- 
- [Nixpkgs](https://github.com/nixos/nixpkgs) is a collection of over
+This fixes two `emptyValue` values and adds some test cases for `emptyValue`s.
+
+Originally I also wanted to use these `emptyValue`'s as defaults when no `default` is specified for an option, but I think that might not be a great idea.
+
+###### Things done
+
+- [x] Wrote and ran lib tests successfully with `lib/tests/modules.sh`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160487
+base-commit: ea517b2af5dccac285b6633425f45f18bf53976a
