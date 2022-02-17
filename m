@@ -1,56 +1,43 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[Backport release-21.11] types.singleLineStr: strings that don't contain '\n'"
-Date: Thu, 17 Feb 2022 15:05:49 +0000
-Message-ID: <160474.patch.f2943c9c3e93@nixpkgs.nixlore.dev>
-In-Reply-To: <160474@nixpkgs.nixlore.dev>
-References: <160474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb: Fix Darwin build
+Date: Thu, 17 Feb 2022 15:05:59 +0000
+Message-ID: <160475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160474/commits/f2943c9c3e935620620bb5a41a5d6ecd4fc94c56
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160475
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix                                  | 13 -------------
- nixos/modules/services/networking/ssh/sshd.nix |  2 +-
- 2 files changed, 1 insertion(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/lib/types.nix b/lib/types.nix
-index cc3ac5fdf6fb..244cbb6b5354 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -300,19 +300,6 @@ rec {
-       inherit (str) merge;
-     };
- 
--    # Allow a newline character at the end and trim it in the merge function.
--    singleLineStr =
--      let
--        inherit (strMatching "[^\n\r]*\n?") check merge;
--      in
--      mkOptionType {
--        name = "singleLineStr";
--        description = "(optionally newline-terminated) single-line string";
--        inherit check;
--        merge = loc: defs:
--          lib.removeSuffix "\n" (merge loc defs);
--      };
--
-     strMatching = pattern: mkOptionType {
-       name = "strMatching ${escapeNixString pattern}";
-       description = "string matching the pattern ${pattern}";
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 52a1982b3f0a..004b4f99670f 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -30,7 +30,7 @@ let
- 
-     options.openssh.authorizedKeys = {
-       keys = mkOption {
--        type = types.listOf types.singleLineStr;
-+        type = types.listOf types.str;
-         default = [];
-         description = ''
-           A list of verbatim OpenSSH public keys that should be added to the
+Unblock the channel.
+
+This still builds 2 packages as of opening the PR so I haven't marked this as built on x86_64-darwin
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160475
+base-commit: a0dbbd379610bfb6c13405e243a88d401f22cb00
