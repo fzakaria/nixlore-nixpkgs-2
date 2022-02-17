@@ -1,15 +1,23 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtpms: 0.9.1 -> 0.9.2
-Date: Thu, 17 Feb 2022 22:07:51 +0000
-Message-ID: <159489.merged.1645135671@nixpkgs.nixlore.dev>
-In-Reply-To: <159489@nixpkgs.nixlore.dev>
-References: <159489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metabase: 0.41.5 -> 0.42.1
+Date: Thu, 17 Feb 2022 22:10:49 +0000
+Message-ID: <159518.r886616517@nixpkgs.nixlore.dev>
+In-Reply-To: <159518@nixpkgs.nixlore.dev>
+References: <159518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159518#pullrequestreview-886616517
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02c13610e9fc8044bd556f84675f1f9b6d937db8.
+Approved.
+
+Result of `nixpkgs-review pr 159518` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- metabase
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
