@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 5.15.19 -> 5.15.24
-Date: Thu, 17 Feb 2022 21:24:35 +0000
-Message-ID: <158329.merged.1645133075@nixpkgs.nixlore.dev>
-In-Reply-To: <158329@nixpkgs.nixlore.dev>
-References: <158329@nixpkgs.nixlore.dev>
+Subject: Re: Request < tauon > package update from 6.7.1 to 7.01
+Date: Thu, 17 Feb 2022 22:47:40 +0000
+Message-ID: <158150.c1043566273@nixpkgs.nixlore.dev>
+In-Reply-To: <158150@nixpkgs.nixlore.dev>
+References: <158150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158329
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158150#issuecomment-1043566273
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6052a689807cf045cb13724f184a27e18583c89.
+@mannp It indeed is: #160513
