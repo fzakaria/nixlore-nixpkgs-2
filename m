@@ -1,30 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "immindich" <immindich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 4.3.1 -> 4.3.2
-Date: Wed, 16 Feb 2022 17:04:11 +0000
-Message-ID: <157073.r884857950@nixpkgs.nixlore.dev>
-In-Reply-To: <157073@nixpkgs.nixlore.dev>
-References: <157073@nixpkgs.nixlore.dev>
+Subject: Re: Firefox does not take advantage of hardware acceleration even when aviable
+Date: Thu, 17 Feb 2022 02:40:19 +0000
+Message-ID: <157061.c1042510823@nixpkgs.nixlore.dev>
+In-Reply-To: <157061@nixpkgs.nixlore.dev>
+References: <157061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157073#pullrequestreview-884857950
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157061#issuecomment-1042510823
+X-GitHub-Login: immindich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+To add another data point here, I'm using Firefox 97 on NixOS stable and I have not been able to get video acceleration to work. It seems to work just fine for other applications like mpv, and I don't get any error messages when I run vainfo. I have intel-media-driver installed, since the older Intel driver is not compatible with my hardware.
 
-LGTM
+I am using the `firefox-wayland` package on Plasma, with the following relevant config options set to true:
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/157073
+    media.ffmpeg.vaapi.enabled
+    media.rdd-ffmpeg.enabled
+    media.hardware-video-decoding.force-enabled
+    media.hardware-video-decoding.enabled
 
-1 package failed to build:
-ib-controller
+However, I still get the message
 
-3 packages built:
-run-scaled xpra xpraWithNvenc
-```
+    D/PlatformDecoderModule FFMPEG: VA-API FFmpeg is disabled by platform
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+when I run `MOZ_LOG="PlatformDecoderModule:5" firefox`.
