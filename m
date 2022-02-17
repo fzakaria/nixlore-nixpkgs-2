@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sketchybar: init at 2.4.3
-Date: Thu, 17 Feb 2022 12:41:24 +0000
-Message-ID: <158754.merged.1645101684@nixpkgs.nixlore.dev>
-In-Reply-To: <158754@nixpkgs.nixlore.dev>
-References: <158754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: rename name to pname&version
+Date: Thu, 17 Feb 2022 13:42:03 +0000
+Message-ID: <158960.rc809060217@nixpkgs.nixlore.dev>
+In-Reply-To: <158960.rc806698239@nixpkgs.nixlore.dev>
+References: <158960@nixpkgs.nixlore.dev> <158960.rc806698239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158754
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158960#discussion_r809060217
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a98197288c7d3cf47b758a32df57c7d76bad2996.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -13,7 +13,7 @@
+>  stdenv.mkDerivation rec {
+>    # Note the revision needs to be adjusted.
+>    version = "6.3";
+> -  name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+> +  pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+
+maybe @Artturin, @AndersonTorres or @trofi could suggest on how to proceed.
