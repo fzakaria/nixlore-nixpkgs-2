@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: Fix src hash
-Date: Thu, 17 Feb 2022 14:56:40 +0000
-Message-ID: <160473.merged.1645109800@nixpkgs.nixlore.dev>
-In-Reply-To: <160473@nixpkgs.nixlore.dev>
-References: <160473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine64: improve Darwin support
+Date: Thu, 17 Feb 2022 15:04:26 +0000
+Message-ID: <160256.c1043045865@nixpkgs.nixlore.dev>
+In-Reply-To: <160256@nixpkgs.nixlore.dev>
+References: <160256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160473
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256#issuecomment-1043045865
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0dbbd379610bfb6c13405e243a88d401f22cb00.
+I rebased and pushed updates to fix the build against master. Since #158534 landed, I also included Vulkan support for Darwin (no DXVK or anything like that yet).
+
+Here’s a shot of the Windows build of vkQuake running under `wine64` on aarch64-darwin.
+https://user-images.githubusercontent.com/7413633/154509323-7d1d1d10-3517-425f-8792-ccfa7fec2b66.png
