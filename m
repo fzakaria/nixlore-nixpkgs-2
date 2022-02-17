@@ -1,27 +1,27 @@
 From: "shanoaice" <shanoaice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] v2raya: init at unstable-2022-02-06
-Date: Thu, 17 Feb 2022 13:02:02 +0000
-Message-ID: <158554.rc809024063@nixpkgs.nixlore.dev>
-In-Reply-To: <158554.rc808964812@nixpkgs.nixlore.dev>
-References: <158554@nixpkgs.nixlore.dev> <158554.rc808964812@nixpkgs.nixlore.dev>
+Date: Thu, 17 Feb 2022 13:04:14 +0000
+Message-ID: <158554.rc809025872@nixpkgs.nixlore.dev>
+In-Reply-To: <158554.rc808967269@nixpkgs.nixlore.dev>
+References: <158554@nixpkgs.nixlore.dev> <158554.rc808967269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#discussion_r809024063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#discussion_r809025872
 X-GitHub-Login: shanoaice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +, v2ray
-> +, v2ray-geoip
-> +, v2ray-domain-list-community
-> +, symlinkJoin
-> +}:
-> +let
-> +  pname = "v2raya";
-> +  version = "unstable-2022-02-06";
+> +  options = {
+> +    services.v2raya = {
+> +      enable = lib.options.mkEnableOption "the v2rayA service";
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf config.services.v2raya.enable {
+> +    environment.systemPackages = [ pkgs.v2raya ];
 
-The `yarn.lock` file in the latest release contains some references outside the regular repository (registry.npm.com / registry.yarnpkg.com) which causes problems in yarn2nix. This unstable version contains a small fix that replaces these URLs. It also contains a minor bug fix related to the v2ray icon not being properly loaded in the WebUI. All these two fixes are considered too minor to have a separate release for them.
+The service is directly related and depends on the program, so I think it is necessary to have it added to the global package list.
