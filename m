@@ -1,32 +1,52 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: Fix backslashes in unit names
-Date: Thu, 17 Feb 2022 12:57:00 +0000
-Message-ID: <160458.rc809019884@nixpkgs.nixlore.dev>
-In-Reply-To: <160458.rc809005649@nixpkgs.nixlore.dev>
-References: <160458@nixpkgs.nixlore.dev> <160458.rc809005649@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_510.47.03_=E2=86=92_510.54?=
+Date: Thu, 17 Feb 2022 13:11:17 +0000
+Message-ID: <160407.c1042934723@nixpkgs.nixlore.dev>
+In-Reply-To: <160407@nixpkgs.nixlore.dev>
+References: <160407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160458#discussion_r809019884
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160407#issuecomment-1042934723
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -173,13 +173,18 @@ sub parseSystemdIni {
-> [...]
->      # Parse the main unit and all overrides
-> -    my %unitData;
-> -    parseSystemdIni(\%unitData, $_) for glob("${unitPath}{,.d/*.conf}");
-> -    return %unitData;
-> +    my %unit_data;
-> +    # Replace \ with \\ so glob() still works with units that have a \ in them
-> +    # Valid characters in unit names are ASCII letters, digits, ":", "-", "_", ".", and "\"
-> +    $unit_path =~ s/\\/\\\\/gmsx;
+Result of `nixpkgs-review pr 160407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes you are right, none of these are needed. But:
-- https://metacpan.org/pod/Perl::Critic::Policy::RegularExpressions::RequireLineBoundaryMatching
-- https://metacpan.org/pod/Perl::Critic::Policy::RegularExpressions::RequireDotMatchAnything
-- https://metacpan.org/pod/Perl::Critic::Policy::RegularExpressions::RequireExtendedFormatting
+  2 packages marked as broken and skipped:
 
-Should I still remove them? I don't think they cause any issues when they are present
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11
+
+  29 packages built:
+
+- bumblebee
+- geekbench
+- gl-gsync-demo
+- gwe
+- linuxKernel.packages.linux_4_14.nvidia_x11
+- linuxPackages_4_14_hardened.nvidia_x11 (linuxKernel.packages.linux_4_14_hardened.nvidia_x11)
+- linuxKernel.packages.linux_4_19.nvidia_x11
+- linuxPackages_4_19_hardened.nvidia_x11 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11)
+- linuxKernel.packages.linux_4_4.nvidia_x11
+- linuxKernel.packages.linux_4_9.nvidia_x11
+- linuxPackages.nvidia_x11 (linuxKernel.packages.linux_5_10.nvidia_x11)
+- linuxPackages_hardened.nvidia_x11 (linuxPackages_5_10_hardened.nvidia_x11)
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxPackages_5_15_hardened.nvidia_x11 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11)
+- linuxPackages_latest.nvidia_x11 (linuxKernel.packages.linux_5_16.nvidia_x11)
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxPackages_5_4_hardened.nvidia_x11 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11)
+- linuxPackages_latest-libre.nvidia_x11 (linuxKernel.packages.linux_latest_libre.nvidia_x11)
+- linuxPackages-libre.nvidia_x11 (linuxKernel.packages.linux_libre.nvidia_x11)
+- linuxPackages_lqx.nvidia_x11 (linuxKernel.packages.linux_lqx.nvidia_x11)
+- linuxPackages_testing_bcachefs.nvidia_x11 (linuxKernel.packages.linux_testing_bcachefs.nvidia_x11)
+- linuxPackages_xanmod.nvidia_x11 (linuxKernel.packages.linux_xanmod.nvidia_x11)
+- linuxPackages_zen.nvidia_x11 (linuxKernel.packages.linux_zen.nvidia_x11)
+- mangohud
+- monitor
+- nvfancontrol
+- primus
+- psensor
+- xpraWithNvenc
