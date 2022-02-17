@@ -1,39 +1,34 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.makeExtensible: make the extender available in the fixed point
-Date: Thu, 17 Feb 2022 11:58:55 +0000
-Message-ID: <160459.patch.73031b61b977@nixpkgs.nixlore.dev>
-In-Reply-To: <160459@nixpkgs.nixlore.dev>
-References: <160459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.aio-geojson-client: 0.15 -> 0.16
+Date: Thu, 17 Feb 2022 11:59:52 +0000
+Message-ID: <160450.c1042875728@nixpkgs.nixlore.dev>
+In-Reply-To: <160450@nixpkgs.nixlore.dev>
+References: <160450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160459/commits/73031b61b97798803acffa36132666721960fee3
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160450#issuecomment-1042875728
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary for `lib` to still be extensible in the modules
-evaluated by `evalModules`.
-Also inline the call to `fix'` for performance.
----
- lib/fixed-points.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 160450` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-index bf1567a22a66..2dfc2ad9db7e 100644
---- a/lib/fixed-points.nix
-+++ b/lib/fixed-points.nix
-@@ -107,7 +107,10 @@ rec {
-   # Same as `makeExtensible` but the name of the extending attribute is
-   # customized.
-   makeExtensibleWithCustomName = extenderName: rattrs:
--    fix' rattrs // {
--      ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
--   };
-+    let
-+      self = rattrs self // {
-+        ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
-+        __unfix__ = rattrs; # TODO: remove this?
-+      };
-+    in self;
- }
+  16 packages built:
+
+- home-assistant-component-tests.geonetnz_quakes
+- home-assistant-component-tests.geonetnz_volcano
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.nsw_rural_fire_service_feed
+- python310Packages.aio-geojson-client
+- python310Packages.aio-geojson-geonetnz-quakes
+- python310Packages.aio-geojson-geonetnz-volcano
+- python310Packages.aio-geojson-nsw-rfs-incidents
+- python310Packages.georss-ign-sismologia-client
+- python310Packages.georss-nrcan-earthquakes-client
+- python39Packages.aio-geojson-client
+- python39Packages.aio-geojson-geonetnz-quakes
+- python39Packages.aio-geojson-geonetnz-volcano
+- python39Packages.aio-geojson-nsw-rfs-incidents
+- python39Packages.georss-ign-sismologia-client
+- python39Packages.georss-nrcan-earthquakes-client
