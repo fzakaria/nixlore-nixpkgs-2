@@ -1,104 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove mjlbach
-Date: Thu, 17 Feb 2022 08:49:13 +0000
-Message-ID: <160439.patch.f771b96e26c6@nixpkgs.nixlore.dev>
-In-Reply-To: <160439@nixpkgs.nixlore.dev>
-References: <160439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyspnego: 0.3.1 -> 0.4.0
+Date: Thu, 17 Feb 2022 08:52:11 +0000
+Message-ID: <160440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160439/commits/f771b96e26c6a0b5cda86b0fb2c59aa77a927935
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160440
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                            | 7 -------
- maintainers/team-list.nix                                  | 1 -
- .../networking/instant-messengers/neochat/default.nix      | 2 +-
- pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix | 2 +-
- pkgs/development/python-modules/python-socks/default.nix   | 2 +-
- .../tools/sumneko-lua-language-server/default.nix          | 2 +-
- 6 files changed, 4 insertions(+), 12 deletions(-)
+###### Motivation for this change
+https://github.com/jborean93/pyspnego/releases/tag/v0.4.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1e9a4fbed442..c83b249c143d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8119,13 +8119,6 @@
-     githubId = 1001112;
-     name = "Marcin Janczyk";
-   };
--  mjlbach = {
--    email = "m.j.lbach@gmail.com";
--    matrix = "@atrius:matrix.org";
--    github = "mjlbach";
--    githubId = 13316262;
--    name = "Michael Lingelbach";
--  };
-   mjp = {
-     email = "mike@mythik.co.uk";
-     github = "MikePlayle";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 86bf52afdc52..c586254d7096 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -214,7 +214,6 @@ with lib.maintainers; {
-       mguentner
-       ekleog
-       ralith
--      mjlbach
-       dandellion
-       sumnerevans
-     ];
-diff --git a/pkgs/applications/networking/instant-messengers/neochat/default.nix b/pkgs/applications/networking/instant-messengers/neochat/default.nix
-index b6706d647868..6de6922913fc 100644
---- a/pkgs/applications/networking/instant-messengers/neochat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/neochat/default.nix
-@@ -61,7 +61,7 @@ mkDerivation rec {
-     description = "A client for matrix, the decentralized communication protocol.";
-     homepage = "https://apps.kde.org/en/neochat";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ mjlbach peterhoeg ];
-+    maintainers = with maintainers; [ peterhoeg ];
-     platforms = with platforms; linux;
-   };
- }
-diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-index d7816de30422..5de935b9ec23 100644
---- a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-+++ b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
-@@ -30,7 +30,7 @@ mkDerivation rec {
-   meta = with lib; {
-     description = "Look at your windows and desktops from above.";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ mjlbach ];
-+    maintainers = with maintainers; [ ];
-     inherit (src.meta) homepage;
-     inherit (kwindowsystem.meta) platforms;
-   };
-diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
-index e11f5ff1eb53..49dc1589ad76 100644
---- a/pkgs/development/python-modules/python-socks/default.nix
-+++ b/pkgs/development/python-modules/python-socks/default.nix
-@@ -48,6 +48,6 @@ buildPythonPackage rec {
-     description = "Core proxy client (SOCKS4, SOCKS5, HTTP) functionality for Python";
-     homepage = "https://github.com/romis2012/python-socks";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ mjlbach ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-index 99b51854e7d4..4ec62ed4d29d 100644
---- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
-+++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     description = "Lua Language Server coded by Lua ";
-     homepage = "https://github.com/sumneko/lua-language-server";
-     license = licenses.mit;
--    maintainers = with maintainers; [ mjlbach ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.linux ++ platforms.darwin;
-     mainProgram = "lua-language-server";
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160440
+base-commit: b2de46276d01a88d068aa9b04bba387d2e7c991d
