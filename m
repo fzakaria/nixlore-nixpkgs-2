@@ -1,41 +1,54 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "Ameer Taweel" <ameertaweel2002@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cmp-nvim-ultisnips: init at 2022-01-31
-Date: Thu, 17 Feb 2022 20:36:08 +0000
-Message-ID: <160501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cmp-nvim-ultisnips: init at 2022-01-31
+Date: Thu, 17 Feb 2022 20:36:09 +0000
+Message-ID: <160501.patch.4029fbf6f4ed@nixpkgs.nixlore.dev>
+In-Reply-To: <160501@nixpkgs.nixlore.dev>
+References: <160501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160501/commits/4029fbf6f4ed618714bb2fee3c4343a7f1db44be
 X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`nvim-cmp` source for `UltiSnips` snippets.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160501
-base-commit: c2d81923ef4837d8ae7d4379dd39eb1844809d89
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 98b0933642dd..563acfb3a546 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -747,6 +747,18 @@ final: prev:
+     meta.homepage = "https://github.com/hrsh7th/cmp-nvim-lua/";
+   };
+ 
++  cmp-nvim-ultisnips = buildVimPluginFrom2Nix {
++    pname = "cmp-nvim-ultisnips";
++    version = "2022-01-31";
++    src = fetchFromGitHub {
++      owner = "quangnguyen30192";
++      repo = "cmp-nvim-ultisnips";
++      rev = "0e8f501facdcc5bfdb5664ee185e040464a79625";
++      sha256 = "tQ3xkJ34q5+ioi6lQY7F/ZjGngzmv4FDkpNeU5sRqK0=";
++    };
++    meta.homepage = "https://github.com/quangnguyen30192/cmp-nvim-ultisnips";
++  };
++
+   cmp-omni = buildVimPluginFrom2Nix {
+     pname = "cmp-omni";
+     version = "2022-01-08";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 279be25e0f6d..0f0316db314d 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -654,6 +654,7 @@ pwntester/octo.nvim
+ python-mode/python-mode
+ qnighy/lalrpop.vim
+ qpkorr/vim-bufkill
++quangnguyen30192/cmp-nvim-ultisnips
+ Quramy/tsuquyomi
+ racer-rust/vim-racer
+ radenling/vim-dispatch-neovim
