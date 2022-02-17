@@ -1,23 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: rename name to pname&version
-Date: Thu, 17 Feb 2022 18:32:05 +0000
-Message-ID: <158960.rc809350868@nixpkgs.nixlore.dev>
-In-Reply-To: <158960.rc806698239@nixpkgs.nixlore.dev>
-References: <158960@nixpkgs.nixlore.dev> <158960.rc806698239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add encapsulate, attrsets that have overlay-based private attrs in their closure
+Date: Thu, 17 Feb 2022 18:35:21 +0000
+Message-ID: <158781.rc809353383@nixpkgs.nixlore.dev>
+In-Reply-To: <158781.patch.0067cf4fc2ff@nixpkgs.nixlore.dev>
+References: <158781@nixpkgs.nixlore.dev> <158781.patch.0067cf4fc2ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158960#discussion_r809350868
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158781#discussion_r809353383
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -13,7 +13,7 @@
->  stdenv.mkDerivation rec {
->    # Note the revision needs to be adjusted.
->    version = "6.3";
-> -  name = "ncurses-${version}" + lib.optionalString (abiVersion == "5") "-abi5-compat";
-> +  pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
+> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+> @@ -110,4 +110,94 @@ rec {
+> [...]
+> +    Creates an overridable attrset with encapsulation.
+> +
+> +    This is like `makeExtensible`, but only the `public` attribute of the fixed
+> +    point is returned.
+> +
+> +    Synopsis:
+> +
+> +        r = encapsulate (final@{extend, ...}: {
 
-+1 for `pname`. That way at least for me it would be slightly less scary to use `lib.versionAtLeast` and friends against it :)
+Putting `extend` in `final` is conceptually not valid. It should be a separate parameter.
+
+(It's the kind of code you end up with when trying to stick too close to past patterns, as in #119942)
