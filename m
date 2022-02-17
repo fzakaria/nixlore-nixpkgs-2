@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-container: 2.10.4 -> 2.10.5
-Date: Thu, 17 Feb 2022 09:53:24 +0000
-Message-ID: <160446.patch.5fd9c3f675f9@nixpkgs.nixlore.dev>
-In-Reply-To: <160446@nixpkgs.nixlore.dev>
-References: <160446@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5: `fcitx5-with-addons` should wrap other commands
+Date: Thu, 17 Feb 2022 10:00:43 +0000
+Message-ID: <160437.c1042771789@nixpkgs.nixlore.dev>
+In-Reply-To: <160437@nixpkgs.nixlore.dev>
+References: <160437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160446/commits/5fd9c3f675f93b6a273661b53aa65bcc1ca2bd08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160437#issuecomment-1042771789
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-container/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>If you want to make fcitx5-configtool as your proposal, you can wrap other scripts like fcitx5 in fcitx5-with-addons. PR is welcome.
 
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index bf1c37c4a3c4..c99d5d0a8bff 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-container";
--  version = "2.10.4";
-+  version = "2.10.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-YQ7VahPxoAM87RNCkFOUmMrLdKs0uHJ4e0dFgA4twpY=";
-+    sha256 = "sha256-doxO6Q8SaRqXNNMQow8kPp2BawpiTtSm2yuzyaOl7RY=";
-   };
- 
-   propagatedBuildInputs = [ google-api-core grpc-google-iam-v1 libcst proto-plus ];
+Yep, I was just arguing that the status quo seemed like a foot-gun, and questioning whether this is intended behavior. I'd be fine opening a PR.
+
+I guess I'll rename this issue to something like "`fcitx5-with-addons` should wrap other commands" and change the original post to reflect that? If that's not considered a bug, I guess this issue can be closed until I (or somebody else) makes a PR.
