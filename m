@@ -1,19 +1,20 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-score: 1.13.0 -> 1.14.0
-Date: Thu, 17 Feb 2022 23:16:18 +0000
-Message-ID: <160518.c1043603682@nixpkgs.nixlore.dev>
-In-Reply-To: <160518@nixpkgs.nixlore.dev>
-References: <160518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] discord: 0.0.16 -> 0.0.17
+Date: Thu, 17 Feb 2022 23:23:12 +0000
+Message-ID: <160519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160518#issuecomment-1043603682
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160519
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160518` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #160499.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- kube-score
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160519
+base-commit: 9767dc3d58677d527063352343fadf7216315af9
