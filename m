@@ -1,32 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: unzip-6.0: 2 advisories [7.8]
-Date: Fri, 18 Feb 2022 15:50:40 +0000
-Message-ID: <160716@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: wolfssl-5.0.0: 1 advisory [9.1]
+Date: Fri, 18 Feb 2022 15:50:42 +0000
+Message-ID: <160717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160717
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=unzip&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=unzip+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=wolfssl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wolfssl+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0529](https://nvd.nist.gov/vuln/detail/CVE-2022-0529) CVSSv3=7.8 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0530](https://nvd.nist.gov/vuln/detail/CVE-2022-0530) CVSSv3=7.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-23408](https://nvd.nist.gov/vuln/detail/CVE-2022-23408) CVSSv3=9.1 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-0529
+### CVE-2022-23408
 
-A flaw was found in unzip 6.0. The vulnerability occurs during the conversion of wide string to local string that leads to a heap of out-of-bound writes. This flaw allows an attacker to input a specially crafted zip file, leading to a crash or code execution.
-
-### CVE-2022-0530
-
-A flaw was found in unzip 6.0. The vulnerability occurs during the conversion of an utf-8 string to a local string that leads to a segmentation fault. This flaw allows an attacker to input a specially crafted zip file, leading to a crash or code execution.
+wolfSSL 5.x before 5.1.1 uses non-random IV values in certain situations. This affects connections (without AEAD) using AES-CBC or DES3 with TLS 1.1 or 1.2 or DTLS 1.1 or 1.2. This occurs because of misplaced memory initialization in BuildMessage in internal.c.
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e.
+
+Cc @fabaff
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160716
+GitHub: https://github.com/NixOS/nixpkgs/issues/160717
