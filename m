@@ -1,23 +1,42 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.5.15 -> 1.6.4
-Date: Fri, 18 Feb 2022 14:18:07 +0000
-Message-ID: <150402.c1044598004@nixpkgs.nixlore.dev>
-In-Reply-To: <150402@nixpkgs.nixlore.dev>
-References: <150402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtwayland: declare proper `app_id` for wrapped executables
+Date: Fri, 18 Feb 2022 19:19:05 +0000
+Message-ID: <150262.c1045049903@nixpkgs.nixlore.dev>
+In-Reply-To: <150262@nixpkgs.nixlore.dev>
+References: <150262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150402#issuecomment-1044598004
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150262#issuecomment-1045049903
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterwilli I just saw this PR after creating https://github.com/NixOS/nixpkgs/pull/160628
+Yeah, I'm sure.  In fact, it still does, except for the window that asks me my smartcard passphrase (the window asking me to insert the smartcard floats, and the passphrase one used to but doesn't since [`85b180f1b014`](https://dev.gnupg.org/rP85b180f1b0148a07d51d244deb1a1245c9008cc3) ("qt: Show hint if passphrase is shown and formatting is enabled")).  I tested this config in a stateless VM:
 
-I took a different route to fix the issue by just replacing jffi not the whole jdk.
+```nix
+{ pkgs, ... }:
 
-As for the openjfx issue I added version 17 to nixpkgs https://github.com/NixOS/nixpkgs/pull/155746 so the hack is no longer necessary.
+let
+  gpg-agent-conf = pkgs.writeText "gpg-agent.conf" ''
+    pinentry-program ${pkgs.pinentry.qt}/bin/pinentry
+  '';
+in
 
-Other than that I think we came to pretty much the same changes required to for 1.6.x  :wink: 
+{
+  systemd.tmpfiles.rules = [
+    "d /home/qyliss/.gnupg 0700 qyliss users"
+    "L+ /home/qyliss/.gnupg/gpg-agent.conf - - - - ${gpg-agent-conf}"
+  ];
 
-Do you mind if we close this MR? I can add you as an additional maintainer my MR if that is OK with you.
+  environment.etc."sway/config.d/qyliss.conf".source = pkgs.writeText "qyliss.conf" ''
+    input * xkb_layout dvorak
+    exec foot
+  '';
+
+  environment.systemPackages = with pkgs; [ gnupg ];
+
+  programs.sway.enable = true;
+  programs.sway.extraPackages = with pkgs; [ foot ];
+}
+```
