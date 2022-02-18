@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: protobuf-3.11.4: 1 advisory [7.5]
-Date: Fri, 18 Feb 2022 15:45:01 +0000
-Message-ID: <160699@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: protobuf-3.12.4: 1 advisory [7.5]
+Date: Fri, 18 Feb 2022 15:45:04 +0000
+Message-ID: <160700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160700
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Nullptr dereference when a null char is present in a proto symbol. The symbol is
 Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160699
+GitHub: https://github.com/NixOS/nixpkgs/issues/160700
