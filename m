@@ -1,25 +1,19 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Add xdg-utils/bin to PATH
-Date: Fri, 18 Feb 2022 08:29:49 +0000
-Message-ID: <160462.rc809773400@nixpkgs.nixlore.dev>
-In-Reply-To: <160462.rc809372373@nixpkgs.nixlore.dev>
-References: <160462@nixpkgs.nixlore.dev> <160462.rc809372373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pypck: 0.7.13 -> 0.7.14
+Date: Fri, 18 Feb 2022 08:35:23 +0000
+Message-ID: <160536.r886968440@nixpkgs.nixlore.dev>
+In-Reply-To: <160536@nixpkgs.nixlore.dev>
+References: <160536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160462#discussion_r809773400
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160536#pullrequestreview-886968440
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -110,7 +111,9 @@ in stdenv.mkDerivation rec {
->  
->      # Symlink to bin
->      mkdir -p $out/bin
-> -    ln -s $out/lib/Signal/signal-desktop $out/bin/signal-desktop
-> +    # Add xdg-utils to PATH so as to open links
-> +    makeWrapper $out/lib/Signal/signal-desktop $out/bin/signal-desktop \
-> +      --prefix PATH : ${lib.makeBinPath [xdg-utils]}
+Approved.
 
-Done! Force-pushed changes.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
