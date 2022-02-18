@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyicloud: 0.10.2 -> 1.0.0
-Date: Fri, 18 Feb 2022 12:00:48 +0000
-Message-ID: <160609.patch.7112134e5afb@nixpkgs.nixlore.dev>
-In-Reply-To: <160609@nixpkgs.nixlore.dev>
-References: <160609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] racket: support aarch64-darwin
+Date: Fri, 18 Feb 2022 12:06:52 +0000
+Message-ID: <160610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160609/commits/7112134e5afbfe3646d4bf1363d7e4f97b6be8d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160610
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyicloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #160222.
 
-diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
-index 039d6259f36d..56f4e4236215 100644
---- a/pkgs/development/python-modules/pyicloud/default.nix
-+++ b/pkgs/development/python-modules/pyicloud/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyicloud";
--  version = "0.10.2";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "picklepete";
-     repo = pname;
-     rev = version;
--    sha256 = "0bxbhvimwbj2jm8dg7sil8yvln17xgjhvpwr4m783vwfcf76kdmy";
-+    sha256 = "sha256-2E1pdHHt8o7CGpdG+u4xy5OyNCueUGVw5CY8oicYd5w=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160610
+base-commit: 4afca382d80b68bff9e154a97210e5a7bf5df8b3
