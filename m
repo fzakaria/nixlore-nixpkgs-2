@@ -1,29 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: phoronix-test-suite-10.8.0: 1 advisory [4.3]
-Date: Fri, 18 Feb 2022 15:39:45 +0000
-Message-ID: <160692@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: pipenv-2021.11.23: 1 advisory [8.6]
+Date: Fri, 18 Feb 2022 15:39:47 +0000
+Message-ID: <160693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160693
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=phoronix-test-suite&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=phoronix-test-suite+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=pipenv&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pipenv+in%3Apath&type=Code)
 
-* [x] [CVE-2022-0238](https://nvd.nist.gov/vuln/detail/CVE-2022-0238) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2022-21668](https://nvd.nist.gov/vuln/detail/CVE-2022-21668) CVSSv3=8.6 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0238
+### CVE-2022-21668
 
-phoronix-test-suite is vulnerable to Cross-Site Request Forgery (CSRF)
+pipenv is a Python development workflow tool. Starting with version 2018.10.9 and prior to version 2022.1.8, a flaw in pipenv's parsing of requirements files allows an attacker to insert a specially crafted string inside a comment anywhere within a requirements.txt file, which will cause victims who use pipenv to install the requirements file to download dependencies from a package index server controlled by the attacker. By embedding malicious code in packages served from their malicious index server, the attacker can trigger arbitrary remote code execution (RCE) on the victims' systems. If an attacker is able to hide a malicious `--index-url` option in a requirements file that a victim installs with pipenv, the attacker can embed arbitrary malicious code in packages served from their malicious index server that will be executed on the victim's host during installation (remote code execution/RCE). When pip installs from a source distribution, any code in the setup.py is executed by the install process. This issue is patched in version 2022.1.8. The GitHub Security Advisory contains more information about this vulnerability.
 
 -----
 Scanned versions: nixos-unstable: 5aaed40d22f.
 
-Cc @davidak
+Cc @berdario
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160692
+GitHub: https://github.com/NixOS/nixpkgs/issues/160693
