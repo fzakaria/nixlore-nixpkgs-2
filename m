@@ -1,30 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
-Date: Thu, 17 Feb 2022 20:38:51 +0000
-Message-ID: <157056.rc809448594@nixpkgs.nixlore.dev>
-In-Reply-To: <157056.rc809325176@nixpkgs.nixlore.dev>
-References: <157056@nixpkgs.nixlore.dev> <157056.rc809325176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: fix wrongly shown version number and remove manual packaging (closes #157005)
+Date: Fri, 18 Feb 2022 17:36:44 +0000
+Message-ID: <157147.rc810210477@nixpkgs.nixlore.dev>
+In-Reply-To: <157147.patch.833cc0db4e8c@nixpkgs.nixlore.dev>
+References: <157147@nixpkgs.nixlore.dev> <157147.patch.833cc0db4e8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#discussion_r809448594
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157147#discussion_r810210477
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -107,7 +107,7 @@ rec {
->    # Same as `makeExtensible` but the name of the extending attribute is
->    # customized.
->    makeExtensibleWithCustomName = extenderName: rattrs:
-> -    fix' rattrs // {
-> +    fix' (self: rattrs self // {
->        ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
-> -   };
-> +    });
+> diff --git a/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
+> @@ -1,31 +0,0 @@
+> [...]
+> -    sha256 = "05bfd3b1g9zd86pl1rpgfqsmip271lasyfj8phpqf1gdds5yz6f6";
+> -  };
+> -
+> -  buildInputs = [
+> -    glib gettext
+> -  ];
+> -
+> -  makeFlags = [ "INSTALLBASE=$(out)/share/gnome-shell/extensions" ];
 
-> To use `.extend` you need `rattrs self` to be evaluated up to its keys
+Looking at the `Makefile`, you could just pass `"VERSION=${version}"` to `makeFlags`:
 
-Oh that's a good point, my increased strictness argument doesn't work because it was just as strict before.
-
-With that not being a thing, I don't think there's anything to worry anymore with this change.
+https://github.com/home-sweet-gnome/dash-to-panel/blob/940215555b67bd79d9e87f79b4961bd94cf31a45/Makefile#L94-L95
