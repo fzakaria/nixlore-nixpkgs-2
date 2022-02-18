@@ -1,44 +1,67 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prosody: 0.11.12 -> 0.11.13
-Date: Fri, 18 Feb 2022 19:26:29 +0000
-Message-ID: <160750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prosody: 0.11.12 -> 0.11.13
+Date: Fri, 18 Feb 2022 19:26:30 +0000
+Message-ID: <160750.patch.bc3994e14a83@nixpkgs.nixlore.dev>
+In-Reply-To: <160750@nixpkgs.nixlore.dev>
+References: <160750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160750/commits/bc3994e14a8315be05b78ecf01ad69a79797ddb8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-﻿Update prosody to version 0.11.13.
-Return prosody-mysql test.
-
-cc @andir @arcnmx @fpletz
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160750
-base-commit: 716ab57e39b5f425fa4121623603c074a353c75c
+ pkgs/servers/xmpp/prosody/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index 5d0ed06b5ae0..9776b49f0aec 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -11,7 +11,6 @@
+ 
+ with lib;
+ 
+-
+ let
+   luaEnv = lua.withPackages(p: with p; [
+       luasocket luasec luaexpat luafilesystem luabitop luadbi-sqlite3
+@@ -22,7 +21,7 @@ let
+   );
+ in
+ stdenv.mkDerivation rec {
+-  version = "0.11.12"; # also update communityModules
++  version = "0.11.13"; # also update communityModules
+   pname = "prosody";
+   # The following community modules are necessary for the nixos module
+   # prosody module to comply with XEP-0423 and provide a working
+@@ -36,7 +35,7 @@ stdenv.mkDerivation rec {
+   ];
+   src = fetchurl {
+     url = "https://prosody.im/downloads/source/${pname}-${version}.tar.gz";
+-    sha256 = "03an206bl3h2lqcgv1wfvc2bqjq6m9vjb2idw0vyvczm43c55kan";
++    sha256 = "sha256-OcYbNGoJtRJbYEy5aeFCBsu8uGyBFW/8a6LWJSfPBDI=";
+   };
+ 
+   # A note to all those merging automated updates: Please also update this
+@@ -44,8 +43,8 @@ stdenv.mkDerivation rec {
+   # version.
+   communityModules = fetchhg {
+     url = "https://hg.prosody.im/prosody-modules";
+-    rev = "bd0a1f917d98";
+-    sha256 = "0figx0b0y5zfk5anf16h20y4crjmpb6bkg30vl7p0m594qnyqjcx";
++    rev = "54fa2116bbf3";
++    sha256 = "sha256-OKZ7tD75q8/GMXruUQ+r9l0BxzdbPHNf41fZ3fHVQVw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -54,7 +53,6 @@ stdenv.mkDerivation rec {
+   ]
+   ++ withExtraLibs;
+ 
+-
+   configureFlags = [
+     "--ostype=linux"
+     "--with-lua-include=${luaEnv}/include"
