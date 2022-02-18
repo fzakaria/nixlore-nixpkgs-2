@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: cassandra-3.0.24: 1 advisory [9.1]
-Date: Fri, 18 Feb 2022 15:20:58 +0000
-Message-ID: <160639@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: cassandra-3.11.10: 1 advisory [9.1]
+Date: Fri, 18 Feb 2022 15:21:00 +0000
+Message-ID: <160640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160640
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,4 +26,4 @@ Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 Cc @roberth
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160639
+GitHub: https://github.com/NixOS/nixpkgs/issues/160640
