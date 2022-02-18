@@ -1,86 +1,128 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jffi: init at 1.3.9
-Date: Fri, 18 Feb 2022 14:10:42 +0000
-Message-ID: <160628.patch.a2c06170a3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cryptomator: 1.5.15 -> 1.6.5
+Date: Fri, 18 Feb 2022 14:10:43 +0000
+Message-ID: <160628.patch.878f72c7e307@nixpkgs.nixlore.dev>
 In-Reply-To: <160628@nixpkgs.nixlore.dev>
 References: <160628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160628/commits/a2c06170a3c247c34a76374dc1a61560e9e419f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160628/commits/878f72c7e307e29d40aae96e06b68f5448799c29
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- packer is not needed anymore, remove it
+- use nix built jffi instead of bundeled one to avoid segfault
 ---
- .../libraries/java/jffi/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/java/jffi/default.nix
+ pkgs/tools/security/cryptomator/default.nix | 47 +++++++++++----------
+ 1 file changed, 24 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/libraries/java/jffi/default.nix b/pkgs/development/libraries/java/jffi/default.nix
-new file mode 100644
-index 000000000000..c15a6ddb819c
---- /dev/null
-+++ b/pkgs/development/libraries/java/jffi/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, fetchFromGitHub, jdk, jre, ant, libffi, texinfo, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "jffi";
-+  version = "1.3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "jnr";
-+    repo = "jffi";
-+    rev = "jffi-${version}";
-+    sha256 = "sha256-VjZYhMbad+AesANG06umRzqMWj+Ebzu59TYK7Tm/bFo=";
-+  };
-+
-+  nativeBuildInputs = [ jdk ant texinfo pkg-config ];
-+  buildInputs = [ libffi ] ;
-+
-+  buildPhase = ''
-+    # The pkg-config script in the build.xml doesn't work propery
-+    # set the lib path manually to work around this.
-+    export LIBFFI_LIBS="${libffi}/lib/libffi.so"
-+
-+    ant -Duse.system.libffi=1 jar
-+    ant -Duse.system.libffi=1 archive-platform-jar
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/java
-+    cp -r dist/* $out/share/java
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    # The pkg-config script in the build.xml doesn't work propery
-+    # set the lib path manually to work around this.
-+    export LIBFFI_LIBS="${libffi}/lib/libffi.so"
-+
-+    ant -Duse.system.libffi=1 test
-+  '';
-+
-+  meta = with lib; {
-+    description = "Java Foreign Function Interface ";
-+    homepage = "https://github.com/jnr/jffi";
-+    platforms = platforms.unix;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ bachp ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75b6c9ed0ffa..144828f6258b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20950,6 +20950,8 @@ with pkgs;
+diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+index ec18a5ed10ce..cb9c6ca0e035 100644
+--- a/pkgs/tools/security/cryptomator/default.nix
++++ b/pkgs/tools/security/cryptomator/default.nix
+@@ -1,25 +1,18 @@
+ { lib, stdenv, fetchFromGitHub
+ , autoPatchelfHook
+-, fuse, packer
++, fuse, jffi
+ , maven, jdk, jre, makeWrapper, glib, wrapGAppsHook
+ }:
  
-   jdom = callPackage ../development/libraries/java/jdom { };
+ let
+   pname = "cryptomator";
+-  version = "1.5.15";
++  version = "1.6.5";
  
-+  jffi = callPackage ../development/libraries/java/jffi { };
+   src = fetchFromGitHub {
+     owner = "cryptomator";
+     repo = "cryptomator";
+     rev = version;
+-    sha256 = "06n7wda7gfalvsg1rlcm51ss73nlbhh95z6zq18yvn040clkzkij";
+-  };
+-
+-  icons = fetchFromGitHub {
+-    owner = "cryptomator";
+-    repo = "cryptomator-linux";
+-    rev = version;
+-    sha256 = "1sqbx858zglv0xkpjya0cpbkxf2hkj1xvxhnir3176y2xyjv6aib";
++    sha256 = "sha256-6Z1GwrOsjjG546ZS+v/q4WL4tHgYPvMga8x4DY+unJs=";
+   };
+ 
+   # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
+@@ -28,10 +21,10 @@ let
+     inherit src;
+ 
+     nativeBuildInputs = [ jdk maven ];
++    buildInputs = [ jre ];
+ 
+     buildPhase = ''
+-      cd main
+-      while mvn -Prelease package -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000; [ $? = 1 ]; do
++      while mvn -Plinux package -Dmaven.repo.local=$out/.m2 -Dmaven.wagon.rto=5000; [ $? = 1 ]; do
+         echo "timeout, restart maven to continue downloading"
+       done
+     '';
+@@ -44,42 +37,50 @@ let
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "195ysv9l861y9d1lvmvi7wmk172ynlba9n233blpaigq88cjn208";
++    outputHash = "sha256-4yHN5hYLjatni8seLOHyuEVnxOdNVia6rY3oPewR+20=";
+   };
+ 
+ in stdenv.mkDerivation rec {
+   inherit pname version src;
+ 
+   buildPhase = ''
+-    cd main
+-    mvn -Prelease package --offline -Dmaven.repo.local=$(cp -dpR ${deps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2
++    mvn -Plinux package --offline -Dmaven.repo.local=$(cp -dpR ${deps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin/ $out/usr/share/cryptomator/libs/
++    mkdir -p $out/bin/ $out/share/cryptomator/libs/ $out/share/cryptomator/mods/
 +
-   jflex = callPackage ../development/libraries/java/jflex { };
++    cp target/libs/* $out/share/cryptomator/libs/
++    cp target/mods/* target/cryptomator-*.jar $out/share/cryptomator/mods/
  
-   lombok = callPackage ../development/libraries/java/lombok { };
+-    cp buildkit/target/libs/* buildkit/target/linux-libs/* $out/usr/share/cryptomator/libs/
++    # The bundeled jffi.so dosn't work on nixos and causes a segmentation fault
++    # we thus replace it with a version build by nixos
++    rm $out/share/cryptomator/libs/jff*.jar
++    cp -f ${jffi}/share/java/jffi-complete.jar $out/share/cryptomator/libs/
+ 
+     makeWrapper ${jre}/bin/java $out/bin/cryptomator \
+-      --add-flags "-classpath '$out/usr/share/cryptomator/libs/*'" \
++      --add-flags "--class-path '$out/share/cryptomator/libs/*'" \
++      --add-flags "--module-path '$out/share/cryptomator/mods'" \
+       --add-flags "-Dcryptomator.settingsPath='~/.config/Cryptomator/settings.json'" \
+-      --add-flags "-Dcryptomator.ipcPortPath='~/.config/Cryptomator/ipcPort.bin'" \
++      --add-flags "-Dcryptomator.ipcSocketPath='~/.config/Cryptomator/ipc.socket'" \
+       --add-flags "-Dcryptomator.logDir='~/.local/share/Cryptomator/logs'" \
+       --add-flags "-Dcryptomator.mountPointsDir='~/.local/share/Cryptomator/mnt'" \
+       --add-flags "-Djdk.gtk.version=3" \
+       --add-flags "-Xss20m" \
+       --add-flags "-Xmx512m" \
+-      --add-flags "org.cryptomator.launcher.Cryptomator" \
+-      --prefix PATH : "$out/usr/share/cryptomator/libs/:${lib.makeBinPath [ jre glib ]}" \
++      --add-flags "-Djavafx.embed.singleThread=true " \
++      --add-flags "-Dawt.useSystemAAFontSettings=on" \
++      --add-flags "--module org.cryptomator.desktop/org.cryptomator.launcher.Cryptomator" \
++      --prefix PATH : "$out/share/cryptomator/libs/:${lib.makeBinPath [ jre glib ]}" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fuse ]}" \
+       --set JAVA_HOME "${jre.home}"
+ 
+     # install desktop entry and icons
+-    cp -r ${icons}/resources/appimage/AppDir/usr/* $out/
++    cp -r ${src}/dist/linux/appimage/resources/AppDir/usr/* $out/
+   '';
+ 
+   nativeBuildInputs = [ autoPatchelfHook maven makeWrapper wrapGAppsHook jdk ];
+-  buildInputs = [ fuse packer jre glib ];
++  buildInputs = [ fuse jre glib jffi ];
+ 
+   meta = with lib; {
+     description = "Free client-side encryption for your cloud files";
