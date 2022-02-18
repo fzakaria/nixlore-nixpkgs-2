@@ -1,15 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.braintree: 4.13.1 -> 4.14.0
-Date: Fri, 18 Feb 2022 08:39:01 +0000
-Message-ID: <160534.merged.1645173541@nixpkgs.nixlore.dev>
-In-Reply-To: <160534@nixpkgs.nixlore.dev>
-References: <160534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-songpal: 0.13 -> 0.14
+Date: Fri, 18 Feb 2022 08:47:35 +0000
+Message-ID: <160550.c1044155135@nixpkgs.nixlore.dev>
+In-Reply-To: <160550@nixpkgs.nixlore.dev>
+References: <160550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160550#issuecomment-1044155135
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c14481fbdf850bfec7ba8c258d92b9d86f863de.
+Result of `nixpkgs-review pr 160550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.songpal
+- python310Packages.python-songpal
+- python39Packages.python-songpal
