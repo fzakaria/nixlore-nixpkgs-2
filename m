@@ -1,64 +1,40 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: gitlab-14.6.1: 7 advisories [8.0]
-Date: Fri, 18 Feb 2022 15:21:13 +0000
-Message-ID: <160646@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: glibc-2.33-117: 3 advisories [9.8]
+Date: Fri, 18 Feb 2022 15:21:16 +0000
+Message-ID: <160647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160647
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0154](https://nvd.nist.gov/vuln/detail/CVE-2022-0154) CVSSv3=8.0 (nixos-unstable)
-* [ ] [CVE-2022-0244](https://nvd.nist.gov/vuln/detail/CVE-2022-0244) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2022-0152](https://nvd.nist.gov/vuln/detail/CVE-2022-0152) CVSSv3=6.5 (nixos-unstable)
-* [ ] [CVE-2022-0172](https://nvd.nist.gov/vuln/detail/CVE-2022-0172) CVSSv3=6.5 (nixos-unstable)
-* [ ] [CVE-2022-0151](https://nvd.nist.gov/vuln/detail/CVE-2022-0151) CVSSv3=4.9 (nixos-unstable)
-* [ ] [CVE-2021-39927](https://nvd.nist.gov/vuln/detail/CVE-2021-39927) CVSSv3=4.3 (nixos-unstable)
-* [ ] [CVE-2022-0125](https://nvd.nist.gov/vuln/detail/CVE-2022-0125) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2022-23218](https://nvd.nist.gov/vuln/detail/CVE-2022-23218) CVSSv3=9.8 (nixos-21.11)
+* [ ] [CVE-2022-23219](https://nvd.nist.gov/vuln/detail/CVE-2022-23219) CVSSv3=9.8 (nixos-21.11)
+* [ ] [CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) CVSSv3=7.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-0154
+### CVE-2022-23218
 
-An issue has been discovered in GitLab affecting all versions starting from 7.7 before 14.4.5, all versions starting from 14.5.0 before 14.5.3, all versions starting from 14.6.0 before 14.6.2. GitLab was vulnerable to a Cross-Site Request Forgery attack that allows a malicious user to have their GitHub project imported on another GitLab user account.
+The deprecated compatibility function svcunix_create in the sunrpc module of the GNU C Library (aka glibc) through 2.34 copies its path argument on the stack without validating its length, which may result in a buffer overflow, potentially resulting in a denial of service or (if an application is not built with a stack protector enabled) arbitrary code execution.
 
-### CVE-2022-0244
+### CVE-2022-23219
 
-An issue has been discovered in GitLab CE/EE affecting all versions starting with 14.5. Arbitrary file read was possible by importing a group was due to incorrect handling of file.
+The deprecated compatibility function clnt_create in the sunrpc module of the GNU C Library (aka glibc) through 2.34 copies its hostname argument on the stack without validating its length, which may result in a buffer overflow, potentially resulting in a denial of service or (if an application is not built with a stack protector enabled) arbitrary code execution.
 
-### CVE-2022-0152
+### CVE-2021-38604
 
-An issue has been discovered in GitLab affecting all versions starting from 13.10 before 14.4.5, all versions starting from 14.5.0 before 14.5.3, all versions starting from 14.6.0 before 14.6.2. GitLab was vulnerable to unauthorized access to some particular fields through the GraphQL API.
-
-### CVE-2022-0172
-
-An issue has been discovered in GitLab CE/EE affecting all versions starting with 12.3. Under certain conditions it was possible to bypass the IP restriction for public projects through GraphQL allowing unauthorised users to read titles of issues, merge requests and milestones.
-
-### CVE-2022-0151
-
-An issue has been discovered in GitLab affecting all versions starting from 12.10 before 14.4.5, all versions starting from 14.5.0 before 14.5.3, all versions starting from 14.6.0 before 14.6.2. GitLab was not correctly handling requests to delete existing packages which could result in a Denial of Service under specific conditions.
-
-### CVE-2021-39927
-
-Server side request forgery protections in GitLab CE/EE versions between 8.4 and 14.4.x, between 14.5.0 and 14.5.x, and between 14.6.0 and 14.6.x would fail to protect against attacks sending requests to localhost on port 80 or 443 if GitLab was configured to run on a port other than 80 or 443
-
-### CVE-2022-0125
-
-An issue has been discovered in GitLab affecting all versions starting from 12.0 before 14.4.5, all versions starting from 14.5.0 before 14.5.3, all versions starting from 14.6.0 before 14.6.2. GitLab was not verifying that a maintainer of a project had the right access to import members from a target project.
+In librt in the GNU C Library (aka glibc) through 2.34, sysdeps/unix/sysv/linux/mq_notify.c mishandles certain NOTIFY_REMOVED data, leading to a NULL pointer dereference. NOTE: this vulnerability was introduced as a side effect of the CVE-2021-33574 fix.
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e.
 
-Cc @fpletz
-Cc @globin
-Cc @krav
-Cc @talyz
-Cc @yayayayaka
-Cc @yu-re-ka
+Cc @edolstra
+Cc @ma27
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160646
+GitHub: https://github.com/NixOS/nixpkgs/issues/160647
