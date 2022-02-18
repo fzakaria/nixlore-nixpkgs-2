@@ -1,36 +1,31 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] haskellPackages.patch: Patch to fix build
-Date: Fri, 18 Feb 2022 17:26:14 +0000
-Message-ID: <160733.patch.7a8de8f5d415@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] haskellPackages.base64: dontCheck
+Date: Fri, 18 Feb 2022 17:26:15 +0000
+Message-ID: <160733.patch.0dcac2951ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <160733@nixpkgs.nixlore.dev>
 References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/7a8de8f5d415098270f07bf397c834fecc6cdffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/0dcac2951ff17fe8090ccac672b80c329d7c80be
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8f960cc4a46c..07e9d4978428 100644
+index 07e9d4978428..de5d068187d9 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1315,8 +1315,11 @@ self: super: {
-   x509-validation = dontCheck super.x509-validation;
-   tls = dontCheck super.tls;
+@@ -2372,6 +2372,8 @@ self: super: {
+   colourista = assert super.colourista.version == "0.1.0.1";
+     doJailbreak super.colourista;
  
--  # Allow building with recent versions of hlint.
--  patch = doJailbreak super.patch;
-+  # 2022-02-27: https://github.com/reflex-frp/patch/pull/40 for bump bounds
-+  patch = appendPatch (pkgs.fetchpatch {
-+    url = "https://github.com/reflex-frp/patch/commit/6affb9a665361377346fac8c579fdf41c9ece844.patch";
-+    sha256 = "sha256-m+Z9HpkOcgGel+PgcftPmtsXcS/7Egi2Ka0KQJljr4Q=";
-+  }) super.patch;
++  # 2022-02-26: https://github.com/emilypi/base64/issues/39
++  base64 = dontCheck super.base64;
+   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
+   system-fileio = doJailbreak super.system-fileio;
  
-   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
-   reflex-dom-core = doDistribute (unmarkBroken (dontCheck (doJailbreak super.reflex-dom-core)));
