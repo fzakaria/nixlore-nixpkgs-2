@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.python-songpal: 0.13 -> 0.14
-Date: Fri, 18 Feb 2022 08:47:35 +0000
-Message-ID: <160550.c1044155135@nixpkgs.nixlore.dev>
+Date: Fri, 18 Feb 2022 08:48:19 +0000
+Message-ID: <160550.r886981713@nixpkgs.nixlore.dev>
 In-Reply-To: <160550@nixpkgs.nixlore.dev>
 References: <160550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160550#issuecomment-1044155135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160550#pullrequestreview-886981713
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.songpal
-- python310Packages.python-songpal
-- python39Packages.python-songpal
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
