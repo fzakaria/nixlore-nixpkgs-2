@@ -1,69 +1,34 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gurk-rs: init at 0.2.3
-Date: Fri, 18 Feb 2022 15:33:20 +0000
-Message-ID: <160665.patch.54c4e7786be3@nixpkgs.nixlore.dev>
-In-Reply-To: <160665@nixpkgs.nixlore.dev>
-References: <160665@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: lens-5.2.6: 2 advisories [9.6]
+Date: Fri, 18 Feb 2022 15:33:45 +0000
+Message-ID: <160666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160665/commits/54c4e7786be361e68c2759608320ec0c7ad15156
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160666
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/gurk-rs/default.nix    | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
+[search](https://search.nix.gsc.io/?q=lens&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=lens+in%3Apath&type=Code)
 
-diff --git a/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix b/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
-new file mode 100644
-index 000000000000..6430ebdd22fc
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/gurk-rs/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv
-+, lib
-+, protobuf
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gurk-rs";
-+  version = "0.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "boxdot";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-Mko5udM8BY50uUwn7xESxB+s0MEO1kAJX4Dt/DnEEa4=";
-+  };
-+
-+  cargoHash = "sha256-pYMMgBvLsqkj2peouDQK1vn97ByUjtdCrkbzuZZLXrY=";
-+  buildInputs = [ protobuf ];
-+
-+  PROTOC = "${protobuf}/bin/protoc";
-+
-+  meta = with lib; {
-+    description = "Signal Messenger client for terminal";
-+    homepage = "https://github.com/boxdot/gurk-rs";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ devhell ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7596f735fd6..36ae279716a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25649,6 +25649,8 @@ with pkgs;
-     fftw = fftwSinglePrec;
-   };
- 
-+  gurk-rs = callPackage ../applications/networking/instant-messengers/gurk-rs { };
-+
-   gjay = callPackage ../applications/audio/gjay { };
- 
-   photivo = callPackage ../applications/graphics/photivo { };
+* [ ] [CVE-2021-44458](https://nvd.nist.gov/vuln/detail/CVE-2021-44458) CVSSv3=9.6 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-23154](https://nvd.nist.gov/vuln/detail/CVE-2021-23154) CVSSv3=7.8 (nixos-21.11, nixos-unstable)
+
+## CVE details
+
+### CVE-2021-44458
+
+Linux users running Lens 5.2.6 and earlier could be compromised by visiting a malicious website. The malicious website could make websocket connections from the victim's browser to Lens and so operate the local terminal feature. This would allow the attacker to execute arbitrary commands as the Lens user.
+
+### CVE-2021-23154
+
+In Lens prior to 5.3.4, custom helm chart configuration creates helm commands from string concatenation of provided arguments which are then executed in the user's shell. Arguments can be provided which cause arbitrary shell commands to run on the system.
+
+-----
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+
+Cc @dbirks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160666
