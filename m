@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniserve: 0.19.0 -> 0.19.1
-Date: Fri, 18 Feb 2022 18:29:24 +0000
-Message-ID: <160739.patch.57aa4985d5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <160739@nixpkgs.nixlore.dev>
-References: <160739@nixpkgs.nixlore.dev>
+Subject: Ancient bitmap Lucida fonts are included when unfree packages and xserver are enabled
+Date: Fri, 18 Feb 2022 18:35:56 +0000
+Message-ID: <160740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160739/commits/57aa4985d5d9d068b4a74325fcb48f2c992a45e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160740
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/miniserve/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+https://github.com/NixOS/nixpkgs/blob/3ddc71525fd0d12083620b8d2b181f62e73ffff0/nixos/modules/config/fonts/fonts.nix#L41-L47
 
-diff --git a/pkgs/tools/misc/miniserve/default.nix b/pkgs/tools/misc/miniserve/default.nix
-index 6254e90e6b6c..46a979d07370 100644
---- a/pkgs/tools/misc/miniserve/default.nix
-+++ b/pkgs/tools/misc/miniserve/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "miniserve";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "svenstaro";
-     repo = "miniserve";
-     rev = "v${version}";
--    sha256 = "sha256-2/LBldSIiAFMY8ytMurbPfLQoKn1FNn6hfMozD48LaI=";
-+    sha256 = "sha256-pKNcgrhq5sh6AXKCStAIYAjTpW+tcnSheFHohp+Z84k=";
-   };
- 
--  cargoSha256 = "sha256-0EuYYaH0Quy6wvuUsy9u/ayf/8zToTtTJzvYCWNk8ac=";
-+  cargoSha256 = "sha256-QonLcAixRR7HEefU6D7cSF/stWFodWLWQI7HAkPJHrY=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config zlib ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+Bitmap Lucida fonts are included if `config.services.xserver.enable` and `config.nixpkgs.config.allowUnfree` are enabled.
+
+I think it would be better if these bitmap fonts were not included at all. When a website like XKCD asks for Lucida and you get these bitmap fonts it's not great.
+
+It's confusing having an issue like this which only happens when `allowUnfree` is enabled as it's less obvious where they are coming from.
+
+See https://discourse.nixos.org/t/cant-make-lucida-font-work-with-home-manager/14143 for some discussion.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable `services.xserver.enable`
+2. Enable `nixpkgs.config.allowUnfree`
+3. You now have bitmap lucida fonts
+
+### Expected behavior
+Never include these fonts by default.  
+Maybe also add an option to the fonts module to allow disabling the fonts that get included if `xserver.enable` is set.
+
+### Screenshots
+Here is an example of what these look like:
+![](https://discourse.nixos.org/uploads/default/original/2X/c/c5d27e4466486add021860a235a9f5cc9f3dcfe8.png)
+
+### Notify maintainers
+No maintainers, last touched by @rnhmjoj 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.19-xanmod1-tt, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0pre20220127_558c4ee`
+ - channels(root): `"nixos-21.11.333896.a640d8394f3"`
+ - channels(lun): `""`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160740
