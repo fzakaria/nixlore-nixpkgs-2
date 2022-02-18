@@ -1,27 +1,18 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
-Date: Fri, 18 Feb 2022 22:43:32 +0000
-Message-ID: <160782.rc810383940@nixpkgs.nixlore.dev>
-In-Reply-To: <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
-References: <160782@nixpkgs.nixlore.dev> <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] lens: 5.2.6 -> 5.3.4
+Date: Fri, 18 Feb 2022 22:46:38 +0000
+Message-ID: <160785.c1045297567@nixpkgs.nixlore.dev>
+In-Reply-To: <160785@nixpkgs.nixlore.dev>
+References: <160785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r810383940
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160785#issuecomment-1045297567
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    cd $out/share
-> +    exec $out/bin/rustdesk-unwrapped "\$@"
-> +    EOF
-> +
-> +    install -Dm0644 $src/logo.svg $out/share/icons/hicolor/scalable/apps/rustdesk.svg
-> +
-> +    install -Dm0644 /dev/stdin "$out/share/applications/rustdesk.desktop"  << EOF
-> +    [Desktop Entry]
+Closes #160666
 
-This could be using `makeDesktopItem`, I think
+Fixes CVE-2021-23154
+Fixes CVE-2021-44458
