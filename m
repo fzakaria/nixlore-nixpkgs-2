@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freac: 1.1.5 -> 1.1.6
-Date: Fri, 18 Feb 2022 08:30:39 +0000
-Message-ID: <160585.patch.afe6a2b93098@nixpkgs.nixlore.dev>
-In-Reply-To: <160585@nixpkgs.nixlore.dev>
-References: <160585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.slack-sdk: 3.14.1 -> 3.15.0
+Date: Fri, 18 Feb 2022 08:30:58 +0000
+Message-ID: <160577.c1044136057@nixpkgs.nixlore.dev>
+In-Reply-To: <160577@nixpkgs.nixlore.dev>
+References: <160577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160585/commits/afe6a2b93098a99ed36b4c8449da7d5235b8efd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160577#issuecomment-1044136057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/freac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 160577` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/freac/default.nix b/pkgs/applications/audio/freac/default.nix
-index 89c4847ededf..ef4a6bc21afc 100644
---- a/pkgs/applications/audio/freac/default.nix
-+++ b/pkgs/applications/audio/freac/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freac";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "enzo1982";
-     repo = "freac";
-     rev = "v${version}";
--    sha256 = "sha256-cRmN9D/+FLiXqZW/PYhw61EoZuL3y61YtQ/ZNjnhfmY=";
-+    sha256 = "sha256-PDFc/RhxIe6M3lfVHE1QmJnu5Sy+q/yrXrXPV/8X51o=";
-   };
- 
-   buildInputs = [
+  3 packages built:
+
+- ntfy
+- python310Packages.slack-sdk
+- python39Packages.slack-sdk
