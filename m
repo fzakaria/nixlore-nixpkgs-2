@@ -1,17 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firejail generating invalid script when Fish is in use
-Date: Fri, 18 Feb 2022 23:09:37 +0000
-Message-ID: <160389.c1045326012@nixpkgs.nixlore.dev>
-In-Reply-To: <160389@nixpkgs.nixlore.dev>
-References: <160389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chispa: init at 0.8.3
+Date: Fri, 18 Feb 2022 23:21:06 +0000
+Message-ID: <160387.c1045335905@nixpkgs.nixlore.dev>
+In-Reply-To: <160387@nixpkgs.nixlore.dev>
+References: <160387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160389#issuecomment-1045326012
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160387#issuecomment-1045335905
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asking me definitely made sense, it just happened to not work but nothing to be sorry about.
+@IvarWithoutBones This lib depends on Apache Spark being installed. Do you know a way to test it?
 
-But I am not sure about the motivations of choices in the module, so I am not qualified to discuss trade-offs between fish behaviour and shells somewhat closer to POSIX.
+```
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: chispa
+Can't find Apache Spark. Please set environment variable SPARK_HOME to root of installation!
+```
