@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution: 3.42.3 -> 3.42.4
-Date: Fri, 18 Feb 2022 17:14:51 +0000
-Message-ID: <160727.merged.1645204491@nixpkgs.nixlore.dev>
-In-Reply-To: <160727@nixpkgs.nixlore.dev>
-References: <160727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] grafana: 8.3.6 -> 8.4.1
+Date: Fri, 18 Feb 2022 17:18:12 +0000
+Message-ID: <160731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160727
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160731
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175f56c72ad34a296c8a0ef48c17d20d7ff9c099.
+Bot-based backport to `release-21.11`, triggered by a label in #160512.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160731
+base-commit: 4afca382d80b68bff9e154a97210e5a7bf5df8b3
