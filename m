@@ -1,46 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: go-1.17.6: 3 advisories [9.1]
-Date: Fri, 18 Feb 2022 15:28:14 +0000
-Message-ID: <160652@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: gradle-6.9.1: 1 advisory [7.5]
+Date: Fri, 18 Feb 2022 15:28:16 +0000
+Message-ID: <160653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160653
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gradle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gradle+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23806](https://nvd.nist.gov/vuln/detail/CVE-2022-23806) CVSSv3=9.1 (nixos-unstable)
-* [ ] [CVE-2022-23772](https://nvd.nist.gov/vuln/detail/CVE-2022-23772) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2022-23773](https://nvd.nist.gov/vuln/detail/CVE-2022-23773) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-23630](https://nvd.nist.gov/vuln/detail/CVE-2022-23630) CVSSv3=7.5 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-23806
+### CVE-2022-23630
 
-Curve.IsOnCurve in crypto/elliptic in Go before 1.16.14 and 1.17.x before 1.17.7 can incorrectly return true in situations with a big.Int value that is not a valid field element.
-
-### CVE-2022-23772
-
-Rat.SetString in math/big in Go before 1.16.14 and 1.17.x before 1.17.7 has an overflow that can lead to Uncontrolled Memory Consumption.
-
-### CVE-2022-23773
-
-cmd/go in Go before 1.16.14 and 1.17.x before 1.17.7 can misinterpret branch names that falsely appear to be version tags. This can lead to incorrect access control if an actor is supposed to be able to create branches but not tags.
+Gradle is a build tool with a focus on build automation and support for multi-language development. In some cases, Gradle may skip that verification and accept a dependency that would otherwise fail the build as an untrusted external artifact. This occurs when dependency verification is disabled on one or more configurations and those configurations have common dependencies with other configurations that have dependency verification enabled. If the configuration that has dependency verification disabled is resolved first, Gradle does not verify the common dependencies for the configuration that has dependency verification enabled. Gradle 7.4 fixes that issue by validating artifacts at least once if they are present in a resolved configuration that has dependency verification active. For users who cannot update either do not use `ResolutionStrategy.disableDependencyVerification()` and do not use plugins that use that method to disable dependency verification for a single configuration or make sure resolution of configuration that disable that feature do not happen in builds that resolve configuration where the feature is enabled.
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e.
 
-Cc @Frostman
-Cc @c00w
-Cc @cstrahan
-Cc @kalbasit
-Cc @mic92
-Cc @orivej
-Cc @rvolosatovs
-Cc @zowoq
+Cc @lorenzleutgeb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160652
+GitHub: https://github.com/NixOS/nixpkgs/issues/160653
