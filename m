@@ -1,22 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdtoolkit: init at 3.3.1
-Date: Fri, 18 Feb 2022 22:25:27 +0000
-Message-ID: <160040.c1045276042@nixpkgs.nixlore.dev>
-In-Reply-To: <160040@nixpkgs.nixlore.dev>
-References: <160040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 1.16.0 -> 1.17.0
+Date: Fri, 18 Feb 2022 23:32:43 +0000
+Message-ID: <159640.c1045347044@nixpkgs.nixlore.dev>
+In-Reply-To: <159640@nixpkgs.nixlore.dev>
+References: <159640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160040#issuecomment-1045276042
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159640#issuecomment-1045347044
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code looks good :blush: 
+Why did you close this? We want both PRs actually.
 
-Just a few issues with the commits, could you rename them to something like this?
-```bash
-* maintainers: add shiryel # first
-* gdtoolkit: init at 3.3.1 # second
-```
-That way you can also include the `meta.maintainers` addition in the original commit, since we want to have every commit building/abiding guidelines.
+Edit: Since the branch was deleted I reopened it as #160794.
+
+I want this update and 3.10 support to fix more things for openstack and python 3.10.
