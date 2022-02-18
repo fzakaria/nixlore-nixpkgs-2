@@ -1,31 +1,38 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: open-policy-agent-0.35.0: 1 advisory [5.3]
-Date: Fri, 18 Feb 2022 15:39:41 +0000
-Message-ID: <160690@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: peertube-3.4.1: 2 advisories [5.3]
+Date: Fri, 18 Feb 2022 15:39:43 +0000
+Message-ID: <160691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160691
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=open-policy-agent&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=open-policy-agent+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=peertube&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=peertube+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23628](https://nvd.nist.gov/vuln/detail/CVE-2022-23628) CVSSv3=5.3 (nixos-unstable)
+* [ ] [CVE-2022-0508](https://nvd.nist.gov/vuln/detail/CVE-2022-0508) CVSSv3=5.3 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0170](https://nvd.nist.gov/vuln/detail/CVE-2022-0170) CVSSv3=4.3 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-23628
+### CVE-2022-0508
 
-OPA is an open source, general-purpose policy engine. Under certain conditions, pretty-printing an abstract syntax tree (AST) that contains synthetic nodes could change the logic of some statements by reordering array literals. Example of policies impacted are those that parse and compare web paths. **All of these** three conditions have to be met to create an adverse effect: 1. An AST of Rego had to be **created programmatically** such that it ends up containing terms without a location (such as wildcard variables). 2. The AST had to be **pretty-printed** using the `github.com/open-policy-agent/opa/format` package. 3. The result of the pretty-printing had to be **parsed and evaluated again** via an OPA instance using the bundles, or the Golang packages. If any of these three conditions are not met, you are not affected. Notably, all three would be true if using **optimized bundles**, i.e. bundles created with `opa build -O=1` or higher. In that case, the optimizer would fulfil condition (1.), the result of that would be pretty-printed when writing the bundle to disk, fulfilling (2.). When the bundle was then used, we'd satisfy (3.). As a workaround users may disable optimization when creating bundles.
+Server-Side Request Forgery (SSRF) in GitHub repository chocobozzz/peertube prior to f33e515991a32885622b217bf2ed1d1b0d9d6832
+
+### CVE-2022-0170
+
+peertube is vulnerable to Improper Access Control
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
-Cc @06kellyjac
-Cc @kalbasit
-Cc @nlewo
+Cc @immae
+Cc @izorkin
+Cc @matthiasbeyer
+Cc @mohe2015
+Cc @stevenroose
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160690
+GitHub: https://github.com/NixOS/nixpkgs/issues/160691
