@@ -1,38 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: peertube-3.4.1: 2 advisories [5.3]
-Date: Fri, 18 Feb 2022 15:39:43 +0000
-Message-ID: <160691@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: phoronix-test-suite-10.8.0: 1 advisory [4.3]
+Date: Fri, 18 Feb 2022 15:39:45 +0000
+Message-ID: <160692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160692
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=peertube&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=peertube+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=phoronix-test-suite&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=phoronix-test-suite+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0508](https://nvd.nist.gov/vuln/detail/CVE-2022-0508) CVSSv3=5.3 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0170](https://nvd.nist.gov/vuln/detail/CVE-2022-0170) CVSSv3=4.3 (nixos-21.11, nixos-unstable)
+* [x] [CVE-2022-0238](https://nvd.nist.gov/vuln/detail/CVE-2022-0238) CVSSv3=4.3 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0508
+### CVE-2022-0238
 
-Server-Side Request Forgery (SSRF) in GitHub repository chocobozzz/peertube prior to f33e515991a32885622b217bf2ed1d1b0d9d6832
-
-### CVE-2022-0170
-
-peertube is vulnerable to Improper Access Control
+phoronix-test-suite is vulnerable to Cross-Site Request Forgery (CSRF)
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-unstable: 5aaed40d22f.
 
-Cc @immae
-Cc @izorkin
-Cc @matthiasbeyer
-Cc @mohe2015
-Cc @stevenroose
+Cc @davidak
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160691
+GitHub: https://github.com/NixOS/nixpkgs/issues/160692
