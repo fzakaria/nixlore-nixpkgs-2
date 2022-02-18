@@ -1,29 +1,15 @@
-From: "ghedamat" <ghedamat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elixir iex segfaults on Apple m1
-Date: Sun, 06 Feb 2022 15:50:59 +0000
-Message-ID: <130665.c1030859645@nixpkgs.nixlore.dev>
-In-Reply-To: <130665@nixpkgs.nixlore.dev>
-References: <130665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added krunner-symbols
+Date: Fri, 18 Feb 2022 01:22:38 +0000
+Message-ID: <130588.c1043704357@nixpkgs.nixlore.dev>
+In-Reply-To: <130588@nixpkgs.nixlore.dev>
+References: <130588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130665#issuecomment-1030859645
-X-GitHub-Login: ghedamat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130588#issuecomment-1043704357
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@polynomialspace sorry for the late reply.
-
-I verified 2 days ago that if Nix is installed in aarch64 "mode" things work fine
-
-if one instead installs Nix passing x86_64 as the arch
-```
-arch -arch x86_64 sh <(curl -L https://nixos.org/nix/install)
-```
-(which we have to do at work for other reasons)
-
-then it's still broken, this is very much in line with the fact that this is an issue with Rosetta2
-
-thanks again!
-
-It might be ok to close this given the limited scope and that there's a fix if one uses the "right" arch
+@hqurve is there anything special I have to do to be able to use this? I added this to my `environment.systemPackages` but the plugin never showed up in `krunner`.
