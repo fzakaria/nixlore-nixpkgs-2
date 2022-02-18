@@ -1,47 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fscrypt-experimental: 0.3.1 -> 0.3.2
-Date: Fri, 18 Feb 2022 19:12:25 +0000
-Message-ID: <160747.patch.b56e930bc2ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fscrypt-experimental: 0.3.2 -> 0.3.3
+Date: Fri, 18 Feb 2022 19:12:26 +0000
+Message-ID: <160747.patch.4cc33ec35795@nixpkgs.nixlore.dev>
 In-Reply-To: <160747@nixpkgs.nixlore.dev>
 References: <160747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160747/commits/b56e930bc2ce551572b931250e21d5bf4ce73af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160747/commits/4cc33ec35795e6c3bffd54aca936c1d209ff9ab3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2022-25326
+Fixes CVE-2022-25327
+Fixes CVE-2022-25328
 ---
- pkgs/os-specific/linux/fscrypt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/fscrypt/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/fscrypt/default.nix b/pkgs/os-specific/linux/fscrypt/default.nix
-index 226c6e1c72ad..e437b0b96caa 100644
+index e437b0b96caa..e967dea1c3e1 100644
 --- a/pkgs/os-specific/linux/fscrypt/default.nix
 +++ b/pkgs/os-specific/linux/fscrypt/default.nix
 @@ -4,13 +4,13 @@
  
  buildGoModule rec {
    pname = "fscrypt";
--  version = "0.3.1";
-+  version = "0.3.2";
+-  version = "0.3.2";
++  version = "0.3.3";
  
    src = fetchFromGitHub {
      owner = "google";
      repo = "fscrypt";
      rev = "v${version}";
--    sha256 = "0gi91vm0ai4vjzj6cfnjsfy8kbfxjiq2n7jnbhf5470qbx49qixr";
-+    sha256 = "sha256-1pXeqG7RZRT6EgWVnjBp2Ea4Cr2Y3xXa//30JXIZJec=";
+-    sha256 = "sha256-1pXeqG7RZRT6EgWVnjBp2Ea4Cr2Y3xXa//30JXIZJec=";
++    hash = "sha256-kkcZuX8tB7N8l9O3X6H92EqEqdAcqSbX+pwr7GrcRFY=";
    };
  
    postPatch = ''
-@@ -19,7 +19,7 @@ buildGoModule rec {
-       --replace "/usr/local" "$out"
+@@ -27,11 +27,15 @@ buildGoModule rec {
+   buildInputs = [ pam ];
+ 
+   buildPhase = ''
++    runHook preBuild
+     make
++    runHook postBuild
    '';
  
--  vendorSha256 = "1gw3q2pn8v6n9wkl5881rbxglislnr98a9gjqnqm894gnz7hfdzb";
-+  vendorSha256 = "sha256-6zcHz7ePJFSxxfIlhVK2VEf6+soBoUInT9ZsZK/Ag78=";
+   installPhase = ''
++    runHook preInstall
+     make install
++    runHook postInstall
+   '';
  
-   doCheck = false;
- 
+   meta = with lib; {
