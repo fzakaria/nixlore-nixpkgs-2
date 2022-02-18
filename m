@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "henningphan" <henningphan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Fri, 18 Feb 2022 20:42:50 +0000
-Message-ID: <158605.c1045155794@nixpkgs.nixlore.dev>
-In-Reply-To: <158605@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev>
+Subject: Re: vimdot not displaying graph on darwin
+Date: Fri, 18 Feb 2022 21:00:23 +0000
+Message-ID: <158764.c1045182827@nixpkgs.nixlore.dev>
+In-Reply-To: <158764@nixpkgs.nixlore.dev>
+References: <158764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#issuecomment-1045155794
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158764#issuecomment-1045182827
+X-GitHub-Login: henningphan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And one more goodie. Moved matrix-synapse out of the `misc` hell.
+I tried some dot invocation and it wasnt really helpful, the best I could think of would be using e.g. using dot to produce jpg and some webserver to see it on the browser which automatically refresh it by using inotify.
