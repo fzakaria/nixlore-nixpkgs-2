@@ -1,40 +1,59 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.typed-ast: 1.5.1 -> 1.5.2
-Date: Fri, 18 Feb 2022 23:45:19 +0000
-Message-ID: <160797.patch.b79405c62701@nixpkgs.nixlore.dev>
-In-Reply-To: <160797@nixpkgs.nixlore.dev>
-References: <160797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.oslo-config: 8.7.1 -> 8.8.0
+Date: Fri, 18 Feb 2022 23:45:56 +0000
+Message-ID: <160788.c1045365720@nixpkgs.nixlore.dev>
+In-Reply-To: <160788@nixpkgs.nixlore.dev>
+References: <160788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160797/commits/b79405c627010f429b95879b7ef9650f139b198b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160788#issuecomment-1045365720
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typed-ast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
-index c4977ab08292..87116017063d 100644
---- a/pkgs/development/python-modules/typed-ast/default.nix
-+++ b/pkgs/development/python-modules/typed-ast/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "typed-ast";
--  version = "1.5.1";
-+  version = "1.5.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "python";
-     repo = "typed_ast";
-     rev = version;
--    hash = "sha256-qfXMT+rSf/WcWHpkg4VZXZMYj/5IKQWAKRsxQ0TRzPU=";
-+    hash = "sha256-Ul1FIS1a1f8l3tX+m8Bj/LsLQW1sXJv6XzEZ9zh8rfI=";
-   };
- 
-   checkInputs = [
+Result of `nixpkgs-review pr 160788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages failed to build and already failed to build on hydra master:
+
+- python310Packages.keystoneauth1: log was empty
+- python310Packages.openstacksdk: log was empty
+- python310Packages.osc-lib: log was empty
+- python310Packages.oslo-concurrency: log was empty
+- python310Packages.oslo-config: log was empty
+- python310Packages.oslo-db: log was empty
+- python310Packages.oslo-log: log was empty
+- python310Packages.python-cinderclient: log was empty
+- python310Packages.python-glanceclient: log was empty
+- python310Packages.python-heatclient: log was empty
+- python310Packages.python-ironicclient: log was empty
+- python310Packages.python-keystoneclient: log was empty
+- python310Packages.python-manilaclient: log was empty
+- python310Packages.python-novaclient: log was empty
+- python310Packages.python-openstackclient: log was empty
+- python310Packages.python-swiftclient: log was empty
+- python310Packages.subunit2sql: log was empty
+- python310Packages.tempest: log was empty
+- python39Packages.python-glanceclient: log was empty
+
+17 packages built:
+
+- openstackclient (python39Packages.python-openstackclient)
+- python39Packages.keystoneauth1
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-concurrency
+- python39Packages.oslo-config
+- python39Packages.oslo-db
+- python39Packages.oslo-log
+- python39Packages.python-cinderclient
+- python39Packages.python-heatclient
+- python39Packages.python-ironicclient
+- python39Packages.python-keystoneclient
+- python39Packages.python-manilaclient
+- python39Packages.python-novaclient
+- swiftclient (python39Packages.python-swiftclient)
+- python39Packages.subunit2sql
+- python39Packages.tempest
