@@ -1,68 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.python-manilaclient: install man page
-Date: Fri, 18 Feb 2022 15:14:12 +0000
-Message-ID: <160634.patch.e43c69654009@nixpkgs.nixlore.dev>
-In-Reply-To: <160634@nixpkgs.nixlore.dev>
-References: <160634@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: SharpZipLib-0.86.0: 1 advisory [9.8]
+Date: Fri, 18 Feb 2022 15:20:48 +0000
+Message-ID: <160635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160634/commits/e43c6965400998b552428a4146a064df98dfa635
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160635
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-manilaclient/default.nix             | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+[search](https://search.nix.gsc.io/?q=SharpZipLib&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=SharpZipLib+in%3Apath&type=Code)
 
-diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
-index 21f29efb28f3..a2da2e4f4a76 100644
---- a/pkgs/development/python-modules/python-manilaclient/default.nix
-+++ b/pkgs/development/python-modules/python-manilaclient/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , buildPythonApplication
- , fetchPypi
-+, installShellFiles
- , pbr
-+, openstackdocstheme
- , oslo-config
- , oslo-log
- , oslo-serialization
-@@ -9,6 +11,8 @@
- , prettytable
- , requests
- , simplejson
-+, sphinx
-+, sphinxcontrib-programoutput
- , Babel
- , osc-lib
- , python-keystoneclient
-@@ -25,6 +29,13 @@ buildPythonApplication rec {
-     sha256 = "sha256-6iAed0mtEYHguYq4Rlh4YWT8E5hNqBYPcnG9/8RMspo=";
-   };
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+    openstackdocstheme
-+    sphinx
-+    sphinxcontrib-programoutput
-+  ];
-+
-   propagatedBuildInputs = [
-     pbr
-     oslo-config
-@@ -40,6 +51,12 @@ buildPythonApplication rec {
-     debtcollector
-   ];
- 
-+  postInstall = ''
-+    export PATH=$out/bin:$PATH
-+    sphinx-build -a -E -d doc/build/doctrees -b man doc/source doc/build/man
-+    installManPage doc/build/man/python-manilaclient.1
-+  '';
-+
-   # Checks moved to 'passthru.tests' to workaround infinite recursion
-   doCheck = false;
- 
+* [ ] [CVE-2021-32840](https://nvd.nist.gov/vuln/detail/CVE-2021-32840) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
+
+## CVE details
+
+### CVE-2021-32840
+
+SharpZipLib (or #ziplib) is a Zip, GZip, Tar and BZip2 library. Prior to version 1.3.3, a TAR file entry `../evil.txt` may be extracted in the parent directory of `destFolder`. This leads to arbitrary file write that may lead to code execution. The vulnerability was patched in version 1.3.3.
+
+-----
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160635
