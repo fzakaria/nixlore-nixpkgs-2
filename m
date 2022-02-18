@@ -1,39 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: connman-1.40: 3 advisories [9.1]
-Date: Fri, 18 Feb 2022 15:21:05 +0000
-Message-ID: <160642@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: flatpak-1.12.2: 2 advisories [8.6]
+Date: Fri, 18 Feb 2022 15:21:07 +0000
+Message-ID: <160643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160643
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=connman&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=connman+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=flatpak&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=flatpak+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23096](https://nvd.nist.gov/vuln/detail/CVE-2022-23096) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-23097](https://nvd.nist.gov/vuln/detail/CVE-2022-23097) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-23098](https://nvd.nist.gov/vuln/detail/CVE-2022-23098) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-43860](https://nvd.nist.gov/vuln/detail/CVE-2021-43860) CVSSv3=8.6 (nixos-unstable)
+* [ ] [CVE-2022-21682](https://nvd.nist.gov/vuln/detail/CVE-2022-21682) CVSSv3=6.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-23096
+### CVE-2021-43860
 
-An issue was discovered in the DNS proxy in Connman through 1.40. The TCP server reply implementation lacks a check for the presence of sufficient Header Data, leading to an out-of-bounds read.
+Flatpak is a Linux application sandboxing and distribution framework. Prior to versions 1.12.3 and 1.10.6, Flatpak doesn't properly validate that the permissions displayed to the user for an app at install time match the actual permissions granted to the app at runtime, in the case that there's a null byte in the metadata file of an app. Therefore apps can grant themselves permissions without the consent of the user. Flatpak shows permissions to the user during install by reading them from the "xa.metadata" key in the commit metadata. This cannot contain a null terminator, because it is an untrusted GVariant. Flatpak compares these permissions to the *actual* metadata, from the "metadata" file to ensure it wasn't lied to. However, the actual metadata contents are loaded in several places where they are read as simple C-style strings. That means that, if the metadata file includes a null terminator, only the content of the file from *before* the terminator gets compared to xa.metadata. Thus, any permissions that appear in the metadata file after a null terminator are applied at runtime but not shown to the user. So maliciously crafted apps can give themselves hidden permissions. Users who have Flatpaks installed from untrusted sources are at risk in case the Flatpak has a maliciously crafted metadata file, either initially or in an update. This issue is patched in versions 1.12.3 and 1.10.6. As a workaround, users can manually check the permissions of installed apps by checking the metadata file or the xa.metadata key on the commit metadata.
 
-### CVE-2022-23097
+### CVE-2022-21682
 
-An issue was discovered in the DNS proxy in Connman through 1.40. forward_dns_reply mishandles a strnlen call, leading to an out-of-bounds read.
-
-### CVE-2022-23098
-
-An issue was discovered in the DNS proxy in Connman through 1.40. The TCP server reply implementation has an infinite loop if no data is received.
+Flatpak is a Linux application sandboxing and distribution framework. A path traversal vulnerability affects versions of Flatpak prior to 1.12.3 and 1.10.6. flatpak-builder applies `finish-args` last in the build. At this point the build directory will have the full access that is specified in the manifest, so running `flatpak build` against it will gain those permissions. Normally this will not be done, so this is not problem. However, if `--mirror-screenshots-url` is specified, then flatpak-builder will launch `flatpak build --nofilesystem=host appstream-utils mirror-screenshots` after finalization, which can lead to issues even with the `--nofilesystem=host` protection. In normal use, the only issue is that these empty directories can be created wherever the user has write permissions. However, a malicious application could replace the `appstream-util` binary and potentially do something more hostile. This has been resolved in Flatpak 1.12.3 and 1.10.6 by changing the behaviour of `--nofilesystem=home` and `--nofilesystem=host`.
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-unstable: 5aaed40d22f.
 
-Cc @matejc
+Cc @jtojnar
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160642
+GitHub: https://github.com/NixOS/nixpkgs/issues/160643
