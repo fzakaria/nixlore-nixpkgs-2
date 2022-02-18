@@ -1,29 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: pipenv-2021.11.23: 1 advisory [8.6]
-Date: Fri, 18 Feb 2022 15:39:47 +0000
-Message-ID: <160693@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: pjsip-2.11.1: 2 advisories [9.1]
+Date: Fri, 18 Feb 2022 15:39:51 +0000
+Message-ID: <160694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160694
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pipenv&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pipenv+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=pjsip&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pjsip+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-21668](https://nvd.nist.gov/vuln/detail/CVE-2022-21668) CVSSv3=8.6 (nixos-unstable)
+* [ ] [CVE-2022-21722](https://nvd.nist.gov/vuln/detail/CVE-2022-21722) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-21723](https://nvd.nist.gov/vuln/detail/CVE-2022-21723) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-21668
+### CVE-2022-21722
 
-pipenv is a Python development workflow tool. Starting with version 2018.10.9 and prior to version 2022.1.8, a flaw in pipenv's parsing of requirements files allows an attacker to insert a specially crafted string inside a comment anywhere within a requirements.txt file, which will cause victims who use pipenv to install the requirements file to download dependencies from a package index server controlled by the attacker. By embedding malicious code in packages served from their malicious index server, the attacker can trigger arbitrary remote code execution (RCE) on the victims' systems. If an attacker is able to hide a malicious `--index-url` option in a requirements file that a victim installs with pipenv, the attacker can embed arbitrary malicious code in packages served from their malicious index server that will be executed on the victim's host during installation (remote code execution/RCE). When pip installs from a source distribution, any code in the setup.py is executed by the install process. This issue is patched in version 2022.1.8. The GitHub Security Advisory contains more information about this vulnerability.
+PJSIP is a free and open source multimedia communication library written in C language implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE. In version 2.11.1 and prior, there are various cases where it is possible that certain incoming RTP/RTCP packets can potentially cause out-of-bound read access. This issue affects all users that use PJMEDIA and accept incoming RTP/RTCP. A patch is available as a commit in the `master` branch. There are no known workarounds.
+
+### CVE-2022-21723
+
+PJSIP is a free and open source multimedia communication library written in C language implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE. In versions 2.11.1 and prior, parsing an incoming SIP message that contains a malformed multipart can potentially cause out-of-bound read access. This issue affects all PJSIP users that accept SIP multipart. The patch is available as commit in the `master` branch. There are no known workarounds.
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
-Cc @berdario
+Cc @olynch
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160693
+GitHub: https://github.com/NixOS/nixpkgs/issues/160694
