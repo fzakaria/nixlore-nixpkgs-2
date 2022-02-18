@@ -1,35 +1,40 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] memtest86-efi: 8.4 -> 9.3.1000
-Date: Fri, 18 Feb 2022 01:53:57 +0000
-Message-ID: <160490.rc809614319@nixpkgs.nixlore.dev>
-In-Reply-To: <160490.patch.58bdabab1ad7@nixpkgs.nixlore.dev>
-References: <160490@nixpkgs.nixlore.dev> <160490.patch.58bdabab1ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: enable ISO9660_FS module
+Date: Fri, 18 Feb 2022 01:54:22 +0000
+Message-ID: <160539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160490#discussion_r809614319
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160539
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/memtest86-efi/default.nix b/pkgs/tools/misc/memtest86-efi/default.nix
-> @@ -8,23 +8,13 @@
-> [...]
-> -    # It does look like redistribution is okay, so if we had somewhere to host
-> -    # binaries that we make sure to version, then we could probably keep up
-> -    # with the latest versions released by the company.
-> -    url = "https://www.memtest86.com/downloads/memtest86-${version}-usb.zip";
-> -    sha256 = "sha256-jh4FKCYZbOQhRv6B7N8Hmw6RQCQvbBGaGFTMLwM1nk8=";
-> +    # We're using the Internet Archive Wayback Machine because the company developing MemTest86 has stopped providing a versioned download link for the latest version:
-> +    # https://forums.passmark.com/memtest86/44494-version-8-1-distribution-file-is-not-versioned
-> +    url = "https://web.archive.org/web/20211111004725/https://www.memtest86.com/downloads/memtest86-usb.zip";
+###### Motivation for this change
+Arm64 devices supporting UEFI should be able to boot the NixOS ISO installation image.  However, the module for the ISO9660 filesystem used in the ISO installation image is not enabled by default in the arm64 defconfig. For the generic aarch64 kernel we build, the filesystem module is implicitly enabled by `autoModules=true`. But, if the user wants to build an ISO with a custom kernel and sets `autoModules=false`, then the installation image is unable to mount its own root filesystem.
 
-@aanderse Ah, sorry, I'm trying to say that since this binary is being downloaded from web.archive.org, you could potentially change the date in the URL to get an older version of the www.memtest86.com site, which would likely have `memtest86-efi-8.4` instead of 9.3.1000.
+###### Things done
 
-This would be a way to prevent bumping a major version on a stable branch.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
------------------------------------
-
-Although like I said above, this would be slightly more work than just going ahead and merging this PR as-is.  I probably won't have time in the next week or two to review this, but I'm happy to hand this over to either of you, @aanderse @ajs124.  If you want to test and merge-in as-is, please feel free.  If you want to fix up the URL so that it gets the 8.4 version and test and merge-in, please feel free to do that instead.
-
-And, of course, please feel free to add yourself as a maintainer.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160539
+base-commit: 705cd79939733ef8dd51240fc94382de9e7cadb0
