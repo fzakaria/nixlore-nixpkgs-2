@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grpc: 1.43.0 -> 1.44.0
-Date: Fri, 18 Feb 2022 16:16:59 +0000
-Message-ID: <160596.r887485834@nixpkgs.nixlore.dev>
-In-Reply-To: <160596@nixpkgs.nixlore.dev>
-References: <160596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.20.567 -> 0.20.576
+Date: Fri, 18 Feb 2022 16:17:46 +0000
+Message-ID: <160608.r887486676@nixpkgs.nixlore.dev>
+In-Reply-To: <160608@nixpkgs.nixlore.dev>
+References: <160608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160596#pullrequestreview-887485834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160608#pullrequestreview-887486676
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Can someone check for regressions? Otherwise LGTM
+This looks fine to me despite the `aarch64-darwin` failure because I can't even build Mono on my own `aarch64-darwin` machine.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: purcell <purcell@users.noreply.github.com>
