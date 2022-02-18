@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ffcv: init at 0.0.3
-Date: Fri, 18 Feb 2022 21:25:22 +0000
-Message-ID: <160441.c1045207171@nixpkgs.nixlore.dev>
-In-Reply-To: <160441@nixpkgs.nixlore.dev>
-References: <160441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuntox: init at 0.0.10
+Date: Fri, 18 Feb 2022 21:29:12 +0000
+Message-ID: <160548.c1045209492@nixpkgs.nixlore.dev>
+In-Reply-To: <160548@nixpkgs.nixlore.dev>
+References: <160548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160441#issuecomment-1045207171
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160548#issuecomment-1045209492
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok well I updated everything based on the feedback thus far in https://github.com/NixOS/nixpkgs/pull/160441/commits/00dc6dd7e73037adb482a817817a29264f6326bf. I'll mark as "ready for review" and merge tomorrow unless anyone objects.
+@adisbladis @jwiegley although not directly depended on by emacs, adding this would simplify use of [crdt.el](https://elpa.gnu.org/packages/crdt.html), particularly for the darwin users who can't just download the prebuilt binaries.
