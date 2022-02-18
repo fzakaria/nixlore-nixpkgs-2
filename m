@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Thu, 17 Feb 2022 17:59:38 +0000
-Message-ID: <91218.c1043248079@nixpkgs.nixlore.dev>
+Date: Fri, 18 Feb 2022 06:01:08 +0000
+Message-ID: <91218.c1043961671@nixpkgs.nixlore.dev>
 In-Reply-To: <91218@nixpkgs.nixlore.dev>
 References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-1043248079
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-1043961671
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edrex On plasma wayland I could not share screen even with "WebRTC PipeWire support" force enabled.
+@edrex thanks. I thought I've had that already configured, but somehow chromium reset this config, and/or it appears `--flag-switches-begin --enable-features=` flag does not make a difference: https://github.com/ivankovnatsky/nixos-config/blob/main/system/packages.nix#L52 so I should still go ahead and enable that manually.
