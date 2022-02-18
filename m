@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.seatconnect: 1.1.5 -> 1.1.6
-Date: Fri, 18 Feb 2022 07:00:26 +0000
-Message-ID: <160573.patch.920a02e126c6@nixpkgs.nixlore.dev>
-In-Reply-To: <160573@nixpkgs.nixlore.dev>
-References: <160573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.41.1 -> 0.41.2
+Date: Fri, 18 Feb 2022 07:06:46 +0000
+Message-ID: <160564.r886895771@nixpkgs.nixlore.dev>
+In-Reply-To: <160564@nixpkgs.nixlore.dev>
+References: <160564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160573/commits/920a02e126c6ec93545fbba174c728fabead3152
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160564#pullrequestreview-886895771
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/seatconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/seatconnect/default.nix b/pkgs/development/python-modules/seatconnect/default.nix
-index bc02e81e2ba6..25b1773472ff 100644
---- a/pkgs/development/python-modules/seatconnect/default.nix
-+++ b/pkgs/development/python-modules/seatconnect/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "seatconnect";
--  version = "1.1.5";
-+  version = "1.1.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "farfar";
-     repo = pname;
-     rev = version;
--    hash = "sha256-NA/UiapJ/SyUmrj9hd2xGV5WWy1KhxwQtqGLV73TfHk=";
-+    hash = "sha256-8ZqqNDLygHgtUzTgdb34+4BHuStXJXnl9fBfo0WSNZw=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+./results/dnsproxy/bin/dnsproxy -u 1.1.1.1 -p 5678
+2022/02/18 15:06:17 [info] Starting dnsproxy 0.41.2
+2022/02/18 15:06:17 [info] Starting the DNS proxy server
+2022/02/18 15:06:17 [info] Creating the UDP server socket
+2022/02/18 15:06:17 [info] Listening to udp://[::]:5678
+2022/02/18 15:06:17 [info] Creating a TCP server socket
+2022/02/18 15:06:17 [info] Listening to tcp://[::]:5678
+2022/02/18 15:06:17 [info] Entering the UDP listener loop on [::]:5678
+2022/02/18 15:06:17 [info] Entering the tcp listener loop on [::]:5678
+
+Reviewed-by: contrun <contrun@users.noreply.github.com>
