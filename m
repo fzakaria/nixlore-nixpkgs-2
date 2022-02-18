@@ -1,40 +1,66 @@
-From: "Cogitri" <Cogitri@users.noreply.github.com>
+From: "Rasmus Thomsen" <oss@cogitri.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bada-bib: 0.4.1 -> 0.5.1
-Date: Fri, 18 Feb 2022 10:16:38 +0000
-Message-ID: <160594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bada-bib: 0.4.1 -> 0.5.1
+Date: Fri, 18 Feb 2022 10:16:39 +0000
+Message-ID: <160594.patch.87c1d9f92ce3@nixpkgs.nixlore.dev>
+In-Reply-To: <160594@nixpkgs.nixlore.dev>
+References: <160594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160594/commits/87c1d9f92ce36f139e2ad0d5cef59a88965dd9f9
 X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New release that works w/ GTK4
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160594
-base-commit: 61ac4169922ca62d00bfe7f28dae6e1f27fd9c89
+ pkgs/applications/science/misc/bada-bib/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/bada-bib/default.nix b/pkgs/applications/science/misc/bada-bib/default.nix
+index 356630329bbe..bd2f94ac4a74 100644
+--- a/pkgs/applications/science/misc/bada-bib/default.nix
++++ b/pkgs/applications/science/misc/bada-bib/default.nix
+@@ -9,15 +9,15 @@
+ , glib
+ , gnome
+ , gobject-introspection
+-, gtk3
++, gtk4
+ , libxml2
+ , pkg-config
+ , python3Packages
+-, wrapGAppsHook }:
++, wrapGAppsHook4 }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "bada-bib";
+-  version = "0.4.1";
++  version = "0.5.1";
+   format = "other";
+   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
+ 
+@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "RogerCrocker";
+     repo = "BadaBib";
+     rev = "v${version}";
+-    sha256 = "sha256-kub2lLauru2RrinzxMDyBVC0htPx0Niv/M6bbmTS7Hk=";
++    sha256 = "sha256-tb/720WPqcO4w1EMmidjtEidsjZ0dEhe+/vnJPM6kxo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,13 +35,13 @@ python3Packages.buildPythonApplication rec {
+     meson
+     ninja
+     pkg-config
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     gdk-pixbuf
+     glib
+-    gtk3
++    gtk4
+   ];
+ 
+   checkInputs = [
