@@ -1,15 +1,34 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2022-02-07T09-25-34Z -> 2022-02-13T23-26-13Z
-Date: Fri, 18 Feb 2022 19:27:26 +0000
-Message-ID: <160738.merged.1645212446@nixpkgs.nixlore.dev>
-In-Reply-To: <160738@nixpkgs.nixlore.dev>
-References: <160738@nixpkgs.nixlore.dev>
+Subject: mednafen: 1.29.0 available
+Date: Fri, 18 Feb 2022 19:29:02 +0000
+Message-ID: <160751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160738
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160751
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b52fe38897fc5705a9045ab04be68d6d49f702.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: mednafen
+
+current version: 1.26.1 (dated November 10, 2020)
+desired version: 1.29.0 (dated January 19, 2022)
+
+###### Notify maintainers
+
+maintainers: @AndersonTorres
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/160751
