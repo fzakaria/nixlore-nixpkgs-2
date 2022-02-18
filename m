@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa.drivers: Convert hard links to symlinks
-Date: Fri, 18 Feb 2022 22:19:05 +0000
-Message-ID: <160267.c1045269068@nixpkgs.nixlore.dev>
-In-Reply-To: <160267@nixpkgs.nixlore.dev>
-References: <160267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chispa: init at 0.8.3
+Date: Fri, 18 Feb 2022 22:21:14 +0000
+Message-ID: <160387.r887804951@nixpkgs.nixlore.dev>
+In-Reply-To: <160387@nixpkgs.nixlore.dev>
+References: <160387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160267#issuecomment-1045269068
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160387#pullrequestreview-887804951
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ISO on master already is below 2.0 GiB (or it was, earlier today).
+Could we add `pythonImportsCheck`?
