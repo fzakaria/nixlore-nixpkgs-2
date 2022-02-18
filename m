@@ -1,34 +1,39 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: libspf2-1.2.10: 2 advisories [9.8]
-Date: Fri, 18 Feb 2022 15:33:55 +0000
-Message-ID: <160671@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: libtiff-4.3.0: 3 advisories [5.5]
+Date: Fri, 18 Feb 2022 15:33:57 +0000
+Message-ID: <160672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160672
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libspf2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libspf2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libtiff&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libtiff+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-33912](https://nvd.nist.gov/vuln/detail/CVE-2021-33912) CVSSv3=9.8 (nixos-21.11)
-* [ ] [CVE-2021-33913](https://nvd.nist.gov/vuln/detail/CVE-2021-33913) CVSSv3=9.8 (nixos-21.11)
+* [ ] [CVE-2022-0561](https://nvd.nist.gov/vuln/detail/CVE-2022-0561) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0562](https://nvd.nist.gov/vuln/detail/CVE-2022-0562) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-22844](https://nvd.nist.gov/vuln/detail/CVE-2022-22844) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-33912
+### CVE-2022-0561
 
-libspf2 before 1.2.11 has a four-byte heap-based buffer overflow that might allow remote attackers to execute arbitrary code (via an unauthenticated e-mail message from anywhere on the Internet) with a crafted SPF DNS record, because of incorrect sprintf usage in SPF_record_expand_data in spf_expand.c. The vulnerable code may be part of the supply chain of a site's e-mail infrastructure (e.g., with additional configuration, Exim can use libspf2; the Postfix web site links to unofficial patches for use of libspf2 with Postfix; older versions of spfquery relied on libspf2) but most often is not.
+Null source pointer passed as an argument to memcpy() function within TIFFFetchStripThing() in tif_dirread.c in libtiff versions from 3.9.0 to 4.3.0 could lead to Denial of Service via crafted TIFF file. For users that compile libtiff from sources, the fix is available with commit eecb0712.
 
-### CVE-2021-33913
+### CVE-2022-0562
 
-libspf2 before 1.2.11 has a heap-based buffer overflow that might allow remote attackers to execute arbitrary code (via an unauthenticated e-mail message from anywhere on the Internet) with a crafted SPF DNS record, because of SPF_record_expand_data in spf_expand.c. The amount of overflowed data depends on the relationship between the length of an entire domain name and the length of its leftmost label. The vulnerable code may be part of the supply chain of a site's e-mail infrastructure (e.g., with additional configuration, Exim can use libspf2; the Postfix web site links to unofficial patches for use of libspf2 with Postfix; older versions of spfquery relied on libspf2) but most often is not.
+Null source pointer passed as an argument to memcpy() function within TIFFReadDirectory() in tif_dirread.c in libtiff versions from 4.0 to 4.3.0 could lead to Denial of Service via crafted TIFF file. For users that compile libtiff from sources, a fix is available with commit 561599c.
+
+### CVE-2022-22844
+
+LibTIFF 4.3.0 has an out-of-bounds read in _TIFFmemcpy in tif_unix.c in certain situations involving a custom tag and 0x0200 as the second word of the DE field.
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e.
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
-Cc @pacien
+Cc @alyssais
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160671
+GitHub: https://github.com/NixOS/nixpkgs/issues/160672
