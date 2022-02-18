@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.3.6 -> 8.4.1
-Date: Fri, 18 Feb 2022 14:12:57 +0000
-Message-ID: <160512.c1044590787@nixpkgs.nixlore.dev>
-In-Reply-To: <160512@nixpkgs.nixlore.dev>
-References: <160512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ko: 0.9.3 -> 0.10.0
+Date: Fri, 18 Feb 2022 14:28:43 +0000
+Message-ID: <160493.r887347594@nixpkgs.nixlore.dev>
+In-Reply-To: <160493@nixpkgs.nixlore.dev>
+References: <160493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160512#issuecomment-1044590787
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160493#pullrequestreview-887347594
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grafana 8.4.1 was released: https://github.com/grafana/grafana/releases/tag/v8.4.1
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
