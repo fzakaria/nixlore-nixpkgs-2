@@ -1,30 +1,50 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: gradle-7.3.3: 1 advisory [7.5]
-Date: Fri, 18 Feb 2022 15:28:24 +0000
-Message-ID: <160656@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: grafana-8.3.3: 4 advisories [8.1]
+Date: Fri, 18 Feb 2022 15:28:26 +0000
+Message-ID: <160657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160657
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gradle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gradle+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=grafana&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=grafana+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23630](https://nvd.nist.gov/vuln/detail/CVE-2022-23630) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-21703](https://nvd.nist.gov/vuln/detail/CVE-2022-21703) CVSSv3=8.1 (nixos-unstable)
+* [ ] [CVE-2022-21702](https://nvd.nist.gov/vuln/detail/CVE-2022-21702) CVSSv3=5.4 (nixos-unstable)
+* [ ] [CVE-2022-21673](https://nvd.nist.gov/vuln/detail/CVE-2022-21673) CVSSv3=4.3 (nixos-unstable)
+* [ ] [CVE-2022-21713](https://nvd.nist.gov/vuln/detail/CVE-2022-21713) CVSSv3=4.3 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-23630
+### CVE-2022-21703
 
-Gradle is a build tool with a focus on build automation and support for multi-language development. In some cases, Gradle may skip that verification and accept a dependency that would otherwise fail the build as an untrusted external artifact. This occurs when dependency verification is disabled on one or more configurations and those configurations have common dependencies with other configurations that have dependency verification enabled. If the configuration that has dependency verification disabled is resolved first, Gradle does not verify the common dependencies for the configuration that has dependency verification enabled. Gradle 7.4 fixes that issue by validating artifacts at least once if they are present in a resolved configuration that has dependency verification active. For users who cannot update either do not use `ResolutionStrategy.disableDependencyVerification()` and do not use plugins that use that method to disable dependency verification for a single configuration or make sure resolution of configuration that disable that feature do not happen in builds that resolve configuration where the feature is enabled.
+Grafana is an open-source platform for monitoring and observability. Affected versions are subject to a cross site request forgery vulnerability which allows attackers to elevate their privileges by mounting cross-origin attacks against authenticated high-privilege Grafana users (for example, Editors or Admins). An attacker can exploit this vulnerability for privilege escalation by tricking an authenticated user into inviting the attacker as a new user with high privileges. Users are advised to upgrade as soon as possible. There are no known workarounds for this issue.
+
+### CVE-2022-21702
+
+Grafana is an open-source platform for monitoring and observability. In affected versions an attacker could serve HTML content thru the Grafana datasource or plugin proxy and trick a user to visit this HTML page using a specially crafted link and execute a Cross-site Scripting (XSS) attack. The attacker could either compromise an existing datasource for a specific Grafana instance or either set up its own public service and instruct anyone to set it up in their Grafana instance. To be impacted, all of the following must be applicable. For the data source proxy: A Grafana HTTP-based datasource configured with Server as Access Mode and a URL set, the attacker has to be in control of the HTTP server serving the URL of above datasource, and a specially crafted link pointing at the attacker controlled data source must be clicked on by an authenticated user. For the plugin proxy: A Grafana HTTP-based app plugin configured and enabled with a URL set, the attacker has to be in control of the HTTP server serving the URL of above app, and a specially crafted link pointing at the attacker controlled plugin must be clocked on by an authenticated user. For the backend plugin resource: An attacker must be able to navigate an authenticated user to a compromised plugin through a crafted link. Users are advised to update to a patched version. There are no known workarounds for this vulnerability.
+
+### CVE-2022-21673
+
+Grafana is an open-source platform for monitoring and observability. In affected versions when a data source has the Forward OAuth Identity feature enabled, sending a query to that datasource with an API token (and no other user credentials) will forward the OAuth Identity of the most recently logged-in user. This can allow API token holders to retrieve data for which they may not have intended access. This attack relies on the Grafana instance having data sources that support the Forward OAuth Identity feature, the Grafana instance having a data source with the Forward OAuth Identity feature toggled on, the Grafana instance having OAuth enabled, and the Grafana instance having usable API keys. This issue has been patched in versions 7.5.13 and 8.3.4.
+
+### CVE-2022-21713
+
+Grafana is an open-source platform for monitoring and observability. Affected versions of Grafana expose multiple API endpoints which do not properly handle user authorization. `/teams/:teamId` will allow an authenticated attacker to view unintended data by querying for the specific team ID, `/teams/:search` will allow an authenticated attacker to search for teams and see the total number of available teams, including for those teams that the user does not have access to, and `/teams/:teamId/members` when editors_can_admin flag is enabled, an authenticated attacker can see unintended data by querying for the specific team ID. Users are advised to upgrade as soon as possible. There are no known workarounds for this issue.
 
 -----
 Scanned versions: nixos-unstable: 5aaed40d22f.
 
-Cc @liff
-Cc @lorenzleutgeb
+Cc @Frostman
+Cc @fpletz
+Cc @globin
+Cc @kalbasit
+Cc @ma27
+Cc @offlinehacker
+Cc @willibutz
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160656
+GitHub: https://github.com/NixOS/nixpkgs/issues/160657
