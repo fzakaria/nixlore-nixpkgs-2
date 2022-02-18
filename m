@@ -1,51 +1,30 @@
 From: "Jari Vetoniemi" <mailroxas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] update android targets to recommended ones
-Date: Fri, 18 Feb 2022 04:23:31 +0000
-Message-ID: <160554.patch.2a914f022c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] canExecute: check for android
+Date: Fri, 18 Feb 2022 04:23:32 +0000
+Message-ID: <160554.patch.539222e8d4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <160554@nixpkgs.nixlore.dev>
 References: <160554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554/commits/2a914f022c533d78a86a23d99fe72952af1be990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554/commits/539222e8d4bafaf783814c747e0ace40affa3761
 X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ lib/systems/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index b26407117c85..03e8c6cb5382 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -57,23 +57,23 @@ rec {
-   armv7a-android-prebuilt = {
-     config = "armv7a-unknown-linux-androideabi";
-     rustc.config = "armv7-linux-androideabi";
--    sdkVer = "29";
--    ndkVer = "21";
-+    sdkVer = "28";
-+    ndkVer = "24";
-     useAndroidPrebuilt = true;
-   } // platforms.armv7a-android;
- 
-   aarch64-android-prebuilt = {
-     config = "aarch64-unknown-linux-android";
-     rustc.config = "aarch64-linux-android";
--    sdkVer = "29";
--    ndkVer = "21";
-+    sdkVer = "28";
-+    ndkVer = "24";
-     useAndroidPrebuilt = true;
-   };
- 
-   aarch64-android = {
-     config = "aarch64-unknown-linux-android";
-     sdkVer = "30";
--    ndkVer = "21";
-+    ndkVer = "24";
-     libc = "bionic";
-     useAndroidPrebuilt = false;
-     useLLVM = true;
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index d9d0918c1cc6..25340825c4b5 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -36,6 +36,7 @@ rec {
+       config = parse.tripleFromSystem final.parsed;
+       # Determine whether we can execute binaries built for the provided platform.
+       canExecute = platform:
++        final.isAndroid == platform.isAndroid &&
+         parse.isCompatible final.parsed.cpu platform.parsed.cpu
+         && final.parsed.kernel == platform.parsed.kernel;
+       isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
