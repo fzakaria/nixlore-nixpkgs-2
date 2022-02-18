@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: fix link to libcapstone
-Date: Fri, 18 Feb 2022 16:25:43 +0000
-Message-ID: <160586.merged.1645201543@nixpkgs.nixlore.dev>
-In-Reply-To: <160586@nixpkgs.nixlore.dev>
-References: <160586@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: gradle-6.9.2: 1 advisory [7.5]
+Date: Fri, 18 Feb 2022 16:27:30 +0000
+Message-ID: <160654.c1044791309@nixpkgs.nixlore.dev>
+In-Reply-To: <160654@nixpkgs.nixlore.dev>
+References: <160654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160654#issuecomment-1044791309
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95446037866cb8f8a131f8930958135223fa0e96.
+An unaffected version is packaged (see #159226), so users could switch to `gradle_7`. As far as I see, there is no Gradle release with major version 6 that fixes this issue, so referring to Gradle 7 seems reasonable to me...
