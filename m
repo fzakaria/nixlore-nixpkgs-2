@@ -1,15 +1,15 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update 1.17.nix (update Go version to latest 1.17.7)
-Date: Fri, 18 Feb 2022 16:06:08 +0000
-Message-ID: <159296.c1044761340@nixpkgs.nixlore.dev>
-In-Reply-To: <159296@nixpkgs.nixlore.dev>
-References: <159296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] session-desktop-appimage: 1.7.6 -> 1.7.7
+Date: Fri, 18 Feb 2022 16:26:30 +0000
+Message-ID: <159196.c1044789961@nixpkgs.nixlore.dev>
+In-Reply-To: <159196@nixpkgs.nixlore.dev>
+References: <159196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159296#issuecomment-1044761340
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159196#issuecomment-1044789961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/160652
+@ofborg build session-desktop-appimage
