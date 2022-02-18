@@ -1,33 +1,35 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] haskellPackages.colourista: allow hspec 2.8
-Date: Fri, 18 Feb 2022 17:25:19 +0000
-Message-ID: <160733.patch.140c56e116f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] haskellPackages.io-streams-haproxy: Disable version checks
+Date: Fri, 18 Feb 2022 17:25:20 +0000
+Message-ID: <160733.patch.1566456c1af2@nixpkgs.nixlore.dev>
 In-Reply-To: <160733@nixpkgs.nixlore.dev>
 References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/140c56e116f5260a63af868b4591e1fe239f2852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/1566456c1af28743e4124e38931a54d96072596b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 13f1ffdf85bb..4b11410ecf6c 100644
+index 4b11410ecf6c..b4f3a10f4cc0 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2292,6 +2292,10 @@ self: super: {
-   # 2022-02-25: Unmaintained and to strict upper bounds
-   paths = doJailbreak super.paths;
+@@ -55,6 +55,12 @@ self: super: {
+   # > https://github.com/roelvandijk/numerals
+   numerals = doJailbreak (dontCheck super.numerals);
  
-+  # Too strict bounds on hspec, fixed on main branch, but unreleased
-+  colourista = assert super.colourista.version == "0.1.0.1";
-+    doJailbreak super.colourista;
++  # Waiting on a release with the following for bumping base and
++  # attoparsec upper bounds:
++  # > https://github.com/snapframework/io-streams-haproxy/pull/21
++  # > https://github.com/snapframework/io-streams-haproxy/pull/24
++  io-streams-haproxy = doJailbreak super.io-streams-haproxy;
 +
-   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
-   system-fileio = doJailbreak super.system-fileio;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   # This test keeps being aborted because it runs too quietly for too long
+   Lazy-Pbkdf2 = if pkgs.stdenv.isi686 then dontCheck super.Lazy-Pbkdf2 else super.Lazy-Pbkdf2;
+ 
