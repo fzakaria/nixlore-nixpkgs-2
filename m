@@ -1,39 +1,36 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: libtiff-4.3.0: 3 advisories [5.5]
-Date: Fri, 18 Feb 2022 15:33:57 +0000
-Message-ID: <160672@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: mastodon-3.4.4: 2 advisories [9.8]
+Date: Fri, 18 Feb 2022 15:33:59 +0000
+Message-ID: <160673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160673
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libtiff&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libtiff+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mastodon&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mastodon+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0561](https://nvd.nist.gov/vuln/detail/CVE-2022-0561) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0562](https://nvd.nist.gov/vuln/detail/CVE-2022-0562) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-22844](https://nvd.nist.gov/vuln/detail/CVE-2022-22844) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [x] [CVE-2022-24307](https://nvd.nist.gov/vuln/detail/CVE-2022-24307) CVSSv3=9.8 (nixos-unstable)
+* [x] [CVE-2022-0432](https://nvd.nist.gov/vuln/detail/CVE-2022-0432) CVSSv3=6.1 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0561
+### CVE-2022-24307
 
-Null source pointer passed as an argument to memcpy() function within TIFFFetchStripThing() in tif_dirread.c in libtiff versions from 3.9.0 to 4.3.0 could lead to Denial of Service via crafted TIFF file. For users that compile libtiff from sources, the fix is available with commit eecb0712.
+Mastodon before 3.3.2 and 3.4.x before 3.4.6 has incorrect access control because it does not compact incoming signed JSON-LD activities. (JSON-LD signing has been supported since version 1.6.0.)
 
-### CVE-2022-0562
+### CVE-2022-0432
 
-Null source pointer passed as an argument to memcpy() function within TIFFReadDirectory() in tif_dirread.c in libtiff versions from 4.0 to 4.3.0 could lead to Denial of Service via crafted TIFF file. For users that compile libtiff from sources, a fix is available with commit 561599c.
-
-### CVE-2022-22844
-
-LibTIFF 4.3.0 has an out-of-bounds read in _TIFFmemcpy in tif_unix.c in certain situations involving a custom tag and 0x0200 as the second word of the DE field.
+Prototype Pollution in GitHub repository mastodon/mastodon prior to 3.5.0.
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-unstable: 5aaed40d22f.
 
-Cc @alyssais
+Cc @erictapen
+Cc @happy-river
+Cc @petabyteboy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160672
+GitHub: https://github.com/NixOS/nixpkgs/issues/160673
