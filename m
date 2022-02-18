@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: tensorflow-2.4.4: 53 advisories [9.8]
-Date: Fri, 18 Feb 2022 15:50:32 +0000
-Message-ID: <160714@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: tensorflow-2.7.0: 56 advisories [9.8]
+Date: Fri, 18 Feb 2022 15:50:36 +0000
+Message-ID: <160715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160715
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,59 +12,62 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=tensorflow&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tensorflow+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23587](https://nvd.nist.gov/vuln/detail/CVE-2022-23587) CVSSv3=9.8 (nixos-21.11)
-* [ ] [CVE-2022-21726](https://nvd.nist.gov/vuln/detail/CVE-2022-21726) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-21727](https://nvd.nist.gov/vuln/detail/CVE-2022-21727) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-21740](https://nvd.nist.gov/vuln/detail/CVE-2022-21740) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23558](https://nvd.nist.gov/vuln/detail/CVE-2022-23558) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23559](https://nvd.nist.gov/vuln/detail/CVE-2022-23559) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23560](https://nvd.nist.gov/vuln/detail/CVE-2022-23560) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23561](https://nvd.nist.gov/vuln/detail/CVE-2022-23561) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23562](https://nvd.nist.gov/vuln/detail/CVE-2022-23562) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23566](https://nvd.nist.gov/vuln/detail/CVE-2022-23566) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23573](https://nvd.nist.gov/vuln/detail/CVE-2022-23573) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-23574](https://nvd.nist.gov/vuln/detail/CVE-2022-23574) CVSSv3=8.8 (nixos-21.11)
-* [ ] [CVE-2022-21728](https://nvd.nist.gov/vuln/detail/CVE-2022-21728) CVSSv3=8.1 (nixos-21.11)
-* [ ] [CVE-2022-21730](https://nvd.nist.gov/vuln/detail/CVE-2022-21730) CVSSv3=8.1 (nixos-21.11)
-* [ ] [CVE-2022-23590](https://nvd.nist.gov/vuln/detail/CVE-2022-23590) CVSSv3=7.5 (nixos-21.11)
-* [ ] [CVE-2022-23591](https://nvd.nist.gov/vuln/detail/CVE-2022-23591) CVSSv3=7.5 (nixos-21.11)
-* [ ] [CVE-2022-21725](https://nvd.nist.gov/vuln/detail/CVE-2022-21725) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21729](https://nvd.nist.gov/vuln/detail/CVE-2022-21729) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21731](https://nvd.nist.gov/vuln/detail/CVE-2022-21731) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21732](https://nvd.nist.gov/vuln/detail/CVE-2022-21732) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21733](https://nvd.nist.gov/vuln/detail/CVE-2022-21733) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21734](https://nvd.nist.gov/vuln/detail/CVE-2022-21734) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21735](https://nvd.nist.gov/vuln/detail/CVE-2022-21735) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21736](https://nvd.nist.gov/vuln/detail/CVE-2022-21736) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21737](https://nvd.nist.gov/vuln/detail/CVE-2022-21737) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21738](https://nvd.nist.gov/vuln/detail/CVE-2022-21738) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21739](https://nvd.nist.gov/vuln/detail/CVE-2022-21739) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-21741](https://nvd.nist.gov/vuln/detail/CVE-2022-21741) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23557](https://nvd.nist.gov/vuln/detail/CVE-2022-23557) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23564](https://nvd.nist.gov/vuln/detail/CVE-2022-23564) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23565](https://nvd.nist.gov/vuln/detail/CVE-2022-23565) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23567](https://nvd.nist.gov/vuln/detail/CVE-2022-23567) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23568](https://nvd.nist.gov/vuln/detail/CVE-2022-23568) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23569](https://nvd.nist.gov/vuln/detail/CVE-2022-23569) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23570](https://nvd.nist.gov/vuln/detail/CVE-2022-23570) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23571](https://nvd.nist.gov/vuln/detail/CVE-2022-23571) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23572](https://nvd.nist.gov/vuln/detail/CVE-2022-23572) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23575](https://nvd.nist.gov/vuln/detail/CVE-2022-23575) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23576](https://nvd.nist.gov/vuln/detail/CVE-2022-23576) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23577](https://nvd.nist.gov/vuln/detail/CVE-2022-23577) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23579](https://nvd.nist.gov/vuln/detail/CVE-2022-23579) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23580](https://nvd.nist.gov/vuln/detail/CVE-2022-23580) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23581](https://nvd.nist.gov/vuln/detail/CVE-2022-23581) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23582](https://nvd.nist.gov/vuln/detail/CVE-2022-23582) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23583](https://nvd.nist.gov/vuln/detail/CVE-2022-23583) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23584](https://nvd.nist.gov/vuln/detail/CVE-2022-23584) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23585](https://nvd.nist.gov/vuln/detail/CVE-2022-23585) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23586](https://nvd.nist.gov/vuln/detail/CVE-2022-23586) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23588](https://nvd.nist.gov/vuln/detail/CVE-2022-23588) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23589](https://nvd.nist.gov/vuln/detail/CVE-2022-23589) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23595](https://nvd.nist.gov/vuln/detail/CVE-2022-23595) CVSSv3=6.5 (nixos-21.11)
-* [ ] [CVE-2022-23563](https://nvd.nist.gov/vuln/detail/CVE-2022-23563) CVSSv3=6.3 (nixos-21.11)
-* [ ] [CVE-2022-23578](https://nvd.nist.gov/vuln/detail/CVE-2022-23578) CVSSv3=4.3 (nixos-21.11)
+* [ ] [CVE-2022-23587](https://nvd.nist.gov/vuln/detail/CVE-2022-23587) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2022-21726](https://nvd.nist.gov/vuln/detail/CVE-2022-21726) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-21727](https://nvd.nist.gov/vuln/detail/CVE-2022-21727) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-21740](https://nvd.nist.gov/vuln/detail/CVE-2022-21740) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23558](https://nvd.nist.gov/vuln/detail/CVE-2022-23558) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23559](https://nvd.nist.gov/vuln/detail/CVE-2022-23559) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23560](https://nvd.nist.gov/vuln/detail/CVE-2022-23560) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23561](https://nvd.nist.gov/vuln/detail/CVE-2022-23561) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23562](https://nvd.nist.gov/vuln/detail/CVE-2022-23562) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23566](https://nvd.nist.gov/vuln/detail/CVE-2022-23566) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23573](https://nvd.nist.gov/vuln/detail/CVE-2022-23573) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-23574](https://nvd.nist.gov/vuln/detail/CVE-2022-23574) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2022-21728](https://nvd.nist.gov/vuln/detail/CVE-2022-21728) CVSSv3=8.1 (nixos-unstable)
+* [ ] [CVE-2022-21730](https://nvd.nist.gov/vuln/detail/CVE-2022-21730) CVSSv3=8.1 (nixos-unstable)
+* [ ] [CVE-2022-23592](https://nvd.nist.gov/vuln/detail/CVE-2022-23592) CVSSv3=8.1 (nixos-unstable)
+* [ ] [CVE-2022-23590](https://nvd.nist.gov/vuln/detail/CVE-2022-23590) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-23591](https://nvd.nist.gov/vuln/detail/CVE-2022-23591) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-23593](https://nvd.nist.gov/vuln/detail/CVE-2022-23593) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2022-21725](https://nvd.nist.gov/vuln/detail/CVE-2022-21725) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21729](https://nvd.nist.gov/vuln/detail/CVE-2022-21729) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21731](https://nvd.nist.gov/vuln/detail/CVE-2022-21731) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21732](https://nvd.nist.gov/vuln/detail/CVE-2022-21732) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21733](https://nvd.nist.gov/vuln/detail/CVE-2022-21733) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21734](https://nvd.nist.gov/vuln/detail/CVE-2022-21734) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21735](https://nvd.nist.gov/vuln/detail/CVE-2022-21735) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21736](https://nvd.nist.gov/vuln/detail/CVE-2022-21736) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21737](https://nvd.nist.gov/vuln/detail/CVE-2022-21737) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21738](https://nvd.nist.gov/vuln/detail/CVE-2022-21738) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21739](https://nvd.nist.gov/vuln/detail/CVE-2022-21739) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21741](https://nvd.nist.gov/vuln/detail/CVE-2022-21741) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23557](https://nvd.nist.gov/vuln/detail/CVE-2022-23557) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23564](https://nvd.nist.gov/vuln/detail/CVE-2022-23564) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23565](https://nvd.nist.gov/vuln/detail/CVE-2022-23565) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23567](https://nvd.nist.gov/vuln/detail/CVE-2022-23567) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23568](https://nvd.nist.gov/vuln/detail/CVE-2022-23568) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23569](https://nvd.nist.gov/vuln/detail/CVE-2022-23569) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23570](https://nvd.nist.gov/vuln/detail/CVE-2022-23570) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23571](https://nvd.nist.gov/vuln/detail/CVE-2022-23571) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23572](https://nvd.nist.gov/vuln/detail/CVE-2022-23572) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23575](https://nvd.nist.gov/vuln/detail/CVE-2022-23575) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23576](https://nvd.nist.gov/vuln/detail/CVE-2022-23576) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23577](https://nvd.nist.gov/vuln/detail/CVE-2022-23577) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23579](https://nvd.nist.gov/vuln/detail/CVE-2022-23579) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23580](https://nvd.nist.gov/vuln/detail/CVE-2022-23580) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23581](https://nvd.nist.gov/vuln/detail/CVE-2022-23581) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23582](https://nvd.nist.gov/vuln/detail/CVE-2022-23582) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23583](https://nvd.nist.gov/vuln/detail/CVE-2022-23583) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23584](https://nvd.nist.gov/vuln/detail/CVE-2022-23584) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23585](https://nvd.nist.gov/vuln/detail/CVE-2022-23585) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23586](https://nvd.nist.gov/vuln/detail/CVE-2022-23586) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23588](https://nvd.nist.gov/vuln/detail/CVE-2022-23588) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23589](https://nvd.nist.gov/vuln/detail/CVE-2022-23589) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23595](https://nvd.nist.gov/vuln/detail/CVE-2022-23595) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-23563](https://nvd.nist.gov/vuln/detail/CVE-2022-23563) CVSSv3=6.3 (nixos-unstable)
+* [ ] [CVE-2022-23594](https://nvd.nist.gov/vuln/detail/CVE-2022-23594) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2022-23578](https://nvd.nist.gov/vuln/detail/CVE-2022-23578) CVSSv3=4.3 (nixos-unstable)
 
 ## CVE details
 
@@ -124,6 +127,10 @@ Tensorflow is an Open Source Machine Learning Framework. The implementation of s
 
 Tensorflow is an Open Source Machine Learning Framework. The implementation of `FractionalAvgPoolGrad` does not consider cases where the input tensors are invalid allowing an attacker to read from outside of bounds of heap. The fix will be included in TensorFlow 2.8.0. We will also cherrypick this commit on TensorFlow 2.7.1, TensorFlow 2.6.3, and TensorFlow 2.5.3, as these are also affected and still in supported range.
 
+### CVE-2022-23592
+
+Tensorflow is an Open Source Machine Learning Framework. TensorFlow's type inference can cause a heap out of bounds read as the bounds checking is done in a `DCHECK` (which is a no-op during production). An attacker can control the `input_idx` variable such that `ix` would be larger than the number of values in `node_t.args`. The fix will be included in TensorFlow 2.8.0. This is the only affected version.
+
 ### CVE-2022-23590
 
 Tensorflow is an Open Source Machine Learning Framework. A `GraphDef` from a TensorFlow `SavedModel` can be maliciously altered to cause a TensorFlow process to crash due to encountering a `StatusOr` value that is an error and forcibly extracting the value from it. We have patched the issue in multiple GitHub commits and these will be included in TensorFlow 2.8.0 and TensorFlow 2.7.1, as both are affected.
@@ -131,6 +138,10 @@ Tensorflow is an Open Source Machine Learning Framework. A `GraphDef` from a Ten
 ### CVE-2022-23591
 
 Tensorflow is an Open Source Machine Learning Framework. The `GraphDef` format in TensorFlow does not allow self recursive functions. The runtime assumes that this invariant is satisfied. However, a `GraphDef` containing a fragment such as the following can be consumed when loading a `SavedModel`. This would result in a stack overflow during execution as resolving each `NodeDef` means resolving the function itself and its nodes. The fix will be included in TensorFlow 2.8.0. We will also cherrypick this commit on TensorFlow 2.7.1, TensorFlow 2.6.3, and TensorFlow 2.5.3, as these are also affected and still in supported range.
+
+### CVE-2022-23593
+
+Tensorflow is an Open Source Machine Learning Framework. The `simplifyBroadcast` function in the MLIR-TFRT infrastructure in TensorFlow is vulnerable to a segfault (hence, denial of service), if called with scalar shapes. If all shapes are scalar, then `maxRank` is 0, so we build an empty `SmallVector`. The fix will be included in TensorFlow 2.8.0. This is the only affected version.
 
 ### CVE-2022-21725
 
@@ -276,15 +287,19 @@ Tensorflow is an Open Source Machine Learning Framework. When building an XLA co
 
 Tensorflow is an Open Source Machine Learning Framework. In multiple places, TensorFlow uses `tempfile.mktemp` to create temporary files. While this is acceptable in testing, in utilities and libraries it is dangerous as a different process can create the file between the check for the filename in `mktemp` and the actual creation of the file by a subsequent operation (a TOC/TOU type of weakness). In several instances, TensorFlow was supposed to actually create a temporary directory instead of a file. This logic bug is hidden away by the `mktemp` function usage. We have patched the issue in several commits, replacing `mktemp` with the safer `mkstemp`/`mkdtemp` functions, according to the usage pattern. Users are advised to upgrade as soon as possible.
 
+### CVE-2022-23594
+
+Tensorflow is an Open Source Machine Learning Framework. The TFG dialect of TensorFlow (MLIR) makes several assumptions about the incoming `GraphDef` before converting it to the MLIR-based dialect. If an attacker changes the `SavedModel` format on disk to invalidate these assumptions and the `GraphDef` is then converted to MLIR-based IR then they can cause a crash in the Python interpreter. Under certain scenarios, heap OOB read/writes are possible. These issues have been discovered via fuzzing and it is possible that more weaknesses exist. We will patch them as they are discovered.
+
 ### CVE-2022-23578
 
 Tensorflow is an Open Source Machine Learning Framework. If a graph node is invalid, TensorFlow can leak memory in the implementation of `ImmutableExecutorState::Initialize`. Here, we set `item->kernel` to `nullptr` but it is a simple `OpKernel*` pointer so the memory that was previously allocated to it would leak. The fix will be included in TensorFlow 2.8.0. We will also cherrypick this commit on TensorFlow 2.7.1, TensorFlow 2.6.3, and TensorFlow 2.5.3, as these are also affected and still in supported range.
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e.
+Scanned versions: nixos-unstable: 5aaed40d22f.
 
 Cc @abbradar
 Cc @jyp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160714
+GitHub: https://github.com/NixOS/nixpkgs/issues/160715
