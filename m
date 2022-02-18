@@ -1,29 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: libsixel-1.10.3: 1 advisory [6.5]
-Date: Fri, 18 Feb 2022 15:33:53 +0000
-Message-ID: <160670@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: libspf2-1.2.10: 2 advisories [9.8]
+Date: Fri, 18 Feb 2022 15:33:55 +0000
+Message-ID: <160671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160671
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=libsixel&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libsixel+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libspf2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libspf2+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-45340](https://nvd.nist.gov/vuln/detail/CVE-2021-45340) CVSSv3=6.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-33912](https://nvd.nist.gov/vuln/detail/CVE-2021-33912) CVSSv3=9.8 (nixos-21.11)
+* [ ] [CVE-2021-33913](https://nvd.nist.gov/vuln/detail/CVE-2021-33913) CVSSv3=9.8 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2021-45340
+### CVE-2021-33912
 
-In Libsixel prior to and including v1.10.3, a NULL pointer dereference in the stb_image.h component of libsixel allows attackers to cause a denial of service (DOS) via a crafted PICT file.
+libspf2 before 1.2.11 has a four-byte heap-based buffer overflow that might allow remote attackers to execute arbitrary code (via an unauthenticated e-mail message from anywhere on the Internet) with a crafted SPF DNS record, because of incorrect sprintf usage in SPF_record_expand_data in spf_expand.c. The vulnerable code may be part of the supply chain of a site's e-mail infrastructure (e.g., with additional configuration, Exim can use libspf2; the Postfix web site links to unofficial patches for use of libspf2 with Postfix; older versions of spfquery relied on libspf2) but most often is not.
+
+### CVE-2021-33913
+
+libspf2 before 1.2.11 has a heap-based buffer overflow that might allow remote attackers to execute arbitrary code (via an unauthenticated e-mail message from anywhere on the Internet) with a crafted SPF DNS record, because of SPF_record_expand_data in spf_expand.c. The amount of overflowed data depends on the relationship between the length of an entire domain name and the length of its leftmost label. The vulnerable code may be part of the supply chain of a site's e-mail infrastructure (e.g., with additional configuration, Exim can use libspf2; the Postfix web site links to unofficial patches for use of libspf2 with Postfix; older versions of spfquery relied on libspf2) but most often is not.
 
 -----
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e.
 
-Cc @vrthra
+Cc @pacien
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160670
+GitHub: https://github.com/NixOS/nixpkgs/issues/160671
