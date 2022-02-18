@@ -1,38 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 2.0.866 -> 2.0.873
-Date: Fri, 18 Feb 2022 21:56:44 +0000
-Message-ID: <160775.patch.9fd1f099b8d4@nixpkgs.nixlore.dev>
-In-Reply-To: <160775@nixpkgs.nixlore.dev>
-References: <160775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.aio-georss-client: 0.8 -> 0.9
+Date: Fri, 18 Feb 2022 21:56:54 +0000
+Message-ID: <160774.c1045240194@nixpkgs.nixlore.dev>
+In-Reply-To: <160774@nixpkgs.nixlore.dev>
+References: <160774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160775/commits/9fd1f099b8d4002e9872feb6003e3c085b14524d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160774#issuecomment-1045240194
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 160774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 9d19aaa184af..6224a10ca7c2 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -32,13 +32,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.866";
-+  version = "2.0.873";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ASaRZO5/4IGT6GPQTMmwGao4Q+yuyiLO9eGV3Dy8mLQ=";
-+    hash = "sha256-81gNvfaFqTEGReOP7LgcN5OLU3xeO62r/45b5lEEgow=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+  11 packages built:
+
+- home-assistant-component-tests.gdacs
+- home-assistant-component-tests.geonetnz_volcano
+- home-assistant-component-tests.nsw_rural_fire_service_feed
+- python310Packages.aio-geojson-geonetnz-volcano
+- python310Packages.aio-geojson-nsw-rfs-incidents
+- python310Packages.aio-georss-client
+- python310Packages.aio-georss-gdacs
+- python39Packages.aio-geojson-geonetnz-volcano
+- python39Packages.aio-geojson-nsw-rfs-incidents
+- python39Packages.aio-georss-client
+- python39Packages.aio-georss-gdacs
