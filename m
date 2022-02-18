@@ -1,34 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: pjsip-2.11.1: 2 advisories [9.1]
-Date: Fri, 18 Feb 2022 15:39:51 +0000
-Message-ID: <160694@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: pjsip-2.11.1: 2 advisories [9.1]
+Date: Fri, 18 Feb 2022 15:39:52 +0000
+Message-ID: <160694.c1044719313@nixpkgs.nixlore.dev>
+In-Reply-To: <160694@nixpkgs.nixlore.dev>
+References: <160694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160694#issuecomment-1044719313
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pjsip&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pjsip+in%3Apath&type=Code)
-
-* [ ] [CVE-2022-21722](https://nvd.nist.gov/vuln/detail/CVE-2022-21722) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-21723](https://nvd.nist.gov/vuln/detail/CVE-2022-21723) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
-
-## CVE details
-
-### CVE-2022-21722
-
-PJSIP is a free and open source multimedia communication library written in C language implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE. In version 2.11.1 and prior, there are various cases where it is possible that certain incoming RTP/RTCP packets can potentially cause out-of-bound read access. This issue affects all users that use PJMEDIA and accept incoming RTP/RTCP. A patch is available as a commit in the `master` branch. There are no known workarounds.
-
-### CVE-2022-21723
-
-PJSIP is a free and open source multimedia communication library written in C language implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE. In versions 2.11.1 and prior, parsing an incoming SIP message that contains a malformed multipart can potentially cause out-of-bound read access. This issue affects all PJSIP users that accept SIP multipart. The patch is available as commit in the `master` branch. There are no known workarounds.
-
------
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
-
-Cc @olynch
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/160694
+See also: #155343
