@@ -1,35 +1,26 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notmuch: 0.34.3 -> 0.35
-Date: Fri, 18 Feb 2022 09:27:25 +0000
-Message-ID: <160575.c1044206459@nixpkgs.nixlore.dev>
-In-Reply-To: <160575@nixpkgs.nixlore.dev>
-References: <160575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droidcam: create desktop item
+Date: Fri, 18 Feb 2022 09:28:46 +0000
+Message-ID: <160576.rc809818970@nixpkgs.nixlore.dev>
+In-Reply-To: <160576.patch.c6f4d0b90baa@nixpkgs.nixlore.dev>
+References: <160576@nixpkgs.nixlore.dev> <160576.patch.c6f4d0b90baa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160575#issuecomment-1044206459
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160576#discussion_r809818970
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/droidcam/default.nix b/pkgs/applications/video/droidcam/default.nix
+> @@ -1,8 +1,17 @@
+>  { lib, stdenv, fetchFromGitHub
+>  , ffmpeg, libjpeg_turbo, gtk3, alsa-lib, speex, libusbmuxd, libappindicator-gtk3
+> -, pkg-config
+> +, pkg-config, makeDesktopItem
+>  }:
+>  
+> +let
+> +  desktopItem = makeDesktopItem {
 
-  1 package failed to build:
-
-- alot
-
-  13 packages built:
-
-- aerc
-- afew
-- astroid
-- i3status-rust
-- lieer
-- meli
-- muchsync
-- neomutt
-- notmuch
-- notmuch-addrlookup
-- notmuch-mutt
-- python310Packages.notmuch
-- python39Packages.notmuch
+There is actually a [desktop file](https://github.com/dev47apps/droidcam/blob/00846d3b1547aa80877c42108b7950d94c2aa8b4/droidcam.desktop) in the project. We might want to use that and just patch the paths.
