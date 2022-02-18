@@ -1,21 +1,25 @@
 From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: Add xdg-utils/bin to PATH
-Date: Fri, 18 Feb 2022 08:29:33 +0000
-Message-ID: <160462.c1044134493@nixpkgs.nixlore.dev>
-In-Reply-To: <160462@nixpkgs.nixlore.dev>
-References: <160462@nixpkgs.nixlore.dev>
+Date: Fri, 18 Feb 2022 08:29:49 +0000
+Message-ID: <160462.rc809773400@nixpkgs.nixlore.dev>
+In-Reply-To: <160462.rc809372373@nixpkgs.nixlore.dev>
+References: <160462@nixpkgs.nixlore.dev> <160462.rc809372373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160462#issuecomment-1044134493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160462#discussion_r809773400
 X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos
->  (...) The reasoning against this change is that a lot of tools/applications depend on xdg-open and it should be installed user/systems-wide, if desired (otherwise we'll have to patch most Electron apps, etc.).
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -110,7 +111,9 @@ in stdenv.mkDerivation rec {
+>  
+>      # Symlink to bin
+>      mkdir -p $out/bin
+> -    ln -s $out/lib/Signal/signal-desktop $out/bin/signal-desktop
+> +    # Add xdg-utils to PATH so as to open links
+> +    makeWrapper $out/lib/Signal/signal-desktop $out/bin/signal-desktop \
+> +      --prefix PATH : ${lib.makeBinPath [xdg-utils]}
 
-Thanks for enlightening me/us =)
-Just to make sure I understood correctly, it's a reasoning based on the "ugh, that'll be so much work" rationale, rather than something else?
-
-I'm asking to ensure I understood the reasoning correctly, instead of misinterpreting^^
+Done! Force-pushed changes.
