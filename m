@@ -1,32 +1,31 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] haskellPackages.paths: Jailbreak
-Date: Fri, 18 Feb 2022 17:25:09 +0000
-Message-ID: <160733.patch.2833bd5f7cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] haskellPackages.streamly: Fix darwin build
+Date: Fri, 18 Feb 2022 17:25:10 +0000
+Message-ID: <160733.patch.69ae736f009e@nixpkgs.nixlore.dev>
 In-Reply-To: <160733@nixpkgs.nixlore.dev>
 References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/2833bd5f7cc613c5d5acbc0f30cbcbc8bb1981ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/69ae736f009e68da2b9c824fb30d6c5a0451a1d9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-darwin.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a4d1629f0d0c..e9aa8af9cea3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2288,6 +2288,9 @@ self: super: {
-   glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
-   hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index bfc6f1f35a2f..825262fe4b47 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -30,6 +30,8 @@ self: super: ({
  
-+  # 2022-02-25: Unmaintained and to strict upper bounds
-+  paths = doJailbreak super.paths;
+   double-conversion = addExtraLibrary pkgs.libcxx super.double-conversion;
+ 
++  streamly = addBuildDepend darwin.apple_sdk.frameworks.Cocoa super.streamly;
 +
-   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
-   system-fileio = doJailbreak super.system-fileio;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+   apecs-physics = addPkgconfigDepends [
+     darwin.apple_sdk.frameworks.ApplicationServices
+   ] super.apecs-physics;
