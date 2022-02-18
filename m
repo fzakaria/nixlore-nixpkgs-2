@@ -1,34 +1,49 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: lens-5.2.6: 2 advisories [9.6]
-Date: Fri, 18 Feb 2022 15:33:45 +0000
-Message-ID: <160666@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: libde265-1.0.8: 5 advisories [7.8]
+Date: Fri, 18 Feb 2022 15:33:47 +0000
+Message-ID: <160667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160667
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=lens&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=lens+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=libde265&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libde265+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-44458](https://nvd.nist.gov/vuln/detail/CVE-2021-44458) CVSSv3=9.6 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2021-23154](https://nvd.nist.gov/vuln/detail/CVE-2021-23154) CVSSv3=7.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-36409](https://nvd.nist.gov/vuln/detail/CVE-2021-36409) CVSSv3=7.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-35452](https://nvd.nist.gov/vuln/detail/CVE-2021-35452) CVSSv3=6.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-36408](https://nvd.nist.gov/vuln/detail/CVE-2021-36408) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-36410](https://nvd.nist.gov/vuln/detail/CVE-2021-36410) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-36411](https://nvd.nist.gov/vuln/detail/CVE-2021-36411) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-44458
+### CVE-2021-36409
 
-Linux users running Lens 5.2.6 and earlier could be compromised by visiting a malicious website. The malicious website could make websocket connections from the victim's browser to Lens and so operate the local terminal feature. This would allow the attacker to execute arbitrary commands as the Lens user.
+There is an Assertion `scaling_list_pred_matrix_id_delta==1' failed at sps.cc:925 in libde265 v1.0.8 when decoding file, which allows attackers to cause a Denial of Service (DoS) by running the application with a crafted file or possibly have unspecified other impact.
 
-### CVE-2021-23154
+### CVE-2021-35452
 
-In Lens prior to 5.3.4, custom helm chart configuration creates helm commands from string concatenation of provided arguments which are then executed in the user's shell. Arguments can be provided which cause arbitrary shell commands to run on the system.
+An Incorrect Access Control vulnerability exists in libde265 v1.0.8 due to a SEGV in slice.cc.
+
+### CVE-2021-36408
+
+An issue was discovered in libde265 v1.0.8.There is a Heap-use-after-free in intrapred.h when decoding file using dec265.
+
+### CVE-2021-36410
+
+A stack-buffer-overflow exists in libde265 v1.0.8 via fallback-motion.cc in function put_epel_hv_fallback when running program dec265.
+
+### CVE-2021-36411
+
+An issue has been found in libde265 v1.0.8 due to incorrect access control. A SEGV caused by a READ memory access in function derive_boundaryStrength of deblock.cc has occurred. The vulnerability causes a segmentation fault and application crash, which leads to remote denial of service.
 
 -----
 Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
-Cc @dbirks
+Cc @gebner
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160666
+GitHub: https://github.com/NixOS/nixpkgs/issues/160667
