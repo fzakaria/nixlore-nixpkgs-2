@@ -1,49 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: mruby-3.0.0: 5 advisories [9.1]
-Date: Fri, 18 Feb 2022 15:34:14 +0000
-Message-ID: <160679@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: mruby-3.0.0: 5 advisories [9.1]
+Date: Fri, 18 Feb 2022 15:34:16 +0000
+Message-ID: <160679.c1044711007@nixpkgs.nixlore.dev>
+In-Reply-To: <160679@nixpkgs.nixlore.dev>
+References: <160679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160679#issuecomment-1044711007
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mruby&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mruby+in%3Apath&type=Code)
-
-* [ ] [CVE-2022-0525](https://nvd.nist.gov/vuln/detail/CVE-2022-0525) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2021-46020](https://nvd.nist.gov/vuln/detail/CVE-2021-46020) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0240](https://nvd.nist.gov/vuln/detail/CVE-2022-0240) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0481](https://nvd.nist.gov/vuln/detail/CVE-2022-0481) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0326](https://nvd.nist.gov/vuln/detail/CVE-2022-0326) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
-
-## CVE details
-
-### CVE-2022-0525
-
-Out-of-bounds Read in Homebrew mruby prior to 3.2.
-
-### CVE-2021-46020
-
-An untrusted pointer dereference in mrb_vm_exec() of mruby v3.0.0 can lead to a segmentation fault or application crash.
-
-### CVE-2022-0240
-
-mruby is vulnerable to NULL Pointer Dereference
-
-### CVE-2022-0481
-
-NULL Pointer Dereference in Homebrew mruby prior to 3.2.
-
-### CVE-2022-0326
-
-NULL Pointer Dereference in Homebrew mruby prior to 3.2.
-
------
-Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
-
-Cc @nicknovitski
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/160679
+See also: #155337
