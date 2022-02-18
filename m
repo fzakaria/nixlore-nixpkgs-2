@@ -1,41 +1,46 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: apply upstream patch for CVE-2022-0432
-Date: Fri, 18 Feb 2022 16:11:38 +0000
-Message-ID: <160723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: apply upstream patch for CVE-2022-0432
+Date: Fri, 18 Feb 2022 16:11:39 +0000
+Message-ID: <160723.patch.a8121ca80e04@nixpkgs.nixlore.dev>
+In-Reply-To: <160723@nixpkgs.nixlore.dev>
+References: <160723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160723/commits/a8121ca80e04d22d98504fdddd90e342fdda7387
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses https://github.com/NixOS/nixpkgs/issues/160673
+https://github.com/mastodon/mastodon/commit/4d6d4b43c6186a13e67b92eaf70fe1b70ea24a09
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Scott <github@humanleg.org.uk>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160723
-base-commit: 13754a02a62e14dbd7931eab58d896d67de276a8
+ pkgs/servers/mastodon/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index e863451bb5e0..9a205bd9d0eb 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv
++{ lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, fetchpatch, bundlerEnv
+ , yarn, callPackage, imagemagick, ffmpeg, file, ruby_3_0, writeShellScript
+ 
+   # Allow building a fork or custom version of Mastodon:
+@@ -15,6 +15,14 @@ stdenv.mkDerivation rec {
+   # Putting the callPackage up in the arguments list also does not work.
+   src = if srcOverride != null then srcOverride else callPackage ./source.nix {};
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2022-0432.patch";
++      url = "https://github.com/mastodon/mastodon/commit/4d6d4b43c6186a13e67b92eaf70fe1b70ea24a09.patch";
++      sha256 = "sha256-C18X2ErBqP/dIEt8NrA7hdiqxUg5977clouuu7Lv4/E=";
++    })
++  ];
++
+   mastodon-gems = bundlerEnv {
+     name = "${pname}-gems-${version}";
+     inherit version;
