@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysimplegui: 4.56.0 -> 4.57.0
-Date: Fri, 18 Feb 2022 09:58:15 +0000
-Message-ID: <160476.merged.1645178295@nixpkgs.nixlore.dev>
-In-Reply-To: <160476@nixpkgs.nixlore.dev>
-References: <160476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Add xdg-utils/bin to PATH
+Date: Fri, 18 Feb 2022 10:08:08 +0000
+Message-ID: <160462.c1044267105@nixpkgs.nixlore.dev>
+In-Reply-To: <160462@nixpkgs.nixlore.dev>
+References: <160462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160476
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160462#issuecomment-1044267105
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6eb7e4c096badfc573f284114ac725a4fd53a04.
+One issue I see is that `xdg-open` may not be sufficient – based on what your system, you might also need stuff like `gio` or `kio` programs, `shared-mime-info`, etc. Modern apps have many expectations what is available (especially around various XDG services). Desktop environments like GNOME Shell or Plasma should have you covered but when using Sway, you are on your own. That is why I would rather add NixOS documentation on how to configure your system to be “XDG compliant” (even though there is not any concrete thing). We could even add a XDG base module but then I am not sure people would want to enable it.
