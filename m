@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.1.0 -> 7.1.1
-Date: Fri, 18 Feb 2022 10:26:05 +0000
-Message-ID: <160513.merged.1645179965@nixpkgs.nixlore.dev>
-In-Reply-To: <160513@nixpkgs.nixlore.dev>
-References: <160513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Add xdg-utils/bin to PATH
+Date: Fri, 18 Feb 2022 10:33:21 +0000
+Message-ID: <160462.c1044297206@nixpkgs.nixlore.dev>
+In-Reply-To: <160462@nixpkgs.nixlore.dev>
+References: <160462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160462#issuecomment-1044297206
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53646c00678d715b1c95c39959c1058ad5c3d7d1.
+> That's a fair and valid point you raise. For the sake of my own understanding though (and honestly not for the sake of arguing for this specific PR), how do you square that with the `hermetically sealed apps` part of Nix's philosophy?
+
+I am afraid that is not achievable for modern desktop apps without some kind of sandboxing. Almost everything depends on some D-Bus or systemd service so we would need something like what Flatpak does with `xdg-dbus-proxy`.
+
+So I would say that part of philosophy is more “marketing speak” than anything that works in today’s reality. But another important pillar of Nix is pragmatism, and viewed through that optics, it can be said to be “hermetic enough” – at least for domains other than desktop environments.
