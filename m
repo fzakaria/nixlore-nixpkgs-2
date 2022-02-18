@@ -1,25 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: flatpak-1.12.2: 2 advisories [8.6]
-Date: Fri, 18 Feb 2022 15:21:07 +0000
-Message-ID: <160643@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: flatpak-builder-1.2.0: 1 advisory [6.5]
+Date: Fri, 18 Feb 2022 15:21:09 +0000
+Message-ID: <160644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160644
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=flatpak&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=flatpak+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=flatpak-builder&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=flatpak-builder+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-43860](https://nvd.nist.gov/vuln/detail/CVE-2021-43860) CVSSv3=8.6 (nixos-unstable)
 * [ ] [CVE-2022-21682](https://nvd.nist.gov/vuln/detail/CVE-2022-21682) CVSSv3=6.5 (nixos-unstable)
 
 ## CVE details
-
-### CVE-2021-43860
-
-Flatpak is a Linux application sandboxing and distribution framework. Prior to versions 1.12.3 and 1.10.6, Flatpak doesn't properly validate that the permissions displayed to the user for an app at install time match the actual permissions granted to the app at runtime, in the case that there's a null byte in the metadata file of an app. Therefore apps can grant themselves permissions without the consent of the user. Flatpak shows permissions to the user during install by reading them from the "xa.metadata" key in the commit metadata. This cannot contain a null terminator, because it is an untrusted GVariant. Flatpak compares these permissions to the *actual* metadata, from the "metadata" file to ensure it wasn't lied to. However, the actual metadata contents are loaded in several places where they are read as simple C-style strings. That means that, if the metadata file includes a null terminator, only the content of the file from *before* the terminator gets compared to xa.metadata. Thus, any permissions that appear in the metadata file after a null terminator are applied at runtime but not shown to the user. So maliciously crafted apps can give themselves hidden permissions. Users who have Flatpaks installed from untrusted sources are at risk in case the Flatpak has a maliciously crafted metadata file, either initially or in an update. This issue is patched in versions 1.12.3 and 1.10.6. As a workaround, users can manually check the permissions of installed apps by checking the metadata file or the xa.metadata key on the commit metadata.
 
 ### CVE-2022-21682
 
@@ -31,4 +26,4 @@ Scanned versions: nixos-unstable: 5aaed40d22f.
 Cc @jtojnar
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160643
+GitHub: https://github.com/NixOS/nixpkgs/issues/160644
