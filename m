@@ -1,15 +1,44 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.stdcompat:_15_=E2=86=92_18?=
-Date: Fri, 18 Feb 2022 06:51:52 +0000
-Message-ID: <159345.c1044015098@nixpkgs.nixlore.dev>
-In-Reply-To: <159345@nixpkgs.nixlore.dev>
-References: <159345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prosody: fixes
+Date: Fri, 18 Feb 2022 07:16:27 +0000
+Message-ID: <159366.c1044045586@nixpkgs.nixlore.dev>
+In-Reply-To: <159366@nixpkgs.nixlore.dev>
+References: <159366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159345#issuecomment-1044015098
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159366#issuecomment-1044045586
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coccinelle cvehound
+Error add package `luadbi-mysql`
+```
+  withExtraLuaPackages = [ pkgs.luajitPackages.luadbi-mysql ];
+```
+```
+error: attempt to call something which is not a function but a list
+
+       at /home/lafiel/works/src-nix/nixpkgs/pkgs/servers/xmpp/prosody/default.nix:21:8:
+
+           20|     ++ lib.optional withDBI p.luadbi
+           21|     ++ withExtraLuaPackages p
+             |        ^
+           22|   );
+
+```
+
+```
+  withExtraLuaPackages = [ "luadbi-mysql" ];
+```
+```
+error: attempt to call something which is not a function but a list
+
+       at /home/lafiel/works/src-nix/nixpkgs/pkgs/servers/xmpp/prosody/default.nix:21:8:
+
+           20|     ++ lib.optional withDBI p.luadbi
+           21|     ++ withExtraLuaPackages p
+             |        ^
+           22|   );
+
+```
