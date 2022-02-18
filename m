@@ -1,41 +1,51 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_why3:_1.4.0_=E2=86=92_1.4.1?=
-Date: Fri, 18 Feb 2022 20:51:49 +0000
-Message-ID: <160764@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_why3:_1.4.0_=E2=86=92_1.4.1?=
+Date: Fri, 18 Feb 2022 20:51:50 +0000
+Message-ID: <160764.patch.e9dd9cb870af@nixpkgs.nixlore.dev>
+In-Reply-To: <160764@nixpkgs.nixlore.dev>
+References: <160764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160764/commits/e9dd9cb870afc71042c9af988cb28c5477c91a94
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: https://gitlab.inria.fr/why3/why3/-/blob/1.4.1/CHANGES.md#version-141-february-18-2022
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160764
-base-commit: 88a2ad974692a5c3638fcdc2c772e5770f3f7b21
+ pkgs/applications/science/logic/why3/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 78631486554a..0f3dab8038ee 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -3,15 +3,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "why3";
+-  version = "1.4.0";
++  version = "1.4.1";
+ 
+   src = fetchurl {
+-    url = "https://gforge.inria.fr/frs/download.php/file/38425/why3-${version}.tar.gz";
+-    sha256 = "0lw0cpx347zz9vvwqibmbxgs80fsd16scgk3isscvwxnajpc3rv8";
++    url = "https://why3.gitlabpages.inria.fr/releases/${pname}-${version}.tar.gz";
++    sha256 = "sha256:1rqyypzlvagrn43ykl0c5wxyvnry5fl1ykn3xcvlzgghk96yq3jq";
+   };
+ 
+   buildInputs = with ocamlPackages; [
+-    ocaml findlib ocamlgraph zarith menhir menhirLib
++    ocaml findlib ocamlgraph zarith menhir
+     # Emacs compilation of why3.el
+     emacs
+     # Documentation
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     coqPackages.coq coqPackages.flocq
+   ];
+ 
+-  propagatedBuildInputs = with ocamlPackages; [ camlzip num re sexplib ];
++  propagatedBuildInputs = with ocamlPackages; [ camlzip menhirLib num re sexplib ];
+ 
+   enableParallelBuilding = true;
+ 
