@@ -1,151 +1,40 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wuzz: 0.2.0 -> 0.5.0
-Date: Fri, 18 Feb 2022 22:06:17 +0000
-Message-ID: <160780.patch.9ffea64abdce@nixpkgs.nixlore.dev>
-In-Reply-To: <160780@nixpkgs.nixlore.dev>
-References: <160780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.1.29 -> 6.1.30
+Date: Fri, 18 Feb 2022 22:07:27 +0000
+Message-ID: <160781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160780/commits/9ffea64abdce4a1aef8797d988377e06f28340a2
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also switch to buildGoModule.
----
- pkgs/tools/networking/wuzz/default.nix | 17 ++---
- pkgs/tools/networking/wuzz/deps.nix    | 92 --------------------------
- 2 files changed, 7 insertions(+), 102 deletions(-)
- delete mode 100644 pkgs/tools/networking/wuzz/deps.nix
+###### Motivation for this change
+Update to latest upstream release 6.1.30
 
-diff --git a/pkgs/tools/networking/wuzz/default.nix b/pkgs/tools/networking/wuzz/default.nix
-index 156841be3344..7e86b4438a1f 100644
---- a/pkgs/tools/networking/wuzz/default.nix
-+++ b/pkgs/tools/networking/wuzz/default.nix
-@@ -1,20 +1,17 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "wuzz";
--  version = "0.2.0";
--  rev = "v${version}";
--
--  goPackagePath = "https://github.com/asciimoo/wuzz";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "asciimoo";
--    repo = "wuzz";
--    inherit rev;
--    sha256 = "1fcr5jr0vn5w60bn08lkh2mi0hdarwp361h94in03139j7hhqrfs";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-H0soiKOytchfcFx17az0pGoFbA+hhXLxGJVdaARvnDc=";
-   };
- 
--  goDeps = ./deps.nix;
-+  vendorSha256 = "sha256-omeAIq8KBYXRnldiGKDF1g+aOKYc+B4grusmfg5wOuA=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/asciimoo/wuzz";
-diff --git a/pkgs/tools/networking/wuzz/deps.nix b/pkgs/tools/networking/wuzz/deps.nix
-deleted file mode 100644
-index 8904596a712d..000000000000
---- a/pkgs/tools/networking/wuzz/deps.nix
-+++ /dev/null
-@@ -1,92 +0,0 @@
--[
--  {
--    goPackagePath = "github.com/jroimartin/gocui";
--    fetch = {
--      type = "git";
--      url = "https://github.com/jroimartin/gocui";
--      rev = "ed41d1bd2c217d4d1e312c2ee5d2f0c7793a99cc";
--      sha256 = "1h4jxhvkf43jsbn85w45fq2xsmcg08mc9g7pkxf880g6sqznrmcz";
--    };
--  }
--  {
--    goPackagePath = "github.com/nsf/termbox-go";
--    fetch = {
--      type = "git";
--      url = "https://github.com/nsf/termbox-go";
--      rev = "abe82ce5fb7a42fbd6784a5ceb71aff977e09ed8";
--      sha256 = "156i8apkga8b3272kjhapyqwspgcfkrr9kpqwc5lii43k4swghpv";
--    };
--  }
--  {
--    goPackagePath = "github.com/mattn/go-runewidth";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mattn/go-runewidth";
--      rev = "14207d285c6c197daabb5c9793d63e7af9ab2d50";
--      sha256 = "0y6yq9zd4kh7fimnc00r3h9pr2pwa5j85b3jcn5dyfamsnm2xdsv";
--    };
--  }
--  {
--    goPackagePath = "github.com/mitchellh/go-homedir";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mitchellh/go-homedir";
--      rev = "b8bc1bf767474819792c23f32d8286a45736f1c6";
--      sha256 = "13ry4lylalkh4g2vny9cxwvryslzyzwp9r92z0b10idhdq3wad1q";
--    };
--  }
--  {
--    goPackagePath = "github.com/BurntSushi/toml";
--    fetch = {
--      type = "git";
--      url = "https://github.com/BurntSushi/toml";
--      rev = "056c9bc7be7190eaa7715723883caffa5f8fa3e4";
--      sha256 = "0gkgkw04ndr5y7hrdy0r4v2drs5srwfcw2bs1gyas066hwl84xyw";
--    };
--  }
--  {
--    goPackagePath = "github.com/nwidger/jsoncolor";
--    fetch = {
--      type = "git";
--      url = "https://github.com/nwidger/jsoncolor";
--      rev = "0192e84d44af834c3a90c8a17bf670483b91ad5a";
--      sha256 = "17mndgd1d233c22bd19xv4v2l2i5k8kz7y6n4n54a9i7fi9d10al";
--    };
--  }
--  {
--    goPackagePath = "github.com/fatih/color";
--    fetch = {
--      type = "git";
--      url = "https://github.com/fatih/color";
--      rev = "e8e01ee22a7d4a91b49646e39245fe08e69c7878";
--      sha256 = "1660g29qhshk6zxhpnc0f52m69jdqqdw2ccbkqw9y4kilnripfvl";
--    };
--  }
--  {
--    goPackagePath = "github.com/mattn/go-isatty";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mattn/go-isatty";
--      rev = "30a891c33c7cde7b02a981314b4228ec99380cca";
--      sha256 = "03gsxn89pgkj4jkxm9avnj4f0ckvcskc6fj2lcd98l3akrz50ndg";
--    };
--  }
--  {
--    goPackagePath = "github.com/mattn/go-colorable";
--    fetch = {
--      type = "git";
--      url = "https://github.com/mattn/go-colorable";
--      rev = "d228849504861217f796da67fae4f6e347643f15";
--      sha256 = "0ch5sfcpmqczsh8kjbwpzdw31lacbkfyzvpzh4disnhhydbxjq0d";
--    };
--  }
--  {
--    goPackagePath = "github.com/asciimoo/wuzz";
--    fetch = {
--      type = "git";
--      url = "https://github.com/asciimoo/wuzz";
--      rev = "f34c82a4386951022f8bfc011fe6a7362dd8286c";
--      sha256 = "1fcr5jr0vn5w60bn08lkh2mi0hdarwp361h94in03139j7hhqrfs";
--    };
--  }
--]
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160781
+base-commit: 762df38f51148abef2b4116985f556e6d5299b22
