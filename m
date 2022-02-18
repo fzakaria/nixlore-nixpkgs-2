@@ -1,15 +1,15 @@
-From: "tgharib" <tgharib@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: calcure: init at 1.7
-Date: Thu, 17 Feb 2022 23:11:34 +0000
-Message-ID: <156003.closed.1645139494@nixpkgs.nixlore.dev>
-In-Reply-To: <156003@nixpkgs.nixlore.dev>
-References: <156003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtiofsd: init at 1.0.0
+Date: Fri, 18 Feb 2022 05:10:49 +0000
+Message-ID: <155770.c1043905805@nixpkgs.nixlore.dev>
+In-Reply-To: <155770@nixpkgs.nixlore.dev>
+References: <155770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156003
-X-GitHub-Login: tgharib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155770#issuecomment-1043905805
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe https://github.com/NixOS/nixpkgs/pull/153007 should be changed then?
