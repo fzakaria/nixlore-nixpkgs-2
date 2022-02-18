@@ -1,75 +1,36 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] haskellPackages.dhall-nix: restrict to 1.1.23 for dhall 1.40
-Date: Fri, 18 Feb 2022 17:25:06 +0000
-Message-ID: <160733.patch.1c85a665de2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] haskellPackages: jailbreak glirc-related packages
+Date: Fri, 18 Feb 2022 17:25:07 +0000
+Message-ID: <160733.patch.925e00c40c30@nixpkgs.nixlore.dev>
 In-Reply-To: <160733@nixpkgs.nixlore.dev>
 References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/1c85a665de2f4e215920a5d8b8dbf24a6bc74443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733/commits/925e00c40c30ccaf2ff80e9532ffda87a1f39c30
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These have a restrictive upper bound on attoparsec on hackage. A fix is
+present in the upstream repo, but not reflected on hackage.
 ---
- .../configuration-hackage2nix/main.yaml       |  2 ++
- .../haskell-modules/hackage-packages.nix      | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 2386f2d613d6..520d985c1bc3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -84,6 +84,8 @@ default-package-overrides:
-   - hnix < 0.15
-   # needs http-client >= 0.7.11 which isn't part of Stackage LTS 18
-   - http-client-restricted < 0.0.5
-+  # Needs dhall 1.41.*, Stackage Nightly has 1.40
-+  - dhall-nix < 1.1.24
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7c3c51e410af..a4d1629f0d0c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2283,6 +2283,11 @@ self: super: {
+   # 2022-02-25: Not compatible with relude 1.0
+   ema = assert super.ema.version == 0.6.0.0; super.ema.overrideScope (self: super: { relude = doJailbreak self.relude_0_7_0_0; });
  
- extra-packages:
-   - aeson < 2                           # required by pantry-0.5.2
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 99e291c00a5e..fbae0167f60b 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -75981,6 +75981,30 @@ self: {
-      }) {};
- 
-   "dhall-nix" = callPackage
-+    ({ mkDerivation, base, containers, data-fix, dhall, hnix
-+     , lens-family-core, neat-interpolation, optparse-generic, text
-+     }:
-+     mkDerivation {
-+       pname = "dhall-nix";
-+       version = "1.1.23";
-+       sha256 = "17ajfkhxg4kjn6w7v3ymr6nsbqplvywkcwmfzybxqvmphh4zmfjb";
-+       revision = "1";
-+       editedCabalFile = "1grr0r30nbhi1d52vhmhp0rx2pas0wbg7m5npsqczfgd1d9p43dz";
-+       isLibrary = true;
-+       isExecutable = true;
-+       libraryHaskellDepends = [
-+         base containers data-fix dhall hnix lens-family-core
-+         neat-interpolation text
-+       ];
-+       executableHaskellDepends = [
-+         base dhall hnix optparse-generic text
-+       ];
-+       description = "Dhall to Nix compiler";
-+       license = lib.licenses.bsd3;
-+       maintainers = with lib.maintainers; [ Gabriel439 ];
-+     }) {};
++  # attoparsec bump is on v2 branch, but not released yet
++  irc-core = assert super.irc-core.version == "2.10"; doJailbreak super.irc-core;
++  glirc = assert super.irc-core.version == "2.10"; doJailbreak super.glirc;
++  hookup = assert super.irc-core.version == "2.10"; doJailbreak super.hookup;
 +
-+  "dhall-nix_1_1_24" = callPackage
-     ({ mkDerivation, base, containers, data-fix, dhall, hnix
-      , lens-family-core, neat-interpolation, optparse-generic, text
-      }:
-@@ -75999,6 +76023,7 @@ self: {
-        ];
-        description = "Dhall to Nix compiler";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-        maintainers = with lib.maintainers; [ Gabriel439 ];
-      }) {};
- 
+   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
+   system-fileio = doJailbreak super.system-fileio;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
