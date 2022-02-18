@@ -1,99 +1,217 @@
-From: "Etjean" <Etjean@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.aesara: init at 2.4.0
-Date: Fri, 18 Feb 2022 15:08:18 +0000
-Message-ID: <160155.c1044673559@nixpkgs.nixlore.dev>
-In-Reply-To: <160155@nixpkgs.nixlore.dev>
-References: <160155@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains JDK does not support JCEF
+Date: Fri, 18 Feb 2022 15:10:53 +0000
+Message-ID: <160468.c1044677552@nixpkgs.nixlore.dev>
+In-Reply-To: <160468@nixpkgs.nixlore.dev>
+References: <160468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155#issuecomment-1044673559
-X-GitHub-Login: Etjean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160468#issuecomment-1044677552
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews @simeoncarstens & @SuperSandro2000.
+I tried to build JBR with JCEF multiple times, but got stuck providing the JCEF binaries in the required format. There doesn't seem to be any documentation on how to get them, and jetbrains gets them from somewhere within their infra IIRC. I wasn't able to reproduce them with their JCEF fork repo.
+For the time being, I'm using a patched binary from them:
+```nix
+{ self, sources, ... }:
+let inherit (self) lib;
+in { stdenv, zlib, xorg, freetype, alsa-lib, atk, at-spi2-atk, at-spi2-core, cups, dbus
+, expat, fontconfig, glib, libdrm, libxkbcommon, mesa, nspr, nss, libglvnd, libudev
+, setJavaClassPath }:
+let
+  result = stdenv.mkDerivation {
+    pname = "p-jetbrains-jdk-bin";
+    inherit (sources.p-jetbrains-jdk-bin) version src;
 
-Aesara's tests currently fail with `impure path [...] used in link`:
+    dontStrip = true; # See: https://github.com/NixOS/patchelf/issues/10
+    postFixup = ''
+      rpath="$out/lib/jli:$out/lib/server:$out/lib:${
+        lib.makeLibraryPath [
+          zlib
+          xorg.libX11
+          xorg.libXext
+          xorg.libXtst
+          xorg.libXi
+          xorg.libXrender
+          freetype
+          alsa-lib
+
+          atk
+          at-spi2-atk
+          at-spi2-core
+          cups
+          dbus
+          expat
+          fontconfig
+          glib
+          libdrm
+          libxkbcommon
+          mesa
+          nspr
+          nss
+          stdenv.cc.cc.lib
+          xorg.libxcb
+          xorg.libXcomposite
+          xorg.libXcursor
+          xorg.libXdamage
+          xorg.libXfixes
+          xorg.libXrandr
+          xorg.libxshmfence
+          xorg.libXxf86vm
+          # runtime?
+          libglvnd
+          libudev
+          mesa.drivers
+        ]
+      }"
+
+      for f in $(find $out -name "*.so") $(find $out -type f -perm -0100); do
+        patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$f" || true
+        patchelf --set-rpath   "$rpath"                                    "$f" || true
+      done
+
+      for f in $(find $out -name "*.so") $(find $out -type f -perm -0100); do
+        if ldd "$f" | fgrep 'not found'; then echo "in file $f"; fi
+      done
+    '';
+
+    installPhase = ''
+      mv ../$sourceRoot $out
+
+      mkdir -p $out/nix-support
+      printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
+
+      # Set JAVA_HOME automatically.
+      cat <<EOF >> $out/nix-support/setup-hook
+      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+      EOF
+    '';
+
+    passthru.jre = result;
+    passthru.home = result;
+    meta = with lib; { platforms = [ "x86_64-linux" ]; };
+  };
+in result
+
 ```
-============================= test session starts ==============================
-platform linux -- Python 3.9.10, pytest-6.2.5, py-1.11.0, pluggy-1.0.0
-rootdir: /build/source, configfile: setup.cfg, testpaths: tests/
-collected 5269 items / 1 error / 28 skipped / 5240 selected                    
-
-==================================== ERRORS ====================================
-______________ ERROR collecting tests/tensor/random/test_basic.py ______________
-tests/tensor/random/test_basic.py:662: in <module>
-    (at.ones((M_at, M_at + 1)), ()),
-aesara/tensor/basic.py:1002: in ones
-    return alloc(np.array(1, dtype=dtype), *shape)
-aesara/graph/op.py:283: in __call__
-    node = self.make_node(*inputs, **kwargs)
-aesara/tensor/basic.py:1502: in make_node
-    sh, bcast = infer_broadcastable(shape)
-aesara/tensor/basic.py:1469: in infer_broadcastable
-    folded_shape = optimize_graph(shape_fg, custom_opt=topo_constant_folding).outputs
-aesara/graph/opt_utils.py:47: in optimize_graph
-    _ = canonicalize_opt.optimize(fgraph)
-aesara/graph/opt.py:101: in optimize
-    ret = self.apply(fgraph, *args, **kwargs)
-aesara/graph/opt.py:289: in apply
-    self.failure_callback(e, self, optimizer)
-aesara/graph/opt.py:224: in warn
-    raise exc
-aesara/graph/opt.py:278: in apply
-    sub_prof = optimizer.optimize(fgraph)
-aesara/graph/opt.py:101: in optimize
-    ret = self.apply(fgraph, *args, **kwargs)
-aesara/graph/opt.py:2504: in apply
-    sub_prof = gopt.apply(fgraph)
-aesara/graph/opt.py:2107: in apply
-    nb += self.process_node(fgraph, node)
-aesara/graph/opt.py:2000: in process_node
-    self.failure_callback(
-aesara/graph/opt.py:1903: in warn_inplace
-    return NavigatorOptimizer.warn(exc, nav, repl_pairs, local_opt, node)
-aesara/graph/opt.py:1891: in warn
-    raise exc
-aesara/graph/opt.py:1997: in process_node
-    replacements = lopt.transform(fgraph, node)
-aesara/graph/opt.py:1204: in transform
-    return self.fn(fgraph, node)
-aesara/tensor/basic_opt.py:2951: in constant_folding
-    thunk = node.op.make_thunk(node, storage_map, compute_map, no_recycling=[])
-aesara/graph/op.py:690: in make_thunk
-    return self.make_c_thunk(node, storage_map, compute_map, no_recycling)
-aesara/graph/op.py:656: in make_c_thunk
-    outputs = cl.make_thunk(
-aesara/link/c/basic.py:1204: in make_thunk
-    cthunk, module, in_storage, out_storage, error_storage = self.__compile__(
-aesara/link/c/basic.py:1139: in __compile__
-    thunk, module = self.cthunk_factory(
-aesara/link/c/basic.py:1635: in cthunk_factory
-    module = get_module_cache().module_from_key(key=key, lnk=self)
-aesara/link/c/cmodule.py:1198: in module_from_key
-    module = lnk.compile_cmodule(location)
-aesara/link/c/basic.py:1544: in compile_cmodule
-    module = c_compiler.compile_str(
-aesara/link/c/cmodule.py:2553: in compile_str
-    raise CompileError(
-E   aesara.link.c.exceptions.CompileError: Compilation failed (return status=1):
-E   /nix/store/pja9g36cy32z3d51942jqk91a6l2d5nv-gcc-wrapper-10.3.0/bin/g++ -shared -g -O3 -fno-math-errno -Wno-unused-label -Wno-unused-variable -Wno-write-strings -mtune=generic -march=x86-64 -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -m64 -fPIC -I/nix/store/hzi6fdch87l6hx9yyb6c3c2qbapczpg0-python3.9-numpy-1.21.5/lib/python3.9/site-packages/numpy/core/include -I/nix/store/afi0ysqw20yiiw2gr2d28dx40bc4ddf8-python3-3.9.10/include/python3.9 -I/build/source/aesara/link/c/c_code -L/nix/store/afi0ysqw20yiiw2gr2d28dx40bc4ddf8-python3-3.9.10/lib -fvisibility=hidden -o /homeless-shelter/.aesara/compiledir_Linux-5.4--generic-x86_64-with-glibc2.33--3.9.10-64/tmpl3kgilx3/mfd7e6d3547b91eb16dd42369ba7533d8a8769a2ee66a413b9ed97a60305d8231.so /homeless-shelter/.aesara/compiledir_Linux-5.4--generic-x86_64-with-glibc2.33--3.9.10-64/tmpl3kgilx3/mod.cpp -lpython3.9
-E   impure path `/homeless-shelter/.aesara/compiledir_Linux-5.4--generic-x86_64-with-glibc2.33--3.9.10-64/tmpl3kgilx3/mfd7e6d3547b91eb16dd42369ba7533d8a8769a2ee66a413b9ed97a60305d8231.so' used in link
-E   collect2: error: ld returned 1 exit status
+where sources is
+```nix
+{
+  sources = {
+    p-jetbrains-jdk-bin = {
+      pname = "p-jetbrains-jdk-bin";
+      version = "17_0_2-linux-x64-b315.1";
+      src = fetchurl {
+        url = "https://cache-redirector.jetbrains.com/intellij-jbr/jbr_jcef-17_0_2-linux-x64-b315.1.tar.gz";
+        sha256 = "sha256-ImnQgErO3f7lNVHSSCKaPAD3RMsK2jmdA6VWX2WI2qA=";
+      };
+    };
+  };
+}
 ```
-About which the [NixOS wiki](https://nixos.wiki/wiki/Development_environment_with_nix-shell) says the following:
+This is using jbr 17.0.2 though. You can check for releases of it at https://github.com/JetBrains/JetBrainsRuntime/releases. It should be easy to adapt this to jbr 11.x.
 
-> **Troubleshooting**
->
-> When compiling software which links against local files (e.g. when compiling with rust's cargo), you may encounter the following problem:
-> ```
-> = note: impure path `/[...]' used in link
-> ```
-> This happens due to a specialty in nix: ld is wrapped in a shell script which refuses to link against files not residing in the nix store, to ensure the purity of builds. Obviously this is not useful when building locally, for example in your home directory. To disable this behavior simply set
-> ```
-> NIX_ENFORCE_PURITY=0
-> ```
-> in the nix-shell.
+With the following overlay:
+```nix
+final: prev: {
+  jetbrains = prev.jetbrains // { jdk = final.p-jetbrains-jdk-bin; };
+}
+```
+You can use it with jetbrains editors (I'm only using idea-ultimate, YMMV with other products).
 
-So the tests run fine locally when the purity constraint is released using `NIX_ENFORCE_PURITY=0`, but I'm not sure how to handle it for this PR.
+Note that JetBrains wasn't prepared for the "suprising" deprecation of illegal reflection access in Java 17, which requires untold amounts of --add-opens. Not sure if all are still necessary, and if some are missing which I didn't notice because I never used a particular feature. Good luck 🙂
+
+This overlay also adds some runtime deps that were missing, python3 is required these days for "restarter". For example when clearing caches, you wouldn't get the button "clear & restart" but "clear & exit", but it's not really important AFAICS. wrapGAppsHook made some GTK warnings go away. `ide.ui.scale` is obviously a personal choice. The binary JBR differs quite a lot from the nixpkgs version. The latter does a normal jdk build, but with jetbrains sources. The jetbrains build (which is driven by - let's say interesting - shell scripts that comingle configuring, building, patching and modifying the resulting archives in place) behaves differently beyond JCEF availability. In particular, they try to do automatic DPI scaling and their heuristics catastrophically failed on my system.
+```nix
+{ self, sources, ... }:
+let inherit (self) lib;
+in { jetbrains, makeWrapper, wrapGAppsHook, glib, libXcursor, python3 }:
+(jetbrains.idea-ultimate.override {
+  # defaults as of 2021.2.3
+  # -Xmx750m
+  # -Xms128m
+  # -XX:ReservedCodeCacheSize=512m
+  # -XX:+UseG1GC
+  # -XX:SoftRefLRUPolicyMSPerMB=50
+  # -XX:CICompilerCount=2
+  # -XX:+HeapDumpOnOutOfMemoryError
+  # -XX:-OmitStackTraceInFastThrow
+  # -ea
+  # -Dsun.io.useCanonCaches=false
+  # -Djdk.http.auth.tunneling.disabledSchemes=""
+  # -Djdk.attach.allowAttachSelf=true
+  # -Djdk.module.illegalAccess.silent=true
+  # -Dkotlinx.coroutines.debug=off
+  # -Dsun.tools.attach.tmp.only=true
+  vmopts = ''
+    -Xms64m
+    -Xmx12g
+    -XX:ReservedCodeCacheSize=512m
+    -XX:+UseZGC
+    -XX:+UseTransparentHugePages
+    -XX:+AlwaysPreTouch
+    -XX:ZUncommitDelay=150
+    -Dnosplash=true
+    --add-opens=java.base/java.lang=ALL-UNNAMED
+    --add-opens=java.base/java.text=ALL-UNNAMED
+    --add-opens=java.base/java.util=ALL-UNNAMED
+    --add-opens=java.base/jdk.internal.vm=ALL-UNNAMED
+    --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+    --add-opens=java.desktop/com.apple.eawt=ALL-UNNAMED
+    --add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED
+    --add-opens=java.desktop/com.apple.laf=ALL-UNNAMED
+    --add-opens=java.desktop/java.awt=ALL-UNNAMED
+    --add-opens=java.desktop/java.awt.event=ALL-UNNAMED
+    --add-opens=java.desktop/java.awt.peer=ALL-UNNAMED
+    --add-opens=java.desktop/javax.swing=ALL-UNNAMED
+    --add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED
+    --add-opens=java.desktop/javax.swing.text.html=ALL-UNNAMED
+    --add-opens=java.desktop/sun.awt=ALL-UNNAMED
+    --add-opens=java.desktop/sun.awt.datatransfer=ALL-UNNAMED
+    --add-opens=java.desktop/sun.awt.image=ALL-UNNAMED
+    --add-opens=java.desktop/sun.awt.windows=ALL-UNNAMED
+    --add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED
+    --add-opens=java.desktop/sun.font=ALL-UNNAMED
+    --add-opens=java.desktop/sun.java2d=ALL-UNNAMED
+    --add-opens=java.desktop/sun.swing=ALL-UNNAMED
+    --add-opens=jdk.attach/sun.tools.attach=ALL-UNNAMED
+    --add-opens=jdk.internal.jvmstat/sun.jvmstat.monitor=ALL-UNNAMED
+    --add-opens=jdk.jdi/com.sun.tools.jdi=ALL-UNNAMED
+    --add-opens=jdk.jdi/com.sun.tools.jdi=ALL-UNNAMED'
+
+    -XX:SoftRefLRUPolicyMSPerMB=50
+    -XX:+HeapDumpOnOutOfMemoryError
+    -XX:-OmitStackTraceInFastThrow
+    -ea
+    -Dsun.io.useCanonCaches=false
+    -Djdk.http.auth.tunneling.disabledSchemes=""
+    -Djdk.attach.allowAttachSelf=true
+    -Djdk.module.illegalAccess.silent=true
+    -Dkotlinx.coroutines.debug=off
+    -Dsun.tools.attach.tmp.only=true
+
+    # https://intellij-support.jetbrains.com/hc/en-us/articles/360007994999-HiDPI-configuration
+    # only consider user scale
+    -Dsun.java2d.uiScale.enabled=false
+    -Dide.ui.scale=1.4
+  '';
+}).overrideAttrs (super: rec {
+  name = "p-idea-ultimate-${version}";
+
+  inherit (sources.p-idea-ultimate) version src;
+
+  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
+  postFixup = ''
+    for f in $(find $out -type f -perm -0100); do
+      wrapProgram "$f" \
+        --prefix PATH : "${lib.makeBinPath [ python3 ]}" \
+        --run "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${lib.makeLibraryPath [ glib libXcursor ]}"
+    done
+  '';
+})
+
+```
+JCEF seems to work for me (rendering Markdown preview)
+![idea](https://user-images.githubusercontent.com/356257/154711063-abd4e634-73a3-4762-b70d-95986b392352.png)
