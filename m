@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM stdenvs with LLD outside of pkgsLLVM
-Date: Thu, 17 Feb 2022 20:35:25 +0000
-Message-ID: <142901.c1043404045@nixpkgs.nixlore.dev>
-In-Reply-To: <142901@nixpkgs.nixlore.dev>
-References: <142901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnuradio: various updates
+Date: Fri, 18 Feb 2022 11:08:53 +0000
+Message-ID: <142557.c1044351152@nixpkgs.nixlore.dev>
+In-Reply-To: <142557@nixpkgs.nixlore.dev>
+References: <142557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142901#issuecomment-1043404045
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142557#issuecomment-1044351152
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I only test with gnss-sdr 0.0.16 & gnuradio 3.10, to build gnss-sdr with gnuradio 3.10, osmosdr should be disabled due it can not build against gnuradio 3.10.
 
-https://discourse.nixos.org/t/gcc11stdenv-and-clang/17734/2
+Thanks for the report @yuchangyuan . Now gnss-sdr 0.0.16 is in `master`, built with GR3.10.
