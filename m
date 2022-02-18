@@ -1,29 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: flatpak-builder-1.2.0: 1 advisory [6.5]
-Date: Fri, 18 Feb 2022 15:21:09 +0000
-Message-ID: <160644@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: gh-ost-1.1.2: 1 advisory [6.5]
+Date: Fri, 18 Feb 2022 15:21:11 +0000
+Message-ID: <160645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160645
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=flatpak-builder&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=flatpak-builder+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gh-ost&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gh-ost+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-21682](https://nvd.nist.gov/vuln/detail/CVE-2022-21682) CVSSv3=6.5 (nixos-unstable)
+* [ ] [CVE-2022-21687](https://nvd.nist.gov/vuln/detail/CVE-2022-21687) CVSSv3=6.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-21682
+### CVE-2022-21687
 
-Flatpak is a Linux application sandboxing and distribution framework. A path traversal vulnerability affects versions of Flatpak prior to 1.12.3 and 1.10.6. flatpak-builder applies `finish-args` last in the build. At this point the build directory will have the full access that is specified in the manifest, so running `flatpak build` against it will gain those permissions. Normally this will not be done, so this is not problem. However, if `--mirror-screenshots-url` is specified, then flatpak-builder will launch `flatpak build --nofilesystem=host appstream-utils mirror-screenshots` after finalization, which can lead to issues even with the `--nofilesystem=host` protection. In normal use, the only issue is that these empty directories can be created wherever the user has write permissions. However, a malicious application could replace the `appstream-util` binary and potentially do something more hostile. This has been resolved in Flatpak 1.12.3 and 1.10.6 by changing the behaviour of `--nofilesystem=home` and `--nofilesystem=host`.
+gh-ost is a triggerless online schema migration solution for MySQL. Versions prior to 1.1.3 are subject to an arbitrary file read vulnerability. The attacker must have access to the target host or trick an administrator into executing a malicious gh-ost command on a host running gh-ost, plus network access from host running gh-ost to the attack's malicious MySQL server. The `-database` parameter does not properly sanitize user input which can lead to arbitrary file reads.
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
-
-Cc @jtojnar
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160644
+GitHub: https://github.com/NixOS/nixpkgs/issues/160645
