@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-error-reporting: 1.4.1 -> 1.5.0
-Date: Fri, 18 Feb 2022 11:16:26 +0000
-Message-ID: <160603.patch.f5d8124289e0@nixpkgs.nixlore.dev>
-In-Reply-To: <160603@nixpkgs.nixlore.dev>
-References: <160603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.14.21 -> 0.14.22
+Date: Fri, 18 Feb 2022 11:23:41 +0000
+Message-ID: <160572.merged.1645183421@nixpkgs.nixlore.dev>
+In-Reply-To: <160572@nixpkgs.nixlore.dev>
+References: <160572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160603/commits/f5d8124289e08bee63886bc1e76653ea32c85a5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160572
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-error-reporting/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index c8edb677c64b..06c4d9e23696 100644
---- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-error-reporting";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4a72a65586178daaacf6bbc4b718db0765b99a719fce88a95c2be4f82689b7c1";
-+    sha256 = "sha256-qvhZU7T2fHA2uRyXJjRxqeEAFwShH+TpGwICczgX7Sk=";
-   };
- 
-   postPatch = ''
+Merged into master as 28934a2679e553e6d21e94a067bf06cd751f61bd.
