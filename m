@@ -1,41 +1,80 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Angus Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liberation-circuit: 1.3 -> unstable-2022-01-02
-Date: Fri, 18 Feb 2022 11:13:59 +0000
-Message-ID: <160602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liberation-circuit: 1.3 -> unstable-2022-01-02
+Date: Fri, 18 Feb 2022 11:14:00 +0000
+Message-ID: <160602.patch.423ad1094e27@nixpkgs.nixlore.dev>
+In-Reply-To: <160602@nixpkgs.nixlore.dev>
+References: <160602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160602/commits/423ad1094e27f953301ea2219c2ab535afcc850c
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-While the project hasn't seen a new official release in a few years, development is still semi-active and has seen some important fixes and refactorings. Fixes #135942
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160602
-base-commit: 10c632d37e4d541c2010ee1c4e7709ceed469602
+ pkgs/games/liberation-circuit/default.nix | 39 +++--------------------
+ 1 file changed, 5 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/games/liberation-circuit/default.nix b/pkgs/games/liberation-circuit/default.nix
+index c1f03e036c9f..365fbb2983eb 100644
+--- a/pkgs/games/liberation-circuit/default.nix
++++ b/pkgs/games/liberation-circuit/default.nix
+@@ -1,52 +1,23 @@
+-{ stdenv, lib, fetchFromGitHub, fetchurl, cmake, git, makeWrapper, allegro5, libGL }:
++{ stdenv, lib, fetchFromGitHub, fetchurl, pkg-config, makeWrapper, allegro5, libGL }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liberation-circuit";
+-  version = "1.3";
++  version = "unstable-2022-01-02";
+ 
+   src = fetchFromGitHub {
+     owner = "linleyh";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "BAv0wEJw4pK77jV+1bWPHeqyU/u0HtZLBF3ETUoQEAk=";
++    rev = "19e3363547793e931fd9419b61ebc2cd8e257714";
++    sha256 = "zIwjh4CBSmKz7pF7GM5af+VslWho5jHOLsulbW4C8TY=";
+   };
+ 
+-  patches = [
+-    # Linux packaging assets
+-    (fetchurl {
+-      url = "https://github.com/linleyh/liberation-circuit/commit/72c1f6f4100bd227540aca14a535e7f4ebdeb851.patch";
+-      sha256 = "0sad1z1lls0hanv88g1q6x5qr4s8f5p42s8j8v55bmwsdc0s5qys";
+-    })
+-  ];
+-
+-  # Hack to make binary diffs work
+-  prePatch = ''
+-    function patch {
+-      git apply --whitespace=nowarn "$@"
+-    }
+-  '';
+-
+-  postPatch = ''
+-    unset -f patch
+-    substituteInPlace bin/launcher.sh --replace ./libcirc ./liberation-circuit
+-  '';
+-
+-  nativeBuildInputs = [ cmake git makeWrapper ];
++  nativeBuildInputs = [ pkg-config makeWrapper ];
+   buildInputs = [ allegro5 libGL ];
+ 
+-  cmakeFlags = [
+-    "-DALLEGRO_LIBRARY=${lib.getDev allegro5}"
+-    "-DALLEGRO_INCLUDE_DIR=${lib.getDev allegro5}/include"
+-  ];
+-
+-  NIX_CFLAGS_LINK = "-lallegro_image -lallegro_primitives -lallegro_color -lallegro_acodec -lallegro_audio -lallegro_dialog -lallegro_font -lallegro_main -lallegro -lm";
+-  hardeningDisable = [ "format" ];
+-
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/opt
+-    cd ..
+     cp -r bin $out/opt/liberation-circuit
+     chmod +x $out/opt/liberation-circuit/launcher.sh
+     makeWrapper $out/opt/liberation-circuit/launcher.sh $out/bin/liberation-circuit
