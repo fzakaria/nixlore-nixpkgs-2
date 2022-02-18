@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmctl: 6.3.0 -> 6.3.3
-Date: Fri, 18 Feb 2022 19:58:01 +0000
-Message-ID: <159514.merged.1645214281@nixpkgs.nixlore.dev>
-In-Reply-To: <159514@nixpkgs.nixlore.dev>
-References: <159514@nixpkgs.nixlore.dev>
+Subject: Re: `remarshal` failed to be installed
+Date: Fri, 18 Feb 2022 20:31:57 +0000
+Message-ID: <159522.c1045141171@nixpkgs.nixlore.dev>
+In-Reply-To: <159522@nixpkgs.nixlore.dev>
+References: <159522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159514
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159522#issuecomment-1045141171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8458c7cea635b1ac567bb2e4b3f48d58d9ade60.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-should-the-hydra-output-size-limit-be/17761/4
