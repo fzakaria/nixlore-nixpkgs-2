@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: fix wrongly shown version number and remove manual packaging (closes #157005)
-Date: Fri, 18 Feb 2022 17:36:44 +0000
-Message-ID: <157147.rc810210477@nixpkgs.nixlore.dev>
-In-Reply-To: <157147.patch.833cc0db4e8c@nixpkgs.nixlore.dev>
-References: <157147@nixpkgs.nixlore.dev> <157147.patch.833cc0db4e8c@nixpkgs.nixlore.dev>
+Date: Fri, 18 Feb 2022 19:00:08 +0000
+Message-ID: <157147.rc810267030@nixpkgs.nixlore.dev>
+In-Reply-To: <157147.rc810210477@nixpkgs.nixlore.dev>
+References: <157147@nixpkgs.nixlore.dev> <157147.rc810210477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157147#discussion_r810210477
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157147#discussion_r810267030
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -  makeFlags = [ "INSTALLBASE=$(out)/share/gnome-shell/extensions" ];
 
-Looking at the `Makefile`, you could just pass `"VERSION=${version}"` to `makeFlags`:
-
-https://github.com/home-sweet-gnome/dash-to-panel/blob/940215555b67bd79d9e87f79b4961bd94cf31a45/Makefile#L94-L95
+Thank you for the info. I mistaken the gnome extension name from your PR #160726 🤦🏻‍♂️. Getting it directly from <https://extensions.gnome.org> fixes that issue.
