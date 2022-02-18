@@ -1,35 +1,25 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 100.0.4878.0 -> 100.0.4892.0
-Date: Fri, 18 Feb 2022 19:39:48 +0000
-Message-ID: <160755.patch.6a8989c0383d@nixpkgs.nixlore.dev>
-In-Reply-To: <160755@nixpkgs.nixlore.dev>
-References: <160755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] bingrep: 0.8.5 -> 0.9.0
+Date: Fri, 18 Feb 2022 19:45:24 +0000
+Message-ID: <160737.r887694809@nixpkgs.nixlore.dev>
+In-Reply-To: <160737@nixpkgs.nixlore.dev>
+References: <160737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160755/commits/6a8989c0383d41e9ee8c8002f4a6a4faddeebce0
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160737#pullrequestreview-887694809
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index eaac473bfdf6..d5af18534863 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,9 +32,9 @@
-     }
-   },
-   "dev": {
--    "version": "100.0.4878.0",
--    "sha256": "0ac8fdbh3f66wq3y1l4s1i906zriajff84hpx9df9cwavj6r9svr",
--    "sha256bin64": "1q37q02v6aaqkxwyavljga0h60cclklxj8adr1jc1fqs0irks8a8",
-+    "version": "100.0.4892.0",
-+    "sha256": "03f003prk0vqxac7l0sp3nfhh3adlrdx60dklm74v504ykdw84yn",
-+    "sha256bin64": "00033b2iq3aw5pvgm5nbh99sz8mj98rj32h1m6iw2xxwqaij06qw",
-     "deps": {
-       "gn": {
-         "version": "2022-01-21",
+Result of `nixpkgs-review pr 160737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bingrep
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
