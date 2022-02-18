@@ -1,41 +1,86 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cryptomator: 1.5.15 -> 1.6.7
-Date: Fri, 18 Feb 2022 14:10:41 +0000
-Message-ID: <160628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jffi: init at 1.3.9
+Date: Fri, 18 Feb 2022 14:10:42 +0000
+Message-ID: <160628.patch.a2c06170a3c2@nixpkgs.nixlore.dev>
+In-Reply-To: <160628@nixpkgs.nixlore.dev>
+References: <160628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160628/commits/a2c06170a3c247c34a76374dc1a61560e9e419f1
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version and fix segault when trying to mount a tresor.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160628
-base-commit: 481cc5f7dbf4526412df68b12a674515ba9ba879
+ .../libraries/java/jffi/default.nix           | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/libraries/java/jffi/default.nix
+
+diff --git a/pkgs/development/libraries/java/jffi/default.nix b/pkgs/development/libraries/java/jffi/default.nix
+new file mode 100644
+index 000000000000..c15a6ddb819c
+--- /dev/null
++++ b/pkgs/development/libraries/java/jffi/default.nix
+@@ -0,0 +1,47 @@
++{ lib, stdenv, fetchFromGitHub, jdk, jre, ant, libffi, texinfo, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "jffi";
++  version = "1.3.9";
++
++  src = fetchFromGitHub {
++    owner = "jnr";
++    repo = "jffi";
++    rev = "jffi-${version}";
++    sha256 = "sha256-VjZYhMbad+AesANG06umRzqMWj+Ebzu59TYK7Tm/bFo=";
++  };
++
++  nativeBuildInputs = [ jdk ant texinfo pkg-config ];
++  buildInputs = [ libffi ] ;
++
++  buildPhase = ''
++    # The pkg-config script in the build.xml doesn't work propery
++    # set the lib path manually to work around this.
++    export LIBFFI_LIBS="${libffi}/lib/libffi.so"
++
++    ant -Duse.system.libffi=1 jar
++    ant -Duse.system.libffi=1 archive-platform-jar
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/java
++    cp -r dist/* $out/share/java
++  '';
++
++  doCheck = true;
++  checkPhase = ''
++    # The pkg-config script in the build.xml doesn't work propery
++    # set the lib path manually to work around this.
++    export LIBFFI_LIBS="${libffi}/lib/libffi.so"
++
++    ant -Duse.system.libffi=1 test
++  '';
++
++  meta = with lib; {
++    description = "Java Foreign Function Interface ";
++    homepage = "https://github.com/jnr/jffi";
++    platforms = platforms.unix;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ bachp ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75b6c9ed0ffa..144828f6258b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20950,6 +20950,8 @@ with pkgs;
+ 
+   jdom = callPackage ../development/libraries/java/jdom { };
+ 
++  jffi = callPackage ../development/libraries/java/jffi { };
++
+   jflex = callPackage ../development/libraries/java/jflex { };
+ 
+   lombok = callPackage ../development/libraries/java/lombok { };
