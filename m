@@ -1,41 +1,35 @@
-From: "boogewooge" <boogewooge@users.noreply.github.com>
+From: "boogewooge" <56923667+boogewooge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nheko: add QT_PLUGIN_PATH for embedded video/audio
-Date: Fri, 18 Feb 2022 10:18:52 +0000
-Message-ID: <160597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nheko: add QT_PLUGIN_PATH for embedded video/audio
+Date: Fri, 18 Feb 2022 10:18:53 +0000
+Message-ID: <160597.patch.a665bc00baaf@nixpkgs.nixlore.dev>
+In-Reply-To: <160597@nixpkgs.nixlore.dev>
+References: <160597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160597/commits/a665bc00baaf9c178ba0e8db1bfeb369b12dfdaa
 X-GitHub-Login: boogewooge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Right now, nheko can't play embedded video/audio. This fixes it.
-
-###### Things done
-
-- Built on platform(s)
-- [x] x86_64-linux
-- [ ] aarch64-linux
-- [ ] x86_64-darwin
-- [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160597
-base-commit: 9234f7fbb501a5f3ccd09ffc40db407a2f4a5485
+ .../networking/instant-messengers/nheko/default.nix          | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index bee1f7cf2891..d5049b289718 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -81,7 +81,10 @@ mkDerivation rec {
+ 
+   preFixup = lib.optionalString voipSupport ''
+     # add gstreamer plugins path to the wrapper
+-    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++    qtWrapperArgs+=( \
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
++      --prefix QT_PLUGIN_PATH : ${lib.makeSearchPath "/lib/qt5/plugins" [ qtbase ]} \
++    )
+   '';
+ 
+   meta = with lib; {
