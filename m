@@ -1,35 +1,52 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: glibc-2.33-59: 2 advisories [9.8]
-Date: Fri, 18 Feb 2022 15:21:18 +0000
-Message-ID: <160648@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: go-1.15.15: 4 advisories [9.1]
+Date: Fri, 18 Feb 2022 15:21:20 +0000
+Message-ID: <160649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160649
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-23218](https://nvd.nist.gov/vuln/detail/CVE-2022-23218) CVSSv3=9.8 (nixos-unstable)
-* [ ] [CVE-2022-23219](https://nvd.nist.gov/vuln/detail/CVE-2022-23219) CVSSv3=9.8 (nixos-unstable)
+* [ ] [CVE-2022-23806](https://nvd.nist.gov/vuln/detail/CVE-2022-23806) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-39293](https://nvd.nist.gov/vuln/detail/CVE-2021-39293) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-23772](https://nvd.nist.gov/vuln/detail/CVE-2022-23772) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-23773](https://nvd.nist.gov/vuln/detail/CVE-2022-23773) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-23218
+### CVE-2022-23806
 
-The deprecated compatibility function svcunix_create in the sunrpc module of the GNU C Library (aka glibc) through 2.34 copies its path argument on the stack without validating its length, which may result in a buffer overflow, potentially resulting in a denial of service or (if an application is not built with a stack protector enabled) arbitrary code execution.
+Curve.IsOnCurve in crypto/elliptic in Go before 1.16.14 and 1.17.x before 1.17.7 can incorrectly return true in situations with a big.Int value that is not a valid field element.
 
-### CVE-2022-23219
+### CVE-2021-39293
 
-The deprecated compatibility function clnt_create in the sunrpc module of the GNU C Library (aka glibc) through 2.34 copies its hostname argument on the stack without validating its length, which may result in a buffer overflow, potentially resulting in a denial of service or (if an application is not built with a stack protector enabled) arbitrary code execution.
+In archive/zip in Go before 1.16.8 and 1.17.x before 1.17.1, a crafted archive header (falsely designating that many files are present) can cause a NewReader or OpenReader panic. NOTE: this issue exists because of an incomplete fix for CVE-2021-33196.
+
+### CVE-2022-23772
+
+Rat.SetString in math/big in Go before 1.16.14 and 1.17.x before 1.17.7 has an overflow that can lead to Uncontrolled Memory Consumption.
+
+### CVE-2022-23773
+
+cmd/go in Go before 1.16.14 and 1.17.x before 1.17.7 can misinterpret branch names that falsely appear to be version tags. This can lead to incorrect access control if an actor is supposed to be able to create branches but not tags.
 
 -----
-Scanned versions: nixos-unstable: 5aaed40d22f.
+Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
-Cc @edolstra
-Cc @ma27
+Cc @Frostman
+Cc @c00w
+Cc @cstrahan
+Cc @kalbasit
+Cc @mdlayher
+Cc @mic92
+Cc @orivej
+Cc @rvolosatovs
+Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160648
+GitHub: https://github.com/NixOS/nixpkgs/issues/160649
