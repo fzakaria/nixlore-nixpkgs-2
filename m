@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attract-mode: 2.6.1 -> 2.6.2
-Date: Fri, 18 Feb 2022 01:43:25 +0000
-Message-ID: <160537.patch.68596bb41a63@nixpkgs.nixlore.dev>
-In-Reply-To: <160537@nixpkgs.nixlore.dev>
-References: <160537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2022.1.4 -> 2022.2.3
+Date: Fri, 18 Feb 2022 01:43:47 +0000
+Message-ID: <160363.merged.1645148627@nixpkgs.nixlore.dev>
+In-Reply-To: <160363@nixpkgs.nixlore.dev>
+References: <160363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160537/commits/68596bb41a630135bd6fb34a25e213c2c9b976b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160363
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/attract-mode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/emulators/attract-mode/default.nix b/pkgs/applications/emulators/attract-mode/default.nix
-index 7a3f61fd8dc2..4f560e64a1ab 100644
---- a/pkgs/applications/emulators/attract-mode/default.nix
-+++ b/pkgs/applications/emulators/attract-mode/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "attract-mode";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "mickelson";
-     repo = "attract";
-     rev = "v${version}";
--    sha256 = "16p369j0hanm0l2fiy6h9d9pn0f3qblcy9l39all6h7rfxnhp9ii";
-+    sha256 = "sha256-gKxUU2y6Gtm5a/tXYw/fsaTBrriNh5vouPGICs3Ph3c=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as 8a95d272032aaf3a0b89b9f66528c05e11779c56.
