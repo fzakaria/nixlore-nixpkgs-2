@@ -1,36 +1,27 @@
-From: "puzzelpunk" <puzzelpunk@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker bypasses NixOS firewall exposing ports on the external interface
-Date: Mon, 07 Feb 2022 04:08:29 +0000
-Message-ID: <111852.c1031051463@nixpkgs.nixlore.dev>
-In-Reply-To: <111852@nixpkgs.nixlore.dev>
-References: <111852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-spicified: init
+Date: Fri, 18 Feb 2022 17:02:33 +0000
+Message-ID: <111946.rc810184326@nixpkgs.nixlore.dev>
+In-Reply-To: <111946.patch.4ba5b6e107e0@nixpkgs.nixlore.dev>
+References: <111946@nixpkgs.nixlore.dev> <111946.patch.4ba5b6e107e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111852#issuecomment-1031051463
-X-GitHub-Login: puzzelpunk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111946#discussion_r810184326
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just want to add that I believe you can disable this behavior by instructing the docker daemon not to manage iptables.
+> diff --git a/pkgs/applications/audio/spotify-spicified/default.nix b/pkgs/applications/audio/spotify-spicified/default.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      } \
+> +      ${
+> +        optionalString (customAppsString != "")
+> +        ''custom_apps "${customAppsString}"''
+> +      } \
+> +      ${
+> +        optionalString (spotifyLaunchFlags != "")
+> +        ''spotify_launch_flags "${spotifyLaunchFlags}"''
 
-This can be done by passing the following arguments to `dockerd`:
-
-```
-      --iptables                              Enable addition of iptables rules (default true)
-      --ip6tables                            Enable addition of ip6tables rules (default false)
-```
-
-In a `configuration.nix` file it can be set as follows:
-
-```
-virtualisation.docker.extraOptions = ''--iptables=false --ip6tables=false';
-```
-
-You can verify the additional flags have been passed via `ssystemctl status docker | grep "libexec/docker/dockerd"`
-
-You may need to flush iptables rules to see this take effect, I believe that can be achieved by restarting. There may be another way to flush the rules without restarting but I'm not sure how to do this in NixOS.
-
-More info at:
-
-https://docs.docker.com/network/iptables/#prevent-docker-from-manipulating-iptables
+Shouldn't this also be a list? https://github.com/khanhas/spicetify-cli/blob/242bde5afa936dcdc69efefb2d20c5e8b504e474/src/cmd/config.go#L56-L66
