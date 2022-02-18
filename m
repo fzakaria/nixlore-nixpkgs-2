@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.5.4 -> 0.5.9
-Date: Fri, 18 Feb 2022 16:27:46 +0000
-Message-ID: <159369.merged.1645201666@nixpkgs.nixlore.dev>
-In-Reply-To: <159369@nixpkgs.nixlore.dev>
-References: <159369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7.3.3 -> 7.4
+Date: Fri, 18 Feb 2022 16:32:57 +0000
+Message-ID: <159226.c1044798390@nixpkgs.nixlore.dev>
+In-Reply-To: <159226@nixpkgs.nixlore.dev>
+References: <159226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159369
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159226#issuecomment-1044798390
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e98d34066cba509b4ddcd223ac10560b75a854.
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-159226-to-release-21.11 origin/release-21.11
+cd .worktree/backport-159226-to-release-21.11
+git checkout -b backport-159226-to-release-21.11
+ancref=$(git merge-base 87ed82d86ceaa0a138df3499286c3eff2556770c f7e01145afe002d043f49bf2f5509f56d95fbe07)
+git cherry-pick -x $ancref..f7e01145afe002d043f49bf2f5509f56d95fbe07
+```
