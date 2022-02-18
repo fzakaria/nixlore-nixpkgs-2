@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: 2.34.5 -> 2.34.6
-Date: Fri, 18 Feb 2022 00:17:28 +0000
-Message-ID: <160528.patch.cf6944227c58@nixpkgs.nixlore.dev>
-In-Reply-To: <160528@nixpkgs.nixlore.dev>
-References: <160528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] memtest86-efi: 8.4 -> 9.3.1000
+Date: Fri, 18 Feb 2022 00:19:21 +0000
+Message-ID: <160490.c1043668736@nixpkgs.nixlore.dev>
+In-Reply-To: <160490@nixpkgs.nixlore.dev>
+References: <160490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160528/commits/cf6944227c5854f42bf12a83503ab847de3933f1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160490#issuecomment-1043668736
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/security/WSA-2022-0003.html
-
-Fixes: CVE-2022-22620
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 0894457f9816..b5a16df21add 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -64,7 +64,7 @@ assert enableGeoLocation -> geoclue2 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.34.5";
-+  version = "2.34.6";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-aJMGQ696R6OvBfRtZueEQiQzdT2rM10ygvMZqFpWKbQ=";
-+    sha256 = "sha256-a8j9A0qtBDKiRZzk/H7iWtZaSSTGGL+Nk7UrDBqEwfY=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+My thought is you can't break anyone's setup because this is already broken 🤷‍♂️
