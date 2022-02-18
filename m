@@ -1,76 +1,55 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_colord-gtk:_0.2.0_=E2=86=92_0.3.0?=
-Date: Fri, 18 Feb 2022 17:19:42 +0000
-Message-ID: <160732.patch.bcdd079ad5be@nixpkgs.nixlore.dev>
-In-Reply-To: <160732@nixpkgs.nixlore.dev>
-References: <160732@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
+Date: Fri, 18 Feb 2022 17:24:40 +0000
+Message-ID: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160732/commits/bcdd079ad5be8a918dc90bac88bedaf6fa6acc3a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hughsie/colord-gtk/blob/0.3.0/NEWS
----
- pkgs/tools/misc/colord-gtk/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+### This Merge
 
-diff --git a/pkgs/tools/misc/colord-gtk/default.nix b/pkgs/tools/misc/colord-gtk/default.nix
-index d77204836b2f..097605026ee3 100644
---- a/pkgs/tools/misc/colord-gtk/default.nix
-+++ b/pkgs/tools/misc/colord-gtk/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- , colord
- , gettext
-@@ -7,24 +8,25 @@
- , gobject-introspection
- , gtk-doc
- , docbook-xsl-ns
--, docbook_xsl
-+, docbook-xsl-nons
- , docbook_xml_dtd_412
- , libxslt
- , glib
- , gtk3
-+, gtk4
- , pkg-config
- , lcms2
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "colord-gtk";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/colord/releases/${pname}-${version}.tar.xz";
--    sha256 = "05y78jbcbar22sgyhzffhv98dbpl4v6k8j9p807h17y6ighglk1a";
-+    sha256 = "uUZmVtZtmm/7wt0E+pHI9q9Ra/nvqstpdE7sD1bzwdA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -35,7 +37,7 @@ stdenv.mkDerivation rec {
-     gobject-introspection
-     gtk-doc
-     docbook-xsl-ns
--    docbook_xsl
-+    docbook-xsl-nons
-     docbook_xml_dtd_412
-     libxslt
-   ];
-@@ -48,6 +50,7 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [
-     colord
-     gtk3
-+    gtk4
-   ];
- 
-   meta = with lib; {
+This is not your usual `haskell-updates` rotation! We're bumping the default GHC by one major release.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+Since this is quite a big change, cleaning up regressions and merging may take longer than usual.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #160015. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+Rough order of business:
+
+* [x] Update GHC
+* [x] Switch to Stackage Nightly, update `hackage2nix` config
+* [x] Fix evaluation of package sets
+  * [x] 8.8.4
+  * [x] 8.10.7
+  * [x] 9.0.2
+  * [x] 9.2.1
+* [x] Try to get all packages that are new dependencies and marked as broken to work (see eval errors tab)
+* [x] Check for and fix Regressions
+* [ ] Figure out regressions in 8.10.7 set and what to try and keep working (Suggestions on the how very welcome!)
+  * [ ] Enable all available plugins in HLS for GHC < 9.0.2
+* [x] Empty `broken.yaml` and see what has fixed itself
+
+Closes #163329
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160733
+base-commit: b61c4acec6a4fe43a40d917f41ba26d9cbdf2fa4
