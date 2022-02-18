@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.0.107 -> 3.0.108
-Date: Fri, 18 Feb 2022 00:54:10 +0000
-Message-ID: <160533.patch.e857fa73aead@nixpkgs.nixlore.dev>
-In-Reply-To: <160533@nixpkgs.nixlore.dev>
-References: <160533@nixpkgs.nixlore.dev>
+Subject: Re: matrix-synapse: matrix-synapse-shared-secret-auth receives unexpected argument
+Date: Fri, 18 Feb 2022 00:54:59 +0000
+Message-ID: <160526.c1043686904@nixpkgs.nixlore.dev>
+In-Reply-To: <160526@nixpkgs.nixlore.dev>
+References: <160526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160533/commits/e857fa73aead8921d23c55b893b767ab421a6433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160526#issuecomment-1043686904
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aliyun-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream issue with hotfix: https://github.com/devture/matrix-synapse-shared-secret-auth/issues/16
 
-diff --git a/pkgs/tools/admin/aliyun-cli/default.nix b/pkgs/tools/admin/aliyun-cli/default.nix
-index 73af7f935451..5b929a0b79c8 100644
---- a/pkgs/tools/admin/aliyun-cli/default.nix
-+++ b/pkgs/tools/admin/aliyun-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.107";
-+  version = "3.0.108";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aliyun";
-     repo = pname;
-     fetchSubmodules = true;
--    sha256 = "sha256-B9tqebSaOoHIOc/eZa1eh+B0T7LJOtVwYy7QwNt9k90=";
-+    sha256 = "sha256-hbT7pG4IRIzFzbaUVnCpSb5h13h2158cbGf2qn8c268=";
-   };
- 
-   vendorSha256 = "sha256-c7LsCNcxdHwDBEknXJt9AyrmFcem8YtUYy06vNDBdDY=";
+Hotfix can be applied like this:
+```nix
+
+    (self: super: {
+      matrix-shared-secret-auth =
+        super.matrix-synapse.plugins.matrix-synapse-shared-secret-auth.overrideAttrs
+        (o: rec {
+          version = "2.0.2";
+          src = self.fetchFromGitHub {
+            owner = "devture";
+            repo = "matrix-synapse-shared-secret-auth";
+            rev = version;
+            hash = "sha256-qzXKwTEOMtdvsxoU3Xh3vQyhK+Q18LfkeSts7EyDIXE=";
+          };
+          patches = [ ./ssap.patch ];
+        });
+    })
+```
+
+Note that you'll have to use `pkgs.matrix-shared-secret-auth` with this overlay.
