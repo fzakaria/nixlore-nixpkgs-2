@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: go-1.16.13: 3 advisories [9.1]
-Date: Fri, 18 Feb 2022 15:28:10 +0000
-Message-ID: <160650@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: go-1.17.5: 3 advisories [9.1]
+Date: Fri, 18 Feb 2022 15:28:12 +0000
+Message-ID: <160651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160651
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -44,4 +44,4 @@ Cc @rvolosatovs
 Cc @zowoq
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160650
+GitHub: https://github.com/NixOS/nixpkgs/issues/160651
