@@ -1,62 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: radare2-5.6.0: 7 advisories [7.8]
-Date: Fri, 18 Feb 2022 15:45:22 +0000
-Message-ID: <160709@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: seafile-server-8.0.8: 1 advisory [5.9]
+Date: Fri, 18 Feb 2022 15:45:24 +0000
+Message-ID: <160710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160710
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=radare2&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=radare2+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=seafile-server&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=seafile-server+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0520](https://nvd.nist.gov/vuln/detail/CVE-2022-0520) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0523](https://nvd.nist.gov/vuln/detail/CVE-2022-0523) CVSSv3=7.8 (nixos-21.11)
-* [ ] [CVE-2022-0518](https://nvd.nist.gov/vuln/detail/CVE-2022-0518) CVSSv3=7.1 (nixos-21.11)
-* [ ] [CVE-2022-0519](https://nvd.nist.gov/vuln/detail/CVE-2022-0519) CVSSv3=7.1 (nixos-21.11)
-* [ ] [CVE-2022-0521](https://nvd.nist.gov/vuln/detail/CVE-2022-0521) CVSSv3=7.1 (nixos-21.11)
-* [ ] [CVE-2022-0522](https://nvd.nist.gov/vuln/detail/CVE-2022-0522) CVSSv3=7.1 (nixos-21.11)
-* [ ] [CVE-2022-0419](https://nvd.nist.gov/vuln/detail/CVE-2022-0419) CVSSv3=5.5 (nixos-21.11)
+* [ ] [CVE-2021-43820](https://nvd.nist.gov/vuln/detail/CVE-2021-43820) CVSSv3=5.9 (nixos-21.11)
 
 ## CVE details
 
-### CVE-2022-0520
+### CVE-2021-43820
 
-Use After Free in NPM radare2.js prior to 5.6.2.
-
-### CVE-2022-0523
-
-Expired Pointer Dereference in GitHub repository radareorg/radare2 prior to 5.6.2.
-
-### CVE-2022-0518
-
-Heap-based Buffer Overflow in GitHub repository radareorg/radare2 prior to 5.6.2.
-
-### CVE-2022-0519
-
-Buffer Access with Incorrect Length Value in GitHub repository radareorg/radare2 prior to 5.6.2.
-
-### CVE-2022-0521
-
-Access of Memory Location After End of Buffer in GitHub repository radareorg/radare2 prior to 5.6.2.
-
-### CVE-2022-0522
-
-Access of Memory Location Before Start of Buffer in NPM radare2.js prior to 5.6.2.
-
-### CVE-2022-0419
-
-NULL Pointer Dereference in GitHub repository radareorg/radare2 prior to 5.6.0.
+Seafile is an open source cloud storage system. A sync token is used in Seafile file syncing protocol to authorize access to library data. To improve performance, the token is cached in memory in seaf-server. Upon receiving a token from sync client or SeaDrive client, the server checks whether the token exist in the cache. However, if the token exists in cache, the server doesn't check whether it's associated with the specific library in the URL. This vulnerability makes it possible to use any valid sync token to access data from any **known** library. Note that the attacker has to first find out the ID of a library which it has no access to. The library ID is a random UUID, which is not possible to be guessed. There are no workarounds for this issue.
 
 -----
 Scanned versions: nixos-21.11: 2128d0aa28e.
 
-Cc @7c6f434c
-Cc @arkivm
-Cc @makefu
-Cc @mic92
+Cc @greizgh
+Cc @schmittlauch
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160709
+GitHub: https://github.com/NixOS/nixpkgs/issues/160710
