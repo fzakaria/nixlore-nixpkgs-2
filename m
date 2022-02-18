@@ -1,86 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyinsteon: adjust inputs
-Date: Fri, 18 Feb 2022 10:08:14 +0000
-Message-ID: <160593.patch.d394936a3f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <160593@nixpkgs.nixlore.dev>
-References: <160593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bada-bib: 0.4.1 -> 0.5.1
+Date: Fri, 18 Feb 2022 10:16:38 +0000
+Message-ID: <160594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160593/commits/d394936a3f6caf7e046343817d46e6fc714758c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160594
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyinsteon/default.nix      | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+###### Motivation for this change
+New release that works w/ GTK4
 
-diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
-index 2910373cd354..81beedbfdce4 100644
---- a/pkgs/development/python-modules/pyinsteon/default.nix
-+++ b/pkgs/development/python-modules/pyinsteon/default.nix
-@@ -1,36 +1,36 @@
- { lib
--, buildPythonPackage
--, fetchFromGitHub
- , aiofiles
- , aiohttp
- , async_generator
-+, buildPythonPackage
-+, fetchFromGitHub
- , pypubsub
- , pyserial
- , pyserial-asyncio
--, pyyaml
--, pytestCheckHook
--, pythonOlder
--, pytest-cov
- , pytest-asyncio
- , pytest-timeout
-+, pytestCheckHook
-+, pythonOlder
-+, pyyaml
- }:
- 
- buildPythonPackage rec {
-   pname = "pyinsteon";
--  version = "1.0.16";
-+  version = "1.0.15";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-V0niLQAplN/uZ0YeN6g8uax3U/d0LUT4aXxe3ENXIHc=";
-+    hash = "sha256-bR+2885JdGoVHBIZQG8iF0OXsECew7m5N9vopKtGp3I=";
-   };
- 
-   propagatedBuildInputs = [
-     aiofiles
-     aiohttp
--    async_generator
-     pypubsub
-     pyserial
-     pyserial-asyncio
-@@ -38,13 +38,15 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    async_generator
-     pytest-asyncio
--    pytest-cov
-     pytest-timeout
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "pyinsteon" ];
-+  pythonImportsCheck = [
-+    "pyinsteon"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library to support Insteon home automation projects";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160594
+base-commit: 61ac4169922ca62d00bfe7f28dae6e1f27fd9c89
