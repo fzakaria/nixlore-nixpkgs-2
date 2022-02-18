@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] comixcursors: init at 0.9.2
-Date: Fri, 18 Feb 2022 16:40:25 +0000
-Message-ID: <160069.rc810165239@nixpkgs.nixlore.dev>
-In-Reply-To: <160069.patch.c2ea196a53f8@nixpkgs.nixlore.dev>
-References: <160069@nixpkgs.nixlore.dev> <160069.patch.c2ea196a53f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ombi: 4.3.3 -> 4.10.2
+Date: Fri, 18 Feb 2022 16:41:07 +0000
+Message-ID: <160515.merged.1645202467@nixpkgs.nixlore.dev>
+In-Reply-To: <160515@nixpkgs.nixlore.dev>
+References: <160515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160069#discussion_r810165239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160515
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/comixcursors/default.nix b/pkgs/data/icons/comixcursors/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +  dimensions = {
-> +    color = [ "Black" "Blue" "Green" "Orange" "Red" "White" ];
-> +    opacity = [ "" "Opaque_" ];  # Translucent or opaque.
-> +    thickness = [ "" "Slim_" ];  # Thick or slim edges.
-> +    handedness = [ "" "LH_" ];   # Right- or left-handed.
-> +  };
-> +  product =
-> +    cartesianProductOfSets dimensions;
-
-```suggestion
-  product = lib.cartesianProductOfSets dimensions;
-```
+Merged into master as f5ecba3e4556b69ad13ee04ad77d899475937727.
