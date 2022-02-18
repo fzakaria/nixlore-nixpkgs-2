@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuntox: init at 0.0.10
-Date: Fri, 18 Feb 2022 13:43:58 +0000
-Message-ID: <160548.c1044546754@nixpkgs.nixlore.dev>
-In-Reply-To: <160548@nixpkgs.nixlore.dev>
-References: <160548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.3.6 -> 8.4.1
+Date: Fri, 18 Feb 2022 14:12:57 +0000
+Message-ID: <160512.c1044590787@nixpkgs.nixlore.dev>
+In-Reply-To: <160512@nixpkgs.nixlore.dev>
+References: <160512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160548#issuecomment-1044546754
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160512#issuecomment-1044590787
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just forcepushed to bypass check since passthru.tests was failing. I would normally want to put a little simple version check or something, but `tuntox` provides output only to stderr, so I can't even do a quick grep on the help message correctly.
+grafana 8.4.1 was released: https://github.com/grafana/grafana/releases/tag/v8.4.1
