@@ -1,40 +1,250 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sparrow: init at 1.5.6
-Date: Fri, 18 Feb 2022 14:56:57 +0000
-Message-ID: <160632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sparrow: init at 1.5.6
+Date: Fri, 18 Feb 2022 14:56:58 +0000
+Message-ID: <160632.patch.4ba78d162341@nixpkgs.nixlore.dev>
+In-Reply-To: <160632@nixpkgs.nixlore.dev>
+References: <160632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160632/commits/4ba78d162341f0efe3f965572a2c2ede0e573830
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Huge thanks to @emmanuelrosa !!!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160632
-base-commit: 4150bf02b50037b5bf53e2c35cc842f1ae84e04e
+ .../blockchains/sparrow/default.nix           | 211 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 213 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/sparrow/default.nix
+
+diff --git a/pkgs/applications/blockchains/sparrow/default.nix b/pkgs/applications/blockchains/sparrow/default.nix
+new file mode 100644
+index 000000000000..d66486cf87b3
+--- /dev/null
++++ b/pkgs/applications/blockchains/sparrow/default.nix
+@@ -0,0 +1,211 @@
++{ stdenv
++, lib
++, makeWrapper
++, fetchurl
++, makeDesktopItem
++, copyDesktopItems
++, autoPatchelfHook
++, openjdk17
++, gtk3
++, gsettings-desktop-schemas
++, writeScript
++, bash
++, imagemagick
++, gnugrep
++, libv4l
++, tor
++, zip
++, zlib
++}:
++
++let
++  pname = "sparrow";
++  version = "1.5.6";
++
++  src = fetchurl {
++    url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
++    sha256 = "0s7kmk2634ca8qp6k560zwd2gnx7c0x7zcyy565ksjvlhad16kvj";
++  };
++
++  launcher = writeScript "sparrow" ''
++    #! ${bash}/bin/bash
++    params=(
++      --module-path @out@/lib:@jdkModules@/modules
++      --add-opens javafx.graphics/com.sun.javafx.css=org.controlsfx.controls
++      --add-opens javafx.graphics/javafx.scene=org.controlsfx.controls
++      --add-opens javafx.controls/com.sun.javafx.scene.control.behavior=org.controlsfx.controls
++      --add-opens javafx.controls/com.sun.javafx.scene.control.inputmap=org.controlsfx.controls
++      --add-opens javafx.graphics/com.sun.javafx.scene.traversal=org.controlsfx.controls
++      --add-opens javafx.base/com.sun.javafx.event=org.controlsfx.controls
++      --add-opens javafx.controls/javafx.scene.control.cell=com.sparrowwallet.sparrow
++      --add-opens org.controlsfx.controls/impl.org.controlsfx.skin=com.sparrowwallet.sparrow
++      --add-opens org.controlsfx.controls/impl.org.controlsfx.skin=javafx.fxml
++      --add-opens javafx.graphics/com.sun.javafx.tk=centerdevice.nsmenufx
++      --add-opens javafx.graphics/com.sun.javafx.tk.quantum=centerdevice.nsmenufx
++      --add-opens javafx.graphics/com.sun.glass.ui=centerdevice.nsmenufx
++      --add-opens javafx.controls/com.sun.javafx.scene.control=centerdevice.nsmenufx
++      --add-opens javafx.graphics/com.sun.javafx.menu=centerdevice.nsmenufx
++      --add-opens javafx.graphics/com.sun.glass.ui=com.sparrowwallet.sparrow
++      --add-opens javafx.graphics/com.sun.javafx.application=com.sparrowwallet.sparrow
++      --add-opens java.base/java.net=com.sparrowwallet.sparrow
++      --add-opens java.base/java.io=com.google.gson
++      --add-reads com.sparrowwallet.merged.module=java.desktop
++      --add-reads com.sparrowwallet.merged.module=java.sql
++      --add-reads com.sparrowwallet.merged.module=com.sparrowwallet.sparrow
++      --add-reads com.sparrowwallet.merged.module=logback.classic
++      --add-reads com.sparrowwallet.merged.module=com.fasterxml.jackson.databind
++      --add-reads com.sparrowwallet.merged.module=com.fasterxml.jackson.annotation
++      --add-reads com.sparrowwallet.merged.module=com.fasterxml.jackson.core
++      --add-reads com.sparrowwallet.merged.module=co.nstant.in.cbor
++      -m com.sparrowwallet.sparrow
++    )
++
++    XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS ${openjdk17}/bin/java ''${params[@]} $@
++'';
++
++  torWrapper = writeScript "tor-wrapper" ''
++    #! ${bash}/bin/bash
++
++    exec ${tor}/bin/tor "$@"
++  '';
++
++  jdk-modules = stdenv.mkDerivation {
++    name = "jdk-modules";
++    nativeBuildInputs = [ openjdk17 ];
++    dontUnpack = true;
++
++    buildPhase = ''
++      # Extract the JDK's JIMAGE and generate a list of modules.
++      mkdir modules
++      pushd modules
++      jimage extract ${openjdk17}/lib/openjdk/lib/modules
++      ls | xargs -d " " -- echo > ../manifest.txt
++      popd
++    '';
++
++    installPhase = ''
++      mkdir -p $out
++      cp manifest.txt $out/
++      cp -r modules/ $out/
++    '';
++  };
++
++  sparrow-icons = stdenv.mkDerivation {
++    pname = "sparrow-icons";
++    inherit version src;
++    nativeBuildInputs = [ imagemagick ];
++
++    installPhase = ''
++      for n in 16 24 32 48 64 96 128 256; do
++        size=$n"x"$n
++        mkdir -p $out/hicolor/$size/apps
++        convert lib/Sparrow.png -resize $size $out/hicolor/$size/apps/sparrow.png
++      done;
++    '';
++  };
++
++  sparrow-modules = stdenv.mkDerivation {
++    pname = "sparrow-modules";
++    inherit version src;
++    nativeBuildInputs = [ makeWrapper gnugrep openjdk17 autoPatchelfHook libv4l stdenv.cc.cc.lib zlib ];
++
++    buildPhase = ''
++      # Extract Sparrow's JIMAGE and generate a list of them.
++      mkdir modules
++      pushd modules
++      jimage extract ../lib/runtime/lib/modules
++
++      # Delete JDK modules
++      cat ${jdk-modules}/manifest.txt | xargs -I {} -- rm -fR {}
++
++      # Delete unneeded native libs.
++
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/freebsd-x86-64
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/freebsd-x86
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-aarch64
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-arm
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-armel
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-mips64el
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-ppc
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-ppc64le
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-s390x
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-x86
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/openbsd-x86-64
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/openbsd-x86
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/sunos-sparc
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/sunos-sparcv9
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/sunos-x86-64
++      rm -fR com.sparrowwallet.merged.module/com/sun/jna/sunos-x86
++      rm -fR com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_armel
++      rm -fR com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_armhf
++      rm -fR com.github.sarxos.webcam.capture/com/github/sarxos/webcam/ds/buildin/lib/linux_x86
++      rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_arm32_armel
++      rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_armel
++      rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_armhf
++      rm -fR com.nativelibs4java.bridj/org/bridj/lib/linux_x86
++      rm -fR com.nativelibs4java.bridj/org/bridj/lib/sunos_x64
++      rm -fR com.nativelibs4java.bridj/org/bridj/lib/sunos_x86
++      rm -fR com.sparrowwallet.merged.module/linux-aarch64
++      rm -fR com.sparrowwallet.merged.module/linux-arm
++      rm -fR com.sparrowwallet.merged.module/linux-x86
++
++      ls | xargs -d " " -- echo > ../manifest.txt
++      find . | grep "\.so$" | xargs -- chmod ugo+x
++      popd
++    '';
++
++    postBuild = ''
++      # Set execute bit for executables within the modules.
++      chmod ugo+x modules/com.sparrowwallet.sparrow/native/linux/x64/hwi
++
++      # Replace the embedded Tor binary (which is in a Tar archive)
++      # with one from Nixpkgs.
++      cp ${torWrapper} ./tor
++      tar -cJf tor.tar.xz tor
++      cp tor.tar.xz modules/netlayer.jpms/native/linux/x64/tor.tar.xz
++    '';
++
++    installPhase = ''
++      mkdir -p $out
++      cp manifest.txt $out/
++      cp -r modules/ $out/
++    '';
++  };
++in stdenv.mkDerivation rec {
++  inherit pname version src;
++  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "Sparrow Bitcoin Wallet";
++      exec = pname;
++      icon = pname;
++      desktopName = "Sparrow Bitcoin Wallet";
++      genericName = "Bitcoin Wallet";
++      categories = "Network;Finance;";
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out
++    ln -s ${sparrow-modules}/modules $out/lib
++    install -D -m 777 ${launcher} $out/bin/sparrow
++    substituteAllInPlace $out/bin/sparrow
++    substituteInPlace $out/bin/sparrow --subst-var-by jdkModules ${jdk-modules}
++
++    mkdir -p $out/share/icons
++    ln -s ${sparrow-icons}/hicolor $out/share/icons
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A modern desktop Bitcoin wallet application supporting most hardware wallets and built on common standards such as PSBT, with an emphasis on transparency and usability";
++    homepage = "https://sparrowwallet.com";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ emmanuelrosa _1000101 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d7596f735fd6..92586f250b1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9905,6 +9905,8 @@ with pkgs;
+ 
+   sozu = callPackage ../servers/sozu { };
+ 
++  sparrow = callPackage ../applications/blockchains/sparrow { };
++
+   sparsehash = callPackage ../development/libraries/sparsehash { };
+ 
+   spectre-meltdown-checker = callPackage ../tools/security/spectre-meltdown-checker { };
