@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaom: 3.2.0 -> 3.3.0
-Date: Fri, 18 Feb 2022 06:14:39 +0000
-Message-ID: <160569.patch.0b16f9206933@nixpkgs.nixlore.dev>
-In-Reply-To: <160569@nixpkgs.nixlore.dev>
-References: <160569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] webkitgtk: 2.34.5 -> 2.34.6
+Date: Fri, 18 Feb 2022 06:15:35 +0000
+Message-ID: <160570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160569/commits/0b16f9206933bd76f1147be45878267f7764ec88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160570
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libaom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #160528.
 
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 82e440333136..3a3866911b8d 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libaom";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
--    sha256 = "0fmnbzpl481i7kchx4hbvb507r5pfgyrzfrlrs7jk3bicycm75qv";
-+    sha256 = "sha256-g6QkKLrk+SH1s5fRmseAQMmM6y4QwmKmVDPxdbqGmwg=";
-     stripRoot = false;
-   };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160570
+base-commit: 4afca382d80b68bff9e154a97210e5a7bf5df8b3
