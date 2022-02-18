@@ -1,22 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] droidcam: create desktop item
-Date: Fri, 18 Feb 2022 09:26:17 +0000
-Message-ID: <160576.rc809816964@nixpkgs.nixlore.dev>
-In-Reply-To: <160576.patch.c6f4d0b90baa@nixpkgs.nixlore.dev>
-References: <160576@nixpkgs.nixlore.dev> <160576.patch.c6f4d0b90baa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notmuch: 0.34.3 -> 0.35
+Date: Fri, 18 Feb 2022 09:27:25 +0000
+Message-ID: <160575.c1044206459@nixpkgs.nixlore.dev>
+In-Reply-To: <160575@nixpkgs.nixlore.dev>
+References: <160575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160576#discussion_r809816964
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160575#issuecomment-1044206459
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/droidcam/default.nix b/pkgs/applications/video/droidcam/default.nix
-> @@ -42,7 +51,10 @@ stdenv.mkDerivation rec {
->      runHook preInstall
->  
->      install -Dt $out/bin droidcam droidcam-cli
-> -    install -D icon2.png $out/share/icons/hicolor/droidcam.png
+Result of `nixpkgs-review pr 160575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why not just keep the `install` command? It will create the directory automatically.
+  1 package failed to build:
+
+- alot
+
+  13 packages built:
+
+- aerc
+- afew
+- astroid
+- i3status-rust
+- lieer
+- meli
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- notmuch-mutt
+- python310Packages.notmuch
+- python39Packages.notmuch
