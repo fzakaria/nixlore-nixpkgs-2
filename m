@@ -1,15 +1,15 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] matomo: 4.5.0 -> 4.7.1, module improvements
-Date: Fri, 18 Feb 2022 08:08:54 +0000
-Message-ID: <159509.c1044110370@nixpkgs.nixlore.dev>
-In-Reply-To: <159509@nixpkgs.nixlore.dev>
-References: <159509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geolite-legacy: 2017-12-02 -> 2022-01-25
+Date: Fri, 18 Feb 2022 08:09:21 +0000
+Message-ID: <159537.merged.1645171761@nixpkgs.nixlore.dev>
+In-Reply-To: <159537@nixpkgs.nixlore.dev>
+References: <159537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509#issuecomment-1044110370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159537
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved conflicts and added a patch for https://github.com/matomo-org/matomo/issues/18785, dropping previous workaround. Let's merge this in a few days if noone objects.
+Merged into master as 3965d4c962c148f441ce29cbaea762b10fdd359f.
