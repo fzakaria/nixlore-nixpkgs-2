@@ -1,44 +1,49 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 111: moodle-3.11.4: 4 advisories [9.8]
-Date: Fri, 18 Feb 2022 15:34:12 +0000
-Message-ID: <160678@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 111: mruby-3.0.0: 5 advisories [9.1]
+Date: Fri, 18 Feb 2022 15:34:14 +0000
+Message-ID: <160679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160679
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=moodle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=moodle+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mruby&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mruby+in%3Apath&type=Code)
 
-* [ ] [CVE-2022-0332](https://nvd.nist.gov/vuln/detail/CVE-2022-0332) CVSSv3=9.8 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0335](https://nvd.nist.gov/vuln/detail/CVE-2022-0335) CVSSv3=8.8 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0334](https://nvd.nist.gov/vuln/detail/CVE-2022-0334) CVSSv3=4.3 (nixos-21.11, nixos-unstable)
-* [ ] [CVE-2022-0333](https://nvd.nist.gov/vuln/detail/CVE-2022-0333) CVSSv3=3.8 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0525](https://nvd.nist.gov/vuln/detail/CVE-2022-0525) CVSSv3=9.1 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2021-46020](https://nvd.nist.gov/vuln/detail/CVE-2021-46020) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0240](https://nvd.nist.gov/vuln/detail/CVE-2022-0240) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0481](https://nvd.nist.gov/vuln/detail/CVE-2022-0481) CVSSv3=7.5 (nixos-21.11, nixos-unstable)
+* [ ] [CVE-2022-0326](https://nvd.nist.gov/vuln/detail/CVE-2022-0326) CVSSv3=5.5 (nixos-21.11, nixos-unstable)
 
 ## CVE details
 
-### CVE-2022-0332
+### CVE-2022-0525
 
-A flaw was found in Moodle in versions 3.11 to 3.11.4. An SQL injection risk was identified in the h5p activity web service responsible for fetching user attempt data.
+Out-of-bounds Read in Homebrew mruby prior to 3.2.
 
-### CVE-2022-0335
+### CVE-2021-46020
 
-A flaw was found in Moodle in versions 3.11 to 3.11.4, 3.10 to 3.10.8, 3.9 to 3.9.11 and earlier unsupported versions. The "delete badge alignment" functionality did not include the necessary token check to prevent a CSRF risk.
+An untrusted pointer dereference in mrb_vm_exec() of mruby v3.0.0 can lead to a segmentation fault or application crash.
 
-### CVE-2022-0334
+### CVE-2022-0240
 
-A flaw was found in Moodle in versions 3.11 to 3.11.4, 3.10 to 3.10.8, 3.9 to 3.9.11 and earlier unsupported versions. Insufficient capability checks could lead to users accessing their grade report for courses where they did not have the required gradereport/user:view capability.
+mruby is vulnerable to NULL Pointer Dereference
 
-### CVE-2022-0333
+### CVE-2022-0481
 
-A flaw was found in Moodle in versions 3.11 to 3.11.4, 3.10 to 3.10.8, 3.9 to 3.9.11 and earlier unsupported versions. The calendar:manageentries capability allowed managers to access or modify any calendar event, but should have been restricted from accessing user level events.
+NULL Pointer Dereference in Homebrew mruby prior to 3.2.
+
+### CVE-2022-0326
+
+NULL Pointer Dereference in Homebrew mruby prior to 3.2.
 
 -----
 Scanned versions: nixos-21.11: 2128d0aa28e; nixos-unstable: 5aaed40d22f.
 
-Cc @freezeboy
+Cc @nicknovitski
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160678
+GitHub: https://github.com/NixOS/nixpkgs/issues/160679
