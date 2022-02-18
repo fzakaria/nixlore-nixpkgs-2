@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 110: powershell-7.2.0: 1 advisory [5.5]
-Date: Fri, 18 Feb 2022 14:14:24 +0000
-Message-ID: <155347.closed.1645193664@nixpkgs.nixlore.dev>
-In-Reply-To: <155347@nixpkgs.nixlore.dev>
-References: <155347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: use setup hooks
+Date: Fri, 18 Feb 2022 23:21:18 +0000
+Message-ID: <155257.c1045336102@nixpkgs.nixlore.dev>
+In-Reply-To: <155257@nixpkgs.nixlore.dev>
+References: <155257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155347
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155257#issuecomment-1045336102
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there anything blocking this? I'd love to get it merged, i have some changes (almost) ready that depend on it
