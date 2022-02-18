@@ -1,39 +1,71 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python39Packages.python-manilaclient: install man page
-Date: Fri, 18 Feb 2022 15:14:10 +0000
-Message-ID: <160634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python39Packages.sphinxcontrib-programoutput: init at 0.17
+Date: Fri, 18 Feb 2022 15:14:11 +0000
+Message-ID: <160634.patch.2de8df4eb8a6@nixpkgs.nixlore.dev>
+In-Reply-To: <160634@nixpkgs.nixlore.dev>
+References: <160634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160634/commits/2de8df4eb8a6287d04491ef77f9b89cebde8fc09
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160634
-base-commit: 4150bf02b50037b5bf53e2c35cc842f1ae84e04e
+ .../sphinxcontrib-programoutput/default.nix   | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix b/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+new file mode 100644
+index 000000000000..676f72c3f14b
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, sphinx
++, sphinxcontrib-serializinghtml
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-programoutput";
++  version = "0.17";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-MA7puMrug1XSXMdLTRx+/RLmCNKtFl4xQdMeb7wVK38=";
++  };
++
++  buildInputs = [
++    sphinx
++  ];
++
++  # fails to import sphinxcontrib.serializinghtml
++  doCheck = false;
++
++  pythonImportsCheck = [ "sphinxcontrib.programoutput" ];
++
++  meta = with lib; {
++    description = "Sphinx extension to include program output";
++    homepage = "https://github.com/NextThought/sphinxcontrib-programoutput";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 48a406b15909..4eefbe1efd13 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9358,6 +9358,8 @@ in {
+     inherit (pkgs) plantuml;
+   };
+ 
++  sphinxcontrib-programoutput = callPackage ../development/python-modules/sphinxcontrib-programoutput { };
++
+   sphinxcontrib-qthelp = callPackage ../development/python-modules/sphinxcontrib-qthelp { };
+ 
+   sphinxcontrib-serializinghtml = callPackage ../development/python-modules/sphinxcontrib-serializinghtml { };
