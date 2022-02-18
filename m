@@ -1,15 +1,20 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 111: clamav-0.103.3: 1 advisory [7.5]
-Date: Fri, 18 Feb 2022 18:16:23 +0000
-Message-ID: <160641.closed.1645208183@nixpkgs.nixlore.dev>
-In-Reply-To: <160641@nixpkgs.nixlore.dev>
-References: <160641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] bingrep: 0.8.5 -> 0.9.0
+Date: Fri, 18 Feb 2022 18:16:32 +0000
+Message-ID: <160737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160641
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160737
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-21.11`, triggered by a label in #158102.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160737
+base-commit: 4afca382d80b68bff9e154a97210e5a7bf5df8b3
