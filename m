@@ -1,49 +1,27 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux-rt_5_10: 5.10.90-rt60 -> 5.10.78-rt55
-Date: Fri, 18 Feb 2022 19:25:24 +0000
-Message-ID: <160749.patch.9341e90b7a15@nixpkgs.nixlore.dev>
-In-Reply-To: <160749@nixpkgs.nixlore.dev>
-References: <160749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portmidi: 234 -> 2.0.2
+Date: Fri, 18 Feb 2022 19:26:13 +0000
+Message-ID: <160614.rc810283119@nixpkgs.nixlore.dev>
+In-Reply-To: <160614.rc810144526@nixpkgs.nixlore.dev>
+References: <160614@nixpkgs.nixlore.dev> <160614.rc810144526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160749/commits/9341e90b7a1589b602cde6e32d66dcdc5be06833
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160614#discussion_r810283119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 504c8298649579a8a5203204f676600e84f7eb18)
----
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/portmidi/default.nix b/pkgs/development/libraries/portmidi/default.nix
+> @@ -1,66 +1,27 @@
+> [...]
+> -    (fetchurl {
+> -      url = "https://raw.github.com/Rogentos/argent-gentoo/master/media-libs/portmidi/files/portmidi-217-cmake-libdir-java-opts.patch";
+> -      sha256 = "1jbjwan61iqq9fqfpq2a4fd30k3clg7a6j0gfgsw87r8c76kqf6h";
+> -    })
+> -  ] ++ lib.optionals stdenv.isDarwin [
+> -    # Remove hardcoded variables so we can set them properly
+> -    ./remove-darwin-variables.diff
+> +  patches = lib.optionals stdenv.isDarwin [
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index 7f2811584cfc..c8d42ddda746 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.10.90-rt60"; # updated by ./update-rt.sh
-+  version = "5.10.78-rt55"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "0997ijkmvf9iz4hn8m8naiagphhyvl4r6qx4q3gxk8qlq1j44pll";
-+    sha256 = "03q5lrv8gr9hnm7984pxi9kwsvxrn21qwykj60amisi2wac6r05y";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0533s01ckjjw45b08zs9nhpszdcrqgfpwvnjs2dfjmc6yg9d13pi";
-+      sha256 = "1wcw682r238qi5jgn5zk9m6j2506p9ypfax13bzhjfyjzz3h98kp";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+Otherwise the patch bitrots because most people don't test darwin.
