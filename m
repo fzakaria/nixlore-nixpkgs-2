@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installation-cd-graphical-gnome: add useful shortcuts to the dash
-Date: Sat, 19 Feb 2022 13:25:16 +0000
-Message-ID: <160891.c1046018049@nixpkgs.nixlore.dev>
-In-Reply-To: <160891@nixpkgs.nixlore.dev>
-References: <160891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mbtileserver:_0.8.1_=E2=86=92_0.8.2?=
+Date: Sat, 19 Feb 2022 13:27:16 +0000
+Message-ID: <160557.merged.1645277236@nixpkgs.nixlore.dev>
+In-Reply-To: <160557@nixpkgs.nixlore.dev>
+References: <160557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160891#issuecomment-1046018049
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160557
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/considering-new-installation-approaches/17778/4
+Merged into master as 694898a707de18df34c14cfa958b89aaab153dc3.
