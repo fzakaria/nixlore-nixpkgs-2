@@ -1,15 +1,29 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clipgrab is missing youtube-dl
-Date: Sat, 19 Feb 2022 00:57:17 +0000
-Message-ID: <160331.closed.1645232237@nixpkgs.nixlore.dev>
-In-Reply-To: <160331@nixpkgs.nixlore.dev>
-References: <160331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil-buku: init at 0.3.2
+Date: Sat, 19 Feb 2022 00:59:56 +0000
+Message-ID: <160192.rc810420378@nixpkgs.nixlore.dev>
+In-Reply-To: <160192.rc807445093@nixpkgs.nixlore.dev>
+References: <160192@nixpkgs.nixlore.dev> <160192.rc807445093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160192#discussion_r810420378
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/misc/oil/default.nix b/pkgs/applications/misc/oil/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  postUnpack = ''
+> +    sed -i 's/$LIBDIR/$LOCALLIB/g' oil-${version}/src/oil
+> +  '';
+> +
+> +  buildInputs = [ jq peco ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  dontPatchShebangs = true;
+
+It seems to be at  `${gawk}/bin/awk`, I think it stands for gnu awk
+
+note: updated the comment above this to include the proper path to `jq`
