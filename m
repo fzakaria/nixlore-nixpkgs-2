@@ -1,80 +1,53 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] fluffychat: add .desktop
-Date: Sat, 19 Feb 2022 20:43:55 +0000
-Message-ID: <160942.patch.c625e715f857@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] fluffychat: fix olm FOD
+Date: Sat, 19 Feb 2022 20:43:56 +0000
+Message-ID: <160942.patch.147a51467ade@nixpkgs.nixlore.dev>
 In-Reply-To: <160942@nixpkgs.nixlore.dev>
 References: <160942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160942/commits/c625e715f857ff2401658f0aa5b1e7c7681d0a34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160942/commits/147a51467ade5d65f5cc2927d62f29a50deec040
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/fluffychat/default.nix | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ .../instant-messengers/fluffychat/default.nix          | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index 2e0f9a86e3d4..fdb822934383 100644
+index fdb822934383..99aef1526d54 100644
 --- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -2,6 +2,8 @@
- , fetchFromGitLab
- , flutter
- , olm
-+, imagemagick
-+, makeDesktopItem
- }:
+@@ -10,7 +10,7 @@ flutter.mkFlutterApp rec {
+   pname = "fluffychat";
+   version = "1.2.0";
  
- flutter.mkFlutterApp rec {
-@@ -17,10 +19,23 @@ flutter.mkFlutterApp rec {
-     hash = "sha256-PJH3jMQc6u9R6Snn+9rNN8t+8kt6l3Xt7zKPbpqj13E=";
-   };
+-  vendorHash = "sha256-slQeCECItZirEVf3agB8mqhTg6/JLsErFV2yDj4M3k0=";
++  vendorHash = "sha256-j5opwEFifa+DMG7Uziv4SWEPVokD6OSq8mSIr0AdDL0=";
  
-+  desktopItem = makeDesktopItem {
-+    name = "Fluffychat";
-+    exec = "@out@/bin/fluffychat";
-+    icon = "fluffychat";
-+    desktopName = "Fluffychat";
-+    genericName = "Chat with your friends (matrix client)";
-+    categories = "Chat;Network;InstantMessaging;";
-+  };
-+
-   buildInputs = [
-     olm
-   ];
- 
-+  nativeBuildInputs = [
-+    imagemagick
-+  ];
-+
+   src = fetchFromGitLab {
+     owner = "famedly";
+@@ -39,7 +39,7 @@ flutter.mkFlutterApp rec {
    flutterExtraFetchCommands = ''
      M=$(echo $TMP/.pub-cache/hosted/pub.dartlang.org/matrix-*)
      sed -i $M/scripts/prepare.sh \
-@@ -32,6 +47,24 @@ flutter.mkFlutterApp rec {
+-      -e "s|/usr/lib/x86_64-linux-gnu/libolm.so.3|${olm}/lib/libolm.so.3|g"  \
++      -e "s|/usr/lib/x86_64-linux-gnu/libolm.so.3|/bin/sh|g"  \
+       -e "s|if which flutter >/dev/null; then|exit; if which flutter >/dev/null; then|g"
+ 
+     pushd $M
+@@ -47,6 +47,12 @@ flutter.mkFlutterApp rec {
      popd
    '';
  
-+  postInstall = ''
-+    FAV=$out/app/data/flutter_assets/assets/favicon.png
-+    ICO=$out/share/icons
-+
-+    install -D $FAV $ICO/fluffychat.png
-+    mkdir $out/share/applications
-+    cp $desktopItem/share/applications/*.desktop $out/share/applications
-+
-+    for s in 24 32 42 64 128 256 512; do
-+      D=$ICO/hicolor/''${s}x''${s}/apps
-+      mkdir -p $D
-+      convert $FAV -resize ''${s}x''${s} $D/fluffychat.png
-+    done
-+
-+    substituteInPlace $out/share/applications/*.desktop \
-+      --subst-var out
++  # replace olm dummy path
++  postConfigure = ''
++    M=$(echo $TMP/.pub-cache/hosted/pub.dartlang.org/matrix-*)
++    ln -sf ${olm}/lib/libolm.so.3 $M/ffi/olm/libolm.so
 +  '';
 +
-   meta = with lib; {
-     description = "Chat with your friends (matrix client)";
-     homepage = "https://fluffychat.im/";
+   postInstall = ''
+     FAV=$out/app/data/flutter_assets/assets/favicon.png
+     ICO=$out/share/icons
