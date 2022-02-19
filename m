@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pywizlight: 0.5.9 -> 0.5.10
-Date: Sat, 19 Feb 2022 14:52:03 +0000
-Message-ID: <160875.merged.1645282323@nixpkgs.nixlore.dev>
-In-Reply-To: <160875@nixpkgs.nixlore.dev>
-References: <160875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: add aarch64-linux platform
+Date: Sat, 19 Feb 2022 15:01:43 +0000
+Message-ID: <160902.merged.1645282903@nixpkgs.nixlore.dev>
+In-Reply-To: <160902@nixpkgs.nixlore.dev>
+References: <160902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160902
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a13c57c65a287793ec6ae85f1443f460aad91b0.
+Merged into master as a305410e4e991ffb8f020933899258794e547ebc.
