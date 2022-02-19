@@ -1,37 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bugsnag: 4.1.1 -> 4.2.0
-Date: Sat, 19 Feb 2022 07:55:53 +0000
-Message-ID: <160856.patch.c1d67d35528c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bugsnag: add pythonImportsCheck
+Date: Sat, 19 Feb 2022 07:55:54 +0000
+Message-ID: <160856.patch.0d91857fc391@nixpkgs.nixlore.dev>
 In-Reply-To: <160856@nixpkgs.nixlore.dev>
 References: <160856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160856/commits/c1d67d35528cb2e3c211eb17a7fb9c1bdccfa5ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160856/commits/0d91857fc391de60869431691ec40b327e400089
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update meta
+- update inputs
 ---
- pkgs/development/python-modules/bugsnag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bugsnag/default.nix        | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bugsnag/default.nix b/pkgs/development/python-modules/bugsnag/default.nix
-index f157f291f7fb..c55976fd3a65 100644
+index c55976fd3a65..ace2e2166d7e 100644
 --- a/pkgs/development/python-modules/bugsnag/default.nix
 +++ b/pkgs/development/python-modules/bugsnag/default.nix
-@@ -8,12 +8,12 @@
+@@ -2,29 +2,36 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, six
+ , webob
+ }:
  
  buildPythonPackage rec {
    pname = "bugsnag";
--  version = "4.1.1";
-+  version = "4.2.0";
+   version = "4.2.0";
++  format = "setuptools";
++
    disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cdbdb3e02ef0c0655bb55be8b05ec1cb830b5ec629923ccb24bfd71dede3d1c3";
-+    sha256 = "sha256-NnTn4m9we40Ww2abP7mbz1CtdypZyN2GYBvj8zxhOpI=";
+-    sha256 = "sha256-NnTn4m9we40Ww2abP7mbz1CtdypZyN2GYBvj8zxhOpI=";
++    hash = "sha256-NnTn4m9we40Ww2abP7mbz1CtdypZyN2GYBvj8zxhOpI=";
    };
  
-   propagatedBuildInputs = [ six webob ];
+-  propagatedBuildInputs = [ six webob ];
++  propagatedBuildInputs = [
++    webob
++  ];
++
++  pythonImportsCheck = [
++    "bugsnag"
++  ];
+ 
+   # no tests
+   doCheck = false;
+ 
+   meta = with lib; {
+-    description = "Automatic error monitoring for django, flask, etc.";
+-    homepage = "https://www.bugsnag.com";
++    description = "Automatic error monitoring for Python applications";
++    homepage = "https://github.com/bugsnag/bugsnag-python";
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    maintainers = with maintainers; [ ];
+   };
+ }
