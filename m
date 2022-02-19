@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rusty-snake" <rusty-snake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix build on darwin for `python-rtmidi` and `rtmidi-python`
-Date: Sat, 19 Feb 2022 11:45:48 +0000
-Message-ID: <160302.c1045998557@nixpkgs.nixlore.dev>
-In-Reply-To: <160302@nixpkgs.nixlore.dev>
-References: <160302@nixpkgs.nixlore.dev>
+Subject: Re: Firejail generating invalid script when Fish is in use
+Date: Sat, 19 Feb 2022 12:05:44 +0000
+Message-ID: <160389.c1046002706@nixpkgs.nixlore.dev>
+In-Reply-To: <160389@nixpkgs.nixlore.dev>
+References: <160389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160302#issuecomment-1045998557
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160389#issuecomment-1046002706
+X-GitHub-Login: rusty-snake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/734
+FYI https://github.com/netblue30/firejail/issues/3434 (and https://github.com/netblue30/firejail/issues/3448 and https://github.com/netblue30/firejail/issues/3844)
