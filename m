@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpu-x: 4.2.0 -> 4.3.0
-Date: Sat, 19 Feb 2022 11:30:27 +0000
-Message-ID: <160878.patch.c10088978912@nixpkgs.nixlore.dev>
-In-Reply-To: <160878@nixpkgs.nixlore.dev>
-References: <160878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grcov: init at 0.8.7
+Date: Sat, 19 Feb 2022 11:31:41 +0000
+Message-ID: <160834.rc810480584@nixpkgs.nixlore.dev>
+In-Reply-To: <160834.patch.9bd4ed39357f@nixpkgs.nixlore.dev>
+References: <160834@nixpkgs.nixlore.dev> <160834.patch.9bd4ed39357f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160878/commits/c100889789127559b2853c7a96f0854dec7d691a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160834#discussion_r810480584
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cpu-x/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2975,6 +2975,12 @@
+>      githubId = 8404455;
+>      name = "Diego Lelis";
+>    };
+> +  DieracDelta = {
 
-diff --git a/pkgs/applications/misc/cpu-x/default.nix b/pkgs/applications/misc/cpu-x/default.nix
-index 8f68a512c211..9d64a31dded9 100644
---- a/pkgs/applications/misc/cpu-x/default.nix
-+++ b/pkgs/applications/misc/cpu-x/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpu-x";
--  version = "4.2.0";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "X0rg";
-     repo = "CPU-X";
-     rev = "v${version}";
--    sha256 = "sha256-LWIcE86o+uU8G9DtumiH6iTqHhvq4y/QyQX7J3FhKEc=";
-+    sha256 = "sha256-pYinePs7WFVfRMNYTY+Is8B+cv5w6IF7Ce+9v/mLRYg=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapGAppsHook nasm makeWrapper ];
+Put your credentials in a separate commit, with a message `maintainers: add DieracDelta`.
+
+If you need some advice on how to do it, read this tutorials:
+
+https://stackoverflow.com/questions/6217156/break-a-previous-commit-into-multiple-commits
+https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History
