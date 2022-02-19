@@ -1,12 +1,12 @@
 From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Sat, 19 Feb 2022 13:28:25 +0000
-Message-ID: <159546.rc810491089@nixpkgs.nixlore.dev>
-In-Reply-To: <159546.patch.e67dd381d336@nixpkgs.nixlore.dev>
-References: <159546@nixpkgs.nixlore.dev> <159546.patch.e67dd381d336@nixpkgs.nixlore.dev>
+Date: Sat, 19 Feb 2022 13:29:29 +0000
+Message-ID: <159546.rc810491176@nixpkgs.nixlore.dev>
+In-Reply-To: <159546.rc810491089@nixpkgs.nixlore.dev>
+References: <159546@nixpkgs.nixlore.dev> <159546.rc810491089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r810491089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r810491176
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        defaultText = lib.literalExpression "config.services.pipewire.enable";
 > +        description = "A modular session / policy manager for PipeWire";
 
-```suggestion
-        description = "Whether to enable a modular session / policy manager for PipeWire.";
-```
+note that `mkEnableOption` already add the above wording unlike `mkOption`
