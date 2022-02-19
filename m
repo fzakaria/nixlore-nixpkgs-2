@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuntox: init at 0.0.10
-Date: Sat, 19 Feb 2022 16:38:39 +0000
-Message-ID: <160548.rc810512344@nixpkgs.nixlore.dev>
-In-Reply-To: <160548.rc810495054@nixpkgs.nixlore.dev>
-References: <160548@nixpkgs.nixlore.dev> <160548.rc810495054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.10.2 -> 0.10.3
+Date: Sat, 19 Feb 2022 17:10:13 +0000
+Message-ID: <160549.c1046062797@nixpkgs.nixlore.dev>
+In-Reply-To: <160549@nixpkgs.nixlore.dev>
+References: <160549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160548#discussion_r810512344
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160549#issuecomment-1046062797
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tuntox/default.nix b/pkgs/tools/networking/tuntox/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    repo = pname;
-> +    rev = "${version}";
-> +    sha256 = "sha256-c/0OxUH8iw8nRuVg4Fszf6Z/JiEV+m0B2ofzy81uFu8=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ cscope gcc git libopus libtoxcore libsodium libevent libvpx python3 ];
-
-We don't want to limit ourselves to GCC if we can avoid it, can `gcc` be replaced with `$CC` in `postPatch`?
+@GrahamcOfBorg eval
