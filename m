@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.17 -> 1.18
-Date: Sat, 19 Feb 2022 14:23:35 +0000
-Message-ID: <156921.c1046028403@nixpkgs.nixlore.dev>
-In-Reply-To: <156921@nixpkgs.nixlore.dev>
-References: <156921@nixpkgs.nixlore.dev>
+Subject: Re: Nix on Ubuntu: Rust uses wrong GLIBC.
+Date: Sat, 19 Feb 2022 14:23:53 +0000
+Message-ID: <156739.c1046028453@nixpkgs.nixlore.dev>
+In-Reply-To: <156739@nixpkgs.nixlore.dev>
+References: <156739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156921#issuecomment-1046028403
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156739#issuecomment-1046028453
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #160906 for `release-21.11`.
+what is /home/yk/rust-artifacts/debug/deps/libproc_macro_error_attr-c47f23f2c689374f.so ? It's not the cache of cargo as that would be a hidden directory, nor the `target` directory of a cargo project.
+
+Also can you try cargo clean?
