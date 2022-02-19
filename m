@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
-Date: Sat, 19 Feb 2022 05:16:38 +0000
-Message-ID: <160343.c1045790806@nixpkgs.nixlore.dev>
-In-Reply-To: <160343@nixpkgs.nixlore.dev>
-References: <160343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix android prebuilt toolchains
+Date: Sat, 19 Feb 2022 05:25:41 +0000
+Message-ID: <160554.rc810449633@nixpkgs.nixlore.dev>
+In-Reply-To: <160554.rc810152728@nixpkgs.nixlore.dev>
+References: <160554@nixpkgs.nixlore.dev> <160554.rc810152728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#issuecomment-1045790806
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160554#discussion_r810449633
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The VM builds now:
+> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+> @@ -21,62 +24,121 @@ let
+> [...]
+> -  binaries = runCommand "ndk-toolchain-binutils" {
+> -    pname = "ndk-toolchain-binutils";
+> +  binaries = stdenv.mkDerivation {
+> +    pname = "${targetConfig}-ndk-toolchain";
+>      inherit (androidndk) version;
+>      isClang = true; # clang based cc, but bintools ld
+> -    nativeBuildInputs = [ makeWrapper ];
+> +    nativeBuildInputs = [ makeWrapper python autoPatchelfHook ];
 
-![Screenshot from 2022-02-19 05-56-30](https://user-images.githubusercontent.com/705123/154787323-3a8d035a-e45d-4f94-a419-39135b3a7d5b.png)
+Should we get rid of all the legacy code? The make-toolchain script has been deprecated since NDK19, which is most likely just before these derivations were originally made as the oldest NDK reference is 18b.
