@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrnl: 2.8.3 -> 2.8.4
-Date: Sat, 19 Feb 2022 10:22:10 +0000
-Message-ID: <160870.c1045985245@nixpkgs.nixlore.dev>
-In-Reply-To: <160870@nixpkgs.nixlore.dev>
-References: <160870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bugsnag: 4.1.1 -> 4.2.0
+Date: Sat, 19 Feb 2022 10:25:42 +0000
+Message-ID: <160856.r887912175@nixpkgs.nixlore.dev>
+In-Reply-To: <160856@nixpkgs.nixlore.dev>
+References: <160856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160870#issuecomment-1045985245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160856#pullrequestreview-887912175
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- jrnl
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
