@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simgrid: 3.28 -> 3.30 + python + clean
-Date: Sat, 19 Feb 2022 12:58:50 +0000
-Message-ID: <157617.merged.1645275530@nixpkgs.nixlore.dev>
-In-Reply-To: <157617@nixpkgs.nixlore.dev>
-References: <157617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperwork: 2.1.0 -> 2.1.1
+Date: Sat, 19 Feb 2022 16:58:36 +0000
+Message-ID: <158048.rc810514255@nixpkgs.nixlore.dev>
+In-Reply-To: <158048.rc800252823@nixpkgs.nixlore.dev>
+References: <158048@nixpkgs.nixlore.dev> <158048.rc800252823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157617
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158048#discussion_r810514255
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f96f015f3771ad8b32073c6139a32e6f242fc45.
+> diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+> @@ -27,12 +28,19 @@ let
+> [...]
+> -  inherit (import ./src.nix { inherit fetchFromGitLab; }) version src sample_documents;
+> +  inherit src version;
+>    pname = "paperwork";
+>  
+> +  sample_docs = sample_documents // {
+> +    # a trick for the update script
+> +    name = "sample_documents";
+> +    src = sample_documents;
+
+Do you consider that a blocker for merging?
