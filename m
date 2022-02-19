@@ -1,24 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/90] meson: add Rust cross support
-Date: Sat, 19 Feb 2022 21:33:55 +0000
-Message-ID: <159064.rc810539880@nixpkgs.nixlore.dev>
-In-Reply-To: <159064.rc804428197@nixpkgs.nixlore.dev>
-References: <159064@nixpkgs.nixlore.dev> <159064.rc804428197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
+Date: Sat, 19 Feb 2022 21:43:48 +0000
+Message-ID: <159546.r887969087@nixpkgs.nixlore.dev>
+In-Reply-To: <159546@nixpkgs.nixlore.dev>
+References: <159546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064#discussion_r810539880
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#pullrequestreview-887969087
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -287,29 +286,6 @@ else let
->        ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
->        ++ lib.optional (stdenv.buildPlatform.uname.processor != null) "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
->        ++ lib.optional (stdenv.buildPlatform.uname.release != null) "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}";
-> -
-> -      mesonFlags = if mesonFlags == null then null else let
-> -        # See https://mesonbuild.com/Reference-tables.html#cpu-families
+Changes requested.
 
-Fixed, thanks.
+From the tracking issue:
+
+> ☝🏻 seems to work only if `services.pipewire.systemWide = false;` otherwise it spits:
+> 
+> ```
+> feb 19 08:50:47 nixps systemd[1]: wireplumber.service: Service has no ExecStart=, ExecStop=, or SuccessAction=. Refusing.
+> ```
+
+This seems like something that should be kept in working state.
