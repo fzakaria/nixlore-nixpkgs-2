@@ -1,25 +1,19 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-rime: nonexistent config file
-Date: Sat, 19 Feb 2022 10:20:08 +0000
-Message-ID: <160682.c1045984978@nixpkgs.nixlore.dev>
-In-Reply-To: <160682@nixpkgs.nixlore.dev>
-References: <160682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrnl: 2.8.3 -> 2.8.4
+Date: Sat, 19 Feb 2022 10:22:10 +0000
+Message-ID: <160870.c1045985245@nixpkgs.nixlore.dev>
+In-Reply-To: <160870@nixpkgs.nixlore.dev>
+References: <160870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160682#issuecomment-1045984978
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160870#issuecomment-1045985245
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shortly, there is no builtin schema from librime in the master branch. You have to config them manually. So this is not a bug.
-> 
->     1. The reason why other distrubtion has default schemas such as archlinux is that the maintainers add extra dependencies or files into these packages.
-> 
->     2. The reason why NixOS 21.11 has default schemas is that `brise` isn't removed in this branch. But it is deprecated and there is no default schemas in the future releases of nixos.
-> 
->     3. The librime isn't released with default schemas now.
-> 
->     4. You should use plum or manually install schemas and config them.
+Result of `nixpkgs-review pr 160870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Very thanks, I successfully used fcitx5-rime after manually downloading the files needed by librime via plume. Maybe this information can be put in the `fcitx5-rime/default.nix`'s comments?
+  1 package built:
+
+- jrnl
