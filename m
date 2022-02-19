@@ -1,36 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.cliff: 3.10.0 -> 3.10.1
-Date: Sat, 19 Feb 2022 00:42:18 +0000
-Message-ID: <160809.patch.6b5753d2aecf@nixpkgs.nixlore.dev>
-In-Reply-To: <160809@nixpkgs.nixlore.dev>
-References: <160809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
+Date: Sat, 19 Feb 2022 00:42:28 +0000
+Message-ID: <160782.rc810417126@nixpkgs.nixlore.dev>
+In-Reply-To: <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev> <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160809/commits/6b5753d2aecf92878256ab04b452c2d8f54518e7
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r810417126
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cliff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    genericName = "Remote Desktop";
+> +    categories = "Network";
+> +  };
+> +
+> +  # Add static ui resources and libsciter to same folder as binary so that it
+> +  # can find them.
+> +  postInstall = ''
+> +    mkdir -p $out/lib/rustdesk
 
-diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-index 0eebbb449e1d..39c5a497c8d8 100644
---- a/pkgs/development/python-modules/cliff/default.nix
-+++ b/pkgs/development/python-modules/cliff/default.nix
-@@ -16,11 +16,11 @@
- 
- buildPythonPackage rec {
-   pname = "cliff";
--  version = "3.10.0";
-+  version = "3.10.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c68aac08d0d25853234a38fdbf1f33503849af3d5d677a4d0aacd42b0be6a4a1";
-+    sha256 = "sha256-BFruPzxkRxll161QfOhHSk4vIIFfu1QFp3D4WWoqAKA=";
-   };
- 
-   postPatch = ''
+You could create all the paths we need here, just to save a line below:
+```suggestion
+    mkdir -p $out/{share,lib/rustdesk}
+```
