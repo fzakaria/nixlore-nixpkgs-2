@@ -1,27 +1,35 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
-Date: Sat, 19 Feb 2022 00:43:36 +0000
-Message-ID: <160782.rc810417307@nixpkgs.nixlore.dev>
-In-Reply-To: <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
-References: <160782@nixpkgs.nixlore.dev> <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
+Date: Sat, 19 Feb 2022 00:44:37 +0000
+Message-ID: <160782.rc810417493@nixpkgs.nixlore.dev>
+In-Reply-To: <160782.patch.0686582d8c05@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev> <160782.patch.0686582d8c05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r810417307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r810417493
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-> @@ -0,0 +1,112 @@
+> diff --git a/pkgs/development/libraries/libsciter/default.nix b/pkgs/development/libraries/libsciter/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +      --run "cd $out/share"
 > +
-> +    mkdir -p $out/share/src
-> +    cp -a $src/src/ui $out/share/src
+> +  buildInputs = [ glib cairo libuuid pango gtk3 ];
 > +
-> +    install -Dm0644 $src/logo.svg $out/share/icons/hicolor/scalable/apps/rustdesk.svg
+> +  dontUnpack = true;
 > +
-> +    cp -r ${desktopItem}/share/applications $out/share/
+> +  installPhase = ''
+> +    install -m755 -D $src $out/lib/libsciter-gtk.so
+> +  '';
 
-You should be using `copyDesktopItems` to do this, so the path is a bit more flexible
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    
+    install -m755 -D $src $out/lib/libsciter-gtk.so
+  
+    runHook postInstall
+  '';
+```
