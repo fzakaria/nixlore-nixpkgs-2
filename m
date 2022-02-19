@@ -1,45 +1,38 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarch: keep meta.description short
-Date: Sat, 19 Feb 2022 17:09:50 +0000
-Message-ID: <160920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarch: keep meta.description short
+Date: Sat, 19 Feb 2022 17:09:51 +0000
+Message-ID: <160920.patch.218a378be676@nixpkgs.nixlore.dev>
+In-Reply-To: <160920@nixpkgs.nixlore.dev>
+References: <160920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160920/commits/218a378be676c0f42b2c8049a3d892dceb93bb77
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Right now the `retroarchFull` short description looks like this:
-
-![image](https://user-images.githubusercontent.com/24417923/154811138-103a92a8-a234-42e3-8faf-efe4a3b70f4b.png)
-
-So not short at all! 😆
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And move additional text to meta.longDescription
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160920
-base-commit: 8346d9c9b95b3854f0837f92f25ca600cfde28aa
+ pkgs/applications/emulators/retroarch/wrapper.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
+index e667afdf079c..b3797c9e9e36 100644
+--- a/pkgs/applications/emulators/retroarch/wrapper.nix
++++ b/pkgs/applications/emulators/retroarch/wrapper.nix
+@@ -28,10 +28,10 @@ stdenv.mkDerivation {
+   preferLocalBuild = true;
+ 
+   meta = with retroarch.meta; {
+-    inherit changelog license homepage platforms maintainers;
+-    description = description
+-      + " (with cores: "
++    inherit changelog description homepage license maintainers platforms;
++    longDescription =
++      "RetroArch is the reference frontend for the libretro API. The following cores are included: "
+       + lib.concatStringsSep ", " (map (x: "${x.name}") cores)
+-      + ")";
++      + ".";
+   };
+ }
