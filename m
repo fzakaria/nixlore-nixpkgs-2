@@ -1,27 +1,17 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seatd: honor systemdSupport attr
-Date: Sat, 19 Feb 2022 23:49:48 +0000
-Message-ID: <160967.rc810550018@nixpkgs.nixlore.dev>
-In-Reply-To: <160967.patch.0f5ac13a3c0b@nixpkgs.nixlore.dev>
-References: <160967@nixpkgs.nixlore.dev> <160967.patch.0f5ac13a3c0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
+Date: Sat, 19 Feb 2022 23:57:24 +0000
+Message-ID: <160972.c1046126855@nixpkgs.nixlore.dev>
+In-Reply-To: <160972@nixpkgs.nixlore.dev>
+References: <160972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160967#discussion_r810550018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#issuecomment-1046126855
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-> @@ -25,9 +25,11 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  buildInputs = [ systemd ];
-> +  buildInputs = lib.optionals systemdSupport [ systemd ];
->  
-> -  mesonFlags = [ "-Dlibseat-logind=systemd" "-Dlibseat-builtin=enabled" ];
-> +  mesonFlags = if systemdSupport
-> +               then [ "-Dlibseat-logind=systemd" "-Dlibseat-builtin=enabled" ]
-> +               else [ "-Dserver=enabled" "-Dseatd=enabled" "-Dlogind=disabled" "-Dauto_features=auto" ];
+This doesn't evaluate because you haven't added the basu dependency.  (Do we even have a package?)
 
-Do we really need a completely different set of build flags just to toggle systemd support?
+But either way, I think systemd will still be linked by dependencies?  Do they all have options to disable systemd already?  Otherwise I'm not sure what the benefit is.
