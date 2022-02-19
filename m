@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tetrio does not install
+Subject: Re: [PATCH 0/1] tetrio-desktop: fix build and audio
 Date: Sat, 19 Feb 2022 18:32:06 +0000
-Message-ID: <156686.closed.1645295526@nixpkgs.nixlore.dev>
-In-Reply-To: <156686@nixpkgs.nixlore.dev>
-References: <156686@nixpkgs.nixlore.dev>
+Message-ID: <156797.merged.1645295526@nixpkgs.nixlore.dev>
+In-Reply-To: <156797@nixpkgs.nixlore.dev>
+References: <156797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156797
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d7c40d05e12557d45dda2fa5f541819cc572bb50.
