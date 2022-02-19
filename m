@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.4.4 -> 2.4.5
-Date: Sat, 19 Feb 2022 22:05:58 +0000
-Message-ID: <160826.c1046112486@nixpkgs.nixlore.dev>
-In-Reply-To: <160826@nixpkgs.nixlore.dev>
-References: <160826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.50.2 -> 0.51.0
+Date: Sat, 19 Feb 2022 22:16:15 +0000
+Message-ID: <160767.c1046114455@nixpkgs.nixlore.dev>
+In-Reply-To: <160767@nixpkgs.nixlore.dev>
+References: <160767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160826#issuecomment-1046112486
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160767#issuecomment-1046114455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think staging is totally broken by this.  And I did test `libxml2` (and the stdenv rebuild) before merging.
+Result of `nixpkgs-review pr 160767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- paperless-ng
+- python310Packages.imap-tools
+- python39Packages.imap-tools
