@@ -1,25 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpgme: add patch for Python 3.10 support
-Date: Sat, 19 Feb 2022 05:25:01 +0000
-Message-ID: <155384.rc810449557@nixpkgs.nixlore.dev>
-In-Reply-To: <155384.rc810447124@nixpkgs.nixlore.dev>
-References: <155384@nixpkgs.nixlore.dev> <155384.rc810447124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles: 2022.1.14-trento-4 -> 2022.2.14-trento
+Date: Sat, 19 Feb 2022 11:40:59 +0000
+Message-ID: <155130.r887917489@nixpkgs.nixlore.dev>
+In-Reply-To: <155130@nixpkgs.nixlore.dev>
+References: <155130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155384#discussion_r810449557
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155130#pullrequestreview-887917489
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -31,22 +42,50 @@ stdenv.mkDerivation rec {
->        url = "https://lists.gnupg.org/pipermail/gnupg-devel/attachments/20200415/f7be62d1/attachment.obj";
->        sha256 = "00d4sxq63601lzdp2ha1i8fvybh7dzih4531jh8bx07fab3sw65g";
->      })
-> +    # Support for Python 3.10, https://dev.gnupg.org/D545
-> +    (fetchpatch {
-> +      name = "support-python-310.patch";
-> +      url = "https://files.gnupg.net/file/data/kgt6y6sr2bro2xn25el5/PHID-FILE-hv7padcssgczan7xa6la/D545.diff";
+Approved.
 
-Well, the point is it will work, until they push a new revision of the patch. Then it will break.
+Launches, rund epic game store, run rocket league, ps4 controller works via bluetooth.
+
+Reviewed-by: asbachb <asbachb@users.noreply.github.com>
