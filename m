@@ -1,19 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
-Date: Sat, 19 Feb 2022 22:31:39 +0000
-Message-ID: <160951.c1046116529@nixpkgs.nixlore.dev>
-In-Reply-To: <160951@nixpkgs.nixlore.dev>
-References: <160951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hahomematic: 0.34.2 -> 0.35.0
+Date: Sat, 19 Feb 2022 22:38:31 +0000
+Message-ID: <160963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#issuecomment-1046116529
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160963
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I submitted this patch mainly because of the golang part.  Golang drags in a huge pile of stuff and does not build on a platform (mips64el-gnuabin32) that I am porting nixpkgs to.
+###### Motivation for this change
+Update to latest upstream release 0.35.0
 
-The `systemdSupport` part is not a big deal for me; if you feel really strongly about this I can revert that part of the patch.  But it seemed really weird that nixpkgs has a well-established attr `systemdSupport`, yet instead of passing that through to wireguard's build process we are instead unconditionally clobbering it to `yes`.
+###### Things done
 
-But this is not a religious issue for me since it is an outlier case where the package has an option for systemd support that doesn't actually create a systemd dependency.  I am in the process of submitting several other patches for cases where it does affect the dependency tree.  This one is an outlier.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160963
+base-commit: 8388c525c3c09715e09357b5547c128f931a7cf3
