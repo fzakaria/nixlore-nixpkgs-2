@@ -1,31 +1,17 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] kauth: preserve buildInputs order
-Date: Sat, 19 Feb 2022 21:28:14 +0000
-Message-ID: <160954.patch.ce9f00278ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <160954@nixpkgs.nixlore.dev>
-References: <160954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
+Date: Sat, 19 Feb 2022 21:29:49 +0000
+Message-ID: <160951.r887968269@nixpkgs.nixlore.dev>
+In-Reply-To: <160951@nixpkgs.nixlore.dev>
+References: <160951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160954/commits/ce9f00278ae7ac9534192c211073932d641f652f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#pullrequestreview-887968269
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kde-frameworks/kauth/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I don't understand what the point of making systemd optional is here — to avoid 26 kilobytes of unit files?
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kauth/default.nix b/pkgs/development/libraries/kde-frameworks/kauth/default.nix
-index 05e562511a1f..93c81525a148 100644
---- a/pkgs/development/libraries/kde-frameworks/kauth/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kauth/default.nix
-@@ -7,7 +7,7 @@
- mkDerivation {
-   name = "kauth";
-   nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qttools ] ++ lib.optional enablePolkit polkit-qt;
-+  buildInputs = lib.optional enablePolkit polkit-qt ++ [ qttools ];
-   propagatedBuildInputs = [ kcoreaddons ];
-   patches = [
-     ./cmake-install-paths.patch
+(The closure is the same either way, so it's not like it's removing a systemd dependency.)
