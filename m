@@ -1,26 +1,27 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Sat, 19 Feb 2022 13:31:14 +0000
-Message-ID: <159546.rc810491344@nixpkgs.nixlore.dev>
-In-Reply-To: <159546.patch.e67dd381d336@nixpkgs.nixlore.dev>
-References: <159546@nixpkgs.nixlore.dev> <159546.patch.e67dd381d336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: document remove-references-to
+Date: Sat, 19 Feb 2022 13:41:25 +0000
+Message-ID: <159344.rc810492353@nixpkgs.nixlore.dev>
+In-Reply-To: <159344.rc810402694@nixpkgs.nixlore.dev>
+References: <159344@nixpkgs.nixlore.dev> <159344.rc810402694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r810491344
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159344#discussion_r810492353
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix b/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
-> @@ -38,8 +38,8 @@ in {
->      services.pipewire.media-session = {
->        enable = mkOption {
->          type = types.bool;
-> -        default = config.services.pipewire.enable;
-> -        defaultText = literalExpression "config.services.pipewire.enable";
-> +        default = false;
-> +        defaultText = literalExpression "false";
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -818,6 +818,17 @@ There’s many more kinds of arguments, they are documented in `nixpkgs/pkgs/bui
+> [...]
+> +
+> +Removes the references of the specified files to the specified store files. This is done without changing the size of the file by replacing the hash by `eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`, and should work on compiled executables. This is meant to be used to remove the dependency of the output on inputs that are known to be unnecessary at runtime. Of course, reckless usage will break the patched programs.
+> +To use this, add `removeReferencesTo` to `nativeBuildInputs`.
+> +
+> +As `remove-references-to` is an actual executable and not a shell function, it can be used with `find`.
+> +Example removing all references to the compiler in the output:
+> +```shell
+> +find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
 
-```suggestion
-```
+good idea, done
