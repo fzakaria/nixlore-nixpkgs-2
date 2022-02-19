@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] webkitgtk: 2.34.5 -> 2.34.6
-Date: Sat, 19 Feb 2022 00:45:38 +0000
-Message-ID: <160570.merged.1645231538@nixpkgs.nixlore.dev>
-In-Reply-To: <160570@nixpkgs.nixlore.dev>
-References: <160570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.38.2 -> 2.38.3
+Date: Sat, 19 Feb 2022 00:47:37 +0000
+Message-ID: <160810.c1045451853@nixpkgs.nixlore.dev>
+In-Reply-To: <160810@nixpkgs.nixlore.dev>
+References: <160810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160570
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160810#issuecomment-1045451853
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as e8d50c4bf45ed95c252b19d2346827da7596bd90.
+Result of `nixpkgs-review pr 160810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ledger-live-desktop
