@@ -1,19 +1,24 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
-Date: Sat, 19 Feb 2022 13:19:45 +0000
-Message-ID: <159612.c1046016837@nixpkgs.nixlore.dev>
-In-Reply-To: <159612@nixpkgs.nixlore.dev>
-References: <159612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add dataFolder option to vaultwarden service
+Date: Sat, 19 Feb 2022 13:33:23 +0000
+Message-ID: <159973.c1046019878@nixpkgs.nixlore.dev>
+In-Reply-To: <159973@nixpkgs.nixlore.dev>
+References: <159973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1046016837
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159973#issuecomment-1046019878
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could someone have a look at [NixOS/nixos-org-configurations#206](https://github.com/NixOS/nixos-org-configurations/pull/206) and decide whether it is good idea or not?
+> > @sjau ran into issues because they didn't set ownership/permissions accordingly.
+> 
+> You see the permissions. What's wrong with those?
 
-Or perhaps move it so more important security updates and patches can be released.
+I think I made a bad assumption here. Thanks for your detective work on this.
 
-Having patches released very quickly, and then waiting a week for the unstable channel update because of this failed job, seems counterintuitive :-(
+
+> I suspect that path is still somewhere else hardcoded for file creation.
+
+@pinpox any guesses on that?
