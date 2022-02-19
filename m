@@ -1,25 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Sat, 19 Feb 2022 16:54:39 +0000
-Message-ID: <159546.rc810513846@nixpkgs.nixlore.dev>
-In-Reply-To: <159546.rc810491344@nixpkgs.nixlore.dev>
-References: <159546@nixpkgs.nixlore.dev> <159546.rc810491344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.21.4 -> 0.21.5
+Date: Sat, 19 Feb 2022 19:27:44 +0000
+Message-ID: <159503.merged.1645298864@nixpkgs.nixlore.dev>
+In-Reply-To: <159503@nixpkgs.nixlore.dev>
+References: <159503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r810513846
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159503
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix b/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
-> @@ -38,8 +38,8 @@ in {
->      services.pipewire.media-session = {
->        enable = mkOption {
->          type = types.bool;
-> -        default = config.services.pipewire.enable;
-> -        defaultText = literalExpression "config.services.pipewire.enable";
-> +        default = false;
-> +        defaultText = literalExpression "false";
-
-Applied, thanks.
+Merged into master as 611bfc31176cf910f020f9e21cf1260372c5b509.
