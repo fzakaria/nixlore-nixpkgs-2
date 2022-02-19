@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython: enable tests, reformat
-Date: Sat, 12 Feb 2022 11:11:55 +0000
-Message-ID: <157584.c1037147353@nixpkgs.nixlore.dev>
-In-Reply-To: <157584@nixpkgs.nixlore.dev>
-References: <157584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xlayoutdisplay: 1.1.2 -> 1.3.0
+Date: Sat, 19 Feb 2022 10:11:36 +0000
+Message-ID: <157579.r887911196@nixpkgs.nixlore.dev>
+In-Reply-To: <157579@nixpkgs.nixlore.dev>
+References: <157579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157584#issuecomment-1037147353
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157579#pullrequestreview-887911196
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we're just missing a checkInput for darwin.
+Approved.
 
-> E               FileNotFoundError: [Errno 2] No such file or directory: 'pbpaste'
+Builds (with tests) and runs
 
-Edit: Apparently that is a Mac thing for clipboard handling. So maybe best to just disable that specific test on darwin.
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
