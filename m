@@ -1,36 +1,17 @@
-From: "Sebastian Pipping" <sebastian@pipping.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: 2.4.4 -> 2.4.5 (security)
-Date: Sat, 19 Feb 2022 03:04:02 +0000
-Message-ID: <160826.patch.62b1a5775281@nixpkgs.nixlore.dev>
-In-Reply-To: <160826@nixpkgs.nixlore.dev>
-References: <160826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maddy: 0.5.2 -> 0.5.3
+Date: Sat, 19 Feb 2022 03:04:05 +0000
+Message-ID: <160725.r887881470@nixpkgs.nixlore.dev>
+In-Reply-To: <160725@nixpkgs.nixlore.dev>
+References: <160725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160826/commits/62b1a57752816207137e3f7f8c1167c80eb08965
-X-GitHub-Login: hartwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160725#pullrequestreview-887881470
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/expat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
-index 322c6ecebbf6..77ad698dc7f0 100644
---- a/pkgs/development/libraries/expat/default.nix
-+++ b/pkgs/development/libraries/expat/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "expat";
--  version = "2.4.4";
-+  version = "2.4.5";
- 
-   src = fetchurl {
-     url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-tdJdbjczUcLtGbVitHMtAdJYmsjI6eeWLY3xIHzDEbg=";
-+    sha256 = "sha256-8q+Px83GOoeSDaOM1tEssRPDw6P0N0lbG2VB4M/zJXk=";
-   };
- 
-   outputs = [ "out" "dev" ]; # TODO: fix referrers
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
