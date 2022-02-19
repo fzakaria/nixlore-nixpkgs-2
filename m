@@ -1,19 +1,20 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] multimc: init
-Date: Sat, 19 Feb 2022 22:46:03 +0000
-Message-ID: <160960.c1046118212@nixpkgs.nixlore.dev>
-In-Reply-To: <160960@nixpkgs.nixlore.dev>
-References: <160960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mednafen: 1.26.1 -> 1.29.0
+Date: Sat, 19 Feb 2022 22:47:40 +0000
+Message-ID: <160966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#issuecomment-1046118212
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160966
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having it self-update doesn't feel nice to me, you're missing most of the point of nix and you can't test against our deps. Since there is a fork which doesn't insist on this, what is the benefit of having a multimc package?
+Bot-based backport to `release-21.11`, triggered by a label in #160909.
 
-This could be provided as an unofficial flake/overlay somewhere instead. I don't think it's really getting any of the usual benefits of being in nixpkgs as nothing can be tested and you can't verify it will really work with the provided deps.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-If this does go in, I think it should get a new attrpath `multimc-bin` in keeping with other upstream binary packages and keep the notice about the alternative polymc so that users know they can use a package that is packaged normally.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160966
+base-commit: 5ea05afbde7b3e1371f12dbed85705550b0e9e76
