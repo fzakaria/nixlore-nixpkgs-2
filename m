@@ -1,56 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.influxdb-client: add format
-Date: Sat, 19 Feb 2022 13:38:30 +0000
-Message-ID: <160896.patch.82e1f86e3cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <160896@nixpkgs.nixlore.dev>
-References: <160896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-21.11] expat: 2.4.4 -> 2.4.6
+Date: Sat, 19 Feb 2022 13:39:15 +0000
+Message-ID: <160897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160896/commits/82e1f86e3cb7178429974e1d6b583047dc94b4e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160897
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/influxdb-client/default.nix         | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-21.11`, triggered by a label in #160826.
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index eb38013d75f4..85456fcc15f8 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -15,13 +15,15 @@
- buildPythonPackage rec {
-   pname = "influxdb-client";
-   version = "1.26.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
-     rev = "v${version}";
--    sha256 = "sha256-9MI6AgFTEw9dnBWdry3FnPERXnXZJhbYX4tXj9sGMkg=";
-+    hash = "sha256-9MI6AgFTEw9dnBWdry3FnPERXnXZJhbYX4tXj9sGMkg=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -38,12 +40,14 @@ buildPythonPackage rec {
-   # requires influxdb server
-   doCheck = false;
- 
--  pythonImportsCheck = [ "influxdb_client" ];
-+  pythonImportsCheck = [
-+    "influxdb_client"
-+  ];
- 
-   meta = with lib; {
-     description = "InfluxDB 2.0 Python client library";
-     homepage = "https://github.com/influxdata/influxdb-client-python";
-     license = licenses.mit;
--    maintainers = [ maintainers.mic92 ];
-+    maintainers = with maintainers; [ mic92 ];
-   };
- }
+Also backports #161090.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160897
+base-commit: 2fed8cd950a77923347dd51c4d06f60ae2215cba
