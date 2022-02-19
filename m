@@ -1,43 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kauth: make polkit dependency optional
-Date: Sat, 19 Feb 2022 21:28:10 +0000
-Message-ID: <160954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kauth: make polkit dependency optional
+Date: Sat, 19 Feb 2022 21:28:11 +0000
+Message-ID: <160954.patch.6749cba69973@nixpkgs.nixlore.dev>
+In-Reply-To: <160954@nixpkgs.nixlore.dev>
+References: <160954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160954/commits/6749cba6997353d3f6f30a455b1e3f29dbe4074c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds an option `enablePolkit` to the `kauth` package, to allow disabling polkit integration.
-
-The default behavior is unchanged.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch adds an option enablePolkit to the kauth package, to allow
+disabling polkit integration.  The attr enablePolkit is understood by
+one other package (tools/networking/connman); using the same name
+allows to set it globally in ~/.config/nixpkgs/config.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160954
-base-commit: 43f4abad6402fa29cfe64bca606659792a4a3b58
+ pkgs/development/libraries/kde-frameworks/kauth/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/kde-frameworks/kauth/default.nix b/pkgs/development/libraries/kde-frameworks/kauth/default.nix
+index 630b51bf46ba..0333421abd86 100644
+--- a/pkgs/development/libraries/kde-frameworks/kauth/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kauth/default.nix
+@@ -1,12 +1,13 @@
+ {
+   mkDerivation, propagate,
+   extra-cmake-modules, kcoreaddons, polkit-qt, qttools
++, enablePolkit ? true
+ }:
+ 
+ mkDerivation {
+   name = "kauth";
+   nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ polkit-qt qttools ];
++  buildInputs = (if enablePolkit then [ polkit-qt ] else []) ++ [ qttools ];
+   propagatedBuildInputs = [ kcoreaddons ];
+   patches = [
+     ./cmake-install-paths.patch
