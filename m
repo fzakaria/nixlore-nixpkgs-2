@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile_3_0: 3.0.7 -> 3.0.8
-Date: Sat, 19 Feb 2022 21:25:37 +0000
-Message-ID: <160051.c1046106107@nixpkgs.nixlore.dev>
-In-Reply-To: <160051@nixpkgs.nixlore.dev>
-References: <160051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zram: discard pages when freed
+Date: Sat, 19 Feb 2022 21:42:27 +0000
+Message-ID: <159863.c1046108846@nixpkgs.nixlore.dev>
+In-Reply-To: <159863@nixpkgs.nixlore.dev>
+References: <159863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160051#issuecomment-1046106107
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159863#issuecomment-1046108846
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160051` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- guile_3_0
+This appears to be the default.
