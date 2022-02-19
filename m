@@ -1,15 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusb1: 1.0.24 -> 1.0.25
-Date: Sat, 19 Feb 2022 09:14:33 +0000
-Message-ID: <160839.c1045974375@nixpkgs.nixlore.dev>
-In-Reply-To: <160839@nixpkgs.nixlore.dev>
-References: <160839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-rollouts: init at 1.1.1
+Date: Sat, 19 Feb 2022 09:15:02 +0000
+Message-ID: <160862.rc810468551@nixpkgs.nixlore.dev>
+In-Reply-To: <160862.patch.44d0c13387c1@nixpkgs.nixlore.dev>
+References: <160862@nixpkgs.nixlore.dev> <160862.patch.44d0c13387c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160839#issuecomment-1045974375
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160862#discussion_r810468551
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR has to be targeted against the `staging` branch, since there are many rebuilds.
+> diff --git a/pkgs/applications/networking/cluster/argo-rollouts/default.nix b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "1rmw80lvs9qj2d195rvhzz8xrbx71dirv1c0grc113d18q609qwj";
+> +
+> +  # Disable tests since some test fail because of missing test data
+> +  doCheck = false;
+> +
+> +  runVend = true;
+
+https://github.com/NixOS/nixpkgs/blob/62aa9182375579b3e72b13e6cd98fcb5d36c6315/pkgs/development/go-modules/generic/default.nix#L58
+
+Check if it actually needs `proxyVendor` though, usually shouldn't be necessary.
