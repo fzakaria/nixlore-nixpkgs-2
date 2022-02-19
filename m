@@ -1,39 +1,54 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-jsonnet: add jsonnet-deps and jsonnet-lint
-Date: Sat, 19 Feb 2022 08:26:51 +0000
-Message-ID: <160859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-jsonnet: add jsonnet-deps and jsonnet-lint
+Date: Sat, 19 Feb 2022 08:26:52 +0000
+Message-ID: <160859.patch.26c53e85d794@nixpkgs.nixlore.dev>
+In-Reply-To: <160859@nixpkgs.nixlore.dev>
+References: <160859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160859/commits/26c53e85d7949188e0bd1a5eab3e8aa43b63383a
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160859
-base-commit: e2762830b8f230e6f534b0a2caacb532c0f814a9
+ .../compilers/go-jsonnet/default.nix            | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/go-jsonnet/default.nix b/pkgs/development/compilers/go-jsonnet/default.nix
+index 2b7c6a2f0715..25bedd397b2f 100644
+--- a/pkgs/development/compilers/go-jsonnet/default.nix
++++ b/pkgs/development/compilers/go-jsonnet/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, testVersion }:
+ 
+-buildGoModule rec {
++let self = buildGoModule rec {
+   pname = "go-jsonnet";
+   version = "0.18.0";
+ 
+@@ -15,12 +15,19 @@ buildGoModule rec {
+ 
+   doCheck = false;
+ 
+-  subPackages = [ "cmd/jsonnet" "cmd/jsonnetfmt" ];
++  subPackages = [ "cmd/jsonnet*" ];
++
++  passthru.tests.version = testVersion {
++    package = self;
++    version = "v${version}";
++  };
+ 
+   meta = with lib; {
+     description = "An implementation of Jsonnet in pure Go";
+     homepage = "https://github.com/google/go-jsonnet";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nshalman ];
++    maintainers = with maintainers; [ nshalman aaronjheng ];
++    mainProgram = "jsonnet";
+   };
+-}
++};
++in self
