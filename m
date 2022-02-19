@@ -1,25 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.4.4 -> 2.4.5
-Date: Sat, 19 Feb 2022 21:21:05 +0000
-Message-ID: <160826.c1046105335@nixpkgs.nixlore.dev>
-In-Reply-To: <160826@nixpkgs.nixlore.dev>
-References: <160826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.advantage-air: 0.3.0 -> 0.3.1
+Date: Sat, 19 Feb 2022 21:21:10 +0000
+Message-ID: <160949.c1046105355@nixpkgs.nixlore.dev>
+In-Reply-To: <160949@nixpkgs.nixlore.dev>
+References: <160949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160826#issuecomment-1046105335
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160949#issuecomment-1046105355
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next time it would be better to debug this first instead of leaving staging in a totally broken state.
+Result of `nixpkgs-review pr 160949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-----
+  3 packages built:
 
-also @hartwork you might want to add yourself to meta.maintainers.
-
-PS: Why do we not have an extra tag for upstream developers which also maintain the package?
-
----
-
-Or on GitHub https://github.com/toddr/XML-Parser/blob/master/t/decl.t#L86 . Repo seams to be pretty dead.
+- home-assistant-component-tests.advantage_air
+- python310Packages.advantage-air
+- python39Packages.advantage-air
