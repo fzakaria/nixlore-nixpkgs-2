@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 1.5.1 -> 1.5.2
-Date: Sat, 19 Feb 2022 18:45:59 +0000
-Message-ID: <160865.c1046081283@nixpkgs.nixlore.dev>
-In-Reply-To: <160865@nixpkgs.nixlore.dev>
-References: <160865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] grafana-image-renderer: 3.3.0 -> 3.4.0
+Date: Sat, 19 Feb 2022 18:52:17 +0000
+Message-ID: <160873.merged.1645296737@nixpkgs.nixlore.dev>
+In-Reply-To: <160873@nixpkgs.nixlore.dev>
+References: <160873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160865#issuecomment-1046081283
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160873
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160865` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cosign
+Merged into release-21.11 as f857468759b62f16ec0d503c2dcad79561626475.
