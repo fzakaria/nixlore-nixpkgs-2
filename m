@@ -1,41 +1,78 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpcmd: Init package
-Date: Sat, 19 Feb 2022 06:47:33 +0000
-Message-ID: <160847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpcmd: Init package
+Date: Sat, 19 Feb 2022 06:47:34 +0000
+Message-ID: <160847.patch.08394f5666ff@nixpkgs.nixlore.dev>
+In-Reply-To: <160847@nixpkgs.nixlore.dev>
+References: <160847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160847/commits/08394f5666ff47aa0b4972fb5c4cb079a60b13bb
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Init package. WIP.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160847
-base-commit: abf750fd2d33ad0bd55f411d82a3f57f2f8cc3ca
+ pkgs/tools/misc/dpcmd/default.nix | 38 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/misc/dpcmd/default.nix
+
+diff --git a/pkgs/tools/misc/dpcmd/default.nix b/pkgs/tools/misc/dpcmd/default.nix
+new file mode 100644
+index 000000000000..1e8da404df91
+--- /dev/null
++++ b/pkgs/tools/misc/dpcmd/default.nix
+@@ -0,0 +1,38 @@
++{ fetchFromGitHub
++, lib
++, libusb1
++, pkg-config
++, stdenv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dpcmd";
++  version = "1.2";
++
++  src = fetchFromGitHub {
++    rev = "f5646a6fa966f2c2d0e3d7b2d234454fb9d4229a";
++    owner = "DediProgSW";
++    repo = "SF100Linux";
++    sha256 = "0ljqqlzxsp74aci3h0ll59pifjkqskl4vp2898k79b6knb13xhil";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ libusb1 ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 ./dpcmd $out/bin/dpcmd
++    install -Dm644 ChipInfoDb.dedicfg $out/share/DediProg/ChipInfoDb.dedicfg
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/DediProgSW/SF100Linux";
++    description = "Linux software for SF100/SF600";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ felixsinger ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78b867c2c21f..288a89d75cb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5403,6 +5403,8 @@ with pkgs;
+ 
+   flamerobin = callPackage ../applications/misc/flamerobin { };
+ 
++  dpcmd = callPackage ../tools/misc/dpcmd { };
++
+   flashrom = callPackage ../tools/misc/flashrom { };
+ 
+   flent = python3Packages.callPackage ../applications/networking/flent { };
