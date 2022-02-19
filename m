@@ -1,17 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "mpoquet" <mpoquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Sat, 19 Feb 2022 06:36:39 +0000
-Message-ID: <157907.c1045885184@nixpkgs.nixlore.dev>
-In-Reply-To: <157907@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simgrid: 3.28 -> 3.30 + python + clean
+Date: Sat, 19 Feb 2022 09:19:40 +0000
+Message-ID: <157617.c1045975126@nixpkgs.nixlore.dev>
+In-Reply-To: <157617@nixpkgs.nixlore.dev>
+References: <157617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1045885184
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157617#issuecomment-1045975126
+X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ckiee How do you revert the PR?
-
-Well, I have a [branch](https://github.com/NixOS/nixpkgs/compare/master...ckiee:private) for little things like this so I ran `git revert 1da4e07ea68c1782f11889f507d3e923d6b9ad85` there. Getting Nix to use that nixpkgs depends on how you're building your system.
+@c0bw3b I rebased the PR on top of master (77d8adb8b98).
