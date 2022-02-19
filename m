@@ -1,47 +1,112 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
-Date: Sat, 19 Feb 2022 23:15:50 +0000
-Message-ID: <160972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sway: respect systemdSupport and dbusSupport
+Date: Sat, 19 Feb 2022 23:15:51 +0000
+Message-ID: <160972.patch.e0fcacf6f2c6@nixpkgs.nixlore.dev>
+In-Reply-To: <160972@nixpkgs.nixlore.dev>
+References: <160972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972/commits/e0fcacf6f2c61e9e7c98d4534384aec92e94dcf3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch causes sway to honor the `systemdSupport` and `dbusSupport` attrs.
+Sway can be compiled with or without systemd(-logind) and dbus.  This
+commit exposes that support via the global systemdSupport and
+dbusSupport arguments, which are understood by many other nixpkgs
+expressions and can be set globally in ~/.config/nixpkgs/config.nix.
 
-The default behavior (if these attrs are undefined) is unchanged.
+This commit also adds a third argument, trayEnabled, which allows to
+disable sway's tray.  The tray requires dbusSupport and
+systemdSupport.
 
-I have verified a full rebuild (from the bootstrap tarball) of this PR plus https://github.com/NixOS/nixpkgs/pull/160967 plus https://github.com/NixOS/nixpkgs/pull/161017 plus systemdSupport=false on top of https://github.com/NixOS/nixpkgs/commit/65c8149cb14200c172782ede4219f53ee1d751dd.
+Reviewers of this commit asked for potential use cases.  There are
+many of them; a very non-exhaustive list includes:
 
-~~NOTE: I was unable to test this patch against `master` because it has upgraded to sway-1.7, which requires meson-60.0.  As the nixpkgs meson provider explains it, "Meson is a delicate package.".  I wasn't able to backport meson-60 to nixpkgs-21.11 to allow for testing.~~
+* Use of nixpkgs on operating systems which systemd does not support,
+  such as MacOS/Darwin, FreeBSD, OpenBSD, or Alpine Linux.
 
-###### Motivation for this change
+* Use of nixpkgs on *-musl platforms, which systemd does not
+  officially support (out-of-tree patches to support musl exist for a
+  few systemd versions).
 
-###### Things done
+* Use of sway in situations where dbus is inappropriate, such as
+  sway's "kiosk mode".
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+* High-security environments, where the additional attack surface
+  exposed by dbus outweighs any features it may offer.
 
+This is a very non-exhaustive list.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160972
-base-commit: a173e92ee458878651356b9bcfb1e2b5145f76af
+ .../window-managers/sway/default.nix          | 20 +++++++++++++++----
+ .../window-managers/sway/wrapper.nix          |  3 ++-
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index 194525dcffb5..c69c9b6e3a52 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -8,8 +8,18 @@
+ , isNixOS ? false
+ 
+ , enableXWayland ? true
++, systemdSupport ? stdenv.isLinux
++, dbusSupport ? true
++, trayEnabled ? dbusSupport
+ }:
+ 
++# The "sd-bus-provider" meson option does not include a "none" option,
++# but it is silently ignored iff "-Dtray=disabled".  We use "basu"
++# (which is not in nixpkgs) instead of "none" to alert us if this
++# changes: https://github.com/swaywm/sway/issues/6843#issuecomment-1047288761
++assert trayEnabled -> systemdSupport && dbusSupport;
++let sd-bus-provider = if systemdSupport then "libsystemd" else "basu"; in
++
+ stdenv.mkDerivation rec {
+   pname = "sway-unwrapped";
+   version = "1.7";
+@@ -47,16 +57,18 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    wayland libxkbcommon pcre json_c dbus libevdev
++    wayland libxkbcommon pcre json_c libevdev
+     pango cairo libinput libcap pam gdk-pixbuf librsvg
+     wayland-protocols libdrm
+     (wlroots.override { inherit enableXWayland; })
++  ] ++ lib.optionals dbusSupport [
++    dbus
+   ];
+ 
+-  mesonFlags = [
+-    "-Dsd-bus-provider=libsystemd"
+-  ]
++  mesonFlags =
++    [ "-Dsd-bus-provider=${sd-bus-provider}" ]
+     ++ lib.optional (!enableXWayland) "-Dxwayland=disabled"
++    ++ lib.optional (!trayEnabled)    "-Dtray=disabled"
+   ;
+ 
+   passthru.tests.basic = nixosTests.sway;
+diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+index 827fce897026..c1f531683d70 100644
+--- a/pkgs/applications/window-managers/sway/wrapper.nix
++++ b/pkgs/applications/window-managers/sway/wrapper.nix
+@@ -8,6 +8,7 @@
+ , isNixOS ? false
+ 
+ , enableXWayland ? true
++, dbusSupport ? true
+ }:
+ 
+ assert extraSessionCommands != "" -> withBaseWrapper;
+@@ -27,7 +28,7 @@ let
+        export DBUS_SESSION_BUS_ADDRESS
+        exec ${sway}/bin/sway "$@"
+      else
+-       exec ${dbus}/bin/dbus-run-session ${sway}/bin/sway "$@"
++       exec ${if !dbusSupport then "" else "${dbus}/bin/dbus-run-session"} ${sway}/bin/sway "$@"
+      fi
+    '';
+ in symlinkJoin {
