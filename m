@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package/module request: tandoor recipes
-Date: Wed, 16 Feb 2022 11:44:09 +0000
-Message-ID: <145244.c1041403459@nixpkgs.nixlore.dev>
-In-Reply-To: <145244@nixpkgs.nixlore.dev>
-References: <145244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpnc: don't produce non-free binaries by default
+Date: Sat, 19 Feb 2022 22:32:40 +0000
+Message-ID: <145072.c1046116649@nixpkgs.nixlore.dev>
+In-Reply-To: <145072@nixpkgs.nixlore.dev>
+References: <145072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145244#issuecomment-1041403459
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145072#issuecomment-1046116649
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulrikstrid I know I can use the upstream container, I'd rather have it running as an actual systemd service though, and I'm probably not the only one.
-
-EDIT: thank you for pointing it out though, I do not mean to sound dismissive.
+We have to bite the bullet some time…
