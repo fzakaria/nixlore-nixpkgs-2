@@ -1,49 +1,67 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component-packages
-Date: Sat, 19 Feb 2022 02:29:21 +0000
-Message-ID: <160823.patch.93129f388d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <160823@nixpkgs.nixlore.dev>
-References: <160823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.debtcollector: 2.3.0 -> 2.4.0
+Date: Sat, 19 Feb 2022 02:44:19 +0000
+Message-ID: <160807.c1045603759@nixpkgs.nixlore.dev>
+In-Reply-To: <160807@nixpkgs.nixlore.dev>
+References: <160807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160823/commits/93129f388d0b549307eb27b70fae474ae862786d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160807#issuecomment-1045603759
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 789500f99f39..70cbcbf8ea9e 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -83,7 +83,7 @@
-     "bbb_gpio" = ps: with ps; [ ]; # missing inputs: Adafruit_BBIO
-     "bbox" = ps: with ps; [ ]; # missing inputs: pybbox
-     "beewi_smartclim" = ps: with ps; [ ]; # missing inputs: beewi_smartclim
--    "bh1750" = ps: with ps; [ smbus-cffi ]; # missing inputs: i2csense
-+    "bh1750" = ps: with ps; [ i2csense smbus-cffi ];
-     "binary_sensor" = ps: with ps; [ ];
-     "bitcoin" = ps: with ps; [ blockchain ];
-     "bizkaibus" = ps: with ps; [ bizkaibus ];
-@@ -98,7 +98,7 @@
-     "bluesound" = ps: with ps; [ xmltodict ];
-     "bluetooth_le_tracker" = ps: with ps; [ pygatt ];
-     "bluetooth_tracker" = ps: with ps; [ bt-proximity pybluez ];
--    "bme280" = ps: with ps; [ smbus-cffi ]; # missing inputs: bme280spi i2csense
-+    "bme280" = ps: with ps; [ bme280spi i2csense smbus-cffi ];
-     "bme680" = ps: with ps; [ bme680 smbus-cffi ];
-     "bmp280" = ps: with ps; [ ]; # missing inputs: RPi.GPIO adafruit-circuitpython-bmp280
-     "bmw_connected_drive" = ps: with ps; [ bimmer-connected ];
-@@ -382,7 +382,7 @@
-     "hp_ilo" = ps: with ps; [ python-hpilo ];
-     "html5" = ps: with ps; [ aiohttp-cors pywebpush ];
-     "http" = ps: with ps; [ aiohttp-cors ];
--    "htu21d" = ps: with ps; [ smbus-cffi ]; # missing inputs: i2csense
-+    "htu21d" = ps: with ps; [ i2csense smbus-cffi ];
-     "huawei_lte" = ps: with ps; [ huawei-lte-api stringcase url-normalize ];
-     "hue" = ps: with ps; [ aiohue ];
-     "huisbaasje" = ps: with ps; [ huisbaasje-client ];
+Result of `nixpkgs-review pr 160807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages failed to build and already failed to build on hydra master:
+
+- python310Packages.keystoneauth1: log was empty
+- python310Packages.openstacksdk: log was empty
+- python310Packages.osc-lib: log was empty
+- python310Packages.oslo-concurrency: log was empty
+- python310Packages.oslo-config: log was empty
+- python310Packages.oslo-context: log was empty
+- python310Packages.oslo-db: log was empty
+- python310Packages.oslo-log: log was empty
+- python310Packages.oslo-serialization: log was empty
+- python310Packages.oslo-utils: log was empty
+- python310Packages.python-cinderclient: log was empty
+- python310Packages.python-glanceclient: log was empty
+- python310Packages.python-heatclient: log was empty
+- python310Packages.python-ironicclient: log was empty
+- python310Packages.python-keystoneclient: log was empty
+- python310Packages.python-manilaclient: log was empty
+- python310Packages.python-novaclient: log was empty
+- python310Packages.python-openstackclient: log was empty
+- python310Packages.python-swiftclient: log was empty
+- python310Packages.subunit2sql: log was empty
+- python310Packages.tempest: log was empty
+
+23 packages built:
+
+- openstackclient (python39Packages.python-openstackclient)
+- python310Packages.debtcollector
+- python39Packages.debtcollector
+- python39Packages.keystoneauth1
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-concurrency
+- python39Packages.oslo-config
+- python39Packages.oslo-context
+- python39Packages.oslo-db
+- python39Packages.oslo-log
+- python39Packages.oslo-serialization
+- python39Packages.oslo-utils
+- python39Packages.python-cinderclient
+- python39Packages.python-glanceclient
+- python39Packages.python-heatclient
+- python39Packages.python-ironicclient
+- python39Packages.python-keystoneclient
+- python39Packages.python-manilaclient
+- python39Packages.python-novaclient
+- swiftclient (python39Packages.python-swiftclient)
+- python39Packages.subunit2sql
+- python39Packages.tempest
