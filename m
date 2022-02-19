@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gpgme: add patch for Python 3.10 support
-Date: Sat, 19 Feb 2022 05:14:03 +0000
-Message-ID: <155384.rc810448668@nixpkgs.nixlore.dev>
+Date: Sat, 19 Feb 2022 05:25:01 +0000
+Message-ID: <155384.rc810449557@nixpkgs.nixlore.dev>
 In-Reply-To: <155384.rc810447124@nixpkgs.nixlore.dev>
 References: <155384@nixpkgs.nixlore.dev> <155384.rc810447124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155384#discussion_r810448668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155384#discussion_r810449557
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "support-python-310.patch";
 > +      url = "https://files.gnupg.net/file/data/kgt6y6sr2bro2xn25el5/PHID-FILE-hv7padcssgczan7xa6la/D545.diff";
 
-last try, if that isn't working we are downloading the patch.
+Well, the point is it will work, until they push a new revision of the patch. Then it will break.
