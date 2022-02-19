@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dash: 2.1.0 -> 2.2.0
-Date: Sat, 19 Feb 2022 07:40:51 +0000
-Message-ID: <160853.patch.61cfa946fc0d@nixpkgs.nixlore.dev>
-In-Reply-To: <160853@nixpkgs.nixlore.dev>
-References: <160853@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5-rime: nonexistent config file
+Date: Sat, 19 Feb 2022 07:46:49 +0000
+Message-ID: <160682.c1045956598@nixpkgs.nixlore.dev>
+In-Reply-To: <160682@nixpkgs.nixlore.dev>
+References: <160682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160853/commits/61cfa946fc0d6b81d9fec06948f4a86cba75fe38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160682#issuecomment-1045956598
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For this issue that rime cannot work without custom config, fcitx5 and fcitx5-rime:
+- [X] fcitx5 5.0.9 with fcitx5-rime 5.0.7 and librime 1.7.3. NixOS 21.11
+- [ ] fcitx5 5.0.9 with fcitx5-rime 5.0.7 and librime 1.7.3. master branch. It shows error, but the error file doesn't exist.
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 5fcdd02aa8fb..004d42a81df3 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "2.1.0";
-+  version = "2.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qEHB90xzettkX/9ojCQ8AZYnTJaL+8n87SmlBOBSDWQ=";
-+    sha256 = "sha256-Ul3j1BJd3lKzGCEhPFYxZG0CcAqAZqmOEDi8vGPFItw=";
-   };
- 
-   propagatedBuildInputs = [
+<del>
+I don't know what happened..
+
+Luckly, the issue only exists when using fcitx5-rime without any config. Few people use in such way, so it is not a big deal.
+
+</del>
+
+Edit:
+
+I found the reason. For [archlinux librime package](https://github.com/archlinux/svntogit-community/tree/packages/librime/trunk), `librime-data` from rime/rime-prelude is included which is not in the original librime. In other words, it includes a third party data in the librime package.
+
+In NixOS 21.11, brise is the one of dependencies for librime. But it is deprecated so I remove it in a pr. And now, in the master branch, no builtin schema installed for librime.
+
+librime contains several minimal data for tools (rime_deployer and etc). But these files are not installed by cmake in the librime source. These tools such as `rime_deployer` seems not to read these special files.
+**The original building process of librime doesn't release with any schemas.**
+
+IMO, this is a feature. There is no builtin schema for librime and you should install them by yourself. I firmly oppose adding some third party schema into librime as default.
