@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.auth0-python: 3.19.0 -> 3.20.0
-Date: Sat, 19 Feb 2022 17:04:09 +0000
-Message-ID: <160888.merged.1645290249@nixpkgs.nixlore.dev>
-In-Reply-To: <160888@nixpkgs.nixlore.dev>
-References: <160888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.9.0 -> 2.9.1
+Date: Sat, 19 Feb 2022 17:04:20 +0000
+Message-ID: <160730.merged.1645290260@nixpkgs.nixlore.dev>
+In-Reply-To: <160730@nixpkgs.nixlore.dev>
+References: <160730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160888
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160730
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f521a22fc95bdca321fbeaab7006be93169c30c.
+Merged into master as 2fab1ff4296d786ba90bfef56004728d008b4a70.
