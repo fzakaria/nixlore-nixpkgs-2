@@ -1,77 +1,55 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] duckscript: init at 0.8.10
-Date: Sat, 19 Feb 2022 20:43:50 +0000
-Message-ID: <160942.patch.b39b297b207a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] flutter: 2.10.0 -> 2.10.1
+Date: Sat, 19 Feb 2022 20:43:51 +0000
+Message-ID: <160942.patch.2c686d250e03@nixpkgs.nixlore.dev>
 In-Reply-To: <160942@nixpkgs.nixlore.dev>
 References: <160942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160942/commits/b39b297b207abd478f55e3a980f164f24f24e8eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160942/commits/2c686d250e03c0d951dd9190df803fb25b639123
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/duckscript/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/tools/rust/duckscript/default.nix
+ pkgs/development/compilers/flutter/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/duckscript/default.nix b/pkgs/development/tools/rust/duckscript/default.nix
-new file mode 100644
-index 000000000000..aabb8b94c810
---- /dev/null
-+++ b/pkgs/development/tools/rust/duckscript/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, runCommand
-+, fetchCrate
-+, rustPlatform
-+, Security
-+, openssl
-+, pkg-config
-+, SystemConfiguration
-+, libiconv
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "duckscript_cli";
-+  version = "0.8.10";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-cMvcCX8ViCcUFMuxAPo3/wxXvg5swAcBrLx1x7lSwvM=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration libiconv ];
-+
-+  cargoSha256 = "sha256-8ywMLXFmdq119K/hl1hpsVhzG+nrdO4eux3lAqUjB+A=";
-+
-+  meta = with lib; {
-+    description = "Simple, extendable and embeddable scripting language.";
-+    homepage = "https://github.com/sagiegurari/duckscript";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ mkg20001 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b69adcd4c524..e30157ec9781 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13606,6 +13606,10 @@ with pkgs;
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index 6f6130c36785..9eba67734485 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -4,20 +4,20 @@ let
+   getPatches = dir:
+     let files = builtins.attrNames (builtins.readDir dir);
+     in map (f: dir + ("/" + f)) files;
+-  version = "2.10.0";
++  version = "2.10.1";
+   channel = "stable";
+   filename = "flutter_linux_${version}-${channel}.tar.xz";
  
-   duktape = callPackage ../development/interpreters/duktape { };
- 
-+  duckscript = callPackage ../development/tools/rust/duckscript {
-+    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-+  };
-+
-   evcxr = callPackage ../development/interpreters/evcxr {
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   # Decouples flutter derivation from dart derivation,
+   # use specific dart version to not need to bump dart derivation when bumping flutter.
+-  dartVersion = "2.16.0";
++  dartVersion = "2.16.1";
+   dartSourceBase = "https://storage.googleapis.com/dart-archive/channels";
+   dartForFlutter = dart.override {
+     version = dartVersion;
+     sources = {
+       "${dartVersion}-x86_64-linux" = fetchurl {
+         url = "${dartSourceBase}/stable/release/${dartVersion}/sdk/dartsdk-linux-x64-release.zip";
+-        sha256 = "sha256-n+hr3iMt5S0iEeR/X9zBQ86TbjCajaG0RyE+Ij1/aNM=";
++        sha256 = "sha256-PMY6DCFQC8XrlnFzOEPcwgBAs5/cAvNd78969Z+I1Fk=";
+       };
+     };
+   };
+@@ -29,7 +29,7 @@ in {
+     pname = "flutter";
+     src = fetchurl {
+       url = "https://storage.googleapis.com/flutter_infra_release/releases/${channel}/linux/${filename}";
+-      sha256 = "sha256-4ZEpZPGVnisnK9QT1o4G2G6CiflYElh+e3+X8odnx1U=";
++      sha256 = "sha256-rSfwcglDV2rvJl10j7FByAWmghd2FYxrlkgYnvRO54Y=";
+     };
+     patches = getPatches ./patches;
    };
