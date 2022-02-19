@@ -1,31 +1,19 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Add missing meta
-Date: Sat, 19 Feb 2022 23:47:00 +0000
-Message-ID: <160978.patch.adf075290487@nixpkgs.nixlore.dev>
-In-Reply-To: <160978@nixpkgs.nixlore.dev>
-References: <160978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] multimc: init
+Date: Sat, 19 Feb 2022 23:47:18 +0000
+Message-ID: <160960.rc810549865@nixpkgs.nixlore.dev>
+In-Reply-To: <160960.patch.19ca270d695e@nixpkgs.nixlore.dev>
+References: <160960@nixpkgs.nixlore.dev> <160960.patch.19ca270d695e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160978/commits/adf0752904879b91808dd2a76413cdcec1715565
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#discussion_r810549865
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/games/multimc/run.sh b/pkgs/games/multimc/run.sh
+> @@ -0,0 +1,39 @@
+> +#!/bin/bash
 
-diff --git a/pkgs/applications/editors/vscode/extensions/overrides.nix b/pkgs/applications/editors/vscode/extensions/overrides.nix
-index 05f7c6182096..cd56d2111df3 100644
---- a/pkgs/applications/editors/vscode/extensions/overrides.nix
-+++ b/pkgs/applications/editors/vscode/extensions/overrides.nix
-@@ -82,7 +82,7 @@ self: super: {
-       license = licenses.mit;
-     };
-   };
--  bodil.file-browser.license = licenses.lgpl3Plus;
-+  bodil.file-browser.meta.license = licenses.lgpl3Plus;
-   chenglou92.rescript-vscode = callPackage ./rescript { };
-   christian-kohler.path-intellisense.meta.license = licenses.mit;
-   cmschuetz12.wal.meta.license = licenses.mit;
+This kind of impurity is disgusting, worse than a fixed-output derivation. I don't think we should be allowing something like this in nixpkgs. If you want to control the version of the software you are distributing to users, please provide an upstream flake for others to use instead.
