@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pywizlight: 0.5.9 -> 0.5.10
-Date: Sat, 19 Feb 2022 10:59:31 +0000
-Message-ID: <160875.patch.97bf98520fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <160875@nixpkgs.nixlore.dev>
-References: <160875@nixpkgs.nixlore.dev>
+Subject: Re: fcitx5-rime: nonexistent config file
+Date: Sat, 19 Feb 2022 11:01:44 +0000
+Message-ID: <160682.c1045991675@nixpkgs.nixlore.dev>
+In-Reply-To: <160682@nixpkgs.nixlore.dev>
+References: <160682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160875/commits/97bf98520fcfde83f60aa205489df11f5a1c0297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160682#issuecomment-1045991675
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywizlight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It is better to add a released note for this. However, the number of users is few, so it may not be a good idea. 
+IMO, this issue is enough. 
 
-diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
-index e82aa3a2e8ef..9bfb0ec1fb0c 100644
---- a/pkgs/development/python-modules/pywizlight/default.nix
-+++ b/pkgs/development/python-modules/pywizlight/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pywizlight";
--  version = "0.5.9";
-+  version = "0.5.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sbidy";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MBnO6k1nHKvLImLqGFiikIC03ThylwXb7Xehy5HjS0s=";
-+    sha256 = "sha256-G895roPIa7XZUJ/kHBmBmggdWtdPvbdFk3gHaR/R2jU=";
-   };
- 
-   propagatedBuildInputs = [
+> 
+> On Feb 19, 2022, at 18:20, Elliot ***@***.***> wrote:
+> 
+> ﻿
+> Shortly, there is no builtin schema from librime in the master branch. You have to config them manually. So this is not a bug.
+> 
+> 1. The reason why other distrubtion has default schemas such as archlinux is that the maintainers add extra dependencies or files into these packages.
+> 
+> 2. The reason why NixOS 21.11 has default schemas is that `brise` isn't removed in this branch. But it is deprecated and there is no default schemas in the future releases of nixos.
+> 
+> 3. The librime isn't released with default schemas now.
+> 
+> 4. You should use plum or manually install schemas and config them.
+> Very thanks, I successfully used fcitx5-rime after manually downloading the files needed by librime via plume. Maybe this information can be put in the fcitx5-rime/default.nix's comments?
+> 
+> —
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+> Triage notifications on the go with GitHub Mobile for iOS or Android. 
+> You are receiving this because you were mentioned.
