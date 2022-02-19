@@ -1,25 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Sat, 19 Feb 2022 21:43:48 +0000
-Message-ID: <159546.r887969087@nixpkgs.nixlore.dev>
+Date: Sat, 19 Feb 2022 21:45:17 +0000
+Message-ID: <159546.c1046109273@nixpkgs.nixlore.dev>
 In-Reply-To: <159546@nixpkgs.nixlore.dev>
 References: <159546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#pullrequestreview-887969087
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#issuecomment-1046109273
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-From the tracking issue:
-
-> ☝🏻 seems to work only if `services.pipewire.systemWide = false;` otherwise it spits:
-> 
-> ```
-> feb 19 08:50:47 nixps systemd[1]: wireplumber.service: Service has no ExecStart=, ExecStop=, or SuccessAction=. Refusing.
-> ```
-
-This seems like something that should be kept in working state.
+Wireplumber isn't really designed to run system-wide, from what upstream told me. I'd rather add an assertion on this, unless someone wants to test it a lot.
