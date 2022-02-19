@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-certgen: 0.0.2 -> 1.0.1
-Date: Sat, 19 Feb 2022 20:34:29 +0000
-Message-ID: <160941.patch.ca9301834ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <160941@nixpkgs.nixlore.dev>
-References: <160941@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Flutter fixup
+Date: Sat, 19 Feb 2022 20:43:46 +0000
+Message-ID: <160942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160941/commits/ca9301834ae72869474ff26199521334685197a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160942
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/minio-certgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/minio-certgen/default.nix b/pkgs/tools/security/minio-certgen/default.nix
-index ec7b0e976ee2..b09a37a238fd 100644
---- a/pkgs/tools/security/minio-certgen/default.nix
-+++ b/pkgs/tools/security/minio-certgen/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "minio-certgen";
--  version = "0.0.2";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "certgen";
-     rev = "v${version}";
--    sha256 = "sha256-HtzcoEUMt3LpQNyT0wGcmc4Q70QqHx7QpjrDh4YSO/Q=";
-+    sha256 = "sha256-YLFrW0w1H6u/lTP4fWPcRFTG9gIm228J2KcE4VSeG2Q=";
-   };
- 
--  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+  vendorSha256 = null;
- 
-   meta = with lib; {
-     description = "A simple Minio tool to generate self-signed certificates, and provides SAN certificates with DNS and IP entries";
+Packaging some more things for flutter to check and smooth out the raw edges of mkFlutterApp
+
+If yov've got any comments regarding #147107 this is the place to comment
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160942
+base-commit: cbf53467e549c820c29e5a884eb2c0dbfee93637
