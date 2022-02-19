@@ -1,27 +1,33 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
-Date: Sat, 19 Feb 2022 01:46:54 +0000
-Message-ID: <160782.rc810429973@nixpkgs.nixlore.dev>
-In-Reply-To: <160782.rc810416685@nixpkgs.nixlore.dev>
-References: <160782@nixpkgs.nixlore.dev> <160782.rc810416685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.portalocker: 2.3.2 -> 2.4.0
+Date: Sat, 19 Feb 2022 01:50:06 +0000
+Message-ID: <160574.c1045534923@nixpkgs.nixlore.dev>
+In-Reply-To: <160574@nixpkgs.nixlore.dev>
+References: <160574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r810429973
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160574#issuecomment-1045534923
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +  # vcpkg for libopus since it does not work.
-> +  cargoPatches = [
-> +    ./cargo.patch
-> +  ];
-> +
-> +  # Manually simulate a vcpkg installation so that it can link the libaries
-> +  # properly.
-> +  VCPKG_ROOT = "/build/source/vcpkg";
+Result of `nixpkgs-review pr 160574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The build does need `VCPKG_ROOT`. Setting it to `./vcpkg` does not seem to work, so I settled with `export VCPKG_ROOT=$TMP`.
+  15 packages built:
+
+- autosuspend
+- azure-cli
+- barman
+- chia
+- paperless-ng
+- python310Packages.applicationinsights
+- python310Packages.azure-identity
+- python310Packages.concurrent-log-handler
+- python310Packages.msal-extensions
+- python310Packages.portalocker
+- python39Packages.applicationinsights
+- python39Packages.azure-identity
+- python39Packages.concurrent-log-handler
+- python39Packages.msal-extensions
+- python39Packages.portalocker
