@@ -1,37 +1,27 @@
-From: "Malo Bourgon" <malo@intelligence.org>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 2.38.2 -> 2.38.3
-Date: Sat, 19 Feb 2022 00:42:45 +0000
-Message-ID: <160810.patch.7b902dcaabb6@nixpkgs.nixlore.dev>
-In-Reply-To: <160810@nixpkgs.nixlore.dev>
-References: <160810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
+Date: Sat, 19 Feb 2022 00:43:36 +0000
+Message-ID: <160782.rc810417307@nixpkgs.nixlore.dev>
+In-Reply-To: <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev> <160782.patch.681fdf81b6e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160810/commits/7b902dcaabb650d1aca60c7b6047dfbe62fbeec8
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r810417307
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +      --run "cd $out/share"
+> +
+> +    mkdir -p $out/share/src
+> +    cp -a $src/src/ui $out/share/src
+> +
+> +    install -Dm0644 $src/logo.svg $out/share/icons/hicolor/scalable/apps/rustdesk.svg
+> +
+> +    cp -r ${desktopItem}/share/applications $out/share/
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index 5afdf959cc52..297eca245429 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "2.38.2";
-+  version = "2.38.3";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/LedgerHQ/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-k6Rbxpe5BpRmlE+WL7iiFUtRCs5KlrLH2c3iSucUhqo=";
-+    hash = "sha256-svNsVdenolrfMGKJvB/8HQMq08Ov5Oe5QooI1jFAcbI=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+You should be using `copyDesktopItems` to do this, so the path is a bit more flexible
