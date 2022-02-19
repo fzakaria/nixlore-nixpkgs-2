@@ -1,17 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix on Ubuntu: Rust uses wrong GLIBC.
-Date: Sat, 19 Feb 2022 14:23:53 +0000
-Message-ID: <156739.c1046028453@nixpkgs.nixlore.dev>
-In-Reply-To: <156739@nixpkgs.nixlore.dev>
-References: <156739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: fix build and audio
+Date: Sat, 19 Feb 2022 14:41:16 +0000
+Message-ID: <156797.r887934888@nixpkgs.nixlore.dev>
+In-Reply-To: <156797@nixpkgs.nixlore.dev>
+References: <156797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156739#issuecomment-1046028453
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156797#pullrequestreview-887934888
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what is /home/yk/rust-artifacts/debug/deps/libproc_macro_error_attr-c47f23f2c689374f.so ? It's not the cache of cargo as that would be a hidden directory, nor the `target` directory of a cargo project.
+Result of `nixpkgs-review pr 156797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also can you try cargo clean?
+  1 package built:
+
+- tetrio-desktop
+
+Builds and runs.
+
+But when I go under About > Patch notes it says version is 6.1.6 (not 8.0.0)
