@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moolticute: correct udev extraction regex
-Date: Sat, 19 Feb 2022 16:11:48 +0000
-Message-ID: <154355.merged.1645287108@nixpkgs.nixlore.dev>
-In-Reply-To: <154355@nixpkgs.nixlore.dev>
-References: <154355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.osqp: 0.6.2.post0 -> 0.6.2.post5
+Date: Sat, 19 Feb 2022 16:26:49 +0000
+Message-ID: <154235.c1046054600@nixpkgs.nixlore.dev>
+In-Reply-To: <154235@nixpkgs.nixlore.dev>
+References: <154235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154235#issuecomment-1046054600
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f72667ba17306c37a5a8498701a2eaf5ebafc5d.
+Superseded by #154969
