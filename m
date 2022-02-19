@@ -1,43 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiny: make dbus, openssl, and notifications each optional
-Date: Sat, 19 Feb 2022 21:39:03 +0000
-Message-ID: <160956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiny: make dbus, openssl, and notifications each optional
+Date: Sat, 19 Feb 2022 21:39:04 +0000
+Message-ID: <160956.patch.64cb3a021bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <160956@nixpkgs.nixlore.dev>
+References: <160956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160956/commits/64cb3a021bc454c638458349c286aa3a8cbd0456
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch makes dbus, openssl, and desktop notifications optional by adding `dbusSupport`, `rustlsPreferredToOpenssl`, and `desktopNotificationsSupport` arguments.  Tiny will automatically use `rustls` instead of openssl if it cannot find openssl.
+This commit exposes support for compilation without dbus, controlled
+by the global dbusSupport argument.  This argument is understood by
+many other nixpkgs expressions and can be set globally in
+~/.config/nixpkgs/config.nix.
 
-Default behavior is unchanged.
+This commit also adds two package-specific arguments:
 
-###### Motivation for this change
+* notificationsSupport allows to disable the desktop-notifications
+  feature when invoking cargo.
 
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* useOpenSSL can be set to false in order to compile tiny with rustls
+  instead of openssl.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160956
-base-commit: fdef38e8e359e8c57afc549d88b26b0513cac57f
+ pkgs/applications/networking/irc/tiny/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/tiny/default.nix b/pkgs/applications/networking/irc/tiny/default.nix
+index e102b1077a38..4d7f5b0ca36c 100644
+--- a/pkgs/applications/networking/irc/tiny/default.nix
++++ b/pkgs/applications/networking/irc/tiny/default.nix
+@@ -3,9 +3,11 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+-, dbus
+-, openssl
+ , Foundation
++, dbusSupport ? stdenv.isLinux, dbus
++# rustls will be used for TLS if useOpenSSL=false
++, useOpenSSL ? stdenv.isLinux, openssl
++, notificationSupport ? stdenv.isLinux
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -22,9 +24,11 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "05q3f1wp48mwkz8n0102rwb6jzrgpx3dlbxzf3zcw8r1mblgzim1";
+ 
+   nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
+-  buildInputs = lib.optionals stdenv.isLinux [ dbus openssl ] ++ lib.optional stdenv.isDarwin Foundation;
++  buildInputs = lib.optionals dbusSupport [ dbus ]
++                ++ lib.optionals useOpenSSL [ openssl ]
++                ++ lib.optional stdenv.isDarwin Foundation;
+ 
+-  buildFeatures = lib.optional stdenv.isLinux "desktop-notifications";
++  buildFeatures = lib.optional notificationSupport "desktop-notifications";
+ 
+   meta = with lib; {
+     description = "A console IRC client";
