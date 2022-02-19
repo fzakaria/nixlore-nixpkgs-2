@@ -1,91 +1,41 @@
-From: "gerardbosch" <gerardbosch@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix profile install nixpkgs#perl => perl: warning: Setting locale failed.
-Date: Sat, 19 Feb 2022 16:22:32 +0000
-Message-ID: <160915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mastodon: allow webDomain option
+Date: Sat, 19 Feb 2022 16:27:21 +0000
+Message-ID: <160916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160915
-X-GitHub-Login: gerardbosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160916
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-I install Perl with Nix with the following command:
-```console
-nix profile install nixpkgs#perl
-```
-Then, when I run `perl` there's always a warning (see below).
+This allows for easy configuration of a seperate web domain and username domain.
 
-If I run the perl binary that comes with my distro (Ubuntu) or I install perl with Linux Homebrew, it works with no issues.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-Run perl, e.g.:
-```console
-❯ perl -e exit
-perl: warning: Setting locale failed.
-perl: warning: Please check that your locale settings:
-	LANGUAGE = (unset),
-	LC_ALL = (unset),
-	LC_TELEPHONE = "es_ES.UTF-8",
-	LC_MEASUREMENT = "es_ES.UTF-8",
-	LC_NAME = "es_ES.UTF-8",
-	LC_PAPER = "es_ES.UTF-8",
-	LC_ADDRESS = "es_ES.UTF-8",
-	LC_IDENTIFICATION = "es_ES.UTF-8",
-	LC_NUMERIC = "es_ES.UTF-8",
-	LC_TIME = "es_ES.UTF-8",
-	LC_MONETARY = "es_ES.UTF-8",
-	LANG = "en_US.UTF-8"
-    are supported and installed on your system.
-perl: warning: Falling back to the standard locale ("C").
-```
-### Expected behavior
-Perl runs with no errors or warnings.
-
-### Notify maintainers
-
-### Additional context
-
-Installed Perl version:
-```console
-❯ nix profile list | grep 'perl'             
-28 flake:nixpkgs#legacyPackages.x86_64-linux.perl github:NixOS/nixpkgs/b66b39216b1fef2d8c33cc7a5c72d8da80b79970#legacyPackages.x86_64-linux.perl /nix/store/4i0gfyhwf63ycz5j489mgkh2nlinnvfi-perl-5.34.0
-```
-Output of `locale`:
-```console
-❯ locale
-LANG=en_US.UTF-8
-LANGUAGE=
-LC_CTYPE="en_US.UTF-8"
-LC_NUMERIC=es_ES.UTF-8
-LC_TIME=es_ES.UTF-8
-LC_COLLATE="en_US.UTF-8"
-LC_MONETARY=es_ES.UTF-8
-LC_MESSAGES="en_US.UTF-8"
-LC_PAPER=es_ES.UTF-8
-LC_NAME=es_ES.UTF-8
-LC_ADDRESS=es_ES.UTF-8
-LC_TELEPHONE=es_ES.UTF-8
-LC_MEASUREMENT=es_ES.UTF-8
-LC_IDENTIFICATION=es_ES.UTF-8
-LC_ALL=
-```
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.0-28-generic, Ubuntu, 21.10 (Impish Indri)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(gerard): `"nixgl, nixpkgs-22.05pre337745.e7caea7700d"`
- - nixpkgs: `/home/gerard/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/160915
+GitHub: https://github.com/NixOS/nixpkgs/pull/160916
+base-commit: d4f94b3960f26b21ee366f426931ff1123512c0c
