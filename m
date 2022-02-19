@@ -1,66 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asterisk-mbox: init at 0.5.0
-Date: Sat, 19 Feb 2022 02:07:13 +0000
-Message-ID: <160821.patch.adef91777ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: support asterisk_{cdr,mbox} components
+Date: Sat, 19 Feb 2022 02:07:14 +0000
+Message-ID: <160821.patch.9d79a5cbb663@nixpkgs.nixlore.dev>
 In-Reply-To: <160821@nixpkgs.nixlore.dev>
 References: <160821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160821/commits/adef91777ed42ebd19dc438bad315273d7cd914d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160821/commits/9d79a5cbb663122b8f90c5efb730f710aa8eac16
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asterisk-mbox/default.nix  | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/asterisk-mbox/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asterisk-mbox/default.nix b/pkgs/development/python-modules/asterisk-mbox/default.nix
-new file mode 100644
-index 000000000000..0da70911a17c
---- /dev/null
-+++ b/pkgs/development/python-modules/asterisk-mbox/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "asterisk-mbox";
-+  version = "0.5.0";
-+
-+  src = fetchPypi {
-+    pname = "asterisk_mbox";
-+    inherit version;
-+    sha256 = "0624f9ab85ce9c4d43655f8653e8539fa10c81b60fd7b94b1a15dce306c20888";
-+  };
-+
-+  # no tests implemented
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "asterisk_mbox" ];
-+
-+  meta = with lib; {
-+    description = "The client side of a client/server to interact with Asterisk voicemail mailboxes";
-+    homepage = "https://github.com/PhracturedBlue/asterisk_mbox";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 441dd9b15bef..7d8c0c20c42b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -664,6 +664,8 @@ in {
- 
-   assertpy = callPackage ../development/python-modules/assertpy { };
- 
-+  asterisk-mbox = callPackage ../development/python-modules/asterisk-mbox { };
-+
-   asteval = callPackage ../development/python-modules/asteval { };
- 
-   astor = callPackage ../development/python-modules/astor { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 789500f99f39..c7aeb4253106 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -57,8 +57,8 @@
+     "aruba" = ps: with ps; [ pexpect ];
+     "arwn" = ps: with ps; [ aiohttp-cors paho-mqtt ];
+     "aseko_pool_live" = ps: with ps; [ aioaseko ];
+-    "asterisk_cdr" = ps: with ps; [ ]; # missing inputs: asterisk_mbox
+-    "asterisk_mbox" = ps: with ps; [ ]; # missing inputs: asterisk_mbox
++    "asterisk_cdr" = ps: with ps; [ asterisk-mbox ];
++    "asterisk_mbox" = ps: with ps; [ asterisk-mbox ];
+     "asuswrt" = ps: with ps; [ aioasuswrt ];
+     "atag" = ps: with ps; [ pyatag ];
+     "aten_pe" = ps: with ps; [ atenpdu ];
