@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "CodeLongAndProsper90" <CodeLongAndProsper90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-prompt: 1.19.0 -> 1.20.0
-Date: Sat, 19 Feb 2022 20:09:07 +0000
-Message-ID: <160216.merged.1645301347@nixpkgs.nixlore.dev>
-In-Reply-To: <160216@nixpkgs.nixlore.dev>
-References: <160216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hut: init at 0bcc6681
+Date: Sat, 19 Feb 2022 20:10:02 +0000
+Message-ID: <160504.closed.1645301402@nixpkgs.nixlore.dev>
+In-Reply-To: <160504@nixpkgs.nixlore.dev>
+References: <160504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160216
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160504
+X-GitHub-Login: CodeLongAndProsper90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80b1146479a14afd21ad652e052676c5099d242a.
+Closed without merging.
