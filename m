@@ -1,41 +1,35 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sshd races binding to tailscale addresses.
-Date: Sat, 19 Feb 2022 17:33:54 +0000
-Message-ID: <160925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: 0.3.0 -> 0.3.1
+Date: Sat, 19 Feb 2022 17:35:49 +0000
+Message-ID: <160808.c1046068530@nixpkgs.nixlore.dev>
+In-Reply-To: <160808@nixpkgs.nixlore.dev>
+References: <160808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160925
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160808#issuecomment-1046068530
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Result of `nixpkgs-review pr 160808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-between -        "rev": "0f316e4d72daed659233817ffe52bf08e081b5de", (21.11) works!
-                        "rev": "2128d0aa28edef51fd8fef38b132ffc0155595df", problem!
+  4 packages failed to build:
 
-A race condition has/may been introduced when binding sshd to tailscale ip addresses exclusively.
+- python310Packages.treeo
+- python39Packages.elegy
+- python39Packages.treeo
+- python39Packages.treex
 
-I presume that  this is to do with ordering of the services, or it could be a race that i had before but not noticed.
+  10 packages built:
 
-Before i close this , anyone else seeing this problem?
-
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ... upgrade to "2128d0aa28edef51fd8fef38b132ffc0155595df
-2. ...nixos-rebuild switch
-
-```
-systemd[1]: sshd.service: Main process exited, code=exited, status=255/EXCEPTION
-Feb 19 17:02:05 z620 sshd[1406]: fatal: Cannot bind any address.
-Feb 19 17:02:05 z620 sshd[1406]: error: Bind to port 22 on 100.122.121.111 failed: Cannot assign requested address.
-Feb 19 17:02:05 z620 sshd[1402]: fatal: Cannot bind any address.
-```
-
-i'll bisect it when i get a chance.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/160925
+- python310Packages.chex
+- python310Packages.jax
+- python310Packages.jmp
+- python39Packages.chex
+- python39Packages.dm-haiku
+- python39Packages.flax
+- python39Packages.jax
+- python39Packages.jmp
+- python39Packages.objax
+- python39Packages.optax
