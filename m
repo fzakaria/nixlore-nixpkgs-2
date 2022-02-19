@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] comixcursors: init at 0.9.2
-Date: Sat, 19 Feb 2022 23:36:18 +0000
-Message-ID: <160069.c1046124679@nixpkgs.nixlore.dev>
-In-Reply-To: <160069@nixpkgs.nixlore.dev>
-References: <160069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-24450
+Date: Sat, 19 Feb 2022 23:38:18 +0000
+Message-ID: <160521.c1046124853@nixpkgs.nixlore.dev>
+In-Reply-To: <160521@nixpkgs.nixlore.dev>
+References: <160521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160069#issuecomment-1046124679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160521#issuecomment-1046124853
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've also been rebasing my branch onto the latest master, which I gathered is your convention.
+Really, that's fine and to some extent expected :+1: 
 
-Some checks and tools like nixpkgs-review merge the PR into master but it doesn't hurt.
-
----
-
-
-PR now looks fine to me. I would merge it after you squashed and force pushed it.
+But I wouldn't look at https://repology.org/project/nats-server/versions if I were you :smile_cat:
