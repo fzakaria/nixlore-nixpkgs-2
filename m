@@ -1,15 +1,22 @@
-From: "amitavaghosh1" <amitavaghosh1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.watchdog 2.0.0 is broken on darwin
-Date: Wed, 16 Feb 2022 19:53:20 +0000
-Message-ID: <113777.c1042105056@nixpkgs.nixlore.dev>
-In-Reply-To: <113777@nixpkgs.nixlore.dev>
-References: <113777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fiblary3: init at 0.1.12
+Date: Sat, 19 Feb 2022 19:02:58 +0000
+Message-ID: <114049.rc810526310@nixpkgs.nixlore.dev>
+In-Reply-To: <114049.patch.d7c433094b0b@nixpkgs.nixlore.dev>
+References: <114049@nixpkgs.nixlore.dev> <114049.patch.d7c433094b0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113777#issuecomment-1042105056
-X-GitHub-Login: amitavaghosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114049#discussion_r810526310
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package ‘python3.9-watchdog-2.1.6’ in /nix/store/16znkxs25xghynrdrrcf3asczxh3hdm3-nixpkgs-22.05pre346850.9789ed45b75/nixpkgs/pkgs/development/python-modules/watchdog/default.nix:52 is marked as broken, refusing to evaluate.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2833,6 +2833,10 @@ in {
+>  
+>    ffmpeg-progress-yield = callPackage ../development/python-modules/ffmpeg-progress-yield { };
+>  
+> +  fiblary3 = self.fiblary3-fork;
+
+This should be in `python-aliases.nix`.
