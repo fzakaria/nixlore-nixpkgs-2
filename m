@@ -1,21 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiogithubapi: 22.2.0 -> 22.2.2
-Date: Sat, 19 Feb 2022 23:08:09 +0000
-Message-ID: <160965.c1046121388@nixpkgs.nixlore.dev>
-In-Reply-To: <160965@nixpkgs.nixlore.dev>
-References: <160965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.4.4 -> 2.4.5
+Date: Sat, 19 Feb 2022 23:15:49 +0000
+Message-ID: <160826.c1046122560@nixpkgs.nixlore.dev>
+In-Reply-To: <160826@nixpkgs.nixlore.dev>
+References: <160826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160965#issuecomment-1046121388
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160826#issuecomment-1046122560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Maybe it's best if I take my hands back off this package and someone else takes over.
 
-  3 packages built:
+Not your fault that `perlPackages.XMLParser` is broken.
 
-- home-assistant-component-tests.github
-- python310Packages.aiogithubapi
-- python39Packages.aiogithubapi
+---
+
+Anyone has any idea how to fix it? Is it just the test or code used by other things? Otherwise we need to revert this update until someone can fix it because right now every PR is red and normally can't be merged and staging would never advance.
