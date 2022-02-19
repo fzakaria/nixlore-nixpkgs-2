@@ -1,27 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuntox: init at 0.0.10
-Date: Sat, 19 Feb 2022 18:05:14 +0000
-Message-ID: <160548.rc810520790@nixpkgs.nixlore.dev>
-In-Reply-To: <160548.rc810495054@nixpkgs.nixlore.dev>
-References: <160548@nixpkgs.nixlore.dev> <160548.rc810495054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.10.2 -> 0.10.3
+Date: Sat, 19 Feb 2022 19:11:27 +0000
+Message-ID: <160549.merged.1645297887@nixpkgs.nixlore.dev>
+In-Reply-To: <160549@nixpkgs.nixlore.dev>
+References: <160549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160548#discussion_r810520790
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160549
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tuntox/default.nix b/pkgs/tools/networking/tuntox/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    repo = pname;
-> +    rev = "${version}";
-> +    sha256 = "sha256-c/0OxUH8iw8nRuVg4Fszf6Z/JiEV+m0B2ofzy81uFu8=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ cscope gcc git libopus libtoxcore libsodium libevent libvpx python3 ];
-
-Of course, I wasn't thinking. Yes, `clang` works too. Adjusted with 5a0d4f26b98b52b95b3090a4fe1b4d001c3627e2.
+Merged into master as ad300e8e8b6d228e63eaa5d8689f3b1db271bd7c.
