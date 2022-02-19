@@ -1,38 +1,21 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinnamon.xviewer: 3.2.2 -> 3.2.4
-Date: Sat, 19 Feb 2022 23:03:19 +0000
-Message-ID: <160969.patch.c9effadcfccc@nixpkgs.nixlore.dev>
-In-Reply-To: <160969@nixpkgs.nixlore.dev>
-References: <160969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.15.0 -> 3.15.1
+Date: Sat, 19 Feb 2022 23:04:13 +0000
+Message-ID: <160964.c1046120629@nixpkgs.nixlore.dev>
+In-Reply-To: <160964@nixpkgs.nixlore.dev>
+References: <160964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160969/commits/c9effadcfccc7e0b6fe28da124c2c82f89abf216
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160964#issuecomment-1046120629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/xviewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 160964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/cinnamon/xviewer/default.nix b/pkgs/desktops/cinnamon/xviewer/default.nix
-index e8fb0f1f5c99..5f5720c253b0 100644
---- a/pkgs/desktops/cinnamon/xviewer/default.nix
-+++ b/pkgs/desktops/cinnamon/xviewer/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.2.2";
-+  version = "3.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-FFRms4yh7TQ/O3ee7igeIslimSWLhue3BE1xCrJ3NQ4=";
-+    sha256 = "sha256-OyHSBXtJ/TExl06NLUAaIZq4u0+fI3YGQ37HRZeNP+0=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- ntfy
+- python310Packages.slack-sdk
+- python39Packages.slack-sdk
