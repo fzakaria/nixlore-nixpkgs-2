@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goawk: 1.15.0 -> 1.16.0
-Date: Sat, 19 Feb 2022 13:13:07 +0000
-Message-ID: <160849.merged.1645276387@nixpkgs.nixlore.dev>
-In-Reply-To: <160849@nixpkgs.nixlore.dev>
-References: <160849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] swaytools: init at 0.1.0
+Date: Sat, 19 Feb 2022 13:15:05 +0000
+Message-ID: <160892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160849
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160892
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8960da2d24c6638e3743f0a8504ceb40fb8ffec.
+Bot-based backport to `release-21.11`, triggered by a label in #160084.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160892
+base-commit: fa1114a8043065166c1f03ba9b34f37970220fdc
