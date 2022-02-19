@@ -1,15 +1,32 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chispa: init at 0.8.3
-Date: Sat, 19 Feb 2022 00:11:02 +0000
-Message-ID: <160387.c1045401736@nixpkgs.nixlore.dev>
-In-Reply-To: <160387@nixpkgs.nixlore.dev>
-References: <160387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil-buku: init at 0.3.2
+Date: Sat, 19 Feb 2022 00:13:35 +0000
+Message-ID: <160192.rc810411067@nixpkgs.nixlore.dev>
+In-Reply-To: <160192.rc807445093@nixpkgs.nixlore.dev>
+References: <160192@nixpkgs.nixlore.dev> <160192.rc807445093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160387#issuecomment-1045401736
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160192#discussion_r810411067
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IvarWithoutBones I think I got it working!
+> diff --git a/pkgs/applications/misc/oil/default.nix b/pkgs/applications/misc/oil/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  postUnpack = ''
+> +    sed -i 's/$LIBDIR/$LOCALLIB/g' oil-${version}/src/oil
+> +  '';
+> +
+> +  buildInputs = [ jq peco ];
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  dontPatchShebangs = true;
+
+Interesting, I haven't seen that before. In that case you should do something like this:
+```bash
+substituteInPlace src/oil --replace \
+  "/usr/bin/env bash" "${runtimeShell}"
+```
+That way we supply all the dependencies the program needs, instead of relying on `/usr/bin/env bash` being available
