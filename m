@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 97.0 -> 97.0.1; firefox-bin: 97.0 -> 97.0.1
-Date: Sat, 19 Feb 2022 01:01:34 +0000
-Message-ID: <160457.c1045470485@nixpkgs.nixlore.dev>
-In-Reply-To: <160457@nixpkgs.nixlore.dev>
-References: <160457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-24450
+Date: Sat, 19 Feb 2022 01:04:29 +0000
+Message-ID: <160521.c1045474489@nixpkgs.nixlore.dev>
+In-Reply-To: <160521@nixpkgs.nixlore.dev>
+References: <160521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160457#issuecomment-1045470485
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160521#issuecomment-1045474489
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #160814 for `release-21.11`.
+I understand your position, however with the current fast moving progress for JetStream, which is settling very quickly now, you would be doing your community a disservice by patching the 2.6 vs upgrading to the 2.7.
