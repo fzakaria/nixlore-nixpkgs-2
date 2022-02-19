@@ -1,30 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.4.4 -> 2.4.5
-Date: Sat, 19 Feb 2022 18:07:17 +0000
-Message-ID: <160826.c1046074523@nixpkgs.nixlore.dev>
-In-Reply-To: <160826@nixpkgs.nixlore.dev>
-References: <160826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] libspf2: Switch to a more supported upstream
+Date: Sat, 19 Feb 2022 18:08:19 +0000
+Message-ID: <160927.c1046074711@nixpkgs.nixlore.dev>
+In-Reply-To: <160927@nixpkgs.nixlore.dev>
+References: <160927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160826#issuecomment-1046074523
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160927#issuecomment-1046074711
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says `perlPackages.XMLParser` is broken by 62b1a57752816207137e3f7f8c1167c80eb08965 `expat: 2.4.4 -> 2.4.5 (security)`:
+It seems weird to ship a package still named `libspf2` with `meta.homepage` pointing to https://www.libspf2.org/ ... when it's actually a different code (I don't know the extent of changes in the fork) with a different versioning. 😕 
+Maybe the fork should be a distinct package with a different name?
 
-```
-$ nix build -f. perlPackages.XMLParser -L
-...
-perl5.34.0-XML-Parser> #   Failed test at t/decl.t line 86.
-perl5.34.0-XML-Parser> #          got: '((bar|foo|xyz+),bar)'
-perl5.34.0-XML-Parser> #     expected: '((bar|foo|xyz+),zebra*)'
-perl5.34.0-XML-Parser> #   Failed test at t/decl.t line 95.
-perl5.34.0-XML-Parser> #          got: 'bar'
-perl5.34.0-XML-Parser> #     expected: 'zebra'
-perl5.34.0-XML-Parser> #   Failed test at t/decl.t line 96.
-perl5.34.0-XML-Parser> #          got: undef
-perl5.34.0-XML-Parser> #     expected: '*'
-perl5.34.0-XML-Parser> # Looks like you failed 3 tests of 40.
-```
+BTW there is some activity on the original repo with a [v1.2.11](https://github.com/shevek/libspf2/commit/8131fe140704eaae695e76b5cd09e39bd1dd220b) supposedly fixing the CVEs.
+It's not a proper tag though...
