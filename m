@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gpgme: add patch for Python 3.10 support
-Date: Sat, 19 Feb 2022 03:07:49 +0000
-Message-ID: <155384.rc810438358@nixpkgs.nixlore.dev>
-In-Reply-To: <155384.rc810437745@nixpkgs.nixlore.dev>
-References: <155384@nixpkgs.nixlore.dev> <155384.rc810437745@nixpkgs.nixlore.dev>
+Date: Sat, 19 Feb 2022 04:54:41 +0000
+Message-ID: <155384.rc810447124@nixpkgs.nixlore.dev>
+In-Reply-To: <155384.patch.1340607f3dd6@nixpkgs.nixlore.dev>
+References: <155384@nixpkgs.nixlore.dev> <155384.patch.1340607f3dd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155384#discussion_r810438358
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155384#discussion_r810447124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +    # Support for Python 3.10, https://dev.gnupg.org/D545
 > +    (fetchpatch {
 > +      name = "support-python-310.patch";
-> +      url = "https://files.gnupg.net/file/data/vmjjll5eo6dfyqbyij4r/PHID-FILE-7ogk7dr565ogbttuhxdu/D545.diff";
+> +      url = "https://files.gnupg.net/file/data/kgt6y6sr2bro2xn25el5/PHID-FILE-hv7padcssgczan7xa6la/D545.diff";
 
-That looks like the old URL gets removed whenever new revision is pushed. We probably need to include the patch into the source tree.
+```suggestion
+      url = "https://dev.gnupg.org/D546?download=true";
+```
