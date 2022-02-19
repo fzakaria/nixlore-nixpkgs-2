@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] boost177: fix on platforms without atomics
-Date: Thu, 17 Feb 2022 02:55:03 +0000
-Message-ID: <153143.merged.1645066503@nixpkgs.nixlore.dev>
-In-Reply-To: <153143@nixpkgs.nixlore.dev>
-References: <153143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonDocs.pdf_a4.python37: 3.7.2 -> 3.10.1
+Date: Sat, 19 Feb 2022 17:33:02 +0000
+Message-ID: <153100.c1046067950@nixpkgs.nixlore.dev>
+In-Reply-To: <153100@nixpkgs.nixlore.dev>
+References: <153100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153143
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153100#issuecomment-1046067950
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c827d9df00443311ced872c65044de0bc669e119.
+Probably wrong. Those files are generated.
