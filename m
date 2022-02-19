@@ -1,29 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil-buku: init at 0.3.2
-Date: Sat, 19 Feb 2022 00:59:56 +0000
-Message-ID: <160192.rc810420378@nixpkgs.nixlore.dev>
-In-Reply-To: <160192.rc807445093@nixpkgs.nixlore.dev>
-References: <160192@nixpkgs.nixlore.dev> <160192.rc807445093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-24450
+Date: Sat, 19 Feb 2022 01:00:21 +0000
+Message-ID: <160521.c1045468834@nixpkgs.nixlore.dev>
+In-Reply-To: <160521@nixpkgs.nixlore.dev>
+References: <160521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160192#discussion_r810420378
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160521#issuecomment-1045468834
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/oil/default.nix b/pkgs/applications/misc/oil/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  postUnpack = ''
-> +    sed -i 's/$LIBDIR/$LOCALLIB/g' oil-${version}/src/oil
-> +  '';
-> +
-> +  buildInputs = [ jq peco ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  dontPatchShebangs = true;
+That is not how stable branches work. Continually choosing the latest version of everything is called `nixos-unstable`, and users are free to use that if that's what they want. They're even free to mix & match packages from both branches.
 
-It seems to be at  `${gawk}/bin/awk`, I think it stands for gnu awk
-
-note: updated the comment above this to include the proper path to `jq`
+90% of projects "don't support" anything other than the absolute latest versions of everything, but luckily software doesn't magically stop working a two months after its release, because trying to run a system on such a bleeding edge foundation would be impossible.
