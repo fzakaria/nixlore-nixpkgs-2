@@ -1,22 +1,41 @@
-From: "Forkk" <Forkk@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] multimc: init
-Date: Sun, 20 Feb 2022 00:48:28 +0000
-Message-ID: <160960.c1046133751@nixpkgs.nixlore.dev>
-In-Reply-To: <160960@nixpkgs.nixlore.dev>
-References: <160960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] swtpm: 0.6.1 -> 0.6.2
+Date: Sun, 20 Feb 2022 00:49:03 +0000
+Message-ID: <160986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#issuecomment-1046133751
-X-GitHub-Login: Forkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160986
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not only is the pull request here likely made by an alt of peterix
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2022-23645
 
-You are severely misinformed. I am the original developer of MultiMC, a project I started 10 years ago. You can easily verify that by just looking at my GitHub profile. Suggesting I'm an alt of peterix is probably the funniest thing I've heard all day though, so thanks for that.
+See #160746 for master.
+###### Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> MultiMC is maintained by a Microsoft employee who has falsely smeared people who repackaged it as rapists, relicensed the code against contributors wishes, and stripped parts of the public codebase to make it harder to build and package independently. There is little reason to use it over PolyMC and it seems MultiMC is going down the path of ['embrace, extend, extinguish'](https://en.wikipedia.org/wiki/Embrace,_extend,_and_extinguish).
-
-Though you are completely mis-stating what peterix actually said on that flathub PR, I agree that it was indefensible, and I won't excuse it. However, the rest of this is pure nonsense. The codebase was "stripped" of branding to make it easier for forks to use different branding, and we are required by microsoft to keep the MSA ID needed for authentication as hidden as is practical. You can still register your own ID and build the software yourself if you like. Our only ask is that you don't distribute these builds to other people under the name "MultiMC," and that you don't direct users to our support channels, which is totally reasonable IMO.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160986
+base-commit: 5ea05afbde7b3e1371f12dbed85705550b0e9e76
