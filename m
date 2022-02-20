@@ -1,48 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome v2022.1.4 fails to compile esp32 firmware
-Date: Sun, 20 Feb 2022 22:53:22 +0000
-Message-ID: <161114.c1046338744@nixpkgs.nixlore.dev>
-In-Reply-To: <161114@nixpkgs.nixlore.dev>
-References: <161114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] nixos/locate: PRUNE_BIND_MOUNTSFR -> PRUNE_BIND_MOUNTS
+Date: Sun, 20 Feb 2022 23:11:05 +0000
+Message-ID: <161129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161114#issuecomment-1046338744
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161129
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try the following patch against the esphome package?
+###### Motivation for this change
+Backport of #146345
 
-```patch
-diff --git a/esphome/components/esp32/post_build.py.script b/esphome/components/esp32/post_build.py.script
-index 2bb1a6c3..44fa16f1 100644
---- a/esphome/components/esp32/post_build.py.script
-+++ b/esphome/components/esp32/post_build.py.script
-@@ -1,6 +1,9 @@
- # Source https://github.com/letscontrolit/ESPEasy/pull/3845#issuecomment-1005864664
- 
--import esptool
-+if os.environ.get("ESPHOME_USE_SUBPROCESS") is None:
-+    import esptool
-+else:
-+    import subprocess
- from SCons.Script import ARGUMENTS
- 
- # pylint: disable=E0602
-@@ -42,8 +45,11 @@ def esp32_create_combined_bin(source, target, env):
-         print()
-         print(f"Using esptool.py arguments: {' '.join(cmd)}")
-         print()
--    esptool.main(cmd)
- 
-+    if os.environ.get("ESPHOME_USE_SUBPROCESS") is None:
-+        esptool.main(cmd)
-+    else:
-+        subprocess.run(["esptool"].extend(cmd))
- 
- # pylint: disable=E0602
- env.AddPostAction("$BUILD_DIR/${PROGNAME}.bin", esp32_create_combined_bin)  # noqa
-```
+###### Things done
 
-Edit: fixed a typo where I wrote `esphome` instead of `esptool` in the subprocess.run call.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161129
+base-commit: 40ef692a55b188b1f5ae3967f3fc7808838c3f1d
