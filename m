@@ -1,40 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] certipy: unstable-2021-11-08 -> 2.0
-Date: Sun, 20 Feb 2022 14:27:27 +0000
-Message-ID: <161069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dsinternals: init at 1.2.4
+Date: Sun, 20 Feb 2022 14:27:28 +0000
+Message-ID: <161069.patch.5cd89f9173c3@nixpkgs.nixlore.dev>
+In-Reply-To: <161069@nixpkgs.nixlore.dev>
+References: <161069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161069/commits/5cd89f9173c313c85d17c00cb9393b638b664710
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ly4k/Certipy/releases/tag/2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161069
-base-commit: da6d0ab616a45d318e9d92d99d7a5b6ee9dc8bda
+ .../python-modules/dsinternals/default.nix    | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dsinternals/default.nix
+
+diff --git a/pkgs/development/python-modules/dsinternals/default.nix b/pkgs/development/python-modules/dsinternals/default.nix
+new file mode 100644
+index 000000000000..53d5e5acc9ff
+--- /dev/null
++++ b/pkgs/development/python-modules/dsinternals/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pycryptodomex
++, pyopenssl
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "dsinternals";
++  version = "1.2.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "p0dalirius";
++    repo = "pydsinternals";
++    rev = version;
++    hash = "sha256-C1ar9c4F4WI5ICX7PJe8FzVwK8bxZds+kMBpttEp9Ko=";
++  };
++
++  propagatedBuildInputs = [
++    pyopenssl
++    pycryptodomex
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "dsinternals"
++  ];
++
++  pytestFlagsArray = [
++    "tests/*.py"
++  ];
++
++  meta = with lib; {
++    description = "Module to interact with Windows Active Directory";
++    homepage = "https://github.com/p0dalirius/pydsinternals";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 65704adecf1a..3ddfc7b794c7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2462,6 +2462,8 @@ in {
+ 
+   ds4drv = callPackage ../development/python-modules/ds4drv { };
+ 
++  dsinternals = callPackage ../development/python-modules/dsinternals { };
++
+   dsmr-parser = callPackage ../development/python-modules/dsmr-parser { };
+ 
+   dtlssocket = callPackage ../development/python-modules/dtlssocket { };
