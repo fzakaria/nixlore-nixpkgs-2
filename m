@@ -1,25 +1,39 @@
-From: "Forkk" <Forkk@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] multimc: init
-Date: Sun, 20 Feb 2022 00:15:23 +0000
-Message-ID: <160960.rc810551743@nixpkgs.nixlore.dev>
-In-Reply-To: <160960.rc810549865@nixpkgs.nixlore.dev>
-References: <160960@nixpkgs.nixlore.dev> <160960.rc810549865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] various: add maintainer
+Date: Sun, 20 Feb 2022 00:17:21 +0000
+Message-ID: <160983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#discussion_r810551743
-X-GitHub-Login: Forkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160983
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/multimc/run.sh b/pkgs/games/multimc/run.sh
-> @@ -0,0 +1,39 @@
-> +#!/bin/bash
+###### Motivation for this change
 
-> Steam is self-updating in nixpkgs because valve only distributes a few latest versions of the client iirc.
+###### Things done
 
-And it is often the case that the last few versions of MultiMC are the only ones that actually still work. I don't see how that situation is any different just because the previous broken versions are still distributed. Who would want to use software that is no longer functional?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-As for Discord, having to wait for packagers to update it whenever they decide to "break" the previous version is a major pain point for me and lots of other people and I would appreciate if that self updated too.
-
-I expect my NixOS system to continue functioning if I change nothing, and these packages that end up with broken old versions do not allow that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160983
+base-commit: 508adb0115232c18498465da455a9dd91f308143
