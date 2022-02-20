@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.protego: 0.2.0 -> 0.2.1
-Date: Sun, 20 Feb 2022 08:16:41 +0000
-Message-ID: <161026.patch.5a51b208691b@nixpkgs.nixlore.dev>
-In-Reply-To: <161026@nixpkgs.nixlore.dev>
-References: <161026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.git-annex: Add shellPath for the git-annex-shell.
+Date: Sun, 20 Feb 2022 08:17:30 +0000
+Message-ID: <161002.c1046185992@nixpkgs.nixlore.dev>
+In-Reply-To: <161002@nixpkgs.nixlore.dev>
+References: <161002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161026/commits/5a51b208691b854765a1eb97039e5fea5560bddb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161002#issuecomment-1046185992
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/protego/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Uh-oh, it looks like `git-annex` doesn't currently build on `haskell-updates`:
 
-diff --git a/pkgs/development/python-modules/protego/default.nix b/pkgs/development/python-modules/protego/default.nix
-index caf8eaa51d8b..a881292ada2d 100644
---- a/pkgs/development/python-modules/protego/default.nix
-+++ b/pkgs/development/python-modules/protego/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "Protego";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-G5lgVhekLOB7BJ4LnW3D7l77mSTyb9EV6q+8j5o3Rw4=";
-+    sha256 = "sha256-32ZtQwTat3Ti3J/rIIuxrI1x6lzuwS9MmeujD71kL/I=";
-   };
-   propagatedBuildInputs = [ six ];
- 
+```console
+$ nix-build -A git-annex
+error: Package ‘hslua-module-version-1.0.1’ in /home/illabout/git/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:141350 is marked as broken, refusing to evaluate.
+
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_BROKEN=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
+```
+
+This is likely because we are currently in the process of updating to GHC-9.0.2: https://github.com/NixOS/nixpkgs/pull/160733
+
+@Chobbes are you interested in trying to fix this up?
