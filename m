@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-24450
-Date: Sat, 19 Feb 2022 23:38:18 +0000
-Message-ID: <160521.c1046124853@nixpkgs.nixlore.dev>
-In-Reply-To: <160521@nixpkgs.nixlore.dev>
-References: <160521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filezilla: 3.57.0 -> 3.58.0
+Date: Sun, 20 Feb 2022 00:59:00 +0000
+Message-ID: <160161.merged.1645318740@nixpkgs.nixlore.dev>
+In-Reply-To: <160161@nixpkgs.nixlore.dev>
+References: <160161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160521#issuecomment-1046124853
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160161
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really, that's fine and to some extent expected :+1: 
-
-But I wouldn't look at https://repology.org/project/nats-server/versions if I were you :smile_cat:
+Merged into master as c8d8a96fb5de34ed94d4a5f9230929887519a8d4.
