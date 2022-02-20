@@ -1,51 +1,43 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nimPackages.jsonschema: use buildNimPackage
-Date: Sun, 20 Feb 2022 01:09:19 +0000
-Message-ID: <160988.patch.e122e9f6e44f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nimlsp: 0.3.2 -> 0.4.0
+Date: Sun, 20 Feb 2022 01:09:20 +0000
+Message-ID: <160988.patch.c8e9adc396ba@nixpkgs.nixlore.dev>
 In-Reply-To: <160988@nixpkgs.nixlore.dev>
 References: <160988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160988/commits/e122e9f6e44f77457ab5135b9c57de9987cca179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160988/commits/c8e9adc396bac0e78f4549e77cea7f09ab2f30ef
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/jsonschema/default.nix       | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ pkgs/development/tools/misc/nimlsp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/jsonschema/default.nix b/pkgs/development/nim-packages/jsonschema/default.nix
-index 8dc195b8b822..e19af7fbb865 100644
---- a/pkgs/development/nim-packages/jsonschema/default.nix
-+++ b/pkgs/development/nim-packages/jsonschema/default.nix
-@@ -1,8 +1,22 @@
--{ fetchFromGitHub }:
-+{ lib, buildNimPackage, fetchFromGitHub, astpatternmatching }:
+diff --git a/pkgs/development/tools/misc/nimlsp/default.nix b/pkgs/development/tools/misc/nimlsp/default.nix
+index 0e837b8fd614..41eb9567150c 100644
+--- a/pkgs/development/tools/misc/nimlsp/default.nix
++++ b/pkgs/development/tools/misc/nimlsp/default.nix
+@@ -2,17 +2,17 @@
  
--fetchFromGitHub {
--  owner = "PMunch";
--  repo = "jsonschema";
--  rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
--  sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
-+buildNimPackage rec {
-+  pname = "jsonschema";
-+  version = "unstable-2019-09-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "PMunch";
-+    repo = "jsonschema";
-+    rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
-+    sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
-+  };
-+
-+  propagatedBuildInputs = [ astpatternmatching ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/PMunch/jsonschema";
-+    description = "Schema validation of JSON for Nim";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.marsam ];
-+  };
- }
+ nimPackages.buildNimPackage rec {
+   pname = "nimlsp";
+-  version = "0.3.2";
++  version = "0.4.0";
+   nimBinOnly = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PMunch";
+     repo = "nimlsp";
+     rev = "v${version}";
+-    sha256 = "1lm823nvpp3bj9527jd8n1jxh6y8p8ngkfkj91p94m7ffai6jazq";
++    sha256 = "sha256-eih8JmofLFXkidanRocjtA6wv84HkA1bi0M4dxkiDr4=";
+   };
+ 
+-  buildInputs = with nimPackages; [ astpatternmatching jsonschema ];
++  buildInputs = with nimPackages; [ jsonschema ];
+ 
+   nimFlags = [
+     "--threads:on"
