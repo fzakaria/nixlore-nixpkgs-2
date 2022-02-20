@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mypy-boto3-builder: 6.3.2 -> 7.1.2
-Date: Sun, 20 Feb 2022 22:08:14 +0000
-Message-ID: <161063.merged.1645394894@nixpkgs.nixlore.dev>
-In-Reply-To: <161063@nixpkgs.nixlore.dev>
-References: <161063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.873 -> 2.0.875
+Date: Sun, 20 Feb 2022 22:09:21 +0000
+Message-ID: <161108.merged.1645394961@nixpkgs.nixlore.dev>
+In-Reply-To: <161108@nixpkgs.nixlore.dev>
+References: <161108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161108
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7b812b032ba541469f454e9ff8724430802b6f8.
+Merged into master as bb247aaf101b6de04692cfcad7bc54a121ba5a27.
