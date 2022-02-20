@@ -1,12 +1,12 @@
 From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] iterm2: fix build
-Date: Sun, 20 Feb 2022 15:12:29 +0000
-Message-ID: <160417.rc810640497@nixpkgs.nixlore.dev>
-In-Reply-To: <160417.patch.829ef15879a2@nixpkgs.nixlore.dev>
-References: <160417@nixpkgs.nixlore.dev> <160417.patch.829ef15879a2@nixpkgs.nixlore.dev>
+Date: Sun, 20 Feb 2022 15:15:13 +0000
+Message-ID: <160417.rc810640848@nixpkgs.nixlore.dev>
+In-Reply-To: <160417.rc810640497@nixpkgs.nixlore.dev>
+References: <160417@nixpkgs.nixlore.dev> <160417.rc810640497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160417#discussion_r810640497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160417#discussion_r810640848
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + to be disabled via preferences instead of at build time.
 >   */
 
-```suggestion
-let
-  appName = "iTerm.app";
-in
-```
+Used in the `installPhase`. I prefer to use let statements as this allows me to get rid of recursive derivations. E.g if you add the `version` to this let statement and apply the suggestion from @SuperSandro2000 you could get rid of the recursive derivation. But this is more a personal preference.
