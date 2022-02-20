@@ -1,44 +1,41 @@
-From: "Chobbes" <Chobbes@users.noreply.github.com>
+From: "Calvin Beck" <hobbes@ualberta.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.git-annex: Add shellPath for the git-annex-shell.
-Date: Sun, 20 Feb 2022 04:37:09 +0000
-Message-ID: <161002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.git-annex: Add shellPath for the git-annex-shell.
+Date: Sun, 20 Feb 2022 04:37:10 +0000
+Message-ID: <161002.patch.89eac7cd9117@nixpkgs.nixlore.dev>
+In-Reply-To: <161002@nixpkgs.nixlore.dev>
+References: <161002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161002/commits/89eac7cd9117ec2d861db22cd2d805d2eeef6309
 X-GitHub-Login: Chobbes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Git annex comes with a shell (`/bin/git-annex-shell`), which can be used as a restricted login shell.
-
+Git annex provides a login shell for restricted access:
 https://git-annex.branchable.com/git-annex-shell/
 
-Unfortunately, you can't set a user's shell to `pkgs.haskellPackages.git-annex` because it was missing the `shellPath` attribute. Now you can!
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was not exposed with `passthru.shellPath` before, so you could
+not set a user's shell to `haskellPackages.git-annex` declaratively
+before this change.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161002
-base-commit: 3c83158ea4ac2b65a30cc9b14da88fb44f89c4cb
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4cf5867c6571..b95f53758fd0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -92,6 +92,12 @@ self: super: {
+         rm -r $out/doc/?ndroid*
+       '';
+     };
++
++    # Git annex provides a restricted login shell. Setting
++    # passthru.shellPath here allows a user's login shell to be set to
++    # `git-annex-shell` by making `shell = haskellPackages.git-annex`.
++    # https://git-annex.branchable.com/git-annex-shell/
++    passthru.shellPath = "/bin/git-annex-shell";
+   }) super.git-annex;
+ 
+   # Fix test trying to access /home directory
