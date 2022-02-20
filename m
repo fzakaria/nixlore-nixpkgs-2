@@ -1,29 +1,43 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam_p11: mark as broken on darwin
+Subject: [PATCH 0/2] esphome: 2022.2.3 -> 2022.2.4
 Date: Sun, 20 Feb 2022 22:02:38 +0000
-Message-ID: <161119.patch.4f07d6aa9917@nixpkgs.nixlore.dev>
-In-Reply-To: <161119@nixpkgs.nixlore.dev>
-References: <161119@nixpkgs.nixlore.dev>
+Message-ID: <161120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161119/commits/4f07d6aa991728c75710e72cacd810bc9b1e20f6
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161120
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam_p11/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/pam_p11/default.nix b/pkgs/os-specific/linux/pam_p11/default.nix
-index 1ed47ba53c2a..d7ff25c6f687 100644
---- a/pkgs/os-specific/linux/pam_p11/default.nix
-+++ b/pkgs/os-specific/linux/pam_p11/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ sb0 ];
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/pam_p11.x86_64-darwin
-   };
- }
+###### Motivation for this change
+https://github.com/esphome/esphome/releases/tag/2022.2.4
+
+Updated my local esphome zoo to 2022.2.4 and everything seems to be in order.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161120
+base-commit: 4c66b39be5b3804872fa909568218ad302edf0f3
