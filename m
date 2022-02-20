@@ -1,19 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: no cleartext password in the store
-Date: Sun, 20 Feb 2022 20:11:44 +0000
-Message-ID: <156601.r888080452@nixpkgs.nixlore.dev>
-In-Reply-To: <156601@nixpkgs.nixlore.dev>
-References: <156601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/taskserver: Minor update
+Date: Sun, 20 Feb 2022 20:21:42 +0000
+Message-ID: <156907.c1046313590@nixpkgs.nixlore.dev>
+In-Reply-To: <156907@nixpkgs.nixlore.dev>
+References: <156907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156601#pullrequestreview-888080452
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156907#issuecomment-1046313590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, I fell in this trap some month ago as my instance was using the default password, so it's a good idea to change this.
-
-Reviewed-by: erdnaxe <erdnaxe@users.noreply.github.com>
+It would be great to convert python2 to python3.
