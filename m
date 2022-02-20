@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp: fix tests on Darwin
-Date: Sun, 20 Feb 2022 14:37:08 +0000
-Message-ID: <160959.c1046251788@nixpkgs.nixlore.dev>
-In-Reply-To: <160959@nixpkgs.nixlore.dev>
-References: <160959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.15.0 -> 3.15.1
+Date: Sun, 20 Feb 2022 14:37:35 +0000
+Message-ID: <160964.merged.1645367855@nixpkgs.nixlore.dev>
+In-Reply-To: <160964@nixpkgs.nixlore.dev>
+References: <160964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160959#issuecomment-1046251788
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160964
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, no not flaky. For a local build it's fully broken. However for whatever reason these `AF_UNIX` errors don't surface on Hydra. Maybe it's a config difference or multi-user versus single-user installs.
+Merged into master as 0d2b225aca207f2afc89b45c6b0c138de1e52548.
