@@ -1,8 +1,8 @@
 From: "gin66" <gin66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wg-netmanager: 0.5.0 -> 0.5.1
-Date: Sun, 20 Feb 2022 10:35:25 +0000
-Message-ID: <159961.closed.1645353325@nixpkgs.nixlore.dev>
+Date: Sun, 20 Feb 2022 10:35:32 +0000
+Message-ID: <159961.reopened.1645353332@nixpkgs.nixlore.dev>
 In-Reply-To: <159961@nixpkgs.nixlore.dev>
 References: <159961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
