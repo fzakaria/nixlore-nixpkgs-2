@@ -1,59 +1,96 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] librest: build developer docs
-Date: Sun, 20 Feb 2022 19:53:44 +0000
-Message-ID: <161101.patch.0c68f9b952c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libgovirt: clean up
+Date: Sun, 20 Feb 2022 19:53:45 +0000
+Message-ID: <161101.patch.e70d829bdb9f@nixpkgs.nixlore.dev>
 In-Reply-To: <161101@nixpkgs.nixlore.dev>
 References: <161101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161101/commits/0c68f9b952c73d9306fc10e506885d59fc4d68f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161101/commits/e70d829bdb9f51d82e1ef54e444964e6dcf5ed3c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librest/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+- Split outputs to prevent closure contamination with propagated dependencies’ dev outputs.
+- Use mirror URL.
+- Add update script (also change source URL so it can be auto-updated).
+- Correct dependencies:
+  - Even though glib is propagated by other dependencies, let’s add it here as well for completeness.
+  - libsoup should not need to be propagated.
+- Add gobject-introspection (on by default with meson).
+- Use correct non-deprecated license.
+- Reduce scope of lib.
 
-diff --git a/pkgs/development/libraries/librest/default.nix b/pkgs/development/libraries/librest/default.nix
-index 292558e45947..ce2df9cc9a8a 100644
---- a/pkgs/development/libraries/librest/default.nix
-+++ b/pkgs/development/libraries/librest/default.nix
-@@ -6,6 +6,9 @@
+Ideally, we would also switch to Meson but it currently specifies dependencies incorrectly:
+https://gitlab.gnome.org/GNOME/libgovirt/-/merge_requests/15
+---
+ .../virtualization/libgovirt/default.nix      | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
+index bd92f7666abf..9c9da54c3632 100644
+--- a/pkgs/applications/virtualization/libgovirt/default.nix
++++ b/pkgs/applications/virtualization/libgovirt/default.nix
+@@ -2,38 +2,52 @@
+ , stdenv
+ , fetchurl
+ , glib
++, gnome
+ , librest
  , libsoup
- , libxml2
- , gobject-introspection
-+, gtk-doc
-+, docbook-xsl-nons
-+, docbook_xml_dtd_412
- , gnome
+ , pkg-config
++, gobject-introspection
  }:
  
-@@ -13,7 +16,7 @@ stdenv.mkDerivation rec {
-   pname = "rest";
-   version = "0.8.1";
+-with lib;
+-
+ stdenv.mkDerivation rec {
+   pname = "libgovirt";
+   version = "0.3.8";
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "devdoc" ];
- 
++  outputs = [ "out" "dev" ];
++
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-@@ -23,6 +26,9 @@ stdenv.mkDerivation rec {
+-    url = "https://download.gnome.org/sources/libgovirt/0.3/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-HckYYikXa9+p8l/Y+oLAoFi2pgwcyAfHUH7IqTwPHfg=";
++    url = "mirror://gnome/sources/libgovirt/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "HckYYikXa9+p8l/Y+oLAoFi2pgwcyAfHUH7IqTwPHfg=";
+   };
+ 
+-  enableParallelBuilding = true;
+-
    nativeBuildInputs = [
      pkg-config
-     gobject-introspection
-+    gtk-doc
-+    docbook-xsl-nons
-+    docbook_xml_dtd_412
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    libsoup
    ];
  
    propagatedBuildInputs = [
-@@ -32,6 +38,7 @@ stdenv.mkDerivation rec {
++    glib
+     librest
+-    libsoup
    ];
  
-   configureFlags = [
-+    "--enable-gtk-doc"
-     # Remove when https://gitlab.gnome.org/GNOME/librest/merge_requests/2 is merged.
-     "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt"
-   ];
+-  meta = {
++  enableParallelBuilding = true;
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      packageName = pname;
++      versionPolicy = "none";
++    };
++  };
++
++  meta = with lib; {
+     homepage = "https://gitlab.gnome.org/GNOME/libgovirt";
+     description = "GObject wrapper for the oVirt REST API";
+     maintainers = [ maintainers.amarshall ];
+     platforms = platforms.linux;
+-    license = licenses.lgpl21;
++    license = licenses.lgpl21Plus;
+   };
+ }
