@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine64: improve Darwin support
-Date: Sun, 20 Feb 2022 10:36:36 +0000
-Message-ID: <160256.merged.1645353396@nixpkgs.nixlore.dev>
-In-Reply-To: <160256@nixpkgs.nixlore.dev>
-References: <160256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gremlin-server: init at 3.5.2
+Date: Sun, 20 Feb 2022 10:37:13 +0000
+Message-ID: <160452.rc810604407@nixpkgs.nixlore.dev>
+In-Reply-To: <160452.rc810473555@nixpkgs.nixlore.dev>
+References: <160452@nixpkgs.nixlore.dev> <160452.rc810473555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160256
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160452#discussion_r810604407
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb4b1bcc7037c61b2041c72d33fedc77d87a8e3f.
+> diff --git a/pkgs/applications/misc/gremlin-server/default.nix b/pkgs/applications/misc/gremlin-server/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://tinkerpop.apache.org/";
+> +    description = "Server of the Apache TinkerPop graph computing framework";
+> +    license = licenses.asl20;
+> +    maintainers = [ maintainers.lewo ];
+
+Great! Thank you.
