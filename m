@@ -1,17 +1,15 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shabnam-fonts: 4.0.0 -> 5.0.1
-Date: Sun, 20 Feb 2022 19:26:48 +0000
-Message-ID: <159894.c1046304665@nixpkgs.nixlore.dev>
-In-Reply-To: <159894@nixpkgs.nixlore.dev>
-References: <159894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.plasma-wayland-protocols: 1.5.0 -> 1.6.0
+Date: Sun, 20 Feb 2022 19:52:22 +0000
+Message-ID: <159749.closed.1645386742@nixpkgs.nixlore.dev>
+In-Reply-To: <159749@nixpkgs.nixlore.dev>
+References: <159749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159894#issuecomment-1046304665
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159749
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam please don't notify me.
-
-I don't have nixos anymore.
+Closed without merging.
