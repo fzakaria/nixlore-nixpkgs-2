@@ -1,43 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ffmpeg: honor pulseaudioSupport
-Date: Sun, 20 Feb 2022 06:31:46 +0000
-Message-ID: <161017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ffmpeg: honor pulseaudioSupport
+Date: Sun, 20 Feb 2022 06:31:47 +0000
+Message-ID: <161017.patch.a4a960983d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <161017@nixpkgs.nixlore.dev>
+References: <161017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161017/commits/a4a960983d5fa5a0f393423693fcc36eb74c662a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch causes ffmpeg to honor the `pulseaudioSupport` attr.
-
-The default behavior (i.e. if `pulseaudioSupport` is undefined) is unchanged.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit exposes support for compilation without pulseaudio,
+controlled by the global pulseaudioSupport argument.  This argument is
+understood by many other nixpkgs expressions and can be set globally
+in ~/.config/nixpkgs/config.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161017
-base-commit: 77a7a4197740213879b9a1d2e1788c6c8ade4274
+ pkgs/development/libraries/ffmpeg/generic.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index e3b0534d2af9..89a7794da5eb 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -19,7 +19,9 @@
+ , Cocoa, darwinFrameworks ? [ Cocoa ]
+ # Inherit generics
+ , branch, sha256, version, patches ? [], knownVulnerabilities ? []
+-, doCheck ? true, ...
++, doCheck ? true
++, pulseaudioSupport ? stdenv.isLinux
++, ...
+ }:
+ 
+ /* Maintainer notes:
+@@ -149,7 +151,7 @@ stdenv.mkDerivation rec {
+       (ifMinVer "2.2" (enableFeature openglSupport "opengl"))
+       (ifMinVer "4.2" (enableFeature libmfxSupport "libmfx"))
+       (ifMinVer "4.2" (enableFeature libaomSupport "libaom"))
+-      (disDarwinOrArmFix (ifMinVer "0.9" "--enable-libpulse") "0.9" "--disable-libpulse")
++      (disDarwinOrArmFix (ifMinVer "0.9" (if pulseaudioSupport then "--enable-libpulse" else "")) "0.9" "--disable-libpulse")
+       (ifMinVer "2.5" (if sdlSupport && reqMin "3.2" then "--enable-sdl2" else if sdlSupport then "--enable-sdl" else null)) # autodetected before 2.5, SDL1 support removed in 3.2 for SDL2
+       (ifMinVer "1.2" "--enable-libsoxr")
+       "--enable-libx264"
+@@ -182,7 +184,7 @@ stdenv.mkDerivation rec {
+     ++ optional libmfxSupport intel-media-sdk
+     ++ optional libaomSupport libaom
+     ++ optional vpxSupport libvpx
+-    ++ optionals (!isDarwin && !isAarch32) [ libpulseaudio ] # Need to be fixed on Darwin and ARM
++    ++ optionals (!isDarwin && !isAarch32 && pulseaudioSupport) [ libpulseaudio ] # Need to be fixed on Darwin and ARM
+     ++ optional ((isLinux || isFreeBSD) && !isAarch32) libva
+     ++ optional ((isLinux || isFreeBSD) && !isAarch32) libdrm
+     ++ optional isLinux alsa-lib
