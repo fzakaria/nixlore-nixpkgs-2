@@ -1,15 +1,15 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: nodenv
-Date: Sun, 20 Feb 2022 09:12:25 +0000
-Message-ID: <153845.c1046195236@nixpkgs.nixlore.dev>
-In-Reply-To: <153845@nixpkgs.nixlore.dev>
-References: <153845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.openssh: fix static build
+Date: Sun, 20 Feb 2022 12:00:43 +0000
+Message-ID: <154048.closed.1645358443@nixpkgs.nixlore.dev>
+In-Reply-To: <154048@nixpkgs.nixlore.dev>
+References: <154048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153845#issuecomment-1046195236
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154048
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, please check the merged pull request for notes on the package. The package works, but might need some changes or be extended to work better in the future.
+Closed without merging.
