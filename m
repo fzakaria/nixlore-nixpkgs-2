@@ -1,39 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildGoModule: fix assert
-Date: Sun, 20 Feb 2022 20:59:14 +0000
-Message-ID: <161107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGoModule: fix runVend assert
+Date: Sun, 20 Feb 2022 20:59:15 +0000
+Message-ID: <161107.patch.d31833cff8da@nixpkgs.nixlore.dev>
+In-Reply-To: <161107@nixpkgs.nixlore.dev>
+References: <161107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161107/commits/d31833cff8da94d2034505b9a8053ad1b89bc9cb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+currently this silently fails instead of causing an eval error
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161107
-base-commit: 7a73a0da0777b3ee2207f628ade331c65b6037ec
+ pkgs/development/go-modules/generic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 76d0dc961c5a..9f49e804cc31 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -42,7 +42,7 @@
+ , meta ? {}
+ 
+ # disabled
+-, runVend ? false
++, runVend ? ""
+ 
+ # Not needed with buildGoModule
+ , goPackagePath ? ""
+@@ -55,7 +55,7 @@
+ 
+ with builtins;
+ 
+-assert runVend != false -> throw "`runVend` has been replaced by `proxyVendor`";
++assert runVend != "" -> throw "`runVend` has been replaced by `proxyVendor`";
+ 
+ assert goPackagePath != "" -> throw "`goPackagePath` is not needed with `buildGoModule`";
+ 
