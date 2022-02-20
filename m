@@ -1,41 +1,40 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vaultwarden: fix evaluation
-Date: Sun, 20 Feb 2022 12:39:38 +0000
-Message-ID: <161056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vaultwarden: fix evaluation
+Date: Sun, 20 Feb 2022 12:39:39 +0000
+Message-ID: <161056.patch.eb0dda98dc24@nixpkgs.nixlore.dev>
+In-Reply-To: <161056@nixpkgs.nixlore.dev>
+References: <161056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161056/commits/eb0dda98dc24e6aa51e41321321ae2c264b5bd44
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/152372
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161056
-base-commit: 1c772b4772893cbd77019f3fb63af220bd5bb4ef
+ nixos/modules/services/security/vaultwarden/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index fd459f70ccde..8277f493639c 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -151,7 +151,7 @@ in {
+     };
+ 
+     systemd.services.backup-vaultwarden = mkIf (cfg.backupDir != null) {
+-      aliases = [ "backup-bitwarden_rs" ];
++      aliases = [ "backup-bitwarden_rs.service" ];
+       description = "Backup vaultwarden";
+       environment = {
+         DATA_FOLDER = "/var/lib/bitwarden_rs";
+@@ -169,7 +169,7 @@ in {
+     };
+ 
+     systemd.timers.backup-vaultwarden = mkIf (cfg.backupDir != null) {
+-      aliases = [ "backup-bitwarden_rs" ];
++      aliases = [ "backup-bitwarden_rs.service" ];
+       description = "Backup vaultwarden on time";
+       timerConfig = {
+         OnCalendar = mkDefault "23:00";
