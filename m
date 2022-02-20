@@ -1,36 +1,26 @@
-From: "Sebastian Pipping" <sebastian@pipping.org>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: 2.4.5 -> 2.4.6
-Date: Sun, 20 Feb 2022 17:22:27 +0000
-Message-ID: <161090.patch.08bd5cbf9c31@nixpkgs.nixlore.dev>
-In-Reply-To: <161090@nixpkgs.nixlore.dev>
-References: <161090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phantomjs: drop
+Date: Sun, 20 Feb 2022 17:36:54 +0000
+Message-ID: <161081.rc810659556@nixpkgs.nixlore.dev>
+In-Reply-To: <161081.patch.bd76a1edbc5d@nixpkgs.nixlore.dev>
+References: <161081@nixpkgs.nixlore.dev> <161081.patch.bd76a1edbc5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161090/commits/08bd5cbf9c3171698f61081b85e254b52dbaa092
-X-GitHub-Login: hartwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161081#discussion_r810659556
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/expat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15357,8 +15357,6 @@ with pkgs;
+>  
+>    pgcli = pkgs.python3Packages.pgcli;
+>  
+> -  phantomjs = callPackage ../development/tools/phantomjs { };
+> -
+>    phantomjs2 = libsForQt514.callPackage ../development/tools/phantomjs2 { };
 
-diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
-index 77ad698dc7f0..a6f1bbd25e06 100644
---- a/pkgs/development/libraries/expat/default.nix
-+++ b/pkgs/development/libraries/expat/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "expat";
--  version = "2.4.5";
-+  version = "2.4.6";
- 
-   src = fetchurl {
-     url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-8q+Px83GOoeSDaOM1tEssRPDw6P0N0lbG2VB4M/zJXk=";
-+    sha256 = "sha256-3lV5S3qbwhSFL9wHW+quzYVO/hNhWX5iaO6HlGlRKJs=";
-   };
- 
-   outputs = [ "out" "dev" ]; # TODO: fix referrers
+how about phantomjs2? 
+the npm site says its been deprecated
+https://www.npmjs.com/package/phantomjs2
