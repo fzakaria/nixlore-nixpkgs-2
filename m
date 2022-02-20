@@ -1,27 +1,21 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake cannot find OpenMP with llvmPackages_13.libcxxStdenv
-Date: Sun, 20 Feb 2022 14:00:29 +0000
-Message-ID: <161062.c1046244393@nixpkgs.nixlore.dev>
-In-Reply-To: <161062@nixpkgs.nixlore.dev>
-References: <161062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mypy-boto3-builder: 6.3.2 -> 7.1.2
+Date: Sun, 20 Feb 2022 14:02:36 +0000
+Message-ID: <161063.c1046244849@nixpkgs.nixlore.dev>
+In-Reply-To: <161063@nixpkgs.nixlore.dev>
+References: <161063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161062#issuecomment-1046244393
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161063#issuecomment-1046244849
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to work, but in my mind defeats the purpose of `libcxxStdenv`.
+Result of `nixpkgs-review pr 161063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```diff
---- a/default.nix
-+++ b/default.nix
-@@ -3,5 +3,6 @@ pkgs.llvmPackages_13.libcxxStdenv.mkDerivation {
-   name = "omp_test";
-   src = ./.;
-   nativeBuildInputs = [ pkgs.cmake ];
-+  cmakeFlags = [ "-DCMAKE_CXX_FLAGS=-stdlib=libc++" ];
-   buildInputs = [ pkgs.llvmPackages_13.openmp ];
- }
-```
+  3 packages built:
+
+- python310Packages.mypy-boto3-builder
+- python310Packages.newversion
+- python39Packages.newversion
