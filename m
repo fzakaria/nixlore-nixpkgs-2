@@ -1,21 +1,26 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-24450
-Date: Sun, 20 Feb 2022 17:44:33 +0000
-Message-ID: <160521.c1046287574@nixpkgs.nixlore.dev>
-In-Reply-To: <160521@nixpkgs.nixlore.dev>
-References: <160521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
+Date: Sun, 20 Feb 2022 17:44:49 +0000
+Message-ID: <160346.rc810660526@nixpkgs.nixlore.dev>
+In-Reply-To: <160346.patch.f30192ae6ffb@nixpkgs.nixlore.dev>
+References: <160346@nixpkgs.nixlore.dev> <160346.patch.f30192ae6ffb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160521#issuecomment-1046287574
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#discussion_r810660526
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -388,9 +446,24 @@ in {
+>            rm -f "${cfg.configDir}/ui-lovelace.yaml"
+>            ln -s ${lovelaceConfigFile} "${cfg.configDir}/ui-lovelace.yaml"
+>          '';
+> +        copyCustomLovelaceModules = if cfg.customLoveLaceModules != [] then ''
+> +          mkdir -p "${cfg.configDir}/www"
+> +          ln -sf ${customLovelaceModulesDir} "${cfg.configDir}/www/nixos-lovelace-modules"
+> +        '' else ''
+> +          rm "${cfg.configDir}/www/nixos-lovelace-modules"
 
-  3 packages built:
-
-- nats-server
-- python38Packages.asyncio-nats-client
-- python39Packages.asyncio-nats-client
+Does this need to be `rm -f` or am I misunderstanding how this works?
