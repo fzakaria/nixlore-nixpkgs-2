@@ -1,17 +1,25 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosign: 1.5.1 -> 1.5.2
-Date: Sun, 20 Feb 2022 13:41:52 +0000
-Message-ID: <160865.c1046240935@nixpkgs.nixlore.dev>
+Date: Sun, 20 Feb 2022 13:47:06 +0000
+Message-ID: <160865.c1046241899@nixpkgs.nixlore.dev>
 In-Reply-To: <160865@nixpkgs.nixlore.dev>
 References: <160865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160865#issuecomment-1046240935
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160865#issuecomment-1046241899
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get a backport label on this since it's a security fix?
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-edit: ooh I can do labels now
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-160865-to-release-21.11 origin/release-21.11
+cd .worktree/backport-160865-to-release-21.11
+git checkout -b backport-160865-to-release-21.11
+ancref=$(git merge-base 62aa9182375579b3e72b13e6cd98fcb5d36c6315 95fbeff9accf39296e6eadaba0c2acf6c12f1f67)
+git cherry-pick -x $ancref..95fbeff9accf39296e6eadaba0c2acf6c12f1f67
+```
