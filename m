@@ -1,27 +1,27 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] droidmote: init at 3.0.6
-Date: Sun, 20 Feb 2022 12:02:18 +0000
-Message-ID: <160246.rc810614790@nixpkgs.nixlore.dev>
-In-Reply-To: <160246.rc810602612@nixpkgs.nixlore.dev>
-References: <160246@nixpkgs.nixlore.dev> <160246.rc810602612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Hydras & Co. 0.6 release.
+Date: Sun, 20 Feb 2022 12:30:39 +0000
+Message-ID: <160479.rc810618436@nixpkgs.nixlore.dev>
+In-Reply-To: <160479.rc810537236@nixpkgs.nixlore.dev>
+References: <160479@nixpkgs.nixlore.dev> <160479.rc810537236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160246#discussion_r810614790
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160479#discussion_r810618436
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/droidmote/default.nix b/pkgs/tools/inputmethods/droidmote/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/coq-modules/LibHyps/default.nix b/pkgs/development/coq-modules/LibHyps/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +    };
+> +  owner = "Matafou";
+> +  inherit version;
+> +  defaultVersion = if (versions.range "8.11" "8.15") coq.version then "2.0.4.1" else null;
+> +  release = {
+> +    "2.0.4.1".sha256 = "09p89701zhrfdmqlpxw3mziw8yylj1w1skb4b0xpbdwd1vsn4k3h";
 > +  };
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "droidmote";
-> +  version = "3.0.6";
 > +
-> +  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsurpported system: ${stdenv.hostPlatform.system}");
+> +  configurePhase = "./configure.sh";
 
-Oh thx for the review. I'll correct it today.
+Thanks, I didn't know about `configureScript`.
