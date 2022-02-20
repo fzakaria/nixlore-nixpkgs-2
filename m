@@ -1,40 +1,60 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "Joel" <joel@joel.tokyo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melody: init at 0.13.9
-Date: Sun, 20 Feb 2022 00:37:56 +0000
-Message-ID: <160985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melody: init at 0.13.9
+Date: Sun, 20 Feb 2022 00:37:57 +0000
+Message-ID: <160985.patch.500006c026be@nixpkgs.nixlore.dev>
+In-Reply-To: <160985@nixpkgs.nixlore.dev>
+References: <160985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160985/commits/500006c026be619505b8464c6444a747f57594a1
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/yoav-lavi/melody
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160985
-base-commit: 9fb449b2d98f98f8fea361919179968e7681cd8d
+ pkgs/tools/misc/melody/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/misc/melody/default.nix
+
+diff --git a/pkgs/tools/misc/melody/default.nix b/pkgs/tools/misc/melody/default.nix
+new file mode 100644
+index 000000000000..7dfc7eab4fd8
+--- /dev/null
++++ b/pkgs/tools/misc/melody/default.nix
+@@ -0,0 +1,21 @@
++{ lib, stdenv, fetchCrate, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "melody";
++  version = "0.13.9";
++
++  src = fetchCrate {
++    pname = "melody_cli";
++    inherit version;
++    sha256 = "1vqiciridm0pbh5yf42p2jfis908p6r9q3jaqy2hx3f5aggbf09q";
++  };
++
++  cargoSha256 = "1gf2km06qzvc0xv4vfxm6vdp3c5lgcjwwl92f4frga3cx51vbrzh";
++
++  meta = with lib; {
++    description = "Language that compiles to regular expressions";
++    homepage = "https://github.com/yoav-lavi/melody";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jyooru ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 705900fdbd0e..6546fa765e4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27522,6 +27522,8 @@ with pkgs;
+ 
+   melmatcheq.lv2 = callPackage ../applications/audio/melmatcheq.lv2 { };
+ 
++  melody = callPackage ../tools/misc/melody { };
++
+   melonDS = libsForQt5.callPackage ../applications/emulators/melonDS { };
+ 
+   meme-image-generator = callPackage ../applications/graphics/meme-image-generator { };
