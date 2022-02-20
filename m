@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] element-{web,desktop}: 1.10.1 -> 1.10.4
-Date: Sun, 20 Feb 2022 11:01:21 +0000
-Message-ID: <161044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.10.1 -> 1.10.4
+Date: Sun, 20 Feb 2022 11:01:22 +0000
+Message-ID: <160930.c1046211988@nixpkgs.nixlore.dev>
+In-Reply-To: <160930@nixpkgs.nixlore.dev>
+References: <160930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160930#issuecomment-1046211988
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #160930.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/161044
-base-commit: cd6f664b752ada54250670f05ec4e0a0c23afaea
+Successfully created backport PR #161044 for `release-21.11`.
