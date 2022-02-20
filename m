@@ -1,41 +1,65 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nix-daemon: make checkConfig fully disable nix.conf validation
-Date: Sun, 20 Feb 2022 22:28:22 +0000
-Message-ID: <161124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nix-daemon: make checkConfig fully disable nix.conf validation
+Date: Sun, 20 Feb 2022 22:28:23 +0000
+Message-ID: <161124.patch.ef70bdd10f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <161124@nixpkgs.nixlore.dev>
+References: <161124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161124/commits/ef70bdd10f0f0e4af352e7b131e8e30a4ec4d84f
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+A new option checkAllErrors is introduced which implements the old checkConfig
+toggle behaviour
 
-I've got a special setup where the check causes issues and need an option to disable it entirely. I don't see much point in checking just for unknown settings and you wouldn't expect one to happen with `checkConfig = false`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161124
-base-commit: f1b89edf1ed163917cee2b3cfbbf19b5e65aff65
+ nixos/modules/services/misc/nix-daemon.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index ba3ea4c47ac1..c90da8ab89f1 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -59,7 +59,7 @@ let
+         ${mkKeyValuePairs cfg.settings}
+         ${cfg.extraOptions}
+       '';
+-      checkPhase =
++      checkPhase = lib.optionalString cfg.checkConfig (
+         if pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform then ''
+           echo "Ignoring validation for cross-compilation"
+         ''
+@@ -72,9 +72,9 @@ let
+             ${cfg.package}/bin/nix show-config ${optionalString (isNixAtLeast "2.3pre") "--no-net"} \
+               ${optionalString (isNixAtLeast "2.4pre") "--option experimental-features nix-command"} \
+             |& sed -e 's/^warning:/error:/' \
+-            | (! grep '${if cfg.checkConfig then "^error:" else "^error: unknown setting"}')
++            | (! grep '${if cfg.checkAllErrors then "^error:" else "^error: unknown setting"}')
+           set -o pipefail
+-        '';
++        '');
+     };
+ 
+   legacyConfMappings = {
+@@ -395,8 +395,15 @@ in
+         type = types.bool;
+         default = true;
+         description = lib.mdDoc ''
+-          If enabled (the default), checks for data type mismatches and that Nix
+-          can parse the generated nix.conf.
++          If enabled (the default), checks that Nix can parse the generated nix.conf.
++        '';
++      };
++
++      checkAllErrors = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc ''
++          If enabled (the default), checks the nix.conf parsing for any kind of error. When disabled, checks only for unknown settings.
+         '';
+       };
+ 
