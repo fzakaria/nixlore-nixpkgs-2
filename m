@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.ds: init at 1.3.0
-Date: Thu, 03 Feb 2022 10:56:31 +0000
-Message-ID: <119489.c1028864014@nixpkgs.nixlore.dev>
-In-Reply-To: <119489@nixpkgs.nixlore.dev>
-References: <119489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Sun, 20 Feb 2022 23:27:26 +0000
+Message-ID: <119132.c1046345604@nixpkgs.nixlore.dev>
+In-Reply-To: <119132@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119489#issuecomment-1028864014
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-1046345604
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 This has been added in https://github.com/NixOS/nixpkgs/pull/156899
+Hi there, is that right this PR still depend on #119049 ? Do you think we would need a new pass of review on it @happysalada for review? cc @erictapen
