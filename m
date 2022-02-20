@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] s2n-tls: 1.3.0 -> 1.3.4
-Date: Wed, 16 Feb 2022 07:38:17 +0000
-Message-ID: <151273.c1041199190@nixpkgs.nixlore.dev>
-In-Reply-To: <151273@nixpkgs.nixlore.dev>
-References: <151273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-version: print the booted generation
+Date: Sun, 20 Feb 2022 16:52:17 +0000
+Message-ID: <151343.c1046277797@nixpkgs.nixlore.dev>
+In-Reply-To: <151343@nixpkgs.nixlore.dev>
+References: <151343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151273#issuecomment-1041199190
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151343#issuecomment-1046277797
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #160282 for `release-21.11`.
+@grahamc other than updating the man-page is there anything else to consider? Would like to see this change being merged.
