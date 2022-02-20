@@ -1,93 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ffmpeg-python: disable failing test on Python 3.10
-Date: Sun, 20 Feb 2022 22:26:14 +0000
-Message-ID: <161123.patch.015c16f87e50@nixpkgs.nixlore.dev>
-In-Reply-To: <161123@nixpkgs.nixlore.dev>
-References: <161123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nix-daemon: make checkConfig fully disable nix.conf validation
+Date: Sun, 20 Feb 2022 22:28:22 +0000
+Message-ID: <161124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161123/commits/015c16f87e503c87cf08d6c4ca9fe8327ba35847
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161124
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ffmpeg-python/default.nix  | 38 +++++++++++++++----
- 1 file changed, 30 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ffmpeg-python/default.nix b/pkgs/development/python-modules/ffmpeg-python/default.nix
-index 1f8c6983cbd8..f514cf325371 100644
---- a/pkgs/development/python-modules/ffmpeg-python/default.nix
-+++ b/pkgs/development/python-modules/ffmpeg-python/default.nix
-@@ -1,25 +1,38 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, substituteAll
--, pytestCheckHook
- , ffmpeg
- , future
--, pytest-runner
- , pytest-mock
-+, pytestCheckHook
-+, pythonAtLeast
-+, pythonOlder
-+, substituteAll
- }:
- 
- buildPythonPackage rec {
-   pname = "ffmpeg-python";
-   version = "0.2.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "kkroening";
-     repo = "ffmpeg-python";
-     rev = version;
--    sha256 = "0mmydmfz3yiclbgi4lqrv9fh2nalafg4bkm92y2qi50mwqgffk8f";
-+    hash = "sha256-Dk3nHuYVlIiFF6nORZ5TVFkBXdoZUxLfoiz68V1tvlY=";
-   };
- 
-+  propagatedBuildInputs = [
-+    future
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-mock
-+  ];
-+
-   patches = [
-     (substituteAll {
-       src = ./ffmpeg-location.patch;
-@@ -27,14 +40,23 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  buildInputs = [ pytest-runner ];
--  propagatedBuildInputs = [ future ];
--  checkInputs = [ pytestCheckHook pytest-mock ];
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'" ""
-+  '';
-+
-+  pythonImportsCheck = [
-+    "ffmpeg"
-+  ];
-+
-+  disabledTests = lib.optionals (pythonAtLeast "3.10") [
-+    "test__output__video_size"
-+  ];
- 
-   meta = with lib; {
-     description = "Python bindings for FFmpeg - with complex filtering support";
-     homepage = "https://github.com/kkroening/ffmpeg-python";
-     license = licenses.asl20;
--    maintainers = [ maintainers.AluisioASG ];
-+    maintainers = with maintainers; [ AluisioASG ];
-   };
- }
+I've got a special setup where the check causes issues and need an option to disable it entirely. I don't see much point in checking just for unknown settings and you wouldn't expect one to happen with `checkConfig = false`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161124
+base-commit: f1b89edf1ed163917cee2b3cfbbf19b5e65aff65
