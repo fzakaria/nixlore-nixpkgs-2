@@ -1,51 +1,43 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: esphome v2022.1.4 fails to compile esp32 firmware
-Date: Sun, 20 Feb 2022 21:33:10 +0000
-Message-ID: <161114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pacman: 5.2.2 -> 6.0.1
+Date: Sun, 20 Feb 2022 21:37:05 +0000
+Message-ID: <161115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161114
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161115
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to compile firmware for my esp modules I get the following error , the version on 21.11 works. but the unstable branch does not.
-```
-2022-02-20 16:29:32,969 DEBUG > stdout: Building in release mode
-2022-02-20 16:29:32,980 DEBUG > stdout: ModuleNotFoundError: No module named 'esptool':
-2022-02-20 16:29:32,981 DEBUG > stdout:   File "/nix/store/81j7pziw7wiyyaqjkwdl345slykyia37-platformio-5.2.4/lib/python3.9/site-packages/platformio/builder/main.py", line 189:
-2022-02-20 16:29:32,981 DEBUG > stdout:     env.SConscript(item, exports="env")
-2022-02-20 16:29:32,981 DEBUG > stdout:   File "/home/mog/.platformio/packages/tool-scons/scons-local-4.3.0/SCons/Script/SConscript.py", line 597:
-2022-02-20 16:29:32,982 DEBUG > stdout:     return _SConscript(self.fs, *files, **subst_kw)
-2022-02-20 16:29:32,982 DEBUG > stdout:   File "/home/mog/.platformio/packages/tool-scons/scons-local-4.3.0/SCons/Script/SConscript.py", line 285:
-2022-02-20 16:29:32,982 DEBUG > stdout:     exec(compile(scriptdata, scriptname, 'exec'), call_stack[-1].globals)
-2022-02-20 16:29:32,982 DEBUG > stdout:   File "/home/mog/code/dotfiles/esphome/.esphome/build/fireplace/post_build.py", line 3:
-2022-02-20 16:29:32,983 DEBUG > stdout:     import esptool
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-`esphome -v  dashboard esphome/`
-then try to compile any yaml file and it will fail
+###### Motivation for this change
 
-### Expected behavior
-Compile valid yamle files
+Package update.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+It takes some patching of `meson.build` to have the same behaviour as pacman 5.x : configure the tools to use /etc and /var by default but install files under $out/etc and $out/var.
 
-### Additional context
-Add any other context about the problem here.
+###### Things done
 
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161114
+GitHub: https://github.com/NixOS/nixpkgs/pull/161115
+base-commit: a2122813921a74f1c6f04f113b07f89484376765
