@@ -1,46 +1,25 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "Forkk" <Forkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexamp: 4.0.0 -> 4.0.1
-Date: Sun, 20 Feb 2022 00:11:14 +0000
-Message-ID: <160982.patch.b9d731d22e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <160982@nixpkgs.nixlore.dev>
-References: <160982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] multimc: init
+Date: Sun, 20 Feb 2022 00:15:23 +0000
+Message-ID: <160960.rc810551743@nixpkgs.nixlore.dev>
+In-Reply-To: <160960.rc810549865@nixpkgs.nixlore.dev>
+References: <160960@nixpkgs.nixlore.dev> <160960.rc810549865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160982/commits/b9d731d22e1e180ebefdcfb7c4f55a866dd28599
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#discussion_r810551743
+X-GitHub-Login: Forkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/plexamp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/games/multimc/run.sh b/pkgs/games/multimc/run.sh
+> @@ -0,0 +1,39 @@
+> +#!/bin/bash
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index 4de3a3d40fb5..a66a4602bc51 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "plexamp";
--  version = "4.0.0";
-+  version = "4.0.1";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name="${pname}-${version}.AppImage";
--    sha512 = "C6fR3HyXZ5dXvKqtADjCm9WwsnI/wKhlR0K4+zkEW4JNmozmZvdB9eDIoS32wgTe23phtwazbXwroK/Xb0kZmQ==";
-+    sha512 = "pZy2afj7g6wnOIHH3ecCYUX7/NX5op4aLSHe4/GbI5L9NUuFGoJIWWuVbv2kngcTo+XUqP0yoe0Ns+I4WulDVA==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -33,7 +33,7 @@ in appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/38";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/39";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+> Steam is self-updating in nixpkgs because valve only distributes a few latest versions of the client iirc.
+
+And it is often the case that the last few versions of MultiMC are the only ones that actually still work. I don't see how that situation is any different just because the previous broken versions are still distributed. Who would want to use software that is no longer functional?
+
+As for Discord, having to wait for packagers to update it whenever they decide to "break" the previous version is a major pain point for me and lots of other people and I would appreciate if that self updated too.
+
+I expect my NixOS system to continue functioning if I change nothing, and these packages that end up with broken old versions do not allow that.
