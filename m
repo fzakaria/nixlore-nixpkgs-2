@@ -1,24 +1,15 @@
-From: "Chobbes" <Chobbes@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.git-annex: Add shellPath for the git-annex-shell.
-Date: Sun, 20 Feb 2022 15:02:40 +0000
-Message-ID: <161002.c1046256864@nixpkgs.nixlore.dev>
-In-Reply-To: <161002@nixpkgs.nixlore.dev>
-References: <161002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.12.4 -> 0.13.0
+Date: Sun, 20 Feb 2022 15:35:49 +0000
+Message-ID: <160754.merged.1645371349@nixpkgs.nixlore.dev>
+In-Reply-To: <160754@nixpkgs.nixlore.dev>
+References: <160754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161002#issuecomment-1046256864
-X-GitHub-Login: Chobbes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160754
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what you want me to do. I have tested that it still builds in master, and that I can set the shell appropriately for a user. In the version based off of `haskell-updates` the attribute is set:
-
-```
-nix-repl> outputs.legacyPackages.x86_64-linux.haskellPackages.git-annex.passthru.shellPath
-"/bin/git-annex-shell"
-```
-
-I don't really know anything about the migration to ghc-9.0.2, so I'm not really interested in fixing that up (though, if somebody wants to point me in the right direction I might look into it in the future --- but probably not soon, unless this will be a quick fix).
-
-Should I set this branch to be based on `master` again? Will that get the changes merged sooner?
+Merged into master as 37a47a5c50793312219b4657a860fd0c8c5edfa5.
