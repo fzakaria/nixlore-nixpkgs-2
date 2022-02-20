@@ -1,39 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nimlsp: 0.3.2 -> 0.4.0
-Date: Sun, 20 Feb 2022 01:09:18 +0000
-Message-ID: <160988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nimPackages.jsonschema: use buildNimPackage
+Date: Sun, 20 Feb 2022 01:09:19 +0000
+Message-ID: <160988.patch.e122e9f6e44f@nixpkgs.nixlore.dev>
+In-Reply-To: <160988@nixpkgs.nixlore.dev>
+References: <160988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160988/commits/e122e9f6e44f77457ab5135b9c57de9987cca179
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/160988
-base-commit: 4f2404dedb8dc6984c028b9d56ea5c1b1061ca02
+ .../nim-packages/jsonschema/default.nix       | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/nim-packages/jsonschema/default.nix b/pkgs/development/nim-packages/jsonschema/default.nix
+index 8dc195b8b822..e19af7fbb865 100644
+--- a/pkgs/development/nim-packages/jsonschema/default.nix
++++ b/pkgs/development/nim-packages/jsonschema/default.nix
+@@ -1,8 +1,22 @@
+-{ fetchFromGitHub }:
++{ lib, buildNimPackage, fetchFromGitHub, astpatternmatching }:
+ 
+-fetchFromGitHub {
+-  owner = "PMunch";
+-  repo = "jsonschema";
+-  rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
+-  sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
++buildNimPackage rec {
++  pname = "jsonschema";
++  version = "unstable-2019-09-12";
++
++  src = fetchFromGitHub {
++    owner = "PMunch";
++    repo = "jsonschema";
++    rev = "7b41c03e3e1a487d5a8f6b940ca8e764dc2cbabf";
++    sha256 = "1js64jqd854yjladxvnylij4rsz7212k31ks541pqrdzm6hpblbz";
++  };
++
++  propagatedBuildInputs = [ astpatternmatching ];
++
++  meta = with lib; {
++    homepage = "https://github.com/PMunch/jsonschema";
++    description = "Schema validation of JSON for Nim";
++    license = licenses.mit;
++    maintainers = [ maintainers.marsam ];
++  };
+ }
