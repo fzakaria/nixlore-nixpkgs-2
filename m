@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/collectd: put extraconfig before plugins
-Date: Sun, 20 Feb 2022 15:02:23 +0000
-Message-ID: <161075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/collectd: put extraconfig before plugins
+Date: Sun, 20 Feb 2022 15:02:24 +0000
+Message-ID: <161075.patch.44a3d91e5fb7@nixpkgs.nixlore.dev>
+In-Reply-To: <161075@nixpkgs.nixlore.dev>
+References: <161075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161075/commits/44a3d91e5fb706202f33e2d4180c99dd4a288203
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,123 @@ Content-Transfer-Encoding: 8bit
 
 this is necessary to override the global option Interval.
 If set after the plugins, it has no effect.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161075
-base-commit: f9fe536c8f60d7bb98c728c72b3d47a0691ba76c
+ .../modules/services/monitoring/collectd.nix  | 56 ++++++++++---------
+ nixos/tests/collectd.nix                      |  7 ++-
+ 2 files changed, 36 insertions(+), 27 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/collectd.nix b/nixos/modules/services/monitoring/collectd.nix
+index 8d81737a3ef0..1b9af5857560 100644
+--- a/nixos/modules/services/monitoring/collectd.nix
++++ b/nixos/modules/services/monitoring/collectd.nix
+@@ -5,36 +5,15 @@ with lib;
+ let
+   cfg = config.services.collectd;
+ 
+-  unvalidated_conf = pkgs.writeText "collectd-unvalidated.conf" ''
+-    BaseDir "${cfg.dataDir}"
+-    AutoLoadPlugin ${boolToString cfg.autoLoadPlugin}
+-    Hostname "${config.networking.hostName}"
+-
+-    LoadPlugin syslog
+-    <Plugin "syslog">
+-      LogLevel "info"
+-      NotifyLevel "OKAY"
+-    </Plugin>
+-
+-    ${concatStrings (mapAttrsToList (plugin: pluginConfig: ''
+-      LoadPlugin ${plugin}
+-      <Plugin "${plugin}">
+-      ${pluginConfig}
+-      </Plugin>
+-    '') cfg.plugins)}
+-
+-    ${concatMapStrings (f: ''
+-      Include "${f}"
+-    '') cfg.include}
+-
+-    ${cfg.extraConfig}
+-  '';
++  baseDirLine = ''BaseDir "${cfg.dataDir}"'';
++  unvalidated_conf = pkgs.writeText "collectd-unvalidated.conf" cfg.extraConfig;
+ 
+   conf = if cfg.validateConfig then
+     pkgs.runCommand "collectd.conf" {} ''
+       echo testing ${unvalidated_conf}
++      cp ${unvalidated_conf} collectd.conf
+       # collectd -t fails if BaseDir does not exist.
+-      sed '1s/^BaseDir.*$/BaseDir "."/' ${unvalidated_conf} > collectd.conf
++      substituteInPlace collectd.conf --replace ${lib.escapeShellArgs [ baseDirLine ]} 'BaseDir "."'
+       ${package}/bin/collectd -t -C collectd.conf
+       cp ${unvalidated_conf} $out
+     '' else unvalidated_conf;
+@@ -123,7 +102,8 @@ in {
+     extraConfig = mkOption {
+       default = "";
+       description = ''
+-        Extra configuration for collectd.
++        Extra configuration for collectd. Use mkBefore to add lines before the
++        default config, and mkAfter to add them below.
+       '';
+       type = lines;
+     };
+@@ -131,6 +111,30 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
++    # 1200 is after the default (1000) but before mkAfter (1500).
++    services.collectd.extraConfig = lib.mkOrder 1200 ''
++      ${baseDirLine}
++      AutoLoadPlugin ${boolToString cfg.autoLoadPlugin}
++      Hostname "${config.networking.hostName}"
++
++      LoadPlugin syslog
++      <Plugin "syslog">
++        LogLevel "info"
++        NotifyLevel "OKAY"
++      </Plugin>
++
++      ${concatStrings (mapAttrsToList (plugin: pluginConfig: ''
++        LoadPlugin ${plugin}
++        <Plugin "${plugin}">
++        ${pluginConfig}
++        </Plugin>
++      '') cfg.plugins)}
++
++      ${concatMapStrings (f: ''
++        Include "${f}"
++      '') cfg.include}
++    '';
++
+     systemd.tmpfiles.rules = [
+       "d '${cfg.dataDir}' - ${cfg.user} - - -"
+     ];
+diff --git a/nixos/tests/collectd.nix b/nixos/tests/collectd.nix
+index 8c9361087661..2480bdb5f917 100644
+--- a/nixos/tests/collectd.nix
++++ b/nixos/tests/collectd.nix
+@@ -3,11 +3,14 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+   meta = { };
+ 
+   nodes.machine =
+-    { pkgs, ... }:
++    { pkgs, lib, ... }:
+ 
+     {
+       services.collectd = {
+         enable = true;
++        extraConfig = lib.mkBefore ''
++          Interval 30
++        '';
+         plugins = {
+           rrdtool = ''
+             DataDir "/var/lib/collectd/rrd"
+@@ -26,6 +29,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     machine.succeed(f"rrdinfo {file} | logger")
+     # check that this file contains a shortterm metric
+     machine.succeed(f"rrdinfo {file} | grep -F 'ds[shortterm].min = '")
++    # check that interval was set before the plugins
++    machine.succeed(f"rrdinfo {file} | grep -F 'step = 30'")
+     # check that there are frequent updates
+     machine.succeed(f"cp {file} before")
+     machine.wait_until_fails(f"cmp before {file}")
