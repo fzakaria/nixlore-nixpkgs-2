@@ -1,40 +1,50 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "Jamie Quigley" <jamie@quigley.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Dart: Add support for aarch64-darwin
-Date: Sun, 20 Feb 2022 18:02:48 +0000
-Message-ID: <161093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Dart: Add support for aarch64-darwin
+Date: Sun, 20 Feb 2022 18:02:49 +0000
+Message-ID: <161093.patch.9bba594437ff@nixpkgs.nixlore.dev>
+In-Reply-To: <161093@nixpkgs.nixlore.dev>
+References: <161093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161093/commits/9bba594437ff872a8be05379106c656a5e7ebbcb
 X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Dart is packaged for aarch64-darwin upstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161093
-base-commit: 3df4e1e5dfd300837cc852324e3712010a776c16
+ pkgs/development/interpreters/dart/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
+index 366b7df3edd4..0891bfd2d8ff 100644
+--- a/pkgs/development/interpreters/dart/default.nix
++++ b/pkgs/development/interpreters/dart/default.nix
+@@ -13,6 +13,10 @@
+     version = "2.15.1";
+   in
+   {
++    "${version}-aarch64-darwin" = fetchurl {
++      url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${aarch64}-release.zip";
++      sha256 = "sha256-DDE4DpA2m8wKkUZuQDn4NpXVvtaJ6sIHeKNjk3RbpYE=";
++    };
+     "${version}-x86_64-darwin" = fetchurl {
+       url = "${base}/stable/release/${version}/sdk/dartsdk-macos-${x86_64}-release.zip";
+       sha256 = "sha256-s6bkwh2m5KdRr/WxWXwItO9YaDpp/HI3xjnS2UHmN+I=";
+@@ -47,6 +51,7 @@ stdenv.mkDerivation {
+     mkdir -p $out
+     cp -R * $out/
+     echo $libPath
++  '' + lib.optionalString(stdenv.isLinux) ''
+     find $out/bin -executable -type f -exec patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) {} \;
+   '';
+ 
+@@ -63,7 +68,7 @@ stdenv.mkDerivation {
+       with C-style syntax. It offers compilation to JavaScript, interfaces,
+       mixins, abstract classes, reified generics, and optional typing.
+     '';
+-    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     license = licenses.bsd3;
+   };
+ }
