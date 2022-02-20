@@ -1,27 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
-Date: Sun, 20 Feb 2022 17:53:26 +0000
-Message-ID: <160346.rc810661479@nixpkgs.nixlore.dev>
-In-Reply-To: <160346.r888065671@nixpkgs.nixlore.dev>
-References: <160346@nixpkgs.nixlore.dev> <160346.r888065671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-24450
+Date: Sun, 20 Feb 2022 17:53:27 +0000
+Message-ID: <160521.c1046289057@nixpkgs.nixlore.dev>
+In-Reply-To: <160521@nixpkgs.nixlore.dev>
+References: <160521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#discussion_r810661479
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160521#issuecomment-1046289057
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/prometheus-query/default.nix b/pkgs/servers/home-assistant/custom-components/prometheus-query/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +, fetchFromGitHub
-> +}:
-> +
-> +let
-> +  pname = "prometheus_sensor";
-> +  version = "1.0.0";
-> +in
-> +stdenv.mkDerivation {
-
-Shall we try to tackle `buildHomeAssistantCustomComponent` in a separate PR?
+2.7.2 will soon be in unstable. Merging this patch for backport as it seems it can be supported with no user-facing changes. Users specifically interested in the latest JetStream should look at getting nats from unstable branches instead.
