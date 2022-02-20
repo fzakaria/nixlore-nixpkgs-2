@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: pass always -B and -L together to avoid mixing parts of libc
-Date: Sun, 20 Feb 2022 23:29:52 +0000
-Message-ID: <158047.c1046346025@nixpkgs.nixlore.dev>
-In-Reply-To: <158047@nixpkgs.nixlore.dev>
-References: <158047@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.http2 not building on aarch64-darwin
+Date: Sun, 20 Feb 2022 23:57:57 +0000
+Message-ID: <157619.c1046350675@nixpkgs.nixlore.dev>
+In-Reply-To: <157619@nixpkgs.nixlore.dev>
+References: <157619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158047#issuecomment-1046346025
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157619#issuecomment-1046350675
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, and sorry to be a nit-pick!
+#160733 will fix this, but it may take a while to stabilize.
