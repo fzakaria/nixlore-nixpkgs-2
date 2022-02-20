@@ -1,41 +1,42 @@
-From: "duxovni" <duxovni@users.noreply.github.com>
+From: "Faye" <duxovni@duxovni.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] standardnotes: 3.9.5 -> 3.11.1
-Date: Sun, 20 Feb 2022 23:30:37 +0000
-Message-ID: <161131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] standardnotes: 3.9.5 -> 3.11.1
+Date: Sun, 20 Feb 2022 23:30:38 +0000
+Message-ID: <161131.patch.fd5b0c903f01@nixpkgs.nixlore.dev>
+In-Reply-To: <161131@nixpkgs.nixlore.dev>
+References: <161131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161131/commits/fd5b0c903f01d94aaa788bac6c0fe49081ce8012
 X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade Standard Notes, fixes breakage of non-plain-text editors
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161131
-base-commit: d81f048ef4ce360ba2d11d3d7c94398be134b380
+ pkgs/applications/editors/standardnotes/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
+index 4191f6fbd20c..6e478693d409 100644
+--- a/pkgs/applications/editors/standardnotes/default.nix
++++ b/pkgs/applications/editors/standardnotes/default.nix
+@@ -2,7 +2,7 @@
+ , fetchurl, libsecret, gtk3, gsettings-desktop-schemas }:
+ 
+ let
+-  version = "3.9.5";
++  version = "3.11.1";
+   pname = "standardnotes";
+   name = "${pname}-${version}";
+   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+@@ -13,8 +13,8 @@ let
+   }.${stdenv.hostPlatform.system} or throwSystem;
+ 
+   sha256 = {
+-    i686-linux = "sha256-7Mo8ELFV6roZ3IYWBtB2rRDAzJrq4ht9f1v6uohsauw=";
+-    x86_64-linux = "sha256-9VPYII9E8E3yL7UuU0+GmaK3qxWX4bwfACDl7F7sngo=";
++    i686-linux = "3e83a7eef5c29877eeffefb832543b21627cf027ae6e7b4f662865b6b842649a";
++    x86_64-linux = "fd461e98248a2181afd2ef94a41a291d20f7ffb20abeaf0cfcf81a9f94e27868";
+   }.${stdenv.hostPlatform.system} or throwSystem;
+ 
+   src = fetchurl {
