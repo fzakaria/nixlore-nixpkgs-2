@@ -1,29 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
-Date: Sun, 20 Feb 2022 00:37:25 +0000
-Message-ID: <160972.c1046132713@nixpkgs.nixlore.dev>
-In-Reply-To: <160972@nixpkgs.nixlore.dev>
-References: <160972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] melody: init at 0.13.9
+Date: Sun, 20 Feb 2022 00:37:56 +0000
+Message-ID: <160985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#issuecomment-1046132713
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160985
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't evaluate because you haven't added the basu dependency.
+###### Motivation for this change
+Add https://github.com/yoav-lavi/melody
 
-Really?  It evaluates for me against `master` and builds against 21.11.  I'm trying a full build now against `master` but that's like 50 derivations, will take a few hours.
+###### Things done
 
-What error message did you get?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> (Do we even have a package?)
-
-No, that's just sway's goofy way of saying "I don't want a session-bus".  Check meson_options.txt, there isn't a "none" option.  The way you write "none" is "basu" (edit: and also tray=false).  I don't think it makes any sense either, but I found it on some mailing list somewhere and it definitely works; I've been running this on all my machines (laptop, two workstations) for two months now.
- 
-> But either way, I think systemd will still be linked by dependencies?
-
-It definitely isn't linked by dependencies on my system.  But I am not done upstreaming patches.  Please be patient.
-
-The fact that I was able to pull this off with so little effort was what sold me on nix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160985
+base-commit: 9fb449b2d98f98f8fea361919179968e7681cd8d
