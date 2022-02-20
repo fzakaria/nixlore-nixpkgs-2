@@ -1,25 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awesomeversion: 22.1.0 -> 22.2.0
-Date: Sun, 20 Feb 2022 09:25:24 +0000
-Message-ID: <160968.c1046197247@nixpkgs.nixlore.dev>
-In-Reply-To: <160968@nixpkgs.nixlore.dev>
-References: <160968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiodiscover: 1.4.7 -> 1.4.8
+Date: Sun, 20 Feb 2022 09:31:27 +0000
+Message-ID: <160952.c1046198236@nixpkgs.nixlore.dev>
+In-Reply-To: <160952@nixpkgs.nixlore.dev>
+References: <160952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160968#issuecomment-1046197247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160952#issuecomment-1046198236
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 160952` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
 - home-assistant-component-tests.airtouch4
 - home-assistant-component-tests.dnsip
 
-  599 packages built:
+  1 package failed to build:
+
+- home-assistant-component-tests.energy
+
+  592 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -147,7 +151,6 @@ Result of `nixpkgs-review pr 160968` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.emulated_hue
 - home-assistant-component-tests.emulated_kasa
 - home-assistant-component-tests.emulated_roku
-- home-assistant-component-tests.energy
 - home-assistant-component-tests.enocean
 - home-assistant-component-tests.enphase_envoy
 - home-assistant-component-tests.environment_canada
@@ -612,13 +615,5 @@ Result of `nixpkgs-review pr 160968` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.zone
 - home-assistant-component-tests.zwave
 - home-assistant-component-tests.zwave_js
-- python310Packages.awesomeversion
-- python310Packages.pyhaversion
-- python310Packages.rokuecp
-- python310Packages.wled
-- python39Packages.awesomeversion
-- python39Packages.pyhaversion
-- python39Packages.rokuecp
-- python39Packages.wled
-
-No new failures (see #160784)
+- python310Packages.aiodiscover
+- python39Packages.aiodiscover
