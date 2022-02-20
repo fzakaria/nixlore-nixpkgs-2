@@ -1,33 +1,24 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: use LoadCredential to read secrets
-Date: Sun, 20 Feb 2022 16:16:55 +0000
-Message-ID: <152141.rc810649348@nixpkgs.nixlore.dev>
-In-Reply-To: <152141.patch.0caa7e37a002@nixpkgs.nixlore.dev>
-References: <152141@nixpkgs.nixlore.dev> <152141.patch.0caa7e37a002@nixpkgs.nixlore.dev>
+Date: Sun, 20 Feb 2022 16:24:55 +0000
+Message-ID: <152141.r888056727@nixpkgs.nixlore.dev>
+In-Reply-To: <152141@nixpkgs.nixlore.dev>
+References: <152141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152141#discussion_r810649348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152141#pullrequestreview-888056727
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -779,6 +774,11 @@ in {
->            '';
->            serviceConfig.Type = "oneshot";
->            serviceConfig.User = "nextcloud";
-> +          serviceConfig.LoadCredential = lib.flatten [
-> +            "adminpass:${cfg.config.adminpassFile}"
-> +            (lib.optional (cfg.config.dbpassFile != null) "dbpass:${cfg.config.dbpassFile}")
-> +            (lib.optional (cfg.config.objectstore.s3.enable) "s3:${cfg.config.objectstore.s3.secretFile}")
-> +          ];
+Changes requested.
 
-Rather than duplicating the value of `LoadCredential` for several services, how about declaring it once at the top?
+The MySQL test seems to be having some issues - even though it succeeds:
 
-Also, how about
-
-``` nix
-[ "adminpass:${cfg.config.adminpassFile}" ]
-++ lib.optional (cfg.config.dbpassFile != null) "dbpass:${cfg.config.dbpassFile}"
 ```
+nextcloud: must succeed: curl -sSf http://nextcloud/login
+nextcloud # [   17.332546] nginx[866]: 2022/02/20 16:23:45 [error] 866#866: *1 FastCGI sent in stderr: "PHP message: PHP Warning:  Undefined array key "CREDENTIALS_DIRECTORY" in /nix/store/yzhadqgd4qhvxxkqw6sqy2pfmfc1l10y-nextcloud-config.php on line 3" while reading response header from upstream, client: ::1, server: nextcloud, request: "GET /login HTTP/1.1", upstream: "fastcgi://unix:/run/phpfpm/nextcloud.sock:", host: "nextcloud"
+```
+
+Also, `nextcloud-occ` doesn't seem to know about `CREDENTIALS_DIRECTORY` as well, correct?
