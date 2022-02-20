@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: bumps (security release)
-Date: Sun, 20 Feb 2022 14:34:20 +0000
-Message-ID: <161038.c1046251178@nixpkgs.nixlore.dev>
-In-Reply-To: <161038@nixpkgs.nixlore.dev>
-References: <161038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: apply upstream patch for CVE-2022-0432
+Date: Sun, 20 Feb 2022 14:36:48 +0000
+Message-ID: <160723.c1046251700@nixpkgs.nixlore.dev>
+In-Reply-To: <160723@nixpkgs.nixlore.dev>
+References: <160723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161038#issuecomment-1046251178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160723#issuecomment-1046251700
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qcachegrind` failure on macos is pre-existing. `php81` opcache failure appears just flaky. Failed for me first time then passed second, macos 10.15.
+Would be nice to have some nixos tests for this but it's unrealistic to imagine it would ever cover browser javascript.
