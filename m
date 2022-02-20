@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libreoffice + Langtool plugin: java.lang.NoClassDefFoundError: java/util/logging/Logger
-Date: Sun, 20 Feb 2022 10:38:50 +0000
-Message-ID: <160315.closed.1645353530@nixpkgs.nixlore.dev>
-In-Reply-To: <160315@nixpkgs.nixlore.dev>
-References: <160315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gremlin-server: init at 3.5.2
+Date: Sun, 20 Feb 2022 10:46:29 +0000
+Message-ID: <160452.c1046209797@nixpkgs.nixlore.dev>
+In-Reply-To: <160452@nixpkgs.nixlore.dev>
+References: <160452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160315
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160452#issuecomment-1046209797
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Maybe we could have factorized the console and server derivation code into a `common.nix` file. I'm however wondering if nixpkgs-update would be then able to update them.
