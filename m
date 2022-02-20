@@ -1,27 +1,27 @@
 From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
-Date: Sun, 20 Feb 2022 17:50:57 +0000
-Message-ID: <160346.rc810661224@nixpkgs.nixlore.dev>
-In-Reply-To: <160346.patch.f30192ae6ffb@nixpkgs.nixlore.dev>
-References: <160346@nixpkgs.nixlore.dev> <160346.patch.f30192ae6ffb@nixpkgs.nixlore.dev>
+Date: Sun, 20 Feb 2022 17:53:26 +0000
+Message-ID: <160346.rc810661479@nixpkgs.nixlore.dev>
+In-Reply-To: <160346.r888065671@nixpkgs.nixlore.dev>
+References: <160346@nixpkgs.nixlore.dev> <160346.r888065671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#discussion_r810661224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#discussion_r810661479
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-> @@ -388,9 +446,24 @@ in {
+> diff --git a/pkgs/servers/home-assistant/custom-components/prometheus-query/default.nix b/pkgs/servers/home-assistant/custom-components/prometheus-query/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +        copyCustomLovelaceModules = if cfg.customLoveLaceModules != [] then ''
-> +          mkdir -p "${cfg.configDir}/www"
-> +          ln -sf ${customLovelaceModulesDir} "${cfg.configDir}/www/nixos-lovelace-modules"
-> +        '' else ''
-> +          rm "${cfg.configDir}/www/nixos-lovelace-modules"
-> +        '';
-> +        copyCustomComponents = if cfg.customComponents != [] then ''
-> +          ln -sf "${customComponentsDir}" "${cfg.configDir}/custom_components"
+> +, fetchFromGitHub
+> +}:
+> +
+> +let
+> +  pname = "prometheus_sensor";
+> +  version = "1.0.0";
+> +in
+> +stdenv.mkDerivation {
 
-Similar comment to above.
+Shall we try to tackle `buildHomeAssistantCustomComponent` in a separate PR?
