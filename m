@@ -1,74 +1,101 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/13]_libxml2:_2.9.12_=E2=86=92_2.9.13?=
-Date: Sun, 20 Feb 2022 14:41:53 +0000
-Message-ID: <161071.patch.cb8aaea8fd5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] libxslt: Format the expression
+Date: Sun, 20 Feb 2022 14:41:54 +0000
+Message-ID: <161071.patch.7b83c90d91a7@nixpkgs.nixlore.dev>
 In-Reply-To: <161071@nixpkgs.nixlore.dev>
 References: <161071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071/commits/cb8aaea8fd5fac6410bfc4fab1ea76f6f2c6118f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071/commits/7b83c90d91a73de6e569e35ce92d276ca0d729a7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-23308
-
-https://mail.gnome.org/archives/xml/2022-February/msg00009.html
 ---
- pkgs/development/libraries/libxml2/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ .../development/libraries/libxslt/default.nix | 44 +++++++++++++------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index b71df8982e57..3b7cae36a0ee 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , zlib
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index dd49650e222e..71ad4888c473 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -1,6 +1,13 @@
+-{ lib, stdenv, fetchurl, fetchpatch
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
  , pkg-config
- , autoreconfHook
-@@ -22,7 +21,7 @@
+-, libxml2, findXMLCatalogs, gettext, python, libgcrypt
++, libxml2
++, findXMLCatalogs
++, gettext
++, python
++, libgcrypt
+ , cryptoSupport ? false
+ , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
+ }:
+@@ -9,6 +16,8 @@ stdenv.mkDerivation rec {
+   pname = "libxslt";
+   version = "1.1.34";
  
- stdenv.mkDerivation rec {
-   pname = "libxml2";
--  version = "2.9.12";
-+  version = "2.9.13";
- 
-   outputs = [ "bin" "dev" "out" "man" "doc" ]
-     ++ lib.optional pythonSupport "py"
-@@ -30,7 +29,7 @@ stdenv.mkDerivation rec {
- 
++  outputs = [ "bin" "dev" "out" "man" "doc" ] ++ lib.optional pythonSupport "py";
++
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "KKkvarHzEaz15HhWTEkIjvCsdwkNnHGbvF1Rjx/mLrk=";
-+    sha256 = "J2EwYC0S/khOzANEfuXnWdBGVVj7yda9FE43RTBuvw4=";
-   };
- 
-   patches = [
-@@ -46,13 +45,6 @@ stdenv.mkDerivation rec {
-     #   https://github.com/NixOS/nixpkgs/pull/63174
-     #   https://github.com/NixOS/nixpkgs/pull/72342
-     ./utf8-xmlErrorFuncHandler.patch
--
--    # Work around lxml API misuse.
--    # https://gitlab.gnome.org/GNOME/libxml2/issues/255
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/85b1792e37b131e7a51af98a37f92472e8de5f3f.patch";
--      sha256 = "epqlNs2S0Zczox3KyCB6R2aJKh87lXydlZ0x6tLHweE=";
--    })
+     url = "http://xmlsoft.org/sources/${pname}-${version}.tar.gz";
+     sha256 = "0zrzz6kjdyavspzik6fbkpvfpbd25r2qg6py5nnjaabrsr3bvccq";
+@@ -23,25 +32,34 @@ stdenv.mkDerivation rec {
+     })
    ];
  
-   strictDeps = true;
-@@ -110,7 +102,7 @@ stdenv.mkDerivation rec {
-   '';
+-  outputs = [ "bin" "dev" "out" "man" "doc" ] ++ lib.optional pythonSupport "py";
+-
+   nativeBuildInputs = [
+     pkg-config
+   ];
  
-   preInstall = lib.optionalString pythonSupport ''
--    substituteInPlace python/libxml2mod.la --replace "${python}" "$py"
-+    substituteInPlace python/libxml2mod.la --replace "$dev/${python.sitePackages}" "$py/${python.sitePackages}"
-   '';
+-  buildInputs = [ libxml2.dev ]
+-    ++ lib.optional stdenv.isDarwin gettext
+-    ++ lib.optionals pythonSupport [ libxml2.py python ]
+-    ++ lib.optionals cryptoSupport [ libgcrypt ];
++  buildInputs = [
++    libxml2.dev
++  ] ++ lib.optional stdenv.isDarwin [
++    gettext
++  ] ++ lib.optionals pythonSupport [
++    libxml2.py
++    python
++  ] ++ lib.optionals cryptoSupport [
++    libgcrypt
++  ];
+ 
+-  propagatedBuildInputs = [ findXMLCatalogs ];
++  propagatedBuildInputs = [
++    findXMLCatalogs
++  ];
+ 
+   configureFlags = [
+     "--without-debug"
+     "--without-mem-debug"
+     "--without-debugger"
+-  ] ++ lib.optional pythonSupport "--with-python=${python}"
+-    ++ lib.optional (!cryptoSupport) "--without-crypto";
++  ] ++ lib.optionals pythonSupport [
++    "--with-python=${python}"
++  ] ++ lib.optionals (!cryptoSupport) [
++    "--without-crypto"
++  ];
  
    postFixup = ''
+     moveToOutput bin/xslt-config "$dev"
+@@ -62,7 +80,7 @@ stdenv.mkDerivation rec {
+     description = "A C library and tools to do XSL transformations";
+     license = licenses.mit;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.eelco ];
+-    broken = !(pythonSupport -> libxml2.pythonSupport); # see #73102 for why this is not an assert
++    maintainers = with maintainers; [ eelco ];
++    broken = pythonSupport && !libxml2.pythonSupport; # see #73102 for why this is not an assert
+   };
+ }
