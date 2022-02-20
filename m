@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.873 -> 2.0.875
-Date: Sun, 20 Feb 2022 22:09:21 +0000
-Message-ID: <161108.merged.1645394961@nixpkgs.nixlore.dev>
-In-Reply-To: <161108@nixpkgs.nixlore.dev>
-References: <161108@nixpkgs.nixlore.dev>
+Subject: convert nixos manpages to commonmark
+Date: Sun, 20 Feb 2022 22:11:46 +0000
+Message-ID: <161122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161108
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161122
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb247aaf101b6de04692cfcad7bc54a121ba5a27.
+```
+./nixos/doc/manual/man-configuration.xml
+./nixos/doc/manual/man-nixos-build-vms.xml
+./nixos/doc/manual/man-nixos-enter.xml
+./nixos/doc/manual/man-nixos-generate-config.xml
+./nixos/doc/manual/man-nixos-install.xml
+./nixos/doc/manual/man-nixos-option.xml
+./nixos/doc/manual/man-nixos-rebuild.xml
+./nixos/doc/manual/man-nixos-version.xml
+./nixos/doc/manual/man-pages.xml
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161122
