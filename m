@@ -1,42 +1,20 @@
-From: "jx11r" <jx11r@hotmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/qtile: update examples and descriptions
-Date: Sun, 20 Feb 2022 17:05:17 +0000
-Message-ID: <161087.patch.787953866e0b@nixpkgs.nixlore.dev>
-In-Reply-To: <161087@nixpkgs.nixlore.dev>
-References: <161087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mastodon: apply upstream patch for CVE-2022-0432
+Date: Sun, 20 Feb 2022 17:08:31 +0000
+Message-ID: <161088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161087/commits/787953866e0bb168a281088b19b1c293fdf00d2e
-X-GitHub-Login: jx11r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161088
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/window-managers/qtile.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #160723.
 
-diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
-index 95440af9cf89..93c858332238 100644
---- a/nixos/modules/services/x11/window-managers/qtile.nix
-+++ b/nixos/modules/services/x11/window-managers/qtile.nix
-@@ -16,7 +16,6 @@ in
-         type = types.package;
-         default = pkgs.qtile;
-         defaultText = literalExpression "pkgs.qtile";
--        example = literalExpression "pkgs.unstable.qtile";
-         description = ''
-           Qtile package to use.
-         '';
-@@ -25,10 +24,10 @@ in
-       configFile = mkOption {
-         type = with types; nullOr path;
-         default = null;
--        defaultText = literalExpression "~/.config/qtile/config.py";
-         example = literalExpression "./your_config.py";
-         description = ''
-           Path to the qtile configuration file.
-+          If null, $HOME/.config/qtile/config.py will be used.
-         '';
-       };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161088
+base-commit: cc244a8ef1a6b116e5254d838fdf28a37c370b48
