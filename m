@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] dependencies of fetchurl are not in the binary cache, causing a lengthy rebuild of coreutils, curl etc
-Date: Sun, 20 Feb 2022 17:31:23 +0000
-Message-ID: <115299.closed.1645378283@nixpkgs.nixlore.dev>
-In-Reply-To: <115299@nixpkgs.nixlore.dev>
-References: <115299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages: top-level: {} -> { }
+Date: Sun, 20 Feb 2022 20:07:45 +0000
+Message-ID: <115373.closed.1645387665@nixpkgs.nixlore.dev>
+In-Reply-To: <115373@nixpkgs.nixlore.dev>
+References: <115373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115299
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
