@@ -1,43 +1,58 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coq: Move dune, ocaml and findlib to nativeBuildInputs
-Date: Sun, 20 Feb 2022 21:16:32 +0000
-Message-ID: <161111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coq: Move dune to nativeBuildInputs and add ocaml, findlib and menhir
+Date: Sun, 20 Feb 2022 21:16:33 +0000
+Message-ID: <161111.patch.48df7cdbba18@nixpkgs.nixlore.dev>
+In-Reply-To: <161111@nixpkgs.nixlore.dev>
+References: <161111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161111/commits/48df7cdbba1811b5c4791fc80e89e2b0790adc33
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When overriding with `csdp = null;` coq fails to build (at least when cross compiling).
-Moving dune to nativeBuildInputs and adding ocaml, findlib and menhir to nativeBuildInputs fixes this issue.
-Also moving the `coqide` behind the `buildIde` flag.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161111
-base-commit: b372401cac0b469687c0b1a7a8c1530f9ac5a8a4
+ pkgs/applications/science/logic/coq/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index bdd2796addcd..e9cc106017d5 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -69,7 +69,9 @@ let
+       { case = range "8.7" "8.10";  out = ocamlPackages_4_09; }
+       { case = range "8.5" "8.6";   out = ocamlPackages_4_05; }
+     ] ocamlPackages_4_12;
+-  ocamlBuildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib ]
++  ocamlNativeBuildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib ]
++    ++ optional (versionAtLeast "8.14") ocamlPackages.dune_2;
++  ocamlBuildInputs = []
+     ++ optional (!versionAtLeast "8.10") ocamlPackages.camlp5
+     ++ optional (!versionAtLeast "8.13") ocamlPackages.num
+     ++ optional (versionAtLeast "8.13") ocamlPackages.zarith;
+@@ -129,6 +131,7 @@ self = stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ]
++    ++ ocamlNativeBuildInputs
+     ++ optional buildIde copyDesktopItems
+     ++ optional (buildIde && versionAtLeast "8.10") wrapGAppsHook
+     ++ optional (!versionAtLeast "8.6") gnumake42;
+@@ -137,7 +140,6 @@ self = stdenv.mkDerivation {
+       (if versionAtLeast "8.10"
+        then [ ocamlPackages.lablgtk3-sourceview3 glib gnome.adwaita-icon-theme ]
+        else [ ocamlPackages.lablgtk ])
+-    ++ optional (versionAtLeast "8.14") ocamlPackages.dune_2
+   ;
+ 
+   postPatch = ''
+@@ -168,7 +170,7 @@ self = stdenv.mkDerivation {
+ 
+   prefixKey = "-prefix ";
+ 
+-  buildFlags = [ "revision" "coq" "coqide" ] ++ optional (!versionAtLeast "8.14") "bin/votour";
++  buildFlags = [ "revision" "coq" ] ++ optional buildIde "coqide" ++ optional (!versionAtLeast "8.14") "bin/votour";
+   enableParallelBuilding = true;
+ 
+   createFindlibDestdir = true;
