@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsyslog: 8.2112.0 -> 8.2202.0
-Date: Sun, 20 Feb 2022 12:36:46 +0000
-Message-ID: <161054.patch.156e0e2b071c@nixpkgs.nixlore.dev>
-In-Reply-To: <161054@nixpkgs.nixlore.dev>
-References: <161054@nixpkgs.nixlore.dev>
+Subject: Plasma Mobile Can Work With Pipewire Too.
+Date: Sun, 20 Feb 2022 12:39:20 +0000
+Message-ID: <161055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161054/commits/156e0e2b071c8de44155ab56830192a6586edc87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161055
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/rsyslog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
-index d27985edbc4d..f11a05fdbd64 100644
---- a/pkgs/tools/system/rsyslog/default.nix
-+++ b/pkgs/tools/system/rsyslog/default.nix
-@@ -14,11 +14,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "rsyslog";
--  version = "8.2112.0";
-+  version = "8.2202.0";
- 
-   src = fetchurl {
-     url = "https://www.rsyslog.com/files/download/rsyslog/${pname}-${version}.tar.gz";
--    sha256 = "sha256-aiqXOGHpJm2ze9K3ufZytrlwv810Ojl7ju5rDcSFLEE=";
-+    sha256 = "sha256-5BMIpaFxk5s8vCRunUvTC+ROgBUh4EzZXQUfo4Z9Zzg=";
-   };
- 
-   #patches = [ ./fix-gnutls-detection.patch ];
+Option `services.xserver.desktopManager.plasma5.mobile.enable` enforces `hardware.pulseaudio.enable`, which in turn conflicts with `services.pipewire.pulse.enable`.
+
+### Steps To Reproduce
+
+Enable both `services.xserver.desktopManager.plasma5.mobile.enable` and `services.pipewire.pulse.enable`. Pipewire configuration is implied.
+
+### Expected behavior
+
+Normal rebuild.
+
+### Screenshots
+
+Not applicable.
+
+### Additional context
+
+Plasma Mobile works with Pipewire's Pulseaudio emulation just fine. I watched a couple hours of videos with EasyEffects and switched outputs with zero issues. 
+
+I worked around the Pulseaudio enforcement by completely removing the requirement from `nixos/modules/services/x11/desktop-managers/plasma5.nix`.
+
+The system is built from a configuration flake pointing to [my fork]( https://github.com/Obikawa/nixpkgs/tree/plasma-mobile-pipewire ).
+
+### Notify maintainers
+
+The configuration file does not list maintainers, so the notification goes to the author of the new options: @samueldr .
+
+### Metadata
+
+```console
+[user@system:~]$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.101, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0pre20220127_558c4ee`
+ - channels(root): `"nixos-22.05pre347947.689b76bcf36"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161055
