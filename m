@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kuwii" <kuwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpnc: don't produce non-free binaries by default
-Date: Sat, 19 Feb 2022 22:32:52 +0000
-Message-ID: <145072.merged.1645309972@nixpkgs.nixlore.dev>
-In-Reply-To: <145072@nixpkgs.nixlore.dev>
-References: <145072@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge
+Date: Sun, 20 Feb 2022 14:48:39 +0000
+Message-ID: <145318.c1046254130@nixpkgs.nixlore.dev>
+In-Reply-To: <145318@nixpkgs.nixlore.dev>
+References: <145318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145072
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145318#issuecomment-1046254130
+X-GitHub-Login: kuwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8388c525c3c09715e09357b5547c128f931a7cf3.
+PR is created: #161064
