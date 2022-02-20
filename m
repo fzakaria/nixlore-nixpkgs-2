@@ -1,24 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
-Date: Sun, 20 Feb 2022 21:38:53 +0000
-Message-ID: <160972.c1046326148@nixpkgs.nixlore.dev>
-In-Reply-To: <160972@nixpkgs.nixlore.dev>
-References: <160972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2021-12-13 -> 2022-02-18
+Date: Sun, 20 Feb 2022 21:53:17 +0000
+Message-ID: <160973.r888090112@nixpkgs.nixlore.dev>
+In-Reply-To: <160973@nixpkgs.nixlore.dev>
+References: <160973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#issuecomment-1046326148
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160973#pullrequestreview-888090112
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm almost finished with a full rebuild (from the bootstrap tarball) of this PR plus  #160967 plus #161017 plus `systemdSupport=false` on top of 65c8149cb14200c172782ede4219f53ee1d751dd.
+Approved.
 
-Edit: build has completed.  No systemd:
-
-```
-$ nix-store -q --requisites /nix/store/8rjny00n6rcbg1lb0x484lzbpw53k9ay-sway-unwrapped-1.7.drv | grep systemd
-/nix/store/c8n9kcdddp9np665xz6ri61b383nxvz8-move-systemd-user-units.sh
-```
-
-I did have to turn off `doCheck` and `doInstallCheck` in `libredirect` and `openssh`, but I'm quite certain that those are unrelated regressions in `master`.  Those packages certainly don't depend on `swaywm` or `ffmpeg` so my PRs can't possibly have broken their tests.
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
