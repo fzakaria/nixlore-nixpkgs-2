@@ -1,27 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Flutter fixup
-Date: Sun, 20 Feb 2022 16:52:26 +0000
-Message-ID: <160942.rc810654162@nixpkgs.nixlore.dev>
-In-Reply-To: <160942.rc810654037@nixpkgs.nixlore.dev>
-References: <160942@nixpkgs.nixlore.dev> <160942.rc810654037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.67 -> 1.2.69
+Date: Sun, 20 Feb 2022 16:53:47 +0000
+Message-ID: <161014.merged.1645376027@nixpkgs.nixlore.dev>
+In-Reply-To: <161014@nixpkgs.nixlore.dev>
+References: <161014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160942#discussion_r810654162
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161014
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-> @@ -223,20 +227,25 @@ let
-> [...]
->    '';
->  
-> -  buildPhase = ''
-> -    runHook preBuild
-> +  preConfigurePhases = [ "flutterConfigurePhase" ];
->  
-> +  # avoid cmake phase
-> +  configurePhase = "true";
-
-The user might want to overwrite configurePhase and then it would be skipped. Also using preConfigurePhases not sure if this will work.
+Merged into master as 67ec5238d66153d64af27101920d0d3d1a5a4237.
