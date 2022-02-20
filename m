@@ -1,17 +1,15 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
-Date: Sun, 20 Feb 2022 12:36:48 +0000
-Message-ID: <158034.r888030032@nixpkgs.nixlore.dev>
-In-Reply-To: <158034@nixpkgs.nixlore.dev>
-References: <158034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minecraft-server: correct java options
+Date: Sun, 20 Feb 2022 12:53:07 +0000
+Message-ID: <157978.c1046231477@nixpkgs.nixlore.dev>
+In-Reply-To: <157978@nixpkgs.nixlore.dev>
+References: <157978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034#pullrequestreview-888030032
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157978#issuecomment-1046231477
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rissson <rissson@users.noreply.github.com>
+note that this doesn't change functionality, just an example that would go wrong if people copied it verbatim.
