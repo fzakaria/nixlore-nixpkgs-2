@@ -1,52 +1,57 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] add initial meta.sourceProvenance documentation
-Date: Sun, 20 Feb 2022 19:30:45 +0000
-Message-ID: <161098.patch.9287f366b030@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] meta.sourceProvenance documentation: clarify it is unaffected by changes to meta.license
+Date: Sun, 20 Feb 2022 19:30:46 +0000
+Message-ID: <161098.patch.0b3beebff717@nixpkgs.nixlore.dev>
 In-Reply-To: <161098@nixpkgs.nixlore.dev>
 References: <161098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098/commits/9287f366b030c4fe9478f8a5342e8b5ffb101064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098/commits/0b3beebff7179dc72e32f2c76de47c12752c48a9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit clarifies that the meaning of the `meta.sourceProvenance`
+field is independent of and unaffected by the value of the
+`meta.license` field.  This is based on the intent of the RFC author
+as expressed here:
+
+  https://github.com/NixOS/nixpkgs/pull/161098#issuecomment-1081270201
+
+This clarification is added for two reasons:
+
+1. If in the future there should be some disagreement about what
+   `sourceProvenance` to assign to a package, this may help resolve
+   the disagreement.  Any interpretation of `sourceProvenance` which
+   is influenced by the `meta.license` is clearly an incorrect
+   interpretation.
+
+2. If it should turn out that it is impossible to disentangle
+   `sourceProvenance` from `meta.license`, this would indicate the
+   need for changes to the `sourceProvenance` scheme.  That change
+   might be as simple as replacing the sentence added by this commit
+   with some other sentence explaining how the two fields influence
+   each other.
+
+This commit implements the recommendation made in the paragraph of
+this comments which begins with "Please say this explicitly...":
+
+  https://github.com/NixOS/nixpkgs/pull/161098#issuecomment-1081309089
 ---
- doc/stdenv/meta.chapter.md | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ doc/stdenv/meta.chapter.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index c1bb3f8863fc..2b99a8abf554 100644
+index 2b99a8abf554..475006b1259b 100644
 --- a/doc/stdenv/meta.chapter.md
 +++ b/doc/stdenv/meta.chapter.md
-@@ -249,3 +249,29 @@ Unfree package that cannot be redistributed. You can build it yourself, but you
- ### `lib.licenses.unfreeRedistributableFirmware`, `"unfree-redistributable-firmware"` {#lib.licenses.unfreeredistributablefirmware-unfree-redistributable-firmware}
+@@ -260,6 +260,8 @@ Adding this information helps users who have needs related to build transparency
  
- This package supplies unfree, redistributable firmware. This is a separate value from `unfree-redistributable` because not everybody cares whether firmware is free.
+ The presence of a particular `sourceType` in a package's `meta.sourceProvenance` list indicates that the package contains some components falling into that category, though the *absence* of that `sourceType` does not *guarantee* the absence of that category of `sourceType` in the package's contents. A package with no `meta.sourceProvenance` set implies it has no *known* `sourceType`s other than `fromSource`.
+ 
++The meaning of the `meta.sourceProvenance` attribute does not depend on the value of the `meta.license` attribute.
 +
-+## Source provenance {#sec-meta-sourceProvenance}
-+
-+The value of a package's `meta.sourceProvenance` attribute specifies the provenance of the package's derivation outputs.
-+
-+If a package contains elements that are not built from the original source by a nixpkgs derivation, the `meta.sourceProvenance` attribute should be a list containing one or more value from `lib.sourceTypes` defined in [`nixpkgs/lib/source-types.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/source-types.nix).
-+
-+Adding this information helps users who have needs related to build transparency and supply-chain security to gain some visibility into their installed software or set policy to allow or disallow installation based on source provenance.
-+
-+The presence of a particular `sourceType` in a package's `meta.sourceProvenance` list indicates that the package contains some components falling into that category, though the *absence* of that `sourceType` does not *guarantee* the absence of that category of `sourceType` in the package's contents. A package with no `meta.sourceProvenance` set implies it has no *known* `sourceType`s other than `fromSource`.
-+
-+### `lib.sourceTypes.fromSource` {#lib.sourceTypes.fromSource}
-+
-+Package elements which are produced by a nixpkgs derivation which builds them from source code.
-+
-+### `lib.sourceTypes.binaryNativeCode` {#lib.sourceTypes.binaryNativeCode}
-+
-+Native code to be executed on the target system's CPU, built by a third party. This includes packages which wrap a downloaded AppImage or Debian package.
-+
-+### `lib.sourceTypes.binaryFirmware` {#lib.sourceTypes.binaryFirmware}
-+
-+Code to be executed on a peripheral device or embedded controller, built by a third party.
-+
-+### `lib.sourceTypes.binaryBytecode` {#lib.sourceTypes.binaryBytecode}
-+
-+Code to run on a VM interpreter or JIT compiled into bytecode by a third party. This includes packages which download Java `.jar` files from another source.
+ ### `lib.sourceTypes.fromSource` {#lib.sourceTypes.fromSource}
+ 
+ Package elements which are produced by a nixpkgs derivation which builds them from source code.
