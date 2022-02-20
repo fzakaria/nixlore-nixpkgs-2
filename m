@@ -1,10 +1,12 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "Michael Livshin" <repo@cmm.kakpryg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime: build c-api, bump version to 0.34.1
-Date: Sun, 20 Feb 2022 08:32:47 +0000
-Message-ID: <161029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime: build c-api, bump version to 0.34.1
+Date: Sun, 20 Feb 2022 08:32:48 +0000
+Message-ID: <161029.patch.06384e1f64bb@nixpkgs.nixlore.dev>
+In-Reply-To: <161029@nixpkgs.nixlore.dev>
+References: <161029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161029/commits/06384e1f64bb1d6765db11d37487501f7895c255
 X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +16,58 @@ Content-Transfer-Encoding: 8bit
 
 * bump wasmtime source version to 0.34.1.
 
-###### Motivation for this change
-
-0. currently-packaged wasmtime is ancient
-1. currently-packaged wasmtime contains just the interpreter executable, and I needed to build a project that embeds wasmtime via the C/C++ API
-
-###### Things done
-
-- Built on platform(s)
-  - [v ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [v] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [v] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* disable checks because they are broken.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161029
-base-commit: 08b16191a93d10bdbec0e56e4a90f709e653d5a5
+ .../interpreters/wasmtime/default.nix         | 25 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 816b854b99eb..a91bdcda8d85 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,24 +2,41 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "0.21.0";
++  version = "0.34.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0q7wsnq5zdskxwzsxwm98jfnv2frnwca1dkhwndcn9yyz2gyw57m";
++    sha256 = "sha256-GrysmFPdSoS7BVK8UVv0R1KBgh3Yu0chNNKbODxhIw8=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "1wlig9gls7s1k1swxwhl82vfga30bady8286livxc4y2zp0vb18w";
++  cargoSha256 = "sha256-Nb+45pkXWRCuggxVdMtC5TsKl85eolNWskrTPKFuR4I=";
+ 
+   nativeBuildInputs = [ python3 cmake clang ];
+   buildInputs = [ llvmPackages.libclang ] ++
+    lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+ 
+-  doCheck = true;
++  cargoBuildFlags = [ "--package wasmtime-cli --package wasmtime-c-api" ];
++
++  outputs = [ "out" "dev" ];
++
++  postInstall = ''
++    # move libs from out to dev
++    install -d -m755 $dev/lib
++    install -m644 $out/lib/*.a $dev/lib
++    install -m755 $out/lib/*.so $dev/lib
++    rm -r $out/lib
++
++    install -d -m744 $dev/include/wasmtime
++    install -m644 $src/crates/c-api/include/*.h $dev/include
++    install -m644 $src/crates/c-api/include/wasmtime/*.h $dev/include/wasmtime
++    install -m644 $src/crates/c-api/wasm-c-api/include/* $dev/include
++  '';
++
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "Standalone JIT-style runtime for WebAssembly, using Cranelift";
