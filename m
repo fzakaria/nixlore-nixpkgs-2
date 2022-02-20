@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certipy: unstable-2021-11-08 -> 2.0
-Date: Sun, 20 Feb 2022 14:35:00 +0000
-Message-ID: <161069.c1046251342@nixpkgs.nixlore.dev>
-In-Reply-To: <161069@nixpkgs.nixlore.dev>
-References: <161069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: only run iso and boot tests on stable branch
+Date: Sun, 20 Feb 2022 14:37:14 +0000
+Message-ID: <161070.c1046251814@nixpkgs.nixlore.dev>
+In-Reply-To: <161070@nixpkgs.nixlore.dev>
+References: <161070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161069#issuecomment-1046251342
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161070#issuecomment-1046251814
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  3 packages built:
-
-- certipy
-- python310Packages.dsinternals
-- python39Packages.dsinternals
+https://discourse.nixos.org/t/considering-new-installation-approaches/17778/11
