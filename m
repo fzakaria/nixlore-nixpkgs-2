@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "a-vorobiev" <a-vorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: use unique IDs for networks and credentials
-Date: Sun, 20 Feb 2022 10:54:25 +0000
-Message-ID: <158505.merged.1645354465@nixpkgs.nixlore.dev>
-In-Reply-To: <158505@nixpkgs.nixlore.dev>
-References: <158505@nixpkgs.nixlore.dev>
+Subject: Re: Package request: emptty
+Date: Sun, 20 Feb 2022 11:06:40 +0000
+Message-ID: <158258.c1046212906@nixpkgs.nixlore.dev>
+In-Reply-To: <158258@nixpkgs.nixlore.dev>
+References: <158258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158505
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158258#issuecomment-1046212906
+X-GitHub-Login: a-vorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5323960dc069e65ec5743650c55b73bd5af599a.
+Is that free for grabs? I'ld like to start contributing to NixOS, this one looks pretty straightforward to start with.
