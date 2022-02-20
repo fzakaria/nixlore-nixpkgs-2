@@ -1,27 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "titanous" <titanous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seatd: honor systemdSupport attr
-Date: Sun, 20 Feb 2022 00:22:49 +0000
-Message-ID: <160967.rc810552278@nixpkgs.nixlore.dev>
-In-Reply-To: <160967.rc810550018@nixpkgs.nixlore.dev>
-References: <160967@nixpkgs.nixlore.dev> <160967.rc810550018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] temporal: include database schemas
+Date: Sun, 20 Feb 2022 00:25:20 +0000
+Message-ID: <160984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160967#discussion_r810552278
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160984
+X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-> @@ -25,9 +25,11 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  buildInputs = [ systemd ];
-> +  buildInputs = lib.optionals systemdSupport [ systemd ];
->  
-> -  mesonFlags = [ "-Dlibseat-logind=systemd" "-Dlibseat-builtin=enabled" ];
-> +  mesonFlags = if systemdSupport
-> +               then [ "-Dlibseat-logind=systemd" "-Dlibseat-builtin=enabled" ]
-> +               else [ "-Dserver=enabled" "-Dseatd=enabled" "-Dlogind=disabled" "-Dauto_features=auto" ];
+###### Motivation for this change
 
-Sorry about that, let me clean it up.
+Include database schemas in temporal package, these are required for installation/upgrade.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/160984
+base-commit: 032df61bacd35d470120043145ddc98b31ded149
