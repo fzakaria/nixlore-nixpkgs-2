@@ -1,19 +1,27 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prosody: fixes
-Date: Sun, 20 Feb 2022 17:09:25 +0000
-Message-ID: <159366.c1046281174@nixpkgs.nixlore.dev>
-In-Reply-To: <159366@nixpkgs.nixlore.dev>
-References: <159366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/90] meson: add Rust cross support
+Date: Sun, 20 Feb 2022 22:51:17 +0000
+Message-ID: <159064.rc810697268@nixpkgs.nixlore.dev>
+In-Reply-To: <159064.rc804427532@nixpkgs.nixlore.dev>
+References: <159064@nixpkgs.nixlore.dev> <159064.rc804427532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159366#issuecomment-1046281174
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064#discussion_r810697268
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess [16d0b4a](https://github.com/NixOS/nixpkgs/commit/16d0b4a69f94adb523da8732b231b0d1738bd713) shouldn't have been merged, since the bug it works around was already fixed?
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -63,7 +65,33 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +  cpuFamily = with stdenv.targetPlatform;
+> +    /**/ if isAarch32 then "arm"
+> +    else if isAarch64 then "aarch64"
+> +    else if isx86_32  then "x86"
+> +    else if isx86_64  then "x86_64"
+> +    else parsed.cpu.family + builtins.toString parsed.cpu.bits;
+> +
+> +  crossFile = if stdenv.hostPlatform == stdenv.targetPlatform then null else
 
-Well no, the fix is still stuck in staging at the moment. I'd been waiting to make a revert PR because I wasn't sure how quickly it was going to run through staging-next but I should go ahead and just do that now.
-
-EDIT: see  #161091
+Yeah putting it in `stdenv` is gross, but i think it is better so that we avoid a target-sensative meson.
