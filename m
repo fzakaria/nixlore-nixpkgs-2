@@ -1,57 +1,43 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Robert Scott" <github@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] meta.sourceProvenance documentation: clarify it is unaffected by changes to meta.license
-Date: Sun, 20 Feb 2022 19:30:46 +0000
-Message-ID: <161098.patch.0b3beebff717@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] meta.sourceProvenance: disallow string values
+Date: Sun, 20 Feb 2022 19:30:47 +0000
+Message-ID: <161098.patch.80ce947e7265@nixpkgs.nixlore.dev>
 In-Reply-To: <161098@nixpkgs.nixlore.dev>
 References: <161098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098/commits/0b3beebff7179dc72e32f2c76de47c12752c48a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098/commits/80ce947e72654ffda624b6ca4363e97621572f38
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit clarifies that the meaning of the `meta.sourceProvenance`
-field is independent of and unaffected by the value of the
-`meta.license` field.  This is based on the intent of the RFC author
-as expressed here:
+strings complicate reasoning about values and may not be needed with `sourceProvenance`
 
-  https://github.com/NixOS/nixpkgs/pull/161098#issuecomment-1081270201
-
-This clarification is added for two reasons:
-
-1. If in the future there should be some disagreement about what
-   `sourceProvenance` to assign to a package, this may help resolve
-   the disagreement.  Any interpretation of `sourceProvenance` which
-   is influenced by the `meta.license` is clearly an incorrect
-   interpretation.
-
-2. If it should turn out that it is impossible to disentangle
-   `sourceProvenance` from `meta.license`, this would indicate the
-   need for changes to the `sourceProvenance` scheme.  That change
-   might be as simple as replacing the sentence added by this commit
-   with some other sentence explaining how the two fields influence
-   each other.
-
-This commit implements the recommendation made in the paragraph of
-this comments which begins with "Please say this explicitly...":
-
-  https://github.com/NixOS/nixpkgs/pull/161098#issuecomment-1081309089
+Co-authored-by: Alexander Foremny <aforemny@posteo.de>
 ---
- doc/stdenv/meta.chapter.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/stdenv/generic/check-meta.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 2b99a8abf554..475006b1259b 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -260,6 +260,8 @@ Adding this information helps users who have needs related to build transparency
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 1be306fd3969..5252711c8ca0 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -92,7 +92,7 @@ let
+   hasSourceProvenance = attrs:
+     attrs ? meta.sourceProvenance;
  
- The presence of a particular `sourceType` in a package's `meta.sourceProvenance` list indicates that the package contains some components falling into that category, though the *absence* of that `sourceType` does not *guarantee* the absence of that category of `sourceType` in the package's contents. A package with no `meta.sourceProvenance` set implies it has no *known* `sourceType`s other than `fromSource`.
+-  isNonSource = sourceTypes: lib.lists.any (t: !t.isSource or true) sourceTypes;
++  isNonSource = sourceTypes: lib.lists.any (t: !t.isSource) sourceTypes;
  
-+The meaning of the `meta.sourceProvenance` attribute does not depend on the value of the `meta.license` attribute.
-+
- ### `lib.sourceTypes.fromSource` {#lib.sourceTypes.fromSource}
- 
- Package elements which are produced by a nixpkgs derivation which builds them from source code.
+   hasNonSourceProvenance = attrs:
+     hasSourceProvenance attrs &&
+@@ -260,7 +260,7 @@ let
+     downloadPage = str;
+     changelog = either (listOf str) str;
+     license = either (listOf lib.types.attrs) (either lib.types.attrs str);
+-    sourceProvenance = either (listOf lib.types.attrs) (either lib.types.attrs str);
++    sourceProvenance = either (listOf lib.types.attrs) lib.types.attrs;
+     maintainers = listOf (attrsOf str);
+     priority = int;
+     platforms = listOf str;
