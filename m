@@ -1,54 +1,59 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] librest: propagate dependencies listed in Required
-Date: Sun, 20 Feb 2022 19:53:43 +0000
-Message-ID: <161101.patch.3d1a53e4a4e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] librest: build developer docs
+Date: Sun, 20 Feb 2022 19:53:44 +0000
+Message-ID: <161101.patch.0c68f9b952c7@nixpkgs.nixlore.dev>
 In-Reply-To: <161101@nixpkgs.nixlore.dev>
 References: <161101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161101/commits/3d1a53e4a4e33a02be134daf81b4b4b0447fef13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161101/commits/0c68f9b952c73d9306fc10e506885d59fc4d68f4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are listed in the pkg-config file so we need to propagate them for them to be found.
-
-Also split outputs to avoid dev outputs of propagated dependencies in the closure.
 ---
- pkgs/development/libraries/librest/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/librest/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/librest/default.nix b/pkgs/development/libraries/librest/default.nix
-index 0c885f0764b5..292558e45947 100644
+index 292558e45947..ce2df9cc9a8a 100644
 --- a/pkgs/development/libraries/librest/default.nix
 +++ b/pkgs/development/libraries/librest/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , glib
+@@ -6,6 +6,9 @@
  , libsoup
-+, libxml2
+ , libxml2
  , gobject-introspection
++, gtk-doc
++, docbook-xsl-nons
++, docbook_xml_dtd_412
  , gnome
  }:
-@@ -12,6 +13,8 @@ stdenv.mkDerivation rec {
+ 
+@@ -13,7 +16,7 @@ stdenv.mkDerivation rec {
    pname = "rest";
    version = "0.8.1";
  
-+  outputs = [ "out" "dev" ];
-+
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "devdoc" ];
+ 
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "0513aad38e5d3cedd4ae3c551634e3be1b9baaa79775e53b2dba9456f15b01c9";
-@@ -22,9 +25,10 @@ stdenv.mkDerivation rec {
+@@ -23,6 +26,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
      gobject-introspection
++    gtk-doc
++    docbook-xsl-nons
++    docbook_xml_dtd_412
    ];
  
--  buildInputs = [
-+  propagatedBuildInputs = [
-     glib
-     libsoup
-+    libxml2
+   propagatedBuildInputs = [
+@@ -32,6 +38,7 @@ stdenv.mkDerivation rec {
    ];
  
    configureFlags = [
++    "--enable-gtk-doc"
+     # Remove when https://gitlab.gnome.org/GNOME/librest/merge_requests/2 is merged.
+     "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt"
+   ];
