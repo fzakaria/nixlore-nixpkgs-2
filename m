@@ -1,31 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gdu: add maintainer
-Date: Sun, 20 Feb 2022 00:17:24 +0000
-Message-ID: <160983.patch.451c39e64928@nixpkgs.nixlore.dev>
-In-Reply-To: <160983@nixpkgs.nixlore.dev>
-References: <160983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] multimc: init
+Date: Sun, 20 Feb 2022 00:19:36 +0000
+Message-ID: <160960.rc810552072@nixpkgs.nixlore.dev>
+In-Reply-To: <160960.patch.c01bca038ae0@nixpkgs.nixlore.dev>
+References: <160960@nixpkgs.nixlore.dev> <160960.patch.c01bca038ae0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160983/commits/451c39e6492844db656c86dc4c89125ffbbdb383
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#discussion_r810552072
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gdu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+> @@ -199,6 +199,12 @@
+>            <link linkend="opt-services.moosefs">moosefs</link>.
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          <link xlink:href="https://github.com/PolyMC/PolyMC">polymc</link>,
+> +          a free, open source launcher for Minecraft.
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index c5da5b2d5c62..4204bf8994b2 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -45,7 +45,7 @@ buildGoModule rec {
-     '';
-     homepage = "https://github.com/dundee/gdu";
-     license = with licenses; [ mit ];
--    maintainers = [ maintainers.fab ];
-+    maintainers = [ maintainers.fab maintainers.zowoq ];
-     platforms = platforms.unix;
-   };
- }
+```suggestion
+          an open source launcher for Minecraft.
+```
