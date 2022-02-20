@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iterm2: fix build
-Date: Sun, 20 Feb 2022 16:58:32 +0000
-Message-ID: <160417.rc810654876@nixpkgs.nixlore.dev>
-In-Reply-To: <160417.rc810640497@nixpkgs.nixlore.dev>
-References: <160417@nixpkgs.nixlore.dev> <160417.rc810640497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.3.5 -> 21.3.6
+Date: Sun, 20 Feb 2022 17:09:57 +0000
+Message-ID: <160494.c1046281285@nixpkgs.nixlore.dev>
+In-Reply-To: <160494@nixpkgs.nixlore.dev>
+References: <160494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160417#discussion_r810654876
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160494#issuecomment-1046281285
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-> @@ -1,48 +1,35 @@
-> [...]
-> - and available in the expected place. The values of sandboxProfile
-> - are copied pretty directly from the MacVim derivation, which
-> - is also impure. In order to build you at least need the `sandbox`
-> - option set to `relaxed` or `false`.
-> + This cannot be built from source as it requires entitlements and
-> + for that it needs to be code signed. Automatic updates will have
-> + to be disabled via preferences instead of at build time.
->   */
-
-It makes only a few bytes difference removing rec and replacing it with let in and there is no need here.
+@vcunat sorry, I'm still too unfamiliar with our `staging` process to properly understand all of the implications.
+Does that mean I should target `staging` instead (or wait for a PR to merge `staging-next` back into `master` (as `staging` was merged into `staging-next` at that point)) to avoid causing unnecessary rebuilds on `staging-next` (simplified summary)?
