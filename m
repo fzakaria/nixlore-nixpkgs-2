@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: 1.48.5 -> 1.49.1
-Date: Sun, 20 Feb 2022 11:42:44 +0000
-Message-ID: <160309.merged.1645357364@nixpkgs.nixlore.dev>
-In-Reply-To: <160309@nixpkgs.nixlore.dev>
-References: <160309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] droidmote: init at 3.0.6
+Date: Sun, 20 Feb 2022 12:02:18 +0000
+Message-ID: <160246.rc810614790@nixpkgs.nixlore.dev>
+In-Reply-To: <160246.rc810602612@nixpkgs.nixlore.dev>
+References: <160246@nixpkgs.nixlore.dev> <160246.rc810602612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160309
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160246#discussion_r810614790
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dfbed792e43fe8f81e5265306cb515aaf0fb1be2.
+> diff --git a/pkgs/tools/inputmethods/droidmote/default.nix b/pkgs/tools/inputmethods/droidmote/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    };
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "droidmote";
+> +  version = "3.0.6";
+> +
+> +  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsurpported system: ${stdenv.hostPlatform.system}");
+
+Oh thx for the review. I'll correct it today.
