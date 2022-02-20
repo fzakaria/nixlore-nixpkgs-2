@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxPython: 4.1.0 -> 4.1.1
-Date: Sun, 20 Feb 2022 01:02:59 +0000
-Message-ID: <135607.merged.1645318979@nixpkgs.nixlore.dev>
-In-Reply-To: <135607@nixpkgs.nixlore.dev>
-References: <135607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush: 2.1 -> 2.1.90
+Date: Sun, 20 Feb 2022 16:23:26 +0000
+Message-ID: <135983.c1046272330@nixpkgs.nixlore.dev>
+In-Reply-To: <135983@nixpkgs.nixlore.dev>
+References: <135983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135607
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135983#issuecomment-1046272330
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f2404dedb8dc6984c028b9d56ea5c1b1061ca02.
+v2.2 is out
