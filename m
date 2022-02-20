@@ -1,56 +1,30 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] libxml2: switch to gnome mirrors
-Date: Sun, 20 Feb 2022 14:41:47 +0000
-Message-ID: <161071.patch.ce668865b942@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] libxml2: Add myself as a maintainer
+Date: Sun, 20 Feb 2022 14:41:48 +0000
+Message-ID: <161071.patch.33ee72f4b130@nixpkgs.nixlore.dev>
 In-Reply-To: <161071@nixpkgs.nixlore.dev>
 References: <161071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071/commits/ce668865b942d3d4c10da051751dcc2551a6cbab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071/commits/33ee72f4b130eaee659a931db32c4bdeacee66d0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New versions will only be published there.
-
-Also add GNOME update script.
 ---
- pkgs/development/libraries/libxml2/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libxml2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index fcfc8c708c4d..f665cae8c671 100644
+index f665cae8c671..7268b70c216e 100644
 --- a/pkgs/development/libraries/libxml2/default.nix
 +++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -15,6 +15,7 @@
- , icu ? null
- , enableShared ? stdenv.hostPlatform.libc != "msvcrt" && !stdenv.hostPlatform.isStatic
- , enableStatic ? !enableShared
-+, gnome
- }:
- 
- stdenv.mkDerivation rec {
-@@ -26,8 +27,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optional (enableStatic && enableShared) "static";
- 
-   src = fetchurl {
--    url = "http://xmlsoft.org/sources/${pname}-${version}.tar.gz";
--    sha256 = "14hxwzmf5xqppx77z7i0ni9lpzg1a84dqpf8j8l1fvy570g6imn8";
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "KKkvarHzEaz15HhWTEkIjvCsdwkNnHGbvF1Rjx/mLrk=";
+@@ -134,6 +134,6 @@ stdenv.mkDerivation rec {
+     description = "XML parsing library for C";
+     license = licenses.mit;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ eelco ];
++    maintainers = with maintainers; [ eelco jtojnar ];
    };
- 
-   patches = [
-@@ -121,6 +122,11 @@ stdenv.mkDerivation rec {
-   passthru = {
-     inherit version;
-     pythonSupport = pythonSupport;
-+
-+    updateScript = gnome.updateScript {
-+      packageName = pname;
-+      versionPolicy = "none";
-+    };
-   };
- 
-   meta = with lib; {
+ }
