@@ -1,15 +1,19 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
-Date: Sun, 20 Feb 2022 20:51:18 +0000
-Message-ID: <160951.c1046318445@nixpkgs.nixlore.dev>
-In-Reply-To: <160951@nixpkgs.nixlore.dev>
-References: <160951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] multimc: init
+Date: Sun, 20 Feb 2022 21:14:24 +0000
+Message-ID: <160960.rc810685357@nixpkgs.nixlore.dev>
+In-Reply-To: <160960.rc810549865@nixpkgs.nixlore.dev>
+References: <160960@nixpkgs.nixlore.dev> <160960.rc810549865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#issuecomment-1046318445
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160960#discussion_r810685357
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively, could we just make this not depend on wireguard-go ever, at all? It doesn't need that.
+> diff --git a/pkgs/games/multimc/run.sh b/pkgs/games/multimc/run.sh
+> @@ -0,0 +1,39 @@
+> +#!/bin/bash
+
+I don't see any branding issues here, only that you're not actually packaging multimc in a reproducible way. The download of the binary should be locked to a specific revision. I imagine discussion around this topic would go in the same direction regardless of the linux distribution who's repos you'd be trying to introduce such a package into.
