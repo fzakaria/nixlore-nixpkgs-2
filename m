@@ -1,18 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome v2022.1.4 fails to compile esp32 firmware
-Date: Sun, 20 Feb 2022 22:19:15 +0000
-Message-ID: <161114.c1046333058@nixpkgs.nixlore.dev>
-In-Reply-To: <161114@nixpkgs.nixlore.dev>
-References: <161114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-02-17 -> 2022-02-19
+Date: Sun, 20 Feb 2022 22:21:39 +0000
+Message-ID: <161089.r888093293@nixpkgs.nixlore.dev>
+In-Reply-To: <161089@nixpkgs.nixlore.dev>
+References: <161089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161114#issuecomment-1046333058
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161089#pullrequestreview-888093293
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt @dotlambda 
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/bb247aaf101b6de04692cfcad7bc54a121ba5a27/pkgs/tools/misc/esphome/default.nix#L37
-https://github.com/NixOS/nixpkgs/blob/bb247aaf101b6de04692cfcad7bc54a121ba5a27/pkgs/tools/misc/esphome/default.nix#L69
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
