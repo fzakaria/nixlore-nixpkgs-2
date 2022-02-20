@@ -1,41 +1,25 @@
-From: "Calvin Beck" <hobbes@ualberta.ca>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.git-annex: Add shellPath for the git-annex-shell.
-Date: Sun, 20 Feb 2022 04:37:10 +0000
-Message-ID: <161002.patch.89eac7cd9117@nixpkgs.nixlore.dev>
-In-Reply-To: <161002@nixpkgs.nixlore.dev>
-References: <161002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.git-annex: Add shellPath for the git-annex-shell.
+Date: Sun, 20 Feb 2022 04:41:44 +0000
+Message-ID: <161002.rc810569078@nixpkgs.nixlore.dev>
+In-Reply-To: <161002.patch.89eac7cd9117@nixpkgs.nixlore.dev>
+References: <161002@nixpkgs.nixlore.dev> <161002.patch.89eac7cd9117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161002/commits/89eac7cd9117ec2d861db22cd2d805d2eeef6309
-X-GitHub-Login: Chobbes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161002#discussion_r810569078
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git annex provides a login shell for restricted access:
-https://git-annex.branchable.com/git-annex-shell/
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -92,6 +92,8 @@ self: super: {
+>          rm -r $out/doc/?ndroid*
+>        '';
+>      };
+> +
+> +    passthru.shellPath = "/bin/git-annex-shell";
 
-This was not exposed with `passthru.shellPath` before, so you could
-not set a user's shell to `haskellPackages.git-annex` declaratively
-before this change.
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Could you add a short comment here explaining this?  (Basically just what you said in the body of your PR)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4cf5867c6571..b95f53758fd0 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -92,6 +92,12 @@ self: super: {
-         rm -r $out/doc/?ndroid*
-       '';
-     };
-+
-+    # Git annex provides a restricted login shell. Setting
-+    # passthru.shellPath here allows a user's login shell to be set to
-+    # `git-annex-shell` by making `shell = haskellPackages.git-annex`.
-+    # https://git-annex.branchable.com/git-annex-shell/
-+    passthru.shellPath = "/bin/git-annex-shell";
-   }) super.git-annex;
- 
-   # Fix test trying to access /home directory
+And could you change the base branch from `master` to `haskell-updates`?  We try to send all haskell-related PRs to the `haskell-updates` branch.
