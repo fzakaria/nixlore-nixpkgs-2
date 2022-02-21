@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vieb: 6.2.0 -> 7.1.1
-Date: Mon, 21 Feb 2022 02:11:42 +0000
-Message-ID: <161145.patch.01c95f7be56f@nixpkgs.nixlore.dev>
-In-Reply-To: <161145@nixpkgs.nixlore.dev>
-References: <161145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aliases.nix: convert or remove aliases older than 2019-06-01
+Date: Mon, 21 Feb 2022 02:14:04 +0000
+Message-ID: <161146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161145/commits/01c95f7be56fed37a4494d8200ad72a2a01931ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161146
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vieb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+old non-throw aliases are converted into throws
+and old throws are removed
 
-diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
-index fbd0df2fd3ad..09e96e741b70 100644
---- a/pkgs/applications/networking/browsers/vieb/default.nix
-+++ b/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -2,13 +2,13 @@
- 
- mkYarnPackage rec {
-   pname = "vieb";
--  version = "6.2.0";
-+  version = "7.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "Jelmerro";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-FuaN9iUxR5Y6SnNmuegmNJXn1BYKgcobquTL3thuByM=";
-+    sha256 = "sha256-03/xN7DMhJ/hHcTHU/M4gAzRVbEacMoscnHfQgKuLp8=";
-   };
- 
-   packageJSON = ./package.json;
+./alias/maintainers/scripts/remove-old-aliases.py --file ./pkgs/top-level/aliases.nix --year 2019 --month 6
+
+###### Motivation for this change
+
+###### Things done
+Converted and removed with my script https://github.com/NixOS/nixpkgs/pull/152162
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161146
+base-commit: 3bfc9a1cc614cd2ba4506d4f833e8367c8f5a7b2
