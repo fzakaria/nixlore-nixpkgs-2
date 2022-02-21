@@ -1,15 +1,15 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivaldi: Enable wayland support
-Date: Wed, 16 Feb 2022 21:28:00 +0000
-Message-ID: <126652.c1042326724@nixpkgs.nixlore.dev>
-In-Reply-To: <126652@nixpkgs.nixlore.dev>
-References: <126652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Mon, 21 Feb 2022 13:50:43 +0000
+Message-ID: <126674.c1046901821@nixpkgs.nixlore.dev>
+In-Reply-To: <126674@nixpkgs.nixlore.dev>
+References: <126674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126652#issuecomment-1042326724
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#issuecomment-1046901821
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, I didn't have the pipewire experiment enabled under chrome:flags, and with the flag set wayland screen sharing works. Care to look at the PR?
+- [ ] FAQ: Why don't build-tool-depends work with cabal v2 command?
