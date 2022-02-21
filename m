@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pridecat: init at unstable-2020-06-19
-Date: Mon, 21 Feb 2022 02:42:57 +0000
-Message-ID: <161140.rc810741615@nixpkgs.nixlore.dev>
+Date: Mon, 21 Feb 2022 02:43:31 +0000
+Message-ID: <161140.rc810741740@nixpkgs.nixlore.dev>
 In-Reply-To: <161140.patch.3e3d28cc36e3@nixpkgs.nixlore.dev>
 References: <161140@nixpkgs.nixlore.dev> <161140.patch.3e3d28cc36e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161140#discussion_r810741615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161140#discussion_r810741740
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,9 @@ Content-Transfer-Encoding: 8bit
 > +{ lib, stdenv, fetchgit }:
 > +
 > +let commit = "92396b11459e7a4b5e8ff511e99d18d7a1589c96";
+> +
+> +in stdenv.mkDerivation {
+> +  pname = "pridecat";
+> +  version = "2020-06-19";
 
-Why are you using a let-binding for a literal that you only use once?
+`2020-06-19` -> `unstable-2020-06-19`
