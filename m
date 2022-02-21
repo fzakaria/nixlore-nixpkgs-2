@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.37.10 -> 0.38
-Date: Mon, 21 Feb 2022 15:44:04 +0000
-Message-ID: <160822.closed.1645458244@nixpkgs.nixlore.dev>
-In-Reply-To: <160822@nixpkgs.nixlore.dev>
-References: <160822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-rollouts: init at 1.1.1
+Date: Mon, 21 Feb 2022 16:20:22 +0000
+Message-ID: <160862.rc811279554@nixpkgs.nixlore.dev>
+In-Reply-To: <160862.rc810468551@nixpkgs.nixlore.dev>
+References: <160862@nixpkgs.nixlore.dev> <160862.rc810468551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160822
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160862#discussion_r811279554
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/cluster/argo-rollouts/default.nix b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = "1rmw80lvs9qj2d195rvhzz8xrbx71dirv1c0grc113d18q609qwj";
+> +
+> +  # Disable tests since some test fail because of missing test data
+> +  doCheck = false;
+> +
+> +  runVend = true;
+
+Fixed, thanks!
