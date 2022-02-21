@@ -1,36 +1,84 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains: update
-Date: Mon, 21 Feb 2022 08:06:17 +0000
-Message-ID: <161186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrians: update
+Date: Mon, 21 Feb 2022 08:06:18 +0000
+Message-ID: <161186.patch.7f5fe1555656@nixpkgs.nixlore.dev>
+In-Reply-To: <161186@nixpkgs.nixlore.dev>
+References: <161186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161186/commits/7f5fe155565666f563bcb66b17b06d8b65aad4bb
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161186
-base-commit: 8676aade58595dbec7c97edd14a3a52b1b9bbea5
+ .../applications/editors/jetbrains/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 3f07b10a329d..5f4700c1662b 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -251,12 +251,12 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2021.3.2"; /* updated by script */
++    version = "2021.3.3"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "029xim3a6ijqdbzwxan189ydcy5b0ry2qqc70fipp8ic5z5iai3b"; /* updated by script */
++      sha256 = "03gil00srq3jljc13iyb7v1yc6l6yhdhqm9d1ld2j2pympl6p61m"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+     update-channel = "CLion RELEASE"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
+@@ -316,13 +316,13 @@ in
+ 
+   mps = buildMps rec {
+     name = "mps-${version}";
+-    version = "2021.2.3"; /* updated by script */
+-    versionMajorMinor = "2021.2"; /* updated by script */
++    version = "2021.3"; /* updated by script */
++    versionMajorMinor = "2021.3"; /* updated by script */
+     description = "Create your own domain-specific language";
+     license = lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/mps/${versionMajorMinor}/MPS-${version}.tar.gz";
+-      sha256 = "1j33b48ki1xw7xb1hr8k2jz7d78h0qcr1b5gql7i40d7szq0iy10"; /* updated by script */
++      sha256 = "0zw5xqdlhjfg0smfjl8xy7drf9spiwqbmqq8z22x4zb61lpvdbp9"; /* updated by script */
+     };
+     wmClass = "jetbrains-mps";
+     update-channel = "MPS RELEASE";
+@@ -330,12 +330,12 @@ in
+ 
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2021.3.1"; /* updated by script */
++    version = "2021.3.2"; /* updated by script */
+     description = "Professional IDE for Web and PHP developers";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "011i3jgfnb2h64ikbm3wi1vfhzm50mwwy9nksl71nzllj3kz111x"; /* updated by script */
++      sha256 = "1qi0zq3gzcfnikky37g2dqgmzm7r1883k6asris8nph389qk86vn"; /* updated by script */
+     };
+     wmClass = "jetbrains-phpstorm";
+     update-channel = "PhpStorm RELEASE";
+@@ -395,12 +395,12 @@ in
+ 
+   webstorm = buildWebStorm rec {
+     name = "webstorm-${version}";
+-    version = "2021.3.1"; /* updated by script */
++    version = "2021.3.2"; /* updated by script */
+     description = "Professional IDE for Web and JavaScript development";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webstorm/WebStorm-${version}.tar.gz";
+-      sha256 = "1f918cj76b79x0d2hhv78mvmki5d1dps8nsx7i50wn2qzdml4kc6"; /* updated by script */
++      sha256 = "0q2hn48499hv7licpl84ly0bhiizya8a69dl2vjvgscj3cdkr98q"; /* updated by script */
+     };
+     wmClass = "jetbrains-webstorm";
+     update-channel = "WebStorm RELEASE";
