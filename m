@@ -1,30 +1,55 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bird: change runtstatedir to systemd convention
-Date: Mon, 21 Feb 2022 08:46:25 +0000
-Message-ID: <161193.patch.a5276e1fbdb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/bird: improve systemd hardening / capability set
+Date: Mon, 21 Feb 2022 08:46:26 +0000
+Message-ID: <161193.patch.ad161944605a@nixpkgs.nixlore.dev>
 In-Reply-To: <161193@nixpkgs.nixlore.dev>
 References: <161193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193/commits/a5276e1fbdb1773554fb882ad4432116b9b4d918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193/commits/ad161944605a00dbf036dee4eea10eab8a286121
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+aligned with https://github.com/archlinux/svntogit-packages/blob/packages/bird/trunk/bird.service#L20-L21
 ---
- pkgs/servers/bird/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/networking/bird.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
-index 259367712115..34d1aab3286b 100644
---- a/pkgs/servers/bird/default.nix
-+++ b/pkgs/servers/bird/default.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--localstatedir=/var"
-+    "--runstatedir=/run/bird"
-   ];
- 
-   passthru.tests = nixosTests.bird;
+diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+index 54c75906742b..4a5192424819 100644
+--- a/nixos/modules/services/networking/bird.nix
++++ b/nixos/modules/services/networking/bird.nix
+@@ -72,23 +72,27 @@ in
+       serviceConfig = {
+         Type = "forking";
+         Restart = "on-failure";
++        # We need to start as root so bird can open netlink sockets i.e. for ospf
+         ExecStart = "${pkgs.bird}/bin/bird -c /etc/bird/bird2.conf -u bird2 -g bird2";
+         ExecReload = "/bin/sh -c '${pkgs.bird}/bin/bird -c /etc/bird/bird2.conf -p && ${pkgs.bird}/bin/birdc configure'";
+         ExecStop = "${pkgs.bird}/bin/birdc down";
++        RuntimeDirectory = "bird";
+         CapabilityBoundingSet = [
+           "CAP_CHOWN"
+           "CAP_FOWNER"
+-          "CAP_DAC_OVERRIDE"
+           "CAP_SETUID"
+           "CAP_SETGID"
+-          # see bird/sysdep/linux/syspriv.h
+-          "CAP_NET_BIND_SERVICE"
+-          "CAP_NET_BROADCAST"
+           "CAP_NET_ADMIN"
++          "CAP_NET_BROADCAST"
++          "CAP_NET_BIND_SERVICE"
+           "CAP_NET_RAW"
+         ];
+         ProtectSystem = "full";
+         ProtectHome = "yes";
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
+         SystemCallFilter = "~@cpu-emulation @debug @keyring @module @mount @obsolete @raw-io";
+         MemoryDenyWriteExecute = "yes";
+       };
