@@ -1,54 +1,34 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "dxops" <dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] graphicsmagick: add passthru regression test for issue #157920
-Date: Mon, 21 Feb 2022 18:21:13 +0000
-Message-ID: <161263.patch.50db7260903d@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] bumblebee: fix source url
+Date: Mon, 21 Feb 2022 18:21:14 +0000
+Message-ID: <161263.patch.cc747cdf1922@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/50db7260903d2f38d78a1bf20e162d2774c7f021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/cc747cdf192259c0c8d9b13586144e0ec6fbba60
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use a pdf from the documentation of `graphviz` as it's already a
-dependency
+(cherry picked from commit 63f93a91d4340a90516764ba3f2849737d8f12c6)
 
-(cherry picked from commit e379b45caaff2a70be6aff85b0e3e4e6fdbd2490)
+Co-authored-by: busti <oss@busti.cool>
 ---
- .../graphics/graphicsmagick/default.nix           | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/tools/X11/bumblebee/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
-index 73a74299cc0b..8458d35e4598 100644
---- a/pkgs/applications/graphics/graphicsmagick/default.nix
-+++ b/pkgs/applications/graphics/graphicsmagick/default.nix
-@@ -1,6 +1,9 @@
- { lib, stdenv, fetchurl, bzip2, freetype, graphviz, ghostscript
- , libjpeg, libpng, libtiff, libxml2, zlib, libtool, xz, libX11
--, libwebp, quantumdepth ? 8, fixDarwinDylibNames, nukeReferences }:
-+, libwebp, quantumdepth ? 8, fixDarwinDylibNames, nukeReferences
-+, runCommand
-+, graphicsmagick  # for passthru.tests
-+}:
+diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
+index 48d28562c207..534099ea5ac4 100644
+--- a/pkgs/tools/X11/bumblebee/default.nix
++++ b/pkgs/tools/X11/bumblebee/default.nix
+@@ -58,7 +58,7 @@ in stdenv.mkDerivation rec {
+   version = "3.2.1";
  
- stdenv.mkDerivation rec {
-   pname = "graphicsmagick";
-@@ -40,6 +43,16 @@ stdenv.mkDerivation rec {
-     sed -i 's/-ltiff.*'\'/\'/ $out/bin/*
-   '';
+   src = fetchurl {
+-    url = "https://bumblebee-project.org/${pname}-${version}.tar.gz";
++    url = "https://www.bumblebee-project.org/${pname}-${version}.tar.gz";
+     sha256 = "03p3gvx99lwlavznrpg9l7jnl1yfg2adcj8jcjj0gxp20wxp060h";
+   };
  
-+  passthru = {
-+    tests = {
-+      issue-157920 = runCommand "issue-157920-regression-test" {
-+        buildInputs = [ graphicsmagick ];
-+      } ''
-+        gm convert ${graphviz}/share/graphviz/doc/pdf/neatoguide.pdf jpg:$out
-+      '';
-+    };
-+  };
-+
-   meta = {
-     homepage = "http://www.graphicsmagick.org";
-     description = "Swiss army knife of image processing";
