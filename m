@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Cogitri" <Cogitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Mon, 21 Feb 2022 15:31:21 +0000
-Message-ID: <161003.c1047000311@nixpkgs.nixlore.dev>
-In-Reply-To: <161003@nixpkgs.nixlore.dev>
-References: <161003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bada-bib: 0.4.1 -> 0.5.1
+Date: Mon, 21 Feb 2022 15:31:37 +0000
+Message-ID: <160594.rc811239237@nixpkgs.nixlore.dev>
+In-Reply-To: <160594.rc809976246@nixpkgs.nixlore.dev>
+References: <160594@nixpkgs.nixlore.dev> <160594.rc809976246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1047000311
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160594#discussion_r811239237
+X-GitHub-Login: Cogitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for sharing your work. I’ll take a look at it when I see what I can do to accommodate the limitations Apple imposes (once I get back and have access to my Darwin environment).
+> diff --git a/pkgs/applications/science/misc/bada-bib/default.nix b/pkgs/applications/science/misc/bada-bib/default.nix
+> @@ -9,23 +9,23 @@
+> [...]
+>  , gnome
+>  , gobject-introspection
+> -, gtk3
+> +, gtk4
+>  , libxml2
+>  , pkg-config
+>  , python3Packages
+>  , wrapGAppsHook }:
+
+Thanks :smile:
