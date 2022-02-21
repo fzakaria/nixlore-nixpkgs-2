@@ -1,39 +1,60 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] globe-cli: init at 0.2.0
-Date: Mon, 21 Feb 2022 14:19:55 +0000
-Message-ID: <161239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] globe-cli: init at 0.2.0
+Date: Mon, 21 Feb 2022 14:19:56 +0000
+Message-ID: <161239.patch.caf5b767fb18@nixpkgs.nixlore.dev>
+In-Reply-To: <161239@nixpkgs.nixlore.dev>
+References: <161239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161239/commits/caf5b767fb18ddd39c15cf55ba04f2ffb23bd6a3
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161239
-base-commit: 29ad20e6f9bff2c8c8a016228176f21c9c399bae
+ pkgs/applications/misc/globe-cli/default.nix | 21 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/misc/globe-cli/default.nix
+
+diff --git a/pkgs/applications/misc/globe-cli/default.nix b/pkgs/applications/misc/globe-cli/default.nix
+new file mode 100644
+index 000000000000..1c3d0e0575ce
+--- /dev/null
++++ b/pkgs/applications/misc/globe-cli/default.nix
+@@ -0,0 +1,21 @@
++{ lib, stdenv, rustPlatform, fetchCrate }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "globe-cli";
++  version = "0.2.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-Np1f/mSMIMZU3hE0Fur8bOHhOH3rZyroGiVAqfiIs7g=";
++  };
++
++  cargoHash = "sha256-qoCOYk7hyjMx07l48IkxE6zsG58NkF72E3OvoZHz5d0=";
++
++  meta = with lib; {
++    description = "Display an interactive ASCII globe in your terminal";
++    homepage = "https://github.com/adamsky/globe";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ devhell ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d94e08657e1..a21c374a3ef0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25517,6 +25517,8 @@ with pkgs;
+ 
+   gitweb = callPackage ../applications/version-management/git-and-tools/gitweb { };
+ 
++  globe-cli = callPackage ../applications/misc/globe-cli { };
++
+   gnss-sdr = callPackage ../applications/radio/gnss-sdr { };
+ 
+   gnuradio = callPackage ../applications/radio/gnuradio/wrapper.nix {
