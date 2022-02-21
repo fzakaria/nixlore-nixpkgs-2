@@ -1,36 +1,62 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Brandon Weeks" <me@brandonweeks.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] chromiumBeta: 98.0.4758.54 -> 98.0.4758.66
-Date: Mon, 21 Feb 2022 18:20:58 +0000
-Message-ID: <161263.patch.eedf3b1e18a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] google-chrome: add /run/opengl-driver/share/vulkan/icd.d/ to path
+Date: Mon, 21 Feb 2022 18:20:59 +0000
+Message-ID: <161263.patch.969006c9930c@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/eedf3b1e18a80f2248b717862a6f21d732fc280a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/969006c9930c242e4b2fc5ca50a601948aecb966
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10bc0b32d8cb72b7f56689c6f102a27975dd24b7)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+NixOS stores ICDs at /run/opengl-driver/share/vulkan/icd.d/. Because
+Chrome ships its own vulkan-loader and doesn't use the NixOS system
+vulkan-loader, Chrome won't search the /run/opengl-driver directory
+withou either adding it to the path or patching Chrome's libvulkan.so.1.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 1eaa5e01d1c6..ee0f74a938ea 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "98.0.4758.54",
--    "sha256": "0w3pvp23y0vyj9p7j6nfxgnnzc5jyjn65k1khx0i333hs97vidbc",
--    "sha256bin64": "1qxkqw45jzcrg2ziqh4npg19a52b5j1hvag4n5qlrq4bfblsbwwh",
-+    "version": "98.0.4758.66",
-+    "sha256": "06hdd2cy6mdiiwbrn2jawmcidxbf46z9wyklkm3mmzbrj1xrh0gd",
-+    "sha256bin64": "0r1lmgvvxb1h6p20gzp8qwdfs4czvqyg6bgp4wb2aax1n0448rbr",
-     "deps": {
-       "gn": {
-         "version": "2021-12-07",
+This change adds "${addOpenGLRunpath.driverLink}/share" unconditionally
+to the path. addOpenGLRunpath is the same module that NixOS system
+vulkan-loader uses as the path.
+
+Tested by running `VK_LOADER_DEBUG=all google-chrome-unstable
+--enable-features=Vulkan` and verifying Vulkan is enabled with
+chrome://gpu.
+
+(cherry picked from commit 007af34263d102667f077363b3958e6bf4b05ea8)
+---
+ .../networking/browsers/google-chrome/default.nix            | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 33a9e9f865cb..e93ea8ca66d1 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -44,7 +44,7 @@
+ , libvaSupport ? true, libva
+ 
+ # For Vulkan support (--enable-features=Vulkan)
+-, vulkanSupport ? true, vulkan-loader
++, addOpenGLRunpath
+ }:
+ 
+ with lib;
+@@ -70,7 +70,6 @@ let
+     libxkbcommon pipewire wayland
+   ] ++ optional pulseSupport libpulseaudio
+     ++ optional libvaSupport libva
+-    ++ optional vulkanSupport vulkan-loader
+     ++ [ gtk3 ];
+ 
+   suffix = if channel != "stable" then "-" + channel else "";
+@@ -143,7 +142,7 @@ in stdenv.mkDerivation {
+     makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
+       --prefix LD_LIBRARY_PATH : "$rpath" \
+       --prefix PATH            : "$binpath" \
+-      --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
++      --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
+       --add-flags ${escapeShellArg commandLineArgs}
+ 
+     for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary},nacl_helper}; do
