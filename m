@@ -1,15 +1,23 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] imagemagick: 7.1.0-25 -> 7.1.0-26
-Date: Mon, 21 Feb 2022 21:01:34 +0000
-Message-ID: <161276.merged.1645477294@nixpkgs.nixlore.dev>
-In-Reply-To: <161276@nixpkgs.nixlore.dev>
-References: <161276@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_amuleGui,amuleDaemon:_remove_appendToName_to_ha?= =?utf-8?q?ve_a_consistent_packag=E2=80=A6?=
+Date: Mon, 21 Feb 2022 21:03:54 +0000
+Message-ID: <161257.rc811427358@nixpkgs.nixlore.dev>
+In-Reply-To: <161257.rc811399485@nixpkgs.nixlore.dev>
+References: <161257@nixpkgs.nixlore.dev> <161257.rc811399485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161276
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161257#discussion_r811427358
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7048145b7bb8a709028503c3c4ecc6a6924ad4a9.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1530,15 +1530,15 @@ with pkgs;
+>  
+>    amule = callPackage ../tools/networking/p2p/amule { };
+>  
+> -  amuleDaemon = appendToName "daemon" (amule.override {
+> +  amuleDaemon = amule.override {
+
+yes
