@@ -1,38 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.0-25 -> 7.1.0-26
-Date: Mon, 21 Feb 2022 19:30:39 +0000
-Message-ID: <161273.patch.879fb14bd481@nixpkgs.nixlore.dev>
-In-Reply-To: <161273@nixpkgs.nixlore.dev>
-References: <161273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mips64el support
+Date: Mon, 21 Feb 2022 19:41:29 +0000
+Message-ID: <161158.c1047180020@nixpkgs.nixlore.dev>
+In-Reply-To: <161158@nixpkgs.nixlore.dev>
+References: <161158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161273/commits/879fb14bd4817b0b181d079b03138da775976b56
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#issuecomment-1047180020
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is the blocker PR for all my other mips64 PRs, including #161165 which has been marked as "draft" until this pull is merged.
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 19a754d92eed..f7780e4fd607 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-25";
-+  version = "7.1.0-26";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    hash = "sha256-zSbngA56YnJ1W+ZlA6Q850NTtZovjue51zEgbKI3iqc=";
-+    hash = "sha256-q1CL64cfyb5fN9aVYJfls+v0XRFd4jH+B8n+UJqPE1I=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Reviews would be much appreciated.
+
+~~Also, if anybody has any ideas about this: https://github.com/NixOS/nixpkgs/issues/118481#issuecomment-1047202805 I would sure appreciate hints.  I've been banging my head against the wall on that one.  My original bootstrap started from a really hacky built-using-Debian `nix` binary, and I'm trying to repeat the process without having to do that again.~~ <-- solved by upgrading to nix 2.4.
