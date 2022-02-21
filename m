@@ -1,19 +1,25 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.26.3 -> 0.27.0
-Date: Mon, 21 Feb 2022 17:14:25 +0000
-Message-ID: <160583.r888949553@nixpkgs.nixlore.dev>
-In-Reply-To: <160583@nixpkgs.nixlore.dev>
-References: <160583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-expand: 1.0.14 -> 1.0.16
+Date: Mon, 21 Feb 2022 18:14:08 +0000
+Message-ID: <161036.r888995645@nixpkgs.nixlore.dev>
+In-Reply-To: <161036@nixpkgs.nixlore.dev>
+References: <161036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160583#pullrequestreview-888949553
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161036#pullrequestreview-888995645
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Result of `nixpkgs-review pr 161036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+  1 package built:
+
+- cargo-expand
+
+Builds and runs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
