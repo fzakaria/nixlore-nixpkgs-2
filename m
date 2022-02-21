@@ -1,15 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] brscan5: fix nixos test
-Date: Sat, 19 Feb 2022 22:16:06 +0000
-Message-ID: <149647.merged.1645308966@nixpkgs.nixlore.dev>
-In-Reply-To: <149647@nixpkgs.nixlore.dev>
-References: <149647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulsar: init at 2.9.1
+Date: Mon, 21 Feb 2022 01:51:53 +0000
+Message-ID: <149751.r888133262@nixpkgs.nixlore.dev>
+In-Reply-To: <149751@nixpkgs.nixlore.dev>
+References: <149751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149647
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149751#pullrequestreview-888133262
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 5ea05afbde7b3e1371f12dbed85705550b0e9e76.
+Changes requested.
+
+Check correct usage of
+```
+ ++ lib.optionals condition [ listItem1 listItem2 ]
+```
+vs
+```
+ ++ lib.optional condition singleItem;
+```
