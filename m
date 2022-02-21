@@ -1,56 +1,36 @@
-From: "Brandon Weeks" <me@brandonweeks.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] google-chrome: fix hardware acceleration on Wayland (#155447)
-Date: Mon, 21 Feb 2022 18:20:57 +0000
-Message-ID: <161263.patch.6a5b59c2d81d@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] chromiumBeta: 98.0.4758.54 -> 98.0.4758.66
+Date: Mon, 21 Feb 2022 18:20:58 +0000
+Message-ID: <161263.patch.eedf3b1e18a8@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/6a5b59c2d81dcfaf6494d5efa6ea716777510ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/eedf3b1e18a80f2248b717862a6f21d732fc280a
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #103049.
-
-(cherry picked from commit c3e8270c3a623c8230879d8eb174d31fb9382d35)
+(cherry picked from commit 10bc0b32d8cb72b7f56689c6f102a27975dd24b7)
 ---
- .../networking/browsers/google-chrome/default.nix      | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index fe6ef5c059de..33a9e9f865cb 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -5,7 +5,7 @@
- , libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
- , alsa-lib, libXdamage, libXtst, libXrandr, libxshmfence, expat, cups
- , dbus, gtk3, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
--, libkrb5, libdrm, mesa
-+, libkrb5, libdrm, libglvnd, mesa
- , libxkbcommon, pipewire, wayland # ozone/wayland
- 
- # Command line programs
-@@ -66,7 +66,7 @@ let
-     liberation_ttf curl util-linux xdg-utils wget
-     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
-     bzip2 libcap at-spi2-atk at-spi2-core
--    libkrb5 libdrm mesa coreutils
-+    libkrb5 libdrm libglvnd mesa coreutils
-     libxkbcommon pipewire wayland
-   ] ++ optional pulseSupport libpulseaudio
-     ++ optional libvaSupport libva
-@@ -119,12 +119,6 @@ in stdenv.mkDerivation {
-     cp -a opt/* $out/share
-     cp -a usr/share/* $out/share
- 
--    # To fix --use-gl=egl:
--    test -e $out/share/google/$appname/libEGL.so
--    ln -s libEGL.so $out/share/google/$appname/libEGL.so.1
--    test -e $out/share/google/$appname/libGLESv2.so
--    ln -s libGLESv2.so $out/share/google/$appname/libGLESv2.so.2
--
-     substituteInPlace $out/share/applications/google-$appname.desktop \
-       --replace /usr/bin/google-chrome-$dist $exe
-     substituteInPlace $out/share/gnome-control-center/default-apps/google-$appname.xml \
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 1eaa5e01d1c6..ee0f74a938ea 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "98.0.4758.54",
+-    "sha256": "0w3pvp23y0vyj9p7j6nfxgnnzc5jyjn65k1khx0i333hs97vidbc",
+-    "sha256bin64": "1qxkqw45jzcrg2ziqh4npg19a52b5j1hvag4n5qlrq4bfblsbwwh",
++    "version": "98.0.4758.66",
++    "sha256": "06hdd2cy6mdiiwbrn2jawmcidxbf46z9wyklkm3mmzbrj1xrh0gd",
++    "sha256bin64": "0r1lmgvvxb1h6p20gzp8qwdfs4czvqyg6bgp4wb2aax1n0448rbr",
+     "deps": {
+       "gn": {
+         "version": "2021-12-07",
