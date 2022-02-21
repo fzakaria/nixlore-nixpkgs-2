@@ -1,48 +1,43 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] libtiff: add patch for CVE-2022-22844
-Date: Mon, 21 Feb 2022 18:21:55 +0000
-Message-ID: <161263.patch.70440288bc72@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] collectd-data: we only need collectd.src - not collectd.out
+Date: Mon, 21 Feb 2022 18:21:56 +0000
+Message-ID: <161263.patch.811af3aa01df@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/70440288bc72d3b6543ff8889af526e0a0456fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/811af3aa01df7303ae11a4e4cfcc7f2f6568b61c
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry-picked from 0f049646e6584cc8580a0b1e13390e0d06a86639)
+(cherry picked from commit b087d2c4989591357966b6226bd552716dbb85b1)
 ---
- pkgs/development/libraries/libtiff/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/tools/system/collectd/data.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index ea246790020e..af6c4c50800e 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchurl
-+, fetchpatch
+diff --git a/pkgs/tools/system/collectd/data.nix b/pkgs/tools/system/collectd/data.nix
+index 3867bd6bb3d9..52e394db40b8 100644
+--- a/pkgs/tools/system/collectd/data.nix
++++ b/pkgs/tools/system/collectd/data.nix
+@@ -1,14 +1,14 @@
+ { stdenv, collectd }:
  
- , autoreconfHook
- , pkg-config
-@@ -21,8 +22,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1j3snghqjbhwmnm5vz3dr1zm68dj15mgbx1wqld7vkl7n2nfaihf";
-   };
+ stdenv.mkDerivation {
+-  inherit (collectd) meta version;
+-
+   pname = "collectd-data";
++  inherit (collectd) meta src version;
  
--  # FreeImage needs this patch
--  patches = [ ./headers.patch ];
-+  patches = [
-+    # FreeImage needs this patch
-+    ./headers.patch
-+    (fetchpatch {
-+      name = "CVE-2022-22844.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/03047a26952a82daaa0792957ce211e0aa51bc64.patch";
-+      sha256 = "0cfih55f5qpc84mvlwsffik80bgz6drkflkhrdyqq8m84jw3mbwb";
-+    })
-+  ];
+-  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
  
-   outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
- 
+   installPhase = ''
+-    mkdir -p $out/share/collectd
+-    cp ${collectd}/share/collectd/*.{db,conf} $out/share/collectd/
++    install -Dm444 -t $out/share/collectd/ src/*.{db,conf}
+   '';
+ }
