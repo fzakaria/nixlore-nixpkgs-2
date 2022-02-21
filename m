@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] duktape: 2.6.0 -> 2.7.0
-Date: Mon, 21 Feb 2022 21:53:07 +0000
-Message-ID: <161283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duktape: 2.6.0 -> 2.7.0
+Date: Mon, 21 Feb 2022 21:53:08 +0000
+Message-ID: <161171.c1047252142@nixpkgs.nixlore.dev>
+In-Reply-To: <161171@nixpkgs.nixlore.dev>
+References: <161171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161171#issuecomment-1047252142
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #161171.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/161283
-base-commit: 7048145b7bb8a709028503c3c4ecc6a6924ad4a9
+Successfully created backport PR #161283 for `release-21.11`.
