@@ -1,28 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
-Date: Mon, 21 Feb 2022 20:46:09 +0000
-Message-ID: <160972.r889078394@nixpkgs.nixlore.dev>
-In-Reply-To: <160972@nixpkgs.nixlore.dev>
-References: <160972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
+Date: Mon, 21 Feb 2022 21:33:18 +0000
+Message-ID: <160951.r889113943@nixpkgs.nixlore.dev>
+In-Reply-To: <160951@nixpkgs.nixlore.dev>
+References: <160951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#pullrequestreview-889078394
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#pullrequestreview-889113943
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hi, thanks for your PR. I'll add some quick feedback from my side. Overall it looks good to me (and thanks for the comments regarding that trick!), just a few last nits.
+In principle this looks fine to me, though I don't know whether wireguard-go still needs to be wrapped in case it is there. I'll let somebody more nix-fluent decide this. But anyway I do like the idea of not needing wireguard-go.
 
-First commit: I'd use `sway: Add systemdSupport and dbusSupport` or `sway: Make systemd and D-Bus optional` ("honor" seems inappropriate to me as those parameters didn't exist before). A few sentences in the body for the motivation/use-case would also be very nice and useful. I assume you're using (Free)BSD or another systemd-less OS?
-Second commit: I assume it'll be squashed (otherwise it needs to be reworded).
-
-> I also removed the -Ddefault-wallpaper=false; that is part of a separate (not yet submitted) patch to break the sway->swaybg dependency. Sorry about that.
-
-You should submit that part with the other patch, if possible.
-
-> Let me know if I should rebase this branch into a single commit.
-
-Yes, that seems best to me.
+Reviewed-by: zx2c4 <zx2c4@users.noreply.github.com>
