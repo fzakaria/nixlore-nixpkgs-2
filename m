@@ -1,17 +1,21 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.hydra-battles: fix version checking logic
-Date: Mon, 21 Feb 2022 15:28:02 +0000
-Message-ID: <161245.c1046997201@nixpkgs.nixlore.dev>
-In-Reply-To: <161245@nixpkgs.nixlore.dev>
-References: <161245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] nixos/xdg-portals: add portals to systemPackages
+Date: Mon, 21 Feb 2022 15:29:40 +0000
+Message-ID: <161139.c1046998756@nixpkgs.nixlore.dev>
+In-Reply-To: <161139@nixpkgs.nixlore.dev>
+References: <161139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161245#issuecomment-1046997201
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161139#issuecomment-1046998756
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can’t `isGe` and co. treat `dev` as +∞?
+I've tried this branch locally on KDE with wayland:
+ - screen share with Firefox works (tested on jit.si),
+ - screen capture with OBS works.
 
-It would be better if it would, indeed.
+This change fixes a bug in the configuration of 21.11.  Can we merge this, please?
+
+P.S. If anyone else wants to try this branch, be aware that hydra is lagging behind release-21.11 at the moment, so you may end up building a bunch of packages like Firefox locally.
