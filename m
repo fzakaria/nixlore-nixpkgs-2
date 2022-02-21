@@ -1,15 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timg: 1.4.3 -> 1.4.4
-Date: Mon, 21 Feb 2022 20:42:25 +0000
-Message-ID: <161266.merged.1645476145@nixpkgs.nixlore.dev>
-In-Reply-To: <161266@nixpkgs.nixlore.dev>
-References: <161266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmod-blacklist-ubuntu: don't refer to grep/xargs
+Date: Mon, 21 Feb 2022 20:58:25 +0000
+Message-ID: <161258.rc811425156@nixpkgs.nixlore.dev>
+In-Reply-To: <161258.rc811365035@nixpkgs.nixlore.dev>
+References: <161258@nixpkgs.nixlore.dev> <161258.rc811365035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161266
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161258#discussion_r811425156
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abb80ab2667ede2db2a8f1a3472848c38cf02d98.
+> diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+> @@ -26,8 +26,8 @@ in stdenv.mkDerivation {
+>        --replace /sbin/lsmod /run/booted-system/sw/bin/lsmod \
+>        --replace /sbin/rmmod /run/booted-system/sw/bin/rmmod \
+>        --replace /sbin/modprobe /run/booted-system/sw/bin/modprobe \
+> -      --replace " grep " " ${gnugrep}/bin/grep " \
+> -      --replace " xargs " " ${findutils}/bin/xargs "
+> +      --replace " grep " " /run/booted-system/sw/bin/grep " \
+
+Good catch, thanks!
