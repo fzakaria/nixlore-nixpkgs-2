@@ -1,28 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "barinov274" <barinov274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-mines: 40.0 -> 40.1
-Date: Mon, 21 Feb 2022 14:48:14 +0000
-Message-ID: <161241.r888784805@nixpkgs.nixlore.dev>
-In-Reply-To: <161241@nixpkgs.nixlore.dev>
-References: <161241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unigine-heaven: init at 4.0
+Date: Mon, 21 Feb 2022 14:50:18 +0000
+Message-ID: <161221.rc811202656@nixpkgs.nixlore.dev>
+In-Reply-To: <161221.rc811101800@nixpkgs.nixlore.dev>
+References: <161221@nixpkgs.nixlore.dev> <161221.rc811101800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161241#pullrequestreview-888784805
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161221#discussion_r811202656
+X-GitHub-Login: barinov274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/unigine_heaven/default.nix b/pkgs/applications/graphics/unigine_heaven/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +lgl = libGL;
+> +opl = openal;
+> +installPhase =
+> +''
+> +cp $src extract.run
+> +chmod +x ./extract.run
+> +./extract.run --target $out
+> +wrapProgram $out/heaven --prefix LD_LIBRARY_PATH : $lgl/lib:$out/bin:$opl/lib --run "cd $out"
 
-(https://ftp.gnome.org/pub/GNOME/sources/gnome-mines/40/gnome-mines-40.1.news)
-
-> GNOME Mines 40.1
-> =====================
->
-> * Updated translations
-> * Updated icon !29 <https://gitlab.gnome.org/GNOME/gnome-mines/merge_requests/29> (Sabri Ünal)
-> * Added missing type parameter !30 <https://gitlab.gnome.org/GNOME/gnome-mines/merge_requests/30> (Rico Tzschichholz)
-> * Fixed proprietary license in appdata #71 <https://gitlab.gnome.org/GNOME/gnome-mines/issues/71> (Robert Roth)
-> * Fixed build failure with latest meson !31 <https://gitlab.gnome.org/GNOME/gnome-mines/merge_requests/31> (Jan Beich)
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I tried to add it to native builds. It doesn't work, program just can't find libGL.so.1. So I think it's better to let it be as it is.
