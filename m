@@ -1,37 +1,32 @@
-From: "Stephen Hassard" <steve@hassard.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nim: 1.6.2 -> 1.6.4
-Date: Mon, 21 Feb 2022 22:56:36 +0000
-Message-ID: <161289.patch.2fd36e0b535f@nixpkgs.nixlore.dev>
-In-Reply-To: <161289@nixpkgs.nixlore.dev>
-References: <161289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irods: 4.2.7 -> 4.2.11
+Date: Mon, 21 Feb 2022 22:56:40 +0000
+Message-ID: <161240.rc811467649@nixpkgs.nixlore.dev>
+In-Reply-To: <161240.patch.00725d5dd622@nixpkgs.nixlore.dev>
+References: <161240@nixpkgs.nixlore.dev> <161240.patch.00725d5dd622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161289/commits/2fd36e0b535fb56b03081dcb62403e76bbe6b603
-X-GitHub-Login: shassard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161240#discussion_r811467649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/nim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/filesystems/irods/common.nix b/pkgs/tools/filesystems/irods/common.nix
+> @@ -1,10 +1,10 @@
+> [...]
+> +{ lib, stdenv, bzip2, zlib, autoconf, automake, cmake, gnumake, help2man , texinfo, libtool , cppzmq , libarchive, avro-cpp, boost, jansson, zeromq, openssl, pam, libiodbc, libkrb5, gcc, libcxx, which, catch2, nanodbc, fmt, nlohmann_json, spdlog }:
+>  
+>  # Common attributes of irods packages
+>  
+>  {
+>    nativeBuildInputs = [ autoconf automake cmake gnumake help2man texinfo which gcc ];
+> -  buildInputs = [ bzip2 zlib libtool cppzmq libarchive avro-cpp jansson zeromq openssl pam libiodbc libkrb5 boost libcxx catch2 ];
+> +  buildInputs = [ bzip2 zlib libtool cppzmq libarchive avro-cpp jansson zeromq openssl pam libiodbc libkrb5 boost libcxx catch2 nanodbc fmt nlohmann_json spdlog ];
 
-diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
-index 06b19b547b67..4f3b200477f0 100644
---- a/pkgs/development/compilers/nim/default.nix
-+++ b/pkgs/development/compilers/nim/default.nix
-@@ -98,12 +98,12 @@ in {
- 
-   nim-unwrapped = stdenv.mkDerivation rec {
-     pname = "nim-unwrapped";
--    version = "1.6.2";
-+    version = "1.6.4";
-     strictDeps = true;
- 
-     src = fetchurl {
-       url = "https://nim-lang.org/download/nim-${version}.tar.xz";
--      hash = "sha256-msRxT6bDFdaR2n9diUHBsZDU1Dc5fZdC4yfC1RiT43M=";
-+      hash = "sha256-f8MJKFW1wiAM2f7tEz0EYFgj8lDXO01KxQEwA3DgoMI=";
-     };
- 
-     buildInputs = [ boehmgc openssl pcre readline sqlite ];
+```suggestion
+  buildInputs = [
+    bzip2 zlib libtool cppzmq libarchive avro-cpp jansson zeromq openssl pam libiodbc libkrb5 boost
+    libcxx catch2 nanodbc fmt nlohmann_json spdlog
+  ];
+```
