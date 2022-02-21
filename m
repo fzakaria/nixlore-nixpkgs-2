@@ -1,40 +1,42 @@
-From: "Greizgh" <greizgh@ephax.org>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] seafile-server: 8.0.7 -> 8.0.8
-Date: Mon, 21 Feb 2022 18:22:06 +0000
-Message-ID: <161263.patch.6c89cc256465@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] seafile-server: add passthru.tests
+Date: Mon, 21 Feb 2022 18:22:07 +0000
+Message-ID: <161263.patch.a02deddf4290@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/6c89cc25646567b61ca66b5e2d0021e6be52a6c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/a02deddf42900722cfe46927eb6b21bc4b59aaf9
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4041ec226ffd754b5b236debda5bede623a0264)
+(cherry picked from commit adad47dfc2a0b58c52dbee9131b7e6b2e6441ec0)
 ---
- pkgs/servers/seafile-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/seafile-server/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
-index d60dd7809913..7b47403e6726 100644
+index 7b47403e6726..13be1f876021 100644
 --- a/pkgs/servers/seafile-server/default.nix
 +++ b/pkgs/servers/seafile-server/default.nix
-@@ -10,13 +10,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "seafile-server";
--  version = "8.0.7";
-+  version = "8.0.8";
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, pkg-config, python3Packages, autoreconfHook
+ , libuuid, sqlite, glib, libevent, libsearpc, openssl, fuse, libarchive, which
+-, vala, cmake, oniguruma }:
++, vala, cmake, oniguruma, nixosTests }:
  
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-server";
--    rev = "27dac89bb3a81c5acc3f764ce92134eb357ea64b";
--    sha256 = "1h2hxvv0l5m9nbkdyjpznb7ddk8hb8hhwj8b2lx6aqbvp8gll9q7";
-+    rev = "807867afb7a86f526a6584278914ce9f3f51d1da";
-+    sha256 = "1nq6dw4xzifbyhxn7yn5398q2sip1p1xwqz6xbis4nzgx4jldd4g";
-   };
+ let
+   # seafile-server relies on a specific version of libevhtp.
+@@ -42,6 +42,10 @@ in stdenv.mkDerivation rec {
+     cp -r scripts/sql $out/share/seafile
+   '';
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
++  passthru.tests = {
++    inherit (nixosTests) seafile;
++  };
++
+   meta = with lib; {
+     description = "File syncing and sharing software with file encryption and group sharing, emphasis on reliability and high performance";
+     homepage = "https://github.com/haiwen/seafile-server";
