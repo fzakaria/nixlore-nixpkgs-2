@@ -1,27 +1,15 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo-rollouts: init at 1.1.1
-Date: Mon, 21 Feb 2022 16:20:22 +0000
-Message-ID: <160862.rc811279554@nixpkgs.nixlore.dev>
-In-Reply-To: <160862.rc810468551@nixpkgs.nixlore.dev>
-References: <160862@nixpkgs.nixlore.dev> <160862.rc810468551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: bumps (security release)
+Date: Mon, 21 Feb 2022 16:25:40 +0000
+Message-ID: <161038.c1047049608@nixpkgs.nixlore.dev>
+In-Reply-To: <161038@nixpkgs.nixlore.dev>
+References: <161038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160862#discussion_r811279554
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161038#issuecomment-1047049608
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argo-rollouts/default.nix b/pkgs/applications/networking/cluster/argo-rollouts/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "1rmw80lvs9qj2d195rvhzz8xrbx71dirv1c0grc113d18q609qwj";
-> +
-> +  # Disable tests since some test fail because of missing test data
-> +  doCheck = false;
-> +
-> +  runVend = true;
-
-Fixed, thanks!
+Backport is in #161252
