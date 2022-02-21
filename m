@@ -1,13 +1,13 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
-Date: Mon, 21 Feb 2022 23:22:22 +0000
-Message-ID: <160972.rc811474880@nixpkgs.nixlore.dev>
-In-Reply-To: <160972.patch.2f60ccf7e354@nixpkgs.nixlore.dev>
-References: <160972@nixpkgs.nixlore.dev> <160972.patch.2f60ccf7e354@nixpkgs.nixlore.dev>
+Date: Mon, 21 Feb 2022 23:27:51 +0000
+Message-ID: <160972.rc811476458@nixpkgs.nixlore.dev>
+In-Reply-To: <160972.rc811474880@nixpkgs.nixlore.dev>
+References: <160972@nixpkgs.nixlore.dev> <160972.rc811474880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#discussion_r811474880
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#discussion_r811476458
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# will build without needing basu (neither at build time nor run time).
 > +assert !systemdSupport && !dbusSupport -> !trayEnabled;
 
-Shouldn't this be the other way around? 
-
-`trayEnabled -> systemdSupport && dbusSupport`
-
-Currently as it written it would imply that _either_ systemd _or_ dbus is required for tray support, isn't it both?
+Wow, thanks; the `&&` should have been `||`.  Or, even better, the way you wrote it (non-[contrapositive](https://en.wikipedia.org/wiki/Contraposition)), which is what I've changed it to in the latest push.  Sorry about that.
