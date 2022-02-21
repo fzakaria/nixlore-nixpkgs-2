@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plugwise: 0.16.5 -> 0.16.6
+Subject: aspell: Built without curses support
 Date: Mon, 21 Feb 2022 09:45:36 +0000
-Message-ID: <161202.patch.c2adebc314e6@nixpkgs.nixlore.dev>
-In-Reply-To: <161202@nixpkgs.nixlore.dev>
-References: <161202@nixpkgs.nixlore.dev>
+Message-ID: <161203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161202/commits/c2adebc314e6c7c957fe94f5a2d2e193a0953062
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161203
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The aspell package is built without curses support
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 03e3c255d3e3..cc2601e4a227 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.16.5";
-+  version = "0.16.6";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "v${version}";
--    sha256 = "sha256-qvzocaqWIkhSdVm4x/pUIVtNBC0D5FRFEkonH7F6Oaw=";
-+    sha256 = "sha256-hAYbYsLpiiJYdg9Rx5BjqNA9JTtKGu3DE0SpwOxlTWw=";
-   };
- 
-   postPatch = ''
+### Steps To Reproduce
+`aspell -c some_file.txt` doesn’t use bold to mark misspellt logs.
+
+Also, the build logs on hydra say
+```
+checking for working curses library... not found
+```
+
+### Expected behavior
+Bold **tpyos**
+
+### Notify maintainers
+No maintainers for `aspell`.
+
+I might try to fix that myself (probably just a matter of passing the right library to the build)
+
+### Metadata
+```console
+~ $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.91, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.335665.0f316e4d72d"`
+ - channels(jojo): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161203
