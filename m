@@ -1,46 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signify: allow cross-compilation
-Date: Mon, 21 Feb 2022 07:01:32 +0000
-Message-ID: <161176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signify: allow cross-compilation
+Date: Mon, 21 Feb 2022 07:01:33 +0000
+Message-ID: <161176.patch.1986e432438e@nixpkgs.nixlore.dev>
+In-Reply-To: <161176@nixpkgs.nixlore.dev>
+References: <161176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161176/commits/1986e432438ec82092dbf5c56e97ca340de511f7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit substitutes ${stdenv.hostPlatform.config}-pkg-config for
-pkg-config in signify's Makefile if stdenv.hostPlatform !=
-stdenv.buildPlatform.
-
-###### Motivation for this change
-
-So I can crossbuild signify for a mips64el-gnuabi64 target.  Which I did.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] mips64el-gnuabi64 (cross from x86_64-linux)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161176
-base-commit: a632265bb41e5b35b7a5242df824d2d344b7a270
+ pkgs/tools/security/signify/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
+index fb3df51167b4..3ac6f58dce94 100644
+--- a/pkgs/tools/security/signify/default.nix
++++ b/pkgs/tools/security/signify/default.nix
+@@ -16,10 +16,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libbsd ];
+ 
+-  preInstall = ''
+-    export PREFIX=$out
++  postPatch = ''
++    substituteInPlace Makefile --replace "shell pkg-config" "shell $PKG_CONFIG"
+   '';
+ 
++  installFlags = [ "PREFIX=$(out)" ];
++
+   meta = with lib; {
+     description = "OpenBSD signing tool";
+     longDescription = ''
