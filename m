@@ -1,32 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "dxops" <dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] CODEOWNERS: add jonringer for all backport PRs
-Date: Mon, 21 Feb 2022 18:21:46 +0000
-Message-ID: <161263.patch.7a771785d60c@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Merge pull request #158071 from NixOS/backport-158050-to-release-21.11
+Date: Mon, 21 Feb 2022 18:21:47 +0000
+Message-ID: <161263.patch.a3996a5396cf@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/7a771785d60ceb7ede8adae7cb8d724d497fd7de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/a3996a5396cf63e719ea826c561b88373d3f31a6
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 4b3109d449db..935097ed9d90 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -7,6 +7,9 @@
- # For documentation on this file, see https://help.github.com/articles/about-codeowners/
- # Mentioned users will get code review requests.
- 
-+# Release managers, release branch only
-+/ @jonringer
-+
- # This file
- /.github/CODEOWNERS @edolstra
- 
+[nixlore: commit a3996a5396cf63e719ea826c561b88373d3f31a6 is a merge and has no patch of its own.]
