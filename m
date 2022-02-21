@@ -1,42 +1,79 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_amuleGui,amuleDaemon:_remove_appendToName_to_have_a?= =?utf-8?q?_consistent_packag=E2=80=A6?=
-Date: Mon, 21 Feb 2022 18:03:02 +0000
-Message-ID: <161257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] amuleGui,amuleDaemon: remove appendToName to have a consistent package name for repology
+Date: Mon, 21 Feb 2022 18:03:03 +0000
+Message-ID: <161257.patch.9a5767cd5c14@nixpkgs.nixlore.dev>
+In-Reply-To: <161257@nixpkgs.nixlore.dev>
+References: <161257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161257/commits/9a5767cd5c147afab072d369e7ac3a73eadb79bf
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…e name for repology
-
-###### Motivation for this change
-#68519
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161257
-base-commit: b2bdc7dafb927f211c9b2dba8b0af69aac9cd4e4
+ pkgs/tools/networking/p2p/amule/default.nix | 16 +++++++++++++---
+ pkgs/top-level/all-packages.nix             |  8 ++++----
+ 2 files changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
+index c2e5f4568242..fc389f2c4dc4 100644
+--- a/pkgs/tools/networking/p2p/amule/default.nix
++++ b/pkgs/tools/networking/p2p/amule/default.nix
+@@ -20,8 +20,13 @@
+ , libX11
+ }:
+ 
++# daemon and client are not build monolithic
++assert monolithic || (!monolithic && (enableDaemon || client));
++
+ stdenv.mkDerivation rec {
+-  pname = "amule";
++  pname = "amule"
++    + lib.optionalString enableDaemon "-daemon"
++    + lib.optionalString client "-gui";
+   version = "2.3.3";
+ 
+   src = fetchFromGitHub {
+@@ -34,9 +39,14 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake gettext makeWrapper pkg-config ];
+ 
+   buildInputs = [
+-    zlib wxGTK30-gtk3 perl cryptopp.dev libupnp boost
++    zlib
++    wxGTK30-gtk3
++    perl
++    cryptopp.dev
++    libupnp
++    boost
+   ] ++ lib.optional httpServer libpng
+-    ++ lib.optional client libX11;
++  ++ lib.optional client libX11;
+ 
+   cmakeFlags = [
+     "-DBUILD_MONOLITHIC=${if monolithic then "ON" else "OFF"}"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bcf252e06c9..fb1cc2b3de0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1530,15 +1530,15 @@ with pkgs;
+ 
+   amule = callPackage ../tools/networking/p2p/amule { };
+ 
+-  amuleDaemon = appendToName "daemon" (amule.override {
++  amuleDaemon = amule.override {
+     monolithic = false;
+     enableDaemon = true;
+-  });
++  };
+ 
+-  amuleGui = appendToName "gui" (amule.override {
++  amuleGui = amule.override {
+     monolithic = false;
+     client = true;
+-  });
++  };
+ 
+   antennas = nodePackages.antennas;
+ 
