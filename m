@@ -1,27 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] unigine-heaven: init at 4.0
-Date: Mon, 21 Feb 2022 12:55:26 +0000
-Message-ID: <161221.rc811101800@nixpkgs.nixlore.dev>
-In-Reply-To: <161221.r888635175@nixpkgs.nixlore.dev>
-References: <161221@nixpkgs.nixlore.dev> <161221.r888635175@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlibWithCuda` build failure on x86_64-linux as of `55283f4f`
+Date: Mon, 21 Feb 2022 12:58:25 +0000
+Message-ID: <161218.c1046850808@nixpkgs.nixlore.dev>
+In-Reply-To: <161218@nixpkgs.nixlore.dev>
+References: <161218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161221#discussion_r811101800
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161218#issuecomment-1046850808
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/unigine_heaven/default.nix b/pkgs/applications/graphics/unigine_heaven/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +lgl = libGL;
-> +opl = openal;
-> +installPhase =
-> +''
-> +cp $src extract.run
-> +chmod +x ./extract.run
-> +./extract.run --target $out
-> +wrapProgram $out/heaven --prefix LD_LIBRARY_PATH : $lgl/lib:$out/bin:$opl/lib --run "cd $out"
-
-Don't add libgl to the library path here, add the `addOpenGLRunpath` hook to native build inputs instead. (NB: that hook might get renamed soon: #158079)
+Another network issue:
+```
+error: unable to download '[ploop.cachix.org/nar/483eec346f5248f5c300c9bc91e5a9cae2a5248adc20411217f14988a1f2ce01.nar.xz](https://ploop.cachix.org/nar/483eec346f5248f5c300c9bc91e5a9cae2a5248adc20411217f14988a1f2ce01.nar.xz)': HTTP error 200 ('') (curl error: Stream error in the HTTP/2 framing layer)
+error: some substitutes for the outputs of derivation '/nix/store/70svk1ypawsq219vxjq6qirp2mxwzdcx-python3.9-jaxlib-0.3.0.drv' failed (usually happens due to networking issues); try '--fallback' to build derivation from source
+```
