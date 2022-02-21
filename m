@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duktape: 2.6.0 -> 2.7.0
-Date: Mon, 21 Feb 2022 06:15:16 +0000
-Message-ID: <161171.patch.af98faa42831@nixpkgs.nixlore.dev>
-In-Reply-To: <161171@nixpkgs.nixlore.dev>
-References: <161171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitUpdater: init
+Date: Mon, 21 Feb 2022 06:17:32 +0000
+Message-ID: <161144.rc810806257@nixpkgs.nixlore.dev>
+In-Reply-To: <161144.patch.005ac63a1910@nixpkgs.nixlore.dev>
+References: <161144@nixpkgs.nixlore.dev> <161144.patch.005ac63a1910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161171/commits/af98faa42831adc098431fac90d528b3e22ae585
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161144#discussion_r810806257
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/duktape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+> @@ -10,7 +10,7 @@ let
+>        pkgs.genericUpdater {
+>          inherit pname version odd-unstable;
+>          attrPath = "mate.${pname}";
+> -        versionLister = "${pkgs.common-updater-scripts}/bin/list-archive-two-level-versions ${url}";
 
-diff --git a/pkgs/development/interpreters/duktape/default.nix b/pkgs/development/interpreters/duktape/default.nix
-index ba533a172761..912fc691dd91 100644
---- a/pkgs/development/interpreters/duktape/default.nix
-+++ b/pkgs/development/interpreters/duktape/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "duktape";
--  version = "2.6.0";
-+  version = "2.7.0";
-   src = fetchurl {
-     url = "http://duktape.org/duktape-${version}.tar.xz";
--    sha256 = "19szwxzvl2g65fw95ggvb8h0ma5bd9vvnnccn59hwnc4dida1x4n";
-+    sha256 = "sha256-kPjS+otVZ8aJmDDd7ywD88J5YLEayiIvoXqnrGE8KJA=";
-   };
- 
-   nativeBuildInputs = [ validatePkgConfig ];
+I wonder if we should have a function that creates this text `pkgs.common-updater-scripts.versionListers.archiveTwoLevelVersions { inherit url; }`.
