@@ -1,15 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdin-cli: 3.7.7 -> 3.7.8
-Date: Mon, 21 Feb 2022 08:18:19 +0000
-Message-ID: <160879.merged.1645431499@nixpkgs.nixlore.dev>
-In-Reply-To: <160879@nixpkgs.nixlore.dev>
-References: <160879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobuoy: 0.56.1 -> 0.56.2
+Date: Mon, 21 Feb 2022 08:31:52 +0000
+Message-ID: <160998.r888341553@nixpkgs.nixlore.dev>
+In-Reply-To: <160998@nixpkgs.nixlore.dev>
+References: <160998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160879
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160998#pullrequestreview-888341553
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa8c6e342ea3de2ba8c26b1bf3d33e12818b8c6.
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
