@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciigraph: 0.5.2 -> 0.5.3
-Date: Mon, 21 Feb 2022 04:17:54 +0000
-Message-ID: <161155.patch.756852710806@nixpkgs.nixlore.dev>
-In-Reply-To: <161155@nixpkgs.nixlore.dev>
-References: <161155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platforms.nix: use {} on failed detection instead of silently assuming pc
+Date: Mon, 21 Feb 2022 04:18:27 +0000
+Message-ID: <161156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161155/commits/7568527108066c0f58ff9703bf8d3d1ac8f1e03a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161156
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/asciigraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This patch causes the autodetection code in `lib/systems/platforms.nix`     to return {} if it cannot detect the platform and one of the     platform.nix-detection-provided attributes (linux-kernel, gcc, and     rustc) are accessed, rather than silently assuming the "pc" platform     as was previously done.
 
-diff --git a/pkgs/tools/text/asciigraph/default.nix b/pkgs/tools/text/asciigraph/default.nix
-index 27c2a1ff28ec..5cfa00d5326f 100644
---- a/pkgs/tools/text/asciigraph/default.nix
-+++ b/pkgs/tools/text/asciigraph/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "asciigraph";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   goPackagePath = "github.com/guptarohit/asciigraph";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "guptarohit";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iVgJtxt0B6nMA3bieZ1CmZucwLMb5av6Wn5BMDRWfcI=";
-+    sha256 = "sha256-GzFJT4LI1QZzghs9g2A+pqkTg68XC+m9F14rYpMxEXM=";
-   };
- 
-   meta = with lib; {
+It is definitely safe to assume that code using these attributes is     prepared to deal with `gcc` and `rustc` not being defined, because     many of the working entries in this file don't define it.
+
+Regarding `linux-kernel` the situation is less certain, but some code     (`lib/systems/default.nix` for example) is already designed to deal     with that attribute being missing.  At worst it would result in an     "attribute not found" error.
+
+While adding mips64el bootstrap support to nixpkgs, the silent     assumption that mips64el routers are actually Intel PCs caused     significant frustration.  This commit removes that assumption in order     to save people who port nixpkgs to new platforms in the future from     this frustration.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [X] aarch64-linux
+  - [X] mips64el-linux
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161156
+base-commit: 7feb7321d238e140b6d12682fe624b854fc755ef
