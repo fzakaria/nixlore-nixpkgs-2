@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix mention of reading test logs
-Date: Sun, 20 Feb 2022 14:26:27 +0000
-Message-ID: <154694.c1046249412@nixpkgs.nixlore.dev>
-In-Reply-To: <154694@nixpkgs.nixlore.dev>
-References: <154694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: improvements to default node taints
+Date: Mon, 21 Feb 2022 08:26:31 +0000
+Message-ID: <154721.c1046593823@nixpkgs.nixlore.dev>
+In-Reply-To: <154721@nixpkgs.nixlore.dev>
+References: <154721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154694#issuecomment-1046249412
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154721#issuecomment-1046593823
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #161067 for `release-21.11`.
+> The latter is technically a breaking change for clusters that don't use `services.kubernetes.roles`. What do you think @saschagrunert ? Will it require a rel-note?
+
+Yeah I agree, let's add a release note for that one.
