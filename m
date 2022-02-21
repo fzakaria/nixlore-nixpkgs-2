@@ -1,53 +1,77 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] mailutils: 3.12 -> 3.13
-Date: Mon, 21 Feb 2022 18:22:28 +0000
-Message-ID: <161263.patch.6694ab975bf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.pysearpc: use correct Python version
+Date: Mon, 21 Feb 2022 18:22:29 +0000
+Message-ID: <161263.patch.bbff4aa072b7@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/6694ab975bf2574765e2691d1bf123be73178ef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/bbff4aa072b77a22fbbeb1d47652b79367385ed6
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announce: https://lists.gnu.org/archive/html/info-gnu/2021-08/msg00002.html
-
-This release disables escape sequences in non-interactive mode,
-fixing vulnerabilities associated with `fail2ban` or `smartd`
-
-Fixes #133951
-Closes #158397
-
-(cherry picked from commit 199f5ef929eb0d22dbddb62605b7bd954c221913)
+(cherry picked from commit 14ded1fd6f37bc3846ecfb3659148f9185910412)
 ---
- pkgs/tools/networking/mailutils/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../libraries/libsearpc/default.nix           | 27 +++++++++++++++----
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 2 files changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-index 74d4b61064bd..bd231c02397e 100644
---- a/pkgs/tools/networking/mailutils/default.nix
-+++ b/pkgs/tools/networking/mailutils/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/libsearpc/default.nix b/pkgs/development/libraries/libsearpc/default.nix
+index 199ae0b685cf..bbd892c33ee8 100644
+--- a/pkgs/development/libraries/libsearpc/default.nix
++++ b/pkgs/development/libraries/libsearpc/default.nix
+@@ -1,5 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, python3Packages
+-, glib, jansson }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, python3
++, glib
++, jansson
++}:
  
  stdenv.mkDerivation rec {
-   pname = "mailutils";
--  version = "3.12";
-+  version = "3.13";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0n51ng1f8yf5zfsnh8s0pj9bnw6icb2r0y78gl2kzijaghhzlhvd";
-+    hash = "sha256-2SCXHctJh4oAmRF3T9ZATxPSe9EB4tWbZkooZZpAlMc=";
+   version = "3.2.0";
+@@ -12,9 +19,19 @@ stdenv.mkDerivation rec {
+     sha256 = "18i5zvrp6dv6vygxx5nc93mai2p2x786n5lnf5avrin6xiz2j6hd";
    };
  
-   postPatch = ''
-@@ -16,7 +16,6 @@ stdenv.mkDerivation rec {
-            -e 's/chmod [24]755/chmod 0755/' \
-       */Makefile{.in,.am}
-     sed -i 's:/usr/lib/mysql:${libmysqlclient}/lib/mysql:' configure.ac
--    sed -i 's/0\.18/0.19/' configure.ac
-   '';
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = with python3Packages; [ python simplejson ];
+-  propagatedBuildInputs = [ glib jansson ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    python3
++  ];
++
++  propagatedBuildInputs = [
++    glib
++    jansson
++  ];
  
-   nativeBuildInputs = [
+   meta = with lib; {
+     homepage = "https://github.com/haiwen/libsearpc";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cd67fbbba56..b81ec0c7273d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7132,7 +7132,9 @@ in {
+ 
+   pysdl2 = callPackage ../development/python-modules/pysdl2 { };
+ 
+-  pysearpc = toPythonModule pkgs.libsearpc;
++  pysearpc = toPythonModule (pkgs.libsearpc.override {
++    python3 = self.python;
++  });
+ 
+   pysecuritas = callPackage ../development/python-modules/pysecuritas { };
+ 
