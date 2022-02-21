@@ -1,27 +1,15 @@
-From: "Cogitri" <Cogitri@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bada-bib: 0.4.1 -> 0.5.1
-Date: Mon, 21 Feb 2022 15:31:37 +0000
-Message-ID: <160594.rc811239237@nixpkgs.nixlore.dev>
-In-Reply-To: <160594.rc809976246@nixpkgs.nixlore.dev>
-References: <160594@nixpkgs.nixlore.dev> <160594.rc809976246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.37.10 -> 0.38
+Date: Mon, 21 Feb 2022 15:44:04 +0000
+Message-ID: <160822.c1047011579@nixpkgs.nixlore.dev>
+In-Reply-To: <160822@nixpkgs.nixlore.dev>
+References: <160822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160594#discussion_r811239237
-X-GitHub-Login: Cogitri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160822#issuecomment-1047011579
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/bada-bib/default.nix b/pkgs/applications/science/misc/bada-bib/default.nix
-> @@ -9,23 +9,23 @@
-> [...]
->  , gnome
->  , gobject-introspection
-> -, gtk3
-> +, gtk4
->  , libxml2
->  , pkg-config
->  , python3Packages
->  , wrapGAppsHook }:
-
-Thanks :smile:
+it might have had one by accident that they deleted? either way the shas were the same
