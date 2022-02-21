@@ -1,40 +1,43 @@
-From: "zeta-00" <zeta-00@users.noreply.github.com>
+From: "genomematt" <genomematt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to remove the default themes and plugins from services.wordpress as well as update wordpress?
-Date: Mon, 21 Feb 2022 05:54:35 +0000
-Message-ID: <161168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] minimap2: enable aarch64 builds
+Date: Mon, 21 Feb 2022 06:11:55 +0000
+Message-ID: <161169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161168
-X-GitHub-Login: zeta-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161169
+X-GitHub-Login: genomematt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+enable aarch64 builds on platforms that have NEON SIMD support such as Apple M1 processors
 
-Greetings,
+###### Motivation for this change
 
-I'm using the nixos services.wordpress module to host my website and it's going great, but, the issue that I'm having has to do with the built-in themes, plugins as well as wordpress itself.
+To allow use on Apple M1 
 
-Whenever I update wordpress and it's plugins, there's still red update icons that show up and message that wordpress and the built-in themes and plugins are out of date?
+###### Things done
 
-### Steps to reproduce
-Attempted to manually delete the built-in themes and plugins, and updated wordpress with nix, but, the red out of date notification still persists?
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-> nix-info -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.3.0, macOS 12.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.4`
- - channels(apple): `""`
- - channels(root): `"darwin, home-manager, nixpkgs-unstable-21.11pre311289.503209808cd, nixpkgs-21.11pre309670.253aecf69ed"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161168
+GitHub: https://github.com/NixOS/nixpkgs/pull/161169
+base-commit: c35aa0a0f3c3ad0a054c790331e6cd158b0309a0
