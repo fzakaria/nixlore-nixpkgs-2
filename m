@@ -1,34 +1,21 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gnome.updateScript: allow updating to unstable releases
-Date: Mon, 21 Feb 2022 18:13:44 +0000
-Message-ID: <161260.patch.00ee56846b20@nixpkgs.nixlore.dev>
-In-Reply-To: <161260@nixpkgs.nixlore.dev>
-References: <161260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitUpdater: init
+Date: Mon, 21 Feb 2022 18:14:23 +0000
+Message-ID: <161144.c1047130038@nixpkgs.nixlore.dev>
+In-Reply-To: <161144@nixpkgs.nixlore.dev>
+References: <161144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161260/commits/00ee56846b20c3d826ff659eaf4150d4484f9410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161144#issuecomment-1047130038
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is now possible to update to GNOME pre-release by simply running:
+I am fine with this as is for now.
 
-GNOME_UPDATE_STABILITY=unstable nix-shell maintainers/scripts/update.nix --arg predicate '(path: pkg: pkg.updateScript.name or null == "gnome-update-script")' --argstr keep-going true --argstr commit true
----
- pkgs/desktops/gnome/update.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+By the way, for the committing, you might want to use the experimental `supportedFeatures` option:
 
-diff --git a/pkgs/desktops/gnome/update.nix b/pkgs/desktops/gnome/update.nix
-index 0b19f761a900..f5db71174ad8 100644
---- a/pkgs/desktops/gnome/update.nix
-+++ b/pkgs/desktops/gnome/update.nix
-@@ -21,7 +21,7 @@ let
-     package_version="$3"
-     version_policy="$4"
- 
--    flvFlags=("$package_name" "$version_policy" "stable")
-+    flvFlags=("$package_name" "$version_policy" "''${GNOME_UPDATE_STABILITY:-stable}")
- 
-     if (( $# >= 5 )); then
-       upper_bound="$5"
+https://github.com/NixOS/nixpkgs/commit/c1b05442ffd6cf3cf529cad469bebe8169b156e9
+
+I am adding support for modifying the commit message in https://github.com/NixOS/nixpkgs/pull/161260.
