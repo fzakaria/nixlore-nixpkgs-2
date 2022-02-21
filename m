@@ -1,42 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.pyroute2: 0.6.5 -> 0.6.7
-Date: Mon, 21 Feb 2022 19:42:24 +0000
-Message-ID: <161274.patch.8ec171dc8f46@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.pyroute2-ipset: 0.6.5 -> 0.6.7
+Date: Mon, 21 Feb 2022 19:42:25 +0000
+Message-ID: <161274.patch.fcea2d9652f7@nixpkgs.nixlore.dev>
 In-Reply-To: <161274@nixpkgs.nixlore.dev>
 References: <161274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161274/commits/8ec171dc8f46a29dab5418414628deef8a9a6194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161274/commits/fcea2d9652f7835017e0da3dc77030fa0757deb5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyroute2/default.nix         | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../development/python-modules/pyroute2-ipset/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index 9afea342e6d7..1fda8265428a 100644
---- a/pkgs/development/python-modules/pyroute2/default.nix
-+++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -1,6 +1,7 @@
- { lib
+diff --git a/pkgs/development/python-modules/pyroute2-ipset/default.nix b/pkgs/development/python-modules/pyroute2-ipset/default.nix
+index 5ab21f8f22c7..300b1d21fa1d 100644
+--- a/pkgs/development/python-modules/pyroute2-ipset/default.nix
++++ b/pkgs/development/python-modules/pyroute2-ipset/default.nix
+@@ -2,16 +2,20 @@
  , buildPythonPackage
  , fetchPypi
-+, importlib-metadata
- , mitogen
  , pyroute2-core
- , pyroute2-ethtool
-@@ -9,15 +10,19 @@
- , pyroute2-ndb
- , pyroute2-nftables
- , pyroute2-nslink
 +, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "pyroute2";
+   pname = "pyroute2-ipset";
 -  version = "0.6.5";
 +  version = "0.6.7";
 +  format = "setuptools";
@@ -44,34 +36,10 @@ index 9afea342e6d7..1fda8265428a 100644
 +  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-0JlciuuWwOTu1NYul8nXlQAKGjO3R9bcVDJmZYV88Rw=";
-+    hash = "sha256-qBv9jshyg0S9IThdrXHTFcb2neQPDmURmtSbqYCKlWo=";
+     pname = "pyroute2.ipset";
+     inherit version;
+-    sha256 = "sha256-rlJ8D5mXSCMKH2iNmit8JXst9tdDafROylMNAHeTt50=";
++    hash = "sha256-roNLNXmnW27a+TgxtMi8HO5hF4agxdjQ0DMsYW6O44c=";
    };
  
    propagatedBuildInputs = [
-@@ -29,18 +34,22 @@ buildPythonPackage rec {
-     pyroute2-ndb
-     pyroute2-nftables
-     pyroute2-nslink
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-   ];
- 
-   # Requires root privileges, https://github.com/svinota/pyroute2/issues/778
-   doCheck = false;
- 
--  pythonImportsCheck = [ "pyroute2" ];
-+  pythonImportsCheck = [
-+    "pyroute2"
-+  ];
- 
-   meta = with lib; {
-     description = "Python Netlink library";
-     homepage = "https://github.com/svinota/pyroute2";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ mic92 ];
-+    maintainers = with maintainers; [ fab mic92 ];
-     platforms = platforms.unix;
-   };
- }
