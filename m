@@ -1,62 +1,45 @@
-From: "Brandon Weeks" <me@brandonweeks.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] google-chrome: add /run/opengl-driver/share/vulkan/icd.d/ to path
-Date: Mon, 21 Feb 2022 18:20:59 +0000
-Message-ID: <161263.patch.969006c9930c@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] chromiumDev: 99.0.4818.0 -> 99.0.4840.0
+Date: Mon, 21 Feb 2022 18:21:00 +0000
+Message-ID: <161263.patch.cb8e1946cdcc@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/969006c9930c242e4b2fc5ca50a601948aecb966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/cb8e1946cdccc6ed251e1efb82b3fc29c189e017
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS stores ICDs at /run/opengl-driver/share/vulkan/icd.d/. Because
-Chrome ships its own vulkan-loader and doesn't use the NixOS system
-vulkan-loader, Chrome won't search the /run/opengl-driver directory
-withou either adding it to the path or patching Chrome's libvulkan.so.1.
-
-This change adds "${addOpenGLRunpath.driverLink}/share" unconditionally
-to the path. addOpenGLRunpath is the same module that NixOS system
-vulkan-loader uses as the path.
-
-Tested by running `VK_LOADER_DEBUG=all google-chrome-unstable
---enable-features=Vulkan` and verifying Vulkan is enabled with
-chrome://gpu.
-
-(cherry picked from commit 007af34263d102667f077363b3958e6bf4b05ea8)
+(cherry picked from commit 9970f3d56e3f25c2426036f3e186d08ab6c59350)
 ---
- .../networking/browsers/google-chrome/default.nix            | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 33a9e9f865cb..e93ea8ca66d1 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -44,7 +44,7 @@
- , libvaSupport ? true, libva
- 
- # For Vulkan support (--enable-features=Vulkan)
--, vulkanSupport ? true, vulkan-loader
-+, addOpenGLRunpath
- }:
- 
- with lib;
-@@ -70,7 +70,6 @@ let
-     libxkbcommon pipewire wayland
-   ] ++ optional pulseSupport libpulseaudio
-     ++ optional libvaSupport libva
--    ++ optional vulkanSupport vulkan-loader
-     ++ [ gtk3 ];
- 
-   suffix = if channel != "stable" then "-" + channel else "";
-@@ -143,7 +142,7 @@ in stdenv.mkDerivation {
-     makeWrapper "$out/share/google/$appname/google-$appname" "$exe" \
-       --prefix LD_LIBRARY_PATH : "$rpath" \
-       --prefix PATH            : "$binpath" \
--      --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
-+      --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
-       --add-flags ${escapeShellArg commandLineArgs}
- 
-     for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary},nacl_helper}; do
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index ee0f74a938ea..981861d6a2fa 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -32,15 +32,15 @@
+     }
+   },
+   "dev": {
+-    "version": "99.0.4818.0",
+-    "sha256": "1k8xzmybrmwgcyg4n7x3gj486rpwic17m6i5ij9nmfzcxx7fbwlm",
+-    "sha256bin64": "1jfqmv94ami3n6hzp9ycczqv3lh3wijsf555mg62rv4rdvw5adm6",
++    "version": "99.0.4840.0",
++    "sha256": "0l1azyd7an8nw2gjnn313gn6sljvw6lbd9g59s7d59lpn2bmbc7j",
++    "sha256bin64": "145qjhdmi39aaw0a3sarlgi67rjhik1xbm62rw7ba0wgnrbvvrjb",
+     "deps": {
+       "gn": {
+-        "version": "2022-01-07",
++        "version": "2022-01-10",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "f1b1412521b41e47118b29863224171e434a27a2",
+-        "sha256": "1cxq991by7sa5k1hvb5xx98bfqgq7rdbw3cawhyyqq91a521wsb7"
++        "rev": "80a40b07305373617eba2d5878d353532af77da3",
++        "sha256": "1103lf38h7412949j6nrk48m2vv2rrxacn42sjg33lg88nyv7skv"
+       }
+     }
+   },
