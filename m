@@ -1,39 +1,100 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] removing maintainer wucke13 from some packages
-Date: Mon, 21 Feb 2022 08:36:55 +0000
-Message-ID: <161190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] removing maintainer wucke13 from some packages
+Date: Mon, 21 Feb 2022 08:36:56 +0000
+Message-ID: <161190.patch.6a1df925f6a1@nixpkgs.nixlore.dev>
+In-Reply-To: <161190@nixpkgs.nixlore.dev>
+References: <161190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161190/commits/6a1df925f6a1e55d9ef3fee365ce1b5d68ac9dfa
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161190
-base-commit: 16c4d8b01b462276c5390d16dab4440511b65308
+ maintainers/maintainer-list.nix                           | 2 +-
+ pkgs/applications/blockchains/pivx/default.nix            | 2 +-
+ pkgs/applications/science/math/getdp/default.nix          | 2 +-
+ pkgs/development/libraries/dqlite/default.nix             | 2 +-
+ pkgs/development/libraries/science/math/petsc/default.nix | 2 +-
+ pkgs/tools/admin/lxd/default.nix                          | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b708d1a294fa..f70ea32e02c2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13164,7 +13164,7 @@
+     name = "Wayne Scott";
+   };
+   wucke13 = {
+-    email = "info@wucke13.de";
++    email = "wucke13@gmail.com";
+     github = "wucke13";
+     githubId = 20400405;
+     name = "Wucke";
+diff --git a/pkgs/applications/blockchains/pivx/default.nix b/pkgs/applications/blockchains/pivx/default.nix
+index fd562edf93f1..75d0aa7ebfc2 100644
+--- a/pkgs/applications/blockchains/pivx/default.nix
++++ b/pkgs/applications/blockchains/pivx/default.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.mit;
+     homepage = "https://pivx.org";
+-    maintainers = with maintainers; [ wucke13 ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/applications/science/math/getdp/default.nix b/pkgs/applications/science/math/getdp/default.nix
+index 7515d6d344fd..5713f84a866f 100644
+--- a/pkgs/applications/science/math/getdp/default.nix
++++ b/pkgs/applications/science/math/getdp/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "http://getdp.info/";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ wucke13 ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
+index eb14a44e4fa5..748e1e756cb3 100644
+--- a/pkgs/development/libraries/dqlite/default.nix
++++ b/pkgs/development/libraries/dqlite/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://dqlite.io/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ joko wucke13 ];
++    maintainers = with maintainers; [ joko ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
+index 31b1af5abedd..4a4208e1cbe4 100644
+--- a/pkgs/development/libraries/science/math/petsc/default.nix
++++ b/pkgs/development/libraries/science/math/petsc/default.nix
+@@ -74,6 +74,6 @@ stdenv.mkDerivation rec {
+     description = "Portable Extensible Toolkit for Scientific computation";
+     homepage = "https://www.mcs.anl.gov/petsc/index.html";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ wucke13 cburstedde ];
++    maintainers = with maintainers; [ cburstedde ];
+   };
+ }
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index ff6fa1ffb088..f726e5669e3d 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -58,7 +58,7 @@ buildGoPackage rec {
+     description = "Daemon based on liblxc offering a REST API to manage containers";
+     homepage = "https://linuxcontainers.org/lxd/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ fpletz wucke13 marsam ];
++    maintainers = with maintainers; [ fpletz marsam ];
+     platforms = platforms.linux;
+   };
+ }
