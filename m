@@ -1,56 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gstreamer: backport device discovery fix
-Date: Mon, 21 Feb 2022 18:22:05 +0000
-Message-ID: <161263.patch.59dd6b67b569@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] seafile-server: 8.0.7 -> 8.0.8
+Date: Mon, 21 Feb 2022 18:22:06 +0000
+Message-ID: <161263.patch.6c89cc256465@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/59dd6b67b5692fc523792a345bb3e3291e096622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/6c89cc25646567b61ca66b5e2d0021e6be52a6c5
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of recent changes[1][2] in gstdevicemonitor.c
-that fix the device discovery failing entirely when one provider fails
-(eg. if pulseaudio support is enabled but no daemon is running).
-
-[1]: https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/679
-[2]: https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/1189
+(cherry picked from commit e4041ec226ffd754b5b236debda5bede623a0264)
 ---
- .../libraries/gstreamer/core/default.nix          | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/servers/seafile-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 9cc1675de3ae..6e87b434cbae 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchurl
-+, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -39,6 +40,20 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
+index d60dd7809913..7b47403e6726 100644
+--- a/pkgs/servers/seafile-server/default.nix
++++ b/pkgs/servers/seafile-server/default.nix
+@@ -10,13 +10,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "seafile-server";
+-  version = "8.0.7";
++  version = "8.0.8";
  
-   patches = [
-     ./fix_pkgconfig_includedir.patch
-+    # Fix device discovery failing without pulseaudio
-+    # (Remove once version > 1.19.3)
-+    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/679
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/41677a526b83bb2493087af1d93b50c297cf97cd.patch";
-+      sha256 = "e5SCjRREIQ2Y1/SK8ywW/Q+ejxuWkJ7eMR4M0/wQCFs=";
-+    })
-+    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/1189
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/1912bcbcc42e8ee2c4948511619219f5722631d2.patch";
-+      stripLen = 3;
-+      extraPrefix = "";
-+      sha256 = "a1EcW0phtXjjoC4PaHGrNB9+SVHSTq8bdQbpyspp/zM=";
-+    })
-   ];
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile-server";
+-    rev = "27dac89bb3a81c5acc3f764ce92134eb357ea64b";
+-    sha256 = "1h2hxvv0l5m9nbkdyjpznb7ddk8hb8hhwj8b2lx6aqbvp8gll9q7";
++    rev = "807867afb7a86f526a6584278914ce9f3f51d1da";
++    sha256 = "1nq6dw4xzifbyhxn7yn5398q2sip1p1xwqz6xbis4nzgx4jldd4g";
+   };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
