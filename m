@@ -1,41 +1,38 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aspell: Build with ncurses
-Date: Mon, 21 Feb 2022 10:52:33 +0000
-Message-ID: <161212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aspell: Build with ncurses
+Date: Mon, 21 Feb 2022 10:52:34 +0000
+Message-ID: <161212.patch.f94dfc5b40ab@nixpkgs.nixlore.dev>
+In-Reply-To: <161212@nixpkgs.nixlore.dev>
+References: <161212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212/commits/f94dfc5b40ab5ced42a13fa79ecc915935e7b182
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix #161203: Enable curses support.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fixes #161203
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161212
-base-commit: c5e32a90f8df3f1f890fde6c3800ce67673b3ab5
+ pkgs/development/libraries/aspell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+index 777bad1e5a53..94db55629496 100644
+--- a/pkgs/development/libraries/aspell/default.nix
++++ b/pkgs/development/libraries/aspell/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, fetchzip, perl
++{ lib, stdenv, fetchurl, fetchpatch, fetchzip, perl, ncurses
+ , searchNixProfiles ? true
+ }:
+ 
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ perl ];
+-  buildInputs = [ perl ];
++  buildInputs = [ ncurses perl ];
+ 
+   doCheck = true;
+ 
