@@ -1,27 +1,18 @@
-From: "kuwii" <kuwii@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-edge init at 98.0.1108.56
-Date: Mon, 21 Feb 2022 09:59:33 +0000
-Message-ID: <161064.rc810957882@nixpkgs.nixlore.dev>
-In-Reply-To: <161064.rc810670382@nixpkgs.nixlore.dev>
-References: <161064@nixpkgs.nixlore.dev> <161064.rc810670382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq: Move dune, ocaml and findlib to nativeBuildInputs
+Date: Mon, 21 Feb 2022 10:02:09 +0000
+Message-ID: <161111.r888451576@nixpkgs.nixlore.dev>
+In-Reply-To: <161111@nixpkgs.nixlore.dev>
+References: <161111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161064#discussion_r810957882
-X-GitHub-Login: kuwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161111#pullrequestreview-888451576
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://www.microsoft.com/en-us/edge";
-> +    description = "The web browser from Microsoft";
-> +    license = licenses.unfree;
-> +    platforms = [ "x86_64-linux" ];
-> +    maintainers = [
-> +      { name = "Azure Zanculmarktum"; email = "zanculmarktum@gmail.com"; }
+I've never really understood cross-compilation, so I cannot comment on the `nativeBuildInputs` / `buildInputs` difference (if it solves the issue, then good), but:
 
-Updated in commit [c65edaa0285b7957654007333848c2ca877984f0](https://github.com/NixOS/nixpkgs/pull/161064/commits/c65edaa0285b7957654007333848c2ca877984f0).
+1. Shouldn't all the `ocamlBuildInputs` be included in `nativeBuildInputs` then (instead of some being duplicated)?
+2. Why the menhir dependency? AFAICT, Coq does not depend on menhir and never has.
