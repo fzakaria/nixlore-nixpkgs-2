@@ -1,42 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] seafile-server: add passthru.tests
-Date: Mon, 21 Feb 2022 18:22:07 +0000
-Message-ID: <161263.patch.a02deddf4290@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] lib.trivial: Change comment type before concat function
+Date: Mon, 21 Feb 2022 18:22:08 +0000
+Message-ID: <161263.patch.349163c58fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/a02deddf42900722cfe46927eb6b21bc4b59aaf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/349163c58fb9ae2b473ef5a44effde285d10cdb7
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit adad47dfc2a0b58c52dbee9131b7e6b2e6441ec0)
----
- pkgs/servers/seafile-server/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+C-style comment was being picked up by nixdoc as a documentation comment for the function.
 
-diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
-index 7b47403e6726..13be1f876021 100644
---- a/pkgs/servers/seafile-server/default.nix
-+++ b/pkgs/servers/seafile-server/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, pkg-config, python3Packages, autoreconfHook
- , libuuid, sqlite, glib, libevent, libsearpc, openssl, fuse, libarchive, which
--, vala, cmake, oniguruma }:
-+, vala, cmake, oniguruma, nixosTests }:
- 
- let
-   # seafile-server relies on a specific version of libevhtp.
-@@ -42,6 +42,10 @@ in stdenv.mkDerivation rec {
-     cp -r scripts/sql $out/share/seafile
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) seafile;
-+  };
+(cherry picked from commit 2f012d93ed89c63dd0af602ef109f4276a343167)
+---
+ lib/trivial.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index a389c7cdfacb..4cacac38358b 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -61,11 +61,11 @@ rec {
+   pipe = val: functions:
+     let reverseApply = x: f: f x;
+     in builtins.foldl' reverseApply val functions;
+-  /* note please don’t add a function like `compose = flip pipe`.
+-     This would confuse users, because the order of the functions
+-     in the list is not clear. With pipe, it’s obvious that it
+-     goes first-to-last. With `compose`, not so much.
+-  */
 +
-   meta = with lib; {
-     description = "File syncing and sharing software with file encryption and group sharing, emphasis on reliability and high performance";
-     homepage = "https://github.com/haiwen/seafile-server";
++  # note please don’t add a function like `compose = flip pipe`.
++  # This would confuse users, because the order of the functions
++  # in the list is not clear. With pipe, it’s obvious that it
++  # goes first-to-last. With `compose`, not so much.
+ 
+   ## Named versions corresponding to some builtin operators.
+ 
