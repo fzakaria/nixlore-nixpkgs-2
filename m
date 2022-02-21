@@ -1,69 +1,48 @@
-From: "dxops" <dxops@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] gocyclo: 2015-02-08 -> 0.4.0 (#158009)
-Date: Mon, 21 Feb 2022 18:21:54 +0000
-Message-ID: <161263.patch.df4f1f7cc3fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] libtiff: add patch for CVE-2022-22844
+Date: Mon, 21 Feb 2022 18:21:55 +0000
+Message-ID: <161263.patch.70440288bc72@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/df4f1f7cc3fc5eb4c5a24adb0a6df889863c9d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/70440288bc72d3b6543ff8889af526e0a0456fd7
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're pulling from a random fork, so switch to the actual upstream.
-
-Also change to use buildGoModule instead of buildGoPackage.
-
-(cherry picked from commit b8f6ce151a2882309a11b48f29158fea12e44da5)
-
-Co-authored-by: Zane van Iperen <zane@zanevaniperen.com>
-Co-Authored-By: Martin <stackshadow@evilbrain.de>
+(cherry-picked from 0f049646e6584cc8580a0b1e13390e0d06a86639)
 ---
- pkgs/development/tools/gocyclo/default.nix | 23 ++++++++++------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/libtiff/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/gocyclo/default.nix b/pkgs/development/tools/gocyclo/default.nix
-index d11cf609328d..096af41ba90d 100644
---- a/pkgs/development/tools/gocyclo/default.nix
-+++ b/pkgs/development/tools/gocyclo/default.nix
-@@ -1,28 +1,25 @@
--{ buildGoPackage
-+{ buildGoModule
- , lib
- , fetchFromGitHub
- }:
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index ea246790020e..af6c4c50800e 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchurl
++, fetchpatch
  
--buildGoPackage rec {
--  pname = "gocyclo-unstable";
--  version = "2015-02-08";
--  rev = "aa8f8b160214d8dfccfe3e17e578dd0fcc6fede7";
--
--  goPackagePath = "github.com/alecthomas/gocyclo";
-+buildGoModule rec {
-+  pname = "gocyclo";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
--    inherit rev;
--
--    owner = "alecthomas";
-+    owner = "fzipp";
-     repo = "gocyclo";
--    sha256 = "094rj97q38j53lmn2scshrg8kws8c542yq5apih1ahm9wdkv8pxr";
-+    rev = "v${version}";
-+    sha256 = "1s9m5m5p76wcxi5n4diz891kd5db4ll21fsh9fnvvf9w7yrmgdw2";
+ , autoreconfHook
+ , pkg-config
+@@ -21,8 +22,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1j3snghqjbhwmnm5vz3dr1zm68dj15mgbx1wqld7vkl7n2nfaihf";
    };
  
-+  vendorSha256 = "0sjjj9z1dhilhpc8pq4154czrb79z9cm044jvn75kxcjv6v5l2m5";
-+
-   meta = with lib; {
-     description = "Calculate cyclomatic complexities of functions in Go source code";
--    homepage = "https://github.com/alecthomas/gocyclo";
-+    homepage = "https://github.com/fzipp/gocyclo";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ kalbasit ];
--    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+-  # FreeImage needs this patch
+-  patches = [ ./headers.patch ];
++  patches = [
++    # FreeImage needs this patch
++    ./headers.patch
++    (fetchpatch {
++      name = "CVE-2022-22844.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/03047a26952a82daaa0792957ce211e0aa51bc64.patch";
++      sha256 = "0cfih55f5qpc84mvlwsffik80bgz6drkflkhrdyqq8m84jw3mbwb";
++    })
++  ];
+ 
+   outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
+ 
