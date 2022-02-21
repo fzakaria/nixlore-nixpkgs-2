@@ -1,59 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mips64: have mips64el chips auto-detect abi=n64
-Date: Mon, 21 Feb 2022 04:55:49 +0000
-Message-ID: <161159.patch.7896b1d207b6@nixpkgs.nixlore.dev>
-In-Reply-To: <161159@nixpkgs.nixlore.dev>
-References: <161159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-task: 3.10.0 -> 3.11.0
+Date: Mon, 21 Feb 2022 05:13:33 +0000
+Message-ID: <161160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161159/commits/7896b1d207b64556253733ce8f478c7f40503e3d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161160
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds an additional two-line patch to the code which calculates
-a `hostPlatform` based on the `builtins.system` provided by the `nix`
-interpreter, which is in turn derived from the runtime CPU.
+###### Motivation for this change
 
-If the runtime CPU is a 64-bit mips chip running on a little-endian
-kernel, and the user has not specified otherwise, this commit will
-cause nixpkgs to assume the "n64" ABI.
+Upgrade to latest version
 
-All mips64 chips are capable of supporting all the mips ABIs.
+###### Things done
 
-The n64 ABI was chosen because boost's user-scheduled threading (which
-nix requires) currently does not support the n32 ABI -- it lacks the
-assembler file which explains how to save and restore the processor
-state for that ABI.  This is also the ABI that Debian has chosen for
-this platform.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/systems/parse.nix     | 1 +
- lib/systems/platforms.nix | 2 ++
- 2 files changed, 3 insertions(+)
-
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 3ceddbb599b9..1d6ef81ed3e2 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -470,6 +470,7 @@ rec {
-             if lib.versionAtLeast (parsed.cpu.version or "0") "6"
-             then abis.gnueabihf
-             else abis.gnueabi
-+          else if args.cpu=="mips64el" then abis.gnuabi64  # gnuabin32 is also possible on mips64
-           else abis.gnu
-         else                     abis.unknown;
-     };
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 04d55416242e..2c7161021c28 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -566,6 +566,8 @@ rec {
- 
-     else if platform.parsed.cpu == lib.systems.parse.cpuTypes.mipsel then fuloong2f_n32
- 
-+    else if platform.parsed.cpu == lib.systems.parse.cpuTypes.mips64el then (import ./examples.nix { lib = lib; }).mips64el-linux-gnuabi64
-+
-     else if platform.parsed.cpu == lib.systems.parse.cpuTypes.powerpc64le then powernv
- 
-     else pc;
+GitHub: https://github.com/NixOS/nixpkgs/pull/161160
+base-commit: 8e54a33514436d1e1c3481d7b45d02df7880a841
