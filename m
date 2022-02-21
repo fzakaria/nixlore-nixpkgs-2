@@ -1,43 +1,39 @@
-From: "genomematt" <genomematt@users.noreply.github.com>
+From: "Matthew Wakefield" <wakefield@wehi.edu.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] minimap2: enable aarch64 builds
-Date: Mon, 21 Feb 2022 06:11:55 +0000
-Message-ID: <161169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] minimap2: enable aarch64 builds
+Date: Mon, 21 Feb 2022 06:11:56 +0000
+Message-ID: <161169.patch.281dd5436075@nixpkgs.nixlore.dev>
+In-Reply-To: <161169@nixpkgs.nixlore.dev>
+References: <161169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161169/commits/281dd5436075357b2ede3281c3e575859032a10f
 X-GitHub-Login: genomematt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enable aarch64 builds on platforms that have NEON SIMD support such as Apple M1 processors
-
-###### Motivation for this change
-
-To allow use on Apple M1 
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161169
-base-commit: c35aa0a0f3c3ad0a054c790331e6cd158b0309a0
+ pkgs/applications/science/biology/minimap2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/biology/minimap2/default.nix b/pkgs/applications/science/biology/minimap2/default.nix
+index bba8a02b76e3..78b218e2f4d4 100644
+--- a/pkgs/applications/science/biology/minimap2/default.nix
++++ b/pkgs/applications/science/biology/minimap2/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ zlib ];
++  
++  makeFlags = lib.optional stdenv.isAarch64 [ "arm_neon=1" "aarch64=1" ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+@@ -25,7 +27,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://lh3.github.io/minimap2";
+     license = licenses.mit;
+     platforms = platforms.all;
+-    badPlatforms = platforms.aarch64;
+     maintainers = [ maintainers.arcadio ];
+   };
+ }
