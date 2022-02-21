@@ -1,16 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dxops" <dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanodbc: init at 2.13.0
+Subject: [PATCH 014/100] Merge pull request #158030 from NixOS/backport-157936-to-release-21.11
 Date: Mon, 21 Feb 2022 18:21:07 +0000
-Message-ID: <161196.c1047134817@nixpkgs.nixlore.dev>
-In-Reply-To: <161196@nixpkgs.nixlore.dev>
-References: <161196@nixpkgs.nixlore.dev>
+Message-ID: <161263.patch.adae4026407d@nixpkgs.nixlore.dev>
+In-Reply-To: <161263@nixpkgs.nixlore.dev>
+References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161196#issuecomment-1047134817
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/adae4026407d1141f47e98841c31c5e52dc51b7e
+X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping to @NixOS/darwin-maintainers to maybe try and build this on Darwin. :)
-It's not obvious what the problem can be with ofborg failures (no framework mentioned).
+[nixlore: commit adae4026407d1141f47e98841c31c5e52dc51b7e is a merge and has no patch of its own.]
