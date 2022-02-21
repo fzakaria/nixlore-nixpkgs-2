@@ -1,17 +1,21 @@
-From: "work-in-progress-danny" <work-in-progress-danny@users.noreply.github.com>
+From: "jdahm" <jdahm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Starship prompt failing to build on MacOs
-Date: Mon, 21 Feb 2022 00:42:45 +0000
-Message-ID: <160876.c1046364588@nixpkgs.nixlore.dev>
+Date: Mon, 21 Feb 2022 00:57:43 +0000
+Message-ID: <160876.c1046370485@nixpkgs.nixlore.dev>
 In-Reply-To: <160876@nixpkgs.nixlore.dev>
 References: <160876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1046364588
-X-GitHub-Login: work-in-progress-danny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1046370485
+X-GitHub-Login: jdahm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I ran into the same problem yesterday too. I was able to work around it by overriding the version for now, but it looks fairly innocuous (missing a header) so I'd like to try and fix.
+@dannyknows I had trouble using the version on nixpkgs `master` [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/starship/default.nix#L16). I tried simply overridding `src` using something like
+```
+pkgs.starship.overrideAttrs (oldAttrs: { src = ...; })
+```
+but ran into other issues, since the `buildRustPackage` function requires some other hashes be updated as well.
 
-@jdahm I noticed the [starship version in the nix package](https://github.com/NixOS/nixpkgs/blob/2128d0aa28edef51fd8fef38b132ffc0155595df/pkgs/tools/misc/starship/default.nix#L14) is [behind](https://github.com/starship/starship/releases/tag/v1.3.0), did you overwrite/update this and it worked?
+The most straightforward solution I could come up with was to copy the derivation in `starship/default.nix` from before the latest change. You can see how I did this on my [`starship.nix`](https://github.com/jdahm/dotfiles/blob/master/pkgs/starship.nix) and import [here](https://github.com/jdahm/dotfiles/blob/master/home.nix#L3). Hope that helps you work around it!
