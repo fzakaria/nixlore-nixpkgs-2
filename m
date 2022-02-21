@@ -1,21 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added krunner-symbols
-Date: Fri, 18 Feb 2022 10:27:31 +0000
-Message-ID: <130588.c1044288113@nixpkgs.nixlore.dev>
-In-Reply-To: <130588@nixpkgs.nixlore.dev>
-References: <130588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Enable IPoIB Connected Mode
+Date: Mon, 21 Feb 2022 18:55:24 +0000
+Message-ID: <130615.merged.1645469724@nixpkgs.nixlore.dev>
+In-Reply-To: <130615@nixpkgs.nixlore.dev>
+References: <130615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130588#issuecomment-1044288113
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130615
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes you just add it to `environment.systemPackages` and it should appear (I dont recall if a restart is necessary)
-
-![Screenshot from 2022-02-18 06-29-25](https://user-images.githubusercontent.com/53281855/154665483-b00d9ca4-ac1f-4099-ac36-25f88c9ee0fe.png)
-
-It shows up as just `symbols`.
-
-In fact I have it added through home-manager using `home.packages` and it also works,
+Merged into staging as c05bf8a9ce96f9a5882470c9549301efe54f75c0.
