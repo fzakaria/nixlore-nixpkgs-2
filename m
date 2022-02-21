@@ -1,15 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/remove-old-aliases.py: script to remove aliases older than $date
-Date: Mon, 21 Feb 2022 11:10:09 +0000
-Message-ID: <152162.c1046760063@nixpkgs.nixlore.dev>
-In-Reply-To: <152162@nixpkgs.nixlore.dev>
-References: <152162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/stunnel: Make free-form
+Date: Mon, 21 Feb 2022 21:37:24 +0000
+Message-ID: <152065.rc811440302@nixpkgs.nixlore.dev>
+In-Reply-To: <152065.patch.0e857fc1d92a@nixpkgs.nixlore.dev>
+References: <152065@nixpkgs.nixlore.dev> <152065.patch.0e857fc1d92a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152162#issuecomment-1046760063
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152065#discussion_r811440302
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is sad that we restrain ourselves from implementing solutions we deem better because of fear of performance regressions (this is not the first time I see this). Obviously the "correct" way would be to implement both and then measure the performance impact to determine if it is worth it. Of course, this is not a practical approach because it requires more than double the amount of work. :(
+> diff --git a/nixos/tests/stunnel.nix b/nixos/tests/stunnel.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      from shlex import quote
+> +
+> +      start_all()
+> +
+> +      # Introduce server to client
+> +      sergey.wait_for_file("/test-key-and-cert.pem")
+> +      server_cert = sergey.succeed("cat /test-cert.pem")
+> +      clint.succeed("echo %s > /authorized-server-cert.crt" % quote(server_cert))
+
+(nitpick) might make sense to use the same copy code for first test and have `curl --cafile /authorized-server-cert.crt` instead of `--insecure` ? but to be honest the second tests's client stunnel will verify the server certificate so it doesn't really matter imo.
