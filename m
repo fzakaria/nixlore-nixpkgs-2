@@ -1,17 +1,22 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chia: 1.2.11 -> 1.3.0
-Date: Mon, 21 Feb 2022 19:47:12 +0000
-Message-ID: <159278.c1047182858@nixpkgs.nixlore.dev>
-In-Reply-To: <159278@nixpkgs.nixlore.dev>
-References: <159278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdx-license-list-data: 3.15 -> 3.16
+Date: Mon, 21 Feb 2022 21:23:28 +0000
+Message-ID: <159182.c1047238457@nixpkgs.nixlore.dev>
+In-Reply-To: <159182@nixpkgs.nixlore.dev>
+References: <159182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159278#issuecomment-1047182858
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159182#issuecomment-1047238457
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-broken by maturin 0.12.9
+Yes shipping all formats in one package would be _really_ complete but it gets quite big!
+`nix path-info` tells me ~177MB.
+We probably don't want to pull that on every `platformio` install.
 
-https://github.com/Chia-Network/clvm_rs/blob/main/wheel/pyproject.toml requires 0.11, for some reason 0.1.15 worked
+Nix has a really elegant solution for this : multi-outputs derivations.
+With one output for each format, `platformio` would only need to have `spdx-license-list-data.json` in its build inputs and ignore the rest.
+
+I'm trying to write such a derivation on my end, but it's not working yet.
