@@ -1,21 +1,25 @@
-From: "Lunarequest" <Lunarequest@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pridecat: init at unstable-2020-06-19
-Date: Mon, 21 Feb 2022 11:21:15 +0000
-Message-ID: <161140.rc811029309@nixpkgs.nixlore.dev>
-In-Reply-To: <161140.rc810741615@nixpkgs.nixlore.dev>
-References: <161140@nixpkgs.nixlore.dev> <161140.rc810741615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whitenoise: 5.3.0 -> 6.0.0
+Date: Mon, 21 Feb 2022 11:35:57 +0000
+Message-ID: <161215.c1046783730@nixpkgs.nixlore.dev>
+In-Reply-To: <161215@nixpkgs.nixlore.dev>
+References: <161215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161140#discussion_r811029309
-X-GitHub-Login: Lunarequest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161215#issuecomment-1046783730
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pridecat/default.nix b/pkgs/tools/misc/pridecat/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, stdenv, fetchgit }:
-> +
-> +let commit = "92396b11459e7a4b5e8ff511e99d18d7a1589c96";
+Result of `nixpkgs-review pr 161215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-this was adapted from a local package that used commit as the version
+  7 packages built:
+
+- paperless-ng
+- python310Packages.flask-common
+- python310Packages.graphite-web
+- python310Packages.whitenoise
+- python39Packages.flask-common
+- python39Packages.graphite-web
+- python39Packages.whitenoise
