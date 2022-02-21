@@ -1,41 +1,31 @@
-From: "duxovni" <duxovni@users.noreply.github.com>
+From: "Faye" <duxovni@duxovni.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-rt: Fix incorrect ordering of kernel version numbers when determining latest version
-Date: Mon, 21 Feb 2022 22:50:03 +0000
-Message-ID: <161287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-rt: Fix incorrect sorting of kernel version numbers when determining latest version
+Date: Mon, 21 Feb 2022 22:50:04 +0000
+Message-ID: <161287.patch.a716a45b198d@nixpkgs.nixlore.dev>
+In-Reply-To: <161287@nixpkgs.nixlore.dev>
+References: <161287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161287/commits/a716a45b198d57f456a016acc418bc0e41cd7559
 X-GitHub-Login: duxovni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `update-rt.sh` script incorrectly downgraded linux-rt_5_10 in #159261, since it assumed that https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/5.10/sha256sums.asc would be sorted in version order when it was actually sorted lexicographically. This breaks the build of linux-rt_5_10 in combination with #154994, which requires all 5.10 kernels to be 5.10.90 or later. This PR fixes the script to sort kernel versions correctly, and re-runs the fixed script to update linux-rt_5_10 to the correct latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When determining the latest linux-rt kernel version to update to, the list of filenames that `update-rt.sh` fetches from upstream is sorted lexicographically, while `update-rt.sh` assumes it's sorted in version order.  As a result, for example, 5.10.78 is considered newer than 5.10.100.  This change applies `sort --version-sort` to the extracted version numbers to properly identify the latest version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161287
-base-commit: c1ac8780009203473a119476b95dc25541e17878
+ pkgs/os-specific/linux/kernel/update-rt.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/update-rt.sh b/pkgs/os-specific/linux/kernel/update-rt.sh
+index ccb017933420..a9e0577fae92 100755
+--- a/pkgs/os-specific/linux/kernel/update-rt.sh
++++ b/pkgs/os-specific/linux/kernel/update-rt.sh
+@@ -38,6 +38,7 @@ latest-rt-version() {
+     curl -sL "$mirror/projects/rt/$branch/sha256sums.asc" |
+         sed -ne '/.patch.xz/ { s/.*patch-\(.*\).patch.xz/\1/p}' |
+         grep -v '\-rc' |
++        sort --version-sort |
+         tail -n 1
+ }
+ 
