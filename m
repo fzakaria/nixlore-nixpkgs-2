@@ -1,56 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aliases.nix: deprecate ocaml aliases
-Date: Mon, 21 Feb 2022 02:14:06 +0000
-Message-ID: <161146.patch.975f7d046375@nixpkgs.nixlore.dev>
-In-Reply-To: <161146@nixpkgs.nixlore.dev>
-References: <161146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove linarcx
+Date: Mon, 21 Feb 2022 02:16:33 +0000
+Message-ID: <161147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161146/commits/975f7d0463751a09ed858a78b06b0a0447241980
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161147
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/159894#issuecomment-1046304665
+https://github.com/NixOS/nixpkgs/pull/160148#issuecomment-1040723024
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4dc82b9de3e2..7bfda23ca5af 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1328,9 +1328,16 @@ mapAliases ({
-   # TODO(ekleog): add ‘wasm’ alias to ‘ocamlPackages.wasm’ after 19.03
-   # branch-off
- 
--  inherit (ocaml-ng)
--    ocamlPackages_4_00_1 ocamlPackages_4_01_0 ocamlPackages_4_02
--    ocamlPackages_4_03 ocamlPackages_latest;
-+  ocamlPackages_4_00_1 = throw "'ocamlPackages_4_00_1' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_00_1'"; # Converted to throw 2022-02-22
-+  ocamlPackages_4_01_0 = throw "'ocamlPackages_4_01_0' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_01_0'"; # Converted to throw 2022-02-22
-+  ocamlPackages_4_02 = throw "'ocamlPackages_4_02' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_02'"; # Converted to throw 2022-02-22
-+  ocamlPackages_4_03 = throw "'ocamlPackages_4_03' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_03'"; # Converted to throw 2022-02-22
-+  ocamlPackages_latest = throw "'ocamlPackages_latest' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_latest'"; # Converted to throw 2022-02-22
-+
-+  ocaml_4_00_1 = throw "'ocamlPackages_4_00_1.ocaml' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_00_1.ocaml'"; # Converted to throw 2022-02-22
-+  ocaml_4_01_0 = throw "'ocamlPackages_4_01_0.ocaml' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_01_0.ocaml'"; # Converted to throw 2022-02-22
-+  ocaml_4_02 = throw "'ocamlPackages_4_02.ocaml' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_02.ocaml'"; # Converted to throw 2022-02-22
-+  ocaml_4_03 = throw "'ocamlPackages_4_03.ocaml' has been renamed to/replaced by 'ocaml-ng.ocamlPackages_4_03.ocaml'"; # Converted to throw 2022-02-22
- 
-   zabbix44 = throw ''
-     Zabbix 4.4 is end of life. For details on upgrading to Zabbix 5.0 look at
-@@ -1344,13 +1351,6 @@ mapAliases ({
-   zeromq3 = throw "zeromq3 has been deprecated by zeromq4.";
-   jzmq = throw "jzmq has been removed from nixpkgs, as it was unmaintained";
- 
--} // (with ocaml-ng; {
--  ocaml_4_00_1 = ocamlPackages_4_00_1.ocaml;
--  ocaml_4_01_0 = ocamlPackages_4_01_0.ocaml;
--  ocaml_4_02   = ocamlPackages_4_02.ocaml;
--  ocaml_4_03   = ocamlPackages_4_03.ocaml;
--}) // {
--
-   avian = throw ''
-     The package doesn't compile anymore on NixOS and both development &
-     maintenance is abandoned by upstream.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161147
+base-commit: afb9a57ae3c0cc5c7ba0689935727faca223f011
