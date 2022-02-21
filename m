@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bird: drop bird1 package & modules; hardening
-Date: Mon, 21 Feb 2022 21:49:43 +0000
-Message-ID: <161193.rc811444804@nixpkgs.nixlore.dev>
-In-Reply-To: <161193.patch.ad161944605a@nixpkgs.nixlore.dev>
-References: <161193@nixpkgs.nixlore.dev> <161193.patch.ad161944605a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-language-server: build with pyparsing 3.0.6
+Date: Mon, 21 Feb 2022 21:50:12 +0000
+Message-ID: <161219.merged.1645480212@nixpkgs.nixlore.dev>
+In-Reply-To: <161219@nixpkgs.nixlore.dev>
+References: <161219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193#discussion_r811444804
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161219
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
-> @@ -3,103 +3,103 @@
-> [...]
-> +        Restart = "on-failure";
-> +        ExecStart = "${pkgs.bird}/bin/bird -c /etc/bird/bird2.conf -u bird2 -g bird2";
-> +        ExecReload = "/bin/sh -c '${pkgs.bird}/bin/bird -c /etc/bird/bird2.conf -p && ${pkgs.bird}/bin/birdc configure'";
-> +        ExecStop = "${pkgs.bird}/bin/birdc down";
-> +        CapabilityBoundingSet = [
-> +          "CAP_CHOWN"
-> +          "CAP_FOWNER"
-> +          "CAP_DAC_OVERRIDE"
-
-Wow, those two are pretty rough. Bypassing filesystem permissions checks altogether seems like a bad move. I don't suppose you remember why these are required?
+Merged into master as e54a3f0819dfd9a56973172bfd93265b37ce0f03.
