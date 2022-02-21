@@ -1,41 +1,62 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: add mips64 support
-Date: Mon, 21 Feb 2022 05:35:41 +0000
-Message-ID: <161165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: add mips64 support
+Date: Mon, 21 Feb 2022 05:35:42 +0000
+Message-ID: <161165.patch.9b6355eca20d@nixpkgs.nixlore.dev>
+In-Reply-To: <161165@nixpkgs.nixlore.dev>
+References: <161165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161165/commits/9b6355eca20d6fd4ef84fe8345f45281f68ecb6b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR translates nix's system name for mips64el into golang's system names, so golang can be built targeting mips64el.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161165
-base-commit: c35aa0a0f3c3ad0a054c790331e6cd158b0309a0
+ pkgs/development/compilers/go/1.16.nix | 3 ++-
+ pkgs/development/compilers/go/1.17.nix | 3 ++-
+ pkgs/development/compilers/go/1.18.nix | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
+index 46591d2369dc..3662612f1693 100644
+--- a/pkgs/development/compilers/go/1.16.nix
++++ b/pkgs/development/compilers/go/1.16.nix
+@@ -45,7 +45,8 @@ let
+     "riscv64" = "riscv64";
+     "s390x" = "s390x";
+     "powerpc64le" = "ppc64le";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system");
++    "mips64el" = "mips64le";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
+ 
+   # We need a target compiler which is still runnable at build time,
+   # to handle the cross-building case where build != host == target
+diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
+index 4b2a3d39a982..216e837172b2 100644
+--- a/pkgs/development/compilers/go/1.17.nix
++++ b/pkgs/development/compilers/go/1.17.nix
+@@ -45,7 +45,8 @@ let
+     "riscv64" = "riscv64";
+     "s390x" = "s390x";
+     "powerpc64le" = "ppc64le";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system");
++    "mips64el" = "mips64le";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
+ 
+   # We need a target compiler which is still runnable at build time,
+   # to handle the cross-building case where build != host == target
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index 17c310519995..56cbbbc0534a 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -45,7 +45,8 @@ let
+     "riscv64" = "riscv64";
+     "s390x" = "s390x";
+     "powerpc64le" = "ppc64le";
+-  }.${platform.parsed.cpu.name} or (throw "Unsupported system");
++    "mips64el" = "mips64le";
++  }.${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
+ 
+   # We need a target compiler which is still runnable at build time,
+   # to handle the cross-building case where build != host == target
