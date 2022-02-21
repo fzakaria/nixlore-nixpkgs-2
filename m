@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-bemenu: 0.9.0 -> 0.10.0
-Date: Mon, 21 Feb 2022 13:04:17 +0000
-Message-ID: <161109.merged.1645448657@nixpkgs.nixlore.dev>
-In-Reply-To: <161109@nixpkgs.nixlore.dev>
-References: <161109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/collectd: put extraconfig before plugins
+Date: Mon, 21 Feb 2022 13:15:25 +0000
+Message-ID: <161075.c1046868289@nixpkgs.nixlore.dev>
+In-Reply-To: <161075@nixpkgs.nixlore.dev>
+References: <161075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161109
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161075#issuecomment-1046868289
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57ac6e42e2fa2369c6220dcb447c205a6894745e.
+Not sure if my comment is relevant here (I'm not familiar with this software) but you might consider taking a look at how `extraConfig` is handled in our SSH module. The module allows you to call `mkBefore` and `mkAfter` if you need config to go in specific order.
+
+If this comment is not relevant please ignore and accept my apologies for the noise 😆
