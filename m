@@ -1,40 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bimmer-connected: 0.8.10 -> 0.8.11
-Date: Mon, 21 Feb 2022 00:22:23 +0000
-Message-ID: <161135.patch.3fc658e07ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <161135@nixpkgs.nixlore.dev>
-References: <161135@nixpkgs.nixlore.dev>
+Subject: Steam not loading Nvidia Vulkan libs
+Date: Mon, 21 Feb 2022 00:46:16 +0000
+Message-ID: <161136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161135/commits/3fc658e07ea08105349c3823905ba204ab92e5e1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161136
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 0f6334d27926..8f754b213e81 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.8.10";
-+  version = "0.8.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = version;
--    hash = "sha256-xt21mcXcucUhJlqwDLrAHvQLg9++uc/cX5Sy+Sppsbo=";
-+    hash = "sha256-Ufx9Tl0PmV3AEig3UvejJBVxhewzPN6IRsji5MzVxG8=";
-   };
- 
-   nativeBuildInputs = [
+After this PR https://github.com/NixOS/nixpkgs/pull/158276 the Steam helper is not loading the Nvidia Vulkan libs inside the Steam environment. And because of that Proton is slow.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.8, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0pre20220127_558c4ee`
+ - nixpkgs: `/etc/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161136
