@@ -1,55 +1,41 @@
-From: "Dave Gallant" <davegallant@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.4.9 -> 2.4.19
-Date: Mon, 21 Feb 2022 05:30:25 +0000
-Message-ID: <161164.patch.3db00085b584@nixpkgs.nixlore.dev>
-In-Reply-To: <161164@nixpkgs.nixlore.dev>
-References: <161164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: add mips64 support
+Date: Mon, 21 Feb 2022 05:35:41 +0000
+Message-ID: <161165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161164/commits/3db00085b58431f7e87af9a6cf8cf2cec5c889b7
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161165
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli2/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+This PR translates nix's system name for mips64el into golang's system names, so golang can be built targeting mips64el.
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 2a2d55dc1955..08fb92e4ea63 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -25,15 +25,7 @@ let
-           rev = "7083e5c204e139dc41f646e0ad85286b5e7c0c23";
-           sha256 = "sha256-aiCc/CXoTem0a9wI/AMBRK3g2BXJi7LpnUY/BxBEKVM=";
-         };
--        propagatedBuildInputs = super.botocore.propagatedBuildInputs ++ [py.pkgs.awscrt];
--      });
--
--      prompt-toolkit = super.prompt-toolkit.overridePythonAttrs (oldAttrs: rec {
--        version = "2.0.10";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "1nr990i4b04rnlw1ghd0xmgvvvhih698mb6lb6jylr76cs7zcnpi";
--        };
-+        propagatedBuildInputs = super.botocore.propagatedBuildInputs ++ [ py.pkgs.awscrt ];
-       });
-     };
-   };
-@@ -41,13 +33,13 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.4.9"; # N.B: if you change this, change botocore to a matching version too
-+  version = "2.4.19"; # N.B: if you change this, change botocore to a matching version too
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = version;
--    sha256 = "sha256-ihmbw+gS7zZz/nebrmpEr9MR+dVabc70DBPPSrm3eeE=";
-+    sha256 = "sha256-ZOSZBZT4d5jv5lg8KkGoOJqAvStUsGZbiXp3dpsrOpo=";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161165
+base-commit: c35aa0a0f3c3ad0a054c790331e6cd158b0309a0
