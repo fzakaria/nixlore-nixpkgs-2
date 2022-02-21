@@ -1,33 +1,38 @@
-From: "Lara" <lara@uwu.is>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nixos/gitlab: Add additional paths to systemd.tmpfiles.rules
-Date: Mon, 21 Feb 2022 18:21:19 +0000
-Message-ID: <161263.patch.e296ed03e4a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] linux: 4.4.301 -> 4.4.302
+Date: Mon, 21 Feb 2022 18:21:20 +0000
+Message-ID: <161263.patch.627cb4ad48d6@nixpkgs.nixlore.dev>
 In-Reply-To: <161263@nixpkgs.nixlore.dev>
 References: <161263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/e296ed03e4a1611ea1c479c2644a587b1a85d5e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161263/commits/627cb4ad48d628cb8c6b016d42f4682ce5f52dfe
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the NixOS gitlab test failure since gitlab 14.7.0.
+(cherry picked from commit 4e53ba1b1b91f2d8f766d98917ccb2d4ef99f9d1)
 ---
- nixos/modules/services/misc/gitlab.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index b2abe70627d0..d4d7dd94f5f2 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1094,7 +1094,9 @@ in {
-       "d ${gitlabConfig.production.shared.path} 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/artifacts 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/lfs-objects 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${gitlabConfig.production.shared.path}/packages 0750 ${cfg.user} ${cfg.group} -"
-       "d ${gitlabConfig.production.shared.path}/pages 0750 ${cfg.user} ${cfg.group} -"
-+      "d ${gitlabConfig.production.shared.path}/terraform_state 0750 ${cfg.user} ${cfg.group} -"
-       "L+ /run/gitlab/config - - - - ${cfg.statePath}/config"
-       "L+ /run/gitlab/log - - - - ${cfg.statePath}/log"
-       "L+ /run/gitlab/tmp - - - - ${cfg.statePath}/tmp"
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 8feaeff13221..9271aa0182ec 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,12 +1,12 @@
+ { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.4.301";
++  version = "4.4.302";
+   extraMeta.branch = "4.4";
+   extraMeta.broken = stdenv.isAarch64;
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0x0zq8i806i04p0cl742wxh8pxc0wglww0in98gr2ayp7r8qf7am";
++    sha256 = "1cvnydc7y5xrb1c4yfmsl846dd1jfrr7xf62gxbhnkk01fs7n09m";
+   };
+ } // (args.argsOverride or {}))
