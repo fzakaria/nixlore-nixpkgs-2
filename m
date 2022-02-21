@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jicksaw" <jicksaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pywizlight: 0.5.10 -> 0.5.12
-Date: Mon, 21 Feb 2022 08:47:55 +0000
-Message-ID: <161188.r888359112@nixpkgs.nixlore.dev>
-In-Reply-To: <161188@nixpkgs.nixlore.dev>
-References: <161188@nixpkgs.nixlore.dev>
+Subject: Re: Steam not loading Nvidia Vulkan libs
+Date: Mon, 21 Feb 2022 08:48:16 +0000
+Message-ID: <161136.c1046612151@nixpkgs.nixlore.dev>
+In-Reply-To: <161136@nixpkgs.nixlore.dev>
+References: <161136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161188#pullrequestreview-888359112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161136#issuecomment-1046612151
+X-GitHub-Login: jicksaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Discussed at: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1042342710
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Personally, I switched to using the flatpak version of Steam.
