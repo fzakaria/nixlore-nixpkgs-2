@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] mednafen: 1.26.1 -> 1.29.0
-Date: Mon, 21 Feb 2022 22:47:10 +0000
-Message-ID: <160966.r889147231@nixpkgs.nixlore.dev>
-In-Reply-To: <160966@nixpkgs.nixlore.dev>
-References: <160966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2021-12-13 -> 2022-02-18
+Date: Mon, 21 Feb 2022 22:52:11 +0000
+Message-ID: <160973.merged.1645483931@nixpkgs.nixlore.dev>
+In-Reply-To: <160973@nixpkgs.nixlore.dev>
+References: <160973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160966#pullrequestreview-889147231
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160973
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 160966 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- mednafen
-- mednaffe
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 0bb2fc1c8d40b62cb5a27b92dd3f5d13692a82ff.
