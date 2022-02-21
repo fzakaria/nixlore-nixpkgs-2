@@ -1,54 +1,44 @@
-From: "nyanotech" <nyanotech@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pivy build broken, which in turn breaks freecad
-Date: Mon, 21 Feb 2022 01:50:54 +0000
-Message-ID: <161143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitUpdater: init
+Date: Mon, 21 Feb 2022 02:11:31 +0000
+Message-ID: <161144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161143
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161144
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-pivy fails to build due to being unable to find some files
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-try to build pivy from nixpkgs HEAD
+###### Motivation for this change
 
-### Notify maintainers
-@gebner 
+- Add the 'gitUpdater' helper function to update git based packages, using the 'genericUpdater' function.
+- Rework argument passing to the `list-git-tags' and 'list-archive-two-level-versions' scripts.
+- Replace 'genericUpdater' plus 'list-git-tags' by 'gitUpdater'
 
-```
-~/workspace/nixpkgs $ git rev-parse HEAD
-a7cace94228394bee9ee93b80ca00c6f0e36e27d
-~/workspace/nixpkgs $ nix-build -A pythonPackages.pivy
-this derivation will be built:
-  /nix/store/ka6pr42q43lymbnf0fc352jkrv8j65gw-python2.7-pivy-0.6.6.drv
-building '/nix/store/ka6pr42q43lymbnf0fc352jkrv8j65gw-python2.7-pivy-0.6.6.drv'...
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
+###### Things done
 
-[snipped a bunch of output]
-
-/nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/SoQtCursor.h:38: Error: Unable to find 'Inventor/SbLinear.h'
-SWIG did not generate wrappers successfully! ** Aborting **
-error: builder for '/nix/store/ka6pr42q43lymbnf0fc352jkrv8j65gw-python2.7-pivy-0.6.6.drv' failed with exit code 1;
-       last 10 log lines:
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/SoQt.h:72: Error: Unable to find 'Inventor/SoDB.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/SoQt.h:73: Error: Unable to find 'Inventor/errors/SoDebugError.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/SoQtGLWidget.h:38: Error: Unable to find 'Inventor/SbBasic.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/SoQtComponent.h:38: Error: Unable to find 'Inventor/SbLinear.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/viewers/SoQtViewer.h:56: Error: Unable to find 'Inventor/SbLinear.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/viewers/SoQtViewer.h:61: Error: Unable to find 'Inventor/events/SoKeyboardEvent.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/viewers/SoQtExaminerViewer.h:38: Error: Unable to find 'Inventor/SbLinear.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/widgets/SoQtPopupMenu.h:38: Error: Unable to find 'Inventor/SbBasic.h'
-       > /nix/store/23m5zb5nqpp0bkgp7fc62rph1cgy64a5-soqt-2020-12-05-unstable/include/Inventor/Qt/SoQtCursor.h:38: Error: Unable to find 'Inventor/SbLinear.h'
-       > SWIG did not generate wrappers successfully! ** Aborting **
-       For full logs, run 'nix log /nix/store/ka6pr42q43lymbnf0fc352jkrv8j65gw-python2.7-pivy-0.6.6.drv'.
-~/workspace/nixpkgs [1] $
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161143
+GitHub: https://github.com/NixOS/nixpkgs/pull/161144
+base-commit: 60966b5a6ebfb22b16c1400b28eb0f668a0412d3
