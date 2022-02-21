@@ -1,16 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.14 -> 1.0.16
-Date: Mon, 21 Feb 2022 13:26:28 +0000
-Message-ID: <161036.c1046880245@nixpkgs.nixlore.dev>
-In-Reply-To: <161036@nixpkgs.nixlore.dev>
-References: <161036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: Patch unauthenticated file descriptor leak
+Date: Mon, 21 Feb 2022 13:27:13 +0000
+Message-ID: <160741.merged.1645450033@nixpkgs.nixlore.dev>
+In-Reply-To: <160741@nixpkgs.nixlore.dev>
+References: <160741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161036#issuecomment-1046880245
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160741
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @marsam @bobby285271 @c0bw3b
-I think this PR is ready to be merged! Thank you!!!
+Merged into staging as e4586586c7bdbf33c2598e405f3874d4a7c0397c.
