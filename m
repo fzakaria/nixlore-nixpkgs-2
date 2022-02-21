@@ -1,22 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] [RFT] nixos/pipewire: default to wireplumber
-Date: Mon, 21 Feb 2022 07:45:30 +0000
-Message-ID: <159546.rc810849080@nixpkgs.nixlore.dev>
-In-Reply-To: <159546.rc810837225@nixpkgs.nixlore.dev>
-References: <159546@nixpkgs.nixlore.dev> <159546.rc810837225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/90] meson: add Rust cross support
+Date: Mon, 21 Feb 2022 11:30:37 +0000
+Message-ID: <159064.c1046779530@nixpkgs.nixlore.dev>
+In-Reply-To: <159064@nixpkgs.nixlore.dev>
+References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159546#discussion_r810849080
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064#issuecomment-1046779530
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-> @@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
->      "-Delogind=disabled"
->      "-Ddoc=${mesonEnableFeature enableDocs}"
->      "-Dintrospection=${mesonEnableFeature enableGI}"
-> +    "-Dsystemd-system-service=true"
+@Ericson2314 I _really_ want to avoid any more build-system specific builder functions, because they don't compose, and make it difficult to handle packages with multiple build systems.  (`buildRustPackage` is a prime example of this and I'd really like to be rid of it one day.)
 
-I've just applied it for now, but I think this is kind of hacky, and there's a better solution we can upstream.
+What's the problem with a target-sensitive Meson?  It's tiny and builds in seconds.
