@@ -1,71 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost: support for cross-compiling boost to a mips64 target
-Date: Mon, 21 Feb 2022 05:23:12 +0000
-Message-ID: <161162.patch.1c5154846809@nixpkgs.nixlore.dev>
-In-Reply-To: <161162@nixpkgs.nixlore.dev>
-References: <161162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] s2n-tls: disable unsupported feature (post-quantum cryptography) on mips64
+Date: Mon, 21 Feb 2022 05:24:06 +0000
+Message-ID: <161163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161162/commits/1c5154846809853016a07d2bc8e48827de72e01c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161163
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/boost/generic.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+S2N_NO_PQ is not supported on mips64.  This patch disables it on that platform.  This is needed because s2n-tls is used by aws, which is used by nix, which is used by nixpkgs.  This patch is needed in order to complete the bootstrap.
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 17698216b8d9..12fbf13fa9a0 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -84,7 +84,7 @@ let
-     # TODO: make this unconditional
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "address-model=${toString stdenv.hostPlatform.parsed.cpu.bits}"
--    "architecture=${toString stdenv.hostPlatform.parsed.cpu.family}"
-+    "architecture=${if stdenv.hostPlatform.isMips64 then "mips64" else toString stdenv.hostPlatform.parsed.cpu.family}"
-     "binary-format=${toString stdenv.hostPlatform.parsed.kernel.execFormat.name}"
-     "target-os=${toString stdenv.hostPlatform.parsed.kernel.name}"
- 
-@@ -92,7 +92,8 @@ let
-     # https://www.boost.org/doc/libs/1_66_0/libs/context/doc/html/context/architectures.html
-     "abi=${if stdenv.hostPlatform.parsed.cpu.family == "arm" then "aapcs"
-            else if stdenv.hostPlatform.isWindows then "ms"
--           else if stdenv.hostPlatform.isMips then "o32"
-+           else if stdenv.hostPlatform.isMips32 then "o32"
-+           else if stdenv.hostPlatform.isMips64n64 then "n64"
-            else "sysv"}"
-   ] ++ optional (link != "static") "runtime-link=${runtime-link}"
-     ++ optional (variant == "release") "debug-symbols=off"
-@@ -133,6 +134,13 @@ stdenv.mkDerivation {
-       sha256 = "15d2a636hhsb1xdyp44x25dyqfcaws997vnp9kl1mhzvxjzz7hb0";
-       stripLen = 1;
-     })
-+  ++ optional (versionAtLeast version "1.65" && versionOlder version "1.70") (fetchpatch {
-+    # support for Mips64n64 appeared in boost-context 1.70; this patch won't apply to pre-1.65 cleanly
-+    url = "https://github.com/boostorg/context/commit/e3f744a1862164062d579d1972272d67bdaa9c39.patch";
-+    sha256 = "sha256-qjQy1b4jDsIRrI+UYtcguhvChrMbGWO0UlEzEJHYzRI=";
-+    stripLen = 1;
-+    extraPrefix = "libs/context/";
-+  })
-   ++ optional (and (versionAtLeast version "1.70") (!versionAtLeast version "1.73")) ./cmake-paths.patch
-   ++ optional (versionAtLeast version "1.73") ./cmake-paths-173.patch
-   ++ optional (version == "1.77.0") (fetchpatch {
-@@ -150,6 +158,14 @@ stdenv.mkDerivation {
-                  ++ optional ((versionOlder version "1.57") || version == "1.58") "x86_64-darwin"
-                  ++ optionals (versionOlder version "1.73") lib.platforms.riscv;
-     maintainers = with maintainers; [ hjones2199 ];
-+
-+    broken =
-+      # boost-context lacks support for the N32 ABI on mips64.  The build
-+      # will succeed, but packages depending on boost-context will fail with
-+      # a very cryptic error message.
-+      stdenv.hostPlatform.isMips64n32 ||
-+      # the patch above does not apply cleanly to pre-1.65 boost
-+      (stdenv.hostPlatform.isMips64n64 && (versionOlder version "1.65"));
-   };
- 
-   preConfigure = optionalString useMpi ''
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] mips64el-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161163
+base-commit: 6d9ad3ba4a87e0e02acc658440b1647f4b6b1652
