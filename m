@@ -1,57 +1,67 @@
 From: "tami5" <kkharji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vlang: weekly.2021.51 -> 2022.07
-Date: Tue, 22 Feb 2022 08:38:04 +0000
-Message-ID: <161333.patch.d8e198df8081@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] feat: pre-build vtools
+Date: Tue, 22 Feb 2022 08:38:05 +0000
+Message-ID: <161333.patch.a884a4936d19@nixpkgs.nixlore.dev>
 In-Reply-To: <161333@nixpkgs.nixlore.dev>
 References: <161333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161333/commits/d8e198df808156cf2a274b7b3b4ce8fcf53afcb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161333/commits/a884a4936d1935d02edf47546b241ef61b589fcf
 X-GitHub-Login: kkharji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/vlang/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/vlang/default.nix | 31 ++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-index 1786c54ac7ef..3a23b325f965 100644
+index 3a23b325f965..70f671578e70 100644
 --- a/pkgs/development/compilers/vlang/default.nix
 +++ b/pkgs/development/compilers/vlang/default.nix
-@@ -2,20 +2,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vlang";
--  version = "weekly.2021.51";
-+  version = "weekly.2022.07";
- 
-   src = fetchFromGitHub {
-     owner = "vlang";
-     repo = "v";
-     rev = version;
--    sha256 = "1jvq3fxckl2jidiigkvclacjxbg5k38268mck7bl1ky1yspgfrnq";
-+    sha256 = "sTnev6nxmaR8aSZJ9K70iZF84WkkoxOrbza9a+MTwxY=";
+@@ -18,6 +18,15 @@ stdenv.mkDerivation rec {
+     sha256 = "SXf4F0c4aNSL+6Dze6W8cFSqJZr361gDNAjxPjduuHw=";
    };
  
-   vc = fetchFromGitHub {
-     owner = "vlang";
-     repo = "vc";
--    rev = "c8ed2cd82b247e94c33217dba35c420cfc02fef3";
--    sha256 = "1acgx1qp480jmsv1xvqy1zf7iyy90mvg9x1m1b0zrwx09wz4y1cq";
-+    rev = "3155be181911eb94ada67fcfef0911df7017992c";
-+    sha256 = "SXf4F0c4aNSL+6Dze6W8cFSqJZr361gDNAjxPjduuHw=";
-   };
- 
++  # Require for pre-building v tools
++  markdown_module = fetchFromGitHub {
++    name = "vmarkdown_module";
++    owner = "vlang";
++    repo = "markdown";
++    rev = "8d90d75bf1985fd73a101cba653adf04b14e1825";
++    sha256 = "SsK82AAr2qvGsK13GfCi4qvTAvUSKR7N0pLnNAH/OWU=";
++  };
++
    propagatedBuildInputs = [ glfw freetype openssl ]
-@@ -44,7 +44,8 @@ stdenv.mkDerivation rec {
+     ++ lib.optional stdenv.hostPlatform.isUnix upx;
  
-   meta = with lib; {
-     homepage = "https://vlang.io/";
--    description = "Simple, fast, safe, compiled language for developing maintainable software";
-+    description =
-+      "Simple, fast, safe, compiled language for developing maintainable software";
-     license = licenses.mit;
-     maintainers = with maintainers; [ chiiruno ];
-     platforms = platforms.all;
+@@ -39,6 +48,28 @@ stdenv.mkDerivation rec {
+     mv v $out/lib
+     ln -s $out/lib/v $out/bin/v
+     wrapProgram $out/bin/v --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}
++
++    # This is require to because after installation, v will have no write
++    # access and v tools requires installation.
++    # should have done with `$out/lib/v build-tools` but this too requires git.
++    export HOME=$out
++    # Require for vdoc
++    mkdir -p $out/.vmodules; cp -r ${markdown_module}/ $out/.vmodules/markdown
++
++    ARG="-v"
++    $out/lib/v $ARG $out/lib/cmd/tools/vfmt.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vpm.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vcreate.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vtest.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vrepl.v
++    $out/lib/v $ARG $out/lib/cmd/tools/missdoc.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vbin2v.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vbug.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vcomplete.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vwipe-cache.v
++    $out/lib/v $ARG $out/lib/cmd/tools/vdoc
++    $out/lib/v $ARG $out/lib/cmd/tools/vvet
++    $out/lib/v $ARG $out/lib/cmd/tools/vast
+     runHook postInstall
+   '';
+ 
