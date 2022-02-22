@@ -1,43 +1,19 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bloop: 1.4.12 -> 1.4.13
-Date: Tue, 22 Feb 2022 16:58:48 +0000
-Message-ID: <161397.patch.bfd901466794@nixpkgs.nixlore.dev>
-In-Reply-To: <161397@nixpkgs.nixlore.dev>
-References: <161397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RFC] treewide: some desktop file cleanups
+Date: Tue, 22 Feb 2022 16:59:12 +0000
+Message-ID: <161374.c1048010173@nixpkgs.nixlore.dev>
+In-Reply-To: <161374@nixpkgs.nixlore.dev>
+References: <161374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161397/commits/bfd901466794ecaba6614357816b0aa1fe70b7bf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161374#issuecomment-1048010173
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 005a23e06fe347611ae84311196135af4aa0bca8)
----
- pkgs/development/tools/build-managers/bloop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+![image](https://user-images.githubusercontent.com/386765/155180930-69f43a53-2b7d-437b-8585-5b9633f02050.png)
 
-diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
-index 10d3dca84123..11b25bec3816 100644
---- a/pkgs/development/tools/build-managers/bloop/default.nix
-+++ b/pkgs/development/tools/build-managers/bloop/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bloop";
--  version = "1.4.12";
-+  version = "1.4.13";
- 
-   bloop-coursier-channel = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-coursier.json";
-@@ -60,8 +60,8 @@ stdenv.mkDerivation rec {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = if stdenv.isLinux && stdenv.isx86_64 then "jqcecAM51qEDmTim2VBNm8IO8wQmwU19R57Zk4pxwSA="
--    else if stdenv.isDarwin && stdenv.isx86_64 then "15m2rahf9kihw29hp6bwd9xqav6dcr17w5c2rsw0ijpchr2av72q"
-+    outputHash = if stdenv.isLinux && stdenv.isx86_64 then "sha256-jqcecAM51qEDmTim2VBNm8IO8wQmwU19R57Zk4pxwSA="
-+    else if stdenv.isDarwin && stdenv.isx86_64 then "sha256-WJytRIbsygi4zoIVfkJmzWyFe2p8mQuT4DDO5KDKopY="
-     else throw "unsupported platform";
-   };
- 
+So, more changes. `makeDesktopItem` now supports every argument defined in the spec, declaratively, using the right data types where appropriate, and also actions.
+
+https://github.com/NixOS/nixpkgs/pull/161374/commits/f46aa0e16871f324edcda4dbd04f49a9a6b73de1 refactors the builder itself, https://github.com/NixOS/nixpkgs/pull/161374/commits/bf21be532f76cd0118e3017a68e2e6ba1683b727 is a semi-automated batch change to all the call sites (I've looked over it manually and made sure it evaluates, but didn't rebuild everything because that would take ages), and finally https://github.com/NixOS/nixpkgs/pull/161374/commits/f1a05e8aadcdc2f1cb2052b2ecaf7547333f100c is the commit that started it all.
