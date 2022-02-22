@@ -1,42 +1,63 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_gitSVN,gitMinimal:_remove_appendToName_to_have_a_co?= =?utf-8?q?nsistent_package_n=E2=80=A6?=
-Date: Tue, 22 Feb 2022 16:10:29 +0000
-Message-ID: <161390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitSVN,gitMinimal: remove appendToName to have a consistent package name for repology
+Date: Tue, 22 Feb 2022 16:10:30 +0000
+Message-ID: <161390.patch.e4f6e7322c8b@nixpkgs.nixlore.dev>
+In-Reply-To: <161390@nixpkgs.nixlore.dev>
+References: <161390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161390/commits/e4f6e7322c8b8c1ff99bd66808910808e1492860
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ame for repology
-
-###### Motivation for this change
-#68519
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161390
-base-commit: 3bab4ac337e9840262c7c1d47a09818447500108
+ .../version-management/git-and-tools/git/default.nix      | 4 +++-
+ pkgs/top-level/all-packages.nix                           | 8 +++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 13da857b790e..e80e441bfaa2 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -32,7 +32,9 @@ let
+ in
+ 
+ stdenv.mkDerivation {
+-  pname = "git";
++  pname = "git"
++  + lib.optionalString svnSupport "-with-svn"
++  + lib.optionalString ( !svnSupport && !guiSupport && !sendEmailSupport && !withManual && !pythonSupport && !withpcre2 ) "-minimal";
+   inherit version;
+ 
+   src = fetchurl {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4f9b4251d43..5d17a019ba37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25944,9 +25944,7 @@ with pkgs;
+   };
+ 
+   # Git with SVN support, but without GUI.
+-  gitSVN = lowPrio (appendToName "with-svn" (git.override {
+-    svnSupport = true;
+-  }));
++  gitSVN = lowPrio (git.override { svnSupport = true; });
+ 
+   git-doc = lib.addMetaAttrs {
+     description = "Additional documentation for Git";
+@@ -25956,11 +25954,11 @@ with pkgs;
+     '';
+   } gitFull.doc;
+ 
+-  gitMinimal = appendToName "minimal" (git.override {
++  gitMinimal = git.override {
+     withManual = false;
+     pythonSupport = false;
+     withpcre2 = false;
+-  });
++  };
+ 
+   gitRepo = callPackage ../applications/version-management/git-repo { };
+ 
