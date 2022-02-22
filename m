@@ -1,16 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinta: re-added missing runtime icons
-Date: Tue, 22 Feb 2022 15:49:47 +0000
-Message-ID: <161380.c1047934893@nixpkgs.nixlore.dev>
-In-Reply-To: <161380@nixpkgs.nixlore.dev>
-References: <161380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Disable bond0 creation by bonding driver
+Date: Tue, 22 Feb 2022 15:53:04 +0000
+Message-ID: <161281.c1047938204@nixpkgs.nixlore.dev>
+In-Reply-To: <161281@nixpkgs.nixlore.dev>
+References: <161281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161380#issuecomment-1047934893
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161281#issuecomment-1047938204
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already did try.
-![image](https://user-images.githubusercontent.com/40663462/155168312-c024f612-173b-442a-9c9b-ffde805e858b.png)
+At a minimum we should probably have a section on our kernel in the NixOS documentation. We could put there things like notable configuration choices and patches. Of course I'm not asking you to make a big documentation effort here: starting with the fact that we default to 0 bonds is sufficient, I think.
