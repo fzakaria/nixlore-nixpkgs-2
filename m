@@ -1,88 +1,43 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lispPackages.slynk: init at sly-20210411-git
-Date: Tue, 22 Feb 2022 10:03:37 +0000
-Message-ID: <161343.patch.74f880ab5823@nixpkgs.nixlore.dev>
-In-Reply-To: <161343@nixpkgs.nixlore.dev>
-References: <161343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages tree-wide: Move buildInputs that should be nativeBuildInputs
+Date: Tue, 22 Feb 2022 10:04:03 +0000
+Message-ID: <161344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161343/commits/74f880ab5823cd98a587ac628881896b786c9e8c
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161344
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../quicklisp-to-nix-output/slynk.nix         | 30 +++++++++++++++++++
- .../lisp-modules/quicklisp-to-nix-systems.txt |  1 +
- .../lisp-modules/quicklisp-to-nix.nix         |  8 +++++
- 3 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
-new file mode 100644
-index 000000000000..02b641043eca
---- /dev/null
-+++ b/pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
-@@ -0,0 +1,30 @@
-+/* Generated file. */
-+args @ { fetchurl, ... }:
-+rec {
-+  baseName = "slynk";
-+  version = "sly-20210411-git";
-+
-+  parasites = [ "slynk/arglists" "slynk/fancy-inspector" "slynk/indentation" "slynk/mrepl" "slynk/package-fu" "slynk/profiler" "slynk/retro" "slynk/stickers" "slynk/trace-dialog" ];
-+
-+  description = "System lacks description";
-+
-+  deps = [ ];
-+
-+  src = fetchurl {
-+    url = "http://beta.quicklisp.org/archive/sly/2021-04-11/sly-20210411-git.tgz";
-+    sha256 = "1a96aapsz3fhnnnb8njn8v2ddrh6kwisppd90cc7v8knh043xgks";
-+  };
-+
-+  packageName = "slynk";
-+
-+  asdFilesToKeep = ["slynk.asd"];
-+  overrides = x: x;
-+}
-+/* (SYSTEM slynk DESCRIPTION System lacks description SHA256
-+    1a96aapsz3fhnnnb8njn8v2ddrh6kwisppd90cc7v8knh043xgks URL
-+    http://beta.quicklisp.org/archive/sly/2021-04-11/sly-20210411-git.tgz MD5
-+    7f0ff6b8a07d23599c77cd33c6d59ea6 NAME slynk FILENAME slynk DEPS NIL
-+    DEPENDENCIES NIL VERSION sly-20210411-git SIBLINGS NIL PARASITES
-+    (slynk/arglists slynk/fancy-inspector slynk/indentation slynk/mrepl
-+     slynk/package-fu slynk/profiler slynk/retro slynk/stickers
-+     slynk/trace-dialog)) */
-diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
-index 81859abaf464..d723903c0ee3 100644
---- a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
-+++ b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
-@@ -208,6 +208,7 @@ salza2
- serapeum
- simple-date
- simple-date-time
-+slynk
- smart-buffer
- smug
- spinneret
-diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix.nix b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
-index 55081a5ccd0c..a43351b1aff1 100644
---- a/pkgs/development/lisp-modules/quicklisp-to-nix.nix
-+++ b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
-@@ -2338,6 +2338,14 @@ let quicklisp-to-nix-packages = rec {
-        }));
- 
- 
-+  "slynk" = buildLispPackage
-+    ((f: x: (x // (f x)))
-+       (qlOverrides."slynk" or (x: {}))
-+       (import ./quicklisp-to-nix-output/slynk.nix {
-+         inherit fetchurl;
-+       }));
-+
-+
-   "simple-date-time" = buildLispPackage
-     ((f: x: (x // (f x)))
-        (qlOverrides."simple-date-time" or (x: {}))
+To make cross compilation better we need to move a bunch of stuff to `nativeBuildInputs`.
+Another good reason is that we should get much smaller closures when building ocaml projects.
+This PR supersedes #145448 I think.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161344
+base-commit: 24102db995db84d1caa4cf24371b153c2023aeee
