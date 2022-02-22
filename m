@@ -1,35 +1,63 @@
-From: "asjur" <asjur@users.noreply.github.com>
+From: "Aleksander Sjursen" <aleksander@intutor.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitkraken: 8.2.1 > 8.3.0
-Date: Tue, 22 Feb 2022 19:53:48 +0000
-Message-ID: <161419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitkraken: 8.2.1 > 8.3.0
+Date: Tue, 22 Feb 2022 19:53:49 +0000
+Message-ID: <161419.patch.72f0218b9b09@nixpkgs.nixlore.dev>
+In-Reply-To: <161419@nixpkgs.nixlore.dev>
+References: <161419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161419/commits/72f0218b9b0965920b0abb2466906d598cd63303
 X-GitHub-Login: asjur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161419
-base-commit: e85b65f9868c7e160abc2ede9e09606561126670
+ .../version-management/gitkraken/default.nix           | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index b5372233c247..1272d4bbaea0 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -3,7 +3,7 @@
+ , libX11, libXi, libxcb, libXext, libXcursor, glib, libXScrnSaver, libxkbfile, libXtst
+ , nss, nspr, cups, fetchzip, expat, gdk-pixbuf, libXdamage, libXrandr, dbus
+ , makeDesktopItem, openssl, wrapGAppsHook, at-spi2-atk, at-spi2-core, libuuid
+-, e2fsprogs, krb5, libdrm, mesa, unzip, copyDesktopItems
++, e2fsprogs, krb5, libdrm, mesa, unzip, copyDesktopItems, libxshmfence, libxkbcommon
+ }:
+ 
+ with lib;
+@@ -11,19 +11,19 @@ with lib;
+ let
+   curlWithGnuTls = curl.override { gnutlsSupport = true; opensslSupport = false; };
+   pname = "gitkraken";
+-  version = "8.2.1";
++  version = "8.3.0";
+ 
+   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+ 
+   srcs = {
+     x86_64-linux = fetchzip {
+       url = "https://release.axocdn.com/linux/GitKraken-v${version}.tar.gz";
+-      sha256 = "sha256-FjG7htwMRLZmwH6OjjyHkGUTaVNzuMTn6BjXUnCgwAA=";
++      sha256 = "1z7vzf9csr5685nbyb04pcshrl9cbh70avr2dydgrjc2wbmz01c8";
+     };
+ 
+     x86_64-darwin = fetchzip {
+       url = "https://release.axocdn.com/darwin/GitKraken-v${version}.zip";
+-      sha256 = "sha256-cBZ53lekhPl5yjxclg2PeMCL0NKwshkKhP/lFbEinCs=";
++      sha256 = "17kxlwb7y0dhsy6xq39xabyn98q54zkfy9grfrc4601zjkj3362a";
+     };
+ 
+     aarch64-darwin = srcs.x86_64-darwin;
+@@ -85,6 +85,8 @@ let
+       krb5
+       libdrm
+       mesa
++      libxshmfence
++      libxkbcommon
+     ];
+ 
+     desktopItems = [ (makeDesktopItem {
