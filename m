@@ -1,41 +1,35 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.fakedata: Re-enable test suite
-Date: Tue, 22 Feb 2022 19:11:25 +0000
-Message-ID: <161412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.fakedata: Re-enable test suite
+Date: Tue, 22 Feb 2022 19:11:26 +0000
+Message-ID: <161412.patch.64a0138f45f8@nixpkgs.nixlore.dev>
+In-Reply-To: <161412@nixpkgs.nixlore.dev>
+References: <161412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161412/commits/64a0138f45f83e27e50de02ab6a2f6efe02f9826
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As the comment in the diff says the issue with `fakedata`'s test suite was fixed in version 1.0.1, and looks like we're already tracking 1.0.2.
-
-###### Things done
-Re-enabled `fakedata`'s test suite.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As the comment says the issue was fixed in version 1.0.1 and we now track
+version 1.0.2.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161412
-base-commit: bfc0a60a24f5345f34736228c13c6579d45268f6
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cce3b04514ac..c58b900ea527 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -57,10 +57,6 @@ self: super: {
+     sha256 = "sha256-T5mo/XHBMFup6hlqEvIT+VbLGRuGEe4qigJtJCL5KmQ=";
+   }) super.xdot;
+ 
+-  # We can remove this once fakedata version gets to 1.0.1 as the test suite
+-  # works fine there.
+-  fakedata = dontCheck super.fakedata;
+-
+   # The latest release on hackage has an upper bound on containers which
+   # breaks the build, though it works with the version of containers present
+   # and the upper bound doesn't exist in code anymore:
