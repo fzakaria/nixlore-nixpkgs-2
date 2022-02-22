@@ -1,17 +1,22 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Tue, 22 Feb 2022 06:29:04 +0000
-Message-ID: <161003.c1047467775@nixpkgs.nixlore.dev>
-In-Reply-To: <161003@nixpkgs.nixlore.dev>
-References: <161003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-lru: unstable-2020-10-24 -> unstable-2022-02-03
+Date: Tue, 22 Feb 2022 06:55:26 +0000
+Message-ID: <160858.c1047480264@nixpkgs.nixlore.dev>
+In-Reply-To: <160858@nixpkgs.nixlore.dev>
+References: <160858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1047467775
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160858#issuecomment-1047480264
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, are the options other than `libicns`? The version in nixpkgs is actually upstream (not the fork), so it is very old and doesn’t support Retina icons. [`icnsutil`][1] does. Are there any others that are still maintain or at least updated in this decade?
+Result of `nixpkgs-review pr 160858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[1]: https://github.com/relikd/icnsutil
+  4 packages built:
+
+- python310Packages.async-lru
+- python310Packages.pyrogram
+- python39Packages.async-lru
+- python39Packages.pyrogram
