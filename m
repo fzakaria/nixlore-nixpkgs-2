@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fselect: 0.7.9 -> 0.8.0
-Date: Tue, 22 Feb 2022 19:51:02 +0000
-Message-ID: <161321.merged.1645559462@nixpkgs.nixlore.dev>
-In-Reply-To: <161321@nixpkgs.nixlore.dev>
-References: <161321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.videocr: init at 0.1.6
+Date: Tue, 22 Feb 2022 19:52:29 +0000
+Message-ID: <161418.rc812304994@nixpkgs.nixlore.dev>
+In-Reply-To: <161418.patch.c995349365e8@nixpkgs.nixlore.dev>
+References: <161418@nixpkgs.nixlore.dev> <161418.patch.c995349365e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161321
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161418#discussion_r812304994
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dec8fc43a10ef005e8a3753ffbcc16964b11ef1.
+> diff --git a/pkgs/development/python-modules/videocr/default.nix b/pkgs/development/python-modules/videocr/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace "opencv-python" "opencv"
+> +    substituteInPlace videocr/constants.py \
+> +      --replace "master" "main"
+> +    substituteInPlace videocr/video.py \
+> +      --replace '--tessdata-dir "{}"' '--tessdata-dir="{}"'
+
+Can we upstream those changes?
