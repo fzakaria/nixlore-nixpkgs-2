@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sebastian Pipping" <sebastian@pipping.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_Merge_pull_request_#160797_from_SuperSandro2000?= =?utf-8?q?/python39Packages.type=E2=80=A6?=
-Date: Tue, 22 Feb 2022 12:53:29 +0000
-Message-ID: <161366.patch.e2955b342d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] expat: 2.4.4 -> 2.4.5 (security)
+Date: Tue, 22 Feb 2022 12:53:30 +0000
+Message-ID: <161366.patch.62b1a5775281@nixpkgs.nixlore.dev>
 In-Reply-To: <161366@nixpkgs.nixlore.dev>
 References: <161366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366/commits/e2955b342d9f019bd6b6bcd3cbcf79cbac897937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366/commits/62b1a57752816207137e3f7f8c1167c80eb08965
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e2955b342d9f019bd6b6bcd3cbcf79cbac897937 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/expat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
+index 322c6ecebbf6..77ad698dc7f0 100644
+--- a/pkgs/development/libraries/expat/default.nix
++++ b/pkgs/development/libraries/expat/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "expat";
+-  version = "2.4.4";
++  version = "2.4.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-tdJdbjczUcLtGbVitHMtAdJYmsjI6eeWLY3xIHzDEbg=";
++    sha256 = "sha256-8q+Px83GOoeSDaOM1tEssRPDw6P0N0lbG2VB4M/zJXk=";
+   };
+ 
+   outputs = [ "out" "dev" ]; # TODO: fix referrers
