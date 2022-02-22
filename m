@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Etjean" <Etjean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediaelch: fix loading of libmediainfo
-Date: Tue, 22 Feb 2022 13:26:18 +0000
-Message-ID: <160200.c1047795405@nixpkgs.nixlore.dev>
-In-Reply-To: <160200@nixpkgs.nixlore.dev>
-References: <160200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.aesara: init at 2.4.0
+Date: Tue, 22 Feb 2022 13:52:25 +0000
+Message-ID: <160155.rc811967870@nixpkgs.nixlore.dev>
+In-Reply-To: <160155.rc810286578@nixpkgs.nixlore.dev>
+References: <160155@nixpkgs.nixlore.dev> <160155.rc810286578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160200#issuecomment-1047795405
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160155#discussion_r811967870
+X-GitHub-Login: Etjean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if #160508 gets merged, the fix is applied in 21.11 as well.
+> diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    numba
+> +    numba-scipy
+> +    libgpuarray
+> +    sympy
+> +    cython
+> +  ];
+> +
+> +  # Test failing with: `collect2: error: ld returned 1 exit status`
+
+That works great, thanks
