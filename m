@@ -1,16 +1,15 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycorrhiza: 1.8.1 -> 1.8.2
-Date: Tue, 22 Feb 2022 13:32:50 +0000
-Message-ID: <161095.c1047801369@nixpkgs.nixlore.dev>
-In-Reply-To: <161095@nixpkgs.nixlore.dev>
-References: <161095@nixpkgs.nixlore.dev>
+Subject: Re: convert nixos manpages to commonmark
+Date: Tue, 22 Feb 2022 14:17:15 +0000
+Message-ID: <161122.c1047841912@nixpkgs.nixlore.dev>
+In-Reply-To: <161122@nixpkgs.nixlore.dev>
+References: <161122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161095#issuecomment-1047801369
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161122#issuecomment-1047841912
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works like a charm, ready to merge.
-![2022-02-22_21 30 31_925x138_scrot](https://user-images.githubusercontent.com/1689801/155142185-664a78ee-2bbf-4a19-865a-4280e59c610e.png)
+I'd rather have them in mdoc/troff format to be honest, since they are dedicated man pages anyways. Nix >= 2.4 shows how atrocious the results are when using markdown for man pages.
