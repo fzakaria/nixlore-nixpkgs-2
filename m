@@ -1,33 +1,36 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "Lennart Eichhorn" <lennarteichhorn@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] headset-charge-indicator: init at 2021-08-15
-Date: Tue, 22 Feb 2022 17:51:32 +0000
-Message-ID: <161404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zebreus
+Date: Tue, 22 Feb 2022 17:51:33 +0000
+Message-ID: <161404.patch.abc98356be38@nixpkgs.nixlore.dev>
+In-Reply-To: <161404@nixpkgs.nixlore.dev>
+References: <161404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161404/commits/abc98356be380561a9fa57c572b498f38c720fb7
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[headset-charge-indicator](https://github.com/centic9/headset-charge-indicator) not yet packaged for nix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161404
-base-commit: 64b10920f8904a602eabc02b06562516396062b6
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4fe7333b08fb..80985765b628 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13970,6 +13970,13 @@
+     githubId = 6191421;
+     name = "Edward d'Albon";
+   };
++  zebreus = {
++    matrix = "@lennart:cicen.net";
++    email = "lennarteichhorn+nixpkgs@gmail.com";
++    github = "Zebreus";
++    githubId = 1557253;
++    name = "Lennart Eichhorn";
++  };
+   zef = {
+     email = "zef@zef.me";
+     name = "Zef Hemel";
