@@ -1,17 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coq: Move dune, ocaml and findlib to nativeBuildInputs
-Date: Tue, 22 Feb 2022 11:38:17 +0000
-Message-ID: <161111.r889668181@nixpkgs.nixlore.dev>
+Date: Tue, 22 Feb 2022 12:41:13 +0000
+Message-ID: <161111.c1047756815@nixpkgs.nixlore.dev>
 In-Reply-To: <161111@nixpkgs.nixlore.dev>
 References: <161111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161111#pullrequestreview-889668181
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161111#issuecomment-1047756815
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
+@GrahamcOfBorg build coqPackages.equations
