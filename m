@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "int-index" <int-index@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Tue, 22 Feb 2022 18:42:00 +0000
-Message-ID: <157907.rc812251480@nixpkgs.nixlore.dev>
-In-Reply-To: <157907.rc812105807@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev> <157907.rc812105807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidpi: Use gray-scale antialiasing for fonts
+Date: Tue, 22 Feb 2022 20:43:55 +0000
+Message-ID: <157997.r890340336@nixpkgs.nixlore.dev>
+In-Reply-To: <157997@nixpkgs.nixlore.dev>
+References: <157997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#discussion_r812251480
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157997#pullrequestreview-890340336
+X-GitHub-Login: int-index
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-> @@ -93,6 +103,9 @@ let
->      paths = [ etcPkg ldconfig ] ++ basePkgs ++ targetPaths;
->      extraOutputsToInstall = [ "out" "lib" "bin" ] ++ extraOutputsToInstall;
->      ignoreCollisions = true;
-> +    postBuild = ''
-> +      ln -s $out/usr/bin/ldconfig $out/sbin/ldconfig
+Approved.
 
-yep, applied. Thanks
+Grayscale antialiasing is indeed better on screens with sufficient pixel density. I tested the proposed configuration on a 3840x2160 27” screen and the text is quite nice to look at.
+
+Reviewed-by: int-index <int-index@users.noreply.github.com>
