@@ -1,89 +1,20 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] commitizen: use argcomplete 1.12.3
-Date: Tue, 22 Feb 2022 18:11:03 +0000
-Message-ID: <161408.patch.e2e23aac07ea@nixpkgs.nixlore.dev>
-In-Reply-To: <161408@nixpkgs.nixlore.dev>
-References: <161408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] mtxclient: 0.6.1 -> 0.6.2
+Date: Tue, 22 Feb 2022 18:15:32 +0000
+Message-ID: <161409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161408/commits/e2e23aac07ead3372473526d057fb9df486fe32f
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161409
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/commitizen/default.nix | 39 ++++++++++++-------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #161403.
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index d02c8eed9eb6..0aa3f0d02ab2 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -1,24 +1,37 @@
- { buildPythonApplication
--, lib
--, fetchFromGitHub
--, poetry
--, termcolor
--, questionary
- , colorama
- , decli
--, tomlkit
-+, fetchFromGitHub
-+, git
- , jinja2
--, pyyaml
--, argcomplete
--, typing-extensions
-+, lib
- , packaging
--, pytestCheckHook
-+, poetry
- , pytest-freezegun
- , pytest-mock
- , pytest-regressions
--, git
-+, pytestCheckHook
-+, pyyaml
-+, questionary
-+, termcolor
-+, tomlkit
-+, typing-extensions
-+
-+, argcomplete, fetchPypi
- }:
- 
-+let
-+  # NOTE: Upstream requires argcomplete <2, so we make it here.
-+  argcomplete_1 = argcomplete.overrideAttrs (old: rec {
-+    version = "1.12.3";
-+    src = fetchPypi {
-+      inherit (old) pname;
-+      inherit version;
-+      sha256 = "sha256-LH2//YwEXqU0kh5jsL5v5l6IWZmQ2NxAisjFQrcqVEU=";
-+    };
-+  });
-+in
-+
- buildPythonApplication rec {
-   pname = "commitizen";
-   version = "2.21.2";
-@@ -43,7 +56,7 @@ buildPythonApplication rec {
-     tomlkit
-     jinja2
-     pyyaml
--    argcomplete
-+    argcomplete_1
-     typing-extensions
-     packaging
-   ];
-@@ -54,7 +67,7 @@ buildPythonApplication rec {
-     pytest-freezegun
-     pytest-mock
-     pytest-regressions
--    argcomplete
-+    argcomplete_1
-     git
-   ];
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161409
+base-commit: 491ad20776074706da6befe0cb8334f2df23fc00
