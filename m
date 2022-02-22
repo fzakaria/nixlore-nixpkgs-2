@@ -1,25 +1,15 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Tue, 22 Feb 2022 16:03:37 +0000
-Message-ID: <157907.rc812105807@nixpkgs.nixlore.dev>
-In-Reply-To: <157907.patch.d536e0a0eb54@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev> <157907.patch.d536e0a0eb54@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headphones: 0.6.0-alpha.1 -> 0.6.0-beta.5
+Date: Tue, 22 Feb 2022 16:36:44 +0000
+Message-ID: <157708.c1047987923@nixpkgs.nixlore.dev>
+In-Reply-To: <157708@nixpkgs.nixlore.dev>
+References: <157708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#discussion_r812105807
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157708#issuecomment-1047987923
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-> @@ -93,6 +103,9 @@ let
->      paths = [ etcPkg ldconfig ] ++ basePkgs ++ targetPaths;
->      extraOutputsToInstall = [ "out" "lib" "bin" ] ++ extraOutputsToInstall;
->      ignoreCollisions = true;
-> +    postBuild = ''
-> +      ln -s $out/usr/bin/ldconfig $out/sbin/ldconfig
-
-```suggestion
-      ln -s $out/bin/ldconfig $out/sbin/ldconfig
-```
+@ofborg eval
