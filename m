@@ -1,20 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxext-opengraph: 0.5.1 -> 0.6.0
-Date: Tue, 22 Feb 2022 12:54:41 +0000
-Message-ID: <161353.r889753086@nixpkgs.nixlore.dev>
-In-Reply-To: <161353@nixpkgs.nixlore.dev>
-References: <161353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-02-22
+Date: Tue, 22 Feb 2022 12:57:42 +0000
+Message-ID: <161366.c1047770455@nixpkgs.nixlore.dev>
+In-Reply-To: <161366@nixpkgs.nixlore.dev>
+References: <161366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161353#pullrequestreview-889753086
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366#issuecomment-1047770455
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Successfully ran nixpkgs-review, successfully built kitty's documentation.
-LGTM.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+This time we started relatively late compared to the previous iteration (+18 days).  I believe that's mainly due to `nixos-unstable` channel getting blocked for about a week (until a couple days ago).
