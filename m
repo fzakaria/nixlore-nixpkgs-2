@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modprobe: install systemd's modprobe options
-Date: Tue, 22 Feb 2022 20:09:09 +0000
-Message-ID: <161391.merged.1645560549@nixpkgs.nixlore.dev>
-In-Reply-To: <161391@nixpkgs.nixlore.dev>
-References: <161391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages tree-wide: Move buildInputs that should be nativeBuildInputs
+Date: Tue, 22 Feb 2022 20:09:20 +0000
+Message-ID: <161344.c1048169815@nixpkgs.nixlore.dev>
+In-Reply-To: <161344@nixpkgs.nixlore.dev>
+References: <161344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161391
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161344#issuecomment-1048169815
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40312e317c40e16915679a443c3f170b781337ac.
+Adding `strictDeps = true;` showed a lot of issues using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` but I will have to fix those tomorrow.
