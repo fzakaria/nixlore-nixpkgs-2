@@ -1,50 +1,43 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] punes: 0.108 -> 0.109
-Date: Tue, 22 Feb 2022 22:18:23 +0000
-Message-ID: <161425.patch.e458303d2f18@nixpkgs.nixlore.dev>
-In-Reply-To: <161425@nixpkgs.nixlore.dev>
-References: <161425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: improve release notes for iptables-nft and systemd with nftables backend
+Date: Tue, 22 Feb 2022 22:18:42 +0000
+Message-ID: <161426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161425/commits/e458303d2f1810634ad2483acd624562ff8ed550
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161426
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/punes/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+This change probably wasn't documented sufficiently in the release
+notes, neither the fact systemd stopped using iptables on its own in
+case of nf_tables support.
 
-diff --git a/pkgs/applications/emulators/punes/default.nix b/pkgs/applications/emulators/punes/default.nix
-index 9b147de4fa93..dba83f41305d 100644
---- a/pkgs/applications/emulators/punes/default.nix
-+++ b/pkgs/applications/emulators/punes/default.nix
-@@ -20,25 +20,15 @@
- 
- mkDerivation rec {
-   pname = "punes";
--  version = "0.108";
-+  version = "0.109";
- 
-   src = fetchFromGitHub {
-     owner = "punesemu";
-     repo = "puNES";
-     rev = "v${version}";
--    sha256 = "0inkwmvbr2w4addmgk9r4f13yismang9ylfgflhh9352lf0lirv8";
-+    sha256 = "sha256-6aRtR/d8nhzmpN9QKSZ62jye7qjfO+FpRMCXkX4Yubk=";
-   };
- 
--  patches = [
--    # Drop when version > 0.108
--    # https://github.com/punesemu/puNES/issues/185
--    (fetchpatch {
--      name = "0001-punes-Fixed-make-install.patch";
--      url = "https://github.com/punesemu/puNES/commit/902434f50398ebcda0786ade4b28a0496084810e.patch";
--      sha256 = "1a3052n3n1qipi4bd7f7gq4zl5jjjzzzpbijdisis2vxvhnfvcim";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace configure.ac \
-       --replace '`$PKG_CONFIG --variable=host_bins Qt5Core`/lrelease' '${qttools.dev}/bin/lrelease'
+Fixes #156041.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161426
+base-commit: 293e93748be8a1cf63c8e2b7e1238fc002895697
