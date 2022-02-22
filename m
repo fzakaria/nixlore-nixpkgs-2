@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 3.2.2 -> 3.3.0
-Date: Tue, 22 Feb 2022 07:41:54 +0000
-Message-ID: <161327.patch.4956aa9a01d2@nixpkgs.nixlore.dev>
-In-Reply-To: <161327@nixpkgs.nixlore.dev>
-References: <161327@nixpkgs.nixlore.dev>
+Subject: firewall: support SSDP
+Date: Tue, 22 Feb 2022 07:43:05 +0000
+Message-ID: <161328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161327/commits/4956aa9a01d2dd6dce1ac51b80ffd22a5ffa7f1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161328
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/imgproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I want to control my Sonos system and it's hard to configure the firewall to allow this. I propose that we add a setting like `allowSsdp` to the firewall.
 
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index a7c20d112096..29b33cd66104 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
-@@ -3,16 +3,16 @@
- 
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    sha256 = "sha256-z1Vt6rTpQ9sSwT+hr4wGZmZl55MyDx1AIDqSWmCXbMc=";
-+    sha256 = "sha256-8oUPqtoxdJ768CmDNBicBGCyejt2v9GIahVRL6pYDJ4=";
-     rev = "v${version}";
-   };
- 
--  vendorSha256 = "sha256-MHcV6n6uZsjC85vQVl+o6JD+psvE2xuPr//3RueT8V0=";
-+  vendorSha256 = "sha256-Dr5qCLVsv22BcISo2OyB+VEDncPwpcp323w9IfDTQv0=";
- 
-   doCheck = false;
- 
+I currently have these rules to make it work:
+
+```nix
+{
+  networking.firewall.allowedTCPPorts = [
+    # Sonos
+    1400
+  ];
+
+  # support SSDP https://serverfault.com/a/911286/9166
+  networking.firewall.extraPackages = [ pkgs.ipset ];
+  networking.firewall.extraCommands = ''
+    if ! ipset --quiet list upnp; then
+      ipset create upnp hash:ip,port timeout 3
+    fi
+    iptables -A OUTPUT -d 239.255.255.250/32 -p udp -m udp --dport 1900 -j SET --add-set upnp src,src --exist
+    iptables -A nixos-fw -p udp -m set --match-set upnp dst,dst -j nixos-fw-accept
+  '';
+}
+```
+
+This creates a 3-second memory for multicast SSDP UDP traffic that was initiated from the system, to allow UDP answers back in.
+
+There's no nixos-fw-output chain, how about adding that? Right now the OUTPUT rule gets inserted on every firewall start, because I'm not sure how to replace exactly that rule.
+
+Is this something that could go in the firewall module, or is that too specific?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161328
