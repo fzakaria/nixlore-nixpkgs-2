@@ -1,21 +1,17 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil-buku: init at 0.3.2
-Date: Tue, 22 Feb 2022 15:47:25 +0000
-Message-ID: <160192.r889991850@nixpkgs.nixlore.dev>
-In-Reply-To: <160192@nixpkgs.nixlore.dev>
-References: <160192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-swallow: init at unstable-2022-02-19
+Date: Tue, 22 Feb 2022 16:12:55 +0000
+Message-ID: <160352.c1047958602@nixpkgs.nixlore.dev>
+In-Reply-To: <160352@nixpkgs.nixlore.dev>
+References: <160352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160192#pullrequestreview-889991850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160352#issuecomment-1047958602
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [](https://github.com/AtilaSaraiva)I have removed the update script since now I can use nix-update with the fetchFromGitHub fixed output derivation being employed.
+The poetry setup scripts have gotten merged in the main repository, so we're now using that :)
 
-Sweet!
-
-One last little nit, other than that this looks good to me :blush:
-
-Apologies about being a bit pedantic about this :sweat_smile:
+Also succesfully using `poetry-core`, still not sure why that didn't work out earlier but it does now.
