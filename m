@@ -1,41 +1,59 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prisma 3.8.0 -> 3.10.0
-Date: Tue, 22 Feb 2022 14:33:49 +0000
-Message-ID: <161382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prisma 3.8.0 -> 3.10.0
+Date: Tue, 22 Feb 2022 14:33:50 +0000
+Message-ID: <161382.patch.b10d4e7b74a6@nixpkgs.nixlore.dev>
+In-Reply-To: <161382@nixpkgs.nixlore.dev>
+References: <161382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161382/commits/b10d4e7b74a62eed9feb3114d4e4af9b9c9671ff
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prisma/prisma/releases/tag/3.10.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161382
-base-commit: 3f8528f737d3030d68627f4c13bbabd0a92cc68c
+ pkgs/development/node-packages/default.nix                 | 2 +-
+ pkgs/development/tools/database/prisma-engines/default.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index abc5bd2c5b7a..275a95d5208f 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -336,7 +336,7 @@ let
+ 
+       src = fetchurl {
+         url = "https://registry.npmjs.org/prisma/-/prisma-${version}.tgz";
+-        sha512 = "sha512-xLmVyO/L6C4ZdHzHqiJVq3ZfDWSym29x75JcwJx746ps61UcNEg4ozSwN9ud7UjXLntdXe1xDLNOUO1lc7LN5g==";
++        sha512 = "sha512-dAld12vtwdz9Rz01nOjmnXe+vHana5PSog8t0XGgLemKsUVsaupYpr74AHaS3s78SaTS5s2HOghnJF+jn91ZrA==";
+       };
+       postInstall = with pkgs; ''
+         wrapProgram "$out/bin/prisma" \
+diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+index eee49d1c6fcc..48456166b92b 100644
+--- a/pkgs/development/tools/database/prisma-engines/default.nix
++++ b/pkgs/development/tools/database/prisma-engines/default.nix
+@@ -10,19 +10,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "prisma-engines";
+-  version = "3.8.0";
++  version = "3.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma-engines";
+     rev = version;
+-    sha256 = "sha256-pP5gNWRucr2rJqBPBt4Y/akf7tABFWhmr3EWC3/kj+g=";
++    sha256 = "sha256-0m0RjIasEGB9QxZc7wKCMLnxHXkSlvCDA2QWa87mRRs=";
+   };
+ 
+   # Use system openssl.
+   OPENSSL_NO_VENDOR = 1;
+ 
+-  cargoSha256 = "sha256-F105SOFWEhFVGMmPOEdBZwhNHCYkRh1HI7fESzL2uQw=";
++  cargoSha256 = "sha256-KNQa+wLLl4abz48QKYkWu7A+FTGIyB+1EWAnLuWpJwc=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
