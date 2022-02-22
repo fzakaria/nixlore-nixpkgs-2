@@ -1,15 +1,25 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtrx: 8.2.1 -> 8.2.2
-Date: Tue, 22 Feb 2022 20:40:33 +0000
-Message-ID: <161180.merged.1645562433@nixpkgs.nixlore.dev>
-In-Reply-To: <161180@nixpkgs.nixlore.dev>
-References: <161180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charis-sil: 6.001 -> 6.101
+Date: Tue, 22 Feb 2022 20:42:08 +0000
+Message-ID: <161187.r890338639@nixpkgs.nixlore.dev>
+In-Reply-To: <161187@nixpkgs.nixlore.dev>
+References: <161187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161187#pullrequestreview-890338639
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a909b3eda3ddb907fa131d6780f410f1f48c2d8b.
+Approved.
+
+Result of `nixpkgs-review pr 161187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- charis-sil
+
+Valid TrueType fonts installed
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
