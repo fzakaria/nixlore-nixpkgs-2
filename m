@@ -1,12 +1,12 @@
 From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddosify: 0.7.3 -> 0.7.4
-Date: Tue, 22 Feb 2022 11:41:07 +0000
-Message-ID: <161315.r889671160@nixpkgs.nixlore.dev>
-In-Reply-To: <161315@nixpkgs.nixlore.dev>
-References: <161315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdzk: 0.5.0 -> 0.5.1
+Date: Tue, 22 Feb 2022 11:41:41 +0000
+Message-ID: <161349.r889671788@nixpkgs.nixlore.dev>
+In-Reply-To: <161349@nixpkgs.nixlore.dev>
+References: <161349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161315#pullrequestreview-889671160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161349#pullrequestreview-889671788
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
