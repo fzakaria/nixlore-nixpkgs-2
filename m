@@ -1,15 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] java-service-wrapper: 3.5.48 -> 3.5.49
-Date: Tue, 22 Feb 2022 21:37:57 +0000
-Message-ID: <161255.merged.1645565877@nixpkgs.nixlore.dev>
-In-Reply-To: <161255@nixpkgs.nixlore.dev>
-References: <161255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mednafen,mednaffe: Enable for Darwin
+Date: Tue, 22 Feb 2022 21:39:24 +0000
+Message-ID: <161422.c1048237423@nixpkgs.nixlore.dev>
+In-Reply-To: <161422@nixpkgs.nixlore.dev>
+References: <161422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161255
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161422#issuecomment-1048237423
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bfcbcc05d0a962e0a138ccfb14d187c9993e196.
+Result of `nixpkgs-review pr 161422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mednafen
+- mednaffe
+
+---
+
+Result of `nixpkgs-review pr 161422` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mednafen
+- mednaffe
