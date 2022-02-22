@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.xdot: Apply patch bumping upper bound on base
-Date: Tue, 22 Feb 2022 12:27:16 +0000
-Message-ID: <161363.c1047746112@nixpkgs.nixlore.dev>
-In-Reply-To: <161363@nixpkgs.nixlore.dev>
-References: <161363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.19 -> 0.3.20
+Date: Tue, 22 Feb 2022 12:45:49 +0000
+Message-ID: <161246.merged.1645533949@nixpkgs.nixlore.dev>
+In-Reply-To: <161246@nixpkgs.nixlore.dev>
+References: <161246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161363#issuecomment-1047746112
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161246
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into staging as 08eb9c7a0fdf01eb8ec84bec063267266014e69e.
