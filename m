@@ -1,27 +1,29 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
-Date: Tue, 22 Feb 2022 15:48:49 +0000
-Message-ID: <160782.rc812089990@nixpkgs.nixlore.dev>
-In-Reply-To: <160782.rc810416685@nixpkgs.nixlore.dev>
-References: <160782@nixpkgs.nixlore.dev> <160782.rc810416685@nixpkgs.nixlore.dev>
+Date: Tue, 22 Feb 2022 15:56:21 +0000
+Message-ID: <160782.rc812098096@nixpkgs.nixlore.dev>
+In-Reply-To: <160782.patch.499da440d7c6@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev> <160782.patch.499da440d7c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r812089990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#discussion_r812098096
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-> @@ -0,0 +1,112 @@
+> diff --git a/pkgs/development/libraries/libyuv/default.nix b/pkgs/development/libraries/libyuv/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  # vcpkg for libopus since it does not work.
-> +  cargoPatches = [
-> +    ./cargo.patch
-> +  ];
+> +, fetchgit
+> +, cmake
+> +, libjpeg
+> +}:
 > +
-> +  # Manually simulate a vcpkg installation so that it can link the libaries
-> +  # properly.
-> +  VCPKG_ROOT = "/build/source/vcpkg";
+> +stdenv.mkDerivation rec {
+> +  pname = "libyuv";
+> +  version = "1787";
 
-Sounds good :+1:
+Does this version change upon every git commit to the stable branch? If not, i think using the `unstable-<date>` format is prefered.
+
+If it does, a link to where the version can be found would be nice i think
