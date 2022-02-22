@@ -1,42 +1,23 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alejandra: 0.3.1 -> 0.4.0
-Date: Tue, 22 Feb 2022 00:03:22 +0000
-Message-ID: <161293.patch.0450d5dda8f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 0.3.1 -> 0.4.0
+Date: Tue, 22 Feb 2022 00:06:15 +0000
+Message-ID: <161293.c1047309402@nixpkgs.nixlore.dev>
 In-Reply-To: <161293@nixpkgs.nixlore.dev>
 References: <161293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161293/commits/0450d5dda8f82a71c863fdba7888c5e6ed6deeb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161293#issuecomment-1047309402
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/alejandra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+nix-build -A alejandra -A pkgsStatic.alejandra -A pkgsCross.aarch64-multiplatform.pkgsStatic.alejandra -A pkgsCross.armv7l-hf-multiplatform.pkgsStatic.alejandra -A pkgsCross.gnu32.pkgsStatic.alejandra -A pkgsCross.raspberryPi.pkgsStatic.alejandra -A vscode-extensions.kamadorueda.alejandra
 
-diff --git a/pkgs/tools/nix/alejandra/default.nix b/pkgs/tools/nix/alejandra/default.nix
-index d1ad257568ff..6af7fd8bc611 100644
---- a/pkgs/tools/nix/alejandra/default.nix
-+++ b/pkgs/tools/nix/alejandra/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "alejandra";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "kamadorueda";
-     repo = "alejandra";
-     rev = version;
--    sha256 = "sha256-IQ+hv/R6uRPEPr7+SRXyYol4/cQo1ZqcqJxy26CpOoY=";
-+    sha256 = "sha256-vMfCEX0DqxT4yC4qPJEoAENUj0pHfsXnLaZaBfzYXJo=";
-   };
- 
--  cargoSha256 = "sha256-PIqdjtqbSVQoxLj5jGSbrzRQ3qddZvp1Y7tIuFs7UEg=";
-+  cargoSha256 = "sha256-wsH9zsAYSuBeyyr8KBFOEMb0qlqC5cDAIoKgTaJA6eI=";
- 
-   passthru.tests = {
-     version = testVersion { package = alejandra; };
+/nix/store/3p7pnmivr0kjkb3madgpynn73ipvn3xz-alejandra-0.4.0
+/nix/store/qabs3n6wkg6avmgg4zxf1bdy56hwh9qq-alejandra-static-x86_64-unknown-linux-musl-0.4.0
+/nix/store/2wjxgm69zsxpb0im64bksna8109b5xm4-alejandra-static-aarch64-unknown-linux-musl-0.4.0
+/nix/store/9hhcgy5kj2m1zs4i845r8f62p9pr7rci-alejandra-static-armv7l-unknown-linux-musleabihf-0.4.0
+/nix/store/h2ipwqy9npcnc0aicrvbybhy1hj79jfr-alejandra-static-i686-unknown-linux-musl-0.4.0
+/nix/store/pl1bphkhvxw5w8j45kyssmvgf6s3ninp-alejandra-static-armv6l-unknown-linux-musleabihf-0.4.0
+/nix/store/5ggfcacw4jkddgy0jsdd8iiyvv4ia7c5-vscode-extension-kamadorueda-alejandra-1.0.0
