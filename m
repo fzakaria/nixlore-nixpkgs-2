@@ -1,42 +1,56 @@
 From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zellij: 0.24.0 -> 0.25.0
-Date: Tue, 22 Feb 2022 16:40:10 +0000
-Message-ID: <161393.patch.760736d67aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zellij: Fix building on Darwin platform
+Date: Tue, 22 Feb 2022 16:40:11 +0000
+Message-ID: <161393.patch.72914e88610f@nixpkgs.nixlore.dev>
 In-Reply-To: <161393@nixpkgs.nixlore.dev>
 References: <161393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161393/commits/760736d67aed6aced71c804e03671f0922b4819c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161393/commits/72914e88610fa73192554005ca290d63710f0a74
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/zellij/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix    | 4 +++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 6a09ba4e0ec5..f56ed0be7a3e 100644
+index f56ed0be7a3e..c4db7c38e015 100644
 --- a/pkgs/tools/misc/zellij/default.nix
 +++ b/pkgs/tools/misc/zellij/default.nix
-@@ -12,16 +12,16 @@
+@@ -8,6 +8,8 @@
+ , openssl
+ , zellij
+ , testVersion
++, DiskArbitration
++, Foundation
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.24.0";
-+  version = "0.25.0";
+@@ -32,6 +34,8 @@ rustPlatform.buildRustPackage rec {
+     openssl
+   ] ++ lib.optionals stdenv.isDarwin [
+     libiconv
++    DiskArbitration
++    Foundation
+   ];
  
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    sha256 = "sha256-GYbRu2ZEFswyOBUbg6jdAZQRogIDT/YolEElZT8h744=";
-+    sha256 = "sha256-MTSM8fYAcNcmjg6bkOEN+U5+WilaEy52EJOfyoIy3Zg=";
-   };
+   preCheck = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d94e08657e1..feb773f08691 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11412,7 +11412,9 @@ with pkgs;
  
--  cargoSha256 = "sha256-ogWFAO3xMH4vho9SRjyeHCDxRtAx6exGkMpNhz2VOLA";
-+  cargoSha256 = "sha256-2QEDrxTz7I9hF+WfVKkGLXHWZjQ5by/zuO16NGOJSKk=";
+   zdelta = callPackage ../tools/compression/zdelta { };
  
-   nativeBuildInputs = [
-     installShellFiles
+-  zellij = callPackage ../tools/misc/zellij { };
++  zellij = callPackage ../tools/misc/zellij {
++    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation;
++  };
+ 
+   zenith = callPackage ../tools/system/zenith {
+     inherit (darwin.apple_sdk.frameworks) IOKit;
