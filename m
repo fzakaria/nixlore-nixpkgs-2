@@ -1,31 +1,25 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "mattsawyer77" <mattsawyer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bind: update homepage
-Date: Tue, 22 Feb 2022 22:28:03 +0000
-Message-ID: <161427.patch.e994dc002cee@nixpkgs.nixlore.dev>
-In-Reply-To: <161427@nixpkgs.nixlore.dev>
-References: <161427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eternal-terminal: fix broken linking on darwin
+Date: Tue, 22 Feb 2022 22:35:46 +0000
+Message-ID: <161416.rc812417753@nixpkgs.nixlore.dev>
+In-Reply-To: <161416.rc812401348@nixpkgs.nixlore.dev>
+References: <161416@nixpkgs.nixlore.dev> <161416.rc812401348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161427/commits/e994dc002ceee2edb781c51f3f4e5e3c9c320718
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161416#discussion_r812417753
+X-GitHub-Login: mattsawyer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/bind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+> @@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+>      "-std=c++17"
+>    ];
+>  
+> -  LDFLAGS = lib.optional stdenv.cc.isClang [
+> +  LDFLAGS = lib.optional (stdenv.cc.isClang && !stdenv.isDarwin) [
+>      "-lc++fs"
+>    ];
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 9c92932538fe..2601266f4d74 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-   passthru.tests = { inherit (nixosTests) bind; };
- 
-   meta = with lib; {
--    homepage = "https://www.isc.org/downloads/bind/";
-+    homepage = "https://www.isc.org/bind/";
-     description = "Domain name server";
-     license = licenses.mpl20;
- 
+@veprbl thanks for the info. I do have a linux machine that I can test this on as well. I'll report back shortly...
