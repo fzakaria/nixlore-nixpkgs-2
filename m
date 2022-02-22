@@ -1,42 +1,64 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotter: init at 0.12.9
-Date: Tue, 22 Feb 2022 14:48:13 +0000
-Message-ID: <161383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotter: init at 0.12.9
+Date: Tue, 22 Feb 2022 14:48:14 +0000
+Message-ID: <161383.patch.dd0011626917@nixpkgs.nixlore.dev>
+In-Reply-To: <161383@nixpkgs.nixlore.dev>
+References: <161383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161383/commits/dd00116269179f636a29191af1e3cfce9ca84a0b
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add dotter
-
-###### Things done
-
-Add dotter
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161383
-base-commit: b9ea2aacb004d929f5a76dd7c82fda1e280be0d7
+ pkgs/tools/misc/dotter/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/misc/dotter/default.nix
+
+diff --git a/pkgs/tools/misc/dotter/default.nix b/pkgs/tools/misc/dotter/default.nix
+new file mode 100644
+index 000000000000..fdfabf8f778a
+--- /dev/null
++++ b/pkgs/tools/misc/dotter/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub, rustPlatform, which }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dotter";
++  version = "0.12.9";
++
++  src = fetchFromGitHub {
++    owner = "SuperCuber";
++    repo = "dotter";
++    rev = version;
++    sha256 = "0rxinrm110i5cbkl7c7vgk7dl0x79cg6g23bdjixsg7h0572c2gi";
++  };
++
++  cargoSha256 = "0fr2dvzbpwqvf98wwrxv76nwbrv4m9ppx7br4x78gm8dhf2nj4zx";
++
++  checkInputs = [ which ];
++
++  meta = with lib; {
++    description = "A dotfile manager and templater written in rust 🦀";
++    homepage = "https://github.com/SuperCuber/dotter";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ linsui ];
++    mainProgram = "dotter";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f0df4384763..b69adcd4c524 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1752,6 +1752,8 @@ with pkgs;
+ 
+   doona = callPackage ../tools/security/doona { };
+ 
++  dotter = callPackage ../tools/misc/dotter { };
++
+   droidcam = callPackage ../applications/video/droidcam { };
+ 
+   ecdsautils = callPackage ../tools/security/ecdsautils { };
