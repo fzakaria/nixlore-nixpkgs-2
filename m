@@ -1,15 +1,17 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moto: disable aarch64 network test
-Date: Tue, 22 Feb 2022 04:26:38 +0000
-Message-ID: <159329.c1047413956@nixpkgs.nixlore.dev>
-In-Reply-To: <159329@nixpkgs.nixlore.dev>
-References: <159329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/90] meson: add Rust cross support
+Date: Tue, 22 Feb 2022 06:11:06 +0000
+Message-ID: <159064.c1047458792@nixpkgs.nixlore.dev>
+In-Reply-To: <159064@nixpkgs.nixlore.dev>
+References: <159064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159329#issuecomment-1047413956
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159064#issuecomment-1047458792
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as a note for anyone else who runs into this, I don't think aarch64 causes the problem, since I've seen the same error on x86_64 and successful builds on aarch64.
+I hear you, but setup hooks are really frighteningly complex / "false modularity" to me, and I would like to move away from them and bash shenanigans in general.
+
+I would appreciate if we could just fix this issue in the current style, and then discuss what to do for Meson and CMake, doing whatever we choose consistently for both of them.
