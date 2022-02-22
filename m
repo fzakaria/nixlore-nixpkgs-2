@@ -1,97 +1,88 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lispPackages.mmap: init at 20201220-git
-Date: Tue, 22 Feb 2022 10:03:36 +0000
-Message-ID: <161343.patch.95ca2ce47a57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lispPackages.slynk: init at sly-20210411-git
+Date: Tue, 22 Feb 2022 10:03:37 +0000
+Message-ID: <161343.patch.74f880ab5823@nixpkgs.nixlore.dev>
 In-Reply-To: <161343@nixpkgs.nixlore.dev>
 References: <161343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161343/commits/95ca2ce47a571fb6683574c48f79c135eeb441c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161343/commits/74f880ab5823cd98a587ac628881896b786c9e8c
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../quicklisp-to-nix-output/mmap.nix          | 33 +++++++++++++++++++
+ .../quicklisp-to-nix-output/slynk.nix         | 30 +++++++++++++++++++
  .../lisp-modules/quicklisp-to-nix-systems.txt |  1 +
- .../lisp-modules/quicklisp-to-nix.nix         | 14 ++++++++
- 3 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/mmap.nix
+ .../lisp-modules/quicklisp-to-nix.nix         |  8 +++++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
 
-diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/mmap.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/mmap.nix
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
 new file mode 100644
-index 000000000000..f5425cf549ff
+index 000000000000..02b641043eca
 --- /dev/null
-+++ b/pkgs/development/lisp-modules/quicklisp-to-nix-output/mmap.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix-output/slynk.nix
+@@ -0,0 +1,30 @@
 +/* Generated file. */
 +args @ { fetchurl, ... }:
 +rec {
-+  baseName = "mmap";
-+  version = "20201220-git";
++  baseName = "slynk";
++  version = "sly-20210411-git";
 +
-+  description = "Portable mmap (file memory mapping) utility library.";
++  parasites = [ "slynk/arglists" "slynk/fancy-inspector" "slynk/indentation" "slynk/mrepl" "slynk/package-fu" "slynk/profiler" "slynk/retro" "slynk/stickers" "slynk/trace-dialog" ];
 +
-+  deps = [ args."alexandria" args."babel" args."cffi" args."documentation-utils" args."trivial-features" args."trivial-indent" ];
++  description = "System lacks description";
++
++  deps = [ ];
 +
 +  src = fetchurl {
-+    url = "http://beta.quicklisp.org/archive/mmap/2020-12-20/mmap-20201220-git.tgz";
-+    sha256 = "147xw351xh90k3yvc1fn7k418afmgngd56i8a6d7p41fzs54g6ij";
++    url = "http://beta.quicklisp.org/archive/sly/2021-04-11/sly-20210411-git.tgz";
++    sha256 = "1a96aapsz3fhnnnb8njn8v2ddrh6kwisppd90cc7v8knh043xgks";
 +  };
 +
-+  packageName = "mmap";
++  packageName = "slynk";
 +
-+  asdFilesToKeep = ["mmap.asd"];
++  asdFilesToKeep = ["slynk.asd"];
 +  overrides = x: x;
 +}
-+/* (SYSTEM mmap DESCRIPTION
-+    Portable mmap (file memory mapping) utility library. SHA256
-+    147xw351xh90k3yvc1fn7k418afmgngd56i8a6d7p41fzs54g6ij URL
-+    http://beta.quicklisp.org/archive/mmap/2020-12-20/mmap-20201220-git.tgz MD5
-+    e2dbeb48b59735bd2ed54ea7f9cdfe0f NAME mmap FILENAME mmap DEPS
-+    ((NAME alexandria FILENAME alexandria) (NAME babel FILENAME babel)
-+     (NAME cffi FILENAME cffi)
-+     (NAME documentation-utils FILENAME documentation-utils)
-+     (NAME trivial-features FILENAME trivial-features)
-+     (NAME trivial-indent FILENAME trivial-indent))
-+    DEPENDENCIES
-+    (alexandria babel cffi documentation-utils trivial-features trivial-indent)
-+    VERSION 20201220-git SIBLINGS (mmap-test) PARASITES NIL) */
++/* (SYSTEM slynk DESCRIPTION System lacks description SHA256
++    1a96aapsz3fhnnnb8njn8v2ddrh6kwisppd90cc7v8knh043xgks URL
++    http://beta.quicklisp.org/archive/sly/2021-04-11/sly-20210411-git.tgz MD5
++    7f0ff6b8a07d23599c77cd33c6d59ea6 NAME slynk FILENAME slynk DEPS NIL
++    DEPENDENCIES NIL VERSION sly-20210411-git SIBLINGS NIL PARASITES
++    (slynk/arglists slynk/fancy-inspector slynk/indentation slynk/mrepl
++     slynk/package-fu slynk/profiler slynk/retro slynk/stickers
++     slynk/trace-dialog)) */
 diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
-index 4eb9be0b972e..81859abaf464 100644
+index 81859abaf464..d723903c0ee3 100644
 --- a/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
 +++ b/pkgs/development/lisp-modules/quicklisp-to-nix-systems.txt
-@@ -178,6 +178,7 @@ mgl-pax
- minheap
- misc-extensions
- mk-string-metrics
-+mmap
- moptilities
- more-conditions
- mt19937
+@@ -208,6 +208,7 @@ salza2
+ serapeum
+ simple-date
+ simple-date-time
++slynk
+ smart-buffer
+ smug
+ spinneret
 diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix.nix b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
-index 60338d0ea091..55081a5ccd0c 100644
+index 55081a5ccd0c..a43351b1aff1 100644
 --- a/pkgs/development/lisp-modules/quicklisp-to-nix.nix
 +++ b/pkgs/development/lisp-modules/quicklisp-to-nix.nix
-@@ -2702,6 +2702,20 @@ let quicklisp-to-nix-packages = rec {
+@@ -2338,6 +2338,14 @@ let quicklisp-to-nix-packages = rec {
         }));
  
  
-+  "mmap" = buildLispPackage
++  "slynk" = buildLispPackage
 +    ((f: x: (x // (f x)))
-+       (qlOverrides."mmap" or (x: {}))
-+       (import ./quicklisp-to-nix-output/mmap.nix {
++       (qlOverrides."slynk" or (x: {}))
++       (import ./quicklisp-to-nix-output/slynk.nix {
 +         inherit fetchurl;
-+           "alexandria" = quicklisp-to-nix-packages."alexandria";
-+           "babel" = quicklisp-to-nix-packages."babel";
-+           "cffi" = quicklisp-to-nix-packages."cffi";
-+           "documentation-utils" = quicklisp-to-nix-packages."documentation-utils";
-+           "trivial-features" = quicklisp-to-nix-packages."trivial-features";
-+           "trivial-indent" = quicklisp-to-nix-packages."trivial-indent";
 +       }));
 +
 +
-   "mk-string-metrics" = buildLispPackage
+   "simple-date-time" = buildLispPackage
      ((f: x: (x // (f x)))
-        (qlOverrides."mk-string-metrics" or (x: {}))
+        (qlOverrides."simple-date-time" or (x: {}))
