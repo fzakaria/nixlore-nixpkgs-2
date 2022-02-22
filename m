@@ -1,39 +1,24 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "alex-robbins" <alex-robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: add patches for CVE-2022-0561 & CVE-2022-0562
-Date: Tue, 22 Feb 2022 00:22:22 +0000
-Message-ID: <161295.patch.7d6abd197c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <161295@nixpkgs.nixlore.dev>
-References: <161295@nixpkgs.nixlore.dev>
+Subject: nixos.sd_image_new_kernel.aarch64-linux is not building on Hydra
+Date: Tue, 22 Feb 2022 00:39:21 +0000
+Message-ID: <161296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161295/commits/7d6abd197c1b5853d3fe57ef2202b8092f340d66
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161296
+X-GitHub-Login: alex-robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtiff/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+It [looks like] nixos.sd_image_new_kernel.aarch64-linux was being built daily by Hydra, but it stopped on January 10. 
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index a724d5f7fec3..1420b25e6b4a 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -33,6 +33,16 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libtiff/libtiff/-/commit/03047a26952a82daaa0792957ce211e0aa51bc64.patch";
-       sha256 = "0cfih55f5qpc84mvlwsffik80bgz6drkflkhrdyqq8m84jw3mbwb";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-0561.patch";
-+      url = "https://gitlab.com/freedesktop-sdk/mirrors/gitlab/libtiff/libtiff/-/commit/eecb0712f4c3a5b449f70c57988260a667ddbdef.patch";
-+      sha256 = "0m57fdxyvhhr9cc260lvkkn2g4zr4n4v9nricc6lf9h6diagd7mk";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-0562.patch";
-+      url = "https://gitlab.com/freedesktop-sdk/mirrors/gitlab/libtiff/libtiff/-/commit/561599c99f987dc32ae110370cfdd7df7975586b.patch";
-+      sha256 = "0ycirjjc1vigj03kwjb92n6jszsl9p17ccw5hry7lli9gxyyr0an";
-+    })
-   ];
- 
-   postPatch = ''
+As a result, the new-kernel SD image is stuck with kernel 5.15.13. I think there might be an upstream kernel bug in subsequent releases, and it would be nice to have a Hydra-built SD image to test with.
+
+[looks like]: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.sd_image_new_kernel.aarch64-linux
+
+### Notify maintainers
+
+@samueldr since it looks like he added the new-kernel image originally
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161296
