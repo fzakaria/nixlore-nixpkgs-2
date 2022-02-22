@@ -1,39 +1,57 @@
-From: "kkharji" <kkharji@users.noreply.github.com>
+From: "tami5" <kkharji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vlang: weekly.2021.51 -> 2022.07
-Date: Tue, 22 Feb 2022 08:38:03 +0000
-Message-ID: <161333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vlang: weekly.2021.51 -> 2022.07
+Date: Tue, 22 Feb 2022 08:38:04 +0000
+Message-ID: <161333.patch.d8e198df8081@nixpkgs.nixlore.dev>
+In-Reply-To: <161333@nixpkgs.nixlore.dev>
+References: <161333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161333/commits/d8e198df808156cf2a274b7b3b4ce8fcf53afcb7
 X-GitHub-Login: kkharji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161333
-base-commit: a177c97f7615705d4c66ac9777be7ffb2400582c
+ pkgs/development/compilers/vlang/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+index 1786c54ac7ef..3a23b325f965 100644
+--- a/pkgs/development/compilers/vlang/default.nix
++++ b/pkgs/development/compilers/vlang/default.nix
+@@ -2,20 +2,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vlang";
+-  version = "weekly.2021.51";
++  version = "weekly.2022.07";
+ 
+   src = fetchFromGitHub {
+     owner = "vlang";
+     repo = "v";
+     rev = version;
+-    sha256 = "1jvq3fxckl2jidiigkvclacjxbg5k38268mck7bl1ky1yspgfrnq";
++    sha256 = "sTnev6nxmaR8aSZJ9K70iZF84WkkoxOrbza9a+MTwxY=";
+   };
+ 
+   vc = fetchFromGitHub {
+     owner = "vlang";
+     repo = "vc";
+-    rev = "c8ed2cd82b247e94c33217dba35c420cfc02fef3";
+-    sha256 = "1acgx1qp480jmsv1xvqy1zf7iyy90mvg9x1m1b0zrwx09wz4y1cq";
++    rev = "3155be181911eb94ada67fcfef0911df7017992c";
++    sha256 = "SXf4F0c4aNSL+6Dze6W8cFSqJZr361gDNAjxPjduuHw=";
+   };
+ 
+   propagatedBuildInputs = [ glfw freetype openssl ]
+@@ -44,7 +44,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     homepage = "https://vlang.io/";
+-    description = "Simple, fast, safe, compiled language for developing maintainable software";
++    description =
++      "Simple, fast, safe, compiled language for developing maintainable software";
+     license = licenses.mit;
+     maintainers = with maintainers; [ chiiruno ];
+     platforms = platforms.all;
