@@ -1,15 +1,25 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma Mobile Can Work With Pipewire Too.
-Date: Tue, 22 Feb 2022 22:59:53 +0000
-Message-ID: <161055.c1048291687@nixpkgs.nixlore.dev>
-In-Reply-To: <161055@nixpkgs.nixlore.dev>
-References: <161055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.7.12 -> 1.7.13
+Date: Tue, 22 Feb 2022 23:04:48 +0000
+Message-ID: <160817.r890466651@nixpkgs.nixlore.dev>
+In-Reply-To: <160817@nixpkgs.nixlore.dev>
+References: <160817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161055#issuecomment-1048291687
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160817#pullrequestreview-890466651
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know, but you mentioning that issue made a link there, so it's kinda done :).
+Approved.
+
+Result of `nixpkgs-review pr 160817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- stripe-cli
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
