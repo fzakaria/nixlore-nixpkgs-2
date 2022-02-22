@@ -1,68 +1,40 @@
-From: "lobre" <lobre@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unhandled exception in Pinta 2.0.2 at launch
-Date: Tue, 22 Feb 2022 13:47:24 +0000
-Message-ID: <161373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [RFC] treewide: some desktop file cleanups
+Date: Tue, 22 Feb 2022 13:47:59 +0000
+Message-ID: <161374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161373
-X-GitHub-Login: lobre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161374
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+Started off trying to fix desktop files for nixpkgs-mozilla Firefoxen, now we here.
 
-I am encountering the following error after launching Pinta 2.0.2.
-```
-Unhandled exception:
-Icon 'tool-move' not present in theme Adwaita
+###### Things done
 
-GLib.GException: Icon 'tool-move' not present in theme Adwaita
-   at Gtk.IconTheme.LoadIcon(String icon_name, Int32 size, IconLookupFlags flags)
-   at Pinta.Core.GtkExtensions.LoadIcon(IconTheme theme, String icon_name, Int32 size) in /build/source/Pinta.Core/Extensions/GtkExtensions.cs:line 181
-   at Pinta.Tools.MoveSelectedTool.get_DefaultCursor() in /build/source/Pinta.Tools/Tools/MoveSelectedTool.cs:line 47
-   at Pinta.Core.BaseTool..ctor(IServiceManager services) in /build/source/Pinta.Core/Classes/BaseTool.cs:line 58
-   at Pinta.Tools.BaseTransformTool..ctor(IServiceManager services) in /build/source/Pinta.Tools/Tools/BaseTransformTool.cs:line 47
-   at Pinta.Tools.MoveSelectedTool..ctor(IServiceManager services) in /build/source/Pinta.Tools/Tools/MoveSelectedTool.cs:line 39
-   at Pinta.Tools.CoreToolsExtension.Initialize() in /build/source/Pinta.Tools/CoreToolsExtension.cs:line 52
-   at Pinta.MainWindow.OnActivated() in /build/source/Pinta/MainWindow.cs:line 103
-   at GLib.Application.Activated_cb(IntPtr inst)
-```
-I thought initially that it was a problem in the Adwaita theme itself, but whatever the GTK theme I use, I always have the problem. I tried on two different machines and had the same problem with both.
-
-- NixOS with unstable channel
-- Ubuntu + Nix 2.5.1 with unstable channel
-
-I did not have this problem in the last packaged version of Pinta. Maybe it is there since the 2.0.2 upgrade?
-
-### Expected behavior
-
-Pinta should launch without this error.
-
-### Screenshots
-
-![pinta_exception](https://user-images.githubusercontent.com/3764103/155144302-ab1e667e-c8b9-42bd-9977-258d013b8e9b.png)
-
-### Notify maintainers
-
-@thiagokokada
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/q124axggd6wl6fh9508sxgkknkifrl0z-nix-info
-copying path '/nix/store/q124axggd6wl6fh9508sxgkknkifrl0z-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.0-100-generic, Ubuntu, 20.04.4 LTS (Focal Fossa)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.1`
- - channels(brevetl): `"home-manager, nixgl, nixpkgs-22.05pre355202.b66b39216b1"`
- - nixpkgs: `/home/<user>/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161373
+GitHub: https://github.com/NixOS/nixpkgs/pull/161374
+base-commit: 0b92e6dc0a49dc4afc21a92ac45da4d346182f46
