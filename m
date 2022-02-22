@@ -1,17 +1,22 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Modprobe options in stage-1
-Date: Tue, 22 Feb 2022 12:48:02 +0000
-Message-ID: <157839.c1047762702@nixpkgs.nixlore.dev>
-In-Reply-To: <157839@nixpkgs.nixlore.dev>
-References: <157839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] steam: many fixes
+Date: Tue, 22 Feb 2022 13:19:05 +0000
+Message-ID: <157907.rc811936403@nixpkgs.nixlore.dev>
+In-Reply-To: <157907@nixpkgs.nixlore.dev>
+References: <157907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157839#issuecomment-1047762702
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#discussion_r811936403
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar I will try and look into this to compare which modules are available in initrd and which potential blacklist options might affect it.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1136,6 +1136,7 @@ mapAliases ({
+>    squid4 = squid;  # added 2019-08-22
+>    sshfsFuse = sshfs-fuse; # added 2016-09
+>    stanchion = throw "Stanchion was part of riak-cs which is not maintained anymore"; # added 2020-10-14
+> +  steam-run-native = throw "steam-run-native has been removed as it's now the same as steam-run"; # added 2022-02-21
 
-Or should it be enough to find out if anything's blacklisted?
+Why not just alias to `steam-run`?
