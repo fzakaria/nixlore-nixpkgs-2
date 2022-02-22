@@ -1,15 +1,27 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "CorbanR" <CorbanR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-nginx-exporter: fix argument syntax
-Date: Mon, 21 Feb 2022 15:24:48 +0000
-Message-ID: <149704.c1046992733@nixpkgs.nixlore.dev>
-In-Reply-To: <149704@nixpkgs.nixlore.dev>
-References: <149704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulsar: init at 2.9.1
+Date: Tue, 22 Feb 2022 19:34:33 +0000
+Message-ID: <149751.c1048142741@nixpkgs.nixlore.dev>
+In-Reply-To: <149751@nixpkgs.nixlore.dev>
+References: <149751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149704#issuecomment-1046992733
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149751#issuecomment-1048142741
+X-GitHub-Login: CorbanR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this fixes a bug in the module: Can this be backported to 21.11?
+> Check correct usage of
+> 
+> ```
+>  ++ lib.optionals condition [ listItem1 listItem2 ]
+> ```
+> 
+> vs
+> 
+> ```
+>  ++ lib.optional condition singleItem;
+> ```
+
+Thank you!, I fixed the use of `lib.optional`, i'm actually surprised it worked in my local testing the otherway!
