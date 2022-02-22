@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unhandled exception in Pinta 2.0.2 at launch
-Date: Tue, 22 Feb 2022 14:22:48 +0000
-Message-ID: <161373.c1047847596@nixpkgs.nixlore.dev>
-In-Reply-To: <161373@nixpkgs.nixlore.dev>
-References: <161373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinta: re-added missing runtime icons
+Date: Tue, 22 Feb 2022 14:29:51 +0000
+Message-ID: <161380.c1047854387@nixpkgs.nixlore.dev>
+In-Reply-To: <161380@nixpkgs.nixlore.dev>
+References: <161380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161373#issuecomment-1047847596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161380#issuecomment-1047854387
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone test this PR please: https://github.com/NixOS/nixpkgs/pull/161380
+CC @SuperSamus, can you test it?
