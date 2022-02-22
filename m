@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pinegrow: init at 6.3
-Date: Mon, 21 Feb 2022 22:42:58 +0000
-Message-ID: <157304.rc811463349@nixpkgs.nixlore.dev>
+Date: Tue, 22 Feb 2022 08:31:10 +0000
+Message-ID: <157304.rc811688768@nixpkgs.nixlore.dev>
 In-Reply-To: <157304.rc809873693@nixpkgs.nixlore.dev>
 References: <157304@nixpkgs.nixlore.dev> <157304.rc809873693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157304#discussion_r811463349
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157304#discussion_r811688768
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mv $out/Pinegrow.desktop $out/share/applications/Pinegrow.desktop
 > +    ln -s $out/PinegrowLibrary $out/bin/Pinegrow
 
-I currently have no idea and not to much time to look much further into this. I think we should add a comment why it is done like it is done right now and why it can't be moved and then we should be good to go.
+ok, I just pushed an updated commit with your suggestion. If you are fine with the changes so far, I can squash the commits
