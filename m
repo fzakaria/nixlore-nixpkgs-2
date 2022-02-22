@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 3.2.2 -> 3.3.0
-Date: Tue, 22 Feb 2022 19:59:29 +0000
-Message-ID: <161327.merged.1645559969@nixpkgs.nixlore.dev>
-In-Reply-To: <161327@nixpkgs.nixlore.dev>
-References: <161327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages tree-wide: Move buildInputs that should be nativeBuildInputs
+Date: Tue, 22 Feb 2022 19:59:56 +0000
+Message-ID: <161344.c1048162162@nixpkgs.nixlore.dev>
+In-Reply-To: <161344@nixpkgs.nixlore.dev>
+References: <161344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161327
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161344#issuecomment-1048162162
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23c7839aff8d0fe3e9f8d6eb6c239f620a312bfd.
+@symphorien I have now added `strictDeps = true;` to all the packages I dared setting it for (skipped the SDL and gnome packages)
