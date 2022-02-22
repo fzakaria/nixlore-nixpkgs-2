@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tristanpemble" <tristanpemble@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 106: pjsip-2.10: 1 advisory [6.5]
-Date: Fri, 28 Jan 2022 16:28:51 +0000
-Message-ID: <138691.closed.1643387331@nixpkgs.nixlore.dev>
-In-Reply-To: <138691@nixpkgs.nixlore.dev>
-References: <138691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-compose-wait: init at 2.9.0
+Date: Tue, 22 Feb 2022 07:57:27 +0000
+Message-ID: <138777.closed.1645516647@nixpkgs.nixlore.dev>
+In-Reply-To: <138777@nixpkgs.nixlore.dev>
+References: <138777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138691
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138777
+X-GitHub-Login: tristanpemble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
