@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Qt 6
-Date: Tue, 25 Jan 2022 17:40:46 +0000
-Message-ID: <108008.c1021444898@nixpkgs.nixlore.dev>
-In-Reply-To: <108008@nixpkgs.nixlore.dev>
-References: <108008@nixpkgs.nixlore.dev>
+Subject: Re: nix-collect-garbage -d fails when the disk is full (disk is out of free space)
+Date: Tue, 22 Feb 2022 18:41:19 +0000
+Message-ID: <107688.c1048100274@nixpkgs.nixlore.dev>
+In-Reply-To: <107688@nixpkgs.nixlore.dev>
+References: <107688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108008#issuecomment-1021444898
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107688#issuecomment-1048100274
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure to format the nix files with https://github.com/nix-community/nixpkgs-fmt
+I suppose to help out btrfs and zfs the reserved space should be bigger. Maybe 64MB? And if the FS is smaller than 2GB, nothing?
