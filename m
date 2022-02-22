@@ -1,33 +1,17 @@
-From: "Matt Sawyer" <matt.sawyer@gmail.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eternal-terminal: remove broken linker flag for c++fs
-Date: Tue, 22 Feb 2022 19:37:06 +0000
-Message-ID: <161416.patch.2c3c3072502a@nixpkgs.nixlore.dev>
-In-Reply-To: <161416@nixpkgs.nixlore.dev>
-References: <161416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zellij: 0.24.0 -> 0.25.0
+Date: Tue, 22 Feb 2022 19:38:56 +0000
+Message-ID: <161393.c1048146142@nixpkgs.nixlore.dev>
+In-Reply-To: <161393@nixpkgs.nixlore.dev>
+References: <161393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161416/commits/2c3c3072502a081e49202a8b3a02ed84a47c48d8
-X-GitHub-Login: mattsawyer77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161393#issuecomment-1048146142
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/eternal-terminal/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> Thanks. Do you've long-term access to `aarch64-darwin`? You're welcome to add yourself to maintainers.
 
-diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
-index 63560ce7ad6a..035a99103fc7 100644
---- a/pkgs/tools/networking/eternal-terminal/default.nix
-+++ b/pkgs/tools/networking/eternal-terminal/default.nix
-@@ -42,10 +42,6 @@ stdenv.mkDerivation rec {
-     "-std=c++17"
-   ];
- 
--  LDFLAGS = lib.optional stdenv.cc.isClang [
--    "-lc++fs"
--  ];
--
-   meta = with lib; {
-     description = "Remote shell that automatically reconnects without interrupting the session";
-     homepage = "https://eternalterminal.dev/";
+Added. Thanks!
