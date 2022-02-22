@@ -1,15 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubico-piv-tool: 2.0.0 -> 2.2.1
-Date: Tue, 22 Feb 2022 10:44:44 +0000
-Message-ID: <161198.c1047663254@nixpkgs.nixlore.dev>
-In-Reply-To: <161198@nixpkgs.nixlore.dev>
-References: <161198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-02-19 -> 2022-02-22
+Date: Tue, 22 Feb 2022 10:45:09 +0000
+Message-ID: <161338.r889608754@nixpkgs.nixlore.dev>
+In-Reply-To: <161338@nixpkgs.nixlore.dev>
+References: <161338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161198#issuecomment-1047663254
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161338#pullrequestreview-889608754
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking for reviewers from this package's history - @FRidh ?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
