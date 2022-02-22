@@ -1,15 +1,20 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotter: init at 0.12.9
-Date: Tue, 22 Feb 2022 16:56:13 +0000
-Message-ID: <161383.merged.1645548973@nixpkgs.nixlore.dev>
-In-Reply-To: <161383@nixpkgs.nixlore.dev>
-References: <161383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] bloop: 1.4.12 -> 1.4.13
+Date: Tue, 22 Feb 2022 16:58:47 +0000
+Message-ID: <161397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161383
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161397
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96cd00396342173900ea0cff3eecbdadefff328b.
+Bot-based backport to `release-21.11`, triggered by a label in #160627.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161397
+base-commit: 491ad20776074706da6befe0cb8334f2df23fc00
