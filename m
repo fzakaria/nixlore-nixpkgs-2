@@ -1,45 +1,42 @@
-From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openshift: fix build on darwin
-Date: Tue, 22 Feb 2022 20:18:27 +0000
-Message-ID: <161420.patch.02a518f00e83@nixpkgs.nixlore.dev>
-In-Reply-To: <161420@nixpkgs.nixlore.dev>
-References: <161420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jujutsu: init at 0.3.1
+Date: Tue, 22 Feb 2022 20:23:32 +0000
+Message-ID: <161421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161420/commits/02a518f00e83c78fda66d9ba722a501367ad1a66
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161421
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ncurses` is required as build input at build time on macOS. Therefore
-`ncurses` is moved from `buildInputs` to `nativeBuildInputs`.
+###### Motivation for this change
+Add [jujutsu | jj](https://github.com/martinvonz/jj) to nixpkgs.
 
-Without this change the build fails with `tput: command not found`.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @colemickens
+
 ---
- .../networking/cluster/openshift/default.nix          | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-index a1d4b1468376..dd542f9ffac6 100644
---- a/pkgs/applications/networking/cluster/openshift/default.nix
-+++ b/pkgs/applications/networking/cluster/openshift/default.nix
-@@ -33,9 +33,16 @@ in buildGoPackage rec {
- 
-   goPackagePath = "github.com/openshift/origin";
- 
--  buildInputs = [ libkrb5 ncurses ];
-+  buildInputs = [ libkrb5 ];
- 
--  nativeBuildInputs = [ which rsync go-bindata clang installShellFiles ];
-+  nativeBuildInputs = [
-+    clang
-+    go-bindata
-+    installShellFiles
-+    ncurses
-+    rsync
-+    which
-+  ];
- 
-   patchPhase = ''
-     patchShebangs ./hack
+GitHub: https://github.com/NixOS/nixpkgs/pull/161421
+base-commit: 40312e317c40e16915679a443c3f170b781337ac
