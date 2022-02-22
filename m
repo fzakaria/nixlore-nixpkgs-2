@@ -1,45 +1,42 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jujutsu: 0.3.0 -> 0.3.1
-Date: Tue, 22 Feb 2022 20:23:35 +0000
-Message-ID: <161421.patch.f2bf438ce0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <161421@nixpkgs.nixlore.dev>
-References: <161421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mednafen,mednaffe: Enable for Darwin
+Date: Tue, 22 Feb 2022 20:24:16 +0000
+Message-ID: <161422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161421/commits/f2bf438ce0b242c78220d81a43f3d04459dae4af
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161422
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/jujutsu/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+It's supposed to be cross-platform, so let's *make* it cross-platform :wink:
 
-diff --git a/pkgs/applications/version-management/jujutsu/default.nix b/pkgs/applications/version-management/jujutsu/default.nix
-index 1c50f3c6ed1f..fbf800363ab0 100644
---- a/pkgs/applications/version-management/jujutsu/default.nix
-+++ b/pkgs/applications/version-management/jujutsu/default.nix
-@@ -15,16 +15,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jujutsu";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "martinvonz";
-     repo = "jj";
-     rev = "v${version}";
--    sha256 = "sha256-FG+Wibd45YOjQlHdQ4cQzPmOzLphpc6UaBoGYLE+OEM=";
-+    sha256 = "sha256-BOT2pKcOSOha28fba62X+GgILcplhkMWhZo7Q0gGTQ8=";
-   };
- 
--  cargoSha256 = "sha256-YfbHHEDrCmxo133+w38ykj5uphSDVa7cYw0gJ2u2c+c=";
-+  cargoSha256 = "sha256-uvR+WXX2iIWFhcPYpOoOS1WBvOXuhTmgVVT2446c6XE=";
-+
-+  # Needed to get openssl-sys to use pkg-config.
-+  OPENSSL_NO_VENDOR = 1;
- 
-   nativeBuildInputs = [
-     pkg-config
+![image](https://user-images.githubusercontent.com/23431373/155212637-17c7beb5-7e93-4da5-b16e-db48de1497cc.png)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161422
+base-commit: 40312e317c40e16915679a443c3f170b781337ac
