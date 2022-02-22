@@ -1,22 +1,41 @@
-From: "kuwii" <kuwii@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-edge init at 98.0.1108.56
-Date: Tue, 22 Feb 2022 00:48:55 +0000
-Message-ID: <161064.rc811497883@nixpkgs.nixlore.dev>
-In-Reply-To: <161064.rc811094616@nixpkgs.nixlore.dev>
-References: <161064@nixpkgs.nixlore.dev> <161064.rc811094616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_libxml2:_2.9.12_=E2=86=92_2.9.13?=
+Date: Tue, 22 Feb 2022 06:58:52 +0000
+Message-ID: <161071.c1047482008@nixpkgs.nixlore.dev>
+In-Reply-To: <161071@nixpkgs.nixlore.dev>
+References: <161071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161064#discussion_r811497883
-X-GitHub-Login: kuwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071#issuecomment-1047482008
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13953,4 +13953,16 @@
->      github = "nigelgbanks";
->      githubId = 487373;
->    };
-> +  zanculmarktum = {
+I didn't look very closely at the changes here, but the following is enough for aarch64-darwin:
 
-Updated commits. Sorry for the back and forth.
+```diff
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index b12d084e250..d26986a27b9 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchurl
+ , pkg-config
++, autoreconfHook
+ , libxml2
+ , findXMLCatalogs
+ , gettext
+@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     pkg-config
++  ] ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) [
++    autoreconfHook
+   ];
+ 
+   buildInputs = [
+```
+
+I assume it's another case of requiring a [libtool fix](https://git.savannah.gnu.org/cgit/libtool.git/commit/?id=9e8c882517082fe5755f2524d23efb02f1522490)
