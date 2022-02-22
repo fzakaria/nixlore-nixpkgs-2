@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grafana-agent: backport version bumps
-Date: Fri, 11 Feb 2022 17:12:34 +0000
-Message-ID: <138156.closed.1644599554@nixpkgs.nixlore.dev>
-In-Reply-To: <138156@nixpkgs.nixlore.dev>
-References: <138156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mafft: init at 7.487
+Date: Tue, 22 Feb 2022 13:23:19 +0000
+Message-ID: <138255.c1047792841@nixpkgs.nixlore.dev>
+In-Reply-To: <138255@nixpkgs.nixlore.dev>
+References: <138255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138156
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138255#issuecomment-1047792841
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Update to 7.490.
+This is a trivial change, modifying version and hash.
