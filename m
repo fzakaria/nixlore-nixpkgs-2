@@ -1,57 +1,52 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] mercurialFull: remove appendToName to have a consistent package name for repology
-Date: Tue, 22 Feb 2022 19:19:52 +0000
-Message-ID: <161414.patch.a50f8ee43315@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] openlpFull: remove appendToName to have a consistent package name for repology
+Date: Tue, 22 Feb 2022 19:19:53 +0000
+Message-ID: <161414.patch.f427f5296e99@nixpkgs.nixlore.dev>
 In-Reply-To: <161414@nixpkgs.nixlore.dev>
 References: <161414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161414/commits/a50f8ee4331598d431eedcc2fe0b29ae47e45b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161414/commits/f427f5296e9923d8c73541de6ac14b6c6d969ed1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/mercurial/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                            | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/openlp/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix           | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 80c2679d05cf..e413ca0efe08 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -20,7 +20,7 @@ let
-   inherit (python3Packages) docutils python fb-re2 pygit2 pygments;
+diff --git a/pkgs/applications/misc/openlp/default.nix b/pkgs/applications/misc/openlp/default.nix
+index 1ee482564747..a075a9bec6f5 100644
+--- a/pkgs/applications/misc/openlp/default.nix
++++ b/pkgs/applications/misc/openlp/default.nix
+@@ -37,7 +37,8 @@ let
+   # base pkg/lib
+   baseLib = python3Packages.callPackage ./lib.nix { };
+ in mkDerivation {
+-  inherit (baseLib) pname version src;
++  pname = baseLib.pname + lib.optionalString (pdfSupport && presentationSupport && vlcSupport && gstreamerSupport) "-full";
++  inherit (baseLib) version src;
  
-   self = python3Packages.buildPythonApplication rec {
--    pname = "mercurial";
-+    pname = "mercurial${lib.optionalString fullBuild "-full"}";
-     version = "6.0.3";
- 
-     src = fetchurl {
-@@ -34,9 +34,9 @@ let
- 
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
--      name = "${pname}-${version}";
-+      name = "mercurial-${version}";
-       sha256 = "sha256-i4WROxezeqLX4hTdcPrqsf6dBqsNZz6fFAPzItYuklE=";
--      sourceRoot = "${pname}-${version}/rust";
-+      sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
- 
+   nativeBuildInputs = [ python3Packages.wrapPython wrapGAppsHook ];
+   buildInputs = [ qtbase ] ++ optionals gstreamerSupport
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b85db5723c0a..4d42e17033d8 100644
+index 4d42e17033d8..69c3984bff08 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27309,7 +27309,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+@@ -31811,12 +31811,12 @@ with pkgs;
+   octopus = callPackage ../applications/science/chemistry/octopus { };
  
--  mercurialFull = appendToName "full" (mercurial.override { fullBuild = true; });
-+  mercurialFull = mercurial.override { fullBuild = true; };
+   openlp = libsForQt5.callPackage ../applications/misc/openlp { };
+-  openlpFull = appendToName "full" (openlp.override {
++  openlpFull = openlp.override {
+     pdfSupport = true;
+     presentationSupport = true;
+     vlcSupport = true;
+     gstreamerSupport = true;
+-  });
++  };
  
-   merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
+   dkh = callPackage ../applications/science/chemistry/dkh { };
  
