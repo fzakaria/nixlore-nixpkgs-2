@@ -1,15 +1,26 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.5.1 -> 0.6.5
-Date: Tue, 22 Feb 2022 17:59:26 +0000
-Message-ID: <157923.c1048065212@nixpkgs.nixlore.dev>
-In-Reply-To: <157923@nixpkgs.nixlore.dev>
-References: <157923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headphones: 0.6.0-alpha.1 -> 0.6.0-beta.5
+Date: Tue, 22 Feb 2022 18:38:28 +0000
+Message-ID: <157708.r890213312@nixpkgs.nixlore.dev>
+In-Reply-To: <157708@nixpkgs.nixlore.dev>
+References: <157708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157923#issuecomment-1048065212
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157708#pullrequestreview-890213312
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.6.4 is released
+Approved.
+
+Result of `nixpkgs-review pr 157708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- headphones
+
+Runs fine.
+There is no changes that could break the service module.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
