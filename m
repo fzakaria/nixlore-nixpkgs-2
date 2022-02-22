@@ -1,40 +1,40 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: profile should re-read env var settings when changed
-Date: Tue, 22 Feb 2022 11:55:35 +0000
-Message-ID: <161358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openapi-generator-cli: 5.2.1 -> 5.4.0
+Date: Tue, 22 Feb 2022 11:56:35 +0000
+Message-ID: <161359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161358
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161359
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+Upstream update
 
-right now /etc/profile looks at `__NIXOS_SET_ENVIRONMENT_DONE=1` to determine when to read the environment variables. This is meant to avoid loading the vars in subshells.
+###### Things done
 
-However, when a new system is activated, this does not reload the env vars.
-
-Instead, it should check something like `__NIXOS_SET_ENVIRONMENT_DONE=current-system-hash`.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. change an env var in the config
-2. `nixos-rebuild switch`
-3. open a terminal => var unchanged
-
-### Expected behavior
-
-New env vars available in new terminal windows
-
-### How to fix
-
-[This line](https://github.com/NixOS/nixpkgs/blob/38346f64616c3176f73ad0f20e51557ec0f3d75d/nixos/modules/config/shells-environment.nix#L197) could be set to `$out` maybe?
-
-And then all shells have checks like https://github.com/NixOS/nixpkgs/blob/073ca0094b916a11f42b4a82654c5d9b0c9db7eb/nixos/modules/programs/bash/bash.nix#L121 but it would be easier to move the check to the environment file instead and return early.
-
-Thoughts?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161358
+GitHub: https://github.com/NixOS/nixpkgs/pull/161359
+base-commit: 073ca0094b916a11f42b4a82654c5d9b0c9db7eb
