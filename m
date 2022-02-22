@@ -1,52 +1,52 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] openlpFull: remove appendToName to have a consistent package name for repology
-Date: Tue, 22 Feb 2022 19:19:53 +0000
-Message-ID: <161414.patch.f427f5296e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] neuron-mpi: remove appendToName to have a consistent package name for repology
+Date: Tue, 22 Feb 2022 19:19:54 +0000
+Message-ID: <161414.patch.13dca33cdc43@nixpkgs.nixlore.dev>
 In-Reply-To: <161414@nixpkgs.nixlore.dev>
 References: <161414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161414/commits/f427f5296e9923d8c73541de6ac14b6c6d969ed1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161414/commits/13dca33cdc43f4557ee2f53615f2dcbc8f01ac9d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/openlp/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix           | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/science/biology/neuron/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                      | 8 ++------
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/openlp/default.nix b/pkgs/applications/misc/openlp/default.nix
-index 1ee482564747..a075a9bec6f5 100644
---- a/pkgs/applications/misc/openlp/default.nix
-+++ b/pkgs/applications/misc/openlp/default.nix
-@@ -37,7 +37,8 @@ let
-   # base pkg/lib
-   baseLib = python3Packages.callPackage ./lib.nix { };
- in mkDerivation {
--  inherit (baseLib) pname version src;
-+  pname = baseLib.pname + lib.optionalString (pdfSupport && presentationSupport && vlcSupport && gstreamerSupport) "-full";
-+  inherit (baseLib) version src;
+diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
+index 804407968e1c..4dc850f50627 100644
+--- a/pkgs/applications/science/biology/neuron/default.nix
++++ b/pkgs/applications/science/biology/neuron/default.nix
+@@ -14,7 +14,7 @@
+ }:
  
-   nativeBuildInputs = [ python3Packages.wrapPython wrapGAppsHook ];
-   buildInputs = [ qtbase ] ++ optionals gstreamerSupport
+ stdenv.mkDerivation rec {
+-  pname = "neuron";
++  pname = "neuron${lib.optionalString useMpi "-mpi"}";
+   version = "7.5";
+ 
+   nativeBuildInputs = [ which pkg-config automake autoconf libtool ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d42e17033d8..69c3984bff08 100644
+index 69c3984bff08..d149641a1870 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31811,12 +31811,12 @@ with pkgs;
-   octopus = callPackage ../applications/science/chemistry/octopus { };
+@@ -31968,13 +31968,9 @@ with pkgs;
  
-   openlp = libsForQt5.callPackage ../applications/misc/openlp { };
--  openlpFull = appendToName "full" (openlp.override {
-+  openlpFull = openlp.override {
-     pdfSupport = true;
-     presentationSupport = true;
-     vlcSupport = true;
-     gstreamerSupport = true;
+   n3 = callPackage ../applications/science/biology/N3 { };
+ 
+-  neuron = callPackage ../applications/science/biology/neuron {
+-    python = null;
+-  };
++  neuron = callPackage ../applications/science/biology/neuron { python = null; };
+ 
+-  neuron-mpi = appendToName "mpi" (neuron.override {
+-    useMpi = true;
 -  });
-+  };
++  neuron-mpi = neuron.override {useMpi = true; };
  
-   dkh = callPackage ../applications/science/chemistry/dkh { };
+   neuron-full = neuron-mpi.override { python = python2; };
  
