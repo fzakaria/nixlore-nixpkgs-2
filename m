@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
-Date: Sun, 09 Jan 2022 07:07:16 +0000
-Message-ID: <89178.c1008242812@nixpkgs.nixlore.dev>
-In-Reply-To: <89178@nixpkgs.nixlore.dev>
-References: <89178@nixpkgs.nixlore.dev>
+Subject: Re: Chromium seems blurry since 81 -> 83 update
+Date: Tue, 22 Feb 2022 18:36:05 +0000
+Message-ID: <89512.c1048095734@nixpkgs.nixlore.dev>
+In-Reply-To: <89512@nixpkgs.nixlore.dev>
+References: <89512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#issuecomment-1008242812
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89512#issuecomment-1048095734
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+If you run wayland and set NIXOS_OZONE=1, the latest builds are nice and sharp. Eventually, Ozone will be the default Chromium renderer. So I propose this issue be closed.
