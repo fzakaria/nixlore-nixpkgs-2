@@ -1,42 +1,53 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libusb1: fix build on darwin
-Date: Tue, 22 Feb 2022 17:58:03 +0000
-Message-ID: <161406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libusb1: fix build on darwin
+Date: Tue, 22 Feb 2022 17:58:04 +0000
+Message-ID: <161406.patch.b14ec1a927b8@nixpkgs.nixlore.dev>
+In-Reply-To: <161406@nixpkgs.nixlore.dev>
+References: <161406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161406/commits/b14ec1a927b82b7792d0b1244be4a68110eb400f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- fixes broken libusb on darwin caused by the merge of https://github.com/NixOS/nixpkgs/pull/160839
-- see https://github.com/NixOS/nixpkgs/pull/159027#issuecomment-1047551088 for more context
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161406
-base-commit: 9c0461b14c7fae3017b6dc003e07cc3fa241a0c2
+ pkgs/development/libraries/libusb1/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+index e7d470396a65..ba01f820fd80 100644
+--- a/pkgs/development/libraries/libusb1/default.nix
++++ b/pkgs/development/libraries/libusb1/default.nix
+@@ -7,6 +7,7 @@
+ , udev
+ , libobjc
+ , IOKit
++, Security
+ , withStatic ? false
+ }:
+ 
+@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   propagatedBuildInputs =
+     lib.optional enableUdev udev ++
+-    lib.optionals stdenv.isDarwin [ libobjc IOKit ];
++    lib.optionals stdenv.isDarwin [ libobjc IOKit Security ];
+ 
+   dontDisableStatic = withStatic;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d4f9b4251d43..23f63a3ebb18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18721,7 +18721,7 @@ with pkgs;
+ 
+   libusb1 = callPackage ../development/libraries/libusb1 {
+     inherit (darwin) libobjc;
+-    inherit (darwin.apple_sdk.frameworks) IOKit;
++    inherit (darwin.apple_sdk.frameworks) IOKit Security;
+     # TODO: remove once `udev` is `systemdMinimal` everywhere.
+     udev = systemdMinimal;
+   };
