@@ -1,41 +1,254 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_libxml2:_2.9.12_=E2=86=92_2.9.13?=
-Date: Tue, 22 Feb 2022 06:58:52 +0000
-Message-ID: <161071.c1047482008@nixpkgs.nixlore.dev>
-In-Reply-To: <161071@nixpkgs.nixlore.dev>
-References: <161071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: fix paths in *.cmake
+Date: Tue, 22 Feb 2022 07:53:46 +0000
+Message-ID: <161104.c1047515739@nixpkgs.nixlore.dev>
+In-Reply-To: <161104@nixpkgs.nixlore.dev>
+References: <161104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071#issuecomment-1047482008
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161104#issuecomment-1047515739
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't look very closely at the changes here, but the following is enough for aarch64-darwin:
+Result of `nixpkgs-review pr 161104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```diff
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index b12d084e250..d26986a27b9 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchurl
- , pkg-config
-+, autoreconfHook
- , libxml2
- , findXMLCatalogs
- , gettext
-@@ -26,6 +27,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     pkg-config
-+  ] ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) [
-+    autoreconfHook
-   ];
- 
-   buildInputs = [
-```
+  74 packages marked as broken and skipped:
 
-I assume it's another case of requiring a [libtool fix](https://git.savannah.gnu.org/cgit/libtool.git/commit/?id=9e8c882517082fe5755f2524d23efb02f1522490)
+- gimpPlugins.exposureBlend
+- glimpsePlugins.exposureBlend
+- gnome.gnome-documents
+- libsForQt512.baloo
+- libsForQt512.baloo-widgets
+- libsForQt512.bismuth
+- libsForQt512.dolphin
+- libsForQt512.dolphin-plugins
+- libsForQt512.dragon
+- libsForQt512.elisa
+- libsForQt512.gwenview
+- libsForQt512.k3b
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdegraphics-thumbnailers
+- libsForQt512.kdenlive
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kfilemetadata
+- libsForQt512.kfind
+- libsForQt512.khotkeys
+- libsForQt512.kinfocenter
+- libsForQt512.kio-extras
+- libsForQt512.kmenuedit
+- libsForQt512.koko
+- libsForQt512.kolourpaint
+- libsForQt512.krohnkite
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.libkexiv2
+- libsForQt512.okular
+- libsForQt512.parachute
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-phone-components
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.systemsettings
+- libsForQt514.baloo
+- libsForQt514.baloo-widgets
+- libsForQt514.bismuth
+- libsForQt514.dolphin
+- libsForQt514.dolphin-plugins
+- libsForQt514.dragon
+- libsForQt514.elisa
+- libsForQt514.gwenview
+- libsForQt514.k3b
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdegraphics-thumbnailers
+- libsForQt514.kdenlive
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kfilemetadata
+- libsForQt514.kfind
+- libsForQt514.khotkeys
+- libsForQt514.kinfocenter
+- libsForQt514.kio-extras
+- libsForQt514.kmenuedit
+- libsForQt514.koko
+- libsForQt514.kolourpaint
+- libsForQt514.krohnkite
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.libkexiv2
+- libsForQt514.okular
+- libsForQt514.parachute
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-phone-components
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.systemsettings
+- photivo
+- photoflow
+- vdrPlugins.xineliboutput
+
+  1 package failed to build:
+
+- pdf2djvu
+
+  155 packages built:
+
+- calligra
+- cataract
+- cataract-unstable
+- darktable
+- digikam
+- doodle
+- dropbox-cli
+- entangle
+- exiv2
+- geeqie
+- gegl
+- gexiv2
+- gimp (gimpPlugins.gimp)
+- gimp-with-plugins
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.gmic (glimpsePlugins.gmic)
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- glimpse (glimpsePlugins.gimp)
+- glimpse-with-plugins
+- glimpsePlugins.farbfeld
+- glimpsePlugins.fourier
+- glimpsePlugins.gap
+- glimpsePlugins.gimplensfun
+- glimpsePlugins.lightning
+- glimpsePlugins.lqrPlugin
+- glimpsePlugins.resynthesizer
+- glimpsePlugins.texturize
+- glimpsePlugins.waveletSharpen
+- gmic-qt-krita
+- gnome-photos
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-color-manager
+- gnome.gnome-control-center
+- gnome.gnome-terminal
+- gnome.gnome-user-share
+- gnome.nautilus
+- gnome.nautilus-python
+- gnunet
+- gnunet-gtk
+- gpscorrelate
+- gramps
+- gthumb
+- haruna
+- hugin
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- kgx
+- kile
+- krename
+- krita
+- libextractor
+- libsForQt5.baloo (libsForQt515.baloo ,plasma5Packages.baloo)
+- libsForQt5.baloo-widgets (libsForQt515.baloo-widgets ,plasma5Packages.baloo-widgets)
+- libsForQt5.bismuth (libsForQt515.bismuth ,plasma5Packages.bismuth)
+- libsForQt5.dolphin (libsForQt515.dolphin ,plasma5Packages.dolphin)
+- libsForQt5.dolphin-plugins (libsForQt515.dolphin-plugins ,plasma5Packages.dolphin-plugins)
+- libsForQt5.dragon (libsForQt515.dragon ,plasma5Packages.dragon)
+- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
+- libsForQt5.gwenview (libsForQt515.gwenview ,plasma5Packages.gwenview)
+- libsForQt5.k3b (libsForQt515.k3b ,plasma5Packages.k3b)
+- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
+- libsForQt5.kdegraphics-thumbnailers (libsForQt515.kdegraphics-thumbnailers ,plasma5Packages.kdegraphics-thumbnailers)
+- libsForQt5.kdenlive (libsForQt515.kdenlive ,plasma5Packages.kdenlive)
+- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
+- libsForQt5.kfilemetadata (libsForQt515.kfilemetadata ,plasma5Packages.kfilemetadata)
+- libsForQt5.kfind (libsForQt515.kfind ,plasma5Packages.kfind)
+- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
+- libsForQt5.kinfocenter (libsForQt515.kinfocenter ,plasma5Packages.kinfocenter)
+- libsForQt5.kio-extras (libsForQt515.kio-extras ,plasma5Packages.kio-extras)
+- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
+- libsForQt5.koko (libsForQt515.koko ,plasma5Packages.koko)
+- libsForQt5.kolourpaint (libsForQt515.kolourpaint ,plasma5Packages.kolourpaint)
+- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
+- libsForQt5.libkexiv2 (libsForQt515.libkexiv2 ,plasma5Packages.libkexiv2)
+- libsForQt5.okular (libsForQt515.okular ,plasma5Packages.okular)
+- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
+- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
+- libsForQt5.plasma-phone-components (libsForQt515.plasma-phone-components ,plasma5Packages.plasma-phone-components)
+- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
+- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
+- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
+- lightly-qt
+- luminanceHDR
+- merkaartor
+- monitor
+- mythtv
+- nautilus-open-any-terminal
+- nomacs
+- nufraw
+- nufraw-thumbnailer
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.file-roller
+- pantheon.file-roller-contract
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- peruse
+- phosh
+- photoqt
+- phototonic
+- python310Packages.py3exiv2
+- python39Packages.py3exiv2
+- qgis
+- qgis-ltr
+- qimgv
+- rapid-photo-downloader
+- shotwell
+- siril
+- taler-exchange
+- taler-merchant
+- tellico
+- toppler
+- tracker-miners
+- variety
+- viewnior
+- viking
+- vimiv-qt
+- wacomtablet
+- wingpanel-indicator-ayatana
