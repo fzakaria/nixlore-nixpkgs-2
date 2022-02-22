@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtsm: 4.0.1 -> 4.0.2
-Date: Tue, 22 Feb 2022 22:47:14 +0000
-Message-ID: <160928.merged.1645570034@nixpkgs.nixlore.dev>
-In-Reply-To: <160928@nixpkgs.nixlore.dev>
-References: <160928@nixpkgs.nixlore.dev>
+Subject: Re: Plasma Mobile Can Work With Pipewire Too.
+Date: Tue, 22 Feb 2022 22:59:53 +0000
+Message-ID: <161055.c1048291687@nixpkgs.nixlore.dev>
+In-Reply-To: <161055@nixpkgs.nixlore.dev>
+References: <161055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160928
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161055#issuecomment-1048291687
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d278afd92d2e0b29fb348fbf2875f0b97b8afa.
+I don't know, but you mentioning that issue made a link there, so it's kinda done :).
