@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 0.35.0 -> 0.35.1
-Date: Tue, 22 Feb 2022 02:11:07 +0000
-Message-ID: <161302.patch.c908f448da09@nixpkgs.nixlore.dev>
-In-Reply-To: <161302@nixpkgs.nixlore.dev>
-References: <161302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf-vault: init at 0.0.11
+Date: Tue, 22 Feb 2022 02:12:01 +0000
+Message-ID: <161210.c1047359735@nixpkgs.nixlore.dev>
+In-Reply-To: <161210@nixpkgs.nixlore.dev>
+References: <161210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161302/commits/c908f448da09a6b9bc461932c95e0c7ae3fcee1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161210#issuecomment-1047359735
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 656b89ab7b53..e34887b1e837 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "0.35.0";
-+  version = "0.35.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-VgtdnKj+TlAsFr1un6eMlYfumap4mwE8H4kkKAUrxfo=";
-+    sha256 = "sha256-ZQwL++j7wIaBYkLDAxUH2jhzxvf40tjgUPTZR4kySNk=";
-   };
- 
-   propagatedBuildInputs = [
+Removed the vendoring sha. For some reason ofborg got different result than me, which means I probably shouldn't include it at all.
