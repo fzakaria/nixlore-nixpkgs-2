@@ -1,48 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i2pd: no support for Yggdrasil only router configuration
-Date: Tue, 22 Feb 2022 13:06:59 +0000
-Message-ID: <161367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Tue, 22 Feb 2022 13:22:43 +0000
+Message-ID: <161280.rc811939622@nixpkgs.nixlore.dev>
+In-Reply-To: <161280.rc811464733@nixpkgs.nixlore.dev>
+References: <161280@nixpkgs.nixlore.dev> <161280.rc811464733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161367
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161280#discussion_r811939622
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-NixOS has no configuration options for yggdrasil-only i2p router, as described [in documentation](https://i2pd.readthedocs.io/en/latest/tutorials/yggdrasil-only-mode/).
+> diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
+> @@ -1,21 +1,21 @@
+>  { lib, stdenv, fetchurl, geant_version }:
+>  
+>  let
+> -  mkDataset = { name, version, sha256, envvar }:
+> +  mkDataset = { pname, version, sha256, envvar }:
 
-I have configured the server as described [here](https://gist.github.com/ne9z/912773cba81fd638b8541b198f1a8479).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-See [here](https://gist.github.com/ne9z/912773cba81fd638b8541b198f1a8479).
-
-### Expected behavior
-User should be able to use i2pd with yggdrasil only.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@edwtjo
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.99, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/161367
+i am unable to find one.
