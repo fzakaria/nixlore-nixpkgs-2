@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-interfaces: use altered interface name for setting use_tempaddr
-Date: Tue, 22 Feb 2022 08:31:23 +0000
-Message-ID: <158176.c1047543575@nixpkgs.nixlore.dev>
-In-Reply-To: <158176@nixpkgs.nixlore.dev>
-References: <158176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_13: 13.0.0 -> 13.0.1
+Date: Tue, 22 Feb 2022 12:17:31 +0000
+Message-ID: <158113.merged.1645532251@nixpkgs.nixlore.dev>
+In-Reply-To: <158113@nixpkgs.nixlore.dev>
+References: <158113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158176#issuecomment-1047543575
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158113
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/740
+Merged into staging as f46e8e4408675584a43904bf7b8edfd9cb00abd9.
