@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bird: drop bird1 package & modules; hardening
-Date: Tue, 22 Feb 2022 21:01:31 +0000
-Message-ID: <161193.rc812353969@nixpkgs.nixlore.dev>
+Date: Tue, 22 Feb 2022 21:04:43 +0000
+Message-ID: <161193.rc812356192@nixpkgs.nixlore.dev>
 In-Reply-To: <161193.rc811444804@nixpkgs.nixlore.dev>
 References: <161193@nixpkgs.nixlore.dev> <161193.rc811444804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193#discussion_r812353969
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193#discussion_r812356192
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "CAP_FOWNER"
 > +          "CAP_DAC_OVERRIDE"
 
-It seems it's not required. I'd propose using the same set as https://github.com/archlinux/svntogit-packages/blob/packages/bird/trunk/bird.service#L20-L21 here. If the VM test still succeeds, we should be good.
+CAP_CHOWN and CAP_FOWNER are used to set permissions on the control socket. The test runs fine without CAP_DAC_OVERRIDE, so not sure why it would be required.
