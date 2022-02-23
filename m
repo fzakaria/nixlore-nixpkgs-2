@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 14.7.0 -> 14.8.0
-Date: Wed, 23 Feb 2022 16:34:09 +0000
-Message-ID: <161225.merged.1645634049@nixpkgs.nixlore.dev>
-In-Reply-To: <161225@nixpkgs.nixlore.dev>
-References: <161225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
+Date: Wed, 23 Feb 2022 16:36:58 +0000
+Message-ID: <161521.rc813088430@nixpkgs.nixlore.dev>
+In-Reply-To: <161521.rc813026709@nixpkgs.nixlore.dev>
+References: <161521@nixpkgs.nixlore.dev> <161521.rc813026709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161225
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#discussion_r813088430
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52d0a4d29f8b5de2963b5efffd1ae54d68f00bd7.
+> diff --git a/nixos/modules/services/admin/pgadmin4.nix b/nixos/modules/services/admin/pgadmin4.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +        (
+> +          # Email address:
+> +          echo ${escapeShellArg cfg.initialEmail}
+> +          # Password:
+> +          echo ${escapeShellArg cfg.initialPassword}
+> +          # Retype password:
+> +          echo ${escapeShellArg cfg.initialPassword}
+> +        ) | ${pkg}/bin/pgadmin4-setup
+
+I wouldn't run setup.py at all. For me it worked  by just going to localhost.5050
