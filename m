@@ -1,31 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avahi: rename name to pname
-Date: Wed, 23 Feb 2022 22:23:59 +0000
-Message-ID: <161586.patch.6686d7a2af06@nixpkgs.nixlore.dev>
-In-Reply-To: <161586@nixpkgs.nixlore.dev>
-References: <161586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix nvidia vulkan steam
+Date: Wed, 23 Feb 2022 22:29:53 +0000
+Message-ID: <161576.c1049277551@nixpkgs.nixlore.dev>
+In-Reply-To: <161576@nixpkgs.nixlore.dev>
+References: <161576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161586/commits/6686d7a2af0630fb32f9f3ff75fda556993bfb99
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161576#issuecomment-1049277551
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/avahi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @tejing1 can you test for any AMD regressions. Otherwise this seems to be an improvement for nvidia users.
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index a52d1be566e6..dc55b85d5b21 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -18,7 +18,7 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  name = "avahi${lib.optionalString withLibdnssdCompat "-compat"}-${version}";
-+  pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
-   version = "0.8";
- 
-   src = fetchurl {
+I'm on nvidia, not amd. Probably got me confused with someone else.
