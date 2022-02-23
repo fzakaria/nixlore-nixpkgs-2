@@ -1,15 +1,25 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markets: 0.5.3 -> 0.5.4
-Date: Wed, 23 Feb 2022 18:13:48 +0000
-Message-ID: <159582.merged.1645640028@nixpkgs.nixlore.dev>
-In-Reply-To: <159582@nixpkgs.nixlore.dev>
-References: <159582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new-session-manager: 1.5.1 -> 1.5.3
+Date: Wed, 23 Feb 2022 18:16:58 +0000
+Message-ID: <159586.r891495291@nixpkgs.nixlore.dev>
+In-Reply-To: <159586@nixpkgs.nixlore.dev>
+References: <159586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159586#pullrequestreview-891495291
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ec456172f9b2c33ec0e4334b944a0858840a55a.
+Approved.
+
+Result of `nixpkgs-review pr 159586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- new-session-manager
+
+Binaries working
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
