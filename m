@@ -1,21 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wg-netmanager: 0.5.0 -> 0.5.1
-Date: Wed, 23 Feb 2022 07:44:21 +0000
-Message-ID: <159961.r890705272@nixpkgs.nixlore.dev>
-In-Reply-To: <159961@nixpkgs.nixlore.dev>
-References: <159961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/nginx-modsecurity: init
+Date: Wed, 23 Feb 2022 07:56:31 +0000
+Message-ID: <160042.rc812630824@nixpkgs.nixlore.dev>
+In-Reply-To: <160042.rc812362574@nixpkgs.nixlore.dev>
+References: <160042@nixpkgs.nixlore.dev> <160042.rc812362574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159961#pullrequestreview-890705272
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160042#discussion_r812630824
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 159961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/nginx-modsecurity.nix b/nixos/tests/nginx-modsecurity.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +        '';
+> +      };
+> +    };
+> +  };
+> +  testScript = ''
+> +    machine.wait_for_unit("nginx")
+> +
+> +    response = machine.succeed("curl -fvvv -s http://127.0.0.1/")
 
-  1 package built:
-
-- wg-netmanager
-
-Builds and runs
+Fixed, thx for pointing that out
