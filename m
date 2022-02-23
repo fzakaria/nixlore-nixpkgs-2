@@ -1,15 +1,27 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/misc/wordlist: init
-Date: Wed, 23 Feb 2022 11:43:27 +0000
-Message-ID: <158034.merged.1645616607@nixpkgs.nixlore.dev>
-In-Reply-To: <158034@nixpkgs.nixlore.dev>
-References: <158034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31: 3.1.4 -> 3.1.5
+Date: Wed, 23 Feb 2022 15:49:34 +0000
+Message-ID: <157848.rc813038304@nixpkgs.nixlore.dev>
+In-Reply-To: <157848.patch.4bcf0dcf8d5d@nixpkgs.nixlore.dev>
+References: <157848@nixpkgs.nixlore.dev> <157848.patch.4bcf0dcf8d5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158034
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157848#discussion_r813038304
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8de36a1d03ec1c1da7993edb2c18b35bb588b08.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20544,34 +20544,17 @@ with pkgs;
+> [...]
+> -    withGtk2 = false;
+> -    inherit (darwin.stubs) setfile;
+> -    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
+> -  };
+> -
+> -  wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix { };
+> +  wxGTK31-gtk2 = wxGTK30.override { withGtk2 = true; };
+> +  wxGTK31-gtk3 = wxGTK30.override { withGtk2 = false; };
+
+Is this a typo that's meant to be `wxGTK31.override`? (I can open a separate MR, just trying to get kicad working)
