@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.drumstick: 2.4.1 -> 2.5.1
-Date: Wed, 23 Feb 2022 20:11:37 +0000
-Message-ID: <152911.merged.1645647097@nixpkgs.nixlore.dev>
-In-Reply-To: <152911@nixpkgs.nixlore.dev>
-References: <152911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
+Date: Wed, 23 Feb 2022 21:52:31 +0000
+Message-ID: <152957.c1049249911@nixpkgs.nixlore.dev>
+In-Reply-To: <152957@nixpkgs.nixlore.dev>
+References: <152957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152911
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#issuecomment-1049249911
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89049ef441f705c75c6483a8ac1d66ac68c49bc6.
+- [x] darwin runtime errors were caused by having two builds of opencv in the closure - fixed
+- [x] some tests had to be disabled for darwin until https://github.com/mapillary/OpenSfM/issues/874 has been fixed
