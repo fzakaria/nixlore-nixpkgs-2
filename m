@@ -1,61 +1,40 @@
-From: "cryo28" <cryo28@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireguard module fails to initialize on kernel 5.16.10 with "libchacha20poly1305: Unknown symbol" messages
-Date: Wed, 23 Feb 2022 04:13:09 +0000
-Message-ID: <161457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyamg: fix build
+Date: Wed, 23 Feb 2022 04:14:17 +0000
+Message-ID: <161458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161457
-X-GitHub-Login: cryo28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161458
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+Closes #161442
 
-I ran `nix-channel --update` and `nixos-rebuild switch` and rebooted. This set of commands brought up an updated linux kernel version (5.16.8 -> 5.16.10). After reboot all wireguard services no longer start with `modprobe: ERROR: could not insert 'wireguard': Unknown symbol in module, or unknown parameter (see dmesg)` in journalctl.
+###### Things done
 
-dmesg has the following relevant messages:
-
-```
-[ 4513.315022] libchacha20poly1305: Unknown symbol chacha_crypt_arch (err -2)
-[ 4513.315118] libchacha20poly1305: Unknown symbol hchacha_block_arch (err -2)
-[ 4513.315145] libchacha20poly1305: Unknown symbol chacha_init_arch (err -2)
-[ 4513.366373] libchacha20poly1305: Unknown symbol chacha_crypt_arch (err -2)
-[ 4513.366485] libchacha20poly1305: Unknown symbol hchacha_block_arch (err -2)
-[ 4513.366584] libchacha20poly1305: Unknown symbol chacha_init_arch (err -2)
-```
-
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have any wireguard interface (via systemd service) configured
-2. Run `nix-channel --update` and `nixos-rebuild switch` to bring new kernel 5.16.10
-3. Reboot and see journalctl/dmesg for wireguard services
-
-### Expected behavior
-wireguard module can be loaded correctly by modprobe. wireguard interfaces work as they were prior on version 5.16.8
-
-### Additional context
-Not sure if this is a nixos packing or module build issues. I wonder if other folks using wireguard have faced it. 
-
-
-### Notify maintainers
-
-@nh2 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-root@matchbox ~# nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 5.16.10, NixOS, 21.11 (Porcupine)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.336103.40ef692a55b"`
- - channels(aignatyev): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161457
+GitHub: https://github.com/NixOS/nixpkgs/pull/161458
+base-commit: 68473a393f88908d58385218bbbc8f2908cdee33
