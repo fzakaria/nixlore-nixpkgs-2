@@ -1,40 +1,47 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: 21.3.4 -> 21.3.5
-Date: Wed, 23 Feb 2022 08:16:40 +0000
-Message-ID: <161476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: 21.3.4 -> 21.3.5
+Date: Wed, 23 Feb 2022 08:16:41 +0000
+Message-ID: <161476.patch.0459cdeaed59@nixpkgs.nixlore.dev>
+In-Reply-To: <161476@nixpkgs.nixlore.dev>
+References: <161476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161476/commits/0459cdeaed59a69d78308cd2ed0327d3b4ce13c6
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/dbeaver/dbeaver/releases/tag/21.3.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161476
-base-commit: 30e4fe39ccd8cbfa622ba6947dd9f0b23ca085e0
+ pkgs/applications/misc/dbeaver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 43bcef4c8df6..e87e9ba4092b 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbeaver";
+-  version = "21.3.4"; # When updating also update fetchedMavenDeps.sha256
++  version = "21.3.5"; # When updating also update fetchedMavenDeps.sha256
+ 
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "sha256-n8QaOYFLQYxJcq/+7bBIKuYtqeIJIwa8b1pniH+FMXk=";
++    sha256 = "sha256-xJYC+p8HeY4XOzArZMKRvOafW82npMMfwlqlxsH6Ycg=";
+   };
+ 
+   fetchedMavenDeps = stdenv.mkDerivation {
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     dontFixup = true;
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "sha256-fJs/XM8PZqm/CrhShtcy4R/4s8dCc1WdXIvYSCYZ4dw=";
++    outputHash = "sha256-WAB15d4UvUOkBXT7K/hvAZWOE3V1Lpl/tr+AFNBM4FI=";
+   };
+ 
+   nativeBuildInputs = [
