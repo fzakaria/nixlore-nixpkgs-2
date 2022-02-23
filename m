@@ -1,112 +1,142 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cassandra: Add updateScript
-Date: Wed, 23 Feb 2022 14:32:54 +0000
-Message-ID: <161528.patch.ab5549925346@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cassandra: Make updateScript update individual version
+Date: Wed, 23 Feb 2022 14:32:55 +0000
+Message-ID: <161528.patch.0038244d60e1@nixpkgs.nixlore.dev>
 In-Reply-To: <161528@nixpkgs.nixlore.dev>
 References: <161528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161528/commits/ab55499253468ea2be69d3760077073c17da9103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161528/commits/0038244d60e1fa1da679f6b9e1046fde4325b49c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/cassandra/3.0.nix     |  1 -
- pkgs/servers/nosql/cassandra/3.11.nix    |  1 -
- pkgs/servers/nosql/cassandra/generic.nix |  4 ++-
- pkgs/servers/nosql/cassandra/update.sh   | 42 ++++++++++++++++++++++++
- 4 files changed, 45 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/servers/nosql/cassandra/update.sh
+ pkgs/servers/nosql/cassandra/generic.nix      |  3 +-
+ .../servers/nosql/cassandra/update-script.nix | 45 +++++++++++++++++++
+ pkgs/servers/nosql/cassandra/update.sh        | 42 -----------------
+ 3 files changed, 47 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/servers/nosql/cassandra/update-script.nix
+ delete mode 100755 pkgs/servers/nosql/cassandra/update.sh
 
-diff --git a/pkgs/servers/nosql/cassandra/3.0.nix b/pkgs/servers/nosql/cassandra/3.0.nix
-index d9f5978f2649..df484778740d 100644
---- a/pkgs/servers/nosql/cassandra/3.0.nix
-+++ b/pkgs/servers/nosql/cassandra/3.0.nix
-@@ -1,5 +1,4 @@
- { callPackage, ... } @ args:
--
- callPackage ./generic.nix (args // {
-   version = "3.0.26";
-   sha256 = "09wim1w2yizcqpja62jk64fhaw3jgnrgrjlrm4kgmcc3g3bsmw6i";
-diff --git a/pkgs/servers/nosql/cassandra/3.11.nix b/pkgs/servers/nosql/cassandra/3.11.nix
-index fc839fa8c356..838ece0e8a6c 100644
---- a/pkgs/servers/nosql/cassandra/3.11.nix
-+++ b/pkgs/servers/nosql/cassandra/3.11.nix
-@@ -1,5 +1,4 @@
- { callPackage, ... } @ args:
--
- callPackage ./generic.nix (args // {
-   version = "3.11.12";
-   sha256 = "16j58l7r47qrfh8q7fm92y935ykgvnbj3qn984c42qda15x92hkw";
 diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index ca11b838e325..41d33a497bef 100644
+index 41d33a497bef..9d62279e74e4 100644
 --- a/pkgs/servers/nosql/cassandra/generic.nix
 +++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+@@ -16,6 +16,7 @@
+ , version
+ , sha256
+ , extraMeta ? { }
++, callPackage
+ , ...
+ }:
  
-   src = fetchurl {
-     inherit sha256;
--    url = "mirror://apache/cassandra/${version}/apache-${pname}-${version}-bin.tar.gz";
-+    url = "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz";
-   };
- 
-   nativeBuildInputs = [ makeWrapper coreutils ];
-@@ -113,6 +113,8 @@ stdenv.mkDerivation rec {
-           assert test.testPackage.version == version;
+@@ -114,7 +115,7 @@ stdenv.mkDerivation rec {
            test;
        };
-+
-+    updateScript = ./update.sh;
+ 
+-    updateScript = ./update.sh;
++    updateScript = callPackage ./update-script.nix { inherit generation; };
    };
  
    meta = with lib; {
-diff --git a/pkgs/servers/nosql/cassandra/update.sh b/pkgs/servers/nosql/cassandra/update.sh
-new file mode 100755
-index 000000000000..e49536051174
+diff --git a/pkgs/servers/nosql/cassandra/update-script.nix b/pkgs/servers/nosql/cassandra/update-script.nix
+new file mode 100644
+index 000000000000..fd79d1fb43b8
 --- /dev/null
-+++ b/pkgs/servers/nosql/cassandra/update.sh
-@@ -0,0 +1,42 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash
-+#!nix-shell -p git
++++ b/pkgs/servers/nosql/cassandra/update-script.nix
+@@ -0,0 +1,45 @@
++{ git
++, lib
++, runtimeShell
++, writeScript
++, generation
++}:
++let
++  inherit (lib) makeBinPath;
++  filename = lib.strings.replaceStrings [ "_" ] [ "." ] generation + ".nix";
++  regex = lib.strings.replaceStrings [ "_" ] [ "[.]" ] generation;
++in
++writeScript "update-cassandra_${generation}" ''
++  #!${runtimeShell}
++  set -eux -o pipefail
++  test -d pkgs -a -d nixos -a -d lib || {
++    echo >&2 "$0 expects to be run in a nixpkgs checkout"
++    exit 1
++  }
++  cd pkgs/servers/nosql/cassandra
++  PATH="${makeBinPath [git]}:$PATH"
 +
-+cd "$(dirname "$0")"
-+set -eux -o pipefail
++  tmp="$(mktemp -d)"
++  cleanup() {
++    rm -rf "$tmp"
++  }
++  trap cleanup EXIT
 +
-+tmp="$(mktemp -d)"
-+cleanup() {
-+  rm -rf "$tmp"
-+}
-+trap cleanup EXIT
++  # get numeric-only versions, sort them latest first
++  git ls-remote --tags https://github.com/apache/cassandra \
++    | awk '{ if (match($0, /refs.tags.cassandra-([0-9.]*)$/, m)) print m[1] }' \
++    | sort -V \
++    | tac >$tmp/versions
 +
-+# get numeric-only versions, sort them latest first
-+git ls-remote --tags https://github.com/apache/cassandra \
-+  | awk '{ if (match($0, /refs.tags.cassandra-([0-9.]*)$/, m)) print m[1] }' \
-+  | sort -V \
-+  | tac >$tmp/versions
-+
-+version="$(grep -E '3[.]11[.]' <$tmp/versions | head -n 1)"
-+hash="$(nix-prefetch-url "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz")"
-+cat >3.11.nix <<EOF
-+# GENERATED BY update.sh
-+{ callPackage, ... } @ args:
-+callPackage ./generic.nix (args // {
-+  version = "$version";
-+  sha256 = "$hash";
-+  generation = "3_11";
-+})
-+EOF
-+
-+version="$(grep -E '3[.]0[.]' <$tmp/versions | head -n 1)"
-+hash="$(nix-prefetch-url "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz")"
-+cat >3.0.nix <<EOF
-+# GENERATED BY update.sh
-+{ callPackage, ... } @ args:
-+callPackage ./generic.nix (args // {
-+  version = "$version";
-+  sha256 = "$hash";
-+  generation = "3_0";
-+})
-+EOF
++  version="$(grep -E '^${regex}' <$tmp/versions | head -n 1)"
++  hash="$(nix-prefetch-url "mirror://apache/cassandra/$version/apache-cassandra-$version-bin.tar.gz")"
++  cat >${filename} <<EOF
++  # GENERATED BY update.sh
++  { callPackage, ... } @ args:
++  callPackage ./generic.nix (args // {
++    version = "$version";
++    sha256 = "$hash";
++    generation = "${generation}";
++  })
++  EOF
++''
+diff --git a/pkgs/servers/nosql/cassandra/update.sh b/pkgs/servers/nosql/cassandra/update.sh
+deleted file mode 100755
+index e49536051174..000000000000
+--- a/pkgs/servers/nosql/cassandra/update.sh
++++ /dev/null
+@@ -1,42 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash
+-#!nix-shell -p git
+-
+-cd "$(dirname "$0")"
+-set -eux -o pipefail
+-
+-tmp="$(mktemp -d)"
+-cleanup() {
+-  rm -rf "$tmp"
+-}
+-trap cleanup EXIT
+-
+-# get numeric-only versions, sort them latest first
+-git ls-remote --tags https://github.com/apache/cassandra \
+-  | awk '{ if (match($0, /refs.tags.cassandra-([0-9.]*)$/, m)) print m[1] }' \
+-  | sort -V \
+-  | tac >$tmp/versions
+-
+-version="$(grep -E '3[.]11[.]' <$tmp/versions | head -n 1)"
+-hash="$(nix-prefetch-url "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz")"
+-cat >3.11.nix <<EOF
+-# GENERATED BY update.sh
+-{ callPackage, ... } @ args:
+-callPackage ./generic.nix (args // {
+-  version = "$version";
+-  sha256 = "$hash";
+-  generation = "3_11";
+-})
+-EOF
+-
+-version="$(grep -E '3[.]0[.]' <$tmp/versions | head -n 1)"
+-hash="$(nix-prefetch-url "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz")"
+-cat >3.0.nix <<EOF
+-# GENERATED BY update.sh
+-{ callPackage, ... } @ args:
+-callPackage ./generic.nix (args // {
+-  version = "$version";
+-  sha256 = "$hash";
+-  generation = "3_0";
+-})
+-EOF
