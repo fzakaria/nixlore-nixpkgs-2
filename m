@@ -1,15 +1,21 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parastoo-fonts: 1.0.0-alpha5 -> 2.0.1
-Date: Wed, 23 Feb 2022 07:39:54 +0000
-Message-ID: <160016.merged.1645601994@nixpkgs.nixlore.dev>
-In-Reply-To: <160016@nixpkgs.nixlore.dev>
-References: <160016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wg-netmanager: 0.5.0 -> 0.5.1
+Date: Wed, 23 Feb 2022 07:44:21 +0000
+Message-ID: <159961.r890705272@nixpkgs.nixlore.dev>
+In-Reply-To: <159961@nixpkgs.nixlore.dev>
+References: <159961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159961#pullrequestreview-890705272
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38a40df64e4b331159f504db113099b781b47c45.
+Result of `nixpkgs-review pr 159961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wg-netmanager
+
+Builds and runs
