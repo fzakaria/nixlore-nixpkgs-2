@@ -1,41 +1,111 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.lambda-term:_3.1.0_=E2=86=92_3.2.0?=
-Date: Wed, 23 Feb 2022 20:17:04 +0000
-Message-ID: <161571@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lambda-term:_3.1.0_=E2=86=92_3.2.0?=
+Date: Wed, 23 Feb 2022 20:17:05 +0000
+Message-ID: <161571.patch.ecdc89912215@nixpkgs.nixlore.dev>
+In-Reply-To: <161571@nixpkgs.nixlore.dev>
+References: <161571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161571/commits/ecdc89912215065ea0a97d87d3fc5baa6b2d4be3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with future OCaml: https://github.com/ocaml-community/lambda-term/blob/3.2.0/CHANGES.md#320-2022-02-21
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And fix the attribute name that used to be “lambdaTerm”
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161571
-base-commit: 81ad5154a2da010d26e13e7eb2755a16ae1a353c
+ .../ocaml-modules/lambda-term/default.nix        | 16 +++++++++++++---
+ .../ocaml-modules/prof_spacetime/default.nix     |  4 ++--
+ pkgs/development/tools/ocaml/utop/default.nix    |  4 ++--
+ pkgs/top-level/ocaml-packages.nix                |  2 +-
+ 4 files changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+index 0d5babad0428..b7ed4f24b1d9 100644
+--- a/pkgs/development/ocaml-modules/lambda-term/default.nix
++++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
+@@ -1,8 +1,18 @@
+-{ lib, fetchFromGitHub, buildDunePackage, zed, lwt_log, lwt_react, mew_vi }:
++{ lib, fetchFromGitHub, buildDunePackage, ocaml, zed, lwt_log, lwt_react, mew_vi }:
++
++let params =
++  if lib.versionAtLeast ocaml.version "4.08" then {
++    version = "3.2.0";
++    sha256 = "sha256:048k26644wq5wlwk0j179dxrxyz9nxqqq4vvhyh6pqpgxdajd44i";
++  } else {
++    version = "3.1.0";
++    sha256 = "1k0ykiz0vhpyyj9fkss29ajas4fh1xh449j702xkvayqipzj1mkg";
++  }
++; in
+ 
+ buildDunePackage rec {
+   pname = "lambda-term";
+-  version = "3.1.0";
++  inherit (params) version;
+ 
+   useDune2 = true;
+ 
+@@ -10,7 +20,7 @@ buildDunePackage rec {
+     owner = "ocaml-community";
+     repo = pname;
+     rev = version;
+-    sha256 = "1k0ykiz0vhpyyj9fkss29ajas4fh1xh449j702xkvayqipzj1mkg";
++    inherit (params) sha256;
+   };
+ 
+   propagatedBuildInputs = [ zed lwt_log lwt_react mew_vi ];
+diff --git a/pkgs/development/ocaml-modules/prof_spacetime/default.nix b/pkgs/development/ocaml-modules/prof_spacetime/default.nix
+index 91e30e155db4..bfbd466bad67 100644
+--- a/pkgs/development/ocaml-modules/prof_spacetime/default.nix
++++ b/pkgs/development/ocaml-modules/prof_spacetime/default.nix
+@@ -7,7 +7,7 @@
+ , cohttp
+ , ocaml_lwt
+ , cohttp-lwt-unix
+-, lambdaTerm
++, lambda-term
+ , stdlib-shims
+ }:
+ 
+@@ -30,7 +30,7 @@ buildDunePackage rec {
+     cohttp
+     ocaml_lwt
+     cohttp-lwt-unix
+-    lambdaTerm
++    lambda-term
+     stdlib-shims
+   ];
+ 
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index 913871314cfe..79397018be78 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, ocaml, findlib
+-, lambdaTerm, cppo, makeWrapper, buildDunePackage
++, lambda-term, cppo, makeWrapper, buildDunePackage
+ }:
+ 
+ if !lib.versionAtLeast ocaml.version "4.03"
+@@ -20,7 +20,7 @@ buildDunePackage rec {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ cppo ];
+ 
+-  propagatedBuildInputs = [ lambdaTerm ];
++  propagatedBuildInputs = [ lambda-term ];
+ 
+   postFixup =
+    let
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index fe7fd7d856ae..6ee14245e406 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -620,7 +620,7 @@ let
+ 
+     lambdasoup = callPackage ../development/ocaml-modules/lambdasoup { };
+ 
+-    lambdaTerm = callPackage ../development/ocaml-modules/lambda-term { };
++    lambda-term = callPackage ../development/ocaml-modules/lambda-term { };
+ 
+     lens = callPackage ../development/ocaml-modules/lens { };
+ 
