@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.nvim-lightline-lsp: init at 2022-01-06
-Date: Wed, 23 Feb 2022 18:13:11 +0000
-Message-ID: <161562.patch.4dd229ff0ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.lightline-lsp: init at 2022-01-09
+Date: Wed, 23 Feb 2022 18:13:12 +0000
+Message-ID: <161562.patch.3917530ac3c9@nixpkgs.nixlore.dev>
 In-Reply-To: <161562@nixpkgs.nixlore.dev>
 References: <161562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161562/commits/4dd229ff0ad53046400cb4e792ca41cf0009392d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161562/commits/3917530ac3c9c23be36f63198d380f7b624390bf
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index aa0dc36983c0..c76975614620 100644
+index c76975614620..71bbf865f15e 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4713,6 +4713,18 @@ final: prev:
-     meta.homepage = "https://github.com/kosayoda/nvim-lightbulb/";
+@@ -3214,6 +3214,18 @@ final: prev:
+     meta.homepage = "https://github.com/shinchu/lightline-gruvbox.vim/";
    };
  
-+  nvim-lightline-lsp = buildVimPluginFrom2Nix {
-+    pname = "nvim-lightline-lsp";
-+    version = "2022-01-06";
++  lightline-lsp = buildVimPluginFrom2Nix {
++    pname = "lightline-lsp";
++    version = "2022-01-09";
 +    src = fetchFromGitHub {
-+      owner = "josa42";
-+      repo = "nvim-lightline-lsp";
-+      rev = "d9e61801f54c8824b59e93068865e3bc4f1ca0b8";
-+      sha256 = "0sd38c4cp7i6prgr86b5nq9fhpi2h1yrn3ggs3d7my65ayz759m6";
++      owner = "spywhere";
++      repo = "lightline-lsp";
++      rev = "78a8f6880c1d979b7c682e1b37299d970506f480";
++      sha256 = "00zkpri1pi6r0m0v91361zixqsfrf05hyml61k4s0i3yabfv84w8";
 +    };
-+    meta.homepage = "https://github.com/josa42/nvim-lightline-lsp/";
++    meta.homepage = "https://github.com/spywhere/lightline-lsp/";
 +  };
 +
-   nvim-lint = buildVimPluginFrom2Nix {
-     pname = "nvim-lint";
-     version = "2022-02-23";
+   lightline-vim = buildVimPluginFrom2Nix {
+     pname = "lightline.vim";
+     version = "2021-11-21";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 8687e27fb97c..134ea5bc6865 100644
+index 134ea5bc6865..969bb19682c4 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -314,6 +314,7 @@ joonty/vim-xdebug
- joosepalviste/nvim-ts-context-commentstring
- jordwalke/vim-reasonml
- josa42/coc-lua
-+josa42/nvim-lightline-lsp
- josa42/vim-lightline-coc
- jose-elias-alvarez/minsnip.nvim
- jose-elias-alvarez/null-ls.nvim
+@@ -775,6 +775,7 @@ solarnz/arcanist.vim
+ sonph/onehalf
+ sotte/presenting.vim
+ SpaceVim/SpaceVim
++spywhere/lightline-lsp
+ srcery-colors/srcery-vim
+ steelsojka/completion-buffers
+ steelsojka/pears.nvim
