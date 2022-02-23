@@ -1,23 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "kkharji" <kkharji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Wed, 23 Feb 2022 21:39:01 +0000
-Message-ID: <160733.rc813341575@nixpkgs.nixlore.dev>
-In-Reply-To: <160733.patch.376a511e0997@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev> <160733.patch.376a511e0997@nixpkgs.nixlore.dev>
+Subject: Re: Starship prompt failing to build on MacOs
+Date: Wed, 23 Feb 2022 21:44:18 +0000
+Message-ID: <160876.c1049243762@nixpkgs.nixlore.dev>
+In-Reply-To: <160876@nixpkgs.nixlore.dev>
+References: <160876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#discussion_r813341575
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1049243762
+X-GitHub-Login: kkharji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -77,6 +77,9 @@ let
->      in elmPkgs // {
->        inherit elmPkgs;
-> 
-> +      # We need attoparsec < 0.14 to build elm for now
-> +      attoparsec = self.attoparsec_0_13_2_5;
+> Maybe you can send me your work? I think I'm still at 13 errors. 
 
-looks good! thanks
+really 🙄, I'm back at 15 don't know what I added that raised those extra errors but I will work more it tom and share my findings. I build okay with cargo  if I can point nix to my local environment 🤔 . 
+
+bte package master repo has same errors not sure of the number of errors but I'll check further tom
