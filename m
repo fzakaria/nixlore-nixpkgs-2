@@ -1,27 +1,27 @@
 From: "steinybot" <steinybot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase-gui: add Apple Intel support
-Date: Wed, 23 Feb 2022 09:40:36 +0000
-Message-ID: <160531.rc812709243@nixpkgs.nixlore.dev>
-In-Reply-To: <160531.patch.643e98fad43a@nixpkgs.nixlore.dev>
-References: <160531@nixpkgs.nixlore.dev> <160531.patch.643e98fad43a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iterm2: fix build
+Date: Wed, 23 Feb 2022 09:48:54 +0000
+Message-ID: <160417.rc812716223@nixpkgs.nixlore.dev>
+In-Reply-To: <160417.rc810171078@nixpkgs.nixlore.dev>
+References: <160417@nixpkgs.nixlore.dev> <160417.rc810171078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160531#discussion_r812709243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160417#discussion_r812716223
 X-GitHub-Login: steinybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/keybase/darwin.nix b/pkgs/tools/security/keybase/darwin.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
+> @@ -1,48 +1,35 @@
 > [...]
-> +  version = "5.9.2";
-> +  versionSuffix = "20220131223535%2Ba25f15e42b";
-> +  fileName = "Keybase-${version}-${versionSuffix}.dmg";
-> +in
-> +  stdenv.mkDerivation {
-> +    inherit pname version;
-> +
-> +    src = builtins.fetchurl {
+> - option set to `relaxed` or `false`.
+> + This cannot be built from source as it requires entitlements and
+> + for that it needs to be code signed. Automatic updates will have
+> + to be disabled via preferences instead of at build time.
+>   */
+>  
+> -stdenvNoCC.mkDerivation rec {
+> +stdenv.mkDerivation rec {
 
-Replace this with `fetchurl`. See https://github.com/NixOS/nixpkgs/pull/160417#discussion_r810170110
+Ah rookie error. I didn't know what that did.
