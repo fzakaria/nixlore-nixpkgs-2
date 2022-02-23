@@ -1,26 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aspell: Build with ncurses
-Date: Wed, 23 Feb 2022 17:58:30 +0000
-Message-ID: <161212.c1049055874@nixpkgs.nixlore.dev>
-In-Reply-To: <161212@nixpkgs.nixlore.dev>
-References: <161212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 2.8.1 -> 2.9.0
+Date: Wed, 23 Feb 2022 18:21:56 +0000
+Message-ID: <161551.r891503551@nixpkgs.nixlore.dev>
+In-Reply-To: <161551@nixpkgs.nixlore.dev>
+References: <161551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212#issuecomment-1049055874
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161551#pullrequestreview-891503551
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-> Maybe a simple
-> 
-> ```
-> ldd ${aspell}/bin/aspell|grep -q curses 
-> ```
-> 
-> would be enough?
+LGTM!
 
-Yeah, at least that covers the mostly likely way it could break.
-
-I didn't expect that this would be hard, but turns out it is.
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
