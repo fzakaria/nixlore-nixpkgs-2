@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 0.1.0 -> 0.1.1
-Date: Wed, 23 Feb 2022 17:39:01 +0000
-Message-ID: <160401.c1049038424@nixpkgs.nixlore.dev>
-In-Reply-To: <160401@nixpkgs.nixlore.dev>
-References: <160401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.7.2 -> 14.7.3
+Date: Wed, 23 Feb 2022 18:14:34 +0000
+Message-ID: <160463.c1049070846@nixpkgs.nixlore.dev>
+In-Reply-To: <160463@nixpkgs.nixlore.dev>
+References: <160463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160401#issuecomment-1049038424
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160463#issuecomment-1049070846
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nah, I don't care about 21.11 _that_ much :)
+The tests pass and it works in manual testing. Thanks!
