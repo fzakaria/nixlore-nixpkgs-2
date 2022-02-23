@@ -1,39 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.shodan: 1.26.1 -> 1.27.0
-Date: Wed, 23 Feb 2022 13:04:05 +0000
-Message-ID: <161516.patch.eda4fe9d3b51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.slowapi: relax dependency constraints
+Date: Wed, 23 Feb 2022 13:04:06 +0000
+Message-ID: <161516.patch.5bea6d32303e@nixpkgs.nixlore.dev>
 In-Reply-To: <161516@nixpkgs.nixlore.dev>
 References: <161516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161516/commits/eda4fe9d3b51c35d1f29ac2f217cb52728b67090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161516/commits/5bea6d32303e3f72f1a90e0ee9c1ceb72c5dd344
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shodan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/slowapi/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/shodan/default.nix b/pkgs/development/python-modules/shodan/default.nix
-index 772b38be30f2..800bb0f2f4cf 100644
---- a/pkgs/development/python-modules/shodan/default.nix
-+++ b/pkgs/development/python-modules/shodan/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/slowapi/default.nix b/pkgs/development/python-modules/slowapi/default.nix
+index 9ae293e455c7..f3777f52eecb 100644
+--- a/pkgs/development/python-modules/slowapi/default.nix
++++ b/pkgs/development/python-modules/slowapi/default.nix
+@@ -16,6 +16,7 @@ buildPythonPackage rec {
+   pname = "slowapi";
+   version = "0.1.5";
+   format = "pyproject";
++
+   disabled = pythonOlder "3.6";
  
- buildPythonPackage rec {
-   pname = "shodan";
--  version = "1.26.1";
-+  version = "1.27.0";
-   format = "setuptools";
+   src = fetchFromGitHub {
+@@ -42,13 +43,21 @@ buildPythonPackage rec {
+     starlette
+   ];
  
-   disabled = pythonOlder "3.7";
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'limits = "^1.5"' 'limits = "*"' \
++      --replace 'redis = "^3.4.1"' 'redis = "*"'
++  '';
++
+   disabledTests = [
+     # E       AssertionError: Regex pattern 'parameter `request` must be an instance of starlette.requests.Request' does not match 'This portal is not running'.
+     "test_endpoint_request_param_invalid"
+     "test_endpoint_response_param_invalid"
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8oJ7QNaRiYjvn18W3LihM4OqrhooRYmPcBLqyJBru4c=";
-+    sha256 = "sha256-XkrnBuALYxZ6n/f34PM0QvxqxvC08mKci9Mswwf41VA=";
-   };
+-  pythonImportsCheck = [ "slowapi" ];
++  pythonImportsCheck = [
++    "slowapi"
++  ];
  
-   propagatedBuildInputs = [
+   meta = with lib; {
+     description = "Python library for API rate limiting";
