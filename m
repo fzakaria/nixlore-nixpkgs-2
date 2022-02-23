@@ -1,32 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ipvych" <ipvych@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/installer: add kexec-boot
-Date: Wed, 23 Feb 2022 14:49:44 +0000
-Message-ID: <161253.rc812972177@nixpkgs.nixlore.dev>
-In-Reply-To: <161253.rc811306610@nixpkgs.nixlore.dev>
-References: <161253@nixpkgs.nixlore.dev> <161253.rc811306610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmk-udev-rules: 0.13.23 -> 0.15.25
+Date: Wed, 23 Feb 2022 14:52:36 +0000
+Message-ID: <161532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161253#discussion_r812972177
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161532
+X-GitHub-Login: ipvych
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/kexec/kexec-boot.nix b/nixos/modules/installer/kexec/kexec-boot.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +{ pkgs
-> +, modulesPath
-> +, config
-> +, ...
-> +}:
-> +{
-> +  imports = [
-> +    (modulesPath + "/installer/netboot/netboot-minimal.nix")
+###### Motivation for this change
+New version includes additional udev rules not present in current one
 
-`extendModules` creates a clone of the current configuration, similar to `specialisations` with `inheritParentConfig = true`, except the clone isn't automatically wired into anything; it's just a value.
+###### Things done
 
-`nixos-rebuild build-vm` needs this because you're not booting your regular config, but rather an adaptation of it.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In the case of `kexecBoot`, this looks like a way of booting what you intend to be the regular config.
-I don't see what would be the benefit of cloning the entire config and what changes you would make to it. It does have a performance cost, evaluating all modules twice.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161532
+base-commit: 61e9e64d7dbd5f1d2307c1d148fb8bb50302e63b
