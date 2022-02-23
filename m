@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxwidgets: remove unused asserts, remove darwin from inputs
-Date: Wed, 23 Feb 2022 19:23:12 +0000
-Message-ID: <161284.c1049131405@nixpkgs.nixlore.dev>
-In-Reply-To: <161284@nixpkgs.nixlore.dev>
-References: <161284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.shodan: 1.26.1 -> 1.27.0
+Date: Wed, 23 Feb 2022 19:25:06 +0000
+Message-ID: <161516.merged.1645644306@nixpkgs.nixlore.dev>
+In-Reply-To: <161516@nixpkgs.nixlore.dev>
+References: <161516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161284#issuecomment-1049131405
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 1bba084a3dc9ccd4dd77ad82454ad314d575b8b7.
