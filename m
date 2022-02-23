@@ -1,80 +1,42 @@
-From: "Lara" <lara@uwu.is>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 14.7.2 -> 14.7.3
-Date: Wed, 23 Feb 2022 18:18:53 +0000
-Message-ID: <161563.patch.07e86325b1b9@nixpkgs.nixlore.dev>
-In-Reply-To: <161563@nixpkgs.nixlore.dev>
-References: <161563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appflowy: fix error xdg-user-dir not found
+Date: Wed, 23 Feb 2022 18:26:16 +0000
+Message-ID: <161564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161563/commits/07e86325b1b936df81e5c3d59b0bafa49fd63b55
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161564
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb84f592c6503ea094ea77ffed86ced85891b971)
----
- pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
- .../version-management/gitlab/gitaly/default.nix       |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix                |  2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 5b8bd65a5111..bba8192f4c2a 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "14.7.2",
--  "repo_hash": "1jnwbcsswvy6jjrc2jclrxyyxi54caf8w51sgyiqaik5s3p4wgnx",
-+  "version": "14.7.3",
-+  "repo_hash": "1by4r7an5s5n9jka77mvp9ysc9c5kyvld9fvwr0r5qw2h39akl9g",
-   "yarn_hash": "12k2r1y7kw95kfsmy0s8rbsf0vldr8c2liah0rkc7pihr19gq3w7",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v14.7.2-ee",
-+  "rev": "v14.7.3-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "14.7.2",
-+    "GITALY_SERVER_VERSION": "14.7.3",
-     "GITLAB_PAGES_VERSION": "1.51.0",
-     "GITLAB_SHELL_VERSION": "13.22.2",
--    "GITLAB_WORKHORSE_VERSION": "14.7.2"
-+    "GITLAB_WORKHORSE_VERSION": "14.7.3"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index dfa6d71b142a..7fde3ca5dc5e 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -23,7 +23,7 @@ let
-     gemdir = ./.;
-   };
- 
--  version = "14.7.2";
-+  version = "14.7.3";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/v${lib.versions.major version}";
- in
- 
-@@ -35,7 +35,7 @@ buildGoModule {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "sha256-gtQmRryTYwT2e4lamWYJ7Ri7dEGI7vg/Ir1gnuGmHQg=";
-+    sha256 = "sha256-5m+bhHtI1VZr8Di3LNG0Z7yk8oVTv6re7rckFDjaVvk=";
-   };
- 
-   vendorSha256 = "sha256-eapqtSstc7d3R7A/5krKV0uVr9GhGkHHMrmsBOpWAbo=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index a8e1b11d7ebc..5310f1cca7a6 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "14.7.2";
-+  version = "14.7.3";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+Fix error `xdg-user-dir not found` when running the app by adding it the to wrapper path
+![image](https://user-images.githubusercontent.com/68606322/155382761-e0f62b81-3241-4c12-aca5-7243e396b72d.png)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161564
+base-commit: 856fbb7e322fd9c7e951d42a792957b84f0b0bb6
