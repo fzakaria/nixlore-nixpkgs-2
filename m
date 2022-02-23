@@ -1,19 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discord: fix updater script
-Date: Fri, 18 Feb 2022 21:24:28 +0000
-Message-ID: <128633.c1045206582@nixpkgs.nixlore.dev>
-In-Reply-To: <128633@nixpkgs.nixlore.dev>
-References: <128633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.0
+Date: Wed, 23 Feb 2022 00:21:13 +0000
+Message-ID: <128939.c1048336516@nixpkgs.nixlore.dev>
+In-Reply-To: <128939@nixpkgs.nixlore.dev>
+References: <128939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128633#issuecomment-1045206582
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128939#issuecomment-1048336516
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Worked perfectly :+1: 
-
-I learned about how to use this general purpose feature of NixOS in the process.
-
-[NixOS docs on this topic](https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript)
+Superseded by #161115
