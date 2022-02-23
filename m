@@ -1,15 +1,27 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 1.32.1 -> 1.33.1 + protobuf support
-Date: Wed, 23 Feb 2022 16:50:47 +0000
-Message-ID: <161357.merged.1645635047@nixpkgs.nixlore.dev>
-In-Reply-To: <161357@nixpkgs.nixlore.dev>
-References: <161357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
+Date: Wed, 23 Feb 2022 16:51:14 +0000
+Message-ID: <161521.rc813102855@nixpkgs.nixlore.dev>
+In-Reply-To: <161521.rc813031281@nixpkgs.nixlore.dev>
+References: <161521@nixpkgs.nixlore.dev> <161521.rc813031281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161357
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#discussion_r813102855
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 759e24c7d9169ec798107246b5117a997f27e5dc.
+> diff --git a/nixos/modules/services/admin/pgadmin4.nix b/nixos/modules/services/admin/pgadmin4.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +        ) | ${pkg}/bin/pgadmin4-setup
+> +      '';
+> +
+> +      serviceConfig = {
+> +        User = "pgadmin4";
+> +        DynamicUser = true;
+> +        LogsDirectory = "pgadmin";
+> +        StateDirectory = "pgadmin";
+
+By systemd pre-startup. It creates "/var/lib/" + statedirectory and "/var/log/" + logsdirectory.
