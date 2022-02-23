@@ -1,72 +1,44 @@
 From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pwgen-secure fails to find its word list
-Date: Wed, 23 Feb 2022 17:25:24 +0000
-Message-ID: <161552@nixpkgs.nixlore.dev>
+Subject: Re: pwgen-secure fails to find its word list
+Date: Wed, 23 Feb 2022 17:27:00 +0000
+Message-ID: <161552.c1049027090@nixpkgs.nixlore.dev>
+In-Reply-To: <161552@nixpkgs.nixlore.dev>
+References: <161552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161552#issuecomment-1049027090
 X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```bash
-$ spwgen -d w
-Debug mode enabled. Verbosity = 11
-Arguments:
-{'-a': False,
- '-d': True,
- '-n': None,
- '-t': False,
- '-v': 0,
- '<class-option>': None,
- '<class>': 'w'}
-Password count: 1
-Generating passphrase
-Traceback (most recent call last):
-  File "/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/bin/.spwgen-wrapped", line 123, in <module>
-    r.render_password()
-  File "/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/lib/python3.9/site-packages/pwgen_secure/rpg.py", line 361, in render_password
-    passwords.append(self.generate_password())
-  File "/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/lib/python3.9/site-packages/pwgen_secure/rpg.py", line 352, in generate_password
-    return self.generate_pass_phrase()
-  File "/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/lib/python3.9/site-packages/pwgen_secure/rpg.py", line 323, in generate_pass_phrase
-    with open(word_list_path) as infile:
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/lib/python3.9/site-packages/pwgen_secure/words.txt'
+NB: There are some new commits we could pull in as well. I'd happily come with a PR myself, but need to learn how to fix this bug first.
 ```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `pwgen-secure` nixpkgs pkg from nixpkgs rev `74b10859829153d5c5d50f7c77b86763759e8654` or later.
-2. Invoke `pwgen-secure w` in terminal.
+[2022-02-23 18:25:36] 0 x10an14@home-desktop:~/github/pwgen_secure
+-> $ git rev-parse HEAD
+e3626cc4e9300f123b2ce8842c0e561a37254569
+[2022-02-23 18:26:00] 0 x10an14@home-desktop:~/github/pwgen_secure
+-> $ git log --stat v0.9.1..HEAD
+commit e3626cc4e9300f123b2ce8842c0e561a37254569 (HEAD -> master, origin/master, origin/HEAD)
+Author: Michael Munger <michael@highpoweredhelp.com>
+Date:   Thu Jan 27 03:33:38 2022 -0500
 
-### Expected behavior
-For the tool to output a password (read: passphrase) of words.
+    Added output as a single column
 
-### Additional context
-```bash
-$ tree -I *.pyc /nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/lib/python3.9/site-packages/pwgen_secure
-/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/lib/python3.9/site-packages/pwgen_secure
-├── fileRandomizer.py
-├── __init__.py
-├── __pycache__
-├── rpg.py
-└── search_space_calculator.py
+ pwgen_secure/rpg.py | 17 ++++++++++++-----
+ spwgen.py           |  1 +
+ 2 files changed, 13 insertions(+), 5 deletions(-)
+
+commit 0bbaa659172c436dd239e81d6de653b4d1499c6d
+Author: Michael Munger <michael@highpoweredhelp.com>
+Date:   Thu Jan 27 03:24:41 2022 -0500
+
+    Fixed a bug for defining user patterns
+
+ pwgen_secure/rpg.py | 2 ++
+ requirements.txt    | 1 +
+ spwgen.py           | 8 ++++----
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+[2022-02-23 18:26:10] 0 x10an14@home-desktop:~/github/pwgen_secure
+-> $
 ```
-### Notify maintainers
-@peterhoeg
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.8, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/161552
