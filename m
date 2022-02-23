@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiolyric: 1.0.8 -> 1.0.9
-Date: Wed, 23 Feb 2022 04:35:31 +0000
-Message-ID: <161454.r890612800@nixpkgs.nixlore.dev>
-In-Reply-To: <161454@nixpkgs.nixlore.dev>
-References: <161454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.localimport: 1.7.3 -> 1.7.6
+Date: Wed, 23 Feb 2022 04:39:36 +0000
+Message-ID: <161453.r890614267@nixpkgs.nixlore.dev>
+In-Reply-To: <161453@nixpkgs.nixlore.dev>
+References: <161453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161454#pullrequestreview-890612800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161453#pullrequestreview-890614267
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 161454 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 161453 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- home-assistant-component-tests.lyric
-- python310Packages.aiolyric
-- python39Packages.aiolyric
+- nodepy-runtime (python39Packages.nodepy-runtime)
+- python310Packages.localimport
+- python310Packages.nodepy-runtime
+- python39Packages.localimport
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
