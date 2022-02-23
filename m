@@ -1,15 +1,21 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] unigine-heaven: init at 4.0
-Date: Wed, 23 Feb 2022 00:27:45 +0000
-Message-ID: <161221.c1048340203@nixpkgs.nixlore.dev>
-In-Reply-To: <161221@nixpkgs.nixlore.dev>
-References: <161221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
+Date: Wed, 23 Feb 2022 00:29:21 +0000
+Message-ID: <161298.c1048341092@nixpkgs.nixlore.dev>
+In-Reply-To: <161298@nixpkgs.nixlore.dev>
+References: <161298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161221#issuecomment-1048340203
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#issuecomment-1048341092
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you can, please squash your commits into a single commit. Even better if you can move the change to the maintainers file into a separate commit. If you don't know how, it's a good idea to learn how to use `git rebase -i`. After rebasing you can use `git push --force-with-lease` to overwrite the commits you have pushed previously.
+Result of `nixpkgs-review pr 161298` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- cewl
+- mikutter
+- mpdcron
