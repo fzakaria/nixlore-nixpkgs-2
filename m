@@ -1,22 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: codelldb inside of vscode-lldb extension doesn't work
-Date: Wed, 23 Feb 2022 00:48:19 +0000
-Message-ID: <160874.c1048351779@nixpkgs.nixlore.dev>
-In-Reply-To: <160874@nixpkgs.nixlore.dev>
-References: <160874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
+Date: Wed, 23 Feb 2022 06:36:36 +0000
+Message-ID: <161003.c1048486121@nixpkgs.nixlore.dev>
+In-Reply-To: <161003@nixpkgs.nixlore.dev>
+References: <161003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160874#issuecomment-1048351779
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1048486121
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have some work that fixes this:
+Latest push implements turning freedesktop.org icons into an `.icns` file.  The way it works is the hook will check for icons in the expected sizes for a macOS icon (16x16, 32x32, 128x128, 256x256, and 512x512 for scales of 1x and 2x). If it doesn’t find an icon, it will attempt to render it from an SVG file if present or scale another icon if that icon is within the threshold (currently hardcoded to 2 per the default for the spec). If you need a squircle icon, you can get that by setting X-macOS-Squircle to true in the desktop item configuration.
 
-1. `codelldb` just uses regular lldb now, we can drop the "fork" with the "rust-enabled" check
-2. `codelldb` tries to exec-itself in certain scenarios and must be patched so that it properly calls its wrapped version
-
-But most of all, it seems like `lldb-vscode` is ... just built as part of `lldb` already. I'm not even sure if there's a huge point in bothering with `codelldb` and `vscode-lldb` in general.
-
-I really wish this were less messy. `codelldb` was a hassle to figure out, `lldb-vscode` has a bad name, the repo that you find online is old and says darwin-only. yeesh.
+I also had to add `icnsutil` to get support for retina icons. It can also create ARGB, RGB, and icon masks if it turns out we need to do workarounds for versions of macOS that don’t like PNG icon files. Currently, it just defaults to using PNG for everything. Hopefully, Apple eventually patched those rendering bugs (though my experience with filing feedback tells me that might be wishful thinking).
