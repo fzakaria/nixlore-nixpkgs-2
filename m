@@ -1,41 +1,112 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cassandra: Add updateScript
-Date: Wed, 23 Feb 2022 14:32:53 +0000
-Message-ID: <161528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cassandra: Add updateScript
+Date: Wed, 23 Feb 2022 14:32:54 +0000
+Message-ID: <161528.patch.ab5549925346@nixpkgs.nixlore.dev>
+In-Reply-To: <161528@nixpkgs.nixlore.dev>
+References: <161528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161528/commits/ab55499253468ea2be69d3760077073c17da9103
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Security, time.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161528
-base-commit: bc50e0ec126ef55b96d3d75b4ddd62c8492c2568
+ pkgs/servers/nosql/cassandra/3.0.nix     |  1 -
+ pkgs/servers/nosql/cassandra/3.11.nix    |  1 -
+ pkgs/servers/nosql/cassandra/generic.nix |  4 ++-
+ pkgs/servers/nosql/cassandra/update.sh   | 42 ++++++++++++++++++++++++
+ 4 files changed, 45 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/servers/nosql/cassandra/update.sh
+
+diff --git a/pkgs/servers/nosql/cassandra/3.0.nix b/pkgs/servers/nosql/cassandra/3.0.nix
+index d9f5978f2649..df484778740d 100644
+--- a/pkgs/servers/nosql/cassandra/3.0.nix
++++ b/pkgs/servers/nosql/cassandra/3.0.nix
+@@ -1,5 +1,4 @@
+ { callPackage, ... } @ args:
+-
+ callPackage ./generic.nix (args // {
+   version = "3.0.26";
+   sha256 = "09wim1w2yizcqpja62jk64fhaw3jgnrgrjlrm4kgmcc3g3bsmw6i";
+diff --git a/pkgs/servers/nosql/cassandra/3.11.nix b/pkgs/servers/nosql/cassandra/3.11.nix
+index fc839fa8c356..838ece0e8a6c 100644
+--- a/pkgs/servers/nosql/cassandra/3.11.nix
++++ b/pkgs/servers/nosql/cassandra/3.11.nix
+@@ -1,5 +1,4 @@
+ { callPackage, ... } @ args:
+-
+ callPackage ./generic.nix (args // {
+   version = "3.11.12";
+   sha256 = "16j58l7r47qrfh8q7fm92y935ykgvnbj3qn984c42qda15x92hkw";
+diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
+index ca11b838e325..41d33a497bef 100644
+--- a/pkgs/servers/nosql/cassandra/generic.nix
++++ b/pkgs/servers/nosql/cassandra/generic.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     inherit sha256;
+-    url = "mirror://apache/cassandra/${version}/apache-${pname}-${version}-bin.tar.gz";
++    url = "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper coreutils ];
+@@ -113,6 +113,8 @@ stdenv.mkDerivation rec {
+           assert test.testPackage.version == version;
+           test;
+       };
++
++    updateScript = ./update.sh;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/servers/nosql/cassandra/update.sh b/pkgs/servers/nosql/cassandra/update.sh
+new file mode 100755
+index 000000000000..e49536051174
+--- /dev/null
++++ b/pkgs/servers/nosql/cassandra/update.sh
+@@ -0,0 +1,42 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash
++#!nix-shell -p git
++
++cd "$(dirname "$0")"
++set -eux -o pipefail
++
++tmp="$(mktemp -d)"
++cleanup() {
++  rm -rf "$tmp"
++}
++trap cleanup EXIT
++
++# get numeric-only versions, sort them latest first
++git ls-remote --tags https://github.com/apache/cassandra \
++  | awk '{ if (match($0, /refs.tags.cassandra-([0-9.]*)$/, m)) print m[1] }' \
++  | sort -V \
++  | tac >$tmp/versions
++
++version="$(grep -E '3[.]11[.]' <$tmp/versions | head -n 1)"
++hash="$(nix-prefetch-url "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz")"
++cat >3.11.nix <<EOF
++# GENERATED BY update.sh
++{ callPackage, ... } @ args:
++callPackage ./generic.nix (args // {
++  version = "$version";
++  sha256 = "$hash";
++  generation = "3_11";
++})
++EOF
++
++version="$(grep -E '3[.]0[.]' <$tmp/versions | head -n 1)"
++hash="$(nix-prefetch-url "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz")"
++cat >3.0.nix <<EOF
++# GENERATED BY update.sh
++{ callPackage, ... } @ args:
++callPackage ./generic.nix (args // {
++  version = "$version";
++  sha256 = "$hash";
++  generation = "3_0";
++})
++EOF
