@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.dask: 2022.01.0 -> 2022.02.0, python3Packages.distributed: 2021.12.0 -> 2022.2.0
-Date: Wed, 23 Feb 2022 09:16:30 +0000
-Message-ID: <160019.merged.1645607790@nixpkgs.nixlore.dev>
-In-Reply-To: <160019@nixpkgs.nixlore.dev>
-References: <160019@nixpkgs.nixlore.dev>
+Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
+Date: Wed, 23 Feb 2022 09:23:52 +0000
+Message-ID: <159612.c1048586269@nixpkgs.nixlore.dev>
+In-Reply-To: <159612@nixpkgs.nixlore.dev>
+References: <159612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160019
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1048586269
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29ea452faac561f0f6d484571451702bfd8fd050.
+Ah, I was referring to separating the generation of the ISO like discussed here https://github.com/NixOS/nixpkgs/pull/161070 or suggested [here](https://github.com/NixOS/nixpkgs/pull/66640#issuecomment-522131320).
