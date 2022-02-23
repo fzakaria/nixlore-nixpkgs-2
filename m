@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeep: 0.7.0 -> 0.9.0
-Date: Wed, 23 Feb 2022 06:57:54 +0000
-Message-ID: <161438.merged.1645599474@nixpkgs.nixlore.dev>
-In-Reply-To: <161438@nixpkgs.nixlore.dev>
-References: <161438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 3.0.6 -> 3.0.7
+Date: Wed, 23 Feb 2022 07:01:40 +0000
+Message-ID: <161459.merged.1645599700@nixpkgs.nixlore.dev>
+In-Reply-To: <161459@nixpkgs.nixlore.dev>
+References: <161459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161438
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161459
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2b5a4d5da7c9eda35012b02876b2980e855fb02.
+Merged into master as 9ad7b9910eb50c5efededfd8d216ac7c0093e728.
