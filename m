@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam/fhsenv: re-order VK_ICD files
-Date: Mon, 21 Feb 2022 22:39:07 +0000
-Message-ID: <130984.c1047274790@nixpkgs.nixlore.dev>
-In-Reply-To: <130984@nixpkgs.nixlore.dev>
-References: <130984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added krunner-symbols
+Date: Wed, 23 Feb 2022 02:02:29 +0000
+Message-ID: <130588.c1048386118@nixpkgs.nixlore.dev>
+In-Reply-To: <130588@nixpkgs.nixlore.dev>
+References: <130588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130984#issuecomment-1047274790
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130588#issuecomment-1048386118
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a bug fan of his, going to go with https://github.com/NixOS/nixpkgs/pull/135024 approach
+Something must have been funky with my desktop... it only worked after logging out and then logging back in. Thanks!
