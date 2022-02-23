@@ -1,57 +1,40 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] steam: use XDG_DATA_DIRS to specify vulkan icd paths
-Date: Wed, 23 Feb 2022 21:12:21 +0000
-Message-ID: <161576.patch.9bcade518ae0@nixpkgs.nixlore.dev>
-In-Reply-To: <161576@nixpkgs.nixlore.dev>
-References: <161576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ijs: rename name to pname&version
+Date: Wed, 23 Feb 2022 21:17:35 +0000
+Message-ID: <161577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161576/commits/9bcade518ae0a0c5b49272b4062d71d9d2fe21cc
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161577
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/fhsenv.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+###### Motivation for this change
+#103997
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 35e8b9838f5a..eb90c6dd24da 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -243,14 +243,7 @@ in buildFHSUserEnv rec {
-     libvdpau
-   ] ++ steamPackages.steam-runtime-wrapped.overridePkgs) ++ extraLibraries pkgs;
- 
--  extraBuildCommands = ''
--    if [ -f $out/usr/share/vulkan/icd.d/nvidia_icd.json ]; then
--      cp $out/usr/share/vulkan/icd.d/nvidia_icd{,32}.json
--      nvidia32Lib=$(realpath $out/lib32/libGLX_nvidia.so.0 | cut -d'/' -f-4)
--      escapedNvidia32Lib="''${nvidia32Lib//\//\\\/}"
--      sed -i "s/\/nix\/store\/.*\/lib\/libGLX_nvidia\.so\.0/$escapedNvidia32Lib\/lib\/libGLX_nvidia\.so\.0/g" $out/usr/share/vulkan/icd.d/nvidia_icd32.json
--    fi
--  '' + (if (!nativeOnly) then ''
-+  extraBuildCommands = if (!nativeOnly) then ''
-     mkdir -p steamrt
-     ln -s ../lib/steam-runtime steamrt/${steam-runtime-wrapped.arch}
-     ${lib.optionalString (steam-runtime-wrapped-i686 != null) ''
-@@ -263,7 +256,7 @@ in buildFHSUserEnv rec {
-     ${lib.optionalString (steam-runtime-wrapped-i686 != null) ''
-       ln -s /usr/lib32/libbz2.so usr/lib32/libbz2.so.1.0
-     ''}
--  '');
-+  '';
- 
-   extraInstallCommands = ''
-     mkdir -p $out/share/applications
-@@ -284,7 +277,8 @@ in buildFHSUserEnv rec {
- 
-     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
- 
--    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/share/vulkan/icd.d/intel_icd.i686.json:/usr/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/share/vulkan/icd.d/lvp_icd.i686.json:/usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd32.json:/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
-+    # XDG_DATA_DIRS is used by pressure-vessel and vulkan loaders to find the corresponding icd
-+    export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
-   '' + extraProfile;
- 
-   runScript = writeScript "steam-wrapper.sh" ''
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161577
+base-commit: 92074a45f308a1c42de2c57233471bfd7cc6189c
