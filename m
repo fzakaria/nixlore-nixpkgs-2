@@ -1,19 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDotnetModule: use setup hooks
-Date: Sun, 20 Feb 2022 18:59:40 +0000
-Message-ID: <155257.r888073643@nixpkgs.nixlore.dev>
-In-Reply-To: <155257@nixpkgs.nixlore.dev>
-References: <155257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
+Date: Wed, 23 Feb 2022 13:59:15 +0000
+Message-ID: <155426.c1048809531@nixpkgs.nixlore.dev>
+In-Reply-To: <155426@nixpkgs.nixlore.dev>
+References: <155426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155257#pullrequestreview-888073643
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426#issuecomment-1048809531
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Diff LGTM.
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/741
