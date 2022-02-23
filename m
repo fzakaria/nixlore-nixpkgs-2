@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libv4l: 1.20.0 -> 1.22.1
-Date: Mon, 21 Feb 2022 11:23:37 +0000
-Message-ID: <143322.merged.1645442617@nixpkgs.nixlore.dev>
-In-Reply-To: <143322@nixpkgs.nixlore.dev>
-References: <143322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
+Date: Wed, 23 Feb 2022 11:34:58 +0000
+Message-ID: <143134.c1048691386@nixpkgs.nixlore.dev>
+In-Reply-To: <143134@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143322
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134#issuecomment-1048691386
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dfab9e35c612076d411728df24b67f852faa8024.
+The upstream did a refactor of the domain name change handling. Can we upgrade to an unstable version and update our prestart script as needed? It should hopefully get become simpler.
+
+https://github.com/kanidm/kanidm/pull/639
