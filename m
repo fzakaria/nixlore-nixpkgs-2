@@ -1,16 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] logrotate service enhancements
-Date: Wed, 23 Feb 2022 05:28:43 +0000
-Message-ID: <159187.c1048460804@nixpkgs.nixlore.dev>
-In-Reply-To: <159187@nixpkgs.nixlore.dev>
-References: <159187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodulemd: 2.13.0 -> 2.14.0
+Date: Wed, 23 Feb 2022 09:26:02 +0000
+Message-ID: <159508.merged.1645608362@nixpkgs.nixlore.dev>
+In-Reply-To: <159508@nixpkgs.nixlore.dev>
+References: <159508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187#issuecomment-1048460804
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159508
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been 10 days so I guess we've given it enough time, @aanderse would you like to merge this?
-Thanks!
+Merged into master as 55f16afb6f684baa83733641ad014428eee75c2c.
