@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_flatpak:_1.12.4_=E2=86=92_1.12.6?=
-Date: Wed, 23 Feb 2022 12:06:59 +0000
-Message-ID: <160866.merged.1645618019@nixpkgs.nixlore.dev>
-In-Reply-To: <160866@nixpkgs.nixlore.dev>
-References: <160866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
+Date: Wed, 23 Feb 2022 13:02:47 +0000
+Message-ID: <160733.c1048759385@nixpkgs.nixlore.dev>
+In-Reply-To: <160733@nixpkgs.nixlore.dev>
+References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160866
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1048759385
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5dae735aa64beb96de87c90db0a9691dd272c53.
+I got `stack` working in 05f768bc9e6, but I ended up having to pull it from the ghc8107 package set.
+
+There are currently a few issues on the stack issue tracker about supporting GHC-9: https://github.com/commercialhaskell/stack/issues/5670.
