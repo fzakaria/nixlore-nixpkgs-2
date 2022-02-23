@@ -1,15 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "shanoaice" <shanoaice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ng: disable broken "slow_write_pdf" tests
-Date: Wed, 23 Feb 2022 14:36:12 +0000
-Message-ID: <158118.c1048846346@nixpkgs.nixlore.dev>
-In-Reply-To: <158118@nixpkgs.nixlore.dev>
-References: <158118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] v2raya: init at unstable-2022-02-06
+Date: Wed, 23 Feb 2022 14:52:14 +0000
+Message-ID: <158554.c1048865291@nixpkgs.nixlore.dev>
+In-Reply-To: <158554@nixpkgs.nixlore.dev>
+References: <158554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158118#issuecomment-1048846346
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#issuecomment-1048865291
+X-GitHub-Login: shanoaice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt, great, thanks! I've applied your changes in [this  fixup](https://github.com/erikarvstedt/nixpkgs/commits/paperless-ng-disable-broken-tests-ea-4), resolving the merge conflict and the minor whitespace issue (`"src "`).
+@zowoq Would you like to take a look at this pull request please? Thanks a lot!
