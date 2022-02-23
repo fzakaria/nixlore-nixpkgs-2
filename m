@@ -1,54 +1,37 @@
-From: "presto8" <presto8@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xmobar causes segmentation fault on startup
-Date: Wed, 23 Feb 2022 17:40:21 +0000
-Message-ID: <161556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 204 -> 205
+Date: Wed, 23 Feb 2022 17:44:06 +0000
+Message-ID: <161557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161556
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161557
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When launching xmobar in normal use, it immediately exits with a segmentation fault.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a valid xmobarrc
-2. Run "xmobar xmobarrc"
-3. zsh: segmentation fault (core dumped)  xmobar xmobarrc
-
-### Expected behavior
-xmobar should start and run without a segmentation fault.
-
-### Screenshots
-n/a
-
-### Additional context
-xmobar --version does run and reports "0.41"
-
-xmobar is installed with home-manager
-
-Tried both 21.11 and unstable channels, both have the same issue:
-* home-manager https://github.com/nix-community/home-manager/archive/release-21.11.tar.gz
-* nixos-unstable https://nixos.org/channels/nixos-unstable
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[:~] >130< % nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.74, NixOS, 21.05.3896.b0274abf850 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-22.05pre352042.60c52a73f1d"`
- - channels(phunt): `"home-manager-21.11, nixos-unstable-22.05pre356435.7f9b6e2babf"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161556
+GitHub: https://github.com/NixOS/nixpkgs/pull/161557
+base-commit: 329898d26069a631492efc4cf1aeb94d764b0d66
