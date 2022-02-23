@@ -1,15 +1,26 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.27.0 -> 0.27.2
-Date: Wed, 23 Feb 2022 17:52:59 +0000
-Message-ID: <161549.merged.1645638779@nixpkgs.nixlore.dev>
-In-Reply-To: <161549@nixpkgs.nixlore.dev>
-References: <161549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspell: Build with ncurses
+Date: Wed, 23 Feb 2022 17:58:30 +0000
+Message-ID: <161212.c1049055874@nixpkgs.nixlore.dev>
+In-Reply-To: <161212@nixpkgs.nixlore.dev>
+References: <161212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161549
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212#issuecomment-1049055874
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 756ebcd757127144a23a71823ea341f019c423fc.
+
+> Maybe a simple
+> 
+> ```
+> ldd ${aspell}/bin/aspell|grep -q curses 
+> ```
+> 
+> would be enough?
+
+Yeah, at least that covers the mostly likely way it could break.
+
+I didn't expect that this would be hard, but turns out it is.
