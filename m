@@ -1,58 +1,73 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins: update, add nvim-lightline-lsp and lightline-lsp
-Date: Wed, 23 Feb 2022 18:13:08 +0000
-Message-ID: <161562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vim/update.py: make '--add' option work
+Date: Wed, 23 Feb 2022 18:13:09 +0000
+Message-ID: <161562.patch.75e1bb15fa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <161562@nixpkgs.nixlore.dev>
+References: <161562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161562/commits/75e1bb15fa4d877c7b22e1e629a5d6f5df24a54a
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~https://github.com/blackcauldron7/surround.nvim has been deleted, however a fork seems to have taken its place: https://github.com/ur4ltz/surround.nvim.~~
-
-I hit a few issues with the `update.py` script, I hacked around on my local branch to resolve them, I can remove them or fix my hack-ish changes if wanted.
-
-###### Motivation for this change
-
-I wanted to try both plugins.
-
-Traceback from the `./update.py --add <repo> call`:
-```
-Traceback (most recent call last):
-  File "/home/ambroisie/git/other-projects/nixpkgs/pkgs/misc/vim-plugins/./update.py", line 93, in <module>
-    main()
-  File "/home/ambroisie/git/other-projects/nixpkgs/pkgs/misc/vim-plugins/./update.py", line 89, in main
-    pluginupdate.update_plugins(editor, args)
-  File "/home/ambroisie/git/other-projects/nixpkgs/maintainers/scripts/pluginupdate.py", line 664, in update_plugins
-    plugin = fetch_plugin_from_pluginline(plugin_line)
-  File "/home/ambroisie/git/other-projects/nixpkgs/maintainers/scripts/pluginupdate.py", line 458, in fetch_plugin_from_pluginline
-    plugin, _ = prefetch_plugin(parse_plugin_line(plugin_line))
-TypeError: parse_plugin_line() missing 1 required positional argument: 'line'
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161562
-base-commit: 63f86edf84ca3154c0e8d31da447d5debe3de5f4
+ maintainers/scripts/pluginupdate.py | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
+index 877e66440320..017e3ac758ac 100644
+--- a/maintainers/scripts/pluginupdate.py
++++ b/maintainers/scripts/pluginupdate.py
+@@ -454,8 +454,8 @@ def prefetch_plugin(
+     )
+ 
+ 
+-def fetch_plugin_from_pluginline(plugin_line: str) -> Plugin:
+-    plugin, _ = prefetch_plugin(parse_plugin_line(plugin_line))
++def fetch_plugin_from_pluginline(config: FetchConfig, plugin_line: str) -> Plugin:
++    plugin, _ = prefetch_plugin(parse_plugin_line(config, plugin_line))
+     return plugin
+ 
+ 
+@@ -586,6 +586,7 @@ def prefetch(
+ 
+ 
+ def rewrite_input(
++    config: FetchConfig,
+     input_file: Path,
+     deprecated: Path,
+     redirects: Dict[str, str] = None,
+@@ -603,8 +604,8 @@ def rewrite_input(
+         with open(deprecated, "r") as f:
+             deprecations = json.load(f)
+         for old, new in redirects.items():
+-            old_plugin = fetch_plugin_from_pluginline(old)
+-            new_plugin = fetch_plugin_from_pluginline(new)
++            old_plugin = fetch_plugin_from_pluginline(config, old)
++            new_plugin = fetch_plugin_from_pluginline(config, new)
+             if old_plugin.normalized_name != new_plugin.normalized_name:
+                 deprecations[old_plugin.normalized_name] = {
+                     "new": new_plugin.normalized_name,
+@@ -640,7 +641,7 @@ def update_plugins(editor: Editor, args):
+     update = editor.get_update(args.input_file, args.outfile, fetch_config)
+ 
+     redirects = update()
+-    editor.rewrite_input(args.input_file, editor.deprecated, redirects)
++    editor.rewrite_input(fetch_config, args.input_file, editor.deprecated, redirects)
+ 
+     autocommit = not args.no_commit
+ 
+@@ -659,9 +660,9 @@ def update_plugins(editor: Editor, args):
+             )
+ 
+     for plugin_line in args.add_plugins:
+-        editor.rewrite_input(args.input_file, editor.deprecated, append=(plugin_line + "\n",))
++        editor.rewrite_input(fetch_config, args.input_file, editor.deprecated, append=(plugin_line + "\n",))
+         update()
+-        plugin = fetch_plugin_from_pluginline(plugin_line)
++        plugin = fetch_plugin_from_pluginline(fetch_config, plugin_line)
+         if autocommit:
+             commit(
+                 nixpkgs_repo,
