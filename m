@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wg-netmanager: 0.5.0 -> 0.5.1
-Date: Wed, 23 Feb 2022 08:08:59 +0000
-Message-ID: <159961.merged.1645603739@nixpkgs.nixlore.dev>
-In-Reply-To: <159961@nixpkgs.nixlore.dev>
-References: <159961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.dask: 2022.01.0 -> 2022.02.0, python3Packages.distributed: 2021.12.0 -> 2022.2.0
+Date: Wed, 23 Feb 2022 09:16:30 +0000
+Message-ID: <160019.merged.1645607790@nixpkgs.nixlore.dev>
+In-Reply-To: <160019@nixpkgs.nixlore.dev>
+References: <160019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159961
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160019
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 220b8b81c7c57ae136be7d50f8d265146a863d4b.
+Merged into master as 29ea452faac561f0f6d484571451702bfd8fd050.
