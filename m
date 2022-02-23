@@ -1,27 +1,27 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK31: 3.1.4 -> 3.1.5
-Date: Wed, 23 Feb 2022 15:49:34 +0000
-Message-ID: <157848.rc813038304@nixpkgs.nixlore.dev>
-In-Reply-To: <157848.patch.4bcf0dcf8d5d@nixpkgs.nixlore.dev>
-References: <157848@nixpkgs.nixlore.dev> <157848.patch.4bcf0dcf8d5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Zammad
+Date: Wed, 23 Feb 2022 16:59:23 +0000
+Message-ID: <157693.rc813111594@nixpkgs.nixlore.dev>
+In-Reply-To: <157693.patch.13e35662ccfc@nixpkgs.nixlore.dev>
+References: <157693@nixpkgs.nixlore.dev> <157693.patch.13e35662ccfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157848#discussion_r813038304
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157693#discussion_r813111594
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20544,34 +20544,17 @@ with pkgs;
+> diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+> @@ -0,0 +1,317 @@
 > [...]
-> -    withGtk2 = false;
-> -    inherit (darwin.stubs) setfile;
-> -    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
-> -  };
-> -
-> -  wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix { };
-> +  wxGTK31-gtk2 = wxGTK30.override { withGtk2 = true; };
-> +  wxGTK31-gtk3 = wxGTK30.override { withGtk2 = false; };
+> +        };
+> +
+> +        host = mkOption {
+> +          type = types.nullOr types.str;
+> +          default = {
+> +            PostgreSQL = "/run/postgresql";
+> +            MySQL = "localhost";
+> +          }.${cfg.database.type};
 
-Is this a typo that's meant to be `wxGTK31.override`? (I can open a separate MR, just trying to get kicad working)
+this needs a defaultText or the manual won't build
