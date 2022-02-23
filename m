@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scmrepo: 0.0.7 -> 0.0.8
-Date: Wed, 23 Feb 2022 09:33:12 +0000
-Message-ID: <161192.merged.1645608792@nixpkgs.nixlore.dev>
-In-Reply-To: <161192@nixpkgs.nixlore.dev>
-References: <161192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable stackprotector on aarch64-darwin for PETSc
+Date: Wed, 23 Feb 2022 09:38:01 +0000
+Message-ID: <161451.merged.1645609081@nixpkgs.nixlore.dev>
+In-Reply-To: <161451@nixpkgs.nixlore.dev>
+References: <161451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161192
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161451
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0eb590f12d30a34c06ef54ece426de36b7df5088.
+Merged into master as 14780ccf6a68cd4178c21e0a3dfed63ddd9b020a.
