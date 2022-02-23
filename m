@@ -1,15 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moltenvk: 1.1.7 -> 1.1.8
-Date: Wed, 23 Feb 2022 21:18:57 +0000
-Message-ID: <161546.c1049225540@nixpkgs.nixlore.dev>
-In-Reply-To: <161546@nixpkgs.nixlore.dev>
-References: <161546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.gtkme: init at version 1.5.1
+Date: Wed, 23 Feb 2022 21:29:21 +0000
+Message-ID: <161423.rc813334113@nixpkgs.nixlore.dev>
+In-Reply-To: <161423.patch.ff845153ac41@nixpkgs.nixlore.dev>
+References: <161423@nixpkgs.nixlore.dev> <161423.patch.ff845153ac41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161546#issuecomment-1049225540
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161423#discussion_r813334113
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161546` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python2-modules/gtkme/default.nix b/pkgs/development/python2-modules/gtkme/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-NIUgnbfcHjbPfsH3CF2Bywo8owrdsi1wqDoMxOa+2U4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config pkgs.gobject-introspection ];
+> +  buildInputs = [ pkgs.python27Packages.pygobject3 pkgs.gtk3 ];
+
+```suggestion
+  buildInputs = [ pygobject3 pkgs.gtk3 ];
+```
