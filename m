@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
-Date: Wed, 23 Feb 2022 21:51:13 +0000
-Message-ID: <160951.c1049248935@nixpkgs.nixlore.dev>
-In-Reply-To: <160951@nixpkgs.nixlore.dev>
-References: <160951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
+Date: Wed, 23 Feb 2022 22:03:05 +0000
+Message-ID: <161003.c1049257975@nixpkgs.nixlore.dev>
+In-Reply-To: <161003@nixpkgs.nixlore.dev>
+References: <161003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#issuecomment-1049248935
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1049257975
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a commit message; otherwise unchanged.
+Result of `nixpkgs-review pr 161003` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- desktopToDarwinBundle
+- element-desktop
+- element-desktop-wayland
+- python39Packages.icnsutil (python310Packages.icnsutil)
+- writeDarwinBundle
