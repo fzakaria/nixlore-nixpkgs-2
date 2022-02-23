@@ -1,31 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial.withExtensions: deprecate phases
-Date: Wed, 23 Feb 2022 15:49:14 +0000
-Message-ID: <161543.patch.8142ba3e889e@nixpkgs.nixlore.dev>
-In-Reply-To: <161543@nixpkgs.nixlore.dev>
-References: <161543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: 0.1.88 -> 0.1.90
+Date: Wed, 23 Feb 2022 15:50:33 +0000
+Message-ID: <161501.c1048926716@nixpkgs.nixlore.dev>
+In-Reply-To: <161501@nixpkgs.nixlore.dev>
+References: <161501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161543/commits/8142ba3e889e063726a0bd897cdecd40cb4a8b1e
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161501#issuecomment-1048926716
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/mercurial/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Looks like there is a Darwin regressions compared to the [previous update](https://github.com/NixOS/nixpkgs/pull/129063). Do not see anything suspicious in https://gitlab.gnome.org/GNOME/babl/-/compare/BABL_0_1_88...BABL_0_1_90
+> 
+> cc @NixOS/darwin-maintainers
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 80c2679d05cf..1d8998ab063f 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -180,7 +180,7 @@ in
-         buildInputs = self.buildInputs ++ self.propagatedBuildInputs;
-         nativeBuildInputs = self.nativeBuildInputs;
- 
--        phases = [ "installPhase" "installCheckPhase" ];
-+        dontUnpack = true;
- 
-         installPhase = ''
-           runHook preInstall
+Looks like it's [fixed upstream](https://gitlab.gnome.org/GNOME/babl/-/commit/33b18e74c9589fd4d5507ab88bd1fb19c15965dd).
