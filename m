@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 2.5.0 -> 2.6.0
-Date: Wed, 23 Feb 2022 19:00:43 +0000
-Message-ID: <161467.r891549365@nixpkgs.nixlore.dev>
-In-Reply-To: <161467@nixpkgs.nixlore.dev>
-References: <161467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] php updates
+Date: Wed, 23 Feb 2022 19:21:21 +0000
+Message-ID: <161252.merged.1645644081@nixpkgs.nixlore.dev>
+In-Reply-To: <161252@nixpkgs.nixlore.dev>
+References: <161252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161467#pullrequestreview-891549365
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161252
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look okay:
-
-- Removed x264 dependency, which we do not use.
-- ffmpeg 5 should now be supported, but we might not want to switch to it yet? (`ffmpeg` attribute currently defaults to 4).
-- Various fixes.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Merged into release-21.11 as 63599de578591cd42e39dd50ee6cbdb381020cde.
