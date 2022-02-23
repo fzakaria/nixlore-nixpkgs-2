@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.m17n: 1.4.6 -> 1.4.9
-Date: Wed, 23 Feb 2022 20:44:28 +0000
-Message-ID: <150086.merged.1645649068@nixpkgs.nixlore.dev>
-In-Reply-To: <150086@nixpkgs.nixlore.dev>
-References: <150086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.datadog: 0.42.0 -> 0.43.0
+Date: Wed, 23 Feb 2022 21:05:22 +0000
+Message-ID: <150084.c1049215242@nixpkgs.nixlore.dev>
+In-Reply-To: <150084@nixpkgs.nixlore.dev>
+References: <150084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150084#issuecomment-1049215242
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5db03a5186948f857caf48671fca5e7c7554d86d.
+Done in fb624bf1adc73d61afe0cdd461daa0b2c9711efe
