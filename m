@@ -1,15 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.163.1_=E2=86=92_0.164.1?=
-Date: Wed, 23 Feb 2022 21:30:38 +0000
-Message-ID: <161099.merged.1645651838@nixpkgs.nixlore.dev>
-In-Reply-To: <161099@nixpkgs.nixlore.dev>
-References: <161099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: use jre8_headless instead of jre8
+Date: Wed, 23 Feb 2022 21:42:54 +0000
+Message-ID: <161128.c1049242712@nixpkgs.nixlore.dev>
+In-Reply-To: <161128@nixpkgs.nixlore.dev>
+References: <161128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161099
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161128#issuecomment-1049242712
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a416f737b8103e6b9f0fe724c21154e33ed490.
+> Thanks, especially for the commit message :)
+
+Yeah sorry about submitting the other PRs without them; I had been carrying those as local patches for a long time.  I will go back through the rest of my pending submissions and make sure they all have useful commit messages.
