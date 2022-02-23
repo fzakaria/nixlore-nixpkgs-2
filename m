@@ -1,43 +1,107 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/pgadmin4: init
-Date: Wed, 23 Feb 2022 13:38:45 +0000
-Message-ID: <161521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pgadmin4: expose setup.py as pgadmin4-setup
+Date: Wed, 23 Feb 2022 13:38:46 +0000
+Message-ID: <161521.patch.3cbd5a6deb68@nixpkgs.nixlore.dev>
+In-Reply-To: <161521@nixpkgs.nixlore.dev>
+References: <161521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521/commits/3cbd5a6deb68511189d19bfbf51b925b34830035
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a module for pgadmin4
-
-NOTE: depends on #154764
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161521
-base-commit: 7b6d25b6dc503d2aad5afa2f57b4ecc0ca3d466c
+ pkgs/tools/admin/pgadmin/default.nix          |  5 ++
+ .../tools/admin/pgadmin/expose-setup.py.patch | 65 +++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/tools/admin/pgadmin/expose-setup.py.patch
+
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+index 994d0de6b263..3000a703b224 100644
+--- a/pkgs/tools/admin/pgadmin/default.nix
++++ b/pkgs/tools/admin/pgadmin/default.nix
+@@ -35,6 +35,11 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   format = "setuptools";
+ 
++  patches = [
++    # Expose setup.py for later use
++    ./expose-setup.py.patch
++  ];
++
+   postPatch = ''
+     # patching Makefile, so it doesn't try to build sphinx documentation here
+     # (will do so later)
+diff --git a/pkgs/tools/admin/pgadmin/expose-setup.py.patch b/pkgs/tools/admin/pgadmin/expose-setup.py.patch
+new file mode 100644
+index 000000000000..0b1cb8f95e9f
+--- /dev/null
++++ b/pkgs/tools/admin/pgadmin/expose-setup.py.patch
+@@ -0,0 +1,65 @@
++From 391433d020da52fba28ad08beb2cc85ffd852044 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Maciej=20Kr=C3=BCger?= <mkg20001@gmail.com>
++Date: Wed, 23 Feb 2022 14:40:11 +0100
++Subject: [PATCH] Expose setup.py as pgadmin4-setup
++
++---
++ pkg/pip/setup_pip.py |  5 ++++-
++ web/setup.py         | 14 ++++++++------
++ 2 files changed, 12 insertions(+), 7 deletions(-)
++
++diff --git a/pkg/pip/setup_pip.py b/pkg/pip/setup_pip.py
++index 5592d1b04..131eaa1ed 100644
++--- a/pkg/pip/setup_pip.py
+++++ b/pkg/pip/setup_pip.py
++@@ -95,7 +95,10 @@ setup(
++     },
++ 
++     entry_points={
++-        'console_scripts': ['pgadmin4=pgadmin4.pgAdmin4:main'],
+++        'console_scripts': [
+++            'pgadmin4=pgadmin4.pgAdmin4:main',
+++            'pgadmin4-setup=pgadmin4.setup:main'
+++        ],
++     },
++ 
++ )
++diff --git a/web/setup.py b/web/setup.py
++index 5f4257e86..df970f049 100644
++--- a/web/setup.py
+++++ b/web/setup.py
++@@ -32,6 +32,10 @@ from pgadmin import create_app
++ from pgadmin.utils import clear_database_servers, dump_database_servers,\
++     load_database_servers
++ 
+++# Configuration settings
+++import config
+++from pgadmin.model import SCHEMA_VERSION
+++from pgadmin.setup import db_upgrade, create_app_data_directory
++ 
++ def dump_servers(args):
++     """Dump the server groups and servers.
++@@ -139,12 +143,7 @@ def clear_servers():
++         clear_database_servers(load_user, True)
++ 
++ 
++-if __name__ == '__main__':
++-    # Configuration settings
++-    import config
++-    from pgadmin.model import SCHEMA_VERSION
++-    from pgadmin.setup import db_upgrade, create_app_data_directory
++-
+++def main():
++     parser = argparse.ArgumentParser(description='Setup the pgAdmin config DB')
++ 
++     exp_group = parser.add_argument_group('Dump server config')
++@@ -194,3 +193,6 @@ if __name__ == '__main__':
++             print(str(e))
++     else:
++         setup_db()
+++
+++if __name__ == '__main__':
+++    main()
++-- 
++2.35.1
++
