@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.qdarkstyle: 2.8.1 -> 3.0.3
-Date: Wed, 23 Feb 2022 22:25:50 +0000
-Message-ID: <149344.closed.1645655150@nixpkgs.nixlore.dev>
-In-Reply-To: <149344@nixpkgs.nixlore.dev>
-References: <149344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pynetbox: 6.2.0 -> 6.3.0
+Date: Wed, 23 Feb 2022 22:26:21 +0000
+Message-ID: <149324.c1049274591@nixpkgs.nixlore.dev>
+In-Reply-To: <149324@nixpkgs.nixlore.dev>
+References: <149324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149324#issuecomment-1049274591
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Obsolete
