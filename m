@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3status-rust: 0.21.5 -> 0.21.6
-Date: Tue, 22 Feb 2022 22:11:35 +0000
-Message-ID: <161061.merged.1645567895@nixpkgs.nixlore.dev>
-In-Reply-To: <161061@nixpkgs.nixlore.dev>
-References: <161061@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_libxml2:_2.9.12_=E2=86=92_2.9.13?=
+Date: Wed, 23 Feb 2022 00:33:23 +0000
+Message-ID: <161071.c1048343238@nixpkgs.nixlore.dev>
+In-Reply-To: <161071@nixpkgs.nixlore.dev>
+References: <161071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161061
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161071#issuecomment-1048343238
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0d35ba801380c9d3c98f046845ce51030a833f6.
+It does at least look like they're not trying to sneak features into the release - other changes do all look like small bugfixes, some regression fixes.
