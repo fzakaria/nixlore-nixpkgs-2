@@ -1,19 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stacki3: init at 1.0.0
-Date: Wed, 23 Feb 2022 13:48:46 +0000
-Message-ID: <161519.c1048800530@nixpkgs.nixlore.dev>
-In-Reply-To: <161519@nixpkgs.nixlore.dev>
-References: <161519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 21.3.4 -> 21.3.5
+Date: Wed, 23 Feb 2022 13:54:13 +0000
+Message-ID: <161476.merged.1645624453@nixpkgs.nixlore.dev>
+In-Reply-To: <161476@nixpkgs.nixlore.dev>
+References: <161476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161519#issuecomment-1048800530
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161476
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- stacki3
+Merged into master as aab4a84a245666f10a95bfd7eb195c4b6ec57aab.
