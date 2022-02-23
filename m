@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klee: build with klee-uclibc
-Date: Mon, 21 Feb 2022 02:53:32 +0000
-Message-ID: <156413.rc810744426@nixpkgs.nixlore.dev>
-In-Reply-To: <156413.rc810710066@nixpkgs.nixlore.dev>
-References: <156413@nixpkgs.nixlore.dev> <156413.rc810710066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vgmstream: r1050-3448-g77cc431b -> r1702-5534-ab6139c11
+Date: Wed, 23 Feb 2022 05:55:16 +0000
+Message-ID: <156522.rc812578333@nixpkgs.nixlore.dev>
+In-Reply-To: <156522.rc797528249@nixpkgs.nixlore.dev>
+References: <156522@nixpkgs.nixlore.dev> <156522.rc797528249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156413#discussion_r810744426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156522#discussion_r812578333
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/klee/klee-uclibc.nix b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
+> @@ -1,23 +1,29 @@
 > [...]
-> +    kleeClang
-> +    kleeLLVM
-> +    kleePython
-> +    which
-> +  ];
-> +
-> +  # No need - this is a bitcode build.
-> +  hardeningDisable = [ "all" ];
+> -, mpg123, ffmpeg, libvorbis, libao, jansson
+> +, mpg123, ffmpeg, libvorbis, libao, jansson, speex
+>  }:
+>  stdenv.mkDerivation rec {
+> -  pname   = "vgmstream";
+> -  version = "r1050-3448-g77cc431b";
+> +  pname = "vgmstream";
+> +  version = "r1702-5534-ab6139c11";
 
-I am not that into compilters but I just trust you here.
+Finally got around to doing this. It now won't do anything if it's been less than a week between commits.
