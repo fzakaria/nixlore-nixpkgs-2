@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.matrix-common: 1.0.0 -> 1.1.0
-Date: Tue, 22 Feb 2022 20:02:45 +0000
-Message-ID: <159400.c1048164477@nixpkgs.nixlore.dev>
-In-Reply-To: <159400@nixpkgs.nixlore.dev>
-References: <159400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] logrotate service enhancements
+Date: Wed, 23 Feb 2022 05:28:43 +0000
+Message-ID: <159187.c1048460804@nixpkgs.nixlore.dev>
+In-Reply-To: <159187@nixpkgs.nixlore.dev>
+References: <159187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159400#issuecomment-1048164477
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187#issuecomment-1048460804
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-matrix-synapse 1.53.0 needs this
+It's been 10 days so I guess we've given it enough time, @aanderse would you like to merge this?
+Thanks!
