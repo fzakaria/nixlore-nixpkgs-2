@@ -1,17 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-{lib-}src: deprecate phases
-Date: Wed, 23 Feb 2022 22:35:31 +0000
-Message-ID: <161533.c1049282325@nixpkgs.nixlore.dev>
-In-Reply-To: <161533@nixpkgs.nixlore.dev>
-References: <161533@nixpkgs.nixlore.dev>
+Subject: Re: pwgen-secure fails to find its word list
+Date: Wed, 23 Feb 2022 22:40:21 +0000
+Message-ID: <161552.c1049285291@nixpkgs.nixlore.dev>
+In-Reply-To: <161552@nixpkgs.nixlore.dev>
+References: <161552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161533#issuecomment-1049282325
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161552#issuecomment-1049285291
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we could add `dontFixup = true;` to be certain.
+> Thanks for the detailed bug report.
 
-`fixupPhase` was just an example, stdenv runs several phases.  Probably easier to rewrite these as a `runCommand` than explicitly disabling the phases.
+Yw, thanks for maintaining the software here at nixpkgs! 
+> If you have any questions about the linked PR with the fix, please shout.
+
+Will do! Will test tomorrow if I remember, getting late here. 
+> As for the bump to latest master, we typically stick to released versions unless there are show-stopper bugs that are addresses in an unreleased version.
+
+Fair!
