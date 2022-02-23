@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libosinfo: 1.9.0 -> 1.10.0
-Date: Wed, 23 Feb 2022 20:01:32 +0000
-Message-ID: <160347.merged.1645646492@nixpkgs.nixlore.dev>
-In-Reply-To: <160347@nixpkgs.nixlore.dev>
-References: <160347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] soundux: init at 0.2.7
+Date: Wed, 23 Feb 2022 20:10:47 +0000
+Message-ID: <160181.c1049170596@nixpkgs.nixlore.dev>
+In-Reply-To: <160181@nixpkgs.nixlore.dev>
+References: <160181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160347
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160181#issuecomment-1049170596
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c21b7bf132c572b2a4b906d1be2449518ad47d1.
+Ok @Slabity my mistake. Now it builds and run perfectly
