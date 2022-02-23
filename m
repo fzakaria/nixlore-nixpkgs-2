@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qMasterPassword: git master -> 1.2.3
-Date: Wed, 23 Feb 2022 02:29:53 +0000
-Message-ID: <158796.merged.1645583393@nixpkgs.nixlore.dev>
-In-Reply-To: <158796@nixpkgs.nixlore.dev>
-References: <158796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] hadoop: add aarch64 support
+Date: Wed, 23 Feb 2022 04:15:07 +0000
+Message-ID: <158613.c1048435098@nixpkgs.nixlore.dev>
+In-Reply-To: <158613@nixpkgs.nixlore.dev>
+References: <158613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158796
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613#issuecomment-1048435098
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e9efe5d6702cbe24cec6575d46b0660c9dc61ca.
+Diff looks good. Also verified that NixOS tests succeed on aarch64 and x86_64. Thanks!
+I may not be of much help when it comes to MacOS, but can you share the details of any errors you encountered when using `libPatches` as-is on darwin?
