@@ -1,39 +1,27 @@
-From: "drmrcol" <drmrcol@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `emacsPackages.map` fails due to hash mismatch
-Date: Wed, 23 Feb 2022 15:52:02 +0000
-Message-ID: <161544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
+Date: Wed, 23 Feb 2022 16:06:40 +0000
+Message-ID: <161521.rc813057043@nixpkgs.nixlore.dev>
+In-Reply-To: <161521.rc813026709@nixpkgs.nixlore.dev>
+References: <161521@nixpkgs.nixlore.dev> <161521.rc813026709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161544
-X-GitHub-Login: drmrcol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#discussion_r813057043
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/admin/pgadmin4.nix b/nixos/modules/services/admin/pgadmin4.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +        (
+> +          # Email address:
+> +          echo ${escapeShellArg cfg.initialEmail}
+> +          # Password:
+> +          echo ${escapeShellArg cfg.initialPassword}
+> +          # Retype password:
+> +          echo ${escapeShellArg cfg.initialPassword}
+> +        ) | ${pkg}/bin/pgadmin4-setup
 
-`nixos-rebuild switch --upgrade` fails due to hash mismatch
-
-```
-hash mismatch in fixed-output derivation '/nix/store/840nz9r58dw9nqqnp14x8pcfkhmic3k8-map-3.2.1.tar':
-  wanted: sha256:1vy231m2fm5cgz5nib14ib7ifprajhnbmzf6x4id48h2491m1n24
-  got:    sha256:1zj0y3nvkrd2v43za214xr3h9z6wyp7r5s6nf5g1pj272yb871d1
-```
-
-### Steps to reproduce
-
-nixos-rebuild switch --upgrade
-
-## Technical details
-
-% nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.98, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.336103.40ef692a55b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/161544
+Currently it has been prompting on startup aswell. I'd need to recheck.
