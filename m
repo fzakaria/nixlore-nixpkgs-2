@@ -1,50 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.karton-config-extractor: disable on older Python releses
-Date: Wed, 23 Feb 2022 14:03:46 +0000
-Message-ID: <161524.patch.621ec997e448@nixpkgs.nixlore.dev>
-In-Reply-To: <161524@nixpkgs.nixlore.dev>
-References: <161524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stacki3: init at 1.0.0
+Date: Wed, 23 Feb 2022 14:08:39 +0000
+Message-ID: <161519.rc812927718@nixpkgs.nixlore.dev>
+In-Reply-To: <161519.rc812919176@nixpkgs.nixlore.dev>
+References: <161519@nixpkgs.nixlore.dev> <161519.rc812919176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161524/commits/621ec997e44810426bbb952a3242614512d0cca8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161519#discussion_r812927718
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/karton-config-extractor/default.nix   | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/misc/stacki3/default.nix b/pkgs/misc/stacki3/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  projectDir = fetchFromGitHub {
+> +    owner = "ViliamV";
+> +    repo = pname;
+> +    rev = "8b835f7caed5f10b7cf18f4ee50d7b9695f548e8";
+> +    hash = "sha256-MzU5YOhL2PvBFAZVfXYQbXAZ/PhOUQg1lX/qnPo/mqY=";
+> +  };
+> +
+> +  pyproject  = ./pyproject.toml;
 
-diff --git a/pkgs/development/python-modules/karton-config-extractor/default.nix b/pkgs/development/python-modules/karton-config-extractor/default.nix
-index 80a930e1a08d..ab092fc25605 100644
---- a/pkgs/development/python-modules/karton-config-extractor/default.nix
-+++ b/pkgs/development/python-modules/karton-config-extractor/default.nix
-@@ -3,11 +3,15 @@
- , fetchFromGitHub
- , karton-core
- , malduck
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "karton-config-extractor";
-   version = "2.0.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "CERT-Polska";
-@@ -28,7 +32,10 @@ buildPythonPackage rec {
- 
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "karton.config_extractor" ];
-+
-+  pythonImportsCheck = [
-+    "karton.config_extractor"
-+  ];
- 
-   meta = with lib; {
-     description = "Static configuration extractor for the Karton framework";
+The basic evaluation check will fail if I do that.
