@@ -1,115 +1,54 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-{lib-}src: deprecate phases
-Date: Wed, 23 Feb 2022 14:56:57 +0000
-Message-ID: <161533.patch.916a86aa2fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <161533@nixpkgs.nixlore.dev>
-References: <161533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tree-sitter: unquote latest version in update script
+Date: Wed, 23 Feb 2022 14:58:15 +0000
+Message-ID: <161534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161533/commits/916a86aa2fb3cf2c1184bfb463266e935300365c
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161534
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/rust/make-rust-platform.nix     |  6 +--
- .../compilers/rust/rust-lib-src.nix           | 15 +++----
- pkgs/development/compilers/rust/rust-src.nix  | 44 +++++++++----------
- 3 files changed, 28 insertions(+), 37 deletions(-)
+###### Motivation for this change
+Otherwise if a tag was found it would try to fetch `refs/tag/"v1.2.0".
+```
+fetching list of grammars
+checking the tree-sitter repo list against the grammars we know
+writing files to /etc/nixos/nixpkgs/pkgs/development/tools/parsing/tree-sitter/grammars
+Fetching latest release ("v1.2.1") of tree-sitter-agda …
+Initialized empty Git repository in /tmp/git-checkout-tmp-RU9DUpjM/tree-sitter-agda/.git/
+fatal: couldn't find remote ref refs/tags/"v1.2.1"
+From https://github.com/tree-sitter/tree-sitter-agda
+ * branch            HEAD       -> FETCH_HEAD
+fatal: Not a valid object name 
+Unrecognized git object type: 
+Unable to checkout refs/tags/"v1.2.1" from https://github.com/tree-sitter/tree-sitter-agda.
+```
+Could probably be part of the `latestGIthubRelease` function, but I had no luck with adding the same pipe after the jq call that extracts `.name`.
 
-diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-index 2071c48cc6d5..b859d01dc085 100644
---- a/pkgs/development/compilers/rust/make-rust-platform.nix
-+++ b/pkgs/development/compilers/rust/make-rust-platform.nix
-@@ -1,4 +1,4 @@
--{ buildPackages, callPackage, stdenv }@prev:
-+{ buildPackages, callPackage, stdenv, runCommand }@prev:
- 
- { rustc, cargo, stdenv ? prev.stdenv, ... }:
- 
-@@ -21,11 +21,11 @@ rec {
-   importCargoLock = buildPackages.callPackage ../../../build-support/rust/import-cargo-lock.nix {};
- 
-   rustcSrc = callPackage ./rust-src.nix {
--    inherit stdenv rustc;
-+    inherit runCommand rustc;
-   };
- 
-   rustLibSrc = callPackage ./rust-lib-src.nix {
--    inherit stdenv rustc;
-+    inherit runCommand rustc;
-   };
- 
-   # Hooks
-diff --git a/pkgs/development/compilers/rust/rust-lib-src.nix b/pkgs/development/compilers/rust/rust-lib-src.nix
-index 67a7fa3641ad..aa914338639d 100644
---- a/pkgs/development/compilers/rust/rust-lib-src.nix
-+++ b/pkgs/development/compilers/rust/rust-lib-src.nix
-@@ -1,11 +1,6 @@
--{ stdenv, rustc }:
-+{ runCommand, rustc }:
- 
--stdenv.mkDerivation {
--  name = "rust-lib-src";
--  src = rustc.src;
--  phases = [ "unpackPhase" "installPhase" ];
--
--  installPhase = ''
--    mv library $out
--  '';
--}
-+runCommand "rust-lib-src" { } ''
-+  tar --strip-components=1 -xzf ${rustc.src}
-+  mv library $out
-+''
-diff --git a/pkgs/development/compilers/rust/rust-src.nix b/pkgs/development/compilers/rust/rust-src.nix
-index 4239e92b0363..69bdb37ac2fd 100644
---- a/pkgs/development/compilers/rust/rust-src.nix
-+++ b/pkgs/development/compilers/rust/rust-src.nix
-@@ -1,25 +1,21 @@
--{ lib, stdenv, rustc, minimalContent ? true }:
-+{ lib, runCommand, rustc, minimalContent ? true }:
- 
--stdenv.mkDerivation {
--  name = "rust-src";
--  src = rustc.src;
--  phases = [ "unpackPhase" "installPhase" ];
--  installPhase = ''
--    mv src $out
--    rm -rf $out/{${lib.concatStringsSep "," ([
--      "ci"
--      "doc"
--      "etc"
--      "grammar"
--      "llvm-project"
--      "llvm-emscripten"
--      "rtstartup"
--      "rustllvm"
--      "test"
--      "vendor"
--    ] ++ lib.optionals minimalContent [
--      "tools"
--      "stdarch"
--    ])}}
--  '';
--}
-+runCommand "rust-src" { } ''
-+  tar -xzf ${rustc.src}
-+  mv rustc-${rustc.version}-src $out
-+  rm -rf $out/{${lib.concatStringsSep "," ([
-+    "ci"
-+    "doc"
-+    "etc"
-+    "grammar"
-+    "llvm-project"
-+    "llvm-emscripten"
-+    "rtstartup"
-+    "rustllvm"
-+    "test"
-+    "vendor"
-+  ] ++ lib.optionals minimalContent [
-+    "tools"
-+    "stdarch"
-+  ])}}
-+''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161534
+base-commit: 4e33e493f70dab729dadf7883692aa9e1e22b53d
