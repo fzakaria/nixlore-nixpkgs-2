@@ -1,19 +1,23 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 8.8p1 -> 8.9p1
-Date: Wed, 23 Feb 2022 19:00:34 +0000
-Message-ID: <161539.c1049110307@nixpkgs.nixlore.dev>
-In-Reply-To: <161539@nixpkgs.nixlore.dev>
-References: <161539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 2.5.0 -> 2.6.0
+Date: Wed, 23 Feb 2022 19:00:43 +0000
+Message-ID: <161467.r891549365@nixpkgs.nixlore.dev>
+In-Reply-To: <161467@nixpkgs.nixlore.dev>
+References: <161467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161539#issuecomment-1049110307
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161467#pullrequestreview-891549365
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This needs to go against stating
+Approved.
 
-Assuming you meant `staging`, and I rebased on top of `staging`, and pushed, which resulted in hundreds of staging commits pushed in this PR too, pinging tonnes of folks :/. Sorry about that!
+Changes look okay:
 
-I've reverted it back to `nixos-unstable` for now
+- Removed x264 dependency, which we do not use.
+- ffmpeg 5 should now be supported, but we might not want to switch to it yet? (`ffmpeg` attribute currently defaults to 4).
+- Various fixes.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
