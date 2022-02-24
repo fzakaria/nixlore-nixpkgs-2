@@ -1,15 +1,28 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble,murmur: 1.3.4 -> 1.4.231
-Date: Thu, 24 Feb 2022 19:49:17 +0000
-Message-ID: <161663.c1050205395@nixpkgs.nixlore.dev>
-In-Reply-To: <161663@nixpkgs.nixlore.dev>
-References: <161663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nano: replace with script using GNU expect
+Date: Thu, 24 Feb 2022 19:52:50 +0000
+Message-ID: <161707.c1050207853@nixpkgs.nixlore.dev>
+In-Reply-To: <161707@nixpkgs.nixlore.dev>
+References: <161707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161663#issuecomment-1050205395
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707#issuecomment-1050207853
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mumble murmur
+On macos 10.15
+```
+building '/nix/store/9wh82d4kmxz3x1kfvimkrfr69c302vxh-nano-test-expect.drv'...
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 4: spawn: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 5: expect: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 8: send: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 9: expect: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 12: send: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 13: expect: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 16: send: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 17: expect: command not found
+/nix/store/vg05ysldddwcfxsp0yiw8xzsi4f0kfm4-expect-script/bin/expect-script: line 20: send: command not found
+grep: /tmp/file.txt: No such file or directory
+```
