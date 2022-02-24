@@ -1,10 +1,12 @@
-From: "exzombie" <exzombie@users.noreply.github.com>
+From: "Jure Varlec" <jure@varlec.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl88x2bu: switch to the new, maintained repo
-Date: Thu, 24 Feb 2022 18:04:20 +0000
-Message-ID: <161698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl88x2bu: switch to the new, maintained repo
+Date: Thu, 24 Feb 2022 18:04:21 +0000
+Message-ID: <161698.patch.34bad4d24af8@nixpkgs.nixlore.dev>
+In-Reply-To: <161698@nixpkgs.nixlore.dev>
+References: <161698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161698/commits/34bad4d24af8278575ce6f7d409231bd6ce0ab69
 X-GitHub-Login: exzombie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +16,38 @@ The new repo has the same maintainer and is the continuation of the repo
 used prior to this commit.
 
 Closes #147053
-
-I think this should be backported to 21.11 to extend its hardware support. As it is a continuation of the old repo, I don't expect any more breakage than from a normal update.
-
-###### Motivation for this change
-
-The repo currently used is not maintained anymore and does not support some of the network adapters using the rtl88x2bu chipset. See #147053
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- [X] Tested, as applicable:
-  - This is a driver, and I'm not aware of any automated tests in NixOS. I described how I tested this [in this comment](https://github.com/NixOS/nixpkgs/issues/147053#issuecomment-1045980340).
-  - In addition to the above, I tested the specific commit in this PR on top of 21.11 before cherry-picking it to master.
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - I don't expect breaking changes, so I did not update Release notes.
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161698
-base-commit: ff520dc74689fa9397b2d7ae4d96eb30feabd024
+ pkgs/os-specific/linux/rtl88x2bu/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+index 310dac3933f1..31d8f50a5288 100644
+--- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
++++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rtl88x2bu";
+-  version = "${kernel.version}-unstable-2021-11-04";
++  version = "${kernel.version}-unstable-2022-02-22";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+-    repo = "88x2bu";
+-    rev = "745d134080b74b92389ffe59c03dcfd6658f8655";
+-    sha256 = "0f1hsfdw3ar78kqzr4hi04kpp5wnx0hd29f9rm698k0drxaw1g44";
++    repo = "88x2bu-20210702";
++    rev = "6a5b7f005c071ffa179b6183ee034c98ed30db80";
++    sha256 = "sha256-BqTyJpICW3D4EfHHoN5svasteJnunu2Uz449u/CmNE0=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Realtek rtl88x2bu driver";
+-    homepage = "https://github.com/morrownr/88x2bu";
++    homepage = "https://github.com/morrownr/88x2bu-20210702";
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.ralith ];
