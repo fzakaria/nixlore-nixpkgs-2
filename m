@@ -1,41 +1,55 @@
-From: "welteki" <welteki@users.noreply.github.com>
+From: "Han Verstraete" <welteki@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faas-cli: add git wrapper
-Date: Thu, 24 Feb 2022 22:28:21 +0000
-Message-ID: <161737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faas-cli: add git wrapper
+Date: Thu, 24 Feb 2022 22:28:22 +0000
+Message-ID: <161737.patch.c7af7831338f@nixpkgs.nixlore.dev>
+In-Reply-To: <161737@nixpkgs.nixlore.dev>
+References: <161737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161737/commits/c7af7831338f90966115b7931fbd47fbf7f73c62
 X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The cli uses git to pull templates.
-Git is required to run commands like `faas-cli template pull` and `faas-cli new` successfully.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161737
-base-commit: ace5332dcb78675cf21d7219b1d628614be21697
+ pkgs/development/tools/faas-cli/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+index f35f64b0bc8a..07ea3a210e9a 100644
+--- a/pkgs/development/tools/faas-cli/default.nix
++++ b/pkgs/development/tools/faas-cli/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub }:
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, makeWrapper
++, git
++}:
+ let
+   faasPlatform = platform:
+     let cpuName = platform.parsed.cpu.name; in {
+@@ -18,6 +24,8 @@ buildGoModule rec {
+     sha256 = "sha256-nHpsScpVQhSoqvNZ+xTv2cA3lV1MyPZAgNLZRuyvksE=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   CGO_ENABLED = 0;
+ 
+   vendorSha256 = null;
+@@ -31,6 +39,11 @@ buildGoModule rec {
+     "-X github.com/openfaas/faas-cli/commands.Platform=${faasPlatform stdenv.targetPlatform}"
+   ];
+ 
++  postInstall = ''
++    wrapProgram "$out/bin/faas-cli" \
++      --prefix PATH : ${lib.makeBinPath [ git ]}
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/openfaas/faas-cli";
+     description = "Official CLI for OpenFaaS ";
