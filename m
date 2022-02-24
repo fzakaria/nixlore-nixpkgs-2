@@ -1,76 +1,119 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] python3Packages.pako: init at 0.3.1
-Date: Thu, 24 Feb 2022 00:29:26 +0000
-Message-ID: <161596.patch.48f799c98b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] python3Packages.msm: init at 0.9.0
+Date: Thu, 24 Feb 2022 00:29:27 +0000
+Message-ID: <161596.patch.093011f33efa@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/48f799c98b934a1b131f11cc44871b797c5effaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/093011f33efa51da4b0227a9a9bbea1e435791b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pako/default.nix           | 37 +++++++++++++++++++
+ .../python-modules/msm/default.nix            | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pako/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msm/default.nix
 
-diff --git a/pkgs/development/python-modules/pako/default.nix b/pkgs/development/python-modules/pako/default.nix
+diff --git a/pkgs/development/python-modules/msm/default.nix b/pkgs/development/python-modules/msm/default.nix
 new file mode 100644
-index 000000000000..c5ede1d6e8c0
+index 000000000000..190eaced6e9e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pako/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/msm/default.nix
+@@ -0,0 +1,80 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, appdirs
++, fetchFromGitHub
++
++# runtime
++, GitPython
++, fasteners
++, lazy
++, pako
++, pyxdg
++, pyyaml
++, requests
++
++# tests
++, pytestCheckHook
 +}:
 +
 +let
-+  pname = "pako";
-+  version = "0.3.1";
++  pname = "msm";
++  version = "0.9.0";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-wDOgc7uBjKM2rh/MuiZVvWDf53dE+F1FF6vTFg1yIx8=";
++  src = fetchFromGitHub {
++    owner = "MycroftAI";
++    repo = "mycroft-skills-manager";
++    rev = "release/v${version}";
++    hash = "sha256-FJ3HJ86yoQvo6lTaWhAbY27fUnKDuiIf82a+9SceXVg=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    appdirs
++    GitPython
++    fasteners
++    lazy
++    pako
++    pyxdg
++    pyyaml
++    requests
 +  ];
 +
-+  # no tests
-+  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    # fatal: unable to access 'https://github.com/mycroftai/mycroft-skills-manager/': Could not resolve host: github.com
++    "--deselect tests/test_main.py::TestMain::test"
++    "--deselect tests/test_skill_repo.py::TestSkillRepo::test_read_file"
++    "--deselect tests/test_skill_repo.py::TestSkillRepo::test_get_skill_data"
++    "--deselect tests/test_skill_repo.py::TestSkillRepo::test_get_shas"
++    "--deselect tests/test_skill_repo.py::TestSkillRepo::test_get_default_skill_names"
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
 +
 +  pythonImportsCheck = [
-+    "pako"
++    "msm"
 +  ];
 +
++
 +  meta = with lib; {
-+    description = "The universal package manager library";
-+    homepage = "https://github.com/MycroftAI/pako";
++    description = "Mycroft Skills Manager";
++    longDescription = ''
++      Mycroft Skills Manager is a command line tool and a python module
++      for interacting with the mycroft-skills repository.
++
++      It allows querying the repository for information (skill listings,
++      skill meta data, etc) and of course installing and removing skills
++      from the system.
++    '';
++    homepage = "https://github.com/MycroftAI/mycroft-skills-manager";
 +    license = licenses.asl20;
 +    maintainers = teams.mycroft.members;
++
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a65731c951e9..ee8c8628db95 100644
+index ee8c8628db95..09baf8157f10 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5967,6 +5967,8 @@ in {
+@@ -5352,6 +5352,8 @@ in {
  
-   paho-mqtt = callPackage ../development/python-modules/paho-mqtt { };
+   msldap = callPackage ../development/python-modules/msldap { };
  
-+  pako = callPackage ../development/python-modules/pako { };
++  msm = callPackage ../development/python-modules/msm { };
 +
-   palace = callPackage ../development/python-modules/palace { };
+   msoffcrypto-tool = callPackage ../development/python-modules/msoffcrypto-tool { };
  
-   palettable = callPackage ../development/python-modules/palettable { };
+   mss = callPackage ../development/python-modules/mss { };
