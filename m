@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
-Date: Wed, 23 Feb 2022 13:16:56 +0000
-Message-ID: <157056.r891062986@nixpkgs.nixlore.dev>
-In-Reply-To: <157056@nixpkgs.nixlore.dev>
-References: <157056@nixpkgs.nixlore.dev>
+Subject: Re: Missing library - libQt5Xml.so.5
+Date: Thu, 24 Feb 2022 17:01:53 +0000
+Message-ID: <157183.closed.1645722113@nixpkgs.nixlore.dev>
+In-Reply-To: <157183@nixpkgs.nixlore.dev>
+References: <157183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#pullrequestreview-891062986
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157183
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-[`types...raw`](#160489) is available now, so the type can be improved.
+Closed.
