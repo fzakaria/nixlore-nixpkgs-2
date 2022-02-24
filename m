@@ -1,27 +1,28 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vgmstream: r1050-3448-g77cc431b -> r1702-5534-ab6139c11
-Date: Wed, 23 Feb 2022 05:55:16 +0000
-Message-ID: <156522.rc812578333@nixpkgs.nixlore.dev>
-In-Reply-To: <156522.rc797528249@nixpkgs.nixlore.dev>
-References: <156522@nixpkgs.nixlore.dev> <156522.rc797528249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] lib.modules: Let module declare options directly in bare submodule
+Date: Thu, 24 Feb 2022 14:14:01 +0000
+Message-ID: <156533.rc813918963@nixpkgs.nixlore.dev>
+In-Reply-To: <156533.rc791704037@nixpkgs.nixlore.dev>
+References: <156533@nixpkgs.nixlore.dev> <156533.rc791704037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156522#discussion_r812578333
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156533#discussion_r813918963
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
-> @@ -1,23 +1,29 @@
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -490,7 +502,15 @@ rec {
 > [...]
-> -, mpg123, ffmpeg, libvorbis, libao, jansson
-> +, mpg123, ffmpeg, libvorbis, libao, jansson, speex
->  }:
->  stdenv.mkDerivation rec {
-> -  pname   = "vgmstream";
-> -  version = "r1050-3448-g77cc431b";
-> +  pname = "vgmstream";
-> +  version = "r1702-5534-ab6139c11";
+> -              throw "The option `${showOption loc}' in `${firstOption._file}' is a prefix of options in `${firstNonOption._file}'."
+> +              if firstOption.options.type?isSubmodule && firstOption.options.type.isSubmodule
+> +              then
+> +                let opt = fixupOptionType loc (mergeOptionDecls loc (map optionTreeToOption decls));
+> +                in {
+> +                  matchedOptions = evalOptionValue loc opt defns';
+> +                  unmatchedDefns = [];
+> +                }
 
-Finally got around to doing this. It now won't do anything if it's been less than a week between commits.
+Done.
+It could be made even less repetitive, but that would require more conditionals or function calls that I'd prefer not to add because of evaluation performance.
