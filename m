@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.9.3 -> 2.9.4
-Date: Thu, 24 Feb 2022 20:29:02 +0000
-Message-ID: <161491.merged.1645734542@nixpkgs.nixlore.dev>
-In-Reply-To: <161491@nixpkgs.nixlore.dev>
-References: <161491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modprobe: install systemd's modprobe options
+Date: Thu, 24 Feb 2022 21:07:52 +0000
+Message-ID: <161391.c1050265575@nixpkgs.nixlore.dev>
+In-Reply-To: <161391@nixpkgs.nixlore.dev>
+References: <161391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161491
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161391#issuecomment-1050265575
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19c52988121d3e79bd3ba017ba3cf9a3eebfd07d.
+I bisected `nixosTests.networking.scripted.link` [failure](https://hydra.nixos.org/build/168080969) to commit `c2147ab6` (from this PR).  EDIT: this is blocking the `nixos-unstable` channel now.
