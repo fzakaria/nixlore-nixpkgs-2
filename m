@@ -1,23 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Thu, 24 Feb 2022 00:00:36 +0000
-Message-ID: <157907.rc813433939@nixpkgs.nixlore.dev>
-In-Reply-To: <157907.rc813413362@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev> <157907.rc813413362@nixpkgs.nixlore.dev>
+Date: Thu, 24 Feb 2022 02:44:47 +0000
+Message-ID: <157907.c1049439815@nixpkgs.nixlore.dev>
+In-Reply-To: <157907@nixpkgs.nixlore.dev>
+References: <157907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#discussion_r813433939
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1049439815
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-> @@ -126,6 +139,13 @@ let
->        done
->      fi
->  
-> +    declare -a graphics_share
-> +    for dir in /run/opengl-driver/share/*; do
-
-https://github.com/NixOS/nixpkgs/pull/161576 seems to work just as well, I might prefer that, then rebase this.
+Here's a bit of bash (mostly `jq`, actually) code that may be useful for working on steam packaging issues. It searches the full output of `Help > System Information` (wait for the full json output to be generated, then right click and `Copy all text to clipboard`) for objects with non-empty `issues` keys, and shows only the skeleton of the output with those objects:
+```bash
+xclip -o -selection clipboard | tr -d '\r' | jq -sR '[capture("\"(?<name>[^\n]+)\" information:\n(?<json>{.+?\n})\n";"mg") | {"\(.name)": .json | fromjson}] | add | . as $input | reduce paths(objects | select(has("issues")) | select (.issues | length > 0)) as $path ({};setpath($path;$input | getpath($path)))' -C | less -R
+```
