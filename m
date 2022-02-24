@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.tifffile` build failure on x86_64-linux as of `dc9bf840`
-Date: Thu, 24 Feb 2022 20:04:41 +0000
-Message-ID: <161594.closed.1645733081@nixpkgs.nixlore.dev>
-In-Reply-To: <161594@nixpkgs.nixlore.dev>
-References: <161594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.14.0 -> 0.15.0
+Date: Thu, 24 Feb 2022 20:05:34 +0000
+Message-ID: <161680.c1050217560@nixpkgs.nixlore.dev>
+In-Reply-To: <161680@nixpkgs.nixlore.dev>
+References: <161680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161594
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161680#issuecomment-1050217560
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Don't merge yet. I'm investigating some issues with the executable.
