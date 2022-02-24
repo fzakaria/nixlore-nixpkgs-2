@@ -1,89 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] python3Packages.mycroft-messagebus-client: init at 0.9.6
-Date: Thu, 24 Feb 2022 00:29:29 +0000
-Message-ID: <161596.patch.ed5c399fb83e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] python3Packages.padaos: init at 0.1.10
+Date: Thu, 24 Feb 2022 00:29:30 +0000
+Message-ID: <161596.patch.e56bfaf01f87@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/ed5c399fb83e00ad2d6c8ac669f129efec533c8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/e56bfaf01f87758614ba198cc6f1f5d3bf0ef2b1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mycroft-messagebus-client/default.nix     | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/mycroft-messagebus-client/default.nix
+ .../python-modules/padaos/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/padaos/default.nix
 
-diff --git a/pkgs/development/python-modules/mycroft-messagebus-client/default.nix b/pkgs/development/python-modules/mycroft-messagebus-client/default.nix
+diff --git a/pkgs/development/python-modules/padaos/default.nix b/pkgs/development/python-modules/padaos/default.nix
 new file mode 100644
-index 000000000000..fc2bcf296463
+index 000000000000..bd8d9db74647
 --- /dev/null
-+++ b/pkgs/development/python-modules/mycroft-messagebus-client/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/padaos/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+
-+# runtime
-+, pyee
-+, websocket-client
-+
-+# tests
++, fetchFromGitHub
 +, pytestCheckHook
 +}:
 +
 +let
-+  pname = "mycroft-messagebus-client";
-+  version = "0.9.6";
++  pname = "padaos";
++  version = "0.1.10";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-u7jpSzuNvO5faAuUv4MOAM37oPVLmLu5ODoKLlZoZUY=";
++  src = fetchFromGitHub {
++    owner = "MycroftAI";
++    repo = "padaos";
++    rev = "v${version}";
++    hash = "sha256-fzKewg0olo15b8ce/FMM/0acotSzIYePVq3Arh1lDxM=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "pyee==8.1.0" "pyee>=8.1.0"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    pyee
-+    websocket-client
-+  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [
-+    "mycroft_bus_client"
-+  ];
-+
 +  meta = with lib; {
-+    description = "Python module for connecting to the mycroft messagebus";
-+    homepage = "https://github.com/MycroftAI/mycroft-messagebus-client";
-+    license = licenses.asl20;
++    description = "A rigid, lightweight, dead-simple intent parser";
++    homepage = "https://github.com/MycroftAI/padaos";
++    license = licenses.mit;
 +    maintainers = teams.mycroft.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b326d1ba78e5..cd8cb92c4993 100644
+index cd8cb92c4993..af2ff63bec8d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5416,6 +5416,8 @@ in {
+@@ -5967,6 +5967,8 @@ in {
  
-   mxnet = callPackage ../development/python-modules/mxnet { };
+   packet-python = callPackage ../development/python-modules/packet-python { };
  
-+  mycroft-messagebus-client = callPackage ../development/python-modules/mycroft-messagebus-client { };
++  padaos = callPackage ../development/python-modules/padaos { };
 +
-   myfitnesspal = callPackage ../development/python-modules/myfitnesspal { };
+   pafy = callPackage ../development/python-modules/pafy { };
  
-   mygpoclient = callPackage ../development/python-modules/mygpoclient { };
+   pagelabels = callPackage ../development/python-modules/pagelabels { };
