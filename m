@@ -1,84 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] python3Packages.lingua-franca: init at 0.4.2
-Date: Thu, 24 Feb 2022 00:29:25 +0000
-Message-ID: <161596.patch.e119cf9d09b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] python3Packages.pako: init at 0.3.1
+Date: Thu, 24 Feb 2022 00:29:26 +0000
+Message-ID: <161596.patch.48f799c98b93@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/e119cf9d09b4370f5c024911c50bdf5bb0256a1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/48f799c98b934a1b131f11cc44871b797c5effaa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lingua-franca/default.nix  | 45 +++++++++++++++++++
+ .../python-modules/pako/default.nix           | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/lingua-franca/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pako/default.nix
 
-diff --git a/pkgs/development/python-modules/lingua-franca/default.nix b/pkgs/development/python-modules/lingua-franca/default.nix
+diff --git a/pkgs/development/python-modules/pako/default.nix b/pkgs/development/python-modules/pako/default.nix
 new file mode 100644
-index 000000000000..7fa3a41296c9
+index 000000000000..c5ede1d6e8c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/lingua-franca/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pako/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, python-dateutil
-+, pytestCheckHook
++, appdirs
 +}:
 +
 +let
-+  pname = "lingua-franca";
-+  version = "0.4.2";
++  pname = "pako";
++  version = "0.3.1";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
 +  src = fetchPypi {
-+    pname = "lingua_franca";
-+    inherit version;
-+    sha256 = "sha256-c0qrlKkM8bqzgW92Jf6y7jcXmb3kmMs3vU2j5JkOXzI=";
++    inherit pname version;
++    sha256 = "sha256-wDOgc7uBjKM2rh/MuiZVvWDf53dE+F1FF6vTFg1yIx8=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "python-dateutil==2.6.0" "python-dateutil>=2.6.0"
-+  '';
-+
 +  propagatedBuildInputs = [
-+    python-dateutil
++    appdirs
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  # no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "lingua_franca"
++    "pako"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Mycroft's multilingual text parsing and formatting library";
-+    homepage = "https://github.com/MycroftAI/lingua-franca";
++    description = "The universal package manager library";
++    homepage = "https://github.com/MycroftAI/pako";
 +    license = licenses.asl20;
 +    maintainers = teams.mycroft.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f34552c450b..a65731c951e9 100644
+index a65731c951e9..ee8c8628db95 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4820,6 +4820,8 @@ in {
+@@ -5967,6 +5967,8 @@ in {
  
-   line_profiler = callPackage ../development/python-modules/line_profiler { };
+   paho-mqtt = callPackage ../development/python-modules/paho-mqtt { };
  
-+  lingua-franca = callPackage ../development/python-modules/lingua-franca { };
++  pako = callPackage ../development/python-modules/pako { };
 +
-   linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
+   palace = callPackage ../development/python-modules/palace { };
  
-   linode-api = callPackage ../development/python-modules/linode-api { };
+   palettable = callPackage ../development/python-modules/palettable { };
