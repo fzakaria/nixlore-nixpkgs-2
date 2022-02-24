@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nano: replace with script using GNU expect
-Date: Thu, 24 Feb 2022 20:10:52 +0000
-Message-ID: <161707.c1050221673@nixpkgs.nixlore.dev>
-In-Reply-To: <161707@nixpkgs.nixlore.dev>
-References: <161707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2022-02-16T05-54-01Z -> 2022-02-23T03-15-59Z
+Date: Thu, 24 Feb 2022 20:11:11 +0000
+Message-ID: <161664.merged.1645733471@nixpkgs.nixlore.dev>
+In-Reply-To: <161664@nixpkgs.nixlore.dev>
+References: <161664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707#issuecomment-1050221673
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161664
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working/67101108#67101108
-
-> MacOS doesn't support shebangs pointing at scripts -- this causes an Exec format error...
+Merged into master as fe3a600cdd541be5078767f49b88ba211e14d2d7.
