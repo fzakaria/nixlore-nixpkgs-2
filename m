@@ -1,93 +1,449 @@
 From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cddl: 0.8.9 -> 0.8.10
-Date: Thu, 24 Feb 2022 21:28:50 +0000
-Message-ID: <161723.patch.116ccfd594d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cardano-wallet: init at v2022-01-18
+Date: Thu, 24 Feb 2022 21:28:51 +0000
+Message-ID: <161723.patch.a71f6dbbf2d5@nixpkgs.nixlore.dev>
 In-Reply-To: <161723@nixpkgs.nixlore.dev>
 References: <161723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161723/commits/116ccfd594d95319a8b96c059637d4cb64744677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161723/commits/a71f6dbbf2d5bd6dbdbf02c42753765b38c4c471
 X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/cddl/Gemfile.lock |  8 ++++----
- pkgs/development/tools/cddl/gemset.nix   | 12 ++++++------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ .../cardano/cardano-mainnet-mirror.nix        |   8 +
+ .../blockchains/cardano/default.nix           | 168 ++++++++++++
+ .../cardano/packages/Win32-network.nix        |  18 ++
+ .../cardano/packages/base-deriving-via.nix    |  15 ++
+ .../cardano/packages/byron-spec-chain.nix     |  29 +++
+ .../cardano/packages/byron-spec-ledger.nix    |  29 +++
+ .../packages/cardano-addresses-cli.nix        |  37 +++
+ .../packages/cardano-addresses-jsapi.nix      |  25 ++
+ .../packages/cardano-addresses-jsbits.nix     |  18 ++
+ .../cardano/packages/cardano-addresses.nix    |  34 +++
+ .../cardano/packages/cardano-api.nix          |  61 +++++
+ .../cardano/packages/cardano-binary-test.nix  |  23 ++
+ .../cardano/packages/cardano-binary.nix       |  29 +++
+ .../cardano/packages/cardano-cli.nix          |  56 ++++
+ .../cardano/packages/cardano-client-demo.nix  |  37 +++
+ .../cardano/packages/cardano-client.nix       |  21 ++
+ .../cardano/packages/cardano-config.nix       |  17 ++
+ .../cardano/packages/cardano-crypto-class.nix |  25 ++
+ .../cardano/packages/cardano-crypto-praos.nix |  22 ++
+ .../cardano/packages/cardano-crypto-test.nix  |  23 ++
+ .../cardano/packages/cardano-crypto-tests.nix |  26 ++
+ .../packages/cardano-crypto-wrapper.nix       |  30 +++
+ .../cardano/packages/cardano-crypto.nix       |  28 ++
+ .../cardano/packages/cardano-data.nix         |  24 ++
+ .../packages/cardano-ledger-alonzo-test.nix   |  42 +++
+ .../packages/cardano-ledger-alonzo.nix        |  31 +++
+ .../packages/cardano-ledger-byron-test.nix    |  30 +++
+ .../cardano/packages/cardano-ledger-byron.nix |  39 +++
+ .../cardano/packages/cardano-ledger-core.nix  |  30 +++
+ .../cardano-ledger-example-shelley.nix        |  40 +++
+ .../packages/cardano-ledger-pretty.nix        |  28 ++
+ .../cardano-ledger-shelley-ma-test.nix        |  38 +++
+ .../packages/cardano-ledger-shelley-ma.nix    |  28 ++
+ .../packages/cardano-ledger-shelley-test.nix  |  58 +++++
+ .../packages/cardano-ledger-shelley.nix       |  30 +++
+ .../cardano/packages/cardano-ledger-test.nix  |  45 ++++
+ .../packages/cardano-node-chairman.nix        |  34 +++
+ .../cardano/packages/cardano-node.nix         |  62 +++++
+ .../cardano/packages/cardano-numeric.nix      |  20 ++
+ .../cardano/packages/cardano-prelude-test.nix |  28 ++
+ .../cardano/packages/cardano-prelude.nix      |  23 ++
+ .../packages/cardano-protocol-tpraos.nix      |  22 ++
+ .../cardano/packages/cardano-sl-x509.nix      |  29 +++
+ .../cardano/packages/cardano-slotting.nix     |  20 ++
+ .../cardano/packages/cardano-submit-api.nix   |  33 +++
+ .../cardano/packages/cardano-testnet.nix      |  41 +++
+ .../cardano/packages/cardano-wallet-cli.nix   |  34 +++
+ .../cardano-wallet-core-integration.nix       |  43 ++++
+ .../cardano/packages/cardano-wallet-core.nix  | 102 ++++++++
+ .../packages/cardano-wallet-launcher.nix      |  30 +++
+ .../packages/cardano-wallet-test-utils.nix    |  37 +++
+ .../cardano/packages/cardano-wallet.nix       |  86 +++++++
+ .../cardano/packages/compact-map.nix          |  30 +++
+ .../cardano/packages/contra-tracer.nix        |  15 ++
+ .../blockchains/cardano/packages/dbvar.nix    |  26 ++
+ .../blockchains/cardano/packages/fake-pab.nix |  40 +++
+ .../blockchains/cardano/packages/flat.nix     |  30 +++
+ .../cardano/packages/freer-extras.nix         |  19 ++
+ .../blockchains/cardano/packages/goblins.nix  |  24 ++
+ .../cardano/packages/hedgehog-extras.nix      |  23 ++
+ .../cardano/packages/io-classes.nix           |  18 ++
+ .../blockchains/cardano/packages/io-sim.nix   |  24 ++
+ .../cardano/packages/iohk-monitoring.nix      |  38 +++
+ .../cardano/packages/ledger-state.nix         |  35 +++
+ .../packages/lobemo-backend-aggregation.nix   |  21 ++
+ .../packages/lobemo-backend-editor.nix        |  22 ++
+ .../cardano/packages/lobemo-backend-ekg.nix   |  23 ++
+ .../packages/lobemo-backend-graylog.nix       |  21 ++
+ .../packages/lobemo-backend-monitoring.nix    |  32 +++
+ .../lobemo-backend-trace-acceptor.nix         |  22 ++
+ .../lobemo-backend-trace-forwarder.nix        |  22 ++
+ .../cardano/packages/lobemo-examples.nix      |  32 +++
+ .../packages/lobemo-scribe-systemd.nix        |  22 ++
+ .../cardano/packages/marlowe-actus.nix        |  42 +++
+ .../packages/marlowe-dashboard-server.nix     |  34 +++
+ .../packages/marlowe-playground-server.nix    |  43 ++++
+ .../cardano/packages/marlowe-symbolic.nix     |  23 ++
+ .../blockchains/cardano/packages/marlowe.nix  |  46 ++++
+ .../blockchains/cardano/packages/measures.nix |  18 ++
+ .../packages/monoidal-synchronisation.nix     |  19 ++
+ .../cardano/packages/network-mux.nix          |  36 +++
+ .../cardano/packages/non-integral.nix         |  15 ++
+ .../cardano/packages/ntp-client.nix           |  28 ++
+ .../packages/optparse-applicative-fork.nix    |  21 ++
+ .../cardano/packages/orphans-deriving-via.nix |  19 ++
+ .../ouroboros-consensus-byron-test.nix        |  41 +++
+ .../packages/ouroboros-consensus-byron.nix    |  33 +++
+ .../ouroboros-consensus-byronspec.nix         |  25 ++
+ .../ouroboros-consensus-cardano-test.nix      |  48 ++++
+ .../packages/ouroboros-consensus-cardano.nix  |  42 +++
+ .../ouroboros-consensus-mock-test.nix         |  30 +++
+ .../packages/ouroboros-consensus-mock.nix     |  23 ++
+ .../packages/ouroboros-consensus-protocol.nix |  25 ++
+ .../ouroboros-consensus-shelley-test.nix      |  44 ++++
+ .../packages/ouroboros-consensus-shelley.nix  |  32 +++
+ .../packages/ouroboros-consensus-test.nix     |  46 ++++
+ .../cardano/packages/ouroboros-consensus.nix  |  33 +++
+ .../packages/ouroboros-network-framework.nix  |  43 ++++
+ .../packages/ouroboros-network-testing.nix    |  22 ++
+ .../cardano/packages/ouroboros-network.nix    |  54 ++++
+ .../cardano/packages/playground-common.nix    |  41 +++
+ .../cardano/packages/plutus-benchmark.nix     |  38 +++
+ .../cardano/packages/plutus-chain-index.nix   |  58 +++++
+ .../cardano/packages/plutus-contract.nix      |  44 ++++
+ .../cardano/packages/plutus-core.nix          |  65 +++++
+ .../cardano/packages/plutus-errors.nix        |  27 ++
+ .../cardano/packages/plutus-example.nix       |  38 +++
+ .../cardano/packages/plutus-ghc-stub.nix      |  20 ++
+ .../cardano/packages/plutus-ledger-api.nix    |  28 ++
+ .../cardano/packages/plutus-ledger.nix        |  37 +++
+ .../cardano/packages/plutus-metatheory.nix    |  32 +++
+ .../cardano/packages/plutus-pab.nix           |  88 +++++++
+ .../packages/plutus-playground-server.nix     |  55 ++++
+ .../cardano/packages/plutus-preprocessor.nix  |  24 ++
+ .../cardano/packages/plutus-tx-plugin.nix     |  34 +++
+ .../cardano/packages/plutus-tx.nix            |  29 +++
+ .../cardano/packages/plutus-use-cases.nix     |  48 ++++
+ .../packages/prettyprinter-configurable.nix   |  24 ++
+ .../cardano/packages/quickcheck-dynamic.nix   |  21 ++
+ .../cardano/packages/set-algebra.nix          |  21 ++
+ .../cardano/packages/small-steps-test.nix     |  29 +++
+ .../cardano/packages/small-steps.nix          |  22 ++
+ .../cardano/packages/strict-containers.nix    |  21 ++
+ .../packages/strict-non-empty-containers.nix  |  24 ++
+ .../cardano/packages/strict-stm.nix           |  15 ++
+ .../cardano/packages/text-class.nix           |  22 ++
+ .../cardano/packages/trace-dispatcher.nix     |  38 +++
+ .../cardano/packages/trace-forward.nix        |  28 ++
+ .../cardano/packages/trace-resources.nix      |  21 ++
+ .../cardano/packages/tracer-transformers.nix  |  22 ++
+ .../packages/typed-protocols-cborg.nix        |  19 ++
+ .../packages/typed-protocols-examples.nix     |  25 ++
+ .../cardano/packages/typed-protocols.nix      |  15 ++
+ .../blockchains/cardano/packages/update.sh    | 239 ++++++++++++++++++
+ .../blockchains/cardano/packages/web-ghc.nix  |  33 +++
+ .../cardano/packages/word-array.nix           |  26 ++
+ .../cardano/patches/Win32-network-ghc9.patch  |  13 +
+ .../haskell-modules/configuration-common.nix  |  39 ++-
+ .../configuration-ghc-8.10.x.nix              |   3 +
+ .../configuration-hackage2nix/broken.yaml     |   6 -
+ .../configuration-hackage2nix/main.yaml       |   6 +
+ .../transitive-broken.yaml                    |   1 -
+ .../haskell-modules/hackage-packages.nix      | 125 ++++++++-
+ .../patches/gray-code-setup.patch             |  17 ++
+ pkgs/top-level/all-packages.nix               |   5 +
+ 145 files changed, 4874 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/applications/blockchains/cardano/cardano-mainnet-mirror.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/default.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/Win32-network.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/base-deriving-via.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/byron-spec-chain.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/byron-spec-ledger.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-addresses-cli.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-addresses-jsapi.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-addresses-jsbits.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-addresses.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-api.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-binary-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-binary.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-cli.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-client-demo.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-client.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-config.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-crypto-class.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-crypto-praos.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-crypto-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-crypto-tests.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-crypto-wrapper.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-crypto.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-data.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-alonzo-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-alonzo.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-byron-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-byron.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-core.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-example-shelley.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-pretty.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-ma-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-ma.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-ledger-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-node-chairman.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-node.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-numeric.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-prelude-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-prelude.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-protocol-tpraos.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-sl-x509.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-slotting.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-submit-api.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-testnet.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-wallet-cli.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-wallet-core-integration.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-wallet-core.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-wallet-launcher.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-wallet-test-utils.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/cardano-wallet.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/compact-map.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/contra-tracer.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/dbvar.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/fake-pab.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/flat.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/freer-extras.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/goblins.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/hedgehog-extras.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/io-classes.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/io-sim.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/iohk-monitoring.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ledger-state.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-aggregation.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-editor.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-ekg.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-graylog.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-monitoring.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-trace-acceptor.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-backend-trace-forwarder.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-examples.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/lobemo-scribe-systemd.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/marlowe-actus.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/marlowe-dashboard-server.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/marlowe-playground-server.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/marlowe-symbolic.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/marlowe.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/measures.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/monoidal-synchronisation.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/network-mux.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/non-integral.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ntp-client.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/optparse-applicative-fork.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/orphans-deriving-via.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byron-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byron.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byronspec.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-cardano-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-cardano.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-mock-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-mock.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-protocol.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-shelley-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-shelley.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-consensus.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-network-framework.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-network-testing.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/ouroboros-network.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/playground-common.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-benchmark.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-chain-index.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-contract.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-core.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-errors.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-example.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-ghc-stub.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-ledger-api.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-ledger.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-metatheory.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-pab.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-playground-server.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-preprocessor.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-tx-plugin.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-tx.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/plutus-use-cases.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/prettyprinter-configurable.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/quickcheck-dynamic.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/set-algebra.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/small-steps-test.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/small-steps.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/strict-containers.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/strict-non-empty-containers.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/strict-stm.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/text-class.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/trace-dispatcher.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/trace-forward.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/trace-resources.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/tracer-transformers.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/typed-protocols-cborg.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/typed-protocols-examples.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/typed-protocols.nix
+ create mode 100755 pkgs/applications/blockchains/cardano/packages/update.sh
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/web-ghc.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/packages/word-array.nix
+ create mode 100644 pkgs/applications/blockchains/cardano/patches/Win32-network-ghc9.patch
+ create mode 100644 pkgs/development/haskell-modules/patches/gray-code-setup.patch
 
-diff --git a/pkgs/development/tools/cddl/Gemfile.lock b/pkgs/development/tools/cddl/Gemfile.lock
-index 796a7743cac5..035991a55999 100644
---- a/pkgs/development/tools/cddl/Gemfile.lock
-+++ b/pkgs/development/tools/cddl/Gemfile.lock
-@@ -6,17 +6,17 @@ GEM
-       json
-       neatjson
-       treetop (~> 1)
--    cddl (0.8.9)
-+    cddl (0.8.10)
-       abnc
-       cbor-diag
-       colorize
-       json
-       regexp-examples
-     colorize (0.8.1)
--    json (2.2.0)
-+    json (2.3.0)
-     neatjson (0.9)
-     polyglot (0.3.5)
--    regexp-examples (1.5.0)
-+    regexp-examples (1.5.1)
-     treetop (1.6.10)
-       polyglot (~> 0.3)
- 
-@@ -27,4 +27,4 @@ DEPENDENCIES
-   cddl
- 
- BUNDLED WITH
--   2.1.4
-+   2.3.6
-diff --git a/pkgs/development/tools/cddl/gemset.nix b/pkgs/development/tools/cddl/gemset.nix
-index c1f1c64495e3..9f9773f26bfa 100644
---- a/pkgs/development/tools/cddl/gemset.nix
-+++ b/pkgs/development/tools/cddl/gemset.nix
-@@ -26,10 +26,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "16rmcrsxwx33pj25g1si0dhjdl2brfhy2vlpfwdb6qqkaikmzhpz";
-+      sha256 = "1gvh7n1vckrgz9wdfbfpk10h7vhg9kplfpacaybbmnbk1wjn961k";
-       type = "gem";
-     };
--    version = "0.8.9";
-+    version = "0.8.10";
-   };
-   colorize = {
-     groups = ["default"];
-@@ -46,10 +46,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0sx97bm9by389rbzv8r1f43h06xcz8vwi3h5jv074gvparql7lcx";
-+      sha256 = "0nrmw2r4nfxlfgprfgki3hjifgrcrs3l5zvm3ca3gb4743yr25mn";
-       type = "gem";
-     };
--    version = "2.2.0";
-+    version = "2.3.0";
-   };
-   neatjson = {
-     groups = ["default"];
-@@ -76,10 +76,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "08s5d327i9dw5yjwv9vfss3qb7lwasjyc75wvh7vrdi5v4vm1y2k";
-+      sha256 = "0wfkwczjn62qq3z96dxk43m0gh6d5cajx9pxkanvk88d3yqnx29v";
-       type = "gem";
-     };
--    version = "1.5.0";
-+    version = "1.5.1";
-   };
-   treetop = {
-     dependencies = ["polyglot"];
+[nixlore: this patch is 288963 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/blockchains/cardano/cardano-mainnet-mirror.nix b/pkgs/applications/blockchains/cardano/cardano-mainnet-mirror.nix
+diff --git a/pkgs/applications/blockchains/cardano/default.nix b/pkgs/applications/blockchains/cardano/default.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/Win32-network.nix b/pkgs/applications/blockchains/cardano/packages/Win32-network.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/base-deriving-via.nix b/pkgs/applications/blockchains/cardano/packages/base-deriving-via.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/byron-spec-chain.nix b/pkgs/applications/blockchains/cardano/packages/byron-spec-chain.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/byron-spec-ledger.nix b/pkgs/applications/blockchains/cardano/packages/byron-spec-ledger.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-addresses-cli.nix b/pkgs/applications/blockchains/cardano/packages/cardano-addresses-cli.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-addresses-jsapi.nix b/pkgs/applications/blockchains/cardano/packages/cardano-addresses-jsapi.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-addresses-jsbits.nix b/pkgs/applications/blockchains/cardano/packages/cardano-addresses-jsbits.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-addresses.nix b/pkgs/applications/blockchains/cardano/packages/cardano-addresses.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-api.nix b/pkgs/applications/blockchains/cardano/packages/cardano-api.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-binary-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-binary-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-binary.nix b/pkgs/applications/blockchains/cardano/packages/cardano-binary.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-cli.nix b/pkgs/applications/blockchains/cardano/packages/cardano-cli.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-client-demo.nix b/pkgs/applications/blockchains/cardano/packages/cardano-client-demo.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-client.nix b/pkgs/applications/blockchains/cardano/packages/cardano-client.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-config.nix b/pkgs/applications/blockchains/cardano/packages/cardano-config.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-crypto-class.nix b/pkgs/applications/blockchains/cardano/packages/cardano-crypto-class.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-crypto-praos.nix b/pkgs/applications/blockchains/cardano/packages/cardano-crypto-praos.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-crypto-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-crypto-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-crypto-tests.nix b/pkgs/applications/blockchains/cardano/packages/cardano-crypto-tests.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-crypto-wrapper.nix b/pkgs/applications/blockchains/cardano/packages/cardano-crypto-wrapper.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-crypto.nix b/pkgs/applications/blockchains/cardano/packages/cardano-crypto.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-data.nix b/pkgs/applications/blockchains/cardano/packages/cardano-data.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-alonzo-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-alonzo-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-alonzo.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-alonzo.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-byron-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-byron-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-byron.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-byron.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-core.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-core.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-example-shelley.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-example-shelley.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-pretty.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-pretty.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-ma-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-ma-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-ma.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-ma.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-shelley.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-ledger-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-ledger-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-node-chairman.nix b/pkgs/applications/blockchains/cardano/packages/cardano-node-chairman.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-node.nix b/pkgs/applications/blockchains/cardano/packages/cardano-node.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-numeric.nix b/pkgs/applications/blockchains/cardano/packages/cardano-numeric.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-prelude-test.nix b/pkgs/applications/blockchains/cardano/packages/cardano-prelude-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-prelude.nix b/pkgs/applications/blockchains/cardano/packages/cardano-prelude.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-protocol-tpraos.nix b/pkgs/applications/blockchains/cardano/packages/cardano-protocol-tpraos.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-sl-x509.nix b/pkgs/applications/blockchains/cardano/packages/cardano-sl-x509.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-slotting.nix b/pkgs/applications/blockchains/cardano/packages/cardano-slotting.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-submit-api.nix b/pkgs/applications/blockchains/cardano/packages/cardano-submit-api.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-testnet.nix b/pkgs/applications/blockchains/cardano/packages/cardano-testnet.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-wallet-cli.nix b/pkgs/applications/blockchains/cardano/packages/cardano-wallet-cli.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-wallet-core-integration.nix b/pkgs/applications/blockchains/cardano/packages/cardano-wallet-core-integration.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-wallet-core.nix b/pkgs/applications/blockchains/cardano/packages/cardano-wallet-core.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-wallet-launcher.nix b/pkgs/applications/blockchains/cardano/packages/cardano-wallet-launcher.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-wallet-test-utils.nix b/pkgs/applications/blockchains/cardano/packages/cardano-wallet-test-utils.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/cardano-wallet.nix b/pkgs/applications/blockchains/cardano/packages/cardano-wallet.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/compact-map.nix b/pkgs/applications/blockchains/cardano/packages/compact-map.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/contra-tracer.nix b/pkgs/applications/blockchains/cardano/packages/contra-tracer.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/dbvar.nix b/pkgs/applications/blockchains/cardano/packages/dbvar.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/fake-pab.nix b/pkgs/applications/blockchains/cardano/packages/fake-pab.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/flat.nix b/pkgs/applications/blockchains/cardano/packages/flat.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/freer-extras.nix b/pkgs/applications/blockchains/cardano/packages/freer-extras.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/goblins.nix b/pkgs/applications/blockchains/cardano/packages/goblins.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/hedgehog-extras.nix b/pkgs/applications/blockchains/cardano/packages/hedgehog-extras.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/io-classes.nix b/pkgs/applications/blockchains/cardano/packages/io-classes.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/io-sim.nix b/pkgs/applications/blockchains/cardano/packages/io-sim.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/iohk-monitoring.nix b/pkgs/applications/blockchains/cardano/packages/iohk-monitoring.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ledger-state.nix b/pkgs/applications/blockchains/cardano/packages/ledger-state.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-aggregation.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-aggregation.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-editor.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-editor.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-ekg.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-ekg.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-graylog.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-graylog.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-monitoring.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-monitoring.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-trace-acceptor.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-trace-acceptor.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-backend-trace-forwarder.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-backend-trace-forwarder.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-examples.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-examples.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/lobemo-scribe-systemd.nix b/pkgs/applications/blockchains/cardano/packages/lobemo-scribe-systemd.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/marlowe-actus.nix b/pkgs/applications/blockchains/cardano/packages/marlowe-actus.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/marlowe-dashboard-server.nix b/pkgs/applications/blockchains/cardano/packages/marlowe-dashboard-server.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/marlowe-playground-server.nix b/pkgs/applications/blockchains/cardano/packages/marlowe-playground-server.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/marlowe-symbolic.nix b/pkgs/applications/blockchains/cardano/packages/marlowe-symbolic.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/marlowe.nix b/pkgs/applications/blockchains/cardano/packages/marlowe.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/measures.nix b/pkgs/applications/blockchains/cardano/packages/measures.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/monoidal-synchronisation.nix b/pkgs/applications/blockchains/cardano/packages/monoidal-synchronisation.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/network-mux.nix b/pkgs/applications/blockchains/cardano/packages/network-mux.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/non-integral.nix b/pkgs/applications/blockchains/cardano/packages/non-integral.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ntp-client.nix b/pkgs/applications/blockchains/cardano/packages/ntp-client.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/optparse-applicative-fork.nix b/pkgs/applications/blockchains/cardano/packages/optparse-applicative-fork.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/orphans-deriving-via.nix b/pkgs/applications/blockchains/cardano/packages/orphans-deriving-via.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byron-test.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byron-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byron.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byron.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byronspec.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-byronspec.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-cardano-test.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-cardano-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-cardano.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-cardano.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-mock-test.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-mock-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-mock.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-mock.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-protocol.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-protocol.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-shelley-test.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-shelley-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-shelley.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-shelley.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-test.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-consensus.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-network-framework.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-network-framework.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-network-testing.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-network-testing.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/ouroboros-network.nix b/pkgs/applications/blockchains/cardano/packages/ouroboros-network.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/playground-common.nix b/pkgs/applications/blockchains/cardano/packages/playground-common.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-benchmark.nix b/pkgs/applications/blockchains/cardano/packages/plutus-benchmark.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-chain-index.nix b/pkgs/applications/blockchains/cardano/packages/plutus-chain-index.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-contract.nix b/pkgs/applications/blockchains/cardano/packages/plutus-contract.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-core.nix b/pkgs/applications/blockchains/cardano/packages/plutus-core.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-errors.nix b/pkgs/applications/blockchains/cardano/packages/plutus-errors.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-example.nix b/pkgs/applications/blockchains/cardano/packages/plutus-example.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-ghc-stub.nix b/pkgs/applications/blockchains/cardano/packages/plutus-ghc-stub.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-ledger-api.nix b/pkgs/applications/blockchains/cardano/packages/plutus-ledger-api.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-ledger.nix b/pkgs/applications/blockchains/cardano/packages/plutus-ledger.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-metatheory.nix b/pkgs/applications/blockchains/cardano/packages/plutus-metatheory.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-pab.nix b/pkgs/applications/blockchains/cardano/packages/plutus-pab.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-playground-server.nix b/pkgs/applications/blockchains/cardano/packages/plutus-playground-server.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-preprocessor.nix b/pkgs/applications/blockchains/cardano/packages/plutus-preprocessor.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-tx-plugin.nix b/pkgs/applications/blockchains/cardano/packages/plutus-tx-plugin.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-tx.nix b/pkgs/applications/blockchains/cardano/packages/plutus-tx.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/plutus-use-cases.nix b/pkgs/applications/blockchains/cardano/packages/plutus-use-cases.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/prettyprinter-configurable.nix b/pkgs/applications/blockchains/cardano/packages/prettyprinter-configurable.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/quickcheck-dynamic.nix b/pkgs/applications/blockchains/cardano/packages/quickcheck-dynamic.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/set-algebra.nix b/pkgs/applications/blockchains/cardano/packages/set-algebra.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/small-steps-test.nix b/pkgs/applications/blockchains/cardano/packages/small-steps-test.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/small-steps.nix b/pkgs/applications/blockchains/cardano/packages/small-steps.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/strict-containers.nix b/pkgs/applications/blockchains/cardano/packages/strict-containers.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/strict-non-empty-containers.nix b/pkgs/applications/blockchains/cardano/packages/strict-non-empty-containers.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/strict-stm.nix b/pkgs/applications/blockchains/cardano/packages/strict-stm.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/text-class.nix b/pkgs/applications/blockchains/cardano/packages/text-class.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/trace-dispatcher.nix b/pkgs/applications/blockchains/cardano/packages/trace-dispatcher.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/trace-forward.nix b/pkgs/applications/blockchains/cardano/packages/trace-forward.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/trace-resources.nix b/pkgs/applications/blockchains/cardano/packages/trace-resources.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/tracer-transformers.nix b/pkgs/applications/blockchains/cardano/packages/tracer-transformers.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/typed-protocols-cborg.nix b/pkgs/applications/blockchains/cardano/packages/typed-protocols-cborg.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/typed-protocols-examples.nix b/pkgs/applications/blockchains/cardano/packages/typed-protocols-examples.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/typed-protocols.nix b/pkgs/applications/blockchains/cardano/packages/typed-protocols.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/update.sh b/pkgs/applications/blockchains/cardano/packages/update.sh
+diff --git a/pkgs/applications/blockchains/cardano/packages/web-ghc.nix b/pkgs/applications/blockchains/cardano/packages/web-ghc.nix
+diff --git a/pkgs/applications/blockchains/cardano/packages/word-array.nix b/pkgs/applications/blockchains/cardano/packages/word-array.nix
+diff --git a/pkgs/applications/blockchains/cardano/patches/Win32-network-ghc9.patch b/pkgs/applications/blockchains/cardano/patches/Win32-network-ghc9.patch
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+diff --git a/pkgs/development/haskell-modules/patches/gray-code-setup.patch b/pkgs/development/haskell-modules/patches/gray-code-setup.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a71f6dbbf2d5bd6dbdbf02c42753765b38c4c471.patch
