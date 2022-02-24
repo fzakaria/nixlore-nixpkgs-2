@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyrus_sasl: 2.1.27 -> 2.1.28
-Date: Thu, 24 Feb 2022 16:42:39 +0000
-Message-ID: <161417.c1050047144@nixpkgs.nixlore.dev>
-In-Reply-To: <161417@nixpkgs.nixlore.dev>
-References: <161417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.1.17 -> 1.2.0
+Date: Thu, 24 Feb 2022 16:45:18 +0000
+Message-ID: <161430.merged.1645721118@nixpkgs.nixlore.dev>
+In-Reply-To: <161430@nixpkgs.nixlore.dev>
+References: <161430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161417#issuecomment-1050047144
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161430
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated.
+Merged into master as 3473f50affc66bc1965c445bf8ebd8620d738186.
