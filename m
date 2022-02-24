@@ -1,41 +1,253 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vdirsyncer: init
-Date: Thu, 24 Feb 2022 10:18:17 +0000
-Message-ID: <161640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vdirsyncer: init
+Date: Thu, 24 Feb 2022 10:18:18 +0000
+Message-ID: <161640.patch.72ee279ab451@nixpkgs.nixlore.dev>
+In-Reply-To: <161640@nixpkgs.nixlore.dev>
+References: <161640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161640/commits/72ee279ab451d7e7b7b0cb0f4df433967c4c745e
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Configure timed vdirsyncer services in nixos.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+inspired by borgbackup
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161640
-base-commit: 86ad681303d9bc567cca762b239f3fde0b951d64
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/vdirsyncer.nix        | 214 ++++++++++++++++++
+ 2 files changed, 215 insertions(+)
+ create mode 100644 nixos/modules/services/networking/vdirsyncer.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5c59e41bbc08..0d68a87f96a4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -979,6 +979,7 @@
+   ./services/video/rtsp-simple-server.nix
+   ./services/networking/uptermd.nix
+   ./services/networking/v2ray.nix
++  ./services/networking/vdirsyncer.nix
+   ./services/networking/vsftpd.nix
+   ./services/networking/wasabibackend.nix
+   ./services/networking/websockify.nix
+diff --git a/nixos/modules/services/networking/vdirsyncer.nix b/nixos/modules/services/networking/vdirsyncer.nix
+new file mode 100644
+index 000000000000..c818b640a41d
+--- /dev/null
++++ b/nixos/modules/services/networking/vdirsyncer.nix
+@@ -0,0 +1,214 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.vdirsyncer;
++
++  toIniJson = with generators; toINI {
++    mkKeyValue = mkKeyValueDefault {
++      mkValueString = builtins.toJSON;
++    } "=";
++  };
++
++  toConfigFile = name: cfg':
++    if
++      cfg'.configFile != null
++    then
++      cfg'.configFile
++    else
++      pkgs.writeText "vdirsyncer-${name}.conf" (toIniJson (
++        {
++          general = cfg'.config.general // (lib.optionalAttrs (cfg'.config.statusPath == null) {
++            status_path = "/var/lib/vdirsyncer/${name}";
++          });
++        } // (
++          mapAttrs' (name: nameValuePair "pair ${name}") cfg'.config.pairs
++        ) // (
++          mapAttrs' (name: nameValuePair "storage ${name}") cfg'.config.storages
++        )
++      ));
++
++  userUnitConfig = name: cfg': {
++    serviceConfig = {
++      User = if cfg'.user == null then "vdirsyncer" else cfg'.user;
++      Group = if cfg'.group == null then "vdirsyncer" else cfg'.group;
++    }  // (optionalAttrs (cfg'.user == null) {
++      DynamicUser = true;
++    }) // (optionalAttrs (cfg'.additionalGroups != []) {
++      SupplementaryGroups = cfg'.additionalGroups;
++    }) // (optionalAttrs (cfg'.config.statusPath == null) {
++      StateDirectory = "vdirsyncer/${name}";
++      StateDirectoryMode = "0700";
++    });
++  };
++
++  commonUnitConfig = {
++    after = [ "network.target" ];
++    serviceConfig = {
++      Type = "oneshot";
++      # Sandboxing
++      PrivateTmp = true;
++      NoNewPrivileges = true;
++      ProtectSystem = "strict";
++      ProtectHome = true;
++      ProtectKernelTunables = true;
++      ProtectKernelModules = true;
++      ProtectControlGroups = true;
++      RestrictNamespaces = true;
++      MemoryDenyWriteExecute = true;
++      RestrictRealtime = true;
++      RestrictSUIDSGID = true;
++      RestrictAddressFamilies = "AF_INET AF_INET6";
++      LockPersonality = true;
++    };
++  };
++
++in
++{
++  options = {
++    services.vdirsyncer = {
++      enable = mkEnableOption (mdDoc "vdirsyncer");
++
++      package = mkPackageOption pkgs "vdirsyncer" {};
++
++      jobs = mkOption {
++        description = mdDoc "vdirsyncer job configurations";
++        type = types.attrsOf (types.submodule {
++          options = {
++            enable = (mkEnableOption (mdDoc "this vdirsyncer job")) // {
++              default = true;
++              example = false;
++            };
++
++            user = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = mdDoc ''
++                User account to run vdirsyncer as, otherwise as a systemd
++                dynamic user
++              '';
++            };
++
++            group = mkOption {
++              type = types.nullOr types.str;
++              default = null;
++              description = mdDoc "group to run vdirsyncer as";
++            };
++
++            additionalGroups = mkOption {
++              type = types.listOf types.str;
++              default = [];
++              description = mdDoc "additional groups to add the dynamic user to";
++            };
++
++            forceDiscover = mkOption {
++              type = types.bool;
++              default = false;
++              description = literalMD ''
++                Run `yes | vdirsyncer discover` prior to `vdirsyncer sync`
++              '';
++            };
++
++            timerConfig = mkOption {
++              type = types.attrs;
++              default = {
++                OnBootSec = "1h";
++                OnUnitActiveSec = "6h";
++              };
++              description = mdDoc "systemd timer configuration";
++            };
++
++            configFile = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = mdDoc "existing configuration file";
++            };
++
++            config = {
++              statusPath = mkOption {
++                type = types.nullOr types.str;
++                default = null;
++                defaultText = literalExpression "/var/lib/vdirsyncer/\${attrName}";
++                description = mdDoc "vdirsyncer's status path";
++              };
++
++              general = mkOption {
++                type = types.attrs;
++                default = {};
++                description = mdDoc "general configuration";
++              };
++
++              pairs = mkOption {
++                type = types.attrsOf types.attrs;
++                default = {};
++                description = mdDoc "vdirsyncer pair configurations";
++                example = literalExpression ''
++                  {
++                    my_contacts = {
++                      a = "my_cloud_contacts";
++                      b = "my_local_contacts";
++                      collections = [ "from a" ];
++                      conflict_resolution = "a wins";
++                      metadata = [ "color" "displayname" ];
++                    };
++                  };
++                '';
++              };
++
++              storages = mkOption {
++                type = types.attrsOf types.attrs;
++                default = {};
++                description = mdDoc "vdirsyncer storage configurations";
++                example = literalExpression ''
++                  {
++                    my_cloud_contacts = {
++                      type = "carddav";
++                      url = "https://dav.example.com/";
++                      read_only = true;
++                      username = "user";
++                      "password.fetch" = [ "command" "cat" "/etc/vdirsyncer/cloud.passwd" ];
++                    };
++                    my_local_contacts = {
++                      type = "carddav";
++                      url = "https://localhost/";
++                      username = "user";
++                      "password.fetch" = [ "command" "cat" "/etc/vdirsyncer/local.passwd" ];
++                    };
++                  }
++                '';
++              };
++            };
++          };
++        });
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services = mapAttrs' (name: cfg': nameValuePair "vdirsyncer@${name}" (
++      foldr recursiveUpdate {} [
++        commonUnitConfig
++        (userUnitConfig name cfg')
++        {
++          description = "synchronize calendars and contacts (${name})";
++          environment.VDIRSYNCER_CONFIG = toConfigFile name cfg';
++          serviceConfig.ExecStart =
++            (optional cfg'.forceDiscover (
++              pkgs.writeShellScript "vdirsyncer-discover-yes" ''
++                set -e
++                yes | ${cfg.package}/bin/vdirsyncer discover
++              ''
++            )) ++ [ "${cfg.package}/bin/vdirsyncer sync" ];
++        }
++      ]
++    )) (filterAttrs (name: cfg': cfg'.enable) cfg.jobs);
++
++    systemd.timers = mapAttrs' (name: cfg': nameValuePair "vdirsyncer@${name}" {
++      wantedBy = [ "timers.target" ];
++      description = "synchronize calendars and contacts (${name})";
++      inherit (cfg') timerConfig;
++    }) cfg.jobs;
++  };
++}
