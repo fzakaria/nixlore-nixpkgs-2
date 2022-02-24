@@ -1,60 +1,40 @@
-From: "TripleK2004" <TripleK2004@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: File picker issue while running appimages with appimage-run
-Date: Thu, 24 Feb 2022 13:26:19 +0000
-Message-ID: <161658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mailchecker: 4.1.12 -> 4.1.13
+Date: Thu, 24 Feb 2022 13:26:54 +0000
+Message-ID: <161659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161658
-X-GitHub-Login: TripleK2004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161659
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-While running appimages with appimage-run when some file has to be imported usually file pickers are used, which is related to gsettings-desktop-schemas package (i have it installed) , but exits with an error
+###### Motivation for this change
+https://github.com/FGRibreau/mailchecker/blob/master/CHANGELOG.md#v4113-20220223-1652-0000
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Download an app image like a browser
-2. Press ctrl+o
+###### Things done
 
-### Expected behavior
-File picker should open up
-
-### Additional context
-I tried using appimageTools with profile
-      profile = ''
-        export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
-      '';
-it does open but when clicked or resized exits with 
-```console
-The error was 'BadShmSeg (invalid shared segment parameter)'.
-  (Details: serial 1299 error_code 128 request_code 130 (MIT-SHM) minor_code 3)
-  (Note to programmers: normally, X errors are reported asynchronously;
-   that is, you will receive the error a while after causing it.
-   To debug your program, run it with the GDK_SYNCHRONIZE environment
-   variable to change this behavior. You can then get a meaningful
-   backtrace from your debugger if you break on the gdk_x_error() function.)
-```
-
-### Console log
-```console
-LibreWolf.x86_64.AppImage installed in /home/triplek/.cache/appimage-run/936079d96234fa9164d784007cf268c2a751872a39b5a39b677f3d50cdf995ed
-Crash Annotation GraphicsCriticalError: |[0][GFX1-]: glxtest: libpci missing (t=1.28567) [GFX1-]: glxtest: libpci missing
-ATTENTION: default value of option mesa_glthread overridden by environment.
-ATTENTION: default value of option mesa_glthread overridden by environment.
-ATTENTION: default value of option mesa_glthread overridden by environment.
-ATTENTION: default value of option mesa_glthread overridden by environment.
-JavaScript error: resource://gre/modules/XULStore.jsm, line 66: Error: Can't find profile directory.
-
-(librewolf:16732): GLib-GIO-ERROR **: 13:16:44.103: No GSettings schemas are installed on the system
-Exiting due to channel error.
-Exiting due to channel error.
-Exiting due to channel error.
-Exiting due to channel error.
-Exiting due to channel error.
-/tmp/nix-shell-16705-0/rc: line 1: 16730 Trace/breakpoint trap   (core dumped) appimage-run ./LibreWolf.x86_64.AppImage
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161658
+GitHub: https://github.com/NixOS/nixpkgs/pull/161659
+base-commit: 502a18951ea3aee81231a0fd4b81a1464c747d59
