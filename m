@@ -1,41 +1,62 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundfont-ydp-grand: init at unstable-2016-08-04
-Date: Thu, 24 Feb 2022 00:34:57 +0000
-Message-ID: <161597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundfont-ydp-grand: init at unstable-2016-08-04
+Date: Thu, 24 Feb 2022 00:34:58 +0000
+Message-ID: <161597.patch.00012761573e@nixpkgs.nixlore.dev>
+In-Reply-To: <161597@nixpkgs.nixlore.dev>
+References: <161597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161597/commits/00012761573e1768c08dafec5056887479e509df
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The other packaged soundfont doesn't sound that good..
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161597
-base-commit: 83b86a99b5cc9851e5ff42450b3fc567169a81f3
+ pkgs/data/soundfonts/ydp-grand/default.nix | 23 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/data/soundfonts/ydp-grand/default.nix
+
+diff --git a/pkgs/data/soundfonts/ydp-grand/default.nix b/pkgs/data/soundfonts/ydp-grand/default.nix
+new file mode 100644
+index 000000000000..3b44b712139e
+--- /dev/null
++++ b/pkgs/data/soundfonts/ydp-grand/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchurl }:
++
++stdenv.mkDerivation {
++  name = "ydp-grand";
++  version = "unstable-2016-08-04";
++
++  src = fetchurl {
++    url = "https://freepats.zenvoid.org/Piano/YDP-GrandPiano/YDP-GrandPiano-SF2-20160804.tar.bz2";
++    sha256 = "sha256-0kPcPhgqYN8qFukoKMGCHPPrV0i0Xi4r3Pqc968FYCY=";
++  };
++
++  installPhase = ''
++    install -Dm644 YDP-GrandPiano-*.sf2 $out/share/soundfonts/YDP-GrandPiano.sf2
++  '';
++
++  meta = with lib; {
++    description = "Acoustic grand piano soundfont";
++    homepage = "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html";
++    license = licenses.cc-by-30;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ckie ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82bd5f88666f..5e866829bcef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23908,6 +23908,8 @@ with pkgs;
+ 
+   soundfont-fluid = callPackage ../data/soundfonts/fluid { };
+ 
++  soundfont-ydp-grand = callPackage ../data/soundfonts/ydp-grand { };
++
+   spdx-license-list-data = callPackage ../data/misc/spdx-license-list-data { };
+ 
+   stdmanpages = callPackage ../data/documentation/std-man-pages { };
