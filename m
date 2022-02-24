@@ -1,53 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keithy" <keithy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.b2sdk: add format
-Date: Thu, 24 Feb 2022 03:14:05 +0000
-Message-ID: <161609.patch.c8d355433e47@nixpkgs.nixlore.dev>
-In-Reply-To: <161609@nixpkgs.nixlore.dev>
-References: <161609@nixpkgs.nixlore.dev>
+Subject: Second Interface (wlp3s0) does not have external connectivity.
+Date: Thu, 24 Feb 2022 03:27:21 +0000
+Message-ID: <161610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161609/commits/c8d355433e47067c2cab8a9049a060cc9f1699eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161610
+X-GitHub-Login: keithy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/b2sdk/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### Describe the bug
+A wired connection (enp0s10) works well until a wireless connection managed by wpa_supplicant (wlp3s0) is added.
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index c36435b22975..2adc8b784f10 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -3,7 +3,6 @@
- , buildPythonPackage
- , fetchPypi
- , importlib-metadata
--, isPy27
- , logfury
- , pytestCheckHook
- , pytest-lazy-fixture
-@@ -17,11 +16,13 @@
- buildPythonPackage rec {
-   pname = "b2sdk";
-   version = "1.14.1";
--  disabled = isPy27;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-fYOeyhKm9mRT61NcQVaXFKeRC8AS9lfIZMO/s6iFaeg=";
-+    hash = "sha256-fYOeyhKm9mRT61NcQVaXFKeRC8AS9lfIZMO/s6iFaeg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -65,5 +66,6 @@ buildPythonPackage rec {
-     description = "Client library and utilities for access to B2 Cloud Storage (backblaze)";
-     homepage = "https://github.com/Backblaze/b2-sdk-python";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+1. Firstly the wireless seems to automatically get priority, 
+2. Outward connections are blocked by the firewall on that interface.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Using the wpa_supplicant to manage a wireless interface, in addition to the existing wired interface.
+2. ssh router -B wlp3s0 -vvv 
+```
+debug1: Connecting to router [10.11.12.1] port 22.
+debug3: set_sock_tos: set socket 3 IP_TOS 0x48
+debug1: ssh_create_socket: bound to 10.11.12.6
+
+$> netstat -an | grep 10.11.12.1
+tcp        0      1 10.11.12.6:46339        10.11.12.1:22           SYN_SENT
+```
+### Additional context
+A working configuration
+```
+  # prioritise wired over wireless
+  networking.dhcpcd.extraConfig = ''
+
+      interface enp0s10
+      metric 100
+
+      interface wlp3s0
+      metric 200
+    '';
+  networking.firewall.enable = true;
+  networking.firewall.interfaces."wlp3s0" = { allowedTCPPorts = [22]; };
+  networking.firewall.checkReversePath = false;
+```
+### Notify maintainers
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.22, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161610
