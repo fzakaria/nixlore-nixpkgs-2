@@ -1,23 +1,32 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pwgen_secure: fix missing words.txt
-Date: Thu, 24 Feb 2022 14:59:57 +0000
-Message-ID: <161585.c1049946807@nixpkgs.nixlore.dev>
-In-Reply-To: <161585@nixpkgs.nixlore.dev>
-References: <161585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble,murmur: 1.3.4 -> 1.4.231
+Date: Thu, 24 Feb 2022 15:00:19 +0000
+Message-ID: <161663.rc813965106@nixpkgs.nixlore.dev>
+In-Reply-To: <161663.rc813939133@nixpkgs.nixlore.dev>
+References: <161663@nixpkgs.nixlore.dev> <161663.rc813939133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161585#issuecomment-1049946807
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161663#discussion_r813965106
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to help test this bugfix =/ This is the only way I know how to test such PRs:
-```bash
-nix run github:peterhoeg/nixpkgs/f/pwgen_secure#spwgen w
-error: cannot find flake attribute 'github:peterhoeg/nixpkgs/f/pwgen_secure#spwgen'
-```
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -72,66 +49,63 @@ let
+> [...]
+> +      ++ lib.optional pulseSupport libpulseaudio
+> +      ++ lib.optional pipewireSupport pipewire;
+>  
+>      configureFlags = [
+> -      "CONFIG+=no-server"
+> -    ];
+> +      "-D server=OFF"
+> +      "-D bundled-celt=ON"
 
-This is how I've helped testing #157907, if you've got another equally simple/flaked way, please let me know!
+Answer from one of the developers:
+> It has to be version 0.7 - everything else won't work
+> If your repo's celt version matches this description, that should work as well, but if the user has a different version installed, that will cause issues
+> Thus, I would probably recommend sticking with the bundled option for CELT
 
-Hypothesis: It's because of your `f/` branch prefix?
+Also, looks like they made several patches for celt 0.7.0 https://github.com/mumble-voip/celt-0.7.0/commits/5a16cda6d78cda0cd14eb13c56c65d82724842e5
