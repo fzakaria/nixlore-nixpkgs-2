@@ -1,44 +1,45 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: 2.7.0 -> 2.7.1
-Date: Thu, 24 Feb 2022 19:05:53 +0000
-Message-ID: <161589.c1050168837@nixpkgs.nixlore.dev>
-In-Reply-To: <161589@nixpkgs.nixlore.dev>
-References: <161589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.nano: replace with script using GNU expect
+Date: Thu, 24 Feb 2022 19:28:34 +0000
+Message-ID: <161707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161589#issuecomment-1050168837
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmmmm looks like this causes `umap-learn` to fail by a narrow margin
+###### Motivation for this change
 
-```
-_______________ test_densmap_trustworthiness_on_iris_supervised ________________
+cc @NeQuissimus
 
-iris = {'data': array([[5.1, 3.5, 1.4, 0.2],
-       [4.9, 3. , 1.4, 0.2],
-       [4.7, 3.2, 1.3, 0.2],
-       [4.6, 3.1, 1.5,... width (cm)', 'petal length (cm)', 'petal width (cm)'], 'filename': 'iris.csv', 'data_module': 'sklearn.datasets.data'}
+There was no real reason to have a NixOS test for nano, might as well use the right tool for the job. Not sure if the style I used here (seperate file with `callPackage`) is encouraged, would like some feedback on that. Should be a lot quicker, easier to run, and work on MacOS as well.
 
-    def test_densmap_trustworthiness_on_iris_supervised(iris):
-        densmap_iris_model = UMAP(
-            n_neighbors=10,
-            min_dist=0.01,
-            random_state=42,
-            densmap=True,
-            verbose=True,
-        ).fit(iris.data, y=iris.target)
-        embedding = densmap_iris_model.embedding_
-        trust = trustworthiness(iris.data, embedding, n_neighbors=10)
->       assert (
-            trust >= 0.97
-        ), "Insufficiently trustworthy embedding for" "iris dataset: {}".format(trust)
-E       AssertionError: Insufficiently trustworthy embedding foriris dataset: 0.9679405204460967
-E       assert 0.9679405204460967 >= 0.97
+If this is merged I'd love to write some other tests for other popular TUI packages (htop and such)
 
-umap/tests/test_densmap.py:78: AssertionError
-```
+###### Things done
 
-Edit: but it fails on my system on `master` anyway so probably unrelated.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161707
+base-commit: 2159235eed59861476469311dc6b31b967ea0617
