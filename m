@@ -1,19 +1,27 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2022.02.01-16.53.14 -> 2022.02.23-12.12.12
-Date: Thu, 24 Feb 2022 14:40:52 +0000
-Message-ID: <161653.c1049927541@nixpkgs.nixlore.dev>
-In-Reply-To: <161653@nixpkgs.nixlore.dev>
-References: <161653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble,murmur: 1.3.4 -> 1.4.231
+Date: Thu, 24 Feb 2022 14:43:01 +0000
+Message-ID: <161663.rc813947403@nixpkgs.nixlore.dev>
+In-Reply-To: <161663.patch.c267e9ce37dd@nixpkgs.nixlore.dev>
+References: <161663@nixpkgs.nixlore.dev> <161663.patch.c267e9ce37dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161653#issuecomment-1049927541
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161663#discussion_r813947403
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161653` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -1,62 +1,39 @@
+> [...]
+>  , avahi, boost, libopus, libsndfile, protobuf, speex, libcap
+>  , alsa-lib, python3
+>  , rnnoise
+>  , jackSupport ? false, libjack2
+>  , speechdSupport ? false, speechd
+>  , pulseSupport ? false, libpulseaudio
+> -, iceSupport ? false, zeroc-ice
+> +, pipewireSupport ? false, pipewire
 
-  1 package built:
-
-- clojure-lsp
+Can we enable this by default? Many people are running native Pipewire already.
