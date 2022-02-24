@@ -1,19 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix nvidia vulkan steam
-Date: Thu, 24 Feb 2022 16:57:50 +0000
-Message-ID: <161576.r892726800@nixpkgs.nixlore.dev>
-In-Reply-To: <161576@nixpkgs.nixlore.dev>
-References: <161576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromamba: 0.18.1 -> 0.21.2
+Date: Thu, 24 Feb 2022 16:58:45 +0000
+Message-ID: <161666.r892728036@nixpkgs.nixlore.dev>
+In-Reply-To: <161666@nixpkgs.nixlore.dev>
+References: <161666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161576#pullrequestreview-892726800
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161666#pullrequestreview-892728036
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Talos Principle (native Linux, Vulkan) works on AMD. DotA 2 segfaults in libtier0.so which seems unrelated to this change.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Reviewed-by: mausch <mausch@users.noreply.github.com>
