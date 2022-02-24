@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.58.1 -> 1.59.0
-Date: Thu, 24 Feb 2022 22:38:57 +0000
-Message-ID: <161726.c1050331830@nixpkgs.nixlore.dev>
-In-Reply-To: <161726@nixpkgs.nixlore.dev>
-References: <161726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] seatd: 0.6.3 -> 0.6.4
+Date: Thu, 24 Feb 2022 22:41:48 +0000
+Message-ID: <161738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161726#issuecomment-1050331830
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161738
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build `fd` on `x86_64-darwin`.
+Bot-based backport to `release-21.11`, triggered by a label in #161291.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161738
+base-commit: 9a4a51bb8381ad320b5167d9bc76edeedd827b93
