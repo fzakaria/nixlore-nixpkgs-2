@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.7.2 -> 14.7.3
-Date: Thu, 24 Feb 2022 08:58:53 +0000
-Message-ID: <161563.merged.1645693133@nixpkgs.nixlore.dev>
-In-Reply-To: <161563@nixpkgs.nixlore.dev>
-References: <161563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-scripts: init autocrop, autodeint
+Date: Thu, 24 Feb 2022 09:13:42 +0000
+Message-ID: <161599.c1049643807@nixpkgs.nixlore.dev>
+In-Reply-To: <161599@nixpkgs.nixlore.dev>
+References: <161599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161563
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161599#issuecomment-1049643807
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 5785efcf72bc1624bd7ba6232ebc7bffeee8b229.
+Result of `nixpkgs-review pr 161599` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
