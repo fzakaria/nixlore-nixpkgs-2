@@ -1,13 +1,13 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Thu, 24 Feb 2022 09:30:42 +0000
-Message-ID: <99330.rc813696798@nixpkgs.nixlore.dev>
+Date: Thu, 24 Feb 2022 10:24:42 +0000
+Message-ID: <99330.rc813742627@nixpkgs.nixlore.dev>
 In-Reply-To: <99330.rc799021629@nixpkgs.nixlore.dev>
 References: <99330@nixpkgs.nixlore.dev> <99330.rc799021629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r813696798
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r813742627
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      # that the env vars are interpreted at runtime and not during installPhase.
 > +      runtimePath = "\\\${XDG_CACHE_HOME:-\\$HOME/.cache}/jdt-language-server";
 
-@matt-snider that's strange.
-I have a package built from the milestone binaries [in my NUR repo](https://github.com/MrcJkb/nur-packages/blob/master/pkgs/eclipse-jdt-language-server/derivation.nix) that works fine.
-It does have some additional flags that are not set in your launcher, namely:
+@MrcJkb Ahh that works! Thank you for the tip that's much cleaner now. You can see the change [here](https://github.com/NixOS/nixpkgs/compare/02859e85bad35b5ec1832fc8008d7ffdec0e279d..0202ad1ef92e385a5445092239ad1f1e1dc2cbf3).
 
-```
--Dosgi.checkConfiguration=true 
--Dosgi.configuration.cascaded=true
-```
-And I use the `-Dosgi.sharedConfiguration.area` option instead of the `--configuration` flag.
-Some of the flags you have set are missing in my wrapper, too (e.g. the module path configurations and the log level).
-I don't have time today, but I hope to check out your branch this weekend and play around with it.
+The problem was that I was setting all of the flags you did including `-Dosgi.sharedConfiguration.area=$out/share/config` but didn't leave out `-configuration`.
+
+It would be great if you and any others could test out the derivation and make sure it still works properly for their use cases @Jumziey @winston0410
