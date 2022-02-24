@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mailchecker: 4.1.12 -> 4.1.13
-Date: Thu, 24 Feb 2022 17:46:22 +0000
-Message-ID: <161696.patch.d6143851fe08@nixpkgs.nixlore.dev>
-In-Reply-To: <161696@nixpkgs.nixlore.dev>
-References: <161696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeconform: 0.4.12 -> 0.4.13
+Date: Thu, 24 Feb 2022 17:46:57 +0000
+Message-ID: <161648.r892784427@nixpkgs.nixlore.dev>
+In-Reply-To: <161648@nixpkgs.nixlore.dev>
+References: <161648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161696/commits/d6143851fe089842cc6f59d1aef4e80707a006d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161648#pullrequestreview-892784427
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index 23146a4f5a7c..ab609b597a4e 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "4.1.12";
-+  version = "4.1.13";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AqpT2Mqo5bjmKsu6WzVw/+AUOaSwlDfmXO0ufB6uc8A=";
-+    hash = "sha256-4ez18K9ksVGjzspHHcw/Ja6hxoKTkYLBFn65m7VBWYk=";
-   };
- 
-   # Module has no tests
+Reviewed-by: j4m3s-s <j4m3s-s@users.noreply.github.com>
