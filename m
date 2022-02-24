@@ -1,13 +1,13 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
-Date: Tue, 22 Feb 2022 22:26:51 +0000
-Message-ID: <99330.rc812412145@nixpkgs.nixlore.dev>
+Date: Thu, 24 Feb 2022 09:30:42 +0000
+Message-ID: <99330.rc813696798@nixpkgs.nixlore.dev>
 In-Reply-To: <99330.rc799021629@nixpkgs.nixlore.dev>
 References: <99330@nixpkgs.nixlore.dev> <99330.rc799021629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r812412145
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r813696798
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +      # that the env vars are interpreted at runtime and not during installPhase.
 > +      runtimePath = "\\\${XDG_CACHE_HOME:-\\$HOME/.cache}/jdt-language-server";
 
-See [most recent change](https://github.com/NixOS/nixpkgs/compare/a87a0389497da96ac14fc927a0306bdfb4aca6a8..02859e85bad35b5ec1832fc8008d7ffdec0e279d) where I moved `-data` to a caller-specified option
+@matt-snider that's strange.
+I have a package built from the milestone binaries [in my NUR repo](https://github.com/MrcJkb/nur-packages/blob/master/pkgs/eclipse-jdt-language-server/derivation.nix) that works fine.
+It does have some additional flags that are not set in your launcher, namely:
+
+```
+-Dosgi.checkConfiguration=true 
+-Dosgi.configuration.cascaded=true
+```
+And I use the `-Dosgi.sharedConfiguration.area` option instead of the `--configuration` flag.
+Some of the flags you have set are missing in my wrapper, too (e.g. the module path configurations and the log level).
+I don't have time today, but I hope to check out your branch this weekend and play around with it.
