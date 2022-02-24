@@ -1,19 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Thu, 24 Feb 2022 01:31:24 +0000
-Message-ID: <161003.c1049405179@nixpkgs.nixlore.dev>
-In-Reply-To: <161003@nixpkgs.nixlore.dev>
-References: <161003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
+Date: Thu, 24 Feb 2022 01:39:42 +0000
+Message-ID: <160972.c1049408841@nixpkgs.nixlore.dev>
+In-Reply-To: <160972@nixpkgs.nixlore.dev>
+References: <160972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1049405179
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#issuecomment-1049408841
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest push has some bug fixes:
+Unfortunately I have not yet installed NixOS, so it is definitely beyond my abilities at the moment.
 
-* Fix scalable icons, which were using an empty/missing variable (should be `${sharePath}` not `${themePath}`);
-* Properly determine whether a directory has icons to compile; and
-* Create an empty icon when there are no icon theme icons found.
+Learning NixOS is on my to-do list, but there are a few major items ahead of it -- the big ones being finishing the mips64 bootstrap and setting up a hydra instance on mips64.  Those will take some time, however, so I would prefer that it not block this.
