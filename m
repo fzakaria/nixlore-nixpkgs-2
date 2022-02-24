@@ -1,40 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fiona: skip fewer tests
-Date: Thu, 24 Feb 2022 01:08:55 +0000
-Message-ID: <161601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fiona: skip fewer tests
+Date: Thu, 24 Feb 2022 01:08:56 +0000
+Message-ID: <161601.patch.949f04eb543d@nixpkgs.nixlore.dev>
+In-Reply-To: <161601@nixpkgs.nixlore.dev>
+References: <161601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161601/commits/949f04eb543d8e2c9e9e8e232db377146a09e3fe
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Toblerity/Fiona/issues/1012 was resolved
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161601
-base-commit: 71fe1192ce4bb7aa0396676feddbfb25b2a1a8cf
+ pkgs/development/python-modules/fiona/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+index f8fc454e05ee..3cd8eef93277 100644
+--- a/pkgs/development/python-modules/fiona/default.nix
++++ b/pkgs/development/python-modules/fiona/default.nix
+@@ -49,14 +49,6 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Some tests access network, others test packaging
+     "http" "https" "wheel"
+-    # Assert not true
+-    "test_no_append_driver_cannot_append"
+-  ] ++ lib.optionals stdenv.isAarch64 [
+-    # https://github.com/Toblerity/Fiona/issues/1012 the existence of this
+-    # as a bug hasn't been challenged and other distributors seem to also
+-    # be skipping these tests on aarch64, so this is not unique to nixpkgs.
+-    "test_write_or_driver_error"
+-    "test_append_or_driver_error"
+   ];
+ 
+   meta = with lib; {
