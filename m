@@ -1,18 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/networking: Fix link test
-Date: Thu, 24 Feb 2022 22:12:35 +0000
-Message-ID: <161734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/networking: Fix link test
+Date: Thu, 24 Feb 2022 22:12:36 +0000
+Message-ID: <161734.patch.60225c6bbd5c@nixpkgs.nixlore.dev>
+In-Reply-To: <161734@nixpkgs.nixlore.dev>
+References: <161734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161734/commits/60225c6bbd5c5043b7f188bd8cf25d320030c84d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
-Looks like we uncovered a bug in our network tests!
 
 The test was looking at the wrong interface and relying on silly
 behaviour by the dummy driver, which autocreated a `dummy0` interface on
@@ -20,29 +18,20 @@ modprobe.
 
 Fix this by making it look at the actual `foo` interface that the test
 creates.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161734
-base-commit: cb7aad71e54deaaea8cb02c7303f3e081c10a7f8
+ nixos/tests/networking.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 2d68bc859df5..8c9df19f2d58 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -868,7 +868,7 @@ let
+         print(client.succeed("ip l add name foo type dummy"))
+         print(client.succeed("stat /etc/systemd/network/50-foo.link"))
+         client.succeed("udevadm settle")
+-        assert "mtu 1442" in client.succeed("ip l show dummy0")
++        assert "mtu 1442" in client.succeed("ip l show dev foo")
+       '';
+     };
+     wlanInterface = let
