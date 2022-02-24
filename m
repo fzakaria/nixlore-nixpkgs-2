@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kkharji" <kkharji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grcov: init at 0.8.7
-Date: Thu, 24 Feb 2022 01:57:58 +0000
-Message-ID: <160834.r891900967@nixpkgs.nixlore.dev>
-In-Reply-To: <160834@nixpkgs.nixlore.dev>
-References: <160834@nixpkgs.nixlore.dev>
+Subject: Re: Starship prompt failing to build on MacOs
+Date: Thu, 24 Feb 2022 03:48:04 +0000
+Message-ID: <160876.c1049466581@nixpkgs.nixlore.dev>
+In-Reply-To: <160876@nixpkgs.nixlore.dev>
+References: <160876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160834#pullrequestreview-891900967
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1049466581
+X-GitHub-Login: kkharji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Okay Now I'm on 8 error with current master. with total ignorance of buildInputs. ... hacking :)
