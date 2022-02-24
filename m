@@ -1,29 +1,40 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble,murmur: 1.3.4 -> 1.4.231
-Date: Thu, 24 Feb 2022 15:16:04 +0000
-Message-ID: <161663.rc813981916@nixpkgs.nixlore.dev>
-In-Reply-To: <161663.rc813947403@nixpkgs.nixlore.dev>
-References: <161663@nixpkgs.nixlore.dev> <161663.rc813947403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2022-02-23 -> 2022-02-24
+Date: Thu, 24 Feb 2022 15:24:51 +0000
+Message-ID: <161669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161663#discussion_r813981916
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161669
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -1,62 +1,39 @@
-> [...]
->  , avahi, boost, libopus, libsndfile, protobuf, speex, libcap
->  , alsa-lib, python3
->  , rnnoise
->  , jackSupport ? false, libjack2
->  , speechdSupport ? false, speechd
->  , pulseSupport ? false, libpulseaudio
-> -, iceSupport ? false, zeroc-ice
-> +, pipewireSupport ? false, pipewire
+###### Motivation for this change
+update to 2022-02-24
 
-Disabled them again since we enable Pipewire and Pulseaudio in all-packages.nix if `stdenv.isLinux` is true.
+###### Things done
 
-`meta.platforms` is set to `platforms.linux`, so they would be enabled in any case. I assume this was done for cross-platform support. So do we want to enable them by default?
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161669
+base-commit: d013bbaab9d04c070b6c991d86c6a2590441eab5
