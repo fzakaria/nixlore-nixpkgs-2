@@ -1,43 +1,31 @@
-From: "tomcur" <tomcur@users.noreply.github.com>
+From: "Thomas Churchman" <thomas@kepow.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy: make service wait until system is online
-Date: Thu, 24 Feb 2022 12:33:53 +0000
-Message-ID: <161650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy: make service wait until system is online
+Date: Thu, 24 Feb 2022 12:33:54 +0000
+Message-ID: <161650.patch.cea8ee505b98@nixpkgs.nixlore.dev>
+In-Reply-To: <161650@nixpkgs.nixlore.dev>
+References: <161650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161650/commits/cea8ee505b98bbc34be5cb3ca4a774f9aa72ce8b
 X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mopidy requires the system to be online prior to startup.
-
-See https://github.com/mopidy/mopidy/pull/1946 for the motivation of the same change to Mopidy's included systemd service definition.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161650
-base-commit: 408e9de300f1eae941d47f63bbf9439cd81f11d2
+ nixos/modules/services/audio/mopidy.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
+index 9937feadaeb6..decf57e4bc83 100644
+--- a/nixos/modules/services/audio/mopidy.nix
++++ b/nixos/modules/services/audio/mopidy.nix
+@@ -76,7 +76,7 @@ in {
+ 
+     systemd.services.mopidy = {
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" "sound.target" ];
++      after = [ "network-online.target" "sound.target" ];
+       description = "mopidy music player daemon";
+       serviceConfig = {
+         ExecStart = "${mopidyEnv}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)}";
