@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauon: 7.1.1 -> 7.1.2
-Date: Thu, 24 Feb 2022 22:21:17 +0000
-Message-ID: <161736.patch.9887158bced2@nixpkgs.nixlore.dev>
-In-Reply-To: <161736@nixpkgs.nixlore.dev>
-References: <161736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pwgen_secure: fix missing words.txt
+Date: Thu, 24 Feb 2022 22:22:25 +0000
+Message-ID: <161585.c1050321401@nixpkgs.nixlore.dev>
+In-Reply-To: <161585@nixpkgs.nixlore.dev>
+References: <161585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161736/commits/9887158bced2935efde4ef52953e5763b1cab563
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161585#issuecomment-1050321401
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tauon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The binary is called `spwgen`. The path/attribute name of the package is `pwgen-secure`.
 
-diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index 444443cd10c4..7223812e57d3 100644
---- a/pkgs/applications/audio/tauon/default.nix
-+++ b/pkgs/applications/audio/tauon/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tauon";
--  version = "7.1.1";
-+  version = "7.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "TauonMusicBox";
-     rev = "v${version}";
--    sha256 = "sha256-eVliTSFTBG56mU1Crt3syoYxKclz/6W15y/30C+Tf1g=";
-+    sha256 = "sha256-0/xWSae5TD5qI+HgoJ2DAHxqv/Z0E4DGiQhfTA03xkM=";
-   };
- 
-   postPatch = ''
+This so the path is `/nix/store/path-to-pwgen-secure/bin/spwgen`.
+
+Because the meta.mainProgram attribute isn't set, you can't use nix run. You can however use `nix shell`.
+```
+$ nix run pkgs#pwgen-secure
+error: unable to execute '/nix/store/78ym0d5b4ik3rrni53cqrfpyky9hxbvh-pwgen-secure-0.9.1/bin/pwgen-secure': No such file or directory
+$ nix shell nixpkgs#pwgen-secure -c spwgen                                                       
+usage: spwgen [ -v ... ] [options] <class> [<class-option>]
+```
