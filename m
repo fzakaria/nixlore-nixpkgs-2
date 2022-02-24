@@ -1,23 +1,19 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openai: add python3Packages.wandb dependency
-Date: Thu, 24 Feb 2022 23:10:01 +0000
-Message-ID: <161725.rc814347873@nixpkgs.nixlore.dev>
-In-Reply-To: <161725.rc814337128@nixpkgs.nixlore.dev>
-References: <161725@nixpkgs.nixlore.dev> <161725.rc814337128@nixpkgs.nixlore.dev>
+Date: Thu, 24 Feb 2022 23:16:04 +0000
+Message-ID: <161725.c1050353799@nixpkgs.nixlore.dev>
+In-Reply-To: <161725@nixpkgs.nixlore.dev>
+References: <161725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161725#discussion_r814347873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161725#issuecomment-1050353799
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-> @@ -24,10 +26,14 @@ buildPythonPackage rec {
->    disabledTests = [
->      # dns.exception.SyntaxError: protocol not found
->      "test_misc_good_WKS_text"
-> +    # fails if IPv6 isn't available
-> +    "test_resolver_override"
+> Do you need to change it for openai to work? If so: Please add the changes to dnspython in a seperate PR against staging.
 
-You are correct that it does build on Hydra, but it won't build locally on my machine, since the network I'm on doesn't provide IPv6. So seems good to disable it in case people end up building locally.
+@gador, `dnspython` is a dependency of `wandb`. `wandb` isn't required for `openai` to build, but some functionality of the executable isn't available without it, so I'd like to add it.
+
+Just to confirm, you'd like me to make a new PR with the changes to `dnspython`, that targets `staging`, then come back to this PR with that change removed once the new PR lands?
