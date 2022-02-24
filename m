@@ -1,15 +1,17 @@
-From: "drmrcol" <drmrcol@users.noreply.github.com>
+From: "uznog" <uznog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `emacsPackages.map` fails due to hash mismatch
-Date: Thu, 24 Feb 2022 10:59:29 +0000
-Message-ID: <161544.c1049738467@nixpkgs.nixlore.dev>
-In-Reply-To: <161544@nixpkgs.nixlore.dev>
-References: <161544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 8.2.1 > 8.3.0
+Date: Thu, 24 Feb 2022 11:20:42 +0000
+Message-ID: <161419.c1049756985@nixpkgs.nixlore.dev>
+In-Reply-To: <161419@nixpkgs.nixlore.dev>
+References: <161419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161544#issuecomment-1049738467
-X-GitHub-Login: drmrcol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161419#issuecomment-1049756985
+X-GitHub-Login: uznog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres a few days ago you have commited a change (https://github.com/NixOS/nixpkgs/commit/1dc68f203cc0d495dcd271d973590511adb1aaa6) that fixes hashes of some emacs packages from elpa.gnu.org to master.  Could you also add the changes to 21.11 so that your fix is included in the stable branch. Thanks!
+You're totally right, I just thought from my perspective that it would be neat to keep everything organized, even though it wasn't before.
+
+Nonetheless, PR appreciated! :)
