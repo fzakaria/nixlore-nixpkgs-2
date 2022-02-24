@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyhaversion: 21.11.1 -> 22.02.0
-Date: Thu, 24 Feb 2022 18:07:09 +0000
-Message-ID: <161660.c1050121396@nixpkgs.nixlore.dev>
-In-Reply-To: <161660@nixpkgs.nixlore.dev>
-References: <161660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: rename name to pname
+Date: Thu, 24 Feb 2022 18:08:45 +0000
+Message-ID: <161586.merged.1645726125@nixpkgs.nixlore.dev>
+In-Reply-To: <161586@nixpkgs.nixlore.dev>
+References: <161586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161660#issuecomment-1050121396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161586
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into staging as b69be3d855d33ea41d8a240ba0784a130cc98cd8.
