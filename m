@@ -1,93 +1,89 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] python3Packages.msk: init at 0.3.16
-Date: Thu, 24 Feb 2022 00:29:28 +0000
-Message-ID: <161596.patch.8c7555b8b644@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] python3Packages.mycroft-messagebus-client: init at 0.9.6
+Date: Thu, 24 Feb 2022 00:29:29 +0000
+Message-ID: <161596.patch.ed5c399fb83e@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/8c7555b8b644850fb235c3d49c00ed2e227d4ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/ed5c399fb83e00ad2d6c8ac669f129efec533c8a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/msk/default.nix            | 54 +++++++++++++++++++
+ .../mycroft-messagebus-client/default.nix     | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/msk/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mycroft-messagebus-client/default.nix
 
-diff --git a/pkgs/development/python-modules/msk/default.nix b/pkgs/development/python-modules/msk/default.nix
+diff --git a/pkgs/development/python-modules/mycroft-messagebus-client/default.nix b/pkgs/development/python-modules/mycroft-messagebus-client/default.nix
 new file mode 100644
-index 000000000000..958ee3df10b7
+index 000000000000..fc2bcf296463
 --- /dev/null
-+++ b/pkgs/development/python-modules/msk/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/mycroft-messagebus-client/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +
 +# runtime
-+, GitPython
-+, PyGithub
-+, colorama
-+, msm
-+, requests
++, pyee
++, websocket-client
++
++# tests
++, pytestCheckHook
 +}:
 +
 +let
-+  pname = "msm";
-+  version = "0.3.16";
++  pname = "mycroft-messagebus-client";
++  version = "0.9.6";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "MycroftAI";
-+    repo = "mycroft-skills-kit";
-+    rev = "v${version}";
-+    hash = "sha256-yeiDpqaTzFFWXHMyvE8zHWKYoqSEtuU85De9m94+obo=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-u7jpSzuNvO5faAuUv4MOAM37oPVLmLu5ODoKLlZoZUY=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "pyee==8.1.0" "pyee>=8.1.0"
++  '';
++
 +  propagatedBuildInputs = [
-+    GitPython
-+    PyGithub
-+    colorama
-+    msm
-+    requests
++    pyee
++    websocket-client
 +  ];
 +
-+  # no tests
-+  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
 +
 +  pythonImportsCheck = [
-+    "msk"
++    "mycroft_bus_client"
 +  ];
 +
-+
 +  meta = with lib; {
-+    description = "Mycroft Skills Kit";
-+    longDescription = ''
-+      A tool to help with creating, uploading, and upgrading Mycroft
-+      skills on the skills repo.
-+    '';
-+    homepage = "https://github.com/MycroftAI/mycroft-skills-kit";
++    description = "Python module for connecting to the mycroft messagebus";
++    homepage = "https://github.com/MycroftAI/mycroft-messagebus-client";
 +    license = licenses.asl20;
 +    maintainers = teams.mycroft.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 09baf8157f10..b326d1ba78e5 100644
+index b326d1ba78e5..cd8cb92c4993 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5350,6 +5350,8 @@ in {
+@@ -5416,6 +5416,8 @@ in {
  
-   msgpack-numpy = callPackage ../development/python-modules/msgpack-numpy { };
+   mxnet = callPackage ../development/python-modules/mxnet { };
  
-+  msk = callPackage ../development/python-modules/msk { };
++  mycroft-messagebus-client = callPackage ../development/python-modules/mycroft-messagebus-client { };
 +
-   msldap = callPackage ../development/python-modules/msldap { };
+   myfitnesspal = callPackage ../development/python-modules/myfitnesspal { };
  
-   msm = callPackage ../development/python-modules/msm { };
+   mygpoclient = callPackage ../development/python-modules/mygpoclient { };
