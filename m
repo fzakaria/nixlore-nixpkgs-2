@@ -1,38 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] python3Packages.padaos: init at 0.1.10
-Date: Thu, 24 Feb 2022 00:29:30 +0000
-Message-ID: <161596.patch.e56bfaf01f87@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] python3Packages.padatious: init at 0.4.8
+Date: Thu, 24 Feb 2022 00:29:31 +0000
+Message-ID: <161596.patch.9145b96ed770@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/e56bfaf01f87758614ba198cc6f1f5d3bf0ef2b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/9145b96ed770a8962984548817d4b0c4cf10b0df
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/padaos/default.nix         | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/padaos/default.nix
+ .../python-modules/padatious/default.nix      | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/padatious/default.nix
 
-diff --git a/pkgs/development/python-modules/padaos/default.nix b/pkgs/development/python-modules/padaos/default.nix
+diff --git a/pkgs/development/python-modules/padatious/default.nix b/pkgs/development/python-modules/padatious/default.nix
 new file mode 100644
-index 000000000000..bd8d9db74647
+index 000000000000..1a33c0a6ad0c
 --- /dev/null
-+++ b/pkgs/development/python-modules/padaos/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/padatious/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++
++# runtime
++, fann2
++, padaos
++, xxhash
++
++# tests
 +, pytestCheckHook
 +}:
 +
 +let
-+  pname = "padaos";
-+  version = "0.1.10";
++  pname = "padatious";
++  version = "0.4.8";
 +in
 +buildPythonPackage {
 +  inherit pname version;
@@ -40,31 +47,49 @@ index 000000000000..bd8d9db74647
 +
 +  src = fetchFromGitHub {
 +    owner = "MycroftAI";
-+    repo = "padaos";
++    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-fzKewg0olo15b8ce/FMM/0acotSzIYePVq3Arh1lDxM=";
++    hash = "sha256-1vn/UyDSqM//eeSJSMk0ADDGgvCN6ksqty+M5Z+dxwg=";
 +  };
++
++  propagatedBuildInputs = [
++    fann2
++    padaos
++    xxhash
++  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
++  disabledTests = [
++    # uses low timeouts
++    "test_train_timeout_subprocess"
++  ];
++
++  pythonImportsCheck = [
++    "padatious"
++  ];
++
 +  meta = with lib; {
-+    description = "A rigid, lightweight, dead-simple intent parser";
-+    homepage = "https://github.com/MycroftAI/padaos";
-+    license = licenses.mit;
-+    maintainers = teams.mycroft.members;
++    description = "A neural network intent parser";
++    longDescription = ''
++      An efficient and agile neural network intent parser. Padatious is
++      a core component of Mycroft AI.
++    '';
++    homepage = "https://github.com/MycroftAI/padatious";
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd8cb92c4993..af2ff63bec8d 100644
+index af2ff63bec8d..780e9b766474 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5967,6 +5967,8 @@ in {
+@@ -5969,6 +5969,8 @@ in {
  
-   packet-python = callPackage ../development/python-modules/packet-python { };
+   padaos = callPackage ../development/python-modules/padaos { };
  
-+  padaos = callPackage ../development/python-modules/padaos { };
++  padatious = callPackage ../development/python-modules/padatious { };
 +
    pafy = callPackage ../development/python-modules/pafy { };
  
