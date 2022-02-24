@@ -1,50 +1,48 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pwgen_secure: fix missing words.txt
-Date: Thu, 24 Feb 2022 22:12:03 +0000
-Message-ID: <161585.c1050314732@nixpkgs.nixlore.dev>
-In-Reply-To: <161585@nixpkgs.nixlore.dev>
-References: <161585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/networking: Fix link test
+Date: Thu, 24 Feb 2022 22:12:35 +0000
+Message-ID: <161734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161585#issuecomment-1050314732
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161734
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @LunNova: github:nixos/nixpkgs/5a91b5d84bb1ca505d0503dc3d06bc3e7307368c#spwgen
 
-Nice, thanks! =D Didn't think of that, d'uh.
+###### Motivation for this change
+Looks like we uncovered a bug in our network tests!
 
-> @LunNova:  edit: That's not the problem, spwgen isn't the right attr. It's at pwgen-secure.
+The test was looking at the wrong interface and relying on silly
+behaviour by the dummy driver, which autocreated a `dummy0` interface on
+modprobe.
 
-Not sure if we're looking at the same package then?
-```bash
-[2022-02-24 23:09:57] 1 x10an14@home-desktop:~
--> $ pwgen-secure
-pwgen-secure: command not found
-[2022-02-24 23:10:01] 127 x10an14@home-desktop:~
--> $ nix-locate --top-level spwgen
-pwgen-secure.out                                  5,493 x /nix/store/kjbmkx9n0rxf7sggzy3rk12rc36aab4d-pwgen-secure-0.9.1/bin/.spwgen-wrapped
-pwgen-secure.out                                    367 x /nix/store/kjbmkx9n0rxf7sggzy3rk12rc36aab4d-pwgen-secure-0.9.1/bin/spwgen
-[2022-02-24 23:10:26] 0 x10an14@home-desktop:~
--> $ type -a pwgen-secure
-bash: type: pwgen-secure: not found
-[2022-02-24 23:10:33] 1 x10an14@home-desktop:~
--> $ type -a spwgen
-spwgen is /home/x10an14/.nix-profile/bin/spwgen
-spwgen is /run/current-system/sw/bin/spwgen
-[2022-02-24 23:10:38] 0 x10an14@home-desktop:~
--> $ spwgen --help
-usage: spwgen [ -v ... ] [options] <class> [<class-option>]
+Fix this by making it look at the actual `foo` interface that the test
+creates.
 
-options:
-    -v          Be verbose.
-    -d          Debug mode. Same as -vvvvvvvvvvv
-    -t          Show how long it took to generate that password.
-    -n=<count>  Generate n passwords.
-    -a          Show strength analysis of the generated password
+###### Things done
 
-classes:
-(....)
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161734
+base-commit: cb7aad71e54deaaea8cb02c7303f3e081c10a7f8
