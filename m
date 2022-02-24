@@ -1,36 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pytest-console-scripts: 1.2.2 -> 1.3
-Date: Thu, 24 Feb 2022 01:39:31 +0000
-Message-ID: <161604.patch.777d408f7bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytest-console-scripts: clean-ip
+Date: Thu, 24 Feb 2022 01:39:32 +0000
+Message-ID: <161604.patch.2ebe62c929af@nixpkgs.nixlore.dev>
 In-Reply-To: <161604@nixpkgs.nixlore.dev>
 References: <161604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161604/commits/777d408f7bf654547b6e15bde153ace2aece3b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161604/commits/2ebe62c929af98a38ca58449983e4817760970d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-console-scripts/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../pytest-console-scripts/default.nix        | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pytest-console-scripts/default.nix b/pkgs/development/python-modules/pytest-console-scripts/default.nix
-index 609ed9cc343e..76323a3498a9 100644
+index 76323a3498a9..6bc6fb22b031 100644
 --- a/pkgs/development/python-modules/pytest-console-scripts/default.nix
 +++ b/pkgs/development/python-modules/pytest-console-scripts/default.nix
-@@ -9,11 +9,11 @@
+@@ -5,28 +5,41 @@
+ , python
+ , mock
+ , setuptools-scm
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "pytest-console-scripts";
--  version = "1.2.2";
-+  version = "1.3";
+   version = "1.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "caeaaaf57f3a99e4482127e8a18467a1cfd49c92f4b37e5578d0bc40bf1b3394";
-+    sha256 = "sha256-w8rb9nz7MKHrHMHp5py23kTDpkhCbxub9j6F2XNX/H8=";
+-    sha256 = "sha256-w8rb9nz7MKHrHMHp5py23kTDpkhCbxub9j6F2XNX/H8=";
++    hash = "sha256-w8rb9nz7MKHrHMHp5py23kTDpkhCbxub9j6F2XNX/H8=";
    };
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  checkInputs = [
++    mock
++    pytestCheckHook
++  ];
++
    postPatch = ''
-     # setuptools-scm is pinned to <6 because it dropped Python 3.5
+-    # setuptools-scm is pinned to <6 because it dropped Python 3.5
+-    # support.  That's not something that affects us.
+-    substituteInPlace setup.py --replace "'setuptools_scm<6'" "'setuptools_scm'"
+     # Patch the shebang of a script generated during test.
+-    substituteInPlace tests/test_run_scripts.py --replace "#!/usr/bin/env python" "#!${python.interpreter}"
++    substituteInPlace tests/test_run_scripts.py \
++      --replace "#!/usr/bin/env python" "#!${python.interpreter}"
+   '';
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-  nativeBuildInputs = [ setuptools-scm ];
+-
+-  checkInputs = [ mock pytestCheckHook ];
++  pythonImportsCheck = [
++    "pytest_console_scripts"
++  ];
+ 
+   meta = with lib; {
+     description = "Pytest plugin for testing console scripts";
