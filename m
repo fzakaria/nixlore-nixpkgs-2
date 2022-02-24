@@ -1,24 +1,99 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "kkharji" <kkharji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Thu, 24 Feb 2022 07:13:52 +0000
-Message-ID: <161003.c1049559683@nixpkgs.nixlore.dev>
-In-Reply-To: <161003@nixpkgs.nixlore.dev>
-References: <161003@nixpkgs.nixlore.dev>
+Subject: Re: Starship prompt failing to build on MacOs
+Date: Thu, 24 Feb 2022 07:15:34 +0000
+Message-ID: <160876.c1049560736@nixpkgs.nixlore.dev>
+In-Reply-To: <160876@nixpkgs.nixlore.dev>
+References: <160876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1049559683
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160876#issuecomment-1049560736
+X-GitHub-Login: kkharji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I should add that Element starts but doesn’t work for me. The problem is Element’s GitHub authentication flow expects to be able to invoke an `element:` scheme, but `desktopToDarwinBundle` doesn’t implement schemes or mime types currently. If no one else is looking into that, I can take a stab at it in another PR.
+```
+# Foundation # +5 errors
+# CoreFoundation # No difference
+# Cocoa # +15 errors
+# CoreServices # No difference
+Libsystem # -1 error less
+# IOSurface # No difference
+# Security # No difference
+# CoreServices # No difference
+# libiconv # No difference
+# AppKit # +5 errors
+# libdispatch # No difference
+```
+Errors:
+```objc
 
-Ah, I don't see that problem since I use a password/email login rather than github. How do we implement the `element:` schema?  Is this an option in the bundle plist?
+warning: In file included from objc/notify.m:1:
+warning: objc/notify.h:1:9:
+             fatal error: 'Cocoa/Cocoa.h' file not found
+warning: #import <Cocoa/Cocoa.h>
 
-> 
-> There’s also (probably) a code-signing issue on aarch64-darwin. By default, ad hoc signatures use the binary’s name as the identifier. However, for app bundles, macOS will use both the binary’s identifier and the one defined in `Info.plist` when interacting with TCC prompts. specifically, the setting that gets saved in your privacy settings uses the bundle identifier while the one that is checked uses the binary’s.
-> 
-> For an example of how this can be a problem, try running iTerm from nixpkgs on aarch64-darwin. Every time you go to a protected directory (like `~/Desktop`), it will prompt you for access. This is especially annoying if you use fish. Since we control the bundle identifier here, it should be possible to work around that problem by resigning the bundle with its identifier.
+warning: While building module 'CoreServices' imported from objc/notify.h:2:
+warning: In file included from <module-includes>:1:
+warning: $NIX_CoreServices/Library/Frameworks/CoreServices.framework/Headers/CoreServices.h:19:10: 
+          fatal error: could not build module 'CoreFoundation'
+warning: #include <CoreFoundation/CoreFoundation.h>
 
-Yes, I've seen this issue many times, after I upgrade `alacritty` I have to allow it access to various folders again. I believe we currently set the signature to something like: `???`.  Do we know how to calculate the signature?  It would be nice for it to be code signed.  I think @toonn raised a point that it also could impact launch time of applications.  It would be nice to get that fixed.
+warning: While building module 'CoreServices' imported from objc/notify.h:2:
+warning: While building module 'DiskArbitration' imported from 
+$NIX_CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/CarbonCore.framework/Headers/File
+s.h:56:
+warning: In file included from <module-includes>:1:
+warning: $NIX_DiskArbitration/Library/Frameworks/DiskArbitration.framework/Headers/DiskArbitration.h:27:10: 
+      fatal error: could not build module 'CoreFoundation'
+warning: #include <CoreFoundation/CoreFoundation.h>
+
+warning: While building module 'CoreServices' imported from objc/notify.h:2:
+warning: While building module 'DiskArbitration' imported from 
+       $NIX_CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/CarbonCore.framework/Headers/File
+s.h:56:
+warning: While building module 'IOKit' imported from $NIX_DiskArbitration/Library/Frameworks/DiskArbitration.framework/Headers/DADisk.h:28:
+warning: In file included from <module-includes>:4:
+warning: $NIX_IOKit/Library/Frameworks/IOKit.framework/Headers/IOCFBundle.h:26:10: 
+          fatal error: could not build module 'CoreFoundation'
+warning: #include <CoreFoundation/CoreFoundation.h>
+
+warning: While building module 'CoreServices' imported from objc/notify.h:2:
+warning: While building module 'CFNetwork' imported from $NIX_CoreServices/Library/Frameworks/CoreServices.framework/Headers/CoreServices.h:31:
+warning: In file included from <module-includes>:1:
+warning: $NIX_CFNetwork/Library/Frameworks/CFNetwork.framework/Headers/CFNetwork.h:18:10: 
+           fatal error: could not build module 'CoreFoundation'
+warning: #include <CoreFoundation/CoreFoundation.h>
+
+warning: While building module 'CoreServices' imported from objc/notify.h:2:
+warning: While building module 'Security' imported from 
+    $NIX_CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/OSServices.framework/Headers/CSIdentityB
+ase.h:23:
+warning: In file included from <module-includes>:1:
+warning: In file included from $NIX_Security/Library/Frameworks/Security.framework/Headers/Security.h:27:
+warning: $NIX_Security/Library/Frameworks/Security.framework/Headers/SecBase.h:28:10: 
+               fatal error: could not build module 'CoreFoundation'
+warning: #include <CoreFoundation/CFBase.h>
+
+warning: While building module 'CoreServices' imported from objc/notify.h:2:
+warning: While building module 'Security' imported from 
+    $NIX_CoreServices/Library/Frameworks/CoreServices.framework/Frameworks/OSServices.framework/Headers/CSIdentityB
+ase.h:23:
+warning: While building module 'XPC' imported from $NIX_Security/Library/Frameworks/Security.framework/Headers/SecCode.h:35:
+warning: $NIX_LIBOBJC/include/objc/module.modulemap:1:8: 
+           error: redefinition of module 'ObjectiveC'
+warning: module ObjectiveC [system] [extern_c] {
+warning: /nix/store/s08r4iph68fdhvlc9fpniq1xi5k02w97-libobjc-11.0.0/include/objc/module.modulemap:1:8: 
+           note: previously defined here
+
+7 errors generated:
+```
+- 'Cocoa/Cocoa.h' file not found
+- could not build module 'CoreFoundation'
+- could not build module 'CoreFoundation'
+- could not build module 'CoreFoundation'
+- could not build module 'CoreFoundation'
+- could not build module 'CoreFoundation'
+- redefinition of module 'ObjectiveC'
+
+🤔
