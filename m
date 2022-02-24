@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: add python3Packages.wandb dependency
-Date: Thu, 24 Feb 2022 22:38:36 +0000
-Message-ID: <161725.c1050331564@nixpkgs.nixlore.dev>
-In-Reply-To: <161725@nixpkgs.nixlore.dev>
-References: <161725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.58.1 -> 1.59.0
+Date: Thu, 24 Feb 2022 22:38:57 +0000
+Message-ID: <161726.c1050331830@nixpkgs.nixlore.dev>
+In-Reply-To: <161726@nixpkgs.nixlore.dev>
+References: <161726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161725#issuecomment-1050331564
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161726#issuecomment-1050331830
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The @ofborg failure on Linux seems to be due to `python3Packages.sanic` (which is a dependency of `wandb` failing to build. I'm looking into it.
+Build `fd` on `x86_64-darwin`.
