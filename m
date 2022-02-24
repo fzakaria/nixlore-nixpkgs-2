@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aspell: Build with ncurses
-Date: Thu, 24 Feb 2022 09:54:26 +0000
-Message-ID: <161212.c1049677807@nixpkgs.nixlore.dev>
-In-Reply-To: <161212@nixpkgs.nixlore.dev>
-References: <161212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.surround-nvim: Switch to new fork
+Date: Thu, 24 Feb 2022 10:05:25 +0000
+Message-ID: <161371.c1049688222@nixpkgs.nixlore.dev>
+In-Reply-To: <161371@nixpkgs.nixlore.dev>
+References: <161371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212#issuecomment-1049677807
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161371#issuecomment-1049688222
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, but the base branch needs to change to staging.
+Please forgive the weird push history, a rebase to master got confused. I cleaned it back up again.
