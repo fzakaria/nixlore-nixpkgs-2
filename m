@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyhaversion: 21.11.1 -> 22.02.0
-Date: Thu, 24 Feb 2022 21:41:58 +0000
-Message-ID: <161660.merged.1645738918@nixpkgs.nixlore.dev>
-In-Reply-To: <161660@nixpkgs.nixlore.dev>
-References: <161660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.16.1 -> 1.16.2
+Date: Thu, 24 Feb 2022 21:42:32 +0000
+Message-ID: <161719.r893031577@nixpkgs.nixlore.dev>
+In-Reply-To: <161719@nixpkgs.nixlore.dev>
+References: <161719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161660
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161719#pullrequestreview-893031577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9627e7c3a3a0b60024def44c3cdfbd6100b1fd69.
+Approved.
+
+Successfully deployed to my personal instance, tests are also passing :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
