@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i2pd: no support for Yggdrasil only router configuration
-Date: Thu, 24 Feb 2022 10:05:40 +0000
-Message-ID: <161367.c1049688476@nixpkgs.nixlore.dev>
-In-Reply-To: <161367@nixpkgs.nixlore.dev>
-References: <161367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspell: Build with ncurses
+Date: Thu, 24 Feb 2022 10:16:29 +0000
+Message-ID: <161212.c1049698662@nixpkgs.nixlore.dev>
+In-Reply-To: <161212@nixpkgs.nixlore.dev>
+References: <161212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161367#issuecomment-1049688476
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212#issuecomment-1049698662
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the option for [encryted leasesets](https://geti2p.net/en/blog/post/2021/09/07/Level-Up-Encrypted-Leasesets), [for i2pd](https://github.com/PurpleI2P/i2pd/wiki/Publish-encrypted-LeaseSet) is also missing.
+Base branch changed
