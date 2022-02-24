@@ -1,96 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python3Packages.padatious: init at 0.4.8
-Date: Thu, 24 Feb 2022 00:29:31 +0000
-Message-ID: <161596.patch.9145b96ed770@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python3Packages.petact: init at 0.1.2
+Date: Thu, 24 Feb 2022 00:29:32 +0000
+Message-ID: <161596.patch.c5d13216f09a@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/9145b96ed770a8962984548817d4b0c4cf10b0df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/c5d13216f09ae1c067307bbc247a0ee33dd45262
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/padatious/default.nix      | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/padatious/default.nix
+ .../python-modules/petact/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/petact/default.nix
 
-diff --git a/pkgs/development/python-modules/padatious/default.nix b/pkgs/development/python-modules/padatious/default.nix
+diff --git a/pkgs/development/python-modules/petact/default.nix b/pkgs/development/python-modules/petact/default.nix
 new file mode 100644
-index 000000000000..1a33c0a6ad0c
+index 000000000000..7cbf1f52763e
 --- /dev/null
-+++ b/pkgs/development/python-modules/padatious/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/petact/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+
-+# runtime
-+, fann2
-+, padaos
-+, xxhash
-+
-+# tests
-+, pytestCheckHook
++, fetchPypi
 +}:
 +
 +let
-+  pname = "padatious";
-+  version = "0.4.8";
++  pname = "petact";
++  version = "0.1.2";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "MycroftAI";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-1vn/UyDSqM//eeSJSMk0ADDGgvCN6ksqty+M5Z+dxwg=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-XcsNRPhqYB5Bot75dwmTzQ6kXHbTfrPzXj3WGqUDUOY=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    fann2
-+    padaos
-+    xxhash
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # uses low timeouts
-+    "test_train_timeout_subprocess"
-+  ];
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "padatious"
++    "petact"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A neural network intent parser";
-+    longDescription = ''
-+      An efficient and agile neural network intent parser. Padatious is
-+      a core component of Mycroft AI.
-+    '';
-+    homepage = "https://github.com/MycroftAI/padatious";
-+    license = licenses.asl20;
++    description = "A package extraction tool";
++    homepage = "https://github.com/matthewscholefield/petact";
++    license = licenses.mit;
++    maintainers = teams.mycroft.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af2ff63bec8d..780e9b766474 100644
+index 780e9b766474..1b70c5a020c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5969,6 +5969,8 @@ in {
+@@ -6167,6 +6167,8 @@ in {
  
-   padaos = callPackage ../development/python-modules/padaos { };
+   pescea = callPackage ../development/python-modules/pescea { };
  
-+  padatious = callPackage ../development/python-modules/padatious { };
++  petact = callPackage ../development/python-modules/petact { };
 +
-   pafy = callPackage ../development/python-modules/pafy { };
+   pex = callPackage ../development/python-modules/pex { };
  
-   pagelabels = callPackage ../development/python-modules/pagelabels { };
+   pexif = callPackage ../development/python-modules/pexif { };
