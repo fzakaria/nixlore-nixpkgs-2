@@ -1,84 +1,89 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python3Packages.adapt-parser: init at 1.0.0
-Date: Thu, 24 Feb 2022 00:29:23 +0000
-Message-ID: <161596.patch.7c36bf4de5aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] python3Packages.fann2: init at 1.1.2
+Date: Thu, 24 Feb 2022 00:29:24 +0000
+Message-ID: <161596.patch.0f2f38c8b723@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/7c36bf4de5aac875ec28251728bd71f9e3f99726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/0f2f38c8b7236912919c93dd8f58247f369ffeae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/adapt-parser/default.nix   | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/adapt-parser/default.nix
+ .../python-modules/fann2/default.nix          | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fann2/default.nix
 
-diff --git a/pkgs/development/python-modules/adapt-parser/default.nix b/pkgs/development/python-modules/adapt-parser/default.nix
+diff --git a/pkgs/development/python-modules/fann2/default.nix b/pkgs/development/python-modules/fann2/default.nix
 new file mode 100644
-index 000000000000..8dbc69b2e18a
+index 000000000000..6476fd3fed70
 --- /dev/null
-+++ b/pkgs/development/python-modules/adapt-parser/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/fann2/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, six
-+, pytestCheckHook
++, fetchPypi
++, swig
++, libfann
 +}:
 +
 +let
-+  pname = "adapt-parser";
-+  version = "1.0.0";
++  pname = "fann2";
++  version = "1.1.2";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "MycroftAI";
-+    repo = "adapt";
-+    rev = "release/v${version}";
-+    hash = "sha256-1BDVhcjgf3OTrIwwKZnFxmtUUkwhfhYc+/pElQrVips=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-zcoKZa1I4IMgZyr/44w91OoV4ngh5eHbn6KzQpm91B4=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    six
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "  find_fann()" "  # find_fann()" \
++      --replace "= find_swig()" "= '${swig}/bin/swig'"
++  '';
++
++  nativeBuildInputs = [
++    swig
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
++  buildInputs = [
++    libfann.dev
 +  ];
 +
-+  pytestFlagsArray = [
-+    "test/*"
-+  ];
++  # no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "adapt"
++    "fann2"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Adapt Intent Parser";
-+    homepage = "https://github.com/MycroftAI/adapt";
-+    license = licenses.asl20;
++    description = "Fast Artificial Neural Network Library (FANN) Python bindings";
++    homepage = "https://github.com/FutureLinkCorporation/fann2";
++    license = licenses.lgpl2Plus;
 +    maintainers = teams.mycroft.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3959d908d1d1..450dc1889376 100644
+index 450dc1889376..1f34552c450b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -175,6 +175,8 @@ in {
+@@ -2803,6 +2803,10 @@ in {
  
-   adal = callPackage ../development/python-modules/adal { };
+   falcon = callPackage ../development/python-modules/falcon { };
  
-+  adapt-parser = callPackage ../development/python-modules/adapt-parser { };
++  fann2 = callPackage ../development/python-modules/fann2 {
++    inherit (pkgs) libfann;
++  };
 +
-   adax = callPackage ../development/python-modules/adax { };
+   faraday-agent-parameters-types = callPackage ../development/python-modules/faraday-agent-parameters-types { };
  
-   adax-local = callPackage ../development/python-modules/adax-local { };
+   faraday-plugins = callPackage ../development/python-modules/faraday-plugins { };
