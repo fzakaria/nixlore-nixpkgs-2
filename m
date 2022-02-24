@@ -1,41 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icoutils: fix build on aarch64-darwin
-Date: Thu, 24 Feb 2022 04:48:45 +0000
-Message-ID: <161620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icoutils: fix build on aarch64-darwin
+Date: Thu, 24 Feb 2022 04:48:46 +0000
+Message-ID: <161620.patch.20648fc2cc7b@nixpkgs.nixlore.dev>
+In-Reply-To: <161620@nixpkgs.nixlore.dev>
+References: <161620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161620/commits/20648fc2cc7bcf0512f422bb6b481ed9941b4a18
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make `nix build nixpkgs#icoutils` work on aarch64-darwin without requiring `--system x86_64-darwin`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161620
-base-commit: 9ec9d474e3cee47421e30a77a0cdc4f258662762
+ pkgs/tools/graphics/icoutils/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/graphics/icoutils/default.nix b/pkgs/tools/graphics/icoutils/default.nix
+index 62b4ab6b303e..07f605a4cbff 100644
+--- a/pkgs/tools/graphics/icoutils/default.nix
++++ b/pkgs/tools/graphics/icoutils/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libpng perl ];
+   propagatedBuildInputs = [ perlPackages.LWP ];
+ 
++  # Fixes a build failure on aarch64-darwin. Define for all Darwin targets for when x86_64-darwin
++  # upgrades to a newer SDK.
++  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-DTARGET_OS_IPHONE=0";
++
+   patchPhase = ''
+     patchShebangs extresso/extresso
+     patchShebangs extresso/extresso.in
