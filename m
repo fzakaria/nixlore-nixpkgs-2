@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: python-2.7.18: 1 advisory [5.9]
-Date: Thu, 20 Jan 2022 10:18:50 +0000
-Message-ID: <116917.closed.1642673930@nixpkgs.nixlore.dev>
-In-Reply-To: <116917@nixpkgs.nixlore.dev>
-References: <116917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puredata: 0.50-2 -> 0.51-4
+Date: Thu, 24 Feb 2022 18:27:26 +0000
+Message-ID: <116809.c1050138661@nixpkgs.nixlore.dev>
+In-Reply-To: <116809@nixpkgs.nixlore.dev>
+References: <116809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116917
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116809#issuecomment-1050138661
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Newer versions upstream
