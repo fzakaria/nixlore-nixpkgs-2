@@ -1,61 +1,85 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] WIP: nixos/tests/mycroft: init
-Date: Thu, 24 Feb 2022 00:29:36 +0000
-Message-ID: <161596.patch.ebd8d07e84c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] python3Packages.pixel-ring: init at 0.1.0
+Date: Thu, 24 Feb 2022 00:29:37 +0000
+Message-ID: <161596.patch.d63a79d565dc@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/ebd8d07e84c9623cd0c8b544ca7f57953497899e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/d63a79d565dcfa1a50e968639b38ac9cad109d2b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/mycroft.nix   | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/tests/mycroft.nix
+ .../python-modules/pixel-ring/default.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pixel-ring/default.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 57c17508aab6..e4698ce3a090 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -330,6 +330,7 @@ in
-   munin = handleTest ./munin.nix {};
-   mutableUsers = handleTest ./mutable-users.nix {};
-   mxisd = handleTest ./mxisd.nix {};
-+  mycroft = handleTest ./mycroft.nix {};
-   mysql = handleTest ./mysql/mysql.nix {};
-   mysql-autobackup = handleTest ./mysql/mysql-autobackup.nix {};
-   mysql-backup = handleTest ./mysql/mysql-backup.nix {};
-diff --git a/nixos/tests/mycroft.nix b/nixos/tests/mycroft.nix
+diff --git a/pkgs/development/python-modules/pixel-ring/default.nix b/pkgs/development/python-modules/pixel-ring/default.nix
 new file mode 100644
-index 000000000000..7620b14bc956
+index 000000000000..2e491aaefa37
 --- /dev/null
-+++ b/nixos/tests/mycroft.nix
-@@ -0,0 +1,23 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
++++ b/pkgs/development/python-modules/pixel-ring/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
 +
-+with lib;
++# runtime
++, pyusb
++, spidev
++}:
 +
-+{
-+  name = "mycroft";
-+  meta.maintainers = teams.mycroft.members;
++let
++  version = "0.1.0";
++in
++buildPythonPackage {
++  pname = "pixel-ring";
++  inherit version;
++  format = "setuptools";
 +
-+  machine = { pkgs, ... }:
-+  {
-+    services.mycroft = {
-+      enable = true;
-+      settings = {};
-+    };
++  src = fetchFromGitHub {
++    owner = "respeaker";
++    repo = "pixel_ring";
++    rev = version;
++    hash = "sha256-J9kScjD6Xon0YWGxFU881bIbjmDpY7cnWzJ8G0SOKaw=";
 +  };
 +
-+  testScript = ''
-+    machine.wait_for_unit("mycroft.target")
++  propagatedBuildInputs = [
++    pyusb
++    spidev
++  ];
 +
-+    machine.wait_for_open_port(18181)
-+    machine.succeed("curl --fail http://localhost:18181/gui")
-+  '';
-+})
++  # no tests
++  doCheck = false;
++
++  # tries to communicate with SPI device on import
++  pythonImportsCheck = [
++  ];
++
++  meta = with lib; {
++    description = "RGB LED library for Respeaker Mic Arrays";
++    longDescription = ''
++       RGB LED library for ReSpeaker 4 Mic Array, ReSpeaker V2 & ReSpeaker USB 6+1 Mic Array.
++    '';
++    homepage = "https://github.com/respeaker/pixel_ring";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5f5826b8cfa4..e5051beee803 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6278,6 +6278,8 @@ in {
+     inherit (pkgs.libsForQt5) soqt;
+   };
+ 
++  pixel-ring = callPackage ../development/python-modules/pixel-ring { };
++
+   pixelmatch = callPackage ../development/python-modules/pixelmatch { };
+ 
+   pkce = callPackage ../development/python-modules/pkce { };
