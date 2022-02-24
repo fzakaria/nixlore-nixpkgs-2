@@ -1,39 +1,60 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3a: init at 2.0.1
-Date: Thu, 24 Feb 2022 07:03:20 +0000
-Message-ID: <161625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3a: init at 2.0.1
+Date: Thu, 24 Feb 2022 07:03:21 +0000
+Message-ID: <161625.patch.fbbb238998a5@nixpkgs.nixlore.dev>
+In-Reply-To: <161625@nixpkgs.nixlore.dev>
+References: <161625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161625/commits/fbbb238998a5a6fdb364994842bfa684d5be4268
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161625
-base-commit: 9ec9d474e3cee47421e30a77a0cdc4f258662762
+ pkgs/misc/i3a/default.nix       | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/misc/i3a/default.nix
+
+diff --git a/pkgs/misc/i3a/default.nix b/pkgs/misc/i3a/default.nix
+new file mode 100644
+index 000000000000..36f58c16cc2d
+--- /dev/null
++++ b/pkgs/misc/i3a/default.nix
+@@ -0,0 +1,21 @@
++{ lib, python3Packages }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "i3a";
++  version = "2.0.1";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    hash = "sha256-2k1HYtgJ76qXLvX6RmOSKtMMg+K722n8U9YmBANvQvE=";
++  };
++
++  nativeBuildInputs = [ python3Packages.setuptools-scm ];
++  propagatedBuildInputs = [ python3Packages.i3ipc ];
++
++  meta = with lib; {
++    homepage = "https://git.goral.net.pl/mgoral/i3a";
++    description = "A set of scripts used for automation of i3 and sway window manager layouts";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ fortuneteller2k ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 025d8f3d6a92..b9175d9bca27 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33523,6 +33523,8 @@ with pkgs;
+ 
+   DisnixWebService = callPackage ../tools/package-management/disnix/DisnixWebService { };
+ 
++  i3a = callPackage ../misc/i3a { };
++
+   lkproof = callPackage ../tools/typesetting/tex/lkproof { };
+ 
+   lice = python3Packages.callPackage ../tools/misc/lice {};
