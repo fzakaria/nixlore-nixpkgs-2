@@ -1,45 +1,148 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.nano: replace with script using GNU expect
-Date: Thu, 24 Feb 2022 19:28:34 +0000
-Message-ID: <161707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.nano: replace with script using GNU expect
+Date: Thu, 24 Feb 2022 19:28:35 +0000
+Message-ID: <161707.patch.7ef8df876791@nixpkgs.nixlore.dev>
+In-Reply-To: <161707@nixpkgs.nixlore.dev>
+References: <161707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707/commits/7ef8df8767914249192d09d9056f13e04e54a7e6
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cc @NeQuissimus
-
-There was no real reason to have a NixOS test for nano, might as well use the right tool for the job. Not sure if the style I used here (seperate file with `callPackage`) is encouraged, would like some feedback on that. Should be a lot quicker, easier to run, and work on MacOS as well.
-
-If this is merged I'd love to write some other tests for other popular TUI packages (htop and such)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161707
-base-commit: 2159235eed59861476469311dc6b31b967ea0617
+ nixos/tests/all-tests.nix                     |  1 -
+ nixos/tests/nano.nix                          | 44 -------------------
+ pkgs/applications/editors/nano/default.nix    |  6 ++-
+ .../editors/nano/test-with-expect.nix         | 35 +++++++++++++++
+ 4 files changed, 39 insertions(+), 47 deletions(-)
+ delete mode 100644 nixos/tests/nano.nix
+ create mode 100644 pkgs/applications/editors/nano/test-with-expect.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c9c39e792514..53637861febf 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -322,7 +322,6 @@ in
+   mysql-replication = handleTest ./mysql/mysql-replication.nix {};
+   n8n = handleTest ./n8n.nix {};
+   nagios = handleTest ./nagios.nix {};
+-  nano = handleTest ./nano.nix {};
+   nar-serve = handleTest ./nar-serve.nix {};
+   nat.firewall = handleTest ./nat.nix { withFirewall = true; };
+   nat.firewall-conntrack = handleTest ./nat.nix { withFirewall = true; withConntrackHelpers = true; };
+diff --git a/nixos/tests/nano.nix b/nixos/tests/nano.nix
+deleted file mode 100644
+index 6585a6842e85..000000000000
+--- a/nixos/tests/nano.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-import ./make-test-python.nix ({ pkgs, ...} : {
+-  name = "nano";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [ nequissimus ];
+-  };
+-
+-  machine = { lib, ... }: {
+-    environment.systemPackages = [ pkgs.nano ];
+-  };
+-
+-  testScript = { ... }: ''
+-    start_all()
+-
+-    with subtest("Create user and log in"):
+-        machine.wait_for_unit("multi-user.target")
+-        machine.wait_until_succeeds("pgrep -f 'agetty.*tty1'")
+-        machine.succeed("useradd -m alice")
+-        machine.succeed("(echo foobar; echo foobar) | passwd alice")
+-        machine.wait_until_tty_matches(1, "login: ")
+-        machine.send_chars("alice\n")
+-        machine.wait_until_tty_matches(1, "login: alice")
+-        machine.wait_until_succeeds("pgrep login")
+-        machine.wait_until_tty_matches(1, "Password: ")
+-        machine.send_chars("foobar\n")
+-        machine.wait_until_succeeds("pgrep -u alice bash")
+-        machine.screenshot("prompt")
+-
+-    with subtest("Use nano"):
+-        machine.send_chars("nano /tmp/foo")
+-        machine.send_key("ret")
+-        machine.sleep(2)
+-        machine.send_chars("42")
+-        machine.sleep(1)
+-        machine.send_key("ctrl-x")
+-        machine.sleep(1)
+-        machine.send_key("y")
+-        machine.sleep(1)
+-        machine.screenshot("nano")
+-        machine.sleep(1)
+-        machine.send_key("ret")
+-        machine.wait_for_file("/tmp/foo")
+-        assert "42" in machine.succeed("cat /tmp/foo")
+-  '';
+-})
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index f7d6004b5816..658c18e5cb5c 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchFromGitHub, ncurses, texinfo, writeScript
+-, common-updater-scripts, git, nix, nixfmt, coreutils, gnused, nixosTests
++, common-updater-scripts, git, nix, nixfmt, coreutils, gnused, callPackage
+ , gettext ? null, enableNls ? true, enableTiny ? false }:
+ 
+ assert enableNls -> (gettext != null);
+@@ -41,7 +41,9 @@ in stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   passthru = {
+-    tests = { inherit (nixosTests) nano; };
++    tests = {
++      expect = callPackage ./test-with-expect.nix {};
++    };
+ 
+     updateScript = writeScript "update.sh" ''
+       #!${stdenv.shell}
+diff --git a/pkgs/applications/editors/nano/test-with-expect.nix b/pkgs/applications/editors/nano/test-with-expect.nix
+new file mode 100644
+index 000000000000..bd48eba4324b
+--- /dev/null
++++ b/pkgs/applications/editors/nano/test-with-expect.nix
+@@ -0,0 +1,35 @@
++{ nano, expect, runCommand, writeScriptBin, runtimeShell }:
++
++let expect-script = writeScriptBin "expect-script" ''
++  #!${expect}/bin/expect -f
++
++  # Load nano
++  spawn nano file.txt
++  expect "GNU nano ${nano.version}"
++
++  # Add some text to the buffer
++  send "Hello world!"
++  expect "Hello world!"
++
++  # Send ctrl-x (exit)
++  send "\030"
++  expect "Save modified buffer?"
++
++  # Answer "yes"
++  send "y"
++  expect "File Name to Write"
++
++  # Send "return" to accept the file path.
++  send "\r"
++  sleep 1
++  exit
++''; in
++runCommand "nano-test-expect"
++{
++  nativeBuildInputs = [ nano expect ];
++  passthru = { inherit expect-script; };
++} ''
++  expect -f ${expect-script}/bin/expect-script
++  grep "Hello world!" file.txt
++  touch $out
++''
