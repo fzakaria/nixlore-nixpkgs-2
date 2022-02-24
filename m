@@ -1,39 +1,59 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] soundfile: Fix build on aarch64-darwin
-Date: Thu, 24 Feb 2022 15:12:15 +0000
-Message-ID: <161668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] soundfile: Fix indent
+Date: Thu, 24 Feb 2022 15:12:16 +0000
+Message-ID: <161668.patch.cf5d5a6f50ad@nixpkgs.nixlore.dev>
+In-Reply-To: <161668@nixpkgs.nixlore.dev>
+References: <161668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668/commits/cf5d5a6f50ad7f592405777519281fd468e08e76
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161668
-base-commit: 72778dc7d8df1f43128ba8e2490696615aa2fc0a
+ .../python-modules/soundfile/default.nix      | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/soundfile/default.nix b/pkgs/development/python-modules/soundfile/default.nix
+index 9a1d614062b7..91d35a1bfec2 100644
+--- a/pkgs/development/python-modules/soundfile/default.nix
++++ b/pkgs/development/python-modules/soundfile/default.nix
+@@ -19,22 +19,22 @@ buildPythonPackage rec {
+     sha256 = "0yqhrfz7xkvqrwdxdx2ydy4h467sk7z3gf984y1x2cq7cm1gy329";
+   };
+ 
+-    checkInputs = [ pytest ];
+-    propagatedBuildInputs = [ numpy libsndfile cffi ];
+-    propagatedNativeBuildInputs = [ cffi ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ numpy libsndfile cffi ];
++  propagatedNativeBuildInputs = [ cffi ];
+ 
+-    meta = {
+-      description = "An audio library based on libsndfile, CFFI and NumPy";
+-      license = lib.licenses.bsd3;
+-      homepage = "https://github.com/bastibe/PySoundFile";
+-      maintainers = with lib.maintainers; [ fridh ];
+-    };
++  meta = {
++    description = "An audio library based on libsndfile, CFFI and NumPy";
++    license = lib.licenses.bsd3;
++    homepage = "https://github.com/bastibe/PySoundFile";
++    maintainers = with lib.maintainers; [ fridh ];
++  };
+ 
+-    postPatch = ''
+-      substituteInPlace soundfile.py --replace "_find_library('sndfile')" "'${libsndfile.out}/lib/libsndfile${stdenv.hostPlatform.extensions.sharedLibrary}'"
+-    '';
++  postPatch = ''
++    substituteInPlace soundfile.py --replace "_find_library('sndfile')" "'${libsndfile.out}/lib/libsndfile${stdenv.hostPlatform.extensions.sharedLibrary}'"
++  '';
+ 
+-    # https://github.com/bastibe/PySoundFile/issues/157
+-    disabled = isPyPy ||  stdenv.isi686;
++  # https://github.com/bastibe/PySoundFile/issues/157
++  disabled = isPyPy ||  stdenv.isi686;
+ 
+ }
