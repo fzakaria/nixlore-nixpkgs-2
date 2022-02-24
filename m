@@ -2,11 +2,11 @@ From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.nano: replace with script using GNU expect
 Date: Thu, 24 Feb 2022 19:57:24 +0000
-Message-ID: <161707.rc814220982@nixpkgs.nixlore.dev>
+Message-ID: <161707.rc814220983@nixpkgs.nixlore.dev>
 In-Reply-To: <161707.rc814218060@nixpkgs.nixlore.dev>
 References: <161707@nixpkgs.nixlore.dev> <161707.rc814218060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707#discussion_r814220982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161707#discussion_r814220983
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
