@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Pantheon updates 2022-02-01
-Date: Thu, 24 Feb 2022 10:29:53 +0000
-Message-ID: <157716.c1049711604@nixpkgs.nixlore.dev>
-In-Reply-To: <157716@nixpkgs.nixlore.dev>
-References: <157716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31: 3.1.4 -> 3.1.5
+Date: Thu, 24 Feb 2022 12:25:44 +0000
+Message-ID: <157848.rc813829374@nixpkgs.nixlore.dev>
+In-Reply-To: <157848.rc813038304@nixpkgs.nixlore.dev>
+References: <157848@nixpkgs.nixlore.dev> <157848.rc813038304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157716#issuecomment-1049711604
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157848#discussion_r813829374
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-21.11 backport for ede5fff9295a9cfb1af5c54e6e983f6bd0c09722 and be1e44b7d2319b96973f0d7cad6db29ce4831478 happens in https://github.com/NixOS/nixpkgs/pull/161642
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20544,34 +20544,17 @@ with pkgs;
+> [...]
+> -    withGtk2 = false;
+> -    inherit (darwin.stubs) setfile;
+> -    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit;
+> -  };
+> -
+> -  wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix { };
+> +  wxGTK31-gtk2 = wxGTK30.override { withGtk2 = true; };
+> +  wxGTK31-gtk3 = wxGTK30.override { withGtk2 = false; };
+
+Yep, I left that escape :/
