@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mwdblib: 3.4.1 -> 4.1.0
-Date: Thu, 24 Feb 2022 17:31:22 +0000
-Message-ID: <161691.r892766816@nixpkgs.nixlore.dev>
-In-Reply-To: <161691@nixpkgs.nixlore.dev>
-References: <161691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pysignalclirestapi: init at 0.3.18
+Date: Thu, 24 Feb 2022 17:32:00 +0000
+Message-ID: <161692.r892767534@nixpkgs.nixlore.dev>
+In-Reply-To: <161692@nixpkgs.nixlore.dev>
+References: <161692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161691#pullrequestreview-892766816
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161692#pullrequestreview-892767534
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Duplicate of #155410
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
