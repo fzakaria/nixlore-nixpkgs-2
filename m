@@ -1,85 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] python3Packages.pixel-ring: init at 0.1.0
-Date: Thu, 24 Feb 2022 00:29:37 +0000
-Message-ID: <161596.patch.d63a79d565dc@nixpkgs.nixlore.dev>
-In-Reply-To: <161596@nixpkgs.nixlore.dev>
-References: <161596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundfont-ydp-grand: init at unstable-2016-08-04
+Date: Thu, 24 Feb 2022 00:34:57 +0000
+Message-ID: <161597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/d63a79d565dcfa1a50e968639b38ac9cad109d2b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161597
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pixel-ring/default.nix     | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pixel-ring/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pixel-ring/default.nix b/pkgs/development/python-modules/pixel-ring/default.nix
-new file mode 100644
-index 000000000000..2e491aaefa37
---- /dev/null
-+++ b/pkgs/development/python-modules/pixel-ring/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# runtime
-+, pyusb
-+, spidev
-+}:
-+
-+let
-+  version = "0.1.0";
-+in
-+buildPythonPackage {
-+  pname = "pixel-ring";
-+  inherit version;
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "respeaker";
-+    repo = "pixel_ring";
-+    rev = version;
-+    hash = "sha256-J9kScjD6Xon0YWGxFU881bIbjmDpY7cnWzJ8G0SOKaw=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pyusb
-+    spidev
-+  ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  # tries to communicate with SPI device on import
-+  pythonImportsCheck = [
-+  ];
-+
-+  meta = with lib; {
-+    description = "RGB LED library for Respeaker Mic Arrays";
-+    longDescription = ''
-+       RGB LED library for ReSpeaker 4 Mic Array, ReSpeaker V2 & ReSpeaker USB 6+1 Mic Array.
-+    '';
-+    homepage = "https://github.com/respeaker/pixel_ring";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f5826b8cfa4..e5051beee803 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6278,6 +6278,8 @@ in {
-     inherit (pkgs.libsForQt5) soqt;
-   };
- 
-+  pixel-ring = callPackage ../development/python-modules/pixel-ring { };
-+
-   pixelmatch = callPackage ../development/python-modules/pixelmatch { };
- 
-   pkce = callPackage ../development/python-modules/pkce { };
+The other packaged soundfont doesn't sound that good..
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161597
+base-commit: 83b86a99b5cc9851e5ff42450b3fc567169a81f3
