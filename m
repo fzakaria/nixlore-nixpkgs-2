@@ -1,60 +1,41 @@
-From: "keithy" <keithy@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Second Interface (wlp3s0) does not have external connectivity.
-Date: Thu, 24 Feb 2022 03:27:21 +0000
-Message-ID: <161610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.uvloop: fix tests on Darwin
+Date: Thu, 24 Feb 2022 03:40:52 +0000
+Message-ID: <161611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161610
-X-GitHub-Login: keithy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161611
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A wired connection (enp0s10) works well until a wireless connection managed by wpa_supplicant (wlp3s0) is added.
+###### Motivation for this change
 
-1. Firstly the wireless seems to automatically get priority, 
-2. Outward connections are blocked by the firewall on that interface.
+Fix `OSError: AF_UNIX path too long` error during tests when building locally on Darwin.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Using the wpa_supplicant to manage a wireless interface, in addition to the existing wired interface.
-2. ssh router -B wlp3s0 -vvv 
-```
-debug1: Connecting to router [10.11.12.1] port 22.
-debug3: set_sock_tos: set socket 3 IP_TOS 0x48
-debug1: ssh_create_socket: bound to 10.11.12.6
+###### Things done
 
-$> netstat -an | grep 10.11.12.1
-tcp        0      1 10.11.12.6:46339        10.11.12.1:22           SYN_SENT
-```
-### Additional context
-A working configuration
-```
-  # prioritise wired over wireless
-  networking.dhcpcd.extraConfig = ''
-
-      interface enp0s10
-      metric 100
-
-      interface wlp3s0
-      metric 200
-    '';
-  networking.firewall.enable = true;
-  networking.firewall.interfaces."wlp3s0" = { allowedTCPPorts = [22]; };
-  networking.firewall.checkReversePath = false;
-```
-### Notify maintainers
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.22, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- ```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161610
+GitHub: https://github.com/NixOS/nixpkgs/pull/161611
+base-commit: 041dcd46a5de60165e43912ffdad4a32e65808ab
