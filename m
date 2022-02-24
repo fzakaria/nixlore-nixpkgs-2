@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-02-22
-Date: Thu, 24 Feb 2022 07:05:15 +0000
-Message-ID: <161366.c1049554592@nixpkgs.nixlore.dev>
-In-Reply-To: <161366@nixpkgs.nixlore.dev>
-References: <161366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.gtkme: init at version 1.5.1
+Date: Thu, 24 Feb 2022 07:11:05 +0000
+Message-ID: <161423.rc813601940@nixpkgs.nixlore.dev>
+In-Reply-To: <161423.rc813336387@nixpkgs.nixlore.dev>
+References: <161423@nixpkgs.nixlore.dev> <161423.rc813336387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366#issuecomment-1049554592
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161423#discussion_r813601940
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/167966706
+> diff --git a/pkgs/development/python2-modules/gtkme/default.nix b/pkgs/development/python2-modules/gtkme/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-NIUgnbfcHjbPfsH3CF2Bywo8owrdsi1wqDoMxOa+2U4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config pkgs.gobject-introspection ];
+> +  buildInputs = [ pkgs.python27Packages.pygobject3 pkgs.gtk3 ];
 
-`rustc.x86_64-darwin` builds fine for me, could someone restart the failing build please?
+Right. This is the preferred way, as it allows to do individual overrides
