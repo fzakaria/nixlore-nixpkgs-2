@@ -1,19 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: 8 -> 11
-Date: Thu, 24 Feb 2022 20:25:48 +0000
-Message-ID: <157413.c1050232763@nixpkgs.nixlore.dev>
-In-Reply-To: <157413@nixpkgs.nixlore.dev>
-References: <157413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Add withToolkitScrollBars argument
+Date: Thu, 24 Feb 2022 20:27:47 +0000
+Message-ID: <157423.c1050234413@nixpkgs.nixlore.dev>
+In-Reply-To: <157423@nixpkgs.nixlore.dev>
+References: <157423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157413#issuecomment-1050232763
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157423#issuecomment-1050234413
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 157413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- graphene-hardened-malloc
+https://discourse.nixos.org/t/prs-ready-for-review/3032/744
