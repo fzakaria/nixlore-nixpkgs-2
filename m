@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus_sasl: fix GSS-SPNEGO not detected with autoconf 2.71
-Date: Thu, 24 Feb 2022 10:15:40 +0000
-Message-ID: <160900.c1049697895@nixpkgs.nixlore.dev>
-In-Reply-To: <160900@nixpkgs.nixlore.dev>
-References: <160900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_why3:_1.4.0_=E2=86=92_1.4.1?=
+Date: Thu, 24 Feb 2022 10:37:28 +0000
+Message-ID: <160764.c1049718766@nixpkgs.nixlore.dev>
+In-Reply-To: <160764@nixpkgs.nixlore.dev>
+References: <160764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160900#issuecomment-1049697895
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160764#issuecomment-1049718766
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/743
+@GrahamcOfBorg build framac
