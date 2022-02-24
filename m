@@ -1,63 +1,43 @@
-From: "Riley Inman" <rileyminman@gmail.com>
+From: "ylh" <ylh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyctr: init at 0.6.0
-Date: Thu, 24 Feb 2022 01:27:44 +0000
-Message-ID: <161602.patch.b227d1339bf8@nixpkgs.nixlore.dev>
-In-Reply-To: <161602@nixpkgs.nixlore.dev>
-References: <161602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipython: fix on darwin
+Date: Thu, 24 Feb 2022 01:38:11 +0000
+Message-ID: <161603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161602/commits/b227d1339bf8409825f579e249ce86621d7e788a
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161603
+X-GitHub-Login: ylh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyctr/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyctr/default.nix
+clipboard test tries to call out to pb{paste,copy} (impure darwin deps)
 
-diff --git a/pkgs/development/python-modules/pyctr/default.nix b/pkgs/development/python-modules/pyctr/default.nix
-new file mode 100644
-index 000000000000..3817342be3ed
---- /dev/null
-+++ b/pkgs/development/python-modules/pyctr/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder
-+, pycryptodomex }:
-+
-+buildPythonPackage rec {
-+  pname = "pyctr";
-+  version = "0.6.0";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-05lMcsIeJIHI3LwHQTjr4M+bn1FG+GQscuGq34XxjK8=";
-+  };
-+
-+  propagatedBuildInputs = [ pycryptodomex ];
-+
-+  pythonImportsCheck = [ "pyctr" ];
-+
-+  meta = with lib; {
-+    description = "Python library to interact with Nintendo 3DS files";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rileyinman ];
-+    homepage = "https://github.com/ihaveamac/pyctr";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53d35c6211bf..19974d428dcd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6757,6 +6757,8 @@ in {
- 
-   pyct = callPackage ../development/python-modules/pyct { };
- 
-+  pyctr = callPackage ../development/python-modules/pyctr { };
-+
-   pycuda = callPackage ../development/python-modules/pycuda {
-     cudatoolkit = pkgs.cudatoolkit;
-     inherit (pkgs.stdenv) mkDerivation;
+###### Motivation for this change
+
+so as to cause a build of a package to transition from a state in which it is failing to a state in which it is succeeding; thereby resulting in a successfully built package
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161603
+base-commit: da1a40da75d5203ed158d0ec1dd4bb95ac32d132
