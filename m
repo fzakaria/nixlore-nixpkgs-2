@@ -1,89 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] python3Packages.fann2: init at 1.1.2
-Date: Thu, 24 Feb 2022 00:29:24 +0000
-Message-ID: <161596.patch.0f2f38c8b723@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] python3Packages.lingua-franca: init at 0.4.2
+Date: Thu, 24 Feb 2022 00:29:25 +0000
+Message-ID: <161596.patch.e119cf9d09b4@nixpkgs.nixlore.dev>
 In-Reply-To: <161596@nixpkgs.nixlore.dev>
 References: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/0f2f38c8b7236912919c93dd8f58247f369ffeae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596/commits/e119cf9d09b4370f5c024911c50bdf5bb0256a1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fann2/default.nix          | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/fann2/default.nix
+ .../python-modules/lingua-franca/default.nix  | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lingua-franca/default.nix
 
-diff --git a/pkgs/development/python-modules/fann2/default.nix b/pkgs/development/python-modules/fann2/default.nix
+diff --git a/pkgs/development/python-modules/lingua-franca/default.nix b/pkgs/development/python-modules/lingua-franca/default.nix
 new file mode 100644
-index 000000000000..6476fd3fed70
+index 000000000000..7fa3a41296c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/fann2/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/lingua-franca/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, swig
-+, libfann
++, python-dateutil
++, pytestCheckHook
 +}:
 +
 +let
-+  pname = "fann2";
-+  version = "1.1.2";
++  pname = "lingua-franca";
++  version = "0.4.2";
 +in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "setuptools";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-zcoKZa1I4IMgZyr/44w91OoV4ngh5eHbn6KzQpm91B4=";
++    pname = "lingua_franca";
++    inherit version;
++    sha256 = "sha256-c0qrlKkM8bqzgW92Jf6y7jcXmb3kmMs3vU2j5JkOXzI=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "  find_fann()" "  # find_fann()" \
-+      --replace "= find_swig()" "= '${swig}/bin/swig'"
++    substituteInPlace requirements.txt \
++      --replace "python-dateutil==2.6.0" "python-dateutil>=2.6.0"
 +  '';
 +
-+  nativeBuildInputs = [
-+    swig
++  propagatedBuildInputs = [
++    python-dateutil
 +  ];
 +
-+  buildInputs = [
-+    libfann.dev
++  checkInputs = [
++    pytestCheckHook
 +  ];
-+
-+  # no tests
-+  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "fann2"
++    "lingua_franca"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Fast Artificial Neural Network Library (FANN) Python bindings";
-+    homepage = "https://github.com/FutureLinkCorporation/fann2";
-+    license = licenses.lgpl2Plus;
++    description = "Mycroft's multilingual text parsing and formatting library";
++    homepage = "https://github.com/MycroftAI/lingua-franca";
++    license = licenses.asl20;
 +    maintainers = teams.mycroft.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 450dc1889376..1f34552c450b 100644
+index 1f34552c450b..a65731c951e9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2803,6 +2803,10 @@ in {
+@@ -4820,6 +4820,8 @@ in {
  
-   falcon = callPackage ../development/python-modules/falcon { };
+   line_profiler = callPackage ../development/python-modules/line_profiler { };
  
-+  fann2 = callPackage ../development/python-modules/fann2 {
-+    inherit (pkgs) libfann;
-+  };
++  lingua-franca = callPackage ../development/python-modules/lingua-franca { };
 +
-   faraday-agent-parameters-types = callPackage ../development/python-modules/faraday-agent-parameters-types { };
+   linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
  
-   faraday-plugins = callPackage ../development/python-modules/faraday-plugins { };
+   linode-api = callPackage ../development/python-modules/linode-api { };
