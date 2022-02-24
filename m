@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.fastapi is broken
-Date: Thu, 24 Feb 2022 15:02:02 +0000
-Message-ID: <160333.closed.1645714922@nixpkgs.nixlore.dev>
-In-Reply-To: <160333@nixpkgs.nixlore.dev>
-References: <160333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs packages: machine+hand updated at 2022-02-17
+Date: Thu, 24 Feb 2022 15:41:25 +0000
+Message-ID: <160517.c1049988045@nixpkgs.nixlore.dev>
+In-Reply-To: <160517@nixpkgs.nixlore.dev>
+References: <160517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160333
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160517#issuecomment-1049988045
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I will verify this now.
