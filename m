@@ -1,23 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bird: drop bird1 package & modules; hardening
-Date: Thu, 24 Feb 2022 16:50:00 +0000
-Message-ID: <161193.rc814074913@nixpkgs.nixlore.dev>
-In-Reply-To: <161193.patch.9abf72f229f3@nixpkgs.nixlore.dev>
-References: <161193@nixpkgs.nixlore.dev> <161193.patch.9abf72f229f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unigine-heaven: init at 4.0
+Date: Thu, 24 Feb 2022 17:43:58 +0000
+Message-ID: <161221.c1050102206@nixpkgs.nixlore.dev>
+In-Reply-To: <161221@nixpkgs.nixlore.dev>
+References: <161221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193#discussion_r814074913
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161221#issuecomment-1050102206
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -176,6 +176,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - `tilp2` was removed together with its module
->  
-> +- `bird1` and its module has `services.bird` as well as `services.bird6` has been removed. Upgrade to `services.bird2`.
-> +
+I just noticed that there is actually an [existing package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/graphics/unigine-valley/default.nix) for the valley benchmark. That one looks to result in an even more thorough and cleans up the resulting install directory a fair bit.
 
-We should probably also add the fact bird is running as root again, so it can drop privileges, instead of running with the scary capabilities.
+If you feel like still improving on this you could change this package to work the same way as unigine-valley, move the unigine_heaven entry in all-packages.nix next to the unigine-valley one and rename it to unigine-heaven instead of unigine_heaven so that both benchmarks follow the same naming scheme.
+
+I'd still keep the libGL -> libglvnd change though, and the `sh $src --target $out` instead of the extra copy for extracting the .run file. These two changes should probably also be made to the unigine-valley package (either in this PR or separately) since libglvnd is the more correct solution nowadays and using less disk space at build time is always nice.
