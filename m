@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages tree-wide: Move buildInputs that should be nativeBuildInputs
-Date: Thu, 24 Feb 2022 13:39:13 +0000
-Message-ID: <161344.c1049870732@nixpkgs.nixlore.dev>
-In-Reply-To: <161344@nixpkgs.nixlore.dev>
-References: <161344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspell: Build with ncurses
+Date: Thu, 24 Feb 2022 14:17:37 +0000
+Message-ID: <161212.r892500625@nixpkgs.nixlore.dev>
+In-Reply-To: <161212@nixpkgs.nixlore.dev>
+References: <161212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161344#issuecomment-1049870732
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161212#pullrequestreview-892500625
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took the freedom to add `strictDeps = true;` in janePackages and some other places that spread. This let me fix a bunch of extra packages that I had not found previously.
+Approved.
 
-`torch` is still broken on my machine but I just checked master and I have the exact same test failure there. This should be ready for review now.
+Reviewed-by: roberth <roberth@users.noreply.github.com>
