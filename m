@@ -1,46 +1,56 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flac: 1.3.3 -> 1.3.4
-Date: Thu, 24 Feb 2022 00:24:24 +0000
-Message-ID: <161595.patch.c7d1c41680c7@nixpkgs.nixlore.dev>
-In-Reply-To: <161595@nixpkgs.nixlore.dev>
-References: <161595@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Mycroft
+Date: Thu, 24 Feb 2022 00:29:19 +0000
+Message-ID: <161596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161595/commits/c7d1c41680c7d0c1ddea0098205a469e06175e95
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/flac/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+###### Motivation for this change
+After the Rhasspy repositories were archived when the main dev was hired by Mycroft it is probably time to move on.
 
-diff --git a/pkgs/applications/audio/flac/default.nix b/pkgs/applications/audio/flac/default.nix
-index 0b1a2edc3baa..621804840bf0 100644
---- a/pkgs/applications/audio/flac/default.nix
-+++ b/pkgs/applications/audio/flac/default.nix
-@@ -2,21 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flac";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchurl {
-     url = "http://downloads.xiph.org/releases/flac/${pname}-${version}.tar.xz";
--    sha256 = "0j0p9sf56a2fm2hkjnf7x3py5ir49jyavg4q5zdyd7bcf6yq4gi1";
-+    sha256 = "0dz7am8kbc97a6afml1h4yp085274prg8j7csryds8m3fmz61w4g";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2020-0499.patch";
--      url = "https://github.com/xiph/flac/commit/2e7931c27eb15e387da440a37f12437e35b22dd4.patch";
--      sha256 = "160qzq9ms5addz7sx06pnyjjkqrffr54r4wd8735vy4x008z71ah";
--    })
--  ];
--
-   buildInputs = [ libogg ];
- 
-   #doCheck = true; # takes lots of time
+My initial target was `mycroft-core` and these are all its dependencies. I had to generously unpin version constraints, because some of their project are a bit undermaintained.
+
+If anyone wants to co-maintain Mycroft please speak up.
+
+###### TODO
+- Module
+- Tests
+- a Hotword Engine, probably https://github.com/forslund/mycroft-porcupine-plugin/commits/master
+- a few popular skills to test out the skills integration
+  - Respeaker Mic Array
+  - Home Assistant
+
+###### Out of scope
+Mostly things that are too difficult to package right now
+- Precise (requires `tensorflow==1.13.1`, binary distribution would require heaps of patching)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161596
+base-commit: c52e644aeaec6e036e79b34e231275f3c8090913
