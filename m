@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymavlink: 2.4.20 -> 2.4.25
-Date: Fri, 25 Feb 2022 10:06:14 +0000
-Message-ID: <160119.closed.1645783574@nixpkgs.nixlore.dev>
-In-Reply-To: <160119@nixpkgs.nixlore.dev>
-References: <160119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geoipupdate: 4.8.0 -> 4.9.0
+Date: Fri, 25 Feb 2022 10:06:50 +0000
+Message-ID: <160295.merged.1645783610@nixpkgs.nixlore.dev>
+In-Reply-To: <160295@nixpkgs.nixlore.dev>
+References: <160295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160119
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160295
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b7a154ba6ecd93e7e75c1f6dc2639c7b91899b06.
