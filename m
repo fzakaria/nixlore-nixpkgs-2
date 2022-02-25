@@ -1,23 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bird: drop bird1 package & modules; hardening
-Date: Fri, 25 Feb 2022 10:00:53 +0000
-Message-ID: <161193.rc814633392@nixpkgs.nixlore.dev>
-In-Reply-To: <161193.rc814074913@nixpkgs.nixlore.dev>
-References: <161193@nixpkgs.nixlore.dev> <161193.rc814074913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial.withExtensions: deprecate phases
+Date: Fri, 25 Feb 2022 10:01:10 +0000
+Message-ID: <161543.rc814633638@nixpkgs.nixlore.dev>
+In-Reply-To: <161543.patch.8142ba3e889e@nixpkgs.nixlore.dev>
+References: <161543@nixpkgs.nixlore.dev> <161543.patch.8142ba3e889e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161193#discussion_r814633392
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161543#discussion_r814633638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -176,6 +176,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+> diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+> @@ -180,7 +180,7 @@ in
+>          buildInputs = self.buildInputs ++ self.propagatedBuildInputs;
+>          nativeBuildInputs = self.nativeBuildInputs;
 >  
->  - `tilp2` was removed together with its module
->  
-> +- `bird1` and its module has `services.bird` as well as `services.bird6` has been removed. Upgrade to `services.bird2`.
-> +
+> -        phases = [ "installPhase" "installCheckPhase" ];
 
-see https://github.com/NixOS/nixpkgs/pull/161193/files#diff-7b8f5c81bf510eb2bb574f1374914deebdafec8f5c001f9ea9983312438fa1e7L78
+I think we need todo something with the none standard `installCheckPhase`.
