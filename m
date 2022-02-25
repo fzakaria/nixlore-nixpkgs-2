@@ -1,39 +1,19 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam package throws bad to comprehend error on unsupported arch
-Date: Fri, 25 Feb 2022 08:29:31 +0000
-Message-ID: <161803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: fix argument handling.
+Date: Fri, 25 Feb 2022 08:29:35 +0000
+Message-ID: <161735.r893393413@nixpkgs.nixlore.dev>
+In-Reply-To: <161735@nixpkgs.nixlore.dev>
+References: <161735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161803
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161735#pullrequestreview-893393413
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-when trying to build steam for aarch64 a bad error in another place is thrown
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behaviour:
-1. accident accidentally add steam on aarch64-linux
+I didn't test this but adding a bunch of `=` seems innocent enough to accept this outright. I'm prepared to eat my own words with this :shrug: .
 
-```
-$ nixos-rebuild build --flake .#rpi             
-building the system configuration...
-warning: Git tree '/home/ronny/Projects/RonnyPfannschmidt/nixos' is dirty
-error: i686 Linux package set can only be used with the x86 family.
-```
-
-the trace ends up somewhere in the fhs builder bubble wrap scripts
-
-### Expected behaviour
-(happens when trying to add sublime to the set)
-```
-Package ‘steam...’ in /nix/store/... is not supported on ‘aarch64-linux’, refusing to evaluate.
-```
-
-
-i suspect setting platforms might work
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/161803
+Reviewed-by: tobim <tobim@users.noreply.github.com>
