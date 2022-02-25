@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_appstream:_0.14.4_=E2=86=92_0.15.2?=
-Date: Fri, 25 Feb 2022 14:02:33 +0000
-Message-ID: <161837.c1050879139@nixpkgs.nixlore.dev>
-In-Reply-To: <161837@nixpkgs.nixlore.dev>
-References: <161837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skanlite: move to pkgs/application/kde
+Date: Fri, 25 Feb 2022 14:04:14 +0000
+Message-ID: <161840.c1050880458@nixpkgs.nixlore.dev>
+In-Reply-To: <161840@nixpkgs.nixlore.dev>
+References: <161840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161837#issuecomment-1050879139
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161840#issuecomment-1050880458
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not see why libxmlb or this should not work on darwin, I just have not worked on the support since it is PITA.
+Result of `nixpkgs-review pr 161840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- libsForQt512.skanlite
+- libsForQt514.skanlite
+
+  1 package built:
+
+- libsForQt5.skanlite
