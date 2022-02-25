@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixStatic: make relocatable
-Date: Fri, 25 Feb 2022 15:30:26 +0000
-Message-ID: <161812.c1050954316@nixpkgs.nixlore.dev>
-In-Reply-To: <161812@nixpkgs.nixlore.dev>
-References: <161812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2022.02.01-16.53.14 -> 2022.02.23-12.12.12
+Date: Fri, 25 Feb 2022 15:36:45 +0000
+Message-ID: <161653.merged.1645803405@nixpkgs.nixlore.dev>
+In-Reply-To: <161653@nixpkgs.nixlore.dev>
+References: <161653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#issuecomment-1050954316
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161653
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it's better to do this in the nix-static package in the nix flake? Because that's what we release.
-
-I'm happy to do it both ways. I noticed that the package definitions have diverged quite a bit between both repos. Maybe it makes sense to merge them again?
+Merged into master as 9ee5692c81f23700695de5196e26c46b5e718573.
