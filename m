@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add cardano-wallet
-Date: Fri, 25 Feb 2022 20:41:11 +0000
-Message-ID: <161723.rc815141657@nixpkgs.nixlore.dev>
-In-Reply-To: <161723.patch.a71f6dbbf2d5@nixpkgs.nixlore.dev>
-References: <161723@nixpkgs.nixlore.dev> <161723.patch.a71f6dbbf2d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisp-packages: updated at 2022-02-25
+Date: Fri, 25 Feb 2022 20:44:43 +0000
+Message-ID: <161871.merged.1645821883@nixpkgs.nixlore.dev>
+In-Reply-To: <161871@nixpkgs.nixlore.dev>
+References: <161871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161723#discussion_r815141657
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161871
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -363,6 +365,39 @@ self: super: {
-> [...]
-> +
-> +  ekg-core = doJailbreak super.ekg-core;
-> +  ekg-json = doJailbreak super.ekg-json;
-> +
-> +  io-streams-haproxy = doJailbreak super.io-streams-haproxy;
-> +
-> +  OneTuple = addBuildDepend self.hashable super.OneTuple;
-> +  universe-base = addBuildDepend self.OneTuple super.universe-base;
-
-This fix should only be added for the appropriate compilers, see 1aa02b5.
+Merged into master as 0656bcbfe8c49b7bd8fed457d203cdf6b121cf5c.
