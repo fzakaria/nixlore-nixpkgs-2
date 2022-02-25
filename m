@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.atlassian-python-api: 3.19.0 -> 3.20.0
-Date: Fri, 25 Feb 2022 10:25:40 +0000
-Message-ID: <160108.merged.1645784740@nixpkgs.nixlore.dev>
-In-Reply-To: <160108@nixpkgs.nixlore.dev>
-References: <160108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.datamodeldict: 0.9.8 -> 0.9.9
+Date: Fri, 25 Feb 2022 10:32:51 +0000
+Message-ID: <160529.r893516848@nixpkgs.nixlore.dev>
+In-Reply-To: <160529@nixpkgs.nixlore.dev>
+References: <160529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160108
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160529#pullrequestreview-893516848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b791280dc0d0738e926aa76a817a7a09ca2ab6c.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
