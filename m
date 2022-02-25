@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyicloud: 0.10.2 -> 1.0.0
-Date: Fri, 25 Feb 2022 19:16:38 +0000
-Message-ID: <160609.r894067210@nixpkgs.nixlore.dev>
-In-Reply-To: <160609@nixpkgs.nixlore.dev>
-References: <160609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.islpy: 2021.1 -> 2022.1.1
+Date: Fri, 25 Feb 2022 19:20:03 +0000
+Message-ID: <160961.r894070074@nixpkgs.nixlore.dev>
+In-Reply-To: <160961@nixpkgs.nixlore.dev>
+References: <160961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160609#pullrequestreview-894067210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160961#pullrequestreview-894070074
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 160609 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/160961
 
-- home-assistant-component-tests.icloud
-- python310Packages.pyicloud
-- python39Packages.pyicloud
+2 packages failed to build:
+python310Packages.loo-py python39Packages.loo-py
+
+2 packages built:
+python310Packages.islpy python39Packages.islpy
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
