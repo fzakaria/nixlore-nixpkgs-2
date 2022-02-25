@@ -1,42 +1,23 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara: 4.1.3 -> 4.2.0-rc1
-Date: Fri, 25 Feb 2022 06:09:17 +0000
-Message-ID: <161127.c1050556245@nixpkgs.nixlore.dev>
-In-Reply-To: <161127@nixpkgs.nixlore.dev>
-References: <161127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq: Move dune, ocaml and findlib to nativeBuildInputs
+Date: Fri, 25 Feb 2022 06:53:10 +0000
+Message-ID: <161111.rc814516620@nixpkgs.nixlore.dev>
+In-Reply-To: <161111.rc814245659@nixpkgs.nixlore.dev>
+References: <161111@nixpkgs.nixlore.dev> <161111.rc814245659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161127#issuecomment-1050556245
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161111#discussion_r814516620
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161127` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/coq-modules/coq-bits/default.nix b/pkgs/development/coq-modules/coq-bits/default.nix
+> @@ -22,7 +22,7 @@ with lib; mkCoqDerivation {
+>      };
+>    };
+>  
+> -  propagatedBuildInputs = [ mathcomp.algebra ];
+> +  propagatedBuildInputs = [ mathcomp.algebra mathcomp.ssreflect mathcomp.fingroup ];
 
-  6 packages failed to build:
-
-- python310Packages.karton-autoit-ripper
-- python310Packages.karton-config-extractor
-- python310Packages.karton-yaramatcher
-- python310Packages.malduck
-- python310Packages.yara-python
-- stacs
-
-  13 packages built:
-
-- apkid
-- bash-preexec
-- bats
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-config-extractor
-- python39Packages.karton-yaramatcher
-- python39Packages.malduck
-- python39Packages.yara-python
-- shunit2
-- spyre
-- volatility3
-- yadm
-- yara
-
-AFAIK the python310 failures are an unrelated darwin issue
+Yes, I can't build the package without it. But I have now moved them to `extraBuildInputs` instead
