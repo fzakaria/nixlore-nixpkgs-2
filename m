@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skate: 0.1.3 -> 0.1.4
-Date: Fri, 25 Feb 2022 13:55:42 +0000
-Message-ID: <160997.merged.1645797342@nixpkgs.nixlore.dev>
-In-Reply-To: <160997@nixpkgs.nixlore.dev>
-References: <160997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: bumps (security release)
+Date: Fri, 25 Feb 2022 14:25:13 +0000
+Message-ID: <161038.c1050897277@nixpkgs.nixlore.dev>
+In-Reply-To: <161038@nixpkgs.nixlore.dev>
+References: <161038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160997
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161038#issuecomment-1050897277
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c1592eb53e14a7934c781484d44bdc356c2243b.
+Dear @NixOS/darwin-maintainers, can you help us debugging why we are unable to build PHP on Darwin? See relevant logs here: https://github.com/NixOS/nixpkgs/pull/161038/checks?check_run_id=5264046889
+
+I opened and closed [this issue](https://github.com/php/php-src/issues/8101), but couldn't move forward since I don't have any computer at home with such architecture.
+
+There is also this issue: https://github.com/fossar/nix-phps/pull/79
