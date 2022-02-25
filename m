@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.7.2 -> 2.7.3
-Date: Fri, 25 Feb 2022 14:25:09 +0000
-Message-ID: <161846.patch.b119781b2d63@nixpkgs.nixlore.dev>
-In-Reply-To: <161846@nixpkgs.nixlore.dev>
-References: <161846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixStatic: make relocatable
+Date: Fri, 25 Feb 2022 14:29:51 +0000
+Message-ID: <161812.c1050901558@nixpkgs.nixlore.dev>
+In-Reply-To: <161812@nixpkgs.nixlore.dev>
+References: <161812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161846/commits/b119781b2d63524fdf742f78e1b6a7568253e042
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#issuecomment-1050901558
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nats-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Maybe it's better to do this in the `nix-static` package in the `nix` flake? Because that's what we release.
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index 695480a05c96..77dafd67f907 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname   = "nats-server";
--  version = "2.7.2";
-+  version = "2.7.3";
- 
-   src = fetchFromGitHub {
-     rev    = "v${version}";
-     owner  = "nats-io";
-     repo   = pname;
--    sha256 = "0w4hjz1x6zwcxhnd1y3874agyn8nsdra4fky6kc2rrfikjcw003y";
-+    sha256 = "sha256-8XCk447Ow+lPo7cTSWQFytsoi0XQZygi+8H0RRtA1bA=";
-   };
- 
--  vendorSha256 = "1gvvjwx1g8mhcqi3ssb3k5ylkz0afpmnf6h2zfny9rc4dk2cp2dy";
-+  vendorSha256 = "sha256-ES56ARMAOLQPqc8/xeqB0cpPFq1fb1ShLXbSeVX9yXs=";
- 
-   doCheck = false;
- 
+The majority of changes here seem to fix static packages in nixpkgs, not the nix package itself. So would it the flake not also take advantage of this automatically if it upgrades? If nixpkgs would also have a function pkgsStatic.nix, than the regressions could be checked better and the nix flake would not need to need to pin nixpkgs to outdated and potential insecure versions of nixpkgs: https://github.com/NixOS/nix/blob/master/flake.nix#L4
+(which is worrying on its own given that non-nixos installations are relying on those releases)
