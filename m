@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pinegrow: init at 6.3
-Date: Fri, 25 Feb 2022 11:59:20 +0000
-Message-ID: <157304.rc814711035@nixpkgs.nixlore.dev>
+Date: Fri, 25 Feb 2022 12:12:12 +0000
+Message-ID: <157304.rc814718842@nixpkgs.nixlore.dev>
 In-Reply-To: <157304.rc809873693@nixpkgs.nixlore.dev>
 References: <157304@nixpkgs.nixlore.dev> <157304.rc809873693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157304#discussion_r814711035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157304#discussion_r814718842
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mv $out/Pinegrow.desktop $out/share/applications/Pinegrow.desktop
 > +    ln -s $out/PinegrowLibrary $out/bin/Pinegrow
 
-I think we want to move ``$out/pinegrow`` to something like ``$out/opt/pinegrow`` just to be FHS compliant.
+ok, done :+1:
