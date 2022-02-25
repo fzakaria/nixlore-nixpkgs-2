@@ -1,15 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2022-01-31 -> 2022-02-14
-Date: Fri, 25 Feb 2022 13:51:03 +0000
-Message-ID: <160013.closed.1645797063@nixpkgs.nixlore.dev>
-In-Reply-To: <160013@nixpkgs.nixlore.dev>
-References: <160013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recode: 3.7.9 -> 3.7.11
+Date: Fri, 25 Feb 2022 14:24:28 +0000
+Message-ID: <159729.c1050896607@nixpkgs.nixlore.dev>
+In-Reply-To: <159729@nixpkgs.nixlore.dev>
+References: <159729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160013
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159729#issuecomment-1050896607
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #161845
