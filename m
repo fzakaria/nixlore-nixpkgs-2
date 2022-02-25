@@ -1,29 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pufferpanel: mark as broken on darwin
-Date: Fri, 25 Feb 2022 06:28:00 +0000
-Message-ID: <161785.patch.8bbfacfbd1c8@nixpkgs.nixlore.dev>
-In-Reply-To: <161785@nixpkgs.nixlore.dev>
-References: <161785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Extensions.redis: 5.3.6 -> 5.3.7
+Date: Fri, 25 Feb 2022 06:28:09 +0000
+Message-ID: <161750.merged.1645770489@nixpkgs.nixlore.dev>
+In-Reply-To: <161750@nixpkgs.nixlore.dev>
+References: <161750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161785/commits/8bbfacfbd1c89bb161bab533c0c6db460c89e226
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161750
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pufferpanel/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/pufferpanel/default.nix b/pkgs/servers/pufferpanel/default.nix
-index 82bbe7b3a7b7..1f0395d2fb2f 100644
---- a/pkgs/servers/pufferpanel/default.nix
-+++ b/pkgs/servers/pufferpanel/default.nix
-@@ -55,5 +55,6 @@ buildGoModule rec {
-     homepage = "https://www.pufferpanel.com/";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ ckie ];
-+    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/pufferpanel.x86_64-darwin
-   };
- }
+Merged into master as b372401cac0b469687c0b1a7a8c1530f9ac5a8a4.
