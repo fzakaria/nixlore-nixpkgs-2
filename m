@@ -1,41 +1,87 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] htop: add test with expect
-Date: Fri, 25 Feb 2022 15:50:30 +0000
-Message-ID: <161853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] htop: add test with expect
+Date: Fri, 25 Feb 2022 15:50:31 +0000
+Message-ID: <161853.patch.bf036e682f76@nixpkgs.nixlore.dev>
+In-Reply-To: <161853@nixpkgs.nixlore.dev>
+References: <161853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161853/commits/bf036e682f7621bdcce2db73918f58da35062517
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Based on #161707. Looking for more packages to test this way, feel free to suggest.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161853
-base-commit: d34f7085a90431b36547226735905f0bb69cbafa
+ pkgs/tools/system/htop/default.nix          |  4 +-
+ pkgs/tools/system/htop/test-with-expect.nix | 42 +++++++++++++++++++++
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/system/htop/test-with-expect.nix
+
+diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+index 26d10d1278da..57caaccfb090 100644
+--- a/pkgs/tools/system/htop/default.nix
++++ b/pkgs/tools/system/htop/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, stdenv, autoreconfHook
++{ lib, fetchFromGitHub, stdenv, autoreconfHook, callPackage
+ , ncurses
+ , IOKit
+ , sensorsSupport ? stdenv.isLinux, lm_sensors
+@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
+       ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
+     '';
+ 
++  passthru.tests.expect = callPackage ./test-with-expect.nix { };
++
+   meta = {
+     description = "An interactive process viewer for Linux";
+     homepage = "https://htop.dev";
+diff --git a/pkgs/tools/system/htop/test-with-expect.nix b/pkgs/tools/system/htop/test-with-expect.nix
+new file mode 100644
+index 000000000000..d162a00ce3a0
+--- /dev/null
++++ b/pkgs/tools/system/htop/test-with-expect.nix
+@@ -0,0 +1,42 @@
++{ htop, expect, runCommand, writeScript, runtimeShell }:
++
++let expect-script = writeScript "expect-script" ''
++  #!${expect}/bin/expect -f
++
++  # Load htop
++  spawn htop
++  expect "Load average"
++
++  # Load help (F1).
++  send "\033OP"
++  expect "htop ${htop.version}"
++  send "q"
++
++  # Filter processes.
++  send "\\sleep 123"
++  expect "sleep 123456"
++  send "\n"
++
++  send "k"
++  expect "Send signal"
++  send "\n"
++
++  sleep 2
++  send "q"
++  expect eof
++''; in
++runCommand "htop-test-expect"
++{
++  nativeBuildInputs = [ htop expect ];
++  passthru = { inherit expect-script; };
++} ''
++  # Process to manipulate.
++  sleep 123456 &
++
++  pid=$!
++  expect -f ${expect-script}
++
++  # Process should be killed.
++  ! kill -0 $pid
++  touch $out
++''
