@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frugal: 3.14.14 -> 3.14.15
-Date: Fri, 25 Feb 2022 21:55:41 +0000
-Message-ID: <161468.r894269148@nixpkgs.nixlore.dev>
-In-Reply-To: <161468@nixpkgs.nixlore.dev>
-References: <161468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subgit: 3.3.12 -> 3.3.13
+Date: Fri, 25 Feb 2022 21:55:54 +0000
+Message-ID: <161439.r894269313@nixpkgs.nixlore.dev>
+In-Reply-To: <161439@nixpkgs.nixlore.dev>
+References: <161439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161468#pullrequestreview-894269148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161439#pullrequestreview-894269313
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 161468 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 161439 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- frugal
+- subgit
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
