@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-iot: 2.3.0 -> 2.4.0
-Date: Fri, 25 Feb 2022 07:20:54 +0000
-Message-ID: <161790.patch.852608531af6@nixpkgs.nixlore.dev>
-In-Reply-To: <161790@nixpkgs.nixlore.dev>
-References: <161790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voms: init at 2021-05-04, xrootd: add voms support
+Date: Fri, 25 Feb 2022 07:22:02 +0000
+Message-ID: <161732.c1050599587@nixpkgs.nixlore.dev>
+In-Reply-To: <161732@nixpkgs.nixlore.dev>
+References: <161732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161790/commits/852608531af64d07a2f03cfb5a7e29afe98a9b9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161732#issuecomment-1050599587
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 161732` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-iot/default.nix b/pkgs/development/python-modules/google-cloud-iot/default.nix
-index 507ba6aef18c..063ba0666026 100644
---- a/pkgs/development/python-modules/google-cloud-iot/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iot/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iot";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cb31a864be75c47880748b6c81f0c57cbce190a87e402ce32b2b772be2dba5fa";
-+    sha256 = "sha256-5AOurJ/XIggFo3QZOQKiRNpbcHwdrIuMBbHeYDA001M=";
-   };
- 
-   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
+  1 package failed to build:
+
+- python310Packages.hepmc3
+
+  4 packages built:
+
+- hepmc3
+- python39Packages.hepmc3
+- root
+- yoda-with-root
