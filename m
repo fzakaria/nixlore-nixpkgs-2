@@ -1,34 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] ocamlformat: build versions [0.17.0; 0.19.0[ with OCaml 4.12
-Date: Fri, 25 Feb 2022 09:07:10 +0000
-Message-ID: <161806.patch.c59159042118@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] flow: use OCaml 4.12
+Date: Fri, 25 Feb 2022 09:07:11 +0000
+Message-ID: <161806.patch.56f31d49d42b@nixpkgs.nixlore.dev>
 In-Reply-To: <161806@nixpkgs.nixlore.dev>
 References: <161806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161806/commits/c59159042118a4d6d297047ea1928ccd2aa9a241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161806/commits/56f31d49d42b3114b7b9ca4e54527f6afb800616
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocamlformat/generic.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-index 5686e33f9b73..1ab40a55df77 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-@@ -28,8 +28,10 @@ let src =
-     }."${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8745600232e1..89c56dfb8188 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14890,6 +14890,7 @@ with pkgs;
+ 
+   flow = callPackage ../development/tools/analysis/flow {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
++    ocamlPackages = ocaml-ng.ocamlPackages_4_12;
    };
-   ocamlPackages =
--  if lib.versionAtLeast version "0.17.0"
-+  if lib.versionAtLeast version "0.19.0"
-   then ocaml-ng.ocamlPackages
-+  else if lib.versionAtLeast version "0.17.0"
-+  then ocaml-ng.ocamlPackages_4_12
-   else if lib.versionAtLeast version "0.14.3"
-   then ocaml-ng.ocamlPackages_4_10
-   else ocaml-ng.ocamlPackages_4_07
+ 
+   fly = callPackage ../development/tools/continuous-integration/fly { };
