@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyctr: init at 0.6.0
-Date: Fri, 25 Feb 2022 11:11:57 +0000
-Message-ID: <161602.rc814683228@nixpkgs.nixlore.dev>
-In-Reply-To: <161602.patch.b227d1339bf8@nixpkgs.nixlore.dev>
-References: <161602@nixpkgs.nixlore.dev> <161602.patch.b227d1339bf8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.19.0 -> 1.19.1
+Date: Fri, 25 Feb 2022 11:12:17 +0000
+Message-ID: <161782.merged.1645787537@nixpkgs.nixlore.dev>
+In-Reply-To: <161782@nixpkgs.nixlore.dev>
+References: <161782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161602#discussion_r814683228
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161782
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyctr/default.nix b/pkgs/development/python-modules/pyctr/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  doCheck = pythonAtLeast "3.6";
-> +
-> +  meta = with lib; {
-> +    description = "Python library to interact with Nintendo 3DS files";
-> +    license = licenses.mit;
-> +    homepage = "https://github.com/ihaveamac/pyctr";
-> +  };
-
-New packages need a maintainer.
+Merged into master as 85c772eecff4ad8e2b5acc4737b633dde261a921.
