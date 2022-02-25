@@ -1,24 +1,15 @@
 From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tdesktop: 3.4.8 -> 3.5.2
-Date: Fri, 25 Feb 2022 16:16:54 +0000
-Message-ID: <158191.rc814902676@nixpkgs.nixlore.dev>
-In-Reply-To: <158191.patch.c3010a997157@nixpkgs.nixlore.dev>
-References: <158191@nixpkgs.nixlore.dev> <158191.patch.c3010a997157@nixpkgs.nixlore.dev>
+Date: Fri, 25 Feb 2022 16:17:32 +0000
+Message-ID: <158191.r893886811@nixpkgs.nixlore.dev>
+In-Reply-To: <158191@nixpkgs.nixlore.dev>
+References: <158191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191#discussion_r814902676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191#pullrequestreview-893886811
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29000,6 +29000,7 @@ with pkgs;
->  
->    tdesktop = libsForQt5.callPackage ../applications/networking/instant-messengers/telegram/tdesktop {
->      inherit (xorg) libpthreadstubs libXdmcp;
-
-```suggestion
-```
-
-`xorg` packages are automatically injected by `callPackage` so this line is redundant.
+Changes requested.
