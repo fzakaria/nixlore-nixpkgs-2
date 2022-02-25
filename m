@@ -1,43 +1,179 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "Dmitriy" <43755002+psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] `linux_zen` & `linux_lqx`: unify, add `updateScript` & `linux_lqx` -> 5.18.7
-Date: Fri, 25 Feb 2022 03:58:31 +0000
-Message-ID: <161773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux_lqx, linux_zen: refactor to unify Unify linux_zen and linux_lqx -> zen-kernels
+Date: Fri, 25 Feb 2022 03:58:32 +0000
+Message-ID: <161773.patch.40674f0d7f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <161773@nixpkgs.nixlore.dev>
+References: <161773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161773/commits/40674f0d7f6b06f0b96a6b24cb8d31363a92da86
 X-GitHub-Login: psydvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unify linux_zen & linux_lqx into zenKernels
-Add `updateScript`
-[Linux 5.16.18](https://lwn.net/Articles/889437/)
-`linux_lqx: 5.15.16-lqx2 -> 5.16.18-lqx1`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161773
-base-commit: 58ffd047e02026baf222820472f2ab969f81ff24
+ pkgs/os-specific/linux/kernel/linux-lqx.nix   | 26 ------------
+ pkgs/os-specific/linux/kernel/linux-zen.nix   | 39 ------------------
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 40 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              | 12 ++++--
+ 4 files changed, 48 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kernel/linux-lqx.nix
+ delete mode 100644 pkgs/os-specific/linux/kernel/linux-zen.nix
+ create mode 100644 pkgs/os-specific/linux/kernel/zen-kernels.nix
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
+deleted file mode 100644
+index 0d56108f2f23..000000000000
+--- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
+-
+-let
+-  version = "5.15.16";
+-  suffix = "lqx2";
+-in
+-
+-buildLinux (args // {
+-  modDirVersion = "${version}-${suffix}";
+-  inherit version;
+-  isZen = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "zen-kernel";
+-    repo = "zen-kernel";
+-    rev = "v${version}-${suffix}";
+-    sha256 = "sha256-kdT/hiASZ72pkS0Igta0KT0GWTgDRjxBnd5CQ0eonfg=";
+-  };
+-
+-  extraMeta = {
+-    branch = "5.14/master";
+-    maintainers = with lib.maintainers; [ atemu ];
+-    description = linux_zen.meta.description + " (Same as linux_zen but less aggressive release schedule)";
+-  };
+-
+-} // (args.argsOverride or { }))
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+deleted file mode 100644
+index 504cb1267429..000000000000
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, fetchFromGitHub, buildLinux, ... } @ args:
+-
+-let
+-  # having the full version string here makes it easier to update
+-  modDirVersion = "5.18.5-zen1";
+-  parts = lib.splitString "-" modDirVersion;
+-  version = lib.elemAt parts 0;
+-  suffix = lib.elemAt parts 1;
+-
+-  numbers = lib.splitString "." version;
+-  branch = "${lib.elemAt numbers 0}.${lib.elemAt numbers 1}";
+-  rev = if ((lib.elemAt numbers 2) == "0") then "v${branch}-${suffix}" else "v${modDirVersion}";
+-in
+-
+-buildLinux (args // {
+-  inherit version modDirVersion;
+-  isZen = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "zen-kernel";
+-    repo = "zen-kernel";
+-    inherit rev;
+-    sha256 = "sha256-q6a8Wyzs6GNQ39mV+q/9N6yo/kXS9ZH+QTfGka42gk4=";
+-  };
+-
+-  structuredExtraConfig = with lib.kernel; {
+-    ZEN_INTERACTIVE = yes;
+-    # TODO: Remove once #175433 reaches master
+-    # https://nixpk.gs/pr-tracker.html?pr=175433
+-    WERROR = no;
+-  };
+-
+-  extraMeta = {
+-    inherit branch;
+-    maintainers = with lib.maintainers; [ atemu andresilva ];
+-    description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads.";
+-  };
+-
+-} // (args.argsOverride or { }))
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+new file mode 100644
+index 000000000000..70c078289f6c
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -0,0 +1,40 @@
++{ lib, fetchFromGitHub, buildLinux, ... } @ args:
++
++let
++  zenVariant = {
++    version = "5.18.5";
++    suffix = "zen1";
++    sha256 = "sha256-q6a8Wyzs6GNQ39mV+q/9N6yo/kXS9ZH+QTfGka42gk4=";
++    isLqx = false;
++  };
++  lqxVariant = {
++    version = "5.15.16";
++    suffix = "lqx2";
++    sha256 = "sha256-kdT/hiASZ72pkS0Igta0KT0GWTgDRjxBnd5CQ0eonfg=";
++    isLqx = true;
++  };
++  zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
++    inherit version;
++    modDirVersion = "${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version ++ [ "0" "0" ]))}-${suffix}";
++    isZen = true;
++
++    src = fetchFromGitHub {
++      owner = "zen-kernel";
++      repo = "zen-kernel";
++      rev = "v${version}-${suffix}";
++      inherit sha256;
++    };
++
++    extraMeta = {
++      branch = lib.versions.majorMinor version + "/master";
++      maintainers = with lib.maintainers; [ atemu andresilva psydvl ];
++      description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads." +
++        lib.optionalString isLqx " (Same as linux_zen but less aggressive release schedule)";
++    };
++
++  } // (args.argsOverride or { }));
++in
++{
++  zen = zenKernelsFor zenVariant;
++  lqx = zenKernelsFor lqxVariant;
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 0e61796ef281..0d2d7cc835c0 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -196,19 +196,23 @@ in {
+       ];
+     };
+ 
+-    linux_zen = callPackage ../os-specific/linux/kernel/linux-zen.nix {
++    # Using zenKernels like this due lqx&zen came from one source, but may have different base kernel version
++    # https://github.com/NixOS/nixpkgs/pull/161773#discussion_r820134708
++    zenKernels = callPackage ../os-specific/linux/kernel/zen-kernels.nix;
++
++    linux_zen = (zenKernels {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+       ];
+-    };
++    }).zen;
+ 
+-    linux_lqx = callPackage ../os-specific/linux/kernel/linux-lqx.nix {
++    linux_lqx = (zenKernels {
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+       ];
+-    };
++    }).lqx;
+ 
+     # This contains both the STABLE and EDGE variants of the XanMod kernel
+     xanmodKernels = callPackage ../os-specific/linux/kernel/xanmod-kernels.nix;
