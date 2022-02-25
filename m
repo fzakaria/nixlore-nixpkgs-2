@@ -1,43 +1,44 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] outline: init at 0.65.2
-Date: Fri, 25 Feb 2022 09:02:24 +0000
-Message-ID: <161805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] outline: init at 0.65.2
+Date: Fri, 25 Feb 2022 09:02:25 +0000
+Message-ID: <161805.patch.9898e975af5a@nixpkgs.nixlore.dev>
+In-Reply-To: <161805@nixpkgs.nixlore.dev>
+References: <161805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161805/commits/9898e975af5a0ccb6604553a7b22d5f0db2b9033
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a package and module for [Outline](https://www.getoutline.com/).
-
-Closes #91361, Closes #133145
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161805
-base-commit: 2536a267f90a6694c5e0791477ebc97373c15735
+ .../from_md/release-notes/rl-2211.section.xml |     7 +
+ .../manual/release-notes/rl-2211.section.md   |     2 +
+ nixos/modules/module-list.nix                 |     1 +
+ nixos/modules/services/web-apps/outline.nix   |   777 +
+ pkgs/servers/web-apps/outline/default.nix     |    87 +
+ .../web-apps/outline/sequelize-command.patch  |    15 +
+ pkgs/servers/web-apps/outline/yarn.lock       | 15728 ++++++++++++++
+ pkgs/servers/web-apps/outline/yarn.nix        | 16909 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     2 +
+ 9 files changed, 33528 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/outline.nix
+ create mode 100644 pkgs/servers/web-apps/outline/default.nix
+ create mode 100644 pkgs/servers/web-apps/outline/sequelize-command.patch
+ create mode 100644 pkgs/servers/web-apps/outline/yarn.lock
+ create mode 100644 pkgs/servers/web-apps/outline/yarn.nix
+
+[nixlore: this patch is 1502691 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+diff --git a/pkgs/servers/web-apps/outline/sequelize-command.patch b/pkgs/servers/web-apps/outline/sequelize-command.patch
+diff --git a/pkgs/servers/web-apps/outline/yarn.lock b/pkgs/servers/web-apps/outline/yarn.lock
+diff --git a/pkgs/servers/web-apps/outline/yarn.nix b/pkgs/servers/web-apps/outline/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9898e975af5a0ccb6604553a7b22d5f0db2b9033.patch
