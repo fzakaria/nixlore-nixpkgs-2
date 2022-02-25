@@ -1,64 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yara: 4.1.3 -> 4.2.0-rc1
-Date: Fri, 25 Feb 2022 11:58:35 +0000
-Message-ID: <161823.patch.59ed36e82b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <161823@nixpkgs.nixlore.dev>
-References: <161823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] witness: 0.1.1 -> 0.1.6
+Date: Fri, 25 Feb 2022 11:59:00 +0000
+Message-ID: <161824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161823/commits/59ed36e82b4c7b680db0c8ba81958f1dfc8e4015
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161824
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e64bd5e4ca225e9aeababa9ed84c4bd6be430d3)
----
- pkgs/tools/security/yara/default.nix | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
-index a0a06e2906c4..082f163437cf 100644
---- a/pkgs/tools/security/yara/default.nix
-+++ b/pkgs/tools/security/yara/default.nix
-@@ -14,23 +14,31 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.3";
-   pname = "yara";
-+  version = "4.2.0-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
--    repo = "yara";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7t2KksI3l+wFHqUSw2L4FXepMTJfTow/cTFYA47YBqY=";
-+    hash = "sha256-WcN6ClYO2d+/MdG06RHx3kN0o0WVAY876dJiG7CwJ8w=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
- 
--  buildInputs = [ pcre protobufc ]
--    ++ lib.optionals withCrypto [ openssl ]
--    ++ lib.optionals enableMagic [ file ]
--    ++ lib.optionals enableCuckoo [ jansson ]
--  ;
-+  buildInputs = [
-+    pcre
-+    protobufc
-+  ] ++ lib.optionals withCrypto [
-+    openssl
-+  ] ++ lib.optionals enableMagic [
-+    file
-+  ] ++ lib.optionals enableCuckoo [
-+    jansson
-+  ];
- 
-   preConfigure = "./bootstrap.sh";
- 
+Bump witness to `0.1.6`
+
+also:
+- added completions
+- minified the build and added version
+- enabled tests
+- added longDescription
+- added changelog
+- added myself as a maintainer
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161824
+base-commit: 695fedf9438067a59410f6cae58fde5ee36cabf7
