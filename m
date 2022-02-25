@@ -1,15 +1,24 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "moinessim" <moinessim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk-udev-rules: 0.13.23 -> 0.15.25
-Date: Fri, 25 Feb 2022 15:09:57 +0000
-Message-ID: <161532.merged.1645801797@nixpkgs.nixlore.dev>
-In-Reply-To: <161532@nixpkgs.nixlore.dev>
-References: <161532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: Add writeFSharp and makeFSharpWriter functions to writers
+Date: Fri, 25 Feb 2022 15:18:42 +0000
+Message-ID: <161504.rc814854733@nixpkgs.nixlore.dev>
+In-Reply-To: <161504.rc814558550@nixpkgs.nixlore.dev>
+References: <161504@nixpkgs.nixlore.dev> <161504.rc814558550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161532
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161504#discussion_r814854733
+X-GitHub-Login: moinessim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e605c8d06f9303518f38ad972b1b0a7bfbbc8d7.
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -301,6 +301,42 @@ let
+>    writePyPy3Bin = name:
+>      writePyPy3 "/bin/${name}";
+>  
+> +
+> +  makeFSharpWriter = { dotnet-sdk ? pkgs.dotnet-sdk, fsi-flags ? "", nugetDeps ? _: [] }: nameOrPath:
+
+Hi @Lassulus , thanks for taking a look.
+Done.
