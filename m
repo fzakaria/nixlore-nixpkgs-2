@@ -1,20 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recode: 3.7.9 -> 3.7.12
-Date: Fri, 25 Feb 2022 15:46:04 +0000
-Message-ID: <161845.r893848647@nixpkgs.nixlore.dev>
-In-Reply-To: <161845@nixpkgs.nixlore.dev>
-References: <161845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octant: 0.25.0 -> 0.25.1
+Date: Fri, 25 Feb 2022 15:49:47 +0000
+Message-ID: <161850.c1050970217@nixpkgs.nixlore.dev>
+In-Reply-To: <161850@nixpkgs.nixlore.dev>
+References: <161850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161845#pullrequestreview-893848647
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161850#issuecomment-1050970217
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On x64 NixOS I got
+Result of `nixpkgs-review pr 161850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```session
-10 packages built:
-bombono ding enca fancy-motd fortune gtypist plowshare recode split2flac xcowsay
-```
+  1 package built:
+
+- octant
