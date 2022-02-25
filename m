@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certigo: 1.14.1 -> 1.15.0
-Date: Fri, 25 Feb 2022 23:04:04 +0000
-Message-ID: <161770.merged.1645830244@nixpkgs.nixlore.dev>
-In-Reply-To: <161770@nixpkgs.nixlore.dev>
-References: <161770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] elisp-packages: updated at 2022-02-25
+Date: Fri, 25 Feb 2022 23:05:13 +0000
+Message-ID: <161886.closed.1645830313@nixpkgs.nixlore.dev>
+In-Reply-To: <161886@nixpkgs.nixlore.dev>
+References: <161886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161770
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161886
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 377917b52490a8a6f6b0106d4050e044a1413aac.
+Closed without merging.
