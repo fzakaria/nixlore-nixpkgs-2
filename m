@@ -1,53 +1,26 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recode: 3.7.9 -> 3.7.12
-Date: Fri, 25 Feb 2022 14:23:59 +0000
-Message-ID: <161845.patch.443980e29466@nixpkgs.nixlore.dev>
-In-Reply-To: <161845@nixpkgs.nixlore.dev>
-References: <161845@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_appstream:_0.14.4_=E2=86=92_0.15.2?=
+Date: Fri, 25 Feb 2022 14:24:28 +0000
+Message-ID: <161837.c1050896605@nixpkgs.nixlore.dev>
+In-Reply-To: <161837@nixpkgs.nixlore.dev>
+References: <161837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161845/commits/443980e294667083b1fae386f782f97d7e074da8
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161837#issuecomment-1050896605
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/recode/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+I just ran a build for `libxmlb` with GitHub Actions (macos-latest), the build fails with:
 
-diff --git a/pkgs/tools/text/recode/default.nix b/pkgs/tools/text/recode/default.nix
-index ce377fada9f3..8c49fb5ee7fc 100644
---- a/pkgs/tools/text/recode/default.nix
-+++ b/pkgs/tools/text/recode/default.nix
-@@ -2,24 +2,27 @@
- 
- stdenv.mkDerivation rec {
-   pname = "recode";
--  version = "3.7.9";
-+  version = "3.7.12";
- 
-   # Use official tarball, avoid need to bootstrap/generate build system
-   src = fetchurl {
-     url = "https://github.com/rrthomas/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-5DIKaw9c2DfNtFT7WFQBjd+pcJEWCOHwHMLGX2M2csQ=";
-+    hash = "sha256-TbHJB28E26oVlyb1AAhH5eWoOuyOXGT4ygQ4P2zaEtU=";
-   };
- 
-   nativeBuildInputs = [ python3 python3.pkgs.cython perl intltool flex texinfo libiconv ];
-   buildInputs = [ libintl ];
- 
-+  enableParallelBuilding = true;
-+
-   doCheck = true;
- 
-   meta = {
-     homepage = "https://github.com/rrthomas/recode";
-     description = "Converts files between various character sets and usages";
-+    changelog = "https://github.com/rrthomas/recode/raw/v${version}/NEWS";
-     platforms = lib.platforms.unix;
--    license = lib.licenses.gpl2Plus;
-+    license = with lib.licenses; [ lgpl3Plus gpl3Plus ];
-     maintainers = with lib.maintainers; [ jcumming ];
-   };
- }
+```
+ld: unknown option: --version-script
+clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+
+Full log: https://gist.github.com/bobby285271/233e2a9255ed6fea49d5b2b26e0f7ad1
+
+Search result of `--version-script`: https://github.com/hughsie/libxmlb/blob/aa48a24e872dc47375952d7eb1dc6ff7430bc09d/src/meson.build#L41
+
+@NixOS/darwin-maintainers Can someone offer a help to fix the build for `libxmlb` on darwin? I am sorry but I am really not sure how to deal with this. Thanks a lot!
