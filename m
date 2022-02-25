@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: 4.7.1 -> 4.8.0
-Date: Fri, 25 Feb 2022 21:52:06 +0000
-Message-ID: <161488.r894266818@nixpkgs.nixlore.dev>
-In-Reply-To: <161488@nixpkgs.nixlore.dev>
-References: <161488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-migrator: 1.7.1 -> 2.0.2
+Date: Fri, 25 Feb 2022 21:52:56 +0000
+Message-ID: <161547.rc815179020@nixpkgs.nixlore.dev>
+In-Reply-To: <161547.rc815164735@nixpkgs.nixlore.dev>
+References: <161547@nixpkgs.nixlore.dev> <161547.rc815164735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161488#pullrequestreview-894266818
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161547#discussion_r815179020
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6719,12 +6719,15 @@ with pkgs;
+> [...]
+>      buildGoModule = buildGo116Module;
+>    };
+> -  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
+> +
+> +  ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix {
+>      buildGoModule = buildGo116Module;
+>    };
+> +  ipfs-migrator-unwrapped = callPackage ../applications/networking/ipfs-migrator/unwrapped.nix { };
 
-LGTM
-
-Result of nixpkgs-review pr 161488 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- liquibase
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+While the `src` is the same, the `sourceRoot` is different for all 13 derivations, so in that sense, it's not the same source and the source code might as well come from different repos.
