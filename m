@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] htop: add test with expect
-Date: Fri, 25 Feb 2022 16:31:29 +0000
-Message-ID: <161853.c1051005113@nixpkgs.nixlore.dev>
-In-Reply-To: <161853@nixpkgs.nixlore.dev>
-References: <161853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaphor: mark as broken
+Date: Fri, 25 Feb 2022 16:31:54 +0000
+Message-ID: <161775.c1051005490@nixpkgs.nixlore.dev>
+In-Reply-To: <161775@nixpkgs.nixlore.dev>
+References: <161775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161853#issuecomment-1051005113
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161775#issuecomment-1051005490
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Was able to find a way to find the icons from the application. PR is located at #161856. Closing this one.
