@@ -1,41 +1,19 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsiutil: substituteInPlace in the patch phase instead of buildPhase
-Date: Fri, 25 Feb 2022 12:02:32 +0000
-Message-ID: <161825.patch.fa5bc848ed81@nixpkgs.nixlore.dev>
-In-Reply-To: <161825@nixpkgs.nixlore.dev>
-References: <161825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.7.1 -> 0.7.2
+Date: Fri, 25 Feb 2022 12:12:40 +0000
+Message-ID: <161729.c1050801043@nixpkgs.nixlore.dev>
+In-Reply-To: <161729@nixpkgs.nixlore.dev>
+References: <161729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161825/commits/fa5bc848ed81f4c9acea3a44df3c7d336a628368
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161729#issuecomment-1050801043
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lsiutil/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 161729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/lsiutil/default.nix b/pkgs/os-specific/linux/lsiutil/default.nix
-index f88cdcda5237..d880e6a60e03 100644
---- a/pkgs/os-specific/linux/lsiutil/default.nix
-+++ b/pkgs/os-specific/linux/lsiutil/default.nix
-@@ -14,12 +14,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-aTi+EogY1aDWYq3anjRkjz1mzINVfUPQbOPHthxrvS4=";
-   };
- 
--  buildPhase = ''
--    runHook preBuild
--
-+  postPatch = ''
-     substituteInPlace lsiutil.c \
-       --replace /sbin/modprobe "${kmod}/bin/modprobe" \
-       --replace /bin/mknod "${coreutils}/bin/mknod"
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-     gcc -Wall -O lsiutil.c -o lsiutil
- 
-     runHook postBuild
+  1 package built:
+
+- waypoint
