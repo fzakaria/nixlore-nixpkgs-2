@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests: fix switchTest
-Date: Fri, 25 Feb 2022 21:07:09 +0000
-Message-ID: <161859.c1051268181@nixpkgs.nixlore.dev>
-In-Reply-To: <161859@nixpkgs.nixlore.dev>
-References: <161859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.35.8 -> 0.35.9
+Date: Fri, 25 Feb 2022 21:17:59 +0000
+Message-ID: <161766.merged.1645823879@nixpkgs.nixlore.dev>
+In-Reply-To: <161766@nixpkgs.nixlore.dev>
+References: <161766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161859#issuecomment-1051268181
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161766
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only removed the first occurrence of `assert_lacks(out, "the following new units were started:")` because that seemed to make the test succeed on my end, but clearly this is an imperfect workaround. Maybe the easiest is just to disable the logrotate service in the entire test?
+Merged into master as b9bd1d69b61217827a72e0d77439b5f014312a66.
