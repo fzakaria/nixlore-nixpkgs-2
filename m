@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocketchat-desktop: 3.7.7 -> 3.7.8
-Date: Fri, 25 Feb 2022 18:35:45 +0000
-Message-ID: <161865.patch.dd50cc579158@nixpkgs.nixlore.dev>
-In-Reply-To: <161865@nixpkgs.nixlore.dev>
-References: <161865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble,murmur: 1.3.4 -> 1.4.231
+Date: Fri, 25 Feb 2022 18:39:58 +0000
+Message-ID: <161663.rc815006896@nixpkgs.nixlore.dev>
+In-Reply-To: <161663.rc814974299@nixpkgs.nixlore.dev>
+References: <161663@nixpkgs.nixlore.dev> <161663.rc814974299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161865/commits/dd50cc57915869ae018f5677e14cd98497cc13e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161663#discussion_r815006896
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/rocketchat-desktop/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -72,66 +49,63 @@ let
+> [...]
+>      # Needs submodules
+>      src = fetchFromGitHub {
+>        owner = "mumble-voip";
+>        repo = "mumble";
+> -      rev = version;
+> -      sha256 = "sha256-njovShQpW0JNeeE8VugdmGzDk3fKG8/fcJoBgdyTZug=";
+> +      rev = "9e0e274d6a9d8a9919267e747d05d0500d150560";
+> +      sha256 = "0whvb4nlf7gjf2v7wsaq0ir18mshhw5wi8c9q9qz43wnh42nn2qi";
 
-diff --git a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-index b5c558e7702b..ac17f7590888 100644
---- a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-@@ -4,11 +4,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "rocketchat-desktop";
--  version = "3.7.7";
-+  version = "3.7.8";
- 
-   src = fetchurl {
-     url = "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/${version}/rocketchat_${version}_amd64.deb";
--    sha256 = "sha256-WTsiNZ5XANdRQyJX4n8VL66JzyF8QyRWu2ctsV4TxuY=";
-+    sha256 = "sha256-61HSJIFir+ikwui7KtPm2BDstIRWY/WruGX3WSfY5ZI=";
-   };
- 
-   nativeBuildInputs = [
+Would be fine for me. How should the version string look like then? `unstable-1.4.231`?
