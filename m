@@ -1,19 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skanpage: Init at 1.0.0
-Date: Fri, 25 Feb 2022 14:20:06 +0000
-Message-ID: <161688.c1050892944@nixpkgs.nixlore.dev>
-In-Reply-To: <161688@nixpkgs.nixlore.dev>
-References: <161688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixStatic: make relocatable
+Date: Fri, 25 Feb 2022 14:20:46 +0000
+Message-ID: <161812.c1050893505@nixpkgs.nixlore.dev>
+In-Reply-To: <161812@nixpkgs.nixlore.dev>
+References: <161812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161688#issuecomment-1050892944
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#issuecomment-1050893505
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- skanpage
+Maybe it's better to do this in the `nix-static` package in the `nix` flake? Because that's what we release.
