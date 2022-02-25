@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nheko: 0.9.1 -> 0.9.1-1
-Date: Fri, 25 Feb 2022 14:38:36 +0000
-Message-ID: <161848.patch.9cacfc5ff208@nixpkgs.nixlore.dev>
-In-Reply-To: <161848@nixpkgs.nixlore.dev>
-References: <161848@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_appstream:_0.14.4_=E2=86=92_0.15.2?=
+Date: Fri, 25 Feb 2022 14:43:39 +0000
+Message-ID: <161837.c1050913588@nixpkgs.nixlore.dev>
+In-Reply-To: <161837@nixpkgs.nixlore.dev>
+References: <161837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161848/commits/9cacfc5ff208dbbde8d68d27418e24a2fc1daf07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161837#issuecomment-1050913588
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/nheko/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That can be typically handled using
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index bee1f7cf2891..c432a3b894b8 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -32,13 +32,13 @@
- 
- mkDerivation rec {
-   pname = "nheko";
--  version = "0.9.1";
-+  version = "0.9.1-1";
- 
-   src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "sha256-KnWZ1DSTg8vtNSlpG5LGUG8YDHt25s9pMLpLuj0WLnM=";
-+    sha256 = "sha256-GZjGDibw5dE72R8kRBOd8Ylz+LrDOK0mgrwd2cUkB70=";
-   };
- 
-   nativeBuildInputs = [
+```meson
+cc = meson.get_compiler('c')
+vflag = cc.get_supported_link_arguments([vflag])
+```
+
+see e.g.:
+
+https://github.com/GNOME/gcab/blob/14961b201e5daa34a250eddb06fe3fee011d6b20/libgcab/meson.build#L53
