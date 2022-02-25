@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qimage2ndarray: 1.8.3 -> 1.9.0
-Date: Fri, 25 Feb 2022 19:09:10 +0000
-Message-ID: <161157.r894060919@nixpkgs.nixlore.dev>
-In-Reply-To: <161157@nixpkgs.nixlore.dev>
-References: <161157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcftools: 1.14 -> 1.15
+Date: Fri, 25 Feb 2022 19:12:01 +0000
+Message-ID: <161300.r894063307@nixpkgs.nixlore.dev>
+In-Reply-To: <161300@nixpkgs.nixlore.dev>
+References: <161300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161157#pullrequestreview-894060919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161300#pullrequestreview-894063307
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 161157 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/161300
 
-- python310Packages.qimage2ndarray
-- python39Packages.qimage2ndarray
-- python39Packages.stytra
+2 packages failed to build:
+python310Packages.cnvkit python39Packages.cnvkit
+
+8 packages built:
+bcftools deeptools python310Packages.HTSeq python310Packages.pysam python39Packages.HTSeq python39Packages.pysam tebreak truvari
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
