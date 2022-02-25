@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixStatic: make relocatable
-Date: Fri, 25 Feb 2022 14:20:46 +0000
-Message-ID: <161812.c1050893505@nixpkgs.nixlore.dev>
-In-Reply-To: <161812@nixpkgs.nixlore.dev>
-References: <161812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: 5.4.0 -> 5.4.1
+Date: Fri, 25 Feb 2022 14:20:47 +0000
+Message-ID: <161743.c1050893531@nixpkgs.nixlore.dev>
+In-Reply-To: <161743@nixpkgs.nixlore.dev>
+References: <161743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#issuecomment-1050893505
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161743#issuecomment-1050893531
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's better to do this in the `nix-static` package in the `nix` flake? Because that's what we release.
+@bobby285271 The test failure already happens on `5.4.0`. The package itself is built on Darwin.
+
+Not sure if there would be a problem for Hydra people. If not, it can be merged IMO.
