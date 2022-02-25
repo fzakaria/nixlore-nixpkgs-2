@@ -1,28 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "drmrcol" <drmrcol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-migrator: 1.7.1 -> 2.0.2
-Date: Fri, 25 Feb 2022 21:37:03 +0000
-Message-ID: <161547.rc815170924@nixpkgs.nixlore.dev>
-In-Reply-To: <161547.rc815164735@nixpkgs.nixlore.dev>
-References: <161547@nixpkgs.nixlore.dev> <161547.rc815164735@nixpkgs.nixlore.dev>
+Subject: Re: `emacsPackages.map` fails due to hash mismatch
+Date: Fri, 25 Feb 2022 21:41:11 +0000
+Message-ID: <161544.c1051291891@nixpkgs.nixlore.dev>
+In-Reply-To: <161544@nixpkgs.nixlore.dev>
+References: <161544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161547#discussion_r815170924
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161544#issuecomment-1051291891
+X-GitHub-Login: drmrcol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6719,12 +6719,15 @@ with pkgs;
-> [...]
->      buildGoModule = buildGo116Module;
->    };
-> -  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
-> +
-> +  ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix {
->      buildGoModule = buildGo116Module;
->    };
-> +  ipfs-migrator-unwrapped = callPackage ../applications/networking/ipfs-migrator/unwrapped.nix { };
+Hi @AndersonTorres , I've read the documentation on backporting and saw your merged PR (https://github.com/NixOS/nixpkgs/pull/161886/files) to release-21.11 branch.
 
-Yes, `ipfs-migrator-unwrapped` works fine with the latest Go version but at least some, maybe all of the individual migrations in `ipfs-migrator-all-fs-repo-migrations` break with Go 1.17.
-They all use the same `src`. Technically, it might be more correct to let fs-repo-migrations and each migration fetch its own source from a tag like https://github.com/ipfs/fs-repo-migrations/releases/tag/fs-repo-11-to-12%2Fv1.0.2 but since every tag contains the entire source code and I don't expect a the code of an individual migration to be changed without it getting a new tag, I just use the latest tag. That way we don't waste a bunch of resources fetching, unpacking and storing basically the same thing 13 times.
+I looked for the mis-matching hash and was not able to find it. Do you think that I've missed it? Like I said, https://github.com/NixOS/nixpkgs/commit/1dc68f203cc0d495dcd271d973590511adb1aaa6 seems to be fixing the hash. Do you think that it somehow did not get into the PR?
