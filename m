@@ -1,124 +1,95 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/manual: add slurm module re-write to 23.05 release notes
-Date: Fri, 25 Feb 2022 10:45:47 +0000
-Message-ID: <161815.patch.39f699a28114@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/slurm: keep services.slurm.extraConfig for backwards compatability
+Date: Fri, 25 Feb 2022 10:45:48 +0000
+Message-ID: <161815.patch.769a76d6ba51@nixpkgs.nixlore.dev>
 In-Reply-To: <161815@nixpkgs.nixlore.dev>
 References: <161815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161815/commits/39f699a281144c09b0676251333d771b23d7c60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161815/commits/769a76d6ba5199e78df61f287cd4450aae68cb9d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2305.section.xml | 49 +++++++++++++++++++
- .../manual/release-notes/rl-2305.section.md   | 34 +++++++++++++
- 2 files changed, 83 insertions(+)
+ .../services/computing/slurm/slurm.nix        | 29 +++++++++++++------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index 657b5c6f26d8..1c8c259549ff 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -148,6 +148,55 @@
-           to <literal>false</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The NixOS module for
-+          <link linkend="opt-services.slurm.enableStools">Slurm</link>
-+          has been converted to a
-+          <link xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md">RFC
-+          0042</link> conforming configuration. All settings related to
-+          <literal>slurm.conf</literal>,
-+          <literal>cgroups.conf</literal>, and
-+          <literal>slurmdbd.conf</literal> are now in
-+          <link linkend="opt-services.slurm.settings">services.slurm.settings</link>,
-+          <link linkend="opt-services.slurm.settingsCgroup">services.slurm.settingsCgroup</link>,
-+          and
-+          <link linkend="opt-services.slurm.dbdserver.settings">services.slurm.dbdserver.settings</link>
-+          respectively. The following example outlines how an existing
-+          configuration can be re-written. Before NixOS 23.05:
-+        </para>
-+        <programlisting language="nix">
-+  services.slurm = {
-+    controlMachine = &quot;control&quot;;
-+    nodeName = [ &quot;node[1-3] CPUs=1 State=UNKNOWN&quot; ];
-+    partitionName = [ &quot;debug Nodes=node[1-3] Default=YES MaxTime=INFINITE State=UP&quot; ];
-+    extraConfig = ''
-+      AccountingStorageHost=dbd
-+      AccountingStorageType=accounting_storage/slurmdbd
-+    '';
-+  };
-+</programlisting>
-+        <para>
-+          From NixOS 23.05 onwards:
-+        </para>
-+        <programlisting language="nix">
-+  services.slurm.settings = {
-+    SlurmctldHost = &quot;control&quot;;
-+    nodeName.&quot;node[1-3]&quot; = {
-+      CPUs = 1;
-+      State = &quot;UNKNOWN&quot;;
-+    };
-+    partitionName.debug = {
-+      Nodes = &quot;node[1-3]&quot;;
-+      Default = true;
-+      MaxTime = &quot;INFINITE&quot;;
-+      State = &quot;UP&quot;;
-+    };
-+    AccountingStorageHost = &quot;dbd&quot;;
-+    AccountingStorageType = &quot;accounting_storage/slurmdbd&quot;;
-+  };
-+</programlisting>
-+      </listitem>
-       <listitem>
-         <para>
-           The EC2 image module previously detected and automatically
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 27bd64e514f1..d9f3eb42c34e 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -45,6 +45,40 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+index 59d12197abf0..4c94eeea2c71 100644
+--- a/nixos/modules/services/computing/slurm/slurm.nix
++++ b/nixos/modules/services/computing/slurm/slurm.nix
+@@ -24,9 +24,10 @@ let
+         description = "Format of slurm config files.";
+       };
  
- - The Nginx module now validates the syntax of config files at build time. For more complex configurations (using `include` with out-of-store files notably) you may need to disable this check by setting [services.nginx.validateConfig](#opt-services.nginx.validateConfig) to `false`.
+-      generate = name: value:
++      generate = name: value: extraText:
+         pkgs.writeTextDir name (( concatStringsSep "\n" (
+-          mapAttrsToList (key: val: entryToString key val ) value )) + "\n");
++          mapAttrsToList (key: val: entryToString key val ) value )) + "\n"
++            + (optionalString (extraText != null) extraText));
+    };
  
-+- The NixOS module for [Slurm](#opt-services.slurm.enableStools) has been converted to a [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) conforming configuration. All settings related to `slurm.conf`, `cgroups.conf`, and `slurmdbd.conf` are now in [services.slurm.settings](#opt-services.slurm.settings),
-+[services.slurm.settingsCgroup](#opt-services.slurm.settingsCgroup), and [services.slurm.dbdserver.settings](#opt-services.slurm.dbdserver.settings) respectively.
-+  The following example outlines how an existing configuration can be re-written.
-+  Before NixOS 23.05:
-+  ```nix
-+    services.slurm = {
-+      controlMachine = "control";
-+      nodeName = [ "node[1-3] CPUs=1 State=UNKNOWN" ];
-+      partitionName = [ "debug Nodes=node[1-3] Default=YES MaxTime=INFINITE State=UP" ];
-+      extraConfig = ''
-+        AccountingStorageHost=dbd
-+        AccountingStorageType=accounting_storage/slurmdbd
-+      '';
-+    };
-+  ```
-+  From NixOS 23.05 onwards:
-+  ```nix
-+    services.slurm.settings = {
-+      SlurmctldHost = "control";
-+      nodeName."node[1-3]" = {
-+        CPUs = 1;
-+        State = "UNKNOWN";
+   cfg = config.services.slurm;
+@@ -35,7 +36,7 @@ let
+ 
+   defaultUser = "slurm";
+ 
+-  configFile = settingsFormat.generate "slurm.conf" cfg.settings;
++  configFile = settingsFormat.generate "slurm.conf" cfg.settings cfg.extraConfig;
+ 
+   plugStackConfig = pkgs.writeTextDir "plugstack.conf"
+     ''
+@@ -43,9 +44,9 @@ let
+       ${cfg.extraPlugstackConfig}
+     '';
+ 
+-  cgroupConf = settingsFormat.generate "cgroup.conf" cfg.settingsCgroup;
++  cgroupConf = settingsFormat.generate "cgroup.conf" cfg.settingsCgroup null;
+ 
+-  slurmdbdConf = settingsFormat.generate "slurmdbd.conf" cfg.dbdserver.settings;
++  slurmdbdConf = settingsFormat.generate "slurmdbd.conf" cfg.dbdserver.settings null;
+ 
+   # slurm expects some additional config files to be
+   # in the same directory as slurm.conf
+@@ -113,6 +114,15 @@ in {
+         '';
+       };
+ 
++      extraConfig = mkOption {
++        default = null;
++        type = with types; nullOr lines;
++        description = lib.mdDoc ''
++          Extra configuration options that will be added verbatim at
++          the end of the slurm configuration file.
++        '';
 +      };
-+      partitionName.debug = {
-+        Nodes = "node[1-3]";
-+        Default = true;
-+        MaxTime = "INFINITE";
-+        State = "UP";
-+      };
-+      AccountingStorageHost = "dbd";
-+      AccountingStorageType = "accounting_storage/slurmdbd";
-+    };
-+  ```
 +
- - The EC2 image module previously detected and automatically mounted ext3-formatted instance store devices and partitions in stage-1 (initramfs), storing `/tmp` on the first discovered device. This behaviour, which only catered to very specific use cases and could not be disabled, has been removed. Users relying on this should provide their own implementation, and probably use ext4 and perform the mount in stage-2.
+       dbdserver = {
+         enable = mkEnableOption (lib.mdDoc "SlurmDBD service");
  
- - The EC2 image module previously detected and activated swap-formatted instance store devices and partitions in stage-1 (initramfs). This behaviour has been removed. Users relying on this should provide their own implementation.
+@@ -238,10 +248,6 @@ in {
+       ${removedMessage}
+       The partitions are now defined in services.slurm.settings.
+     '')
+-    (mkRemovedOptionModule [ "services" "slurm" "extraConfig" ] ''
+-      ${removedMessage}
+-      The configuration for slurm.conf is now defined in services.slurm.settings.
+-    '')
+     (mkRemovedOptionModule [ "services" "slurm" "extraCgroupConfig" ] ''
+       ${removedMessage}
+       The configuration for cgroup.conf is now defined in services.slurm.settingsCgroup.
+@@ -303,6 +309,11 @@ in {
+       '';
+     }];
+ 
++    warnings = optional (cfg.extraConfig != null) ''
++      services.slurm.extraConfig is deprecated and will be removed in NixOS 23.11.
++      Please have a look at the 23.05 release notes.
++    '' ;
++
+     environment = {
+       systemPackages = [ wrappedSlurm ];
+     };
