@@ -1,42 +1,121 @@
-From: "Tanish2002" <Tanish2002@users.noreply.github.com>
+From: "Tanish2002" <tanishkhare@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Imagemagick: add curl dependency
-Date: Fri, 25 Feb 2022 20:33:40 +0000
-Message-ID: <161878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: add curl dependency
+Date: Fri, 25 Feb 2022 20:33:41 +0000
+Message-ID: <161878.patch.a4bc331b22f1@nixpkgs.nixlore.dev>
+In-Reply-To: <161878@nixpkgs.nixlore.dev>
+References: <161878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161878/commits/a4bc331b22f178fafa6d3045439eaff4e3d0f70d
 X-GitHub-Login: Tanish2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `convert` executable from imagemagick depends on the `curl` package to get images from `https` urls.
-You can check the issue using `convert <some https link to a image> image.png`.
-
-###### Things done
-This PR adds that dependency.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161878
-base-commit: 2b32daedf4ccd553affa7012e28d9b8c25c883d1
+ .../applications/graphics/ImageMagick/7.0.nix | 63 +++++++++++++++----
+ 1 file changed, 51 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index f7780e4fd607..7a8cae9bf81a 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -1,9 +1,36 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, libtool
+-, bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg, djvulibre
+-, lcms2, openexr, libjxl, libpng, liblqr1, libraw, librsvg, libtiff, libxml2, openjpeg, libwebp, libheif
+-, potrace, ApplicationServices
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, libtool
++, bzip2
++, zlib
++, libX11
++, libXext
++, libXt
++, fontconfig
++, freetype
++, ghostscript
++, libjpeg
++, djvulibre
++, lcms2
++, openexr
++, libjxl
++, libpng
++, liblqr1
++, libraw
++, librsvg
++, libtiff
++, libxml2
++, openjpeg
++, libwebp
++, libheif
++, potrace
++, curl
++, ApplicationServices
+ , Foundation
+-, testVersion, imagemagick
++, testVersion
++, imagemagick
+ }:
+ 
+ let
+@@ -11,7 +38,7 @@ let
+     if stdenv.hostPlatform.system == "i686-linux" then "i686"
+     else if stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "x86_64-darwin" then "x86-64"
+     else if stdenv.hostPlatform.system == "armv7l-linux" then "armv7l"
+-    else if stdenv.hostPlatform.system == "aarch64-linux"  || stdenv.hostPlatform.system == "aarch64-darwin" then "aarch64"
++    else if stdenv.hostPlatform.system == "aarch64-linux" || stdenv.hostPlatform.system == "aarch64-darwin" then "aarch64"
+     else if stdenv.hostPlatform.system == "powerpc64le-linux" then "ppc64le"
+     else null;
+ in
+@@ -41,18 +68,30 @@ stdenv.mkDerivation rec {
+     # let's disable it for now to unbreak the imagemagick build.
+     ++ lib.optional (libjxl != null && !stdenv.isAarch64) "--with-jxl"
+     ++ lib.optionals (ghostscript != null)
+-      [ "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
++      [
++        "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
+         "--with-gslib"
+       ]
+     ++ lib.optionals stdenv.hostPlatform.isMinGW
+       [ "--enable-static" "--disable-shared" ] # due to libxml2 being without DLLs ATM
+-    ;
++  ;
+ 
+   nativeBuildInputs = [ pkg-config libtool ];
+ 
+   buildInputs =
+-    [ zlib fontconfig freetype ghostscript potrace
+-      liblqr1 libpng libraw libtiff libxml2 libheif djvulibre
++    [
++      zlib
++      fontconfig
++      freetype
++      ghostscript
++      potrace
++      liblqr1
++      libpng
++      libraw
++      libtiff
++      libxml2
++      libheif
++      djvulibre
+     ]
+     # libjxl is broken on aarch64 (see meta.broken in libjxl) for now,
+     # let's disable it for now to unbreak the imagemagick build.
+@@ -66,10 +105,10 @@ stdenv.mkDerivation rec {
+     ];
+ 
+   propagatedBuildInputs =
+-    [ bzip2 freetype libjpeg lcms2 ]
++    [ bzip2 freetype libjpeg lcms2 curl ]
+     ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
+       [ libX11 libXext libXt libwebp ]
+-    ;
++  ;
+ 
+   postInstall = ''
+     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
