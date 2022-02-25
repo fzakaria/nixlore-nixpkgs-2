@@ -1,43 +1,97 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] searxng: init at 2022-02-25
-Date: Fri, 25 Feb 2022 18:47:44 +0000
-Message-ID: <161867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searxng: init at 2022-02-25
+Date: Fri, 25 Feb 2022 18:47:45 +0000
+Message-ID: <161867.patch.8bfc6a610ce1@nixpkgs.nixlore.dev>
+In-Reply-To: <161867@nixpkgs.nixlore.dev>
+References: <161867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161867/commits/8bfc6a610ce1abaef42263ed72c7111994900712
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fork of SearX with faster development and additional patches/features.
-The fork only does not release tags, so I picked the latest commit from master.
-
-Replaces and closes https://github.com/NixOS/nixpkgs/pull/140461/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161867
-base-commit: 3b26fc4a3dee45d90f3fe8660d921cacda731285
+ pkgs/servers/web-apps/searxng/default.nix | 58 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/searxng/default.nix
+
+diff --git a/pkgs/servers/web-apps/searxng/default.nix b/pkgs/servers/web-apps/searxng/default.nix
+new file mode 100644
+index 000000000000..caca9a5b6291
+--- /dev/null
++++ b/pkgs/servers/web-apps/searxng/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, python3
++, python3Packages
++, fetchFromGitHub
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "searxng";
++  version = "unstable-2022-02-25";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "33965959b242e25dc20b2a4e69e615e8f8972325";
++    sha256 = "sha256-jWWG7T6oobV6iuALMcwlZfCYm6WrT3tk2S+tkrZ3bkA=";
++  };
++
++  postPatch = ''
++    sed -i 's/==.*$//' requirements.txt
++  '';
++
++  preBuild = ''
++    export SEARX_DEBUG="true";
++  '';
++
++  propagatedBuildInputs = with python3Packages; [
++    pyyaml
++    certifi
++    lxml
++    langdetect
++    flask
++    redis
++    uvloop
++    mistletoe
++    setproctitle
++    flask-babel
++    httpx
++    python-dateutil
++    httpx-socks
++    pygments
++  ];
++
++  # tests try to connect to network
++  doCheck = false;
++
++  postInstall = ''
++    # Create a symlink for easier access to static data
++    mkdir -p $out/share
++    ln -s ../${python3.sitePackages}/searx/static $out/share/
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/searxng/searxng";
++    description = "A fork of Searx, a privacy-respecting, hackable metasearch engine";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ kranzes ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b69adcd4c524..faf9903bb33e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21998,6 +21998,8 @@ with pkgs;
+ 
+   searx = callPackage ../servers/web-apps/searx { };
+ 
++  searxng = python3Packages.toPythonModule (callPackage ../servers/web-apps/searxng { });
++
+   selfoss = callPackage ../servers/web-apps/selfoss { };
+ 
+   shaarli = callPackage ../servers/web-apps/shaarli { };
