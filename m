@@ -1,19 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] hadoop: add aarch64 support
-Date: Thu, 24 Feb 2022 17:29:05 +0000
-Message-ID: <158613.c1050088409@nixpkgs.nixlore.dev>
-In-Reply-To: <158613@nixpkgs.nixlore.dev>
-References: <158613@nixpkgs.nixlore.dev>
+Date: Fri, 25 Feb 2022 04:11:57 +0000
+Message-ID: <158613.rc814461559@nixpkgs.nixlore.dev>
+In-Reply-To: <158613.patch.2cf96863d1ba@nixpkgs.nixlore.dev>
+References: <158613@nixpkgs.nixlore.dev> <158613.patch.2cf96863d1ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613#issuecomment-1050088409
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613#discussion_r814461559
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yikes, no kidding!
+> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+> @@ -51,46 +69,54 @@ let
+> [...]
+> +        '' + optionalString stdenv.isLinux "patchelf --add-rpath ${jdk.home}/lib/server $out/lib/${untarDir}/lib/native/libnativetask.so.1.0.0";
+> +        jdk = jdk11_headless;
+> +      });
+>    hadoop_3_2 = common rec {
+>      pname = "hadoop";
+>      version = "3.2.2";
+> -    sha256 = "1hxq297cqvkfgz2yfdiwa3l28g44i2abv5921k2d6b4pqd33prwp";
+> +    sha256 = {
 
-So without finding a way to link the libraries on macOS (which I absolutely lack the knowledge to do) I guess this is as good as it'll get.
-
-In terms of the scope of this pull request, do you think it's good? Are there other things you'd like to see done, or ways I can clean it up further? I'm still learning about most of nix's builtins and the nixpkg's lib, so any advice would be appreciated!
+```suggestion
+    sha256.x86_64-linux = "1hxq297cqvkfgz2yfdiwa3l28g44i2abv5921k2d6b4pqd33prwp";
+```
