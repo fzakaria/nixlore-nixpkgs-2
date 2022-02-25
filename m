@@ -1,41 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Sage: make it possible to extend the Python runtime environment with additional packages
-Date: Fri, 25 Feb 2022 20:26:12 +0000
-Message-ID: <161876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sage: support adding extra Python packages to environment
+Date: Fri, 25 Feb 2022 20:26:13 +0000
+Message-ID: <161876.patch.7442533bf1bd@nixpkgs.nixlore.dev>
+In-Reply-To: <161876@nixpkgs.nixlore.dev>
+References: <161876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161876/commits/7442533bf1bda4d21ff8abeec6b4d6f0f2deffa5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+    mysage = sage.override { extraPythonPackages = ps: with ps; [ dask ]; };
 
-Fixes https://github.com/NixOS/nixpkgs/issues/161550.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that the sage-tests are executed again as well, which is not very nice.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161876
-base-commit: 2b32daedf4ccd553affa7012e28d9b8c25c883d1
+ pkgs/applications/science/math/sage/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index 2066087692a0..4909deca2c6e 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -1,5 +1,6 @@
+ { pkgs
+ , withDoc ? false
++, extraPythonPackages ? ps: []
+ }:
+ 
+ # Here sage and its dependencies are put together. Some dependencies may be pinned
+@@ -109,7 +110,7 @@ let
+     rpy2
+     sphinx
+     pillow
+-  ];
++  ] ++ extraPythonPackages python3.pkgs;
+ 
+   pythonEnv = python3.buildEnv.override {
+     extraLibs = pythonRuntimeDeps;
