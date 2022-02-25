@@ -1,34 +1,32 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ipython: disable failing test on darwin
-Date: Fri, 25 Feb 2022 00:20:49 +0000
-Message-ID: <161744.patch.d31e0bb8d1d7@nixpkgs.nixlore.dev>
-In-Reply-To: <161744@nixpkgs.nixlore.dev>
-References: <161744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] fscrypt-experimental: 0.3.0 -> 0.3.3
+Date: Fri, 25 Feb 2022 00:22:53 +0000
+Message-ID: <161733.r893147704@nixpkgs.nixlore.dev>
+In-Reply-To: <161733@nixpkgs.nixlore.dev>
+References: <161733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161744/commits/d31e0bb8d1d7aeab086eeb8efeeabd60c2f3beab
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161733#pullrequestreview-893147704
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ipython/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 161733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index cee9868cfacb..e4ab2d196224 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -76,6 +76,11 @@ buildPythonPackage rec {
-     testpath
-   ];
- 
-+  # Build environment doesn't have access to macOS `pbcopy` and `pbpaste`.
-+  disabledTests = lib.optional stdenv.isDarwin [
-+    "test_clipboard_get"
-+  ];
-+
-   meta = with lib; {
-     description = "IPython: Productive Interactive Computing";
-     homepage = "http://ipython.org/";
+  1 package built:
+
+- fscrypt-experimental
+
+Basic binary runs on a VM:
+```session
+$ ./results/fscrypt-experimental/bin/fscrypt --version
+fscrypt version v0.3.3
+
+$ ./results/fscrypt-experimental/bin/fscrypt status
+filesystems supporting encryption: 0
+filesystems with fscrypt metadata: 0
+
+MOUNTPOINT  DEVICE     FILESYSTEM  ENCRYPTION   FSCRYPT
+/           /dev/sda1  ext4        not enabled  No
+```
