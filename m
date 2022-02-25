@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Easier avahi/geoclue/libsecret disabling
-Date: Fri, 25 Feb 2022 12:00:05 +0000
-Message-ID: <148257.merged.1645790405@nixpkgs.nixlore.dev>
-In-Reply-To: <148257@nixpkgs.nixlore.dev>
-References: <148257@nixpkgs.nixlore.dev>
+Subject: Re: abricotine
+Date: Fri, 25 Feb 2022 20:16:56 +0000
+Message-ID: <148152.c1051205714@nixpkgs.nixlore.dev>
+In-Reply-To: <148152@nixpkgs.nixlore.dev>
+References: <148152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148152#issuecomment-1051205714
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 035c36013683560abab6a9252bb9cc3657e79cdd.
+[The developer decided to not continue with the project](https://github.com/brrd/abricotine/issues/310#issuecomment-974038822). I will close the PR as porting this wouldn't be accepted by the commiters, but in case someone decides to fork it and improve the Electron support, I can definitely port it.
