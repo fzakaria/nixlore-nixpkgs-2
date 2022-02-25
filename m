@@ -1,62 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyface: disable on older Python releases
-Date: Fri, 25 Feb 2022 08:19:14 +0000
-Message-ID: <161802.patch.107c75bc486f@nixpkgs.nixlore.dev>
-In-Reply-To: <161802@nixpkgs.nixlore.dev>
-References: <161802@nixpkgs.nixlore.dev>
+Subject: steam package throws bad to comprehend error on unsupported arch
+Date: Fri, 25 Feb 2022 08:29:31 +0000
+Message-ID: <161803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161802/commits/107c75bc486ff527b73f74df072a893be3ff79b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161803
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyface/default.nix         | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+### Describe the bug
+when trying to build steam for aarch64 a bad error in another place is thrown
 
-diff --git a/pkgs/development/python-modules/pyface/default.nix b/pkgs/development/python-modules/pyface/default.nix
-index 4c15dd6d4af9..d10e20eb0b2e 100644
---- a/pkgs/development/python-modules/pyface/default.nix
-+++ b/pkgs/development/python-modules/pyface/default.nix
-@@ -1,21 +1,35 @@
--{ lib, fetchPypi, buildPythonPackage
--, importlib-metadata, importlib-resources, six, traits
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, importlib-metadata
-+, importlib-resources
-+, traits
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "pyface";
-   version = "7.4.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-UtzzZ5yj5hCjynxLmQSpbGkWiASNtdflKvjlAZ5HrbY=";
-   };
- 
--  propagatedBuildInputs = [ importlib-metadata importlib-resources six traits ];
-+  propagatedBuildInputs = [
-+    importlib-metadata
-+    importlib-resources
-+    traits
-+  ];
- 
-   doCheck = false; # Needs X server
- 
--  pythonImportsCheck = [ "pyface" ];
-+  pythonImportsCheck = [
-+    "pyface"
-+  ];
- 
-   meta = with lib; {
-     description = "Traits-capable windowing framework";
+### Steps To Reproduce
+Steps to reproduce the behaviour:
+1. accident accidentally add steam on aarch64-linux
+
+```
+$ nixos-rebuild build --flake .#rpi             
+building the system configuration...
+warning: Git tree '/home/ronny/Projects/RonnyPfannschmidt/nixos' is dirty
+error: i686 Linux package set can only be used with the x86 family.
+```
+
+the trace ends up somewhere in the fhs builder bubble wrap scripts
+
+### Expected behaviour
+(happens when trying to add sublime to the set)
+```
+Package ‘steam...’ in /nix/store/... is not supported on ‘aarch64-linux’, refusing to evaluate.
+```
+
+
+i suspect setting platforms might work
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161803
