@@ -1,41 +1,30 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "Terje Larsen" <terlar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amazon-qldb-shell: fix passthru.tests by specifying mainProgram
-Date: Fri, 25 Feb 2022 20:38:24 +0000
-Message-ID: <161881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-qldb-shell: fix passthru.tests by specifying mainProgram
+Date: Fri, 25 Feb 2022 20:38:25 +0000
+Message-ID: <161881.patch.5611ddcd6566@nixpkgs.nixlore.dev>
+In-Reply-To: <161881@nixpkgs.nixlore.dev>
+References: <161881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161881/commits/5611ddcd65667809865977b970502a80e1bb4992
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-During the automatic update of this package (#161751) I noticed that the `passthru.tests` were not passing and figured out it was due to the missing property `meta.mainProgram`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161881
-base-commit: 95fa0d695869a7048423a648d4b94bd4bca47c2e
+ pkgs/development/tools/amazon-qldb-shell/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/amazon-qldb-shell/default.nix b/pkgs/development/tools/amazon-qldb-shell/default.nix
+index 06fc4d2e90ea..b868bc20086f 100644
+--- a/pkgs/development/tools/amazon-qldb-shell/default.nix
++++ b/pkgs/development/tools/amazon-qldb-shell/default.nix
+@@ -34,6 +34,7 @@ let
+       homepage = "https://github.com/awslabs/amazon-qldb-shell";
+       license = licenses.asl20;
+       maintainers = [ maintainers.terlar ];
++      mainProgram = "qldb";
+     };
+   };
+ in
