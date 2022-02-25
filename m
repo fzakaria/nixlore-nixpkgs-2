@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Extensions.redis: 5.3.6 -> 5.3.7
-Date: Fri, 25 Feb 2022 06:24:01 +0000
-Message-ID: <161750.r893307550@nixpkgs.nixlore.dev>
-In-Reply-To: <161750@nixpkgs.nixlore.dev>
-References: <161750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Extensions.rdkafka: 6.0.0 -> 6.0.1
+Date: Fri, 25 Feb 2022 06:24:21 +0000
+Message-ID: <161745.r893307723@nixpkgs.nixlore.dev>
+In-Reply-To: <161745@nixpkgs.nixlore.dev>
+References: <161745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161750#pullrequestreview-893307550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161745#pullrequestreview-893307723
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
