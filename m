@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.36.1 -> 0.36.2
-Date: Fri, 25 Feb 2022 12:22:32 +0000
-Message-ID: <161828.c1050807876@nixpkgs.nixlore.dev>
-In-Reply-To: <161828@nixpkgs.nixlore.dev>
-References: <161828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/slurm: rewrite module to RFC 0042 style settings
+Date: Fri, 25 Feb 2022 12:27:23 +0000
+Message-ID: <161815.c1050811202@nixpkgs.nixlore.dev>
+In-Reply-To: <161815@nixpkgs.nixlore.dev>
+References: <161815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161828#issuecomment-1050807876
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161815#issuecomment-1050811202
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- terragrunt
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/8
