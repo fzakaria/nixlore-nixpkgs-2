@@ -1,106 +1,129 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/5]_appstream:_0.14.4_=E2=86=92_0.15.2?=
-Date: Fri, 25 Feb 2022 13:29:28 +0000
-Message-ID: <161837.patch.33ed5aeef7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.installed-tests.appstream: init
+Date: Fri, 25 Feb 2022 13:29:29 +0000
+Message-ID: <161837.patch.c942cd7b2eac@nixpkgs.nixlore.dev>
 In-Reply-To: <161837@nixpkgs.nixlore.dev>
 References: <161837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161837/commits/33ed5aeef7c05e994760fa5882362f3d3ca31afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161837/commits/c942cd7b2eac6e2851b7b603f46e1347bf681e10
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ximion/appstream/blob/v0.15.2/NEWS
 ---
- .../development/libraries/appstream/default.nix | 10 +++++-----
- .../libraries/appstream/fix-paths.patch         | 17 ++++++++++-------
- 2 files changed, 15 insertions(+), 12 deletions(-)
+ nixos/tests/installed-tests/appstream.nix     |  9 +++++++
+ nixos/tests/installed-tests/default.nix       |  1 +
+ .../libraries/appstream/default.nix           | 13 ++++++++-
+ .../appstream/installed-tests-path.patch      | 27 +++++++++++++++++++
+ 4 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/installed-tests/appstream.nix
+ create mode 100644 pkgs/development/libraries/appstream/installed-tests-path.patch
 
+diff --git a/nixos/tests/installed-tests/appstream.nix b/nixos/tests/installed-tests/appstream.nix
+new file mode 100644
+index 000000000000..f71a095d4452
+--- /dev/null
++++ b/nixos/tests/installed-tests/appstream.nix
+@@ -0,0 +1,9 @@
++{ pkgs, makeInstalledTest, ... }:
++
++makeInstalledTest {
++  tested = pkgs.appstream;
++
++  testConfig = {
++    appstream.enable = true;
++  };
++}
+diff --git a/nixos/tests/installed-tests/default.nix b/nixos/tests/installed-tests/default.nix
+index 08785e5e6669..e6e1386a3731 100644
+--- a/nixos/tests/installed-tests/default.nix
++++ b/nixos/tests/installed-tests/default.nix
+@@ -84,6 +84,7 @@ let
+ in
+ 
+ {
++  appstream = callInstalledTest ./appstream.nix {};
+   colord = callInstalledTest ./colord.nix {};
+   flatpak = callInstalledTest ./flatpak.nix {};
+   flatpak-builder = callInstalledTest ./flatpak-builder.nix {};
 diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
-index c39ea78a7757..767cc447d140 100644
+index 767cc447d140..d1d6ddcaf202 100644
 --- a/pkgs/development/libraries/appstream/default.nix
 +++ b/pkgs/development/libraries/appstream/default.nix
-@@ -14,19 +14,19 @@
- , glib
- , xapian
- , libxml2
-+, libxmlb
- , libyaml
- , gobject-introspection
- , pcre
- , itstool
+@@ -22,13 +22,14 @@
  , gperf
  , vala
--, lmdb
  , curl
++, nixosTests
  }:
  
  stdenv.mkDerivation rec {
    pname = "appstream";
--  version = "0.14.4";
-+  version = "0.15.2";
+   version = "0.15.2";
  
-   outputs = [ "out" "dev" ];
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "installedTests" ];
  
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "ximion";
-     repo = "appstream";
-     rev = "v${version}";
--    sha256 = "sha256-DJXCw50f+8c58bJw6xx0ECfkc9/KcWaeA+ne2zmTyhg=";
-+    sha256 = "sha256-/JZ49wjtcInbGUOVVjevVSrLCHcA60FMT165rhfb78Q=";
-   };
- 
-   patches = [
-@@ -65,9 +65,9 @@ stdenv.mkDerivation rec {
-     glib
-     xapian
-     libxml2
-+    libxmlb
-     libyaml
-     gperf
--    lmdb
-     curl
+@@ -43,6 +44,9 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       libstemmer_includedir = "${lib.getDev libstemmer}/include";
+     })
++
++    # Allow installing installed tests to a separate output.
++    ./installed-tests-path.patch
    ];
  
-@@ -88,5 +88,5 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.lgpl21Plus;
-     platforms = platforms.unix;
-- };
+   nativeBuildInputs = [
+@@ -75,8 +79,15 @@ stdenv.mkDerivation rec {
+     "-Dapidocs=false"
+     "-Ddocs=false"
+     "-Dvapi=true"
++    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+   ];
+ 
++  passthru = {
++    tests = {
++      installed-tests = nixosTests.installed-tests.appstream;
++    };
 +  };
- }
-diff --git a/pkgs/development/libraries/appstream/fix-paths.patch b/pkgs/development/libraries/appstream/fix-paths.patch
-index 0da72a78cbcf..2f1249daef41 100644
---- a/pkgs/development/libraries/appstream/fix-paths.patch
-+++ b/pkgs/development/libraries/appstream/fix-paths.patch
-@@ -1,18 +1,21 @@
- diff --git a/data/meson.build b/data/meson.build
--index 1eb3dfb0..623b66ec 100644
-+index 53f31cb4..90f40e77 100644
- --- a/data/meson.build
- +++ b/data/meson.build
--@@ -26,4 +26,4 @@ i18n.merge_file (
-+@@ -68,7 +68,7 @@ test('as-validate_metainfo.cli',
-  )
-  
-- install_data ('appstream.conf',
---              install_dir: get_option('sysconfdir'))
--+              install_dir: get_option('prefix') / 'etc')
-+ install_data('appstream.conf',
-+-             install_dir: get_option('sysconfdir'))
-++             install_dir: get_option('prefix') / 'etc')
++
+   meta = with lib; {
+     description = "Software metadata handling library";
+     homepage = "https://www.freedesktop.org/wiki/Distributions/AppStream/";
+diff --git a/pkgs/development/libraries/appstream/installed-tests-path.patch b/pkgs/development/libraries/appstream/installed-tests-path.patch
+new file mode 100644
+index 000000000000..188c1e525890
+--- /dev/null
++++ b/pkgs/development/libraries/appstream/installed-tests-path.patch
+@@ -0,0 +1,27 @@
++diff --git a/meson_options.txt b/meson_options.txt
++index 8dd8e0c7..e2a30b06 100644
++--- a/meson_options.txt
+++++ b/meson_options.txt
++@@ -44,6 +44,11 @@ option('install-docs',
++        value : true,
++        description : 'Install documentation for API and specification'
++ )
+++option('installed_test_prefix',
+++       type : 'string',
+++       value : '',
+++       description : 'Prefix for installed tests'
+++)
 + 
-+ if get_option('compose')
-+     ascompose_metainfo = 'org.freedesktop.appstream.compose.metainfo.xml'
- diff --git a/meson.build b/meson.build
--index dc1fb1a5..5ee03b73 100644
-+index 2efe86b7..9dc79e28 100644
- --- a/meson.build
- +++ b/meson.build
--@@ -108,12 +108,12 @@ if get_option ('gir')
-+@@ -107,12 +107,12 @@ if get_option ('gir')
-      dependency('gobject-introspection-1.0', version: '>=1.56')
-  endif
-  
++ #
++ # For development
++diff --git a/tests/installed-tests/meson.build b/tests/installed-tests/meson.build
++index 405820ce..f592a753 100644
++--- a/tests/installed-tests/meson.build
+++++ b/tests/installed-tests/meson.build
++@@ -10,5 +10,5 @@ configure_file(
++     output : 'metainfo-validate.test',
++     configuration : itconf,
++     install: true,
++-    install_dir: join_paths('share', 'installed-tests', 'appstream'),
+++    install_dir: join_paths(get_option('installed_test_prefix'), 'share', 'installed-tests', 'appstream'),
++ )
