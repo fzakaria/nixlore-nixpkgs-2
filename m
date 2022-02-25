@@ -1,27 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-migrator: 1.7.1 -> 2.0.2
-Date: Fri, 25 Feb 2022 21:25:05 +0000
-Message-ID: <161547.rc815164735@nixpkgs.nixlore.dev>
-In-Reply-To: <161547.patch.2ff6ffe70b8b@nixpkgs.nixlore.dev>
-References: <161547@nixpkgs.nixlore.dev> <161547.patch.2ff6ffe70b8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages tree-wide: Move buildInputs that should be nativeBuildInputs
+Date: Fri, 25 Feb 2022 21:27:15 +0000
+Message-ID: <161344.r894249285@nixpkgs.nixlore.dev>
+In-Reply-To: <161344@nixpkgs.nixlore.dev>
+References: <161344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161547#discussion_r815164735
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161344#pullrequestreview-894249285
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6719,12 +6719,15 @@ with pkgs;
-> [...]
->      buildGoModule = buildGo116Module;
->    };
-> -  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
-> +
-> +  ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix {
->      buildGoModule = buildGo116Module;
->    };
-> +  ipfs-migrator-unwrapped = callPackage ../applications/networking/ipfs-migrator/unwrapped.nix { };
+Approved.
 
-`ipfs-migrator-unwrapped` and `ipfs-migrator-all-fs-repo-migrations` are built from the same `src` but they each use a different version of `go`?
+nix-review is happy
+I'll merge over the weekend unless someone complains.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
