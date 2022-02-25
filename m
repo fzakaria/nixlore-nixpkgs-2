@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-02-22
-Date: Thu, 24 Feb 2022 22:44:40 +0000
-Message-ID: <161366.c1050335210@nixpkgs.nixlore.dev>
-In-Reply-To: <161366@nixpkgs.nixlore.dev>
-References: <161366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-{lib-}src: deprecate phases
+Date: Fri, 25 Feb 2022 00:11:59 +0000
+Message-ID: <161533.c1050383130@nixpkgs.nixlore.dev>
+In-Reply-To: <161533@nixpkgs.nixlore.dev>
+References: <161533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366#issuecomment-1050335210
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161533#issuecomment-1050383130
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the build failure of a basic git package causes this mass failure: https://hydra.nixos.org/build/168051872
+Sorry, I was just very tired yesterday. I will continue on the weekend.
