@@ -1,15 +1,18 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimagedenoise: 1.4.2 -> 1.4.3
-Date: Fri, 25 Feb 2022 08:53:20 +0000
-Message-ID: <160348.merged.1645779200@nixpkgs.nixlore.dev>
-In-Reply-To: <160348@nixpkgs.nixlore.dev>
-References: <160348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] detect-secrets: 1.1.0 -> 1.2.0
+Date: Fri, 25 Feb 2022 08:55:05 +0000
+Message-ID: <160425.c1050658755@nixpkgs.nixlore.dev>
+In-Reply-To: <160425@nixpkgs.nixlore.dev>
+References: <160425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160425#issuecomment-1050658755
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a3bc5beeef1864a25837e2779f7d0d70199f27f.
+Reproducing the hash mismatch on x64 NixOS.
+How is it possible that the hash is valid on aarch64-linux but incorrect on x86_64-linux ⁉️ 
+
+@marsam have you seen this problem before with this package?
