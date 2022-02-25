@@ -1,41 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 1.2.70 -> 1.2.71
-Date: Fri, 25 Feb 2022 21:59:52 +0000
-Message-ID: <161888.patch.6bb093a5c1da@nixpkgs.nixlore.dev>
-In-Reply-To: <161888@nixpkgs.nixlore.dev>
-References: <161888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilix: 1.9.4 -> 1.9.5
+Date: Fri, 25 Feb 2022 22:00:31 +0000
+Message-ID: <161559.r894272586@nixpkgs.nixlore.dev>
+In-Reply-To: <161559@nixpkgs.nixlore.dev>
+References: <161559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161888/commits/6bb093a5c1daa4e3451e9ab82ce0113b5e018327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161559#pullrequestreview-894272586
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index f4457b3689e7..e238e181dedc 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -11,15 +11,15 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.70";
-+  version = "1.2.71";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    sha256 = "sha256-Qla1pTqzBUgazzCo4A51YtoEj2UoVBgs4p/GrTfxQFM=";
-+    sha256 = "sha256-bDaxxeHeswuoEU7YACa3tU80DFnmuFvEPfAq+pANSWY=";
-   };
--  vendorSha256 = "sha256-PNg4QEi9+LvYWWhj2B6OrP+SBanuINlSGZYCMNjOQv0=";
-+  vendorSha256 = "sha256-75uCGxW6Gqfhk5oImz26fUR8BeGHkikXHGJcCH32MxQ=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [ pkg-config ];
+LGTM
+
+Result of nixpkgs-review pr 161559 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- tilix
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
