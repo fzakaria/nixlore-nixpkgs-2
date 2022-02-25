@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bitarray: 2.3.6 -> 2.3.7
-Date: Fri, 25 Feb 2022 18:52:46 +0000
-Message-ID: <161320.r894045990@nixpkgs.nixlore.dev>
-In-Reply-To: <161320@nixpkgs.nixlore.dev>
-References: <161320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 27.2.0 -> 27.2.1
+Date: Fri, 25 Feb 2022 18:53:16 +0000
+Message-ID: <161361.r894046429@nixpkgs.nixlore.dev>
+In-Reply-To: <161361@nixpkgs.nixlore.dev>
+References: <161361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161320#pullrequestreview-894045990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161361#pullrequestreview-894046429
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,13 +18,13 @@ LGTM
 
 failures are broken on target branch
 ```
-https://github.com/NixOS/nixpkgs/pull/161320
+https://github.com/NixOS/nixpkgs/pull/161361
 
 1 package failed to build:
-python310Packages.scancode-toolkit
+obs-studio-plugins.obs-ndi
 
-9 packages built:
-glasgow home-assistant-component-tests.apple_tv python310Packages.bitarray python310Packages.glasgow python310Packages.pyatv python39Packages.bitarray python39Packages.pyatv python39Packages.scancode-toolkit sacad
+8 packages built:
+obs-studio obs-studio-plugins.looking-glass-obs obs-studio-plugins.obs-gstreamer obs-studio-plugins.obs-move-transition obs-studio-plugins.obs-multi-rtmp obs-studio-plugins.obs-nvfbc obs-studio-plugins.obs-websocket obs-studio-plugins.wlrobs
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
