@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: 0.7.4 -> 0.7.5
-Date: Fri, 25 Feb 2022 17:36:58 +0000
-Message-ID: <161731.r893976808@nixpkgs.nixlore.dev>
-In-Reply-To: <161731@nixpkgs.nixlore.dev>
-References: <161731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: fix switchTest
+Date: Fri, 25 Feb 2022 17:40:15 +0000
+Message-ID: <161859.c1051058667@nixpkgs.nixlore.dev>
+In-Reply-To: <161859@nixpkgs.nixlore.dev>
+References: <161859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161731#pullrequestreview-893976808
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161859#issuecomment-1051058667
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Nope, both issues still present.
