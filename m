@@ -1,65 +1,99 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] peertube: 3.4.1 -> 4.0.0
-Date: Fri, 25 Feb 2022 13:43:33 +0000
-Message-ID: <161839.patch.2b79e8cff02b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] peertube: remove unused packages and modules
+Date: Fri, 25 Feb 2022 13:43:34 +0000
+Message-ID: <161839.patch.eb26a4ca0b0b@nixpkgs.nixlore.dev>
 In-Reply-To: <161839@nixpkgs.nixlore.dev>
 References: <161839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161839/commits/2b79e8cff02b1f7eb4eda0e1d2516042823c6c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161839/commits/eb26a4ca0b0b747f7e40ae411f01ea36272c810c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ef18e63431f209bc844427b558d63e636d823c6)
+(cherry picked from commit f1352f4ffed35436a72cc274e20b9695e863b057)
 ---
- pkgs/servers/peertube/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/servers/peertube/default.nix | 44 +++----------------------------
+ 1 file changed, 4 insertions(+), 40 deletions(-)
 
 diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-index 67f7fd76606c..2572711c81e9 100644
+index 2572711c81e9..7ef8e885bac3 100644
 --- a/pkgs/servers/peertube/default.nix
 +++ b/pkgs/servers/peertube/default.nix
-@@ -7,28 +7,28 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then "linux-x64"
-     else throw "Unsupported architecture: ${stdenv.hostPlatform.system}";
- 
--  version = "3.4.1";
-+  version = "4.0.0";
- 
-   source = fetchFromGitHub {
-     owner = "Chocobozzz";
-     repo = "PeerTube";
-     rev = "v${version}";
--    sha256 = "0l1ibqmliy4aq60a16v383v4ijv1c9sf2a35k9q365mkl42jbzx1";
-+    sha256 = "sha256-nSbB5hRAMDPeKH48eviBS0xrNYab53BohWLKqRD02BI=";
+@@ -1,6 +1,5 @@
+ { lib, stdenv, callPackage, fetchurl, fetchFromGitHub, buildGoModule, fetchYarnDeps, nixosTests
+-, esbuild, fixup_yarn_lock, jq, nodejs, yarn
+-, nodePackages, youtube-dl
++, fixup_yarn_lock, jq, nodejs, yarn
+ }:
+ let
+   arch =
+@@ -37,33 +36,12 @@ let
+     sha256 = "3R3dBZyPansTuM77Nmm3f7BbTDkDdiT2HQIrti2Ottc=";
    };
  
-   yarnOfflineCacheServer = fetchYarnDeps {
-     yarnLock = "${source}/yarn.lock";
--    sha256 = "0zyxf1km79w6329jay4bcpw5bgvhnvmvl11r9hka5c6s46d3ms7n";
-+    sha256 = "sha256-GTBHZMjnIi5xqEQG4tNkX0RvnVGgxnxhX/3vsA/GOLU=";
-   };
- 
-   yarnOfflineCacheTools = fetchYarnDeps {
-     yarnLock = "${source}/server/tools/yarn.lock";
--    sha256 = "12xmwc8lnalcpx3nww457avn5zw04ly4pp4kjxkvhsqs69arfl2m";
-+    sha256 = "sha256-BGr5095F4FQ5ii+2xEmPMAATrqKkZiQ74FJYYo1weKc=";
-   };
- 
-   yarnOfflineCacheClient = fetchYarnDeps {
-     yarnLock = "${source}/client/yarn.lock";
--    sha256 = "1glnip6mpizif36vil61sw8i8lnn0jg5hrqgqw6k4cc7hkd2qkpc";
-+    sha256 = "sha256-Cyoo/85DVehuWcgPfLkk3S1sZE3WXOr79HZs5ULF8pg=";
-   };
- 
-   bcrypt_version = "5.0.1";
-@@ -100,7 +100,6 @@ in stdenv.mkDerivation rec {
-     cat > ./bin/details <<EOF
-     {"version":"${youtube-dl.version}","path":null,"exec":"youtube-dl"}
-     EOF
+-  wrtc_version = "0.4.7";
+-  wrtc_lib = fetchurl {
+-    url = "https://node-webrtc.s3.amazonaws.com/wrtc/v${wrtc_version}/Release/${arch}.tar.gz";
+-    sha256 = "1zd3jlwq3lc2vhmr3bs1h6mrzyswdp3y20vb4d9s67ir9q7jn1zf";
+-  };
 -
-     # Fix wrtc node module
-     cd ~/server/tools/node_modules/wrtc
-     if [ "${wrtc_version}" != "$(cat package.json | jq -r .version)" ]; then
+-  esbuild_locked = buildGoModule rec {
+-    pname = "esbuild";
+-    version = "0.12.17";
+-
+-    src = fetchFromGitHub {
+-      owner = "evanw";
+-      repo = "esbuild";
+-      rev = "v${version}";
+-      sha256 = "16xxscha2y69mgm20rpjdxykyqiy0qy8gayh8046q6m0sf6834y1";
+-    };
+-    vendorSha256 = "1n5538yik72x94vzfq31qaqrkpxds5xys1wlibw2gn2am0z5c06q";
+-  };
+-
+ in stdenv.mkDerivation rec {
+   inherit version;
+   pname = "peertube";
+   src = source;
+ 
+-  nativeBuildInputs = [ esbuild fixup_yarn_lock jq nodejs yarn ];
+-
+-  buildInputs = [ nodePackages.node-gyp-build youtube-dl ];
++  nativeBuildInputs = [ fixup_yarn_lock jq nodejs yarn ];
+ 
+   buildPhase = ''
+     # Build node modules
+@@ -93,30 +71,16 @@ in stdenv.mkDerivation rec {
+     fi
+     mkdir -p ./lib/binding && tar -C ./lib/binding -xf ${bcrypt_lib}
+ 
+-    # Fix youtube-dl node module
+-    cd ~/node_modules/youtube-dl
+-    mkdir ./bin
+-    ln -s ${youtube-dl}/bin/youtube-dl ./bin/youtube-dl
+-    cat > ./bin/details <<EOF
+-    {"version":"${youtube-dl.version}","path":null,"exec":"youtube-dl"}
+-    EOF
+-    # Fix wrtc node module
+-    cd ~/server/tools/node_modules/wrtc
+-    if [ "${wrtc_version}" != "$(cat package.json | jq -r .version)" ]; then
+-      echo "Mismatching version please update wrtc in derivation"
+-      exit
+-    fi
+-    mkdir -p ./build && tar -C ./build -xf ${wrtc_lib}
++    # Return to home directory
++    cd ~
+ 
+     # Build PeerTube server
+-    cd ~
+     npm run build:server
+ 
+     # Build PeerTube tools
+     npm run tsc -- --build ./server/tools/tsconfig.json
+ 
+     # Build PeerTube client
+-    export ESBUILD_BINARY_PATH="${esbuild_locked}/bin/esbuild"
+     npm run build:client
+   '';
+ 
