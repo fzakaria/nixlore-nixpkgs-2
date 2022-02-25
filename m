@@ -1,39 +1,98 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <s@muel.gr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] applications/kde: Misc refactors
-Date: Fri, 25 Feb 2022 13:14:28 +0000
-Message-ID: <161834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] applications/kde: Sort packages alphabetically
+Date: Fri, 25 Feb 2022 13:14:29 +0000
+Message-ID: <161834.patch.57513f0097b2@nixpkgs.nixlore.dev>
+In-Reply-To: <161834@nixpkgs.nixlore.dev>
+References: <161834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161834/commits/57513f0097b25c1894d09186612606463ece5256
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161834
-base-commit: 82d753eecf632f19902ec364ea62af4799a2bc97
+ pkgs/applications/kde/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 9bfe71e196e0..c11d50787f2c 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -78,8 +78,8 @@ let
+       akregator = callPackage ./akregator.nix {};
+       ark = callPackage ./ark {};
+       baloo-widgets = callPackage ./baloo-widgets.nix {};
+-      bovo = callPackage ./bovo.nix {};
+       bomber = callPackage ./bomber.nix {};
++      bovo = callPackage ./bovo.nix {};
+       calendarsupport = callPackage ./calendarsupport.nix {};
+       dolphin = callPackage ./dolphin.nix {};
+       dolphin-plugins = callPackage ./dolphin-plugins.nix {};
+@@ -119,8 +119,8 @@ let
+       kdegraphics-thumbnailers = callPackage ./kdegraphics-thumbnailers.nix {};
+       kdenetwork-filesharing = callPackage ./kdenetwork-filesharing.nix {};
+       kdenlive = callPackage ./kdenlive {};
+-      kdepim-runtime = callPackage ./kdepim-runtime {};
+       kdepim-addons = callPackage ./kdepim-addons.nix {};
++      kdepim-runtime = callPackage ./kdepim-runtime {};
+       kdf = callPackage ./kdf.nix {};
+       kdialog = callPackage ./kdialog.nix {};
+       kdiamond = callPackage ./kdiamond.nix {};
+@@ -136,10 +136,10 @@ let
+       kigo = callPackage ./kigo.nix {};
+       killbots = callPackage ./killbots.nix {};
+       kimap = callPackage ./kimap.nix {};
+-      kipi-plugins = callPackage ./kipi-plugins.nix {};
+-      kitinerary = callPackage ./kitinerary.nix {};
+       kio-extras = callPackage ./kio-extras.nix {};
+       kio-gdrive = callPackage ./kio-gdrive.nix {};
++      kipi-plugins = callPackage ./kipi-plugins.nix {};
++      kitinerary = callPackage ./kitinerary.nix {};
+       kldap = callPackage ./kldap.nix {};
+       kleopatra = callPackage ./kleopatra.nix {};
+       klettres = callPackage ./klettres.nix {};
+@@ -162,25 +162,25 @@ let
+       kollision = callPackage ./kollision.nix {};
+       kolourpaint = callPackage ./kolourpaint.nix {};
+       kompare = callPackage ./kompare.nix {};
++      konqueror = callPackage ./konqueror.nix {};
++      konquest = callPackage ./konquest.nix {};
+       konsole = callPackage ./konsole.nix {};
+       kontact = callPackage ./kontact.nix {};
+       kontactinterface = callPackage ./kontactinterface.nix {};
+-      konquest = callPackage ./konquest.nix {};
+-      konqueror = callPackage ./konqueror.nix {};
+       korganizer = callPackage ./korganizer.nix {};
+       kpat = callPackage ./kpat.nix {};
+       kpimtextedit = callPackage ./kpimtextedit.nix {};
+-      ksmtp = callPackage ./ksmtp {};
+-      ksquares = callPackage ./ksquares.nix {};
+-      kqtquickcharts = callPackage ./kqtquickcharts.nix {};
+       kpkpass = callPackage ./kpkpass.nix {};
+       kpublictransport = callPackage ./kpublictransport.nix {};
+-      kreversi = callPackage ./kreversi.nix {};
++      kqtquickcharts = callPackage ./kqtquickcharts.nix {};
+       krdc = callPackage ./krdc.nix {};
++      kreversi = callPackage ./kreversi.nix {};
+       krfb = callPackage ./krfb.nix {};
+       kruler = callPackage ./kruler.nix {};
+       kshisen = callPackage ./kshisen.nix {};
++      ksmtp = callPackage ./ksmtp {};
+       kspaceduel = callPackage ./kspaceduel.nix {};
++      ksquares = callPackage ./ksquares.nix {};
+       ksudoku = callPackage ./ksudoku.nix {};
+       ksystemlog = callPackage ./ksystemlog.nix {};
+       kteatime = callPackage ./kteatime.nix {};
+@@ -211,9 +211,9 @@ let
+       minuet = callPackage ./minuet.nix {};
+       okular = callPackage ./okular.nix {};
+       picmi = callPackage ./picmi.nix {};
+-      pimcommon = callPackage ./pimcommon.nix {};
+       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
+       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
++      pimcommon = callPackage ./pimcommon.nix {};
+       print-manager = callPackage ./print-manager.nix {};
+       rocs = callPackage ./rocs.nix {};
+       spectacle = callPackage ./spectacle.nix {};
