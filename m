@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunvox: 2.0c -> 2.0d
-Date: Fri, 25 Feb 2022 20:45:35 +0000
-Message-ID: <161882.patch.fd500214b068@nixpkgs.nixlore.dev>
-In-Reply-To: <161882@nixpkgs.nixlore.dev>
-References: <161882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisp-packages: updated at 2022-02-25
+Date: Fri, 25 Feb 2022 20:48:56 +0000
+Message-ID: <161871.c1051255148@nixpkgs.nixlore.dev>
+In-Reply-To: <161871@nixpkgs.nixlore.dev>
+References: <161871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161882/commits/fd500214b068f3b0a891e74ad3200be6864813d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161871#issuecomment-1051255148
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sunvox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
-index b6a60c0de641..c1dec800f50c 100644
---- a/pkgs/applications/audio/sunvox/default.nix
-+++ b/pkgs/applications/audio/sunvox/default.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "SunVox";
--  version = "2.0c";
-+  version = "2.0d";
- 
-   src = fetchurl {
-     url = "http://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip";
--    sha256 = "949e5348da9faa92ce17aac943b58027bdb797b65c7f5f365ef0610bb6dd8a3d";
-+    sha256 = "sha256-NVcnuMhVwDSye3Ui51FdD4le9xxipPddnoTbKexztCM=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-161871-to-release-21.11 origin/release-21.11
+cd .worktree/backport-161871-to-release-21.11
+git checkout -b backport-161871-to-release-21.11
+ancref=$(git merge-base 6ca22f0c060803e8c9c3efc33fc65c44e8ba4543 270f7d21c7f19676b9b9d1c2b7a2833ba2a143f4)
+git cherry-pick -x $ancref..270f7d21c7f19676b9b9d1c2b7a2833ba2a143f4
+```
