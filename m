@@ -1,41 +1,62 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sage: support adding extra Python packages to environment
-Date: Fri, 25 Feb 2022 20:26:13 +0000
-Message-ID: <161876.patch.7442533bf1bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sage: make it possible not to rebuild sage-tests
+Date: Fri, 25 Feb 2022 20:26:14 +0000
+Message-ID: <161876.patch.330d9344d288@nixpkgs.nixlore.dev>
 In-Reply-To: <161876@nixpkgs.nixlore.dev>
 References: <161876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161876/commits/7442533bf1bda4d21ff8abeec6b4d6f0f2deffa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161876/commits/330d9344d2880aacca1f5bd330d46f6c014d9cb0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    mysage = sage.override { extraPythonPackages = ps: with ps; [ dask ]; };
-
-Note that the sage-tests are executed again as well, which is not very nice.
+Requiring sage-tests as build input just so it gets build is a bit
+unfortunatey but understandable. This commit introduces an option to not
+add sage-tests as a dependency. This is preferred in case e.g. Python
+packages are added to the environment.
 ---
  pkgs/applications/science/math/sage/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/science/math/sage/sage.nix    | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 2066087692a0..4909deca2c6e 100644
+index 4909deca2c6e..70e24e2608d0 100644
 --- a/pkgs/applications/science/math/sage/default.nix
 +++ b/pkgs/applications/science/math/sage/default.nix
 @@ -1,5 +1,6 @@
  { pkgs
  , withDoc ? false
-+, extraPythonPackages ? ps: []
++, requireSageTests ? true
+ , extraPythonPackages ? ps: []
  }:
  
- # Here sage and its dependencies are put together. Some dependencies may be pinned
-@@ -109,7 +110,7 @@ let
-     rpy2
-     sphinx
-     pillow
--  ];
-+  ] ++ extraPythonPackages python3.pkgs;
+@@ -167,5 +168,5 @@ in
+ # A wrapper around sage that makes sure sage finds its docs (if they were build).
+ callPackage ./sage.nix {
+   inherit sage-tests sage-with-env sagedoc jupyter-kernel-definition;
+-  inherit withDoc;
++  inherit withDoc requireSageTests;
+ }
+diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
+index 5805a5c7b0c7..96122fba5ab4 100644
+--- a/pkgs/applications/science/math/sage/sage.nix
++++ b/pkgs/applications/science/math/sage/sage.nix
+@@ -6,6 +6,7 @@
+ , jupyter-kernel
+ , sagedoc
+ , withDoc
++, requireSageTests
+ }:
  
-   pythonEnv = python3.buildEnv.override {
-     extraLibs = pythonRuntimeDeps;
+ # A wrapper that makes sure sage finds its docs (if they were build) and the
+@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     makeWrapper
+-
++  ] ++ lib.optionals requireSageTests [
+     # This is a hack to make sure sage-tests is evaluated. It doesn't acutally
+     # produce anything of value, it just decouples the tests from the build.
+     sage-tests
