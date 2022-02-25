@@ -1,41 +1,55 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentelemetry-collector-contrib: 0.44.0 -> 0.45.1
-Date: Fri, 25 Feb 2022 13:11:35 +0000
-Message-ID: <161832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentelemetry-collector-contrib: 0.44.0 -> 0.45.1
+Date: Fri, 25 Feb 2022 13:11:36 +0000
+Message-ID: <161832.patch.46f8c78337c5@nixpkgs.nixlore.dev>
+In-Reply-To: <161832@nixpkgs.nixlore.dev>
+References: <161832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161832/commits/46f8c78337c51b188ba9fa4ea48617d433a26144
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to `0.45.1` and fix mac regression
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161832
-base-commit: 82d753eecf632f19902ec364ea62af4799a2bc97
+ pkgs/tools/misc/opentelemetry-collector/contrib.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
+index ddd21cbab5a0..4bfc390335d8 100644
+--- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
++++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
+@@ -1,24 +1,29 @@
+ { buildGoModule
+ , fetchFromGitHub
+ , lib
++, stdenv
+ }:
+ 
+ buildGoModule rec {
+   pname = "opentelemetry-collector-contrib";
+-  version = "0.44.0";
++  version = "0.45.1";
+ 
+   src = fetchFromGitHub {
+     owner = "open-telemetry";
+     repo = "opentelemetry-collector-contrib";
+     rev = "v${version}";
+-    sha256 = "sha256-JRkS51ybFnvCn3pKhDeXO0R23wzT1uso1PtXZllF1fA=";
++    sha256 = "sha256-HoDQK/WyvDQgYBr6WPJ+bZE3GTx74SGgSj1P6i8AfL0=";
+   };
+   # proxy vendor to avoid hash missmatches between linux and macOS
+   proxyVendor = true;
+-  vendorSha256 = "sha256-4MnUDakBfo3nhSqMjDYiqx6FNZvAB/9DE1yxOvmQAAk=";
++  vendorSha256 = "sha256-e33EV1DGpR3XL70sjfCSMeuOSyh334+AkHnE+vqHrh0=";
+ 
+   subPackages = [ "cmd/otelcontribcol" ];
+ 
++  # CGO_ENABLED=0 required for mac - "error: 'TARGET_OS_MAC' is not defined, evaluates to 0"
++  # https://github.com/shirou/gopsutil/issues/976
++  CGO_ENABLED = if stdenv.isLinux then 1 else 0;
++
+   ldflags = [
+     "-s"
+     "-w"
