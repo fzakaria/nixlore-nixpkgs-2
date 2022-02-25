@@ -1,31 +1,29 @@
-From: "ajs124" <git@ajs124.de>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apparmor: clean-up python path
-Date: Fri, 25 Feb 2022 00:42:47 +0000
-Message-ID: <161746.patch.68cf28cec7f7@nixpkgs.nixlore.dev>
-In-Reply-To: <161746@nixpkgs.nixlore.dev>
-References: <161746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: add tor.calyxinstitute.org mirror
+Date: Fri, 25 Feb 2022 00:47:06 +0000
+Message-ID: <161747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161746/commits/68cf28cec7f7984609db006912fc104c00eef6d9
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161747
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/apparmor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add the Calyx instutute mirror for Tor Browser.
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index f588395e4e1a..a7afd8386245 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -161,7 +161,7 @@ let
-     postInstall = ''
-       sed -i $out/bin/aa-unconfined -e "/my_env\['PATH'\]/d"
-       for prog in aa-audit aa-autodep aa-cleanprof aa-complain aa-disable aa-enforce aa-genprof aa-logprof aa-mergeprof aa-unconfined ; do
--        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
-+        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python.sitePackages}:$PYTHONPATH"
-       done
- 
-       substituteInPlace $out/bin/aa-notify \
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161747
+base-commit: e2762830b8f230e6f534b0a2caacb532c0f814a9
