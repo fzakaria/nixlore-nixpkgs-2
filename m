@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.7.2 -> 2.7.3
-Date: Fri, 25 Feb 2022 22:47:57 +0000
-Message-ID: <161846.c1051333285@nixpkgs.nixlore.dev>
-In-Reply-To: <161846@nixpkgs.nixlore.dev>
-References: <161846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] wallabag: 2.4.2 -> 2.4.3
+Date: Fri, 25 Feb 2022 22:49:43 +0000
+Message-ID: <161894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161846#issuecomment-1051333285
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161894
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Bot-based backport to `release-21.11`, triggered by a label in #160507.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/161894
+base-commit: e8534a5a472b831676db98869785b74d3d9b94f2
