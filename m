@@ -1,27 +1,29 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Fri, 25 Feb 2022 08:35:27 +0000
-Message-ID: <157907.rc814571169@nixpkgs.nixlore.dev>
-In-Reply-To: <157907.rc814568084@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev> <157907.rc814568084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
+Date: Fri, 25 Feb 2022 18:29:03 +0000
+Message-ID: <157622.rc814999635@nixpkgs.nixlore.dev>
+In-Reply-To: <157622.rc796196909@nixpkgs.nixlore.dev>
+References: <157622@nixpkgs.nixlore.dev> <157622.rc796196909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#discussion_r814571169
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#discussion_r814999635
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-> @@ -39,8 +39,18 @@ let
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -810,6 +810,16 @@ self: super: {
 > [...]
->    basePkgs = with pkgs;
-> -    [ glibcLocales
-> -      (if isMultiBuild then glibc_multi else glibc)
-> +    let
-> +      # use FHS aware variant which will respect /etc/ld.so.cache
-> +      # avoids need for LD_LIBRARY_PATH in most cases
-> +      glibc_multi-fhs = if isMultiBuild then
-> +          pkgs.glibc_multi.override (_: {
+>  
+> +  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
+> +  # https://github.com/NixOS/nixpkgs/issues/157609
+> +  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
+> +    src = old.src.overrideAttrs (_: {
+> +      sha256 = if stdenv.isDarwin
+> +        then "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5"
+> +        else "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
 
-just tried, it doesn't yet
+Just checking in again.
+
+@SuperSandro2000, maybe you could help?
