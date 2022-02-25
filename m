@@ -1,27 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-migrator: 1.7.1 -> 2.0.2
-Date: Fri, 25 Feb 2022 21:50:01 +0000
-Message-ID: <161547.rc815177562@nixpkgs.nixlore.dev>
-In-Reply-To: <161547.rc815164735@nixpkgs.nixlore.dev>
-References: <161547@nixpkgs.nixlore.dev> <161547.rc815164735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 21.12.3 -> 22.2.11
+Date: Fri, 25 Feb 2022 21:51:51 +0000
+Message-ID: <161555.r894266684@nixpkgs.nixlore.dev>
+In-Reply-To: <161555@nixpkgs.nixlore.dev>
+References: <161555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161547#discussion_r815177562
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161555#pullrequestreview-894266684
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6719,12 +6719,15 @@ with pkgs;
-> [...]
->      buildGoModule = buildGo116Module;
->    };
-> -  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
-> +
-> +  ipfs-migrator-all-fs-repo-migrations = callPackage ../applications/networking/ipfs-migrator/all-migrations.nix {
->      buildGoModule = buildGo116Module;
->    };
-> +  ipfs-migrator-unwrapped = callPackage ../applications/networking/ipfs-migrator/unwrapped.nix { };
+Approved.
 
-Simpler to use a consistent version when building the same `src`.
+LGTM
+
+Result of nixpkgs-review pr 161555 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- exodus
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
