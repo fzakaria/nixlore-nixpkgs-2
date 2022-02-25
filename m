@@ -1,19 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.6.1 -> 2.6.2
-Date: Fri, 25 Feb 2022 10:35:07 +0000
-Message-ID: <161811.c1050735816@nixpkgs.nixlore.dev>
-In-Reply-To: <161811@nixpkgs.nixlore.dev>
-References: <161811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: 5.4.0 -> 5.4.1
+Date: Fri, 25 Feb 2022 10:37:03 +0000
+Message-ID: <161743.c1050737276@nixpkgs.nixlore.dev>
+In-Reply-To: <161743@nixpkgs.nixlore.dev>
+References: <161743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161811#issuecomment-1050735816
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161743#issuecomment-1050737276
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Pushed the change, can we merge this when the build finishes?
+P.s.: Looks like xrootd.passthru.tests fails on darwin but that is not regression... :eyes:
 
-  1 package built:
-
-- nuclei
+@ofborg build xrootd
