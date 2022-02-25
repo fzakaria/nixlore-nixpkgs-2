@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-mines: 40.0 -> 40.1
-Date: Fri, 25 Feb 2022 18:57:19 +0000
-Message-ID: <161241.r894050176@nixpkgs.nixlore.dev>
-In-Reply-To: <161241@nixpkgs.nixlore.dev>
-References: <161241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angband: 4.2.3 -> 4.2.4
+Date: Fri, 25 Feb 2022 18:59:56 +0000
+Message-ID: <161299.r894052439@nixpkgs.nixlore.dev>
+In-Reply-To: <161299@nixpkgs.nixlore.dev>
+References: <161299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161241#pullrequestreview-894050176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161299#pullrequestreview-894052439
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 161241 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 161299 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- gnome.gnome-mines
+- angband
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
