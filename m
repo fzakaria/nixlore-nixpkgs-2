@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Ensure continued availability of daemon socket
-Date: Fri, 25 Feb 2022 13:37:36 +0000
-Message-ID: <161059.c1050861001@nixpkgs.nixlore.dev>
-In-Reply-To: <161059@nixpkgs.nixlore.dev>
-References: <161059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 5.2.2 -> 6.0.1
+Date: Fri, 25 Feb 2022 14:19:10 +0000
+Message-ID: <161115.c1050892185@nixpkgs.nixlore.dev>
+In-Reply-To: <161115@nixpkgs.nixlore.dev>
+References: <161115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161059#issuecomment-1050861001
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161115#issuecomment-1050892185
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you confirm that the issue is also resolved by #161838?
-Both PRs solve the same issue in different ways and are not conflicting with each other.
-#161838 is preferrable IMO because it fixes the root cause of the problem for all services instead of just for `nix-daemon.service`
+No worries, that was my intention. I just need to find time for that.
+
+Thanks for your work!
