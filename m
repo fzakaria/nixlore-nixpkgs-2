@@ -1,15 +1,25 @@
-From: "malte-christian" <malte-christian@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] emacs.pkgs.melpa*: 2022-02-23
-Date: Fri, 25 Feb 2022 19:09:00 +0000
-Message-ID: <161517.closed.1645816140@nixpkgs.nixlore.dev>
-In-Reply-To: <161517@nixpkgs.nixlore.dev>
-References: <161517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qimage2ndarray: 1.8.3 -> 1.9.0
+Date: Fri, 25 Feb 2022 19:09:10 +0000
+Message-ID: <161157.r894060919@nixpkgs.nixlore.dev>
+In-Reply-To: <161157@nixpkgs.nixlore.dev>
+References: <161157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161517
-X-GitHub-Login: malte-christian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161157#pullrequestreview-894060919
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 161157 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python310Packages.qimage2ndarray
+- python39Packages.qimage2ndarray
+- python39Packages.stytra
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
