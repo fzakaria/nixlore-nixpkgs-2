@@ -1,37 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.phonenumbers: 8.12.43 -> 8.12.44
-Date: Sat, 26 Feb 2022 17:31:11 +0000
-Message-ID: <162002.patch.5f4816c06a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <162002@nixpkgs.nixlore.dev>
-References: <162002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 4.2.3 -> 4.2.4
+Date: Sat, 26 Feb 2022 17:33:16 +0000
+Message-ID: <161895.rc815335042@nixpkgs.nixlore.dev>
+In-Reply-To: <161895.rc815330676@nixpkgs.nixlore.dev>
+References: <161895@nixpkgs.nixlore.dev> <161895.rc815330676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162002/commits/5f4816c06a7ff35468cf194c42b5ccc1d1568556
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161895#discussion_r815335042
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
+> @@ -15,8 +15,10 @@ in
+>      inherit version;
+>  
+>      src = fetchurl {
+> -      url = "https://www.redmine.org/releases/${pname}-${version}.tar.gz";
+> -      sha256 = "033slhr5kmz5b29v7n52336i0r7y4m9si748b22r85s2jpf37xkj";
+> +      # https://www.redmine.org/news/134
+> +      # > "These releases are not available yet on the releases page from a technical reason, we are sorry for this and we expected to have them uploaded next week. I'll post here an update after we have them uploaded."
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 9faad1e96de2..92b621e49c64 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.43";
-+  version = "8.12.44";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-HIJwouJX1sZUWKQig/gtPsp/e52SVFSmlm4vBN914c8=";
-+    sha256 = "sha256-Js/QJX0XBP4viMr/LKq7cNFqh3seZbaq5R+fu+EKqM4=";
-   };
- 
-   checkInputs = [
+Agreed!
