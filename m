@@ -1,52 +1,23 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-extensions.matklad.rust-analyzer 0.2.384 out of date, missing security updates
-Date: Sat, 26 Feb 2022 18:02:32 +0000
-Message-ID: <162010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.xmlhtml: Disable version checks
+Date: Sat, 26 Feb 2022 18:04:22 +0000
+Message-ID: <161999.rc815337818@nixpkgs.nixlore.dev>
+In-Reply-To: <161999.patch.d957e12ae853@nixpkgs.nixlore.dev>
+References: <161999@nixpkgs.nixlore.dev> <161999.patch.d957e12ae853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162010
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161999#discussion_r815337818
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Notes
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -55,6 +55,14 @@ self: super: {
+>    # > https://github.com/roelvandijk/numerals
+>    numerals = doJailbreak (dontCheck super.numerals);
+>  
+> +  # xmlhtml's test suite depends on hspec with an invalid boundry range for
+> +  # the version we currently track, even though the upper bound is relaxed on
 
-`rust-analyzer` itself has been steadily updated in nixpkgs but nixpkgs' packaging of its bundled vscode extension, `vscode-extensions.matklad.rust-analyzer` has not been updated in >2 months.
-
-Additionally, during this time, the extension's dependencies have been updated to remove at least two security vulnerabilities: https://github.com/rust-analyzer/rust-analyzer/pull/11420.
-
-I would like to help keep this extension up to date, but I am unfortunately insufficiently familiar with nixpkgs' `nodePackages` infrastructure (and the extension's packaging's use of it) to prepare an appropriate PR.
-
-Thus:
-
-a) can someone who is familiar with the extension's packaging please update it, perhaps to 0.3.953 or to one of the recent git tags such as https://github.com/rust-analyzer/rust-analyzer/releases/tag/2022-02-22, to match `rust-analyzer`?
-
-b) additionally, if/when you do, could you also add a paragraph of comments (maybe to the nixpkgs manual, if not directly in the code?) on what the steps are to update it so that this is more clear?
-
-Thanks!
-
-courtesy cc: @inicola, who has been improving the extensions' compatibility with NixOS.
-
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: vscode-extensions.matklad.rust-analyzer
-
-current version: 0.2.384
-desired version: 0.4-dev
-
-###### Notify maintainers
-
-maintainers: @jonringer
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/162010
+Why can't we use `doJailbreak`?
