@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
-Date: Sat, 26 Feb 2022 13:47:29 +0000
-Message-ID: <161521.merged.1645883249@nixpkgs.nixlore.dev>
-In-Reply-To: <161521@nixpkgs.nixlore.dev>
-References: <161521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pridecat: init at unstable-2020-06-19
+Date: Sat, 26 Feb 2022 14:38:46 +0000
+Message-ID: <161140.r894412280@nixpkgs.nixlore.dev>
+In-Reply-To: <161140@nixpkgs.nixlore.dev>
+References: <161140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161140#pullrequestreview-894412280
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbcb217c8a74a8f682375c3e1adda2e4cda8aed.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
