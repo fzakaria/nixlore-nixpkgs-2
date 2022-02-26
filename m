@@ -1,17 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uTimer
-Date: Fri, 25 Feb 2022 19:42:25 +0000
-Message-ID: <157011.c1051143424@nixpkgs.nixlore.dev>
-In-Reply-To: <157011@nixpkgs.nixlore.dev>
-References: <157011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-trovo: init at 0.1.5
+Date: Sat, 26 Feb 2022 08:56:37 +0000
+Message-ID: <156869.r894389983@nixpkgs.nixlore.dev>
+In-Reply-To: <156869@nixpkgs.nixlore.dev>
+References: <156869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157011#issuecomment-1051143424
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156869#pullrequestreview-894389983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we have a timer in nixpkgs https://github.com/trehn/termdown
+The pinning of `requests` needs to be relaxed.
 
-if you still want utimer then i suggest you maintain it in your own config or nur
+```bash
+       > /build/python-trovo-0.1.4/dist /build/python-trovo-0.1.4
+       > Processing ./python_trovo-0.1.4-py3-none-any.whl
+       > ERROR: Could not find a version that satisfies the requirement requests==2.26.0 (from python-trovo) (from versions: none)
+       > ERROR: No matching distribution found for requests==2.26.0
+````
+
+Would be best if that could be handled upstream.
