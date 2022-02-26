@@ -1,46 +1,19 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lutris missing symbols
-Date: Sat, 26 Feb 2022 08:32:46 +0000
-Message-ID: <161945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuid: 20211210 -> 20220224
+Date: Sat, 26 Feb 2022 08:34:09 +0000
+Message-ID: <161937.c1051831833@nixpkgs.nixlore.dev>
+In-Reply-To: <161937@nixpkgs.nixlore.dev>
+References: <161937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161945
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161937#issuecomment-1051831833
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Lutris comes out of the box with no font support
+Result of `nixpkgs-review pr 161937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. ... Launch Lutris
-2. ... See missing symbols
-3. ...
+  1 package built:
 
-### Expected behavior
-Fonts show text
-
-### Screenshots
-![Screenshot_20220226_092055](https://user-images.githubusercontent.com/6344099/155836280-e25a3823-f11b-42ad-9096-15110f33a199.png)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@chiiruno
-
-### Metadata
-
-
-    system: "x86_64-linux"
-    host os: Linux 5.15.23-1, KaOS, 2022
-    multi-user?: yes
-    sandbox: yes
-    version: nix-env (Nix) 2.6.1
-    channels(root): "nixpkgs"
-    nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixpkgs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/161945
+- cpuid
