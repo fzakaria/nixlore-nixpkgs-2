@@ -1,40 +1,50 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "Joel" <joel@joel.tokyo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jool: 4.1.6 -> 4.1.7
-Date: Sat, 26 Feb 2022 04:05:21 +0000
-Message-ID: <161915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jool: 4.1.6 -> 4.1.7
+Date: Sat, 26 Feb 2022 04:05:22 +0000
+Message-ID: <161915.patch.e0819e3c508f@nixpkgs.nixlore.dev>
+In-Reply-To: <161915@nixpkgs.nixlore.dev>
+References: <161915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161915/commits/e0819e3c508fea4e4c7903684ecd66ce58a31c02
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #161646
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also add missing license.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161915
-base-commit: 6f21ff94fc44af21973c6fdae6e03323382b7909
+ pkgs/os-specific/linux/jool/default.nix | 1 +
+ pkgs/os-specific/linux/jool/source.nix  | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/jool/default.nix b/pkgs/os-specific/linux/jool/default.nix
+index 58894de6c2e6..2fd10778e2cf 100644
+--- a/pkgs/os-specific/linux/jool/default.nix
++++ b/pkgs/os-specific/linux/jool/default.nix
+@@ -28,6 +28,7 @@ stdenv.mkDerivation {
+     homepage = "https://www.jool.mx/";
+     description = "Fairly compliant SIIT and Stateful NAT64 for Linux - kernel modules";
+     platforms = platforms.linux;
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ fpletz ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/jool/source.nix b/pkgs/os-specific/linux/jool/source.nix
+index 0517c50d4a98..87e36fe5a9eb 100644
+--- a/pkgs/os-specific/linux/jool/source.nix
++++ b/pkgs/os-specific/linux/jool/source.nix
+@@ -1,11 +1,11 @@
+ { fetchFromGitHub }:
+ 
+ rec {
+-  version = "4.1.6";
++  version = "4.1.7";
+   src = fetchFromGitHub {
+     owner = "NICMx";
+     repo = "Jool";
+     rev = "v${version}";
+-    sha256 = "09avkiazpfxzrgr3av58jbina5x9jqvqhjkn39475pfhfhrlv9fv";
++    sha256 = "08z23mi6xkr6zzp0hzh1cppvl2y0177s0lnpxqbpy8jiii5fxw8f";
+   };
+ }
