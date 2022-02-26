@@ -1,50 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: update script fixed
-Date: Sat, 26 Feb 2022 03:07:31 +0000
-Message-ID: <161906.c1051522254@nixpkgs.nixlore.dev>
-In-Reply-To: <161906@nixpkgs.nixlore.dev>
-References: <161906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_appstream:_0.14.4_=E2=86=92_0.15.2?=
+Date: Sat, 26 Feb 2022 03:26:40 +0000
+Message-ID: <161837.c1051544209@nixpkgs.nixlore.dev>
+In-Reply-To: <161837@nixpkgs.nixlore.dev>
+References: <161837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161906#issuecomment-1051522254
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161837#issuecomment-1051544209
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/networking/cluster/k3s/update.sh b/pkgs/applications/networking/cluster/k3s/update.sh
-index b9d774847d3..0231fd81ae9 100755
---- a/pkgs/applications/networking/cluster/k3s/update.sh
-+++ b/pkgs/applications/networking/cluster/k3s/update.sh
-@@ -65,7 +65,6 @@ setKV k3sVersion ${K3S_VERSION}
- setKV k3sCommit ${K3S_COMMIT}
- setKV k3sRepoSha256 ${K3S_REPO_SHA256}
- 
--setKV k3sVendorSha256 "0000000000000000000000000000000000000000000000000000"
- setKV k3sServerVendorSha256 "0000000000000000000000000000000000000000000000000000"
- 
- setKV traefikChartVersion ${TRAEFIK_CHART_VERSION}
-@@ -100,14 +99,7 @@ fi
- #         And then collect the vendorSha256 from that. But as this is an internal package.
- #         It wouldn't be pretty. Any other solution?
- #
--# set +e
--# K3S_VENDOR_SHA256=$(nix-build --no-out-link -A k3s 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
--# set -e
--# cd - > /dev/null
- 
--# if [ -n "${K3S_VENDOR_SHA256:-}" ]; then
--#   setKV k3sVendorSha256 ${K3S_VENDOR_SHA256}
--# else
--#   echo "Update failed. K3S_VENDOR_SHA256 is empty."
--#   exit 1
--# fi
-+K3S_VENDOR_SHA256=$(nix-prefetch -I nixpkgs=./. "{ sha256 }: (import ./. {}).k3s.go-modules.overrideAttrs (_: { vendorSha256 = sha256; })")
-+
-+setKV k3sVendorSha256 ${K3S_VENDOR_SHA256}
+Looks like a simple revert won't work because https://github.com/ximion/appstream/commit/41426d7bed38c93d146eacf4643c25c676675bc3 is committed 7 minutes after https://github.com/ximion/appstream/commit/c14f306c9795d86881a92eded798b2396b2293f8 and I actually should look at the commit message :rofl: 
 
-```
-Untested example but should work as the vendor hash from main package. `nixpkgs=./.` and `import ./.` do need to be adjusted relative to the script directory.
+> The Qt version there is just too old and repeatedly causes issues -
+> however, we can re-enable this once some way to deprecate enums that the
+> old moc likes has been found.
+> Or we can just wait a few months and test against the new LTS... (the
+> cheaty way of doing things :-P)
 
-`k3sServerVendorSha256` is a bit harder to do as an internal package though, not sure offhand of the right way use the same method for it.
+I am sorry I know applying the patch conditionally is not good idea...
+
+@ofborg build libsForQt512.appstream-qt
+@ofborg build libsForQt5.appstream-qt
