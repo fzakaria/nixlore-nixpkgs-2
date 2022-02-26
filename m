@@ -1,43 +1,61 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.skyfield: init at 1.42
-Date: Sat, 26 Feb 2022 04:25:35 +0000
-Message-ID: <161918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.assay: init at unstable-2022-01-19
+Date: Sat, 26 Feb 2022 04:25:36 +0000
+Message-ID: <161918.patch.c81163c91678@nixpkgs.nixlore.dev>
+In-Reply-To: <161918@nixpkgs.nixlore.dev>
+References: <161918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161918/commits/c81163c9167890f3b8074c5cef13c94a9066b719
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packaging skyfield and dependencies (assay, sgp4, and jplephem).
-
-Can't run `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`, my system keeps OOM'ing due to an unrelated issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161918
-base-commit: 9ac9449a0a50d8daf07b08f46a5b49bc28b045ca
+ .../python-modules/assay/default.nix          | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/assay/default.nix
+
+diff --git a/pkgs/development/python-modules/assay/default.nix b/pkgs/development/python-modules/assay/default.nix
+new file mode 100644
+index 000000000000..b019e24579ce
+--- /dev/null
++++ b/pkgs/development/python-modules/assay/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchFromGitHub }:
++
++buildPythonPackage rec {
++  pname = "assay";
++  version = "unstable-2022-01-19";
++
++  src = fetchFromGitHub {
++    owner = "brandon-rhodes";
++    repo = pname;
++    rev = "bb62d1f7d51d798b05a88045fff3a2ff92c299c3";
++    sha256 = "sha256-FuAD74mFJ9F9AMgB3vPmODAlZKgPR7FQ4yn7HEBS5Rw=";
++  };
++
++  pythonImportsCheck = [ "assay" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/brandon-rhodes/assay";
++    description = "Attempt to write a Python testing framework I can actually stand";
++    license = licenses.mit;
++    maintainers = with maintainers; [ zane ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 637f9640bd57..1139281043ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -754,6 +754,8 @@ in {
+ 
+   aspy-yaml = callPackage ../development/python-modules/aspy.yaml { };
+ 
++  assay = callPackage ../development/python-modules/assay { };
++
+   assertpy = callPackage ../development/python-modules/assertpy { };
+ 
+   asterisk-mbox = callPackage ../development/python-modules/asterisk-mbox { };
