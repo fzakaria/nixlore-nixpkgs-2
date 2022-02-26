@@ -1,17 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 8.6.3 -> 8.11.1
-Date: Sat, 26 Feb 2022 14:31:28 +0000
-Message-ID: <161875.c1052144464@nixpkgs.nixlore.dev>
-In-Reply-To: <161875@nixpkgs.nixlore.dev>
-References: <161875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] witness: 0.1.1 -> 0.1.6
+Date: Sat, 26 Feb 2022 14:34:42 +0000
+Message-ID: <161824.c1052145761@nixpkgs.nixlore.dev>
+In-Reply-To: <161824@nixpkgs.nixlore.dev>
+References: <161824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161875#issuecomment-1052144464
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161824#issuecomment-1052145761
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous investigation into the failing test in #120556
+Result of `nixpkgs-review pr 161824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Related: #150288 #124680 #155350
+  1 package built:
+
+- witness
