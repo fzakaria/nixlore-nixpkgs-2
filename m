@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 3.19.8 -> 3.19.12
-Date: Sat, 26 Feb 2022 19:58:14 +0000
-Message-ID: <162015.r894436276@nixpkgs.nixlore.dev>
-In-Reply-To: <162015@nixpkgs.nixlore.dev>
-References: <162015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-rust: 1.13.3 -> 1.13.5
+Date: Sat, 26 Feb 2022 20:01:50 +0000
+Message-ID: <161990.merged.1645905710@nixpkgs.nixlore.dev>
+In-Reply-To: <161990@nixpkgs.nixlore.dev>
+References: <161990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162015#pullrequestreview-894436276
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161990
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Merged into master as 80dc2f98dcf18b35a28487d88314055c942a7a55.
