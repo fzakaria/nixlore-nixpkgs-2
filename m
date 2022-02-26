@@ -1,71 +1,72 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jupyter-lsp: init at 1.5.1
-Date: Sat, 26 Feb 2022 22:19:52 +0000
-Message-ID: <162023.patch.1abbb7892675@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jupyterlab-lsp: init at 3.10.0
+Date: Sat, 26 Feb 2022 22:19:53 +0000
+Message-ID: <162023.patch.a4c46b5318cd@nixpkgs.nixlore.dev>
 In-Reply-To: <162023@nixpkgs.nixlore.dev>
 References: <162023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162023/commits/1abbb78926753ee78b851543b996fadd048cbf8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162023/commits/a4c46b5318cdc49bd98139d78f9c0859aca80f69
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-lsp/default.nix    | 32 +++++++++++++++++++
+ .../python-modules/jupyterlab-lsp/default.nix | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyter-lsp/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyterlab-lsp/default.nix
 
-diff --git a/pkgs/development/python-modules/jupyter-lsp/default.nix b/pkgs/development/python-modules/jupyter-lsp/default.nix
+diff --git a/pkgs/development/python-modules/jupyterlab-lsp/default.nix b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
 new file mode 100644
-index 000000000000..ffcde4a5b216
+index 000000000000..ad6286f4de4a
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyter-lsp/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, lib
 +, buildPythonPackage
 +, fetchPypi
-+, jupyter_server
++, jupyterlab
++, jupyter-lsp
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jupyter-lsp";
-+  version = "1.5.1";
++  pname = "jupyterlab-lsp";
++  version = "3.10.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-dRq9NUE76ZpDMfNZewk0Gtx1VYntMgkawvaG2z1hJn4=";
++    sha256 = "sha256-8/ZGTIwpFuPiYVGZZLF+1Gc8aJcWc3BirtXdahYKwt8=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    jupyter_server
++    jupyterlab
++    jupyter-lsp
 +  ];
-+  # tests require network
++  # No tests
 +  doCheck = false;
-+  pythonImportsCheck = [ "jupyter_lsp" ];
++  pythonImportsCheck = [ "jupyterlab_lsp" ];
 +
 +  meta = with lib; {
-+    description = "Multi-Language Server WebSocket proxy for your Jupyter notebook or lab server";
-+    homepage = "https://pypi.org/project/jupyter-lsp";
++    description = "Language Server Protocol integration for Jupyter(Lab)";
++    homepage = "https://github.com/jupyter-lsp/jupyterlab-lsp";
 +    license = licenses.bsd3;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ doronbehar ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d96cb75dd289..9b050f7efaf7 100644
+index 9b050f7efaf7..5e8f763665b6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4340,6 +4340,8 @@ in {
+@@ -4364,6 +4364,8 @@ in {
  
-   jupyter_core = callPackage ../development/python-modules/jupyter_core { };
+   jupyterlab-widgets = callPackage ../development/python-modules/jupyterlab-widgets { };
  
-+  jupyter-lsp = callPackage ../development/python-modules/jupyter-lsp { };
++  jupyterlab-lsp = callPackage ../development/python-modules/jupyterlab-lsp { };
 +
-   jupyter_server = callPackage ../development/python-modules/jupyter_server { };
+   jupyter-packaging = callPackage ../development/python-modules/jupyter-packaging { };
  
-   jupyterhub = callPackage ../development/python-modules/jupyterhub { };
+   jupyter-repo2docker = callPackage ../development/python-modules/jupyter-repo2docker {
