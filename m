@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-tour: 40.0 -> 40.1
-Date: Sat, 26 Feb 2022 14:49:32 +0000
-Message-ID: <161979.merged.1645886972@nixpkgs.nixlore.dev>
-In-Reply-To: <161979@nixpkgs.nixlore.dev>
-References: <161979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] callCabal2nix: Use stdenvNoCC
+Date: Sat, 26 Feb 2022 14:53:19 +0000
+Message-ID: <161961.rc815318599@nixpkgs.nixlore.dev>
+In-Reply-To: <161961.rc815307945@nixpkgs.nixlore.dev>
+References: <161961@nixpkgs.nixlore.dev> <161961.rc815307945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161979
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161961#discussion_r815318599
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61d2bc0cfe14ca32d420766b83ad0a839a3503c1.
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -124,20 +124,17 @@ let
+>    haskellSrc2nix = { name, src, sha256 ? null, extraCabal2nixOptions ? "" }:
+>      let
+>        sha256Arg = if sha256 == null then "--sha256=" else ''--sha256="${sha256}"'';
+> -    in buildPackages.stdenv.mkDerivation {
+> -      name = "cabal2nix-${name}";
+> +    in buildPackages.runCommand "cabal2nix-${name}" {
+
+`git blame` reveals
+ - https://github.com/NixOS/nixpkgs/pull/70192
