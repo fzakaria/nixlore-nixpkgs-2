@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: add tor.calyxinstitute.org mirror
-Date: Sat, 26 Feb 2022 16:55:53 +0000
-Message-ID: <161747.merged.1645894553@nixpkgs.nixlore.dev>
-In-Reply-To: <161747@nixpkgs.nixlore.dev>
-References: <161747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frostwire-bin: 6.9.5 -> 6.9.7
+Date: Sat, 26 Feb 2022 16:56:07 +0000
+Message-ID: <161951.c1052310439@nixpkgs.nixlore.dev>
+In-Reply-To: <161951@nixpkgs.nixlore.dev>
+References: <161951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161747
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161951#issuecomment-1052310439
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b97b9c376c093ca3a582a4477e6e61a40a9fc6d5.
+@bobby285271 > can you retest?
+
+It may complain about the lack of `mplayer` but that's up to the user to install.
+Plus the user can define another video/audio player in the options.
