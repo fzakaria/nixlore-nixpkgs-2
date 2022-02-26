@@ -1,16 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/opentracker: add declarative configuration
-Date: Sat, 26 Feb 2022 21:47:07 +0000
-Message-ID: <162013.c1052664254@nixpkgs.nixlore.dev>
-In-Reply-To: <162013@nixpkgs.nixlore.dev>
-References: <162013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hepmc3: 3.2.4 -> 3.2.5
+Date: Sat, 26 Feb 2022 21:52:12 +0000
+Message-ID: <162000.merged.1645912332@nixpkgs.nixlore.dev>
+In-Reply-To: <162000@nixpkgs.nixlore.dev>
+References: <162000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162013#issuecomment-1052664254
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162000
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So much love the the module :+1: Even with update script and test!
-I will try out the module once the PR out of draft stage!
+Merged into master as 005a18f6bda9376fe8f92b324db4ac05cd5387de.
