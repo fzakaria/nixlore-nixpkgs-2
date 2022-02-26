@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goverlay: 0.7.1 -> 0.9.1
-Date: Sat, 26 Feb 2022 06:34:37 +0000
-Message-ID: <161926.patch.e91751bd4936@nixpkgs.nixlore.dev>
-In-Reply-To: <161926@nixpkgs.nixlore.dev>
-References: <161926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: fix switchTest
+Date: Sat, 26 Feb 2022 06:41:14 +0000
+Message-ID: <161859.c1051695314@nixpkgs.nixlore.dev>
+In-Reply-To: <161859@nixpkgs.nixlore.dev>
+References: <161859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161926/commits/e91751bd4936dd103b0b4053efc41d0ade9cff62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161859#issuecomment-1051695314
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/goverlay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It illustrates a real problem with the service (in my opinion), let's fix logrotate :)
 
-diff --git a/pkgs/tools/graphics/goverlay/default.nix b/pkgs/tools/graphics/goverlay/default.nix
-index e1e5c36ee8bc..7c5db5852162 100644
---- a/pkgs/tools/graphics/goverlay/default.nix
-+++ b/pkgs/tools/graphics/goverlay/default.nix
-@@ -38,13 +38,13 @@ let
-   '';
- in stdenv.mkDerivation rec {
-   pname = "goverlay";
--  version = "0.7.1";
-+  version = "0.9.1";
+The following fixes it for me:
+```
+diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+index 77e4fc395981..082cf92ff4ef 100644
+--- a/nixos/modules/services/logging/logrotate.nix
++++ b/nixos/modules/services/logging/logrotate.nix
+@@ -167,7 +167,6 @@ in
  
-   src = fetchFromGitHub {
-     owner = "benjamimgois";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oXkGrMHjs8uui0pzGYW8jnttet/5IX0r8eat0n5saFk=";
-+    sha256 = "sha256-jLnWdywS398qu6lU0RMZ1cC3KM9dH9uWizuJZa7gahE=";
-   };
+     systemd.services.logrotate = {
+       description = "Logrotate Service";
+-      wantedBy = [ "multi-user.target" ];
+       startAt = "hourly";
  
-   outputs = [ "out" "man" ];
+       serviceConfig = {
+
+```
+
+And logrotate.timer is still enabled,  so the service will run every hour as expected... It can still start randomly during the test, but you won't get the "new units has been started" as it won't be started directly by the switch so I think test won't fail.
+
+I'll submit this as a PR with a new test in nixosTests.logrotate to make sure the timer stays enabled, just need to figure out how to wait for the service to have run automatically after a date change...
