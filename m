@@ -1,42 +1,101 @@
-From: "nidnidnidnid" <nidnidnidnid@users.noreply.github.com>
+From: "mohamed" <mohamed.nidabdella@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python39Packages.pymc3: fix
-Date: Sat, 26 Feb 2022 09:28:51 +0000
-Message-ID: <161947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Python3Packages.pymc3: fix dependecies
+Date: Sat, 26 Feb 2022 09:28:52 +0000
+Message-ID: <161947.patch.8374c8167f36@nixpkgs.nixlore.dev>
+In-Reply-To: <161947@nixpkgs.nixlore.dev>
+References: <161947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161947/commits/8374c8167f365ef4acd62fb44d0ad0448a3cb033
 X-GitHub-Login: nidnidnidnid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR fixes [PyMC3](https://docs.pymc.io/en/v3/) version 3.11.4
-[theano-pymc](https://pypi.org/project/Theano-PyMC/) is also packaged since it is a dependency
-of this version of PyMC3
+python38Packages.pymc3: set broken flag to false
 
-###### Things done
+[UPDATE] maintainers list
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests) : **I run package tests but they seem to stale at 53%**, that is probably why they're not included in the previous commits of `default.nix`
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[UPDATE] remove test imports
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161947
-base-commit: 62dc221c1f7acd24caf29791231da10aad7db0c6
+ maintainers/maintainer-list.nix               |  6 ++++++
+ .../python-modules/pymc3/default.nix          | 21 ++++++++-----------
+ 2 files changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e20969554d5..dd8bb5c76ce6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13977,4 +13977,10 @@
+     github = "nigelgbanks";
+     githubId = 487373;
+   };
++  nidabdella = {
++    name = "Mohamed Nidabdella";
++    email = "nidabdella.mohamed@gmail.com";
++    github = "nidabdella";
++    githubId = 8083813;
++  };
+ }
+diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
+index 5cf2615ed031..7c1e46647e39 100644
+--- a/pkgs/development/python-modules/pymc3/default.nix
++++ b/pkgs/development/python-modules/pymc3/default.nix
+@@ -2,10 +2,11 @@
+ , fetchPypi
+ , buildPythonPackage
+ , pythonOlder
+-, Theano
++, theano-pymc
+ , pandas
+ , patsy
+ , joblib
++, cachetools
+ , tqdm
+ , six
+ , h5py
+@@ -16,6 +17,8 @@
+ , parameterized
+ , fastprogress
+ , typing-extensions
++, dill
++, semver
+ }:
+ 
+ buildPythonPackage rec {
+@@ -34,7 +37,6 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [
+-    Theano
+     pandas
+     patsy
+     joblib
+@@ -45,12 +47,10 @@ buildPythonPackage rec {
+     packaging
+     fastprogress
+     typing-extensions
+-  ];
+-
+-  checkInputs = [
+-    pytest
+-    nose
+-    parameterized
++    dill
++    theano-pymc
++    cachetools
++    semver
+   ];
+ 
+   # The test suite is computationally intensive and test failures are not
+@@ -67,9 +67,6 @@ buildPythonPackage rec {
+     description = "Bayesian estimation, particularly using Markov chain Monte Carlo (MCMC)";
+     homepage = "https://github.com/pymc-devs/pymc3";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ ilya-kolpakov ];
+-    # several dependencies are not declared and in the end it requires theano-pymc3
+-    # instead of Theano. The former is currently not packaged.
+-    broken = true;
++    maintainers = with lib.maintainers; [ nidabdella ];
+   };
+ }
