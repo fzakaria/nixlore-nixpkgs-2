@@ -1,19 +1,17 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-translate: 3.6.1 -> 3.7.0
-Date: Sat, 26 Feb 2022 09:16:04 +0000
-Message-ID: <161847.r894391313@nixpkgs.nixlore.dev>
-In-Reply-To: <161847@nixpkgs.nixlore.dev>
-References: <161847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sanic: disable due to GHSA-7p79-6x2v-5h88
+Date: Sat, 26 Feb 2022 09:21:58 +0000
+Message-ID: <161869.r894391650@nixpkgs.nixlore.dev>
+In-Reply-To: <161869@nixpkgs.nixlore.dev>
+References: <161869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161847#pullrequestreview-894391313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161869#pullrequestreview-894391650
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[20.12.6](https://github.com/sanic-org/sanic/releases/tag/v20.12.6) adds a check for Python 3.10.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Would us require to go with [21.12.1](https://github.com/sanic-org/sanic/releases/tag/v21.12.1) to enable it for Python 3.10 again.
