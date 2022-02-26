@@ -1,21 +1,22 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
-Date: Sat, 26 Feb 2022 11:41:16 +0000
-Message-ID: <161521.c1052057596@nixpkgs.nixlore.dev>
+Date: Sat, 26 Feb 2022 11:41:52 +0000
+Message-ID: <161521.c1052058301@nixpkgs.nixlore.dev>
 In-Reply-To: <161521@nixpkgs.nixlore.dev>
 References: <161521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#issuecomment-1052057596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#issuecomment-1052058301
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea about the passwordFile. Its a way better option.
+> bikeshed: pgadmin4 or pgadmin as module name?
 
-> Also the config that I'm talking about is /etc/pgadmin/config_system.py, which contains stuff like the port and oauth2 config, among others, not the config database, which is something different.
+I'd suggest `pgadmin`. 
 
-Ok, that makes more sense. I don't mind the conversion logic within the module. Putting it in `formats.nix` seems to be a bit overkill..
+pgadmin3 doesn't need a module, and we already aliased pgadmin --> pgadmin4
 
-It still does not solve the problem about the initial password, which gets asked on first run interactively.
+EDIT:
+Nevermind, we didn't alias. I'd still use `pgadmin`. Maybe we should alias :shrug:
