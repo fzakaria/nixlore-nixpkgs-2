@@ -1,19 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krunner-ssh: init at 1.0
-Date: Sat, 26 Feb 2022 15:29:11 +0000
-Message-ID: <161443.c1052204334@nixpkgs.nixlore.dev>
-In-Reply-To: <161443@nixpkgs.nixlore.dev>
-References: <161443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modprobe: install systemd's modprobe options
+Date: Sat, 26 Feb 2022 16:21:15 +0000
+Message-ID: <161391.c1052268265@nixpkgs.nixlore.dev>
+In-Reply-To: <161391@nixpkgs.nixlore.dev>
+References: <161391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161443#issuecomment-1052204334
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161391#issuecomment-1052268265
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hqurve thanks for the review.
+The only change here is that dummy0 isnt autocreated anymore. If that causes you problems you need to create one manually like `ip link add dummy0 type dummy`.
 
-> Would it be possible to implement this functionality perhaps by either patching the default in runner.py or specifying it in the service file?
+Currently on on my phone so I didn't check our your links.
 
-Sure, but I'll leave that for someone else to implement in a future PR if you don't mind.
+We probably forgot to announce this as a breaking change, I'm sorry for that. Added to my to-do.
