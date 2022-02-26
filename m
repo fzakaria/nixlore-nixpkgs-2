@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `emacsPackages.map` fails due to hash mismatch
-Date: Sat, 26 Feb 2022 02:38:05 +0000
-Message-ID: <161544.reopened.1645843085@nixpkgs.nixlore.dev>
-In-Reply-To: <161544@nixpkgs.nixlore.dev>
-References: <161544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-rt: Fix incorrect ordering of kernel version numbers when determining latest version
+Date: Sat, 26 Feb 2022 03:34:11 +0000
+Message-ID: <161287.c1051548061@nixpkgs.nixlore.dev>
+In-Reply-To: <161287@nixpkgs.nixlore.dev>
+References: <161287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161544
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161287#issuecomment-1051548061
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@TredwellGit feel free to ping me in kernel issues which you approve
