@@ -1,17 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobox: init at 1.2.13
-Date: Sat, 26 Feb 2022 12:43:44 +0000
-Message-ID: <160251.c1052116083@nixpkgs.nixlore.dev>
-In-Reply-To: <160251@nixpkgs.nixlore.dev>
-References: <160251@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
+Date: Sat, 26 Feb 2022 17:26:01 +0000
+Message-ID: <160133.c1052347063@nixpkgs.nixlore.dev>
+In-Reply-To: <160133@nixpkgs.nixlore.dev>
+References: <160133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160251#issuecomment-1052116083
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1052347063
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfmoraes, I'm glad to know!
-
-Guys, I'd like for this to be merged, for it to be available to the general public.
+@zowoq I'm sorry, I though I was a nag box that only local to my view, and I clicked an X without looking, and then immediately relalized that it probably wasn't, but I couldn't undo or trace which issue it was.
