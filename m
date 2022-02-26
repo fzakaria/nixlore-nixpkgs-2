@@ -1,125 +1,174 @@
 From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] go: Avoid setting excludedPackages for package already being excluded by default
-Date: Sat, 26 Feb 2022 15:44:27 +0000
-Message-ID: <161985.patch.9ce61c1dbf51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] go: convert alternating regex string to list of packages to exclude
+Date: Sat, 26 Feb 2022 15:44:28 +0000
+Message-ID: <161985.patch.e93f6f4753af@nixpkgs.nixlore.dev>
 In-Reply-To: <161985@nixpkgs.nixlore.dev>
 References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985/commits/9ce61c1dbf51d3f845e46105755e60826d7084b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985/commits/e93f6f4753af61eb3e35fcc0fa40b28e8268fb96
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is just easier to read.
 ---
- pkgs/development/tools/go-motion/default.nix    | 1 -
- pkgs/development/tools/gocode-gomod/default.nix | 2 --
- pkgs/development/tools/gocode/default.nix       | 1 -
- pkgs/development/tools/gogetdoc/default.nix     | 2 --
- pkgs/development/tools/golint/default.nix       | 2 --
- pkgs/development/tools/gotools/default.nix      | 2 +-
- pkgs/development/tools/ineffassign/default.nix  | 1 -
- pkgs/development/tools/interfacer/default.nix   | 1 -
- 8 files changed, 1 insertion(+), 11 deletions(-)
+ pkgs/applications/networking/cluster/kube3d/default.nix       | 2 +-
+ pkgs/applications/networking/cluster/tektoncd-cli/default.nix | 2 +-
+ .../networking/instant-messengers/pond/default.nix            | 2 +-
+ pkgs/development/tools/deadcode/default.nix                   | 2 +-
+ pkgs/development/tools/delve/default.nix                      | 2 +-
+ pkgs/development/tools/gauge/default.nix                      | 2 +-
+ pkgs/development/tools/ginkgo/default.nix                     | 2 +-
+ pkgs/development/tools/gotools/default.nix                    | 4 +---
+ pkgs/development/tools/reftools/default.nix                   | 2 +-
+ pkgs/servers/monitoring/grafana/default.nix                   | 2 +-
+ pkgs/tools/security/cosign/default.nix                        | 2 +-
+ 11 files changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/tools/go-motion/default.nix b/pkgs/development/tools/go-motion/default.nix
-index 9ece650f0cb2..5004afc28e35 100644
---- a/pkgs/development/tools/go-motion/default.nix
-+++ b/pkgs/development/tools/go-motion/default.nix
-@@ -9,7 +9,6 @@ buildGoPackage rec {
-   rev = "218875ebe23806e7af82f3b5b14bb3355534f679";
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index 0da63fae4215..ebcb3bda7381 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -15,7 +15,7 @@ buildGoModule rec {
  
-   goPackagePath = "github.com/fatih/motion";
--  excludedPackages = "testdata";
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  excludedPackages = "\\(tools\\|docgen\\)";
++  excludedPackages = [ "tools" "docgen" ];
+ 
+   ldflags =
+     let t = "github.com/rancher/k3d/v5/version"; in
+diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+index 9f3c046a266a..df6fd8c72c8b 100644
+--- a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
++++ b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+ 
+   # third_party/VENDOR-LICENSE breaks build/check as go files are still included
+   # docs is a tool for generating docs
+-  excludedPackages = "\\(third_party\\|cmd/docs\\)";
++  excludedPackages = [ "third_party" "cmd/docs" ];
+ 
+   preCheck = ''
+     # some tests try to write to the home dir
+diff --git a/pkgs/applications/networking/instant-messengers/pond/default.nix b/pkgs/applications/networking/instant-messengers/pond/default.nix
+index f26cd0109444..cb52144b0178 100644
+--- a/pkgs/applications/networking/instant-messengers/pond/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pond/default.nix
+@@ -24,7 +24,7 @@ buildGoPackage rec {
+     ++ lib.optional stdenv.hostPlatform.isx86_64 dclxvi
+     ++ lib.optionals gui [ wrapGAppsHook ];
+   tags = lib.optionals (!gui) [ "nogui" ];
+-  excludedPackages = "\\(appengine\\|bn256cgo\\)";
++  excludedPackages = [ "appengine" "bn256cgo" ];
+   postPatch = lib.optionalString stdenv.hostPlatform.isx86_64 ''
+     grep -r 'bn256' | awk -F: '{print $1}' | xargs sed -i \
+       -e "s,golang.org/x/crypto/bn256,github.com/agl/pond/bn256cgo,g" \
+diff --git a/pkgs/development/tools/deadcode/default.nix b/pkgs/development/tools/deadcode/default.nix
+index 014acc89e1f7..c5074cd03776 100644
+--- a/pkgs/development/tools/deadcode/default.nix
++++ b/pkgs/development/tools/deadcode/default.nix
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+   rev = "210d2dc333e90c7e3eedf4f2242507a8e83ed4ab";
+ 
+   goPackagePath = "github.com/tsenart/deadcode";
+-  excludedPackages = "\\(cmd/fillswitch/test-fixtures\\)";
++  excludedPackages = "cmd/fillswitch/test-fixtures";
  
    src = fetchFromGitHub {
      inherit rev;
-diff --git a/pkgs/development/tools/gocode-gomod/default.nix b/pkgs/development/tools/gocode-gomod/default.nix
-index fca346b78c42..c07d38b60733 100644
---- a/pkgs/development/tools/gocode-gomod/default.nix
-+++ b/pkgs/development/tools/gocode-gomod/default.nix
-@@ -9,8 +9,6 @@ buildGoModule rec {
-   # standard packages.
-   allowGoReference = true;
+diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
+index 9681bfe75bd2..f73d3ce0c44a 100644
+--- a/pkgs/development/tools/delve/default.nix
++++ b/pkgs/development/tools/delve/default.nix
+@@ -5,7 +5,7 @@ buildGoPackage rec {
+   version = "1.8.1";
  
--  excludedPackages = "internal/suggest/testdata";
--
+   goPackagePath = "github.com/go-delve/delve";
+-  excludedPackages = "\\(_fixtures\\|scripts\\|service/test\\)";
++  excludedPackages = [ "_fixtures" "scripts" "service/test" ];
+ 
    src = fetchFromGitHub {
-     owner = "stamblerre";
-     repo = "gocode";
-diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
-index be9f70da9341..687b69cf2027 100644
---- a/pkgs/development/tools/gocode/default.nix
-+++ b/pkgs/development/tools/gocode/default.nix
-@@ -6,7 +6,6 @@ buildGoPackage rec {
-   rev = "4acdcbdea79de6b3dee1c637eca5cbea0fdbe37c";
+     owner = "go-delve";
+diff --git a/pkgs/development/tools/gauge/default.nix b/pkgs/development/tools/gauge/default.nix
+index 1048ca194411..4a300df0577c 100644
+--- a/pkgs/development/tools/gauge/default.nix
++++ b/pkgs/development/tools/gauge/default.nix
+@@ -4,7 +4,7 @@ buildGoModule rec {
+   pname = "gauge";
+   version = "1.4.3";
  
-   goPackagePath = "github.com/mdempsky/gocode";
--  excludedPackages = "internal/suggest/testdata";
+-  excludedPackages = ''\(build\|man\)'';
++  excludedPackages = [ "build" "man" ];
  
-   # we must allow references to the original `go` package,
-   # because `gocode` needs to dig into $GOROOT to provide completions for the
-diff --git a/pkgs/development/tools/gogetdoc/default.nix b/pkgs/development/tools/gogetdoc/default.nix
-index 2a111a8d1ab3..6f7c189ea9d2 100644
---- a/pkgs/development/tools/gogetdoc/default.nix
-+++ b/pkgs/development/tools/gogetdoc/default.nix
-@@ -12,8 +12,6 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "getgauge";
+diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
+index 6719d7103921..9985d43da2f7 100644
+--- a/pkgs/development/tools/ginkgo/default.nix
++++ b/pkgs/development/tools/ginkgo/default.nix
+@@ -14,7 +14,7 @@ buildGoModule rec {
+ 
+   # integration tests expect more file changes
+   # types tests are missing CodeLocation
+-  excludedPackages = "\\(integration\\|types\\)";
++  excludedPackages = [ "integration" "types" ];
+ 
+   meta = with lib; {
+     homepage = "https://onsi.github.io/ginkgo/";
+diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
+index 190a41d2db33..442f98ac7f2a 100644
+--- a/pkgs/development/tools/gotools/default.nix
++++ b/pkgs/development/tools/gotools/default.nix
+@@ -39,9 +39,7 @@ buildGoModule rec {
+     export GOTOOLDIR=$out/bin
+   '';
+ 
+-  excludedPackages = "\\("
+-    + lib.concatStringsSep "\\|" ([ "vet" "cover" ])
+-    + "\\)";
++  excludedPackages = [ "vet" "cover" ];
+ 
+   # Set GOTOOLDIR for derivations adding this to buildInputs
+   postInstall = ''
+diff --git a/pkgs/development/tools/reftools/default.nix b/pkgs/development/tools/reftools/default.nix
+index a31108f33812..0e8371e4a015 100644
+--- a/pkgs/development/tools/reftools/default.nix
++++ b/pkgs/development/tools/reftools/default.nix
+@@ -12,7 +12,7 @@ buildGoModule rec {
  
    doCheck = false;
  
--  excludedPackages = "\\(testdata\\)";
--
-   src = fetchFromGitHub {
-     inherit rev;
- 
-diff --git a/pkgs/development/tools/golint/default.nix b/pkgs/development/tools/golint/default.nix
-index 3187f793127e..aa6ce6c7cda5 100644
---- a/pkgs/development/tools/golint/default.nix
-+++ b/pkgs/development/tools/golint/default.nix
-@@ -5,8 +5,6 @@ buildGoModule rec {
-   version = "20201208-${lib.strings.substring 0 7 rev}";
-   rev = "83fdc39ff7b56453e3793356bcff3070b9b96445";
- 
--  excludedPackages = "testdata";
--
-   # we must allow references to the original `go` package, as golint uses
-   # compiler go/build package to load the packages it's linting.
-   allowGoReference = true;
-diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
-index 285d546d7421..190a41d2db33 100644
---- a/pkgs/development/tools/gotools/default.nix
-+++ b/pkgs/development/tools/gotools/default.nix
-@@ -40,7 +40,7 @@ buildGoModule rec {
-   '';
- 
-   excludedPackages = "\\("
--    + lib.concatStringsSep "\\|" ([ "testdata" "vet" "cover" ])
-+    + lib.concatStringsSep "\\|" ([ "vet" "cover" ])
-     + "\\)";
- 
-   # Set GOTOOLDIR for derivations adding this to buildInputs
-diff --git a/pkgs/development/tools/ineffassign/default.nix b/pkgs/development/tools/ineffassign/default.nix
-index 215809577523..111048b562f3 100644
---- a/pkgs/development/tools/ineffassign/default.nix
-+++ b/pkgs/development/tools/ineffassign/default.nix
-@@ -9,7 +9,6 @@ buildGoPackage rec {
-   rev = "1003c8bd00dc2869cb5ca5282e6ce33834fed514";
- 
-   goPackagePath = "github.com/gordonklaus/ineffassign";
--  excludedPackages = "testdata";
+-  excludedPackages = "\\(cmd/fillswitch/test-fixtures\\)";
++  excludedPackages = "cmd/fillswitch/test-fixtures";
  
    src = fetchFromGitHub {
      inherit rev;
-diff --git a/pkgs/development/tools/interfacer/default.nix b/pkgs/development/tools/interfacer/default.nix
-index 4358ee244896..072818ea621d 100644
---- a/pkgs/development/tools/interfacer/default.nix
-+++ b/pkgs/development/tools/interfacer/default.nix
-@@ -9,7 +9,6 @@ buildGoPackage rec {
-   rev = "c20040233aedb03da82d460eca6130fcd91c629a";
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 425dcdfa56c4..0e62dbd7ef75 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -4,7 +4,7 @@ buildGoModule rec {
+   pname = "grafana";
+   version = "8.4.2";
  
-   goPackagePath = "mvdan.cc/interfacer";
--  excludedPackages = "check/testdata";
+-  excludedPackages = "\\(alert_webhook_listener\\|clean-swagger\\|release_publisher\\|slow_proxy\\|slow_proxy_mac\\|macaron\\)";
++  excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" ];
  
    src = fetchFromGitHub {
-     inherit rev;
+     rev = "v${version}";
+diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
+index 5bfc16718bf7..f743c0554645 100644
+--- a/pkgs/tools/security/cosign/default.nix
++++ b/pkgs/tools/security/cosign/default.nix
+@@ -18,7 +18,7 @@ buildGoModule rec {
+ 
+   vendorSha256 = "sha256-d3aOX4iMlhlxgYbqCHCIFKXunVha0Fw4ZBmy4OA6EhI=";
+ 
+-  excludedPackages = "\\(sample\\|webhook\\|help\\)";
++  excludedPackages = [ "sample" "webhook" "help" ];
+ 
+   tags = [] ++ lib.optionals pivKeySupport [ "pivkey" ] ++ lib.optionals pkcs11Support [ "pkcs11key" ];
+ 
