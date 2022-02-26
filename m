@@ -1,15 +1,15 @@
-From: "maximsmol" <maximsmol@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.skellock.just: init at 2.0.0
-Date: Sat, 26 Feb 2022 18:51:51 +0000
-Message-ID: <161294.c1052453059@nixpkgs.nixlore.dev>
-In-Reply-To: <161294@nixpkgs.nixlore.dev>
-References: <161294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensnitch: Add options to configure daemon
+Date: Sat, 26 Feb 2022 18:53:27 +0000
+Message-ID: <161492.c1052454993@nixpkgs.nixlore.dev>
+In-Reply-To: <161492@nixpkgs.nixlore.dev>
+References: <161492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161294#issuecomment-1052453059
-X-GitHub-Login: maximsmol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161492#issuecomment-1052454993
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 should be good to go
+@aanderse Looks interesting but I'm not sure how exactly does this work? Does it read default values from the packaged config file? How to implement this? Haven't seen anything similar to this
