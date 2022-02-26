@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Sat, 26 Feb 2022 09:51:58 +0000
-Message-ID: <161003.c1051927768@nixpkgs.nixlore.dev>
-In-Reply-To: <161003@nixpkgs.nixlore.dev>
-References: <161003@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: flatpak-1.12.2: 2 advisories [8.6]
+Date: Sat, 26 Feb 2022 10:52:35 +0000
+Message-ID: <160643.closed.1645872755@nixpkgs.nixlore.dev>
+In-Reply-To: <160643@nixpkgs.nixlore.dev>
+References: <160643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1051927768
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160643
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't tag nixpkgs-committers. That is a lot of people. If you want to find someone to merge please consider using the threats in the NixOS discourse or https://github.com/timokau/marvin-mk2.
+Closed.
