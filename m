@@ -1,16 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: xdg-mime call doesn't work under certain circumstances
-Date: Sat, 26 Feb 2022 18:43:36 +0000
-Message-ID: <161901.c1052443094@nixpkgs.nixlore.dev>
-In-Reply-To: <161901@nixpkgs.nixlore.dev>
-References: <161901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zict: 2.0.0 -> 2.1.0
+Date: Sat, 26 Feb 2022 18:51:21 +0000
+Message-ID: <161909.r894431821@nixpkgs.nixlore.dev>
+In-Reply-To: <161909@nixpkgs.nixlore.dev>
+References: <161909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161901#issuecomment-1052443094
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161909#pullrequestreview-894431821
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding xdg-utils to the buildInputs of the nextcloud-client package did not help either.
-You can try your own luck.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64. Package itself builds, nixos aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
