@@ -1,40 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openconnect: enable p11kit on linux
-Date: Sat, 26 Feb 2022 16:54:36 +0000
-Message-ID: <161995.patch.8d820a4daaa7@nixpkgs.nixlore.dev>
-In-Reply-To: <161995@nixpkgs.nixlore.dev>
-References: <161995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: add tor.calyxinstitute.org mirror
+Date: Sat, 26 Feb 2022 16:54:58 +0000
+Message-ID: <161747.r894423715@nixpkgs.nixlore.dev>
+In-Reply-To: <161747@nixpkgs.nixlore.dev>
+References: <161747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161995/commits/8d820a4daaa76afeff040bf812894d4afe9478b8
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161747#pullrequestreview-894423715
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openconnect/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-index 0e1da29320f0..5dea456d00bf 100644
---- a/pkgs/tools/networking/openconnect/default.nix
-+++ b/pkgs/tools/networking/openconnect/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , openssl ? null
- , gnutls ? null
-+, p11-kit
- , gmp
- , libxml2
- , stoken
-@@ -42,7 +43,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [ openssl gnutls gmp libxml2 stoken zlib ]
--    ++ lib.optional stdenv.isDarwin PCSC;
-+    ++ lib.optional stdenv.isDarwin PCSC
-+    ++ lib.optional stdenv.isLinux p11-kit;
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optional head autoreconfHook;
- 
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
