@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logrotate: do not enable logrotate.service itself
-Date: Sat, 26 Feb 2022 11:38:57 +0000
-Message-ID: <161929.c1052054734@nixpkgs.nixlore.dev>
-In-Reply-To: <161929@nixpkgs.nixlore.dev>
-References: <161929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.36.1 -> 0.36.2
+Date: Sat, 26 Feb 2022 11:40:42 +0000
+Message-ID: <161828.merged.1645875642@nixpkgs.nixlore.dev>
+In-Reply-To: <161828@nixpkgs.nixlore.dev>
+References: <161828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161929#issuecomment-1052054734
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161828
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm that this version of test succeeds reliably on my machine.
-
-It still feels like this particular tests is (and was) very expensive to evaluate, but that would belong to a different discussion thread and I don't have energy for it anyway.
+Merged into master as 8096112d386b7b7b245a8b193745cc87c895cce8.
