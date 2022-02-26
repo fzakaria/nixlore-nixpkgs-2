@@ -1,25 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 4.2.3 -> 4.2.4
-Date: Sat, 26 Feb 2022 17:33:16 +0000
-Message-ID: <161895.rc815335042@nixpkgs.nixlore.dev>
-In-Reply-To: <161895.rc815330676@nixpkgs.nixlore.dev>
-References: <161895@nixpkgs.nixlore.dev> <161895.rc815330676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] redmine: 4.2.3 -> 4.2.4
+Date: Sat, 26 Feb 2022 17:39:50 +0000
+Message-ID: <161994.c1052364455@nixpkgs.nixlore.dev>
+In-Reply-To: <161994@nixpkgs.nixlore.dev>
+References: <161994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161895#discussion_r815335042
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161994#issuecomment-1052364455
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
-> @@ -15,8 +15,10 @@ in
->      inherit version;
->  
->      src = fetchurl {
-> -      url = "https://www.redmine.org/releases/${pname}-${version}.tar.gz";
-> -      sha256 = "033slhr5kmz5b29v7n52336i0r7y4m9si748b22r85s2jpf37xkj";
-> +      # https://www.redmine.org/news/134
-> +      # > "These releases are not available yet on the releases page from a technical reason, we are sorry for this and we expected to have them uploaded next week. I'll post here an update after we have them uploaded."
-
-Agreed!
+`nixpkgs-review` happy & `nixosTests.redmine` passes, nixos x86_64.
