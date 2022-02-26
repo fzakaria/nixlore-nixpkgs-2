@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pjsip: 2.11.1 -> 2.12
-Date: Sat, 26 Feb 2022 21:08:44 +0000
-Message-ID: <161860.merged.1645909724@nixpkgs.nixlore.dev>
-In-Reply-To: <161860@nixpkgs.nixlore.dev>
-References: <161860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble,murmur: 1.3.4 -> 1.4.231
+Date: Sat, 26 Feb 2022 21:11:42 +0000
+Message-ID: <161663.c1052621191@nixpkgs.nixlore.dev>
+In-Reply-To: <161663@nixpkgs.nixlore.dev>
+References: <161663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161860
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161663#issuecomment-1052621191
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1cf74f0c4f7d06559e981afb45aa669f8c95765.
+Tested for a while now and both client and server are in a good state. Thanks!
