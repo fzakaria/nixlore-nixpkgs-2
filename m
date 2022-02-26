@@ -1,19 +1,46 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.geojson-client: 0.6 -> 0.7
-Date: Sat, 26 Feb 2022 08:31:22 +0000
-Message-ID: <161939.r894388347@nixpkgs.nixlore.dev>
-In-Reply-To: <161939@nixpkgs.nixlore.dev>
-References: <161939@nixpkgs.nixlore.dev>
+Subject: Lutris missing symbols
+Date: Sat, 26 Feb 2022 08:32:46 +0000
+Message-ID: <161945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161939#pullrequestreview-894388347
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161945
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Lutris comes out of the box with no font support
 
-Change looks good to me.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ... Launch Lutris
+2. ... See missing symbols
+3. ...
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+### Expected behavior
+Fonts show text
+
+### Screenshots
+![Screenshot_20220226_092055](https://user-images.githubusercontent.com/6344099/155836280-e25a3823-f11b-42ad-9096-15110f33a199.png)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@chiiruno
+
+### Metadata
+
+
+    system: "x86_64-linux"
+    host os: Linux 5.15.23-1, KaOS, 2022
+    multi-user?: yes
+    sandbox: yes
+    version: nix-env (Nix) 2.6.1
+    channels(root): "nixpkgs"
+    nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixpkgs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/161945
