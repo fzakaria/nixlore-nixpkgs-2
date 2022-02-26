@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] pjsip: 2.11.1 -> 2.12
-Date: Sat, 26 Feb 2022 21:13:46 +0000
-Message-ID: <162021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pjsip: 2.11.1 -> 2.12
+Date: Sat, 26 Feb 2022 21:13:47 +0000
+Message-ID: <161860.c1052623700@nixpkgs.nixlore.dev>
+In-Reply-To: <161860@nixpkgs.nixlore.dev>
+References: <161860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161860#issuecomment-1052623700
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #161860.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/162021
-base-commit: 1622abf0e7890a3dac995f6eb5a92f56819ae38e
+Successfully created backport PR #162021 for `release-21.11`.
