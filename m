@@ -1,27 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "maximsmol" <maximsmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.5.2 -> 2.6.0
-Date: Sat, 26 Feb 2022 18:42:40 +0000
-Message-ID: <161540.rc815341355@nixpkgs.nixlore.dev>
-In-Reply-To: <161540.rc814390146@nixpkgs.nixlore.dev>
-References: <161540@nixpkgs.nixlore.dev> <161540.rc814390146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.skellock.just: init at 2.0.0
+Date: Sat, 26 Feb 2022 18:51:51 +0000
+Message-ID: <161294.c1052453059@nixpkgs.nixlore.dev>
+In-Reply-To: <161294@nixpkgs.nixlore.dev>
+References: <161294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161540#discussion_r815341355
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161294#issuecomment-1052453059
+X-GitHub-Login: maximsmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-> @@ -8,17 +8,17 @@
-> [...]
-> -    owner  = "timescale";
-> -    repo   = "timescaledb";
-> +    owner = "timescale";
-> +    repo = "timescaledb";
->      # some branches are named like tags which confuses git
-> -    rev    = "refs/tags/${version}";
-> -    sha256 = "sha256-eq2dljS8+0fRcA7hQr5yOV1FXtMyaajjYFqpw+DYt1A=";
-> +    rev = "refs/tags/${version}";
-
-@marsam thanks for ignoring this question
+@bobby285271 should be good to go
