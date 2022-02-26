@@ -1,64 +1,39 @@
-From: "papojari" <papojari-git.ovoid@aleeas.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sanctity: init at 1.2.1
-Date: Sat, 26 Feb 2022 17:56:40 +0000
-Message-ID: <162007.patch.53e39c44a709@nixpkgs.nixlore.dev>
-In-Reply-To: <162007@nixpkgs.nixlore.dev>
-References: <162007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 99.0.4844.35 -> 99.0.4844.45
+Date: Sat, 26 Feb 2022 17:56:50 +0000
+Message-ID: <162008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007/commits/53e39c44a709e65c908eafca65e9077c723863df
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162008
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: j-k <dev@j-k.io>
----
- pkgs/tools/misc/sanctity/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/sanctity/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/sanctity/default.nix b/pkgs/tools/misc/sanctity/default.nix
-new file mode 100644
-index 000000000000..c0e85340c856
---- /dev/null
-+++ b/pkgs/tools/misc/sanctity/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, rustPlatform, fetchFromGitea }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sanctity";
-+  version = "1.2.1";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "papojari";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-rK4em0maJQS50zPfnuFSxRoXUuFCaw9ZOfmgf70Sdac=";
-+  };
-+
-+  cargoSha256 = "sha256-IQp/sSVgKY1j6N+UcifEi74dg/PkZJoeqLekeLc/vMU=";
-+
-+  meta = with lib; {
-+    description = "Test the 16 terminal colors in all combinations";
-+    homepage = "https://codeberg.org/papojari/sanctity";
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ papojari ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34d74f1edf67..d08b1c461228 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9605,6 +9605,8 @@ with pkgs;
- 
-   samplicator = callPackage ../tools/networking/samplicator { };
- 
-+  sanctity = callPackage ../tools/misc/sanctity { };
-+
-   sandboxfs = callPackage ../tools/filesystems/sandboxfs { };
- 
-   sasquatch = callPackage ../tools/filesystems/sasquatch { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162008
+base-commit: 1827d6315a8a6862e9bb40f1bc554045efd95065
