@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Sat, 26 Feb 2022 13:03:30 +0000
-Message-ID: <161003.c1052119357@nixpkgs.nixlore.dev>
-In-Reply-To: <161003@nixpkgs.nixlore.dev>
-References: <161003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: use redis.servers
+Date: Sat, 26 Feb 2022 13:05:37 +0000
+Message-ID: <160913.c1052119852@nixpkgs.nixlore.dev>
+In-Reply-To: <160913@nixpkgs.nixlore.dev>
+References: <160913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1052119357
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160913#issuecomment-1052119852
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks for testing, @Izorkin .
+That's an unfortunate situation but I guess it would be hard to provide automatic migration here?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/746
+- [ ] This should at least get an entry in release notes.
+- ~~[ ] This should also be mentioned [here](https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/9)~~
