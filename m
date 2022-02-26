@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: 1.22.0 -> 1.23.1
-Date: Sat, 26 Feb 2022 21:16:29 +0000
-Message-ID: <162017.c1052626974@nixpkgs.nixlore.dev>
-In-Reply-To: <162017@nixpkgs.nixlore.dev>
-References: <162017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
+Date: Sat, 26 Feb 2022 21:36:39 +0000
+Message-ID: <161985.c1052651795@nixpkgs.nixlore.dev>
+In-Reply-To: <161985@nixpkgs.nixlore.dev>
+References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162017#issuecomment-1052626974
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#issuecomment-1052651795
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to maintainer (@tbenst): I think the tests can probably be enabled for this with a small amount of work - namely adding `pytestCheckHook` and disabling the tests targeting optional dependencies we don't include.
+Can you squash some of your commits please?
+
+https://github.com/NixOS/nixpkgs/commit/d7d4df94c35d590c13b04e4e43b5ab15172d19a9 and https://github.com/NixOS/nixpkgs/commit/334afc0330b276872a911f8d6677040045e736ef should remain separate, everything else can be squashed into one commit.
