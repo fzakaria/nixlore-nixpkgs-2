@@ -1,19 +1,19 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sage: make it possible to extend the Python runtime environment with additional packages
-Date: Sat, 26 Feb 2022 00:21:22 +0000
-Message-ID: <161876.r894336378@nixpkgs.nixlore.dev>
-In-Reply-To: <161876@nixpkgs.nixlore.dev>
-References: <161876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skanpage: Init at 1.0.0
+Date: Sat, 26 Feb 2022 00:26:00 +0000
+Message-ID: <161688.c1051394055@nixpkgs.nixlore.dev>
+In-Reply-To: <161688@nixpkgs.nixlore.dev>
+References: <161688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161876#pullrequestreview-894336378
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161688#issuecomment-1051394055
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 161688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. Thanks!
+  1 package built:
 
-Reviewed-by: omasanori <omasanori@users.noreply.github.com>
+- skanpage
