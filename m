@@ -1,43 +1,69 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlflow: 1.22.0 -> 1.23.1
-Date: Sat, 26 Feb 2022 19:01:14 +0000
-Message-ID: <162017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlflow: 1.22.0 -> 1.23.1
+Date: Sat, 26 Feb 2022 19:01:15 +0000
+Message-ID: <162017.patch.cc0b1fddcdd9@nixpkgs.nixlore.dev>
+In-Reply-To: <162017@nixpkgs.nixlore.dev>
+References: <162017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162017/commits/cc0b1fddcdd9a55005d18ecee6fc30eabc89d156
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2022-0736
-GHSA-vqj2-4v8m-8vrq
-
-~Simplest patch in the world, so will patch 21.11.~ Oh, it's broken in 21.11 anyway, so forget it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162017
-base-commit: 6d6c998f997c3608a559403a7983fbde9eeadb39
+ .../development/python-modules/mlflow/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index 658470ec72b8..add6ee40de4c 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -6,6 +6,7 @@
+ , six
+ , flask
+ , numpy
++, scipy
+ , pandas
+ , python-dateutil
+ , protobuf
+@@ -26,12 +27,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "mlflow";
+-  version = "1.22.0";
++  version = "1.23.1";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f680390715e436ae38cf7056ec91030fc9eb67cc631226f28ff9504fbe395add";
++    sha256 = "03rfyhli7vbb1pz0zw75mdwj9pz3awxi3dadxn5glpwn953w6r5y";
+   };
+ 
+   # run into https://stackoverflow.com/questions/51203641/attributeerror-module-alembic-context-has-no-attribute-config
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+     six
+     flask
+     numpy
++    scipy
+     pandas
+     python-dateutil
+     protobuf
+@@ -64,14 +66,7 @@ buildPythonPackage rec {
+     importlib-metadata
+   ];
+ 
+-  patches = [
+-    # Relex alembic version, https://github.com/mlflow/mlflow/pull/5245
+-    (fetchpatch {
+-      name = "relax-alembic-version.patch";
+-      url = "https://github.com/mlflow/mlflow/commit/945eb4b67f315c0b2c4018b1df006fde910f115f.patch";
+-      sha256 = "sha256-jETVEPzlNe0PvFZVOi1SwgJELfx/KCeq6REL3vl+YT0=";
+-    })
+-  ];
++  pythonImportsCheck = [ "mlflow" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/mlflow/mlflow";
