@@ -1,15 +1,30 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: Add options to configure daemon
-Date: Sat, 26 Feb 2022 18:53:27 +0000
-Message-ID: <161492.c1052454993@nixpkgs.nixlore.dev>
-In-Reply-To: <161492@nixpkgs.nixlore.dev>
-References: <161492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: 2.5.2 -> 2.6.0
+Date: Sat, 26 Feb 2022 20:00:44 +0000
+Message-ID: <161540.rc815348487@nixpkgs.nixlore.dev>
+In-Reply-To: <161540.rc814390146@nixpkgs.nixlore.dev>
+References: <161540@nixpkgs.nixlore.dev> <161540.rc814390146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161492#issuecomment-1052454993
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161540#discussion_r815348487
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Looks interesting but I'm not sure how exactly does this work? Does it read default values from the packaged config file? How to implement this? Haven't seen anything similar to this
+> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+> @@ -8,17 +8,17 @@
+> [...]
+> -    owner  = "timescale";
+> -    repo   = "timescaledb";
+> +    owner = "timescale";
+> +    repo = "timescaledb";
+>      # some branches are named like tags which confuses git
+> -    rev    = "refs/tags/${version}";
+> -    sha256 = "sha256-eq2dljS8+0fRcA7hQr5yOV1FXtMyaajjYFqpw+DYt1A=";
+> +    rev = "refs/tags/${version}";
+
+Sorry about that! I merged this before my morning coffee
+>doesn't rev = version; work the same?
+
+yes, it works the same. I'll address it in the next bump.
