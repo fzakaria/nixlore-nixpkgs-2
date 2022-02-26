@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client: xdg-mime call doesn't work under certain circumstances
-Date: Sat, 26 Feb 2022 19:08:46 +0000
-Message-ID: <161901.c1052473968@nixpkgs.nixlore.dev>
-In-Reply-To: <161901@nixpkgs.nixlore.dev>
-References: <161901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 6.4.16 -> 6.4.17
+Date: Sat, 26 Feb 2022 19:09:11 +0000
+Message-ID: <161905.c1052474470@nixpkgs.nixlore.dev>
+In-Reply-To: <161905@nixpkgs.nixlore.dev>
+References: <161905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161901#issuecomment-1052473968
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161905#issuecomment-1052474470
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further research, it seems as if we need to use `makeWrapper` to add `xdg-utils` to the `PATH` of the nextcloud-client binary.
+I think they do a release for every merge more or less, so expect the next one to be along in about 5 minutes.
