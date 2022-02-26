@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-lint-js: 2.2.0 -> 2.3.0
-Date: Sat, 26 Feb 2022 11:30:37 +0000
-Message-ID: <161780.merged.1645875037@nixpkgs.nixlore.dev>
-In-Reply-To: <161780@nixpkgs.nixlore.dev>
-References: <161780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmonad-dbus: unbreak
+Date: Sat, 26 Feb 2022 11:30:39 +0000
+Message-ID: <161930.rc815301219@nixpkgs.nixlore.dev>
+In-Reply-To: <161930.rc815290822@nixpkgs.nixlore.dev>
+References: <161930@nixpkgs.nixlore.dev> <161930.rc815290822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161780
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161930#discussion_r815301219
+X-GitHub-Login: adomixaszvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b79baa53fd822f9552b51126d8399dc743582fa.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -360,6 +360,7 @@ self: super: {
+>    WebBits = dontCheck super.WebBits;                    # http://hydra.cryp.to/build/499604/log/raw
+>    webdriver = dontCheck super.webdriver;
+>    webdriver-angular = dontCheck super.webdriver-angular;
+> +  xmonad-dbus = dontCheck super.xmonad-dbus; # https://hydra.nixos.org/build/128665302/nixlog/3 it requires a dbus session for tests
+
+Okay. I have moved the code.
