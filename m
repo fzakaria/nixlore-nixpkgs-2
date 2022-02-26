@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.ipython is failing on x86_64-darwin (master)
-Date: Sat, 26 Feb 2022 17:26:01 +0000
-Message-ID: <160133.c1052347063@nixpkgs.nixlore.dev>
-In-Reply-To: <160133@nixpkgs.nixlore.dev>
-References: <160133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] AWS C/C++ library bumps
+Date: Sat, 26 Feb 2022 18:38:14 +0000
+Message-ID: <160281.c1052436536@nixpkgs.nixlore.dev>
+In-Reply-To: <160281@nixpkgs.nixlore.dev>
+References: <160281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160133#issuecomment-1052347063
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160281#issuecomment-1052436536
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq I'm sorry, I though I was a nag box that only local to my view, and I clicked an X without looking, and then immediately relalized that it probably wasn't, but I couldn't undo or trace which issue it was.
+I can't finish a nixpkgs-review because of https://github.com/NixOS/nixpkgs/issues/160289 but this seems to be working well. The only failures I noticed are already broken python packages.
