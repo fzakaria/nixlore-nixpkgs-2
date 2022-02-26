@@ -1,39 +1,19 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fdroidserver: 2.0.3 -> 2.1
-Date: Sat, 26 Feb 2022 23:28:42 +0000
-Message-ID: <162028.patch.534cb85ea247@nixpkgs.nixlore.dev>
-In-Reply-To: <162028@nixpkgs.nixlore.dev>
-References: <162028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
+Date: Sat, 26 Feb 2022 23:29:56 +0000
+Message-ID: <161925.c1052785187@nixpkgs.nixlore.dev>
+In-Reply-To: <161925@nixpkgs.nixlore.dev>
+References: <161925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162028/commits/534cb85ea247e4299f56520320f9954cf2cd1c14
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#issuecomment-1052785187
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fdroidserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After cutting myself on a number of sharp edges here I'm wondering: would the maintainers accept a patch to put a statically-linked (rather than dynamically-linked) patchelf into the bootstrap-tools?  If so I will write one.
 
-diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-index 328860385596..9bbe61648526 100644
---- a/pkgs/development/tools/fdroidserver/default.nix
-+++ b/pkgs/development/tools/fdroidserver/default.nix
-@@ -5,14 +5,14 @@
- }:
- 
- python.pkgs.buildPythonApplication rec {
--  version = "2.0.3";
-+  version = "2.1";
-   pname = "fdroidserver";
- 
-   src = fetchFromGitLab {
-     owner = "fdroid";
-     repo = "fdroidserver";
-     rev = version;
--    sha256 = "sha256-/tX45t/DsWd0/R9VJJsqNjoOkgGIvqvq05YaVp0pLf0=";
-+    sha256 = "0xmmjj7f05p4q8xbbkxqns2vvk2rsvb9n43vjdv0wbydmgpa34k7";
-   };
- 
-   postPatch = ''
+I think the unpack-bootstrap-tools.sh prior to this commit worked partly due to luck: it danced around the landmine of patchelf'ing binaries that patchelf itself linked to, mainly by leaving invalid RPATHs in some libraries, but managing to ensure that at least one patchelf-ed library got loaded by each binary (thereby ensuring that the merged RPATH would contain the needed directory).
+
+Maybe a statically linked patchelf would be worth an extra 1.7% increase in the size of bootstrap-files.tar.xz.
