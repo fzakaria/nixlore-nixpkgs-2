@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax: support MKL BLAS/LAPACK implementations
-Date: Sat, 26 Feb 2022 07:12:47 +0000
-Message-ID: <161887.c1051733196@nixpkgs.nixlore.dev>
-In-Reply-To: <161887@nixpkgs.nixlore.dev>
-References: <161887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logrotate: do not enable logrotate.service itself
+Date: Sat, 26 Feb 2022 07:13:05 +0000
+Message-ID: <161929.c1051733567@nixpkgs.nixlore.dev>
+In-Reply-To: <161929@nixpkgs.nixlore.dev>
+References: <161929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161887#issuecomment-1051733196
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161929#issuecomment-1051733567
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FRidh!
+@ofborg test logrotate
