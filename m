@@ -1,25 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] callCabal2nix: Use stdenvNoCC
-Date: Sat, 26 Feb 2022 14:53:19 +0000
-Message-ID: <161961.rc815318599@nixpkgs.nixlore.dev>
-In-Reply-To: <161961.rc815307945@nixpkgs.nixlore.dev>
-References: <161961@nixpkgs.nixlore.dev> <161961.rc815307945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: fix cross compilation
+Date: Sat, 26 Feb 2022 14:54:59 +0000
+Message-ID: <161936.rc815318776@nixpkgs.nixlore.dev>
+In-Reply-To: <161936.rc815317939@nixpkgs.nixlore.dev>
+References: <161936@nixpkgs.nixlore.dev> <161936.rc815317939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161961#discussion_r815318599
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161936#discussion_r815318776
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -124,20 +124,17 @@ let
->    haskellSrc2nix = { name, src, sha256 ? null, extraCabal2nixOptions ? "" }:
->      let
->        sha256Arg = if sha256 == null then "--sha256=" else ''--sha256="${sha256}"'';
-> -    in buildPackages.stdenv.mkDerivation {
-> -      name = "cabal2nix-${name}";
-> +    in buildPackages.runCommand "cabal2nix-${name}" {
+> diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+> @@ -54,7 +54,10 @@ buildGoModule rec {
+>  
+>    postInstall = ''
+>      for shell in bash zsh; do
+> -      $out/bin/argo completion $shell > argo.$shell
+> +      ${if (stdenv.buildPlatform == stdenv.hostPlatform)
+> +        then "$out/bin/argo"
+> +        else "${pkgsBuildBuild.argo}/bin/argo"
 
-`git blame` reveals
- - https://github.com/NixOS/nixpkgs/pull/70192
+That would cause a cyclic dependency.
