@@ -1,42 +1,37 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.xmlhtml: Disable version checks
-Date: Sat, 26 Feb 2022 17:17:33 +0000
-Message-ID: <161999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.xmlhtml: Disable version checks
+Date: Sat, 26 Feb 2022 17:17:34 +0000
+Message-ID: <161999.patch.d957e12ae853@nixpkgs.nixlore.dev>
+In-Reply-To: <161999@nixpkgs.nixlore.dev>
+References: <161999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161999/commits/d957e12ae8534200fc58deec585242b6240880ea
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to build snap on haskell-updates xmlhtml was failing due to a restrictive upper bound on a dependency that appears in its test suite.
-
-###### Things done
-Disabled the test suite for now. Upper bound is relaxed on github though the package looks like it didn't have a release in some time, with that said there's a PR preparing a new release so we can re-enable tests once that goes out.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161999
-base-commit: 16e015816d49b0ec1c4495916fb0b05a4cf2810a
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b4f3a10f4cc0..8842d6d260c1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -61,6 +61,14 @@ self: super: {
+   # > https://github.com/snapframework/io-streams-haproxy/pull/24
+   io-streams-haproxy = doJailbreak super.io-streams-haproxy;
+ 
++  # xmlhtml's test suite depends on hspec with an invalid boundry range for
++  # the version we currently track, even though the upper bound is relaxed on
++  # github it doesn't have a release yet; though there's an MR preparing the
++  # next release:
++  # > https://github.com/snapframework/xmlhtml/pull/40
++  # Once that's out we can re-enable version checks.
++  xmlhtml = doJailbreak super.xmlhtml;
++
+   # This test keeps being aborted because it runs too quietly for too long
+   Lazy-Pbkdf2 = if pkgs.stdenv.isi686 then dontCheck super.Lazy-Pbkdf2 else super.Lazy-Pbkdf2;
+ 
