@@ -1,21 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
-Date: Sat, 26 Feb 2022 11:25:21 +0000
-Message-ID: <161521.c1052038324@nixpkgs.nixlore.dev>
+Date: Sat, 26 Feb 2022 11:31:01 +0000
+Message-ID: <161521.c1052045127@nixpkgs.nixlore.dev>
 In-Reply-To: <161521@nixpkgs.nixlore.dev>
 References: <161521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#issuecomment-1052038324
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#issuecomment-1052045127
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it make sense to split out the python config generator into it's own type in pkgs/build-support/formats.nix?
+@gador Running interactivly imo is not an option. Similar to archisteamfarm, they also don't allow interactive stuff afaik.
 
-Do you mean pkgs/pkgs-lib/formats.nix? 
-I don't believe so. Looking at the directory `/var/lib/pgadmin` I only see a `pgadmin4.db` file (a sqlite file), which contains the config. 
-Even if we add a config-to-sql generator to formats.nix: We'd still add the clear password to the service-configuration.  Also the config file includes a whole lot more than just the user and (hashed) password. 
+As for concerns with putting stuff into the store: Instead a password file could be specified which would get read by the service on first startup, similar to e.g. discourse [services.discourse.admin.passwordFile](https://search.nixos.org/options?channel=unstable&show=services.discourse.admin.passwordFile&from=0&size=50&sort=relevance&type=packages&query=discourse+password)
 
-I think it makes sense to let pgadmin create its own config database. Can we make sure the user runs it (interactively) the first time?
+Also the config that I'm talking about is /etc/pgadmin/config_system.py, which contains stuff like the port and oauth2 config, among others, not the config database, which is something different.
