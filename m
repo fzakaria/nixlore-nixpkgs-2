@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: 0.9.10 -> 1.0
-Date: Fri, 25 Feb 2022 23:42:30 +0000
-Message-ID: <159459.c1051368502@nixpkgs.nixlore.dev>
-In-Reply-To: <159459@nixpkgs.nixlore.dev>
-References: <159459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] logrotate service enhancements
+Date: Sat, 26 Feb 2022 06:28:28 +0000
+Message-ID: <159187.c1051679999@nixpkgs.nixlore.dev>
+In-Reply-To: <159187@nixpkgs.nixlore.dev>
+References: <159187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159459#issuecomment-1051368502
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187#issuecomment-1051679999
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked at the log and saw this: `29145 packages failed to build`. The list of all those packages must be too much to `--post-results` from `nixpkgs-review`.
+Thanks for the report, I think the problem is that enabling logrotate enables the service when it should only be enabling the timer; looking at the machine logs starts logrotate all the time
