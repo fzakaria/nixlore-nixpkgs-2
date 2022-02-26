@@ -1,41 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcompris: 2.1 -> 2.2
-Date: Sat, 26 Feb 2022 13:50:38 +0000
-Message-ID: <161973.patch.22dfd962b189@nixpkgs.nixlore.dev>
-In-Reply-To: <161973@nixpkgs.nixlore.dev>
-References: <161973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spdx-license-list-data: make all formats available
+Date: Sat, 26 Feb 2022 13:52:10 +0000
+Message-ID: <161958.rc815313211@nixpkgs.nixlore.dev>
+In-Reply-To: <161958.patch.88198555d040@nixpkgs.nixlore.dev>
+References: <161958@nixpkgs.nixlore.dev> <161958.patch.88198555d040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161973/commits/22dfd962b189cbcc1741d86d82d725027c0a484f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161958#discussion_r815313211
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gcompris/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/misc/spdx-license-list-data/default.nix b/pkgs/data/misc/spdx-license-list-data/default.nix
+> @@ -2,28 +2,45 @@
+> [...]
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    install -vDt $out/json json/licenses.json
+> +    mkdir -pv $out
+> +    for t in $_types
+> +    do
+> +      _outpath=$(eval echo "\$$t")
 
-diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index c4c737d228cc..ae159c2d29f2 100644
---- a/pkgs/games/gcompris/default.nix
-+++ b/pkgs/games/gcompris/default.nix
-@@ -18,15 +18,15 @@
- 
- mkDerivation rec {
-   pname = "gcompris";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchurl {
-     url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
--    sha256 = "sha256-ljOY/uybXzfwOFmhBXB4sC4Vn/C8BP1BeUUPpdHuQwo=";
-+    sha256 = "sha256-wMy0bNxGo6f65GdVr8VZS8Z1Tfw5WGpc2nijTgsQow8=";
-   };
- 
-   cmakeFlags = [
--    "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.1"
-+    "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.2"
-   ];
- 
-   nativeBuildInputs = [ cmake gettext ninja qttools ];
+```suggestion
+      _outpath=''${!t}
+```
