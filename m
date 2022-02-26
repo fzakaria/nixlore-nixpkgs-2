@@ -1,40 +1,48 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rofi: fix cross compilation
-Date: Sat, 26 Feb 2022 08:18:19 +0000
-Message-ID: <161941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rofi: fix cross compilation
+Date: Sat, 26 Feb 2022 08:18:20 +0000
+Message-ID: <161941.patch.82b67692438b@nixpkgs.nixlore.dev>
+In-Reply-To: <161941@nixpkgs.nixlore.dev>
+References: <161941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161941/commits/82b67692438b78f8f48b93a150b50980d5310e2e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161941
-base-commit: 68e4b639a3f3972aa8209a701b155dbb6fdbcbde
+ pkgs/applications/misc/rofi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+index 1d7c183ea7af..03df09319a6f 100644
+--- a/pkgs/applications/misc/rofi/default.nix
++++ b/pkgs/applications/misc/rofi/default.nix
+@@ -19,6 +19,8 @@
+ , flex
+ , librsvg
+ , check
++, glib
++, buildPackages
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -39,14 +41,13 @@ stdenv.mkDerivation rec {
+     sed -i 's/~root/~nobody/g' test/helper-expand.c
+   '';
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config ];
++  depsBuildBuild = [ buildPackages.stdenv.cc pkg-config glib ];
++  nativeBuildInputs = [ meson ninja pkg-config flex bison ];
+   buildInputs = [
+     libxkbcommon
+     pango
+     cairo
+     git
+-    bison
+-    flex
+     librsvg
+     check
+     libstartup_notification
