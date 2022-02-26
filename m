@@ -1,52 +1,108 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
-Date: Sat, 26 Feb 2022 06:18:17 +0000
-Message-ID: <161925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stdenv/linux: remove perl enableThreading=false override from stage1
+Date: Sat, 26 Feb 2022 06:18:18 +0000
+Message-ID: <161925.patch.df668b766826@nixpkgs.nixlore.dev>
+In-Reply-To: <161925@nixpkgs.nixlore.dev>
+References: <161925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925/commits/df668b766826766451099f6dae2f2e86007473a4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Note: this PR includes two commits; the first commit is #169746 which needs to merge with or before this one in order to not break CI.**  Only the second commit is specific to this PR.
+The comment for the line removed by this patch states that "A threaded
+perl build needs glibc/libpthread_nonshared.a, which is not included
+in bootstrapTools".  This is not the reason why it is necessary --
+libpthread_nonshared.a part of the bootstrap-files on many platforms.
+The reason why this workaround was needed is because nuke-refs erases
+the rpath from libpthread.so, and unpack-bootstrap-tools.sh neglects
+to undo this using patchelf.  Let's apply patchelf to libpthread.so,
+so we aren't leaving dangling /nix/store/eeee.... refs in
+libpthread.so, and remove the enableThreading=false override since it
+is no longer necessary.
 
-The current unpack-bootstrap-tools.sh wields patchelf selectively, guided by unexplained criteria.  Specifically, it applies `patchelf --set-interpreter` to:
+Additional background:
 
-```
-  $out/bin/* $out/libexec/gcc/*/*/*
-```
+The enableThreading=false attribute not only removes the
+"-Dusethreads" from the invocation of perl's Configure script, it also
+patches the script like this:
 
-(except `*/liblto*`) and `patchelf --set-interpreter --set-rpath` to:
+  # We need to do this because the bootstrap doesn't have a static libpthread
+  sed -i 's,\(libswanted.*\)pthread,\1,g' Configure
 
-```
-  $out/lib/librt-*.so $out/lib/libpcre*
-```
+Although this prevents the perl interpreter from linking against
+libpthread.so, it does not prevent the libraries bundled with the
+interpreter from doing so.  Time/HiRes/HiRes.so will still try to link
+against libpthread.so, and is only prevented from doing so by the fact
+that unpack-bootstrap-tools.sh neglects to patchelf out all of the
+nuke-refs'd rpaths.  When all of the nuke-refs'd paths are patchelf'ed
+out, HiRes.so links against libpthread.so in the bootstrap tools, and
+the stdenv bootstrap fails:
 
-The provenance of these lists is unclear.  Some libraries which never had an rpath to begin with (like `librt.so`) are given an rpath by this script, while other libraries (like `libbz2.so`) are left with dangling `/nix/store/eeee...`'s.
+  Can't load '/nix/store/7ny8kmppjzx6kx4xr5kphjz8fqqrlsll-perl-5.34.1/lib/perl5/5.34.1/x86_64-linux/auto/Time/HiRes/HiRes.so' for module Time::HiRes: libpthread.so.0: cannot open shared object file: No such file or directory at /nix/store/7ny8kmppjzx6kx4xr5kphjz8fqqrlsll-perl-5.34.1/lib/perl5/5.34.1/XSLoader.pm line 93.
+  at /nix/store/7ny8kmppjzx6kx4xr5kphjz8fqqrlsll-perl-5.34.1/lib/perl5/5.34.1/x86_64-linux/Time/HiRes.pm line 94.
+  Compilation failed in require at lib/Autom4te/FileUtils.pm line 42.
+  BEGIN failed--compilation aborted at lib/Autom4te/FileUtils.pm line 42.
+  Compilation failed in require at bin/autom4te line 46.
+  BEGIN failed--compilation aborted at bin/autom4te line 46.
+  make[1]: *** [Makefile:2259: tests/wrapper.in] Error 2
+  make[1]: *** Waiting for unfinished jobs....
 
-This makes it very difficult to troubleshoot the behavior of the bootstrap-tools unpacker when porting to new platforms, where it is likely the case that patchelf is being debugged concurrently with nixpkgs.
+Perl implements its own custom library loading routines for its
+modules, which likely do not fully implement rpath searching.
 
-This commit changes unpack-bootstrap-tools.sh to use patchelf *only* to replace `/nix/store/eeee...` references created by `nuke-refs`, and to replace *all* such references except where an exception is clearly described and explained.  Currently there ~~are two~~ is one such exception:
-
-1. `libgcc_s.so` is exempted from `--set-rpath` because its rpath leaks into the final      stdenv, so we cannot patchelf its rpath without creating a      fordbidden stdenv-final->bootstrap-tools requisite.
-~~2. `libpthread.so` and `libc.so` are exempted from `--set-interpreter`      because the ELF interpreter of these files does not matter (they      are libraries, not executable programs, and unlike `ld.so` they are      not meant to play both roles), and because an [unresolved bug in      patchelf](https://github.com/NixOS/patchelf/issues/368) causes corruption if it is used to set the interpreter.  Since setting the ELF interpreter of a *library* is seldom done (and indeed does not even need to be done here by nixpkgs), it is not likely that the patchelf bug will get fixed anytime soon, nor is it easy to argue for allocating resources to hunting it down.~~ Edit: no longer required (see third patch in series)
-
-Making sure to patchelf away all of the nuke-refs'd paths will make the bootstrapping process more robust and less fragile in general.  In particular, it will prevent situations  like #169746 where the only thing preventing a bug from manifesting was the fact that the arbitrary choice of which libraries to patchelf had been made in a particular way. Situations like that make things more fragile, because now the particular choice which used to be arbitrary has become mandatory, and neither that requirement nor the reason for it is documented anywhere.
-
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] mips64el-linux
-  - [X] aarch64-linux
-  - [X] powerpc64le-linux
-- * `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This problem was revealed during the course of writing PR #161925,
+which depends on this PR in order to pass CI.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161925
-base-commit: 90d2d8da85aee6789c37f3bf28bb89bfac576e5c
+ pkgs/development/interpreters/perl/default.nix             | 3 ---
+ .../bootstrap-tools/scripts/unpack-bootstrap-tools.sh      | 2 +-
+ pkgs/stdenv/linux/default.nix                              | 7 -------
+ 3 files changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 9c3c34c73aad..78d1cc5b98d3 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -121,9 +121,6 @@ let
+         EOF
+       '' + optionalString stdenv.isDarwin ''
+         substituteInPlace hints/darwin.sh --replace "env MACOSX_DEPLOYMENT_TARGET=10.3" ""
+-      '' + optionalString (!enableThreading) ''
+-        # We need to do this because the bootstrap doesn't have a static libpthread
+-        sed -i 's,\(libswanted.*\)pthread,\1,g' Configure
+       '';
+ 
+     # Default perl does not support --host= & co.
+diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+index f394869ea915..b79c22478eed 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
++++ b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+@@ -29,7 +29,7 @@ for i in $out/bin/* $out/libexec/gcc/*/*/*; do
+         ./patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
+ done
+ 
+-for i in $out/lib/librt-*.so $out/lib/libpcre*; do
++for i in $out/lib/librt-*.so $out/lib/libpcre* $out/lib/libpthread-*.so; do
+     if [ -L "$i" ]; then continue; fi
+     echo patching "$i"
+     $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index e9104dd88cfa..48f6d054b159 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -212,13 +212,6 @@ in
+         gcc-unwrapped coreutils gnugrep;
+ 
+       ${localSystem.libc} = getLibc prevStage;
+-
+-      # A threaded perl build needs glibc/libpthread_nonshared.a,
+-      # which is not included in bootstrapTools, so disable threading.
+-      # This is not an issue for the final stdenv, because this perl
+-      # won't be included in the final stdenv and won't be exported to
+-      # top-level pkgs as an override either.
+-      perl = super.perl.override { enableThreading = false; };
+     };
+   })
+ 
