@@ -1,10 +1,12 @@
-From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
+From: =?utf-8?q?Adomas_Jatu=C5=BEis?= <adomixaszvers@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmonad-dbus: unbreak
-Date: Sat, 26 Feb 2022 07:18:29 +0000
-Message-ID: <161930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmonad-dbus: unbreak
+Date: Sat, 26 Feb 2022 07:18:30 +0000
+Message-ID: <161930.patch.a378951feaea@nixpkgs.nixlore.dev>
+In-Reply-To: <161930@nixpkgs.nixlore.dev>
+References: <161930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161930/commits/a378951feaeaa25fbe4ae8478237800beaed7f10
 X-GitHub-Login: adomixaszvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 it requires a running dbus session while running its tests which is not
 available in nix sandbox
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161930
-base-commit: 5bd0ba079e137cfb8ce90d6a2af235e67a6048f1
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ pkgs/development/haskell-modules/configuration-nix.nix        | 4 ++++
+ pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 2b46cc7a3093..08c7b55c3fae 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5503,7 +5503,6 @@ broken-packages:
+   - XMMS
+   - xmonad-bluetilebranch
+   - xmonad-contrib-gpl
+-  - xmonad-dbus
+   - xmonad-eval
+   - xmonad-vanessa
+   - xmonad-windownames
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index f1e990eb9a2f..1991d57e014e 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -214,6 +214,10 @@ self: super: builtins.intersectAttrs super {
+   # Nix-specific workaround
+   xmonad = appendPatch ./patches/xmonad_0_17_0-nix.patch (dontCheck super.xmonad);
+ 
++  # https://hydra.nixos.org/build/128665302/nixlog/3
++  # Disable tests because they require a running dbus session
++  xmonad-dbus = dontCheck super.xmonad-dbus;
++
+   # wxc supports wxGTX >= 3.0, but our current default version points to 2.8.
+   # http://hydra.cryp.to/build/1331287/log/raw
+   wxc = (addBuildDepend self.split super.wxc).override { wxGTK = pkgs.wxGTK30; };
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index fbae0167f60b..8d17d1b1abfb 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -294412,8 +294412,6 @@ self: {
+        executableHaskellDepends = [ base dbus ];
+        testHaskellDepends = [ base dbus ];
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "xmonad-entryhelper" = callPackage
