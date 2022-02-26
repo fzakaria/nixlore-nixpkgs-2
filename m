@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carla: 2.4.1 -> 2.4.2
-Date: Sat, 26 Feb 2022 16:14:15 +0000
-Message-ID: <161033.merged.1645892055@nixpkgs.nixlore.dev>
-In-Reply-To: <161033@nixpkgs.nixlore.dev>
-References: <161033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
+Date: Sat, 26 Feb 2022 16:23:52 +0000
+Message-ID: <160733.c1052271412@nixpkgs.nixlore.dev>
+In-Reply-To: <160733@nixpkgs.nixlore.dev>
+References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161033
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1052271412
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa7310446c5c5fd538ceae95c839fbf5ef961b03.
+Fixed `essence-of-live-coding-*` in a release just now, will tackle `rhine-*` ~tomorrow~ in the next days.
