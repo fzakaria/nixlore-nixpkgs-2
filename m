@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/input-remapper: Fix missing [], add more options, add test
-Date: Sat, 26 Feb 2022 16:31:23 +0000
-Message-ID: <160777.c1052280496@nixpkgs.nixlore.dev>
-In-Reply-To: <160777@nixpkgs.nixlore.dev>
-References: <160777@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs / steam / steam-run can't run 32-bit game
+Date: Sat, 26 Feb 2022 20:25:09 +0000
+Message-ID: <160619.c1052566153@nixpkgs.nixlore.dev>
+In-Reply-To: <160619@nixpkgs.nixlore.dev>
+References: <160619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160777#issuecomment-1052280496
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160619#issuecomment-1052566153
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I have an issue with running the original Half-Life that seems related.
+Using either the native build or the Proton one fails with a "Failed to create SDL Window" popup.
+I have already enabled 32-bit OpenGL libraries in my configuration.
