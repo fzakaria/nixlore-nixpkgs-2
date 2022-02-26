@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pjsip: 2.11.1 -> 2.12
-Date: Sat, 26 Feb 2022 21:13:47 +0000
-Message-ID: <162021.patch.fb39a6217c53@nixpkgs.nixlore.dev>
-In-Reply-To: <162021@nixpkgs.nixlore.dev>
-References: <162021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: 1.22.0 -> 1.23.1
+Date: Sat, 26 Feb 2022 21:16:29 +0000
+Message-ID: <162017.c1052626974@nixpkgs.nixlore.dev>
+In-Reply-To: <162017@nixpkgs.nixlore.dev>
+References: <162017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162021/commits/fb39a6217c53c8d9a93b58cbbfec6c1c0ec89a93
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162017#issuecomment-1052626974
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5534c689cbb872a4a26193fbcbffc477757cd351)
----
- pkgs/applications/networking/pjsip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-index 5a0d3e4870a3..8b0fad83b960 100644
---- a/pkgs/applications/networking/pjsip/default.nix
-+++ b/pkgs/applications/networking/pjsip/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pjsip";
--  version = "2.11.1";
-+  version = "2.12";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "pjproject";
-     rev = version;
--    sha256 = "sha256-mqtlxQDIFee93wpdn8oNWmMPDyjYTCmVqF6IJvJbRBM=";
-+    sha256 = "sha256-snp9+PlffU9Ay8o42PM8SqyP60hu9nozp457HM+0bM8=";
-   };
- 
-   patches = [
+Note to maintainer (@tbenst): I think the tests can probably be enabled for this with a small amount of work - namely adding `pytestCheckHook` and disabling the tests targeting optional dependencies we don't include.
