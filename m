@@ -1,17 +1,16 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: 0.14.5 -> 0.14.6
-Date: Sat, 26 Feb 2022 15:10:02 +0000
-Message-ID: <161983.r894414515@nixpkgs.nixlore.dev>
-In-Reply-To: <161983@nixpkgs.nixlore.dev>
-References: <161983@nixpkgs.nixlore.dev>
+Subject: Re: Lutris missing symbols
+Date: Sat, 26 Feb 2022 15:13:53 +0000
+Message-ID: <161945.c1052185164@nixpkgs.nixlore.dev>
+In-Reply-To: <161945@nixpkgs.nixlore.dev>
+References: <161945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161983#pullrequestreview-894414515
-X-GitHub-Login: mbbx6spp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161945#issuecomment-1052185164
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mbbx6spp <mbbx6spp@users.noreply.github.com>
+Yeah, this is this repo here? 
+What do you like to tell me?
