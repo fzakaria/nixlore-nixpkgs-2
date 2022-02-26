@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k40-whisperer: init at 0.59
-Date: Thu, 24 Feb 2022 15:40:30 +0000
-Message-ID: <152471.merged.1645717230@nixpkgs.nixlore.dev>
-In-Reply-To: <152471@nixpkgs.nixlore.dev>
-References: <152471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.8.0 -> 13.9.1
+Date: Sat, 26 Feb 2022 19:20:23 +0000
+Message-ID: <152116.r894433806@nixpkgs.nixlore.dev>
+In-Reply-To: <152116@nixpkgs.nixlore.dev>
+References: <152116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152471
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152116#pullrequestreview-894433806
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ba9c5613b1b4d156ab4fd2b3b8e005e22b26304.
+Changes requested.
+
+I think in the meantime, `log4j` mitigation happened by removing the class from the Mediathekview zip file. If the jre is updated (#140364), we should probably remove this line again:
+
+```
+    # log4j mitigation, see https://logging.apache.org/log4j/2.x/security.html
+    zip -d MediathekView.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
+```
