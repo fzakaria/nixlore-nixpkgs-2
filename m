@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages tree-wide: Move buildInputs that should be nativeBuildInputs
-Date: Sat, 26 Feb 2022 11:45:29 +0000
-Message-ID: <161344.c1052062754@nixpkgs.nixlore.dev>
-In-Reply-To: <161344@nixpkgs.nixlore.dev>
-References: <161344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pgadmin4: init
+Date: Sat, 26 Feb 2022 11:48:01 +0000
+Message-ID: <161521.c1052065804@nixpkgs.nixlore.dev>
+In-Reply-To: <161521@nixpkgs.nixlore.dev>
+References: <161521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161344#issuecomment-1052062754
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161521#issuecomment-1052065804
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue is #161570 and PR is #161575
+Ok. Then we just have to add the logic of a passwordFile to it?
+
+I just noticed the use of pgadmin4-setup..Where does that binary come from? When I build pgadmin4, I just have `pgadmin4` as a binary.
