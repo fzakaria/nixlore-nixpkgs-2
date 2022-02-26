@@ -1,126 +1,125 @@
 From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] go: Bunch of fixes when using excludedPackages and other bits
-Date: Sat, 26 Feb 2022 15:44:26 +0000
-Message-ID: <161985.patch.c8c1d1da9d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] go: Avoid setting excludedPackages for package already being excluded by default
+Date: Sat, 26 Feb 2022 15:44:27 +0000
+Message-ID: <161985.patch.9ce61c1dbf51@nixpkgs.nixlore.dev>
 In-Reply-To: <161985@nixpkgs.nixlore.dev>
 References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985/commits/c8c1d1da9d675aff2c2782f9b7d30db77bef20ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985/commits/9ce61c1dbf51d3f845e46105755e60826d7084b2
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Few things going on in this commit:
-
-Do not print "Building subPakage $pkg" message if actually going to skip the
-package. This was confusing to me when I was trying to figure out how to set
-excludedPackages and seeing the "Building subpackage $pkg" messages for
-packages I wanted to skip. Turns out this messages was being printed before
-checking if we actually wanted to build the package and not necessarily that my
-excludedPackages was wrong.
-
-Make go-packages look a little bit more like go-modules, by adding testdata to
-the default list of excluded packages.
-
-This commit also does some setup outside the buildGoDir function so that we
-avoid checking `excludedPackages` for every package and cut down the number
-of grep calls by half since we always want at least one grep for the default
-excludedPackages, might as well just add to the patterns being checked.
-
-Finally, adds documentation for usage of excludedPackages and subPackages. I
-had to read the implementation to figure out how to correctly use these
-function arguments since there was no documentation and different uses in the
-code base. So this commit documents usage of the arguments.
 ---
- doc/languages-frameworks/go.section.md           |  6 +++++-
- pkgs/development/go-modules/generic/default.nix  | 12 ++++++++++--
- pkgs/development/go-packages/generic/default.nix | 13 +++++++++++--
- 3 files changed, 26 insertions(+), 5 deletions(-)
+ pkgs/development/tools/go-motion/default.nix    | 1 -
+ pkgs/development/tools/gocode-gomod/default.nix | 2 --
+ pkgs/development/tools/gocode/default.nix       | 1 -
+ pkgs/development/tools/gogetdoc/default.nix     | 2 --
+ pkgs/development/tools/golint/default.nix       | 2 --
+ pkgs/development/tools/gotools/default.nix      | 2 +-
+ pkgs/development/tools/ineffassign/default.nix  | 1 -
+ pkgs/development/tools/interfacer/default.nix   | 1 -
+ 8 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-index 411205d08e43..9c67a514335e 100644
---- a/doc/languages-frameworks/go.section.md
-+++ b/doc/languages-frameworks/go.section.md
-@@ -142,4 +142,8 @@ Removes the pre-existing vendor directory. This should only be used if the depen
+diff --git a/pkgs/development/tools/go-motion/default.nix b/pkgs/development/tools/go-motion/default.nix
+index 9ece650f0cb2..5004afc28e35 100644
+--- a/pkgs/development/tools/go-motion/default.nix
++++ b/pkgs/development/tools/go-motion/default.nix
+@@ -9,7 +9,6 @@ buildGoPackage rec {
+   rev = "218875ebe23806e7af82f3b5b14bb3355534f679";
  
- ### `subPackages` {#var-go-subPackages}
+   goPackagePath = "github.com/fatih/motion";
+-  excludedPackages = "testdata";
  
--Limits the builder from building child packages that have not been listed. If `subPackages` is not specified, all child packages will be built.
-+Specified as a string or list of strings. Limits the builder from building child packages that have not been listed. If `subPackages` is not specified, all child packages will be built.
-+
-+### `excludedPackages` {#var-go-excludedPackages}
-+
-+Specified as a string or list of strings. Causes the builder to skip building child packages that match any of the provided values. If `excludedPackages` is not specified, all child packages will be built.
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 76d0dc961c5a..ace8b820ee23 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -171,13 +171,20 @@ let
-     buildPhase = args.buildPhase or ''
-       runHook preBuild
+   src = fetchFromGitHub {
+     inherit rev;
+diff --git a/pkgs/development/tools/gocode-gomod/default.nix b/pkgs/development/tools/gocode-gomod/default.nix
+index fca346b78c42..c07d38b60733 100644
+--- a/pkgs/development/tools/gocode-gomod/default.nix
++++ b/pkgs/development/tools/gocode-gomod/default.nix
+@@ -9,8 +9,6 @@ buildGoModule rec {
+   # standard packages.
+   allowGoReference = true;
  
-+      exclude='\(/_\|examples\|Godeps\|testdata'
-+      if [[ -n "$excludedPackages" ]]; then
-+        IFS=' ' read -r -a excludedArr <<<$excludedPackages
-+        printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
-+        excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
-+        exclude+='\\|'"$excludedAlternates"
-+      fi
-+      exclude+='\)'
-+
-       buildGoDir() {
-         local d; local cmd;
-         cmd="$1"
-         d="$2"
-         . $TMPDIR/buildFlagsArray
--        echo "$d" | grep -q "\(/_\|examples\|Godeps\|testdata\)" && return 0
--        [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
-         local OUT
-         if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" ''${tags:+-tags=${lib.concatStringsSep "," tags}} ''${ldflags:+-ldflags="$ldflags"} -v -p $NIX_BUILD_CORES $d 2>&1)"; then
-           if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
-@@ -214,6 +221,7 @@ let
-           export NIX_BUILD_CORES=1
-       fi
-       for pkg in $(getGoDirs ""); do
-+        grep -q "$exclude" <<<$pkg && continue
-         echo "Building subPackage $pkg"
-         buildGoDir install "$pkg"
-       done
-diff --git a/pkgs/development/go-packages/generic/default.nix b/pkgs/development/go-packages/generic/default.nix
-index 7c4d173b937b..6e96f443ff9f 100644
---- a/pkgs/development/go-packages/generic/default.nix
-+++ b/pkgs/development/go-packages/generic/default.nix
-@@ -150,13 +150,20 @@ let
+-  excludedPackages = "internal/suggest/testdata";
+-
+   src = fetchFromGitHub {
+     owner = "stamblerre";
+     repo = "gocode";
+diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
+index be9f70da9341..687b69cf2027 100644
+--- a/pkgs/development/tools/gocode/default.nix
++++ b/pkgs/development/tools/gocode/default.nix
+@@ -6,7 +6,6 @@ buildGoPackage rec {
+   rev = "4acdcbdea79de6b3dee1c637eca5cbea0fdbe37c";
  
-       runHook renameImports
+   goPackagePath = "github.com/mdempsky/gocode";
+-  excludedPackages = "internal/suggest/testdata";
  
-+      exclude='\(/_\|examples\|Godeps\|testdata'
-+      if [[ -n "$excludedPackages" ]]; then
-+        IFS=' ' read -r -a excludedArr <<<$excludedPackages
-+        printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
-+        excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
-+        exclude+='\\|'"$excludedAlternates"
-+      fi
-+      exclude+='\)'
-+
-       buildGoDir() {
-         local d; local cmd;
-         cmd="$1"
-         d="$2"
-         . $TMPDIR/buildFlagsArray
--        echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
--        [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
-         local OUT
-         if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" ''${tags:+-tags=${lib.concatStringsSep "," tags}} ''${ldflags:+-ldflags="$ldflags"} -v -p $NIX_BUILD_CORES $d 2>&1)"; then
-           if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
-@@ -195,6 +202,8 @@ let
-           export NIX_BUILD_CORES=1
-       fi
-       for pkg in $(getGoDirs ""); do
-+        grep -q "$exclude" <<<$pkg && continue
-+        echo "Building subPackage $pkg"
-         buildGoDir install "$pkg"
-       done
-     '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+   # we must allow references to the original `go` package,
+   # because `gocode` needs to dig into $GOROOT to provide completions for the
+diff --git a/pkgs/development/tools/gogetdoc/default.nix b/pkgs/development/tools/gogetdoc/default.nix
+index 2a111a8d1ab3..6f7c189ea9d2 100644
+--- a/pkgs/development/tools/gogetdoc/default.nix
++++ b/pkgs/development/tools/gogetdoc/default.nix
+@@ -12,8 +12,6 @@ buildGoModule rec {
+ 
+   doCheck = false;
+ 
+-  excludedPackages = "\\(testdata\\)";
+-
+   src = fetchFromGitHub {
+     inherit rev;
+ 
+diff --git a/pkgs/development/tools/golint/default.nix b/pkgs/development/tools/golint/default.nix
+index 3187f793127e..aa6ce6c7cda5 100644
+--- a/pkgs/development/tools/golint/default.nix
++++ b/pkgs/development/tools/golint/default.nix
+@@ -5,8 +5,6 @@ buildGoModule rec {
+   version = "20201208-${lib.strings.substring 0 7 rev}";
+   rev = "83fdc39ff7b56453e3793356bcff3070b9b96445";
+ 
+-  excludedPackages = "testdata";
+-
+   # we must allow references to the original `go` package, as golint uses
+   # compiler go/build package to load the packages it's linting.
+   allowGoReference = true;
+diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
+index 285d546d7421..190a41d2db33 100644
+--- a/pkgs/development/tools/gotools/default.nix
++++ b/pkgs/development/tools/gotools/default.nix
+@@ -40,7 +40,7 @@ buildGoModule rec {
+   '';
+ 
+   excludedPackages = "\\("
+-    + lib.concatStringsSep "\\|" ([ "testdata" "vet" "cover" ])
++    + lib.concatStringsSep "\\|" ([ "vet" "cover" ])
+     + "\\)";
+ 
+   # Set GOTOOLDIR for derivations adding this to buildInputs
+diff --git a/pkgs/development/tools/ineffassign/default.nix b/pkgs/development/tools/ineffassign/default.nix
+index 215809577523..111048b562f3 100644
+--- a/pkgs/development/tools/ineffassign/default.nix
++++ b/pkgs/development/tools/ineffassign/default.nix
+@@ -9,7 +9,6 @@ buildGoPackage rec {
+   rev = "1003c8bd00dc2869cb5ca5282e6ce33834fed514";
+ 
+   goPackagePath = "github.com/gordonklaus/ineffassign";
+-  excludedPackages = "testdata";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+diff --git a/pkgs/development/tools/interfacer/default.nix b/pkgs/development/tools/interfacer/default.nix
+index 4358ee244896..072818ea621d 100644
+--- a/pkgs/development/tools/interfacer/default.nix
++++ b/pkgs/development/tools/interfacer/default.nix
+@@ -9,7 +9,6 @@ buildGoPackage rec {
+   rev = "c20040233aedb03da82d460eca6130fcd91c629a";
+ 
+   goPackagePath = "mvdan.cc/interfacer";
+-  excludedPackages = "check/testdata";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
