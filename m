@@ -1,25 +1,30 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evolution-ews: 3.42.3 -> 3.42.4
-Date: Sat, 26 Feb 2022 16:32:06 +0000
-Message-ID: <161179.r894421902@nixpkgs.nixlore.dev>
-In-Reply-To: <161179@nixpkgs.nixlore.dev>
-References: <161179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modprobe: install systemd's modprobe options
+Date: Sat, 26 Feb 2022 16:33:31 +0000
+Message-ID: <161391.c1052283094@nixpkgs.nixlore.dev>
+In-Reply-To: <161391@nixpkgs.nixlore.dev>
+References: <161391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161179#pullrequestreview-894421902
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161391#issuecomment-1052283094
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Note that before the kernel would auto create the interface when the
+module loaded. Obviously the declarative config in NixOS should be
+handling that or I would expect it to fail on any subsequent dummy
+interfaces. 
 
-  2 packages built:
+On February 26, 2022, GitHub ***@***.***> wrote:
+> I guess that would explain it.
+>
 
-- evolution-ews
-- evolutionWithPlugins
-
----
-
-Changelog is only fixes:
-https://gitlab.gnome.org/GNOME/evolution-ews/-/commit/0c008eec174d9c48f1019722795741ac85391d67
+—
+Reply to this email directly, view it on GitHub
+<https://github.com/NixOS/nixpkgs/pull/161391#issuecomment-1052279370>,
+or unsubscribe <https://github.com/notifications/unsubscribe-
+auth/AAASXLGFJQ6SK3VTHOJFAEDU5D525ANCNFSM5PB4366Q>.
+You are receiving this because your review was requested.Message ID:
+***@***.***>
