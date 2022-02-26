@@ -1,81 +1,39 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xpra start fails with "parse_vt_settings: Cannot open /dev/tty0 (Permission denied)"
-Date: Sat, 26 Feb 2022 14:00:53 +0000
-Message-ID: <161975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libschrift: 0.10.0 -> 0.10.1
+Date: Sat, 26 Feb 2022 14:01:39 +0000
+Message-ID: <161976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161975
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161976
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running "xpra start --daemon=no" fails with this message:
+###### Motivation for this change
 
-```
-2022-02-26 08:56:26,131 cannot use uinput for virtual devices:
-2022-02-26 08:56:26,131  [Errno 13] Failed to open the uinput device: Permission denied
-_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
-_XSERVTransMakeAllCOTSServerListeners: server already running
+###### Things done
 
-X.Org X Server 1.20.13
-X Protocol Version 11, Revision 0
-Build Operating System: Nix 
-Current Operating System: Linux earth 5.10.95 #1-NixOS SMP Sat Jan 29 09:26:11 UTC 2022 x86_64
-Kernel command line: initrd=\efi\nixos\9vzdn9vsrz5b4rphky4s7v1p2i72nad7-initrd-linux-5.10.95-initrd.efi init=/nix/store/a862fx7svgxbs1yngxhl8c4h2284jz95-nixos-system-earth-21.11.335733.f6ddd55d5f9/init loglevel=4
-Build Date: 29 July 2021  06:48:50PM
- 
-Current version of pixman: 0.38.4
-	Before reporting problems, check http://wiki.x.org
-	to make sure that you have the latest version.
-Markers: (--) probed, (**) from config file, (==) default setting,
-	(++) from command line, (!!) notice, (II) informational,
-	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
-(++) Log file: "/run/user/1000/xpra/S2631240/Xorg.log", Time: Sat Feb 26 08:56:26 2022
-(==) Using system config directory "/nix/store/4rivhhg2ndfj26d11zr1q61grwh3yzn8-xorg-server-1.20.13/share/X11/xorg.conf.d"
-(EE) 
-Fatal server error:
-(EE) parse_vt_settings: Cannot open /dev/tty0 (Permission denied)
-(EE) 
-(EE) 
-Please consult the The X.Org Foundation support 
-	 at http://wiki.x.org
- for help. 
-(EE) Please also check the log file at "/run/user/1000/xpra/S2631240/Xorg.log" for additional information.
-(EE) 
-(EE) Server terminated with error (1). Closing log file.
-```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `xpra start --daemon=no`
-
-### Expected behavior
-xpra should work.
-
-### Notify maintainers
-@numinit @mvnetbiz @offlinehacker 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/q124axggd6wl6fh9508sxgkknkifrl0z-nix-info
-copying path '/nix/store/q124axggd6wl6fh9508sxgkknkifrl0z-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.95, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(ksongnichols): `"nixpkgs-20.09pre224406.5f14d99efed"`
- - channels(sbaugh): `"nixpkgs-22.05pre355202.b66b39216b1"`
- - channels(root): `"nixos-21.11.335733.f6ddd55d5f9, nixos-unstable-22.05pre350838.554d2d8aa25"`
- - nixpkgs: `/home/sbaugh/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/161975
+GitHub: https://github.com/NixOS/nixpkgs/pull/161976
+base-commit: 064765b8ebaa6d894cdc1603fb7d2f35f297a2dd
