@@ -1,41 +1,34 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.map-syntax: Jailbreak to fix build
-Date: Sat, 26 Feb 2022 16:09:24 +0000
-Message-ID: <161987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.map-syntax: Jailbreak to fix build
+Date: Sat, 26 Feb 2022 16:09:25 +0000
+Message-ID: <161987.patch.4fa49984b113@nixpkgs.nixlore.dev>
+In-Reply-To: <161987@nixpkgs.nixlore.dev>
+References: <161987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161987/commits/4fa49984b113fd12c564ab792f27d5216020abd7
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Trying to build `snap` on haskell-updates `map-syntax` was the first package to fail due to a restrictive upper bound on base.
-
-###### Things done
-Jailbreak `map-syntax`. I initially wanted to apply the PR in the comment from the diff but looks like the package is revised on hackage so the patch failed, though I think jailbreaking is just fine for now as the aforementioned PR only bumps various versions anyway.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/161987
-base-commit: 3c8b2c809b758bdc20f3e14f24b9ac601d9adb17
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8842d6d260c1..1f941d828da5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -69,6 +69,11 @@ self: super: {
+   # Once that's out we can re-enable version checks.
+   xmlhtml = doJailbreak super.xmlhtml;
+ 
++  # map-syntax has a restrictive upper bound on base, can be removed once
++  # > https://github.com/mightybyte/map-syntax/pull/14
++  # is released.
++  map-syntax = doJailbreak super.map-syntax;
++
+   # This test keeps being aborted because it runs too quietly for too long
+   Lazy-Pbkdf2 = if pkgs.stdenv.isi686 then dontCheck super.Lazy-Pbkdf2 else super.Lazy-Pbkdf2;
+ 
