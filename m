@@ -1,13 +1,13 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipfs-migrator: 1.7.1 -> 2.0.2
-Date: Fri, 25 Feb 2022 23:40:04 +0000
-Message-ID: <161547.rc815222356@nixpkgs.nixlore.dev>
+Date: Sat, 26 Feb 2022 00:18:08 +0000
+Message-ID: <161547.rc815233068@nixpkgs.nixlore.dev>
 In-Reply-To: <161547.rc815164735@nixpkgs.nixlore.dev>
 References: <161547@nixpkgs.nixlore.dev> <161547.rc815164735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161547#discussion_r815222356
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161547#discussion_r815233068
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,12 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  ipfs-migrator-unwrapped = callPackage ../applications/networking/ipfs-migrator/unwrapped.nix { };
 
-> Having this use two different versions of `go` [may] work now
+> Do you think this might break in the future? How?
 
-Do you think this might break in the future? How?
+When we switch the default to 1.18 in a few weeks. 
 
-> it's basically just an unnecessary complication.
+> I don't see how having more overrides for using an old go version is more complicated than having fewer.
 
-I don't see how having more overrides for using an old go version is more complicated than having fewer. But if you think using Go 1.16 for `ipfs-migrator-unwrapped` as well would be an improvement, I can make a PR adding the same override for `ipfs-migrator-unwrapped` as well. Or would adding a comment explaining that `ipfs-migrator-all-fs-repo-migrations` breaks with Go 1.17 be equally good? I don't have as much experience with the conventions for using older versions of compilers.
+As it is currently, if it doesn't break when the default is changed to 1.18 it would using of 1.16 and 1.18 or it it does break it will be pinned to use 1.16 and 1.17. Using one version makes it easier when we are trying to update packages and remove old versions of go. 
+
+I can do a PR for the `ipfs-migrator-unwrapped` override, I should probably add comments to the current `ipfs` overrides that were done when I did the 1.17 update.
