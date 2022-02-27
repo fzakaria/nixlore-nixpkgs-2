@@ -1,17 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "markus-heinrich" <markus-heinrich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Extensions.mongodb: 1.12.0 -> 1.12.1
-Date: Sun, 27 Feb 2022 12:54:27 +0000
-Message-ID: <162068.r894499997@nixpkgs.nixlore.dev>
-In-Reply-To: <162068@nixpkgs.nixlore.dev>
-References: <162068@nixpkgs.nixlore.dev>
+Subject: libwbxml
+Date: Sun, 27 Feb 2022 13:01:33 +0000
+Message-ID: <162073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162068#pullrequestreview-894499997
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162073
+X-GitHub-Login: markus-heinrich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+According to https://github.com/libwbxml/libwbxml:
+
+> The WBXML Library (aka libwbxml) contains a library and its associated tools to Parse, Encode and Handle WBXML documents.
+>
+> The WBXML format is a binary representation of XML, defined by the Wap Forum, and used to reduce bandwidth in mobile communications. 
+
+**Metadata**
+
+* homepage URL: https://github.com/libwbxml/libwbxml
+* source URL: https://github.com/libwbxml/libwbxml
+* license: lgpl 2.1
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162073
