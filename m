@@ -1,17 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
-Date: Sun, 27 Feb 2022 00:36:33 +0000
-Message-ID: <161925.c1052858123@nixpkgs.nixlore.dev>
-In-Reply-To: <161925@nixpkgs.nixlore.dev>
-References: <161925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] electron: update
+Date: Sun, 27 Feb 2022 00:50:23 +0000
+Message-ID: <162033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#issuecomment-1052858123
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162033
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other comment after having done a lot of hacking on the bootstrap-tools: it seems that quite a lot of the build time for the bootstrap is spent in bison's GLR parser tests.  AFAICT bison GLR isn't used by anything in the bootstrap.  The bootstrap build would run much faster with those disabled (personally I disable all the bison tests, but I can see how that might not be something that should be merged).
 
-The other big timesink seems to be perl5's custom configure scripts.  I wonder if it's possible to avoid building perl5 until the very last stage of the bootstrap.  It's used by nuke-refs, but nuke-refs could easily be rewritten in a few lines of C.
+###### Motivation for this change
+- https://github.com/electron/electron/releases/tag/v15.4.0
+- https://github.com/electron/electron/releases/tag/v16.0.10
+- https://github.com/electron/electron/releases/tag/v17.1.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162033
+base-commit: 971e1bab6f4aea46b48f479b51e5ce75a681c1fe
