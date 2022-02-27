@@ -1,22 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Steam native remove
-Date: Sun, 27 Feb 2022 05:15:23 +0000
-Message-ID: <161997.rc815389565@nixpkgs.nixlore.dev>
-In-Reply-To: <161997.patch.986e7131fc42@nixpkgs.nixlore.dev>
-References: <161997@nixpkgs.nixlore.dev> <161997.patch.986e7131fc42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fwupd: 1.7.2 -> 1.7.6
+Date: Sun, 27 Feb 2022 05:16:31 +0000
+Message-ID: <161935.rc815389660@nixpkgs.nixlore.dev>
+In-Reply-To: <161935.rc815291684@nixpkgs.nixlore.dev>
+References: <161935@nixpkgs.nixlore.dev> <161935.rc815291684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r815389565
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161935#discussion_r815389660
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1143,6 +1143,7 @@ mapAliases ({
->    squid4 = squid;  # added 2019-08-22
->    sshfsFuse = throw "'sshfsFuse' has been renamed to/replaced by 'sshfs-fuse'"; # Converted to throw 2022-02-22
->    stanchion = throw "Stanchion was part of riak-cs which is not maintained anymore"; # added 2020-10-14
-> +  steam-run-native = steam-run; # added 2022-02-21
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -112,16 +115,18 @@ let
+> [...]
+>      # daemon, plug-ins and libfwupdplugin go to out
+>      # CLI programs go to out
+>      outputs = [ "out" "lib" "dev" "devdoc" "man" "installedTests" ];
+>  
+> -    src = fetchurl {
+> -      url = "https://people.freedesktop.org/~hughsient/releases/fwupd-${version}.tar.xz";
+> -      sha256 = "sha256-hjLfacO6/Fk4fNy1F8POMaWXoJAm5E9ZB9g4RnG5+DQ=";
+> +    src = fetchFromGitHub {
 
-I think it would be better to make this into a throw since the package was already broken
+SGTM. Fixed.
