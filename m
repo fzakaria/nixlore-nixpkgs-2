@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] archivy: 1.6.1 -> 1.7.1
-Date: Sun, 27 Feb 2022 20:33:32 +0000
-Message-ID: <155479.c1053672081@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 20:41:02 +0000
+Message-ID: <155479.c1053674309@nixpkgs.nixlore.dev>
 In-Reply-To: <155479@nixpkgs.nixlore.dev>
 References: <155479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155479#issuecomment-1053672081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155479#issuecomment-1053674309
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
