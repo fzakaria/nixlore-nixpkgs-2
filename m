@@ -1,50 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bird2: permission denined on reload
-Date: Sun, 27 Feb 2022 07:58:41 +0000
-Message-ID: <162054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 13.2.0
+Date: Sun, 27 Feb 2022 08:06:27 +0000
+Message-ID: <161893.c1053332930@nixpkgs.nixlore.dev>
+In-Reply-To: <161893@nixpkgs.nixlore.dev>
+References: <161893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162054
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161893#issuecomment-1053332930
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Reloading bird2.service fails due to permission denied when connecting to control socket.
-### Steps To Reproduce
-1. enable services.bird2
-2. systemctl reload bird2
-3. reload failed, permission denied show up in the log
+Please do not automatically update the `trilinos` package. At the moment it is only used by `xyce` and its parallel version `xyce-parallel` which require the specific version `12.12.1` of `trilinos`, see https://xyce.sandia.gov/documentation-tutorials/building-guide/.
 
-or just run bird.tests with this patch applied
-```
-diff --git a/nixos/tests/bird.nix b/nixos/tests/bird.nix
-index befcf4fb8ac..822a7caea9b 100644
---- a/nixos/tests/bird.nix
-+++ b/nixos/tests/bird.nix
-@@ -110,6 +110,7 @@ makeTest {
+When a new version of `xyce` will be released, I will follow and adjust the required version of `trilinos` as well. If somebody needs a newer version or extra features from `trilinos` we should make a separate `trilinos` package.
 
-     host1.wait_for_unit("bird2.service")
-     host2.wait_for_unit("bird2.service")
-+    host1.succeed("systemctl reload bird2.service")
-
-     with subtest("Waiting for advertised IPv4 routes"):
-       host1.wait_until_succeeds("ip --json r | jq -e 'map(select(.dst == \"10.10.0.2\")) | any'"
-```
-### Expected behavior
-service reloads successfully
-
-### Additional context
-This seems to be a regression introduced by https://github.com/NixOS/nixpkgs/pull/161193
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/162054
+Please disable automatic updates for this package.
