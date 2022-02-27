@@ -1,39 +1,81 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloat: init at unstable-2022-03-31
-Date: Sun, 27 Feb 2022 14:15:46 +0000
-Message-ID: <162082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloat: init at unstable-2022-03-31
+Date: Sun, 27 Feb 2022 14:15:47 +0000
+Message-ID: <162082.patch.221dee654805@nixpkgs.nixlore.dev>
+In-Reply-To: <162082@nixpkgs.nixlore.dev>
+References: <162082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082/commits/221dee65480573d890b1e7c7bdb7c0b55d811eeb
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162082
-base-commit: 0b43a436fbbf96ecda249c4b8df5a349fe9f5e15
+ pkgs/servers/bloat/default.nix  | 42 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/servers/bloat/default.nix
+
+diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
+new file mode 100644
+index 000000000000..bea2f705449a
+--- /dev/null
++++ b/pkgs/servers/bloat/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildGoModule
++, fetchgit
++, unstableGitUpdater
++}:
++
++buildGoModule {
++  pname = "bloat";
++  version = "unstable-2022-03-31";
++
++  src = fetchgit {
++    url = "git://git.freesoftwareextremist.com/bloat";
++    rev = "a38d29a43592601d37d671db8748f0980071c0c4";
++    sha256 = "sha256-7Hxt0QlOYMBMvDS40fpfSItGkd5nYFQmmjJIevNyeF8=";
++  };
++
++  vendorSha256 = null;
++
++  postInstall = ''
++    mkdir -p $out/share/bloat
++    cp -r templates $out/share/bloat/templates
++    cp -r static $out/share/bloat/static
++    sed \
++      -e "s%=templates%=$out/share/bloat/templates%g" \
++      -e "s%=static%=$out/share/bloat/static%g"       \
++      < bloat.conf > $out/share/bloat/bloat.conf.example
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = with lib; {
++    description = "A web client for Pleroma and Mastodon";
++    longDescription = ''
++      A lightweight web client for Pleroma and Mastodon.
++      Does not require JavaScript to display text, images, audio and videos.
++    '';
++    homepage = "https://bloat.freesoftwareextremist.com";
++    downloadPage = "https://git.freesoftwareextremist.com/bloat/";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2bb6b6c348b1..097e7866cf86 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21201,6 +21201,8 @@ with pkgs;
+ 
+   bird = callPackage ../servers/bird { };
+ 
++  bloat = callPackage ../servers/bloat { };
++
+   bosun = callPackage ../servers/monitoring/bosun { };
+ 
+   cayley = callPackage ../servers/cayley { };
