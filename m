@@ -1,41 +1,40 @@
-From: "Dmitriy" <43755002+psydvl@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottles: 2022.2.14-trento -> 2022.2.28-trento-1
-Date: Sun, 27 Feb 2022 21:46:51 +0000
-Message-ID: <162122.patch.cf2a25f9d28d@nixpkgs.nixlore.dev>
-In-Reply-To: <162122@nixpkgs.nixlore.dev>
-References: <162122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetube: fix icon
+Date: Sun, 27 Feb 2022 21:49:27 +0000
+Message-ID: <162123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162122/commits/cf2a25f9d28d6e50edcda8c0eef9ee0b60f3f607
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162123
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bottles/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Freetube's icon was previously placed in `$out/share/application/hicolor/scalable`, however an icon should be placed in `$out/share/application/hicolor/scalable/apps` in order to work. With this PR, it's in the correct location.
 
-diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-index 22d7560c6897..865e3a849a1d 100644
---- a/pkgs/applications/misc/bottles/default.nix
-+++ b/pkgs/applications/misc/bottles/default.nix
-@@ -20,8 +20,8 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "bottles";
--  version = "2022.2.14-trento";
--  sha256 = "GtVC3JfVoooJ+MuF9r1W3J8RfXNKalaIgecv1ner7GA=";
-+  version = "2022.2.28-trento-1";
-+  sha256 = "tE6YuuZZcs3RKxs1S6OoGt0CXz3oHUi/sopFN0iywds=";
- 
-   src = fetchFromGitHub {
-     owner = "bottlesdevs";
-@@ -99,6 +99,7 @@ python3Packages.buildPythonApplication rec {
-   meta = with lib; {
-     description = "An easy-to-use wineprefix manager";
-     homepage = "https://usebottles.com/";
-+    downloadPage = "https://github.com/bottlesdevs/Bottles/releases";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ bloomvdomino psydvl shamilton ];
-     platforms = platforms.linux;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162123
+base-commit: b2ffb9fc96c3b2c1f16112a750da03c82b789760
