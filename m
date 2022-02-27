@@ -1,17 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris missing symbols
-Date: Sun, 27 Feb 2022 06:29:37 +0000
-Message-ID: <161945.c1053230004@nixpkgs.nixlore.dev>
-In-Reply-To: <161945@nixpkgs.nixlore.dev>
-References: <161945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shiori: fix NixOS test
+Date: Sun, 27 Feb 2022 06:38:55 +0000
+Message-ID: <161969.merged.1645943935@nixpkgs.nixlore.dev>
+In-Reply-To: <161969@nixpkgs.nixlore.dev>
+References: <161969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161945#issuecomment-1053230004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161969
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fonts have to be installed globally 
-
-Try installing your distros equilevant of `ttf-liberation`
+Merged into master as 17df62a9373741f490aacb817c0341704dd5a830.
