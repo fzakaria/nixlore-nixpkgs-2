@@ -1,27 +1,17 @@
 From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minio-certgen: 0.0.2 -> 1.0.1
-Date: Sun, 27 Feb 2022 00:04:26 +0000
-Message-ID: <160941.rc815368760@nixpkgs.nixlore.dev>
-In-Reply-To: <160941.rc810625007@nixpkgs.nixlore.dev>
-References: <160941@nixpkgs.nixlore.dev> <160941.rc810625007@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 00:04:41 +0000
+Message-ID: <160941.r894449853@nixpkgs.nixlore.dev>
+In-Reply-To: <160941@nixpkgs.nixlore.dev>
+References: <160941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160941#discussion_r815368760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160941#pullrequestreview-894449853
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/minio-certgen/default.nix b/pkgs/tools/security/minio-certgen/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
->      repo = "certgen";
->      rev = "v${version}";
-> -    sha256 = "sha256-HtzcoEUMt3LpQNyT0wGcmc4Q70QqHx7QpjrDh4YSO/Q=";
-> +    sha256 = "sha256-YLFrW0w1H6u/lTP4fWPcRFTG9gIm228J2KcE4VSeG2Q=";
->    };
->  
-> -  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-> +  vendorSha256 = null;
+Approved.
 
-Probably because the project does not rely on in anything more than stdlib of Go.
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
