@@ -1,40 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.celery: add nixosTests.sourcehut as passthru test
-Date: Sun, 27 Feb 2022 15:34:24 +0000
-Message-ID: <162091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.celery: add nixosTests.sourcehut as passthru test
+Date: Sun, 27 Feb 2022 15:34:25 +0000
+Message-ID: <162091.patch.143deb7e1b08@nixpkgs.nixlore.dev>
+In-Reply-To: <162091@nixpkgs.nixlore.dev>
+References: <162091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162091/commits/143deb7e1b08a46de222a710c0dba73a0d4d5497
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-sourcehut uses celery internally, so this would probably be a good exercise for changes to celery.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+sourcehut uses celery internally
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162091
-base-commit: 53c97404221a9956165bc876b5c476d97ee3d074
+ pkgs/development/python-modules/celery/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index eabb3521416e..247d25bf420a 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -19,6 +19,7 @@
+ , pythonOlder
+ , pytz
+ , vine
++, nixosTests
+ }:
+ 
+ buildPythonPackage rec {
+@@ -78,6 +79,10 @@ buildPythonPackage rec {
+     "celery"
+   ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) sourcehut;
++  };
++
+   meta = with lib; {
+     description = "Distributed task queue";
+     homepage = "https://github.com/celery/celery/";
