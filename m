@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: 1.40 -> 1.41
-Date: Sun, 27 Feb 2022 17:13:24 +0000
-Message-ID: <161862.r894526674@nixpkgs.nixlore.dev>
-In-Reply-To: <161862@nixpkgs.nixlore.dev>
-References: <161862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-21.11] cyrus_sasl: 2.1.27 -> 2.1.28
+Date: Sun, 27 Feb 2022 17:23:52 +0000
+Message-ID: <162046.merged.1645982632@nixpkgs.nixlore.dev>
+In-Reply-To: <162046@nixpkgs.nixlore.dev>
+References: <162046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161862#pullrequestreview-894526674
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162046
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Merged into staging-21.11 as fc78d3e420f0f1231084932d9c4641c451003d81.
