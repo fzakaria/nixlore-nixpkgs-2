@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logrotate adds bloat to installation media closure
-Date: Sun, 27 Feb 2022 01:01:43 +0000
-Message-ID: <162001.c1052883067@nixpkgs.nixlore.dev>
-In-Reply-To: <162001@nixpkgs.nixlore.dev>
-References: <162001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unpack-bootstrap-tools.sh: use patchelf to undo nuke-refs and nothing else
+Date: Sun, 27 Feb 2022 01:04:01 +0000
+Message-ID: <161925.c1052885334@nixpkgs.nixlore.dev>
+In-Reply-To: <161925@nixpkgs.nixlore.dev>
+References: <161925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162001#issuecomment-1052883067
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161925#issuecomment-1052885334
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> convert the module from extraConfig to "free form" from an attrset
-    check if the 'mail' attribute is set anywhere then pass --mail ${pkgs.mailutils}/bin/mail option to service start. Possibly add an extra toggle as well if autodetection fails or they use extraConfig.
+Both the CI checks as well as my own builds on {arm64, amd64, mips64} have made it to well past the point where they're linking to or using binaries from /nix/store/*-bootstrap-tools/, so I'm marking this PR as ready for review.
 
-i like this solution
-when [RFC42](https://github.com/NixOS/rfcs/pull/42) options are added then the extraConfig option should be removed
+The CI checks may false-fail due to the sheer amount of stuff being rebuilt leading to a timeout.  That happened for my patchelf submission.
