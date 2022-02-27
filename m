@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linuxPackages: bump default 5.10 -> 5.15
-Date: Sun, 27 Feb 2022 23:00:02 +0000
-Message-ID: <158919.c1053711787@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 23:01:44 +0000
+Message-ID: <158919.r894557725@nixpkgs.nixlore.dev>
 In-Reply-To: <158919@nixpkgs.nixlore.dev>
 References: <158919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919#issuecomment-1053711787
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919#pullrequestreview-894557725
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nfs3.simple` test is disabled, guess I'll merge this in ~24hrs?
+Approved.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
