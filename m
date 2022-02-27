@@ -1,27 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: update script fixed
-Date: Sun, 27 Feb 2022 15:57:26 +0000
-Message-ID: <161906.rc815458707@nixpkgs.nixlore.dev>
-In-Reply-To: <161906.rc815387272@nixpkgs.nixlore.dev>
-References: <161906@nixpkgs.nixlore.dev> <161906.rc815387272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switch-to-configuration: Document and test handling of socket-activated services
+Date: Sun, 27 Feb 2022 16:36:03 +0000
+Message-ID: <161838.c1053609188@nixpkgs.nixlore.dev>
+In-Reply-To: <161838@nixpkgs.nixlore.dev>
+References: <161838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161906#discussion_r815458707
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161838#issuecomment-1053609188
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/update.sh b/pkgs/applications/networking/cluster/k3s/update.sh
-> @@ -62,3 +73,36 @@ setKV k3sRootSha256 ${K3S_ROOT_SHA256}
-> [...]
-> +setKV containerdVersion ${CONTAINERD_VERSION}
-> +setKV containerdSha256 ${CONTAINERD_SHA256}
-> +
-> +setKV criCtlVersion ${CRI_CTL_VERSION}
-> +
-> +setKV k3sServerVendorSha256 "0000000000000000000000000000000000000000000000000000"
-> +
-> +cd ../../../../../
+I removed most of the logic after a longer discussion with Robert. We came to the conclusion that there was no way we can keep up with the race-free nature of the current behavior (please correct me if I got your points wrong).
+This would be possible if systemd blessed us with some magic way, but as of writing this comment, it's not.
 
-Done
+So this PR mostly adds test cases and proper docs for handling of socket-activated units and leaves the current logic intact.
