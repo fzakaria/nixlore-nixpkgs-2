@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bird2: permission denined on reload
-Date: Sun, 27 Feb 2022 08:07:50 +0000
-Message-ID: <162054.c1053334199@nixpkgs.nixlore.dev>
-In-Reply-To: <162054@nixpkgs.nixlore.dev>
-References: <162054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilinos: 12.12.1 -> 13.2.0
+Date: Sun, 27 Feb 2022 08:08:28 +0000
+Message-ID: <161893.closed.1645949308@nixpkgs.nixlore.dev>
+In-Reply-To: <161893@nixpkgs.nixlore.dev>
+References: <161893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162054#issuecomment-1053334199
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161893
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By adding CAP_DAC_OVERRIDE to CapabilityBoundingSet, it reloads successfully. Guess we now know why it was there in the first place.
+Closed without merging.
