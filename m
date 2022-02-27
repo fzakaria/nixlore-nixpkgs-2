@@ -1,19 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-confinement: Allow shipped unit file
-Date: Sun, 27 Feb 2022 22:59:15 +0000
-Message-ID: <157840.r894557430@nixpkgs.nixlore.dev>
-In-Reply-To: <157840@nixpkgs.nixlore.dev>
-References: <157840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: add overlay to address hash issue
+Date: Sun, 27 Feb 2022 23:50:48 +0000
+Message-ID: <157622.rc815511247@nixpkgs.nixlore.dev>
+In-Reply-To: <157622.rc796196909@nixpkgs.nixlore.dev>
+References: <157622@nixpkgs.nixlore.dev> <157622.rc796196909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157840#pullrequestreview-894557430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157622#discussion_r815511247
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -810,6 +810,16 @@ self: super: {
+> [...]
+>  
+> +  # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
+> +  # https://github.com/NixOS/nixpkgs/issues/157609
+> +  vim-colorschemes = super.vim-colorschemes.overrideAttrs (old: {
+> +    src = old.src.overrideAttrs (_: {
+> +      sha256 = if stdenv.isDarwin
+> +        then "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5"
+> +        else "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
 
-nixos test passes locally
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I would really like to avoid platform-dependent hashes, as it's prone to breakages.
