@@ -1,18 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] logrotate: update to freeform
-Date: Sun, 27 Feb 2022 21:16:17 +0000
-Message-ID: <162063.c1053684367@nixpkgs.nixlore.dev>
-In-Reply-To: <162063@nixpkgs.nixlore.dev>
-References: <162063@nixpkgs.nixlore.dev>
+Subject: Re: libjfxwebkit.so missing in jdk in unstable channel
+Date: Sun, 27 Feb 2022 21:35:05 +0000
+Message-ID: <162064.c1053689772@nixpkgs.nixlore.dev>
+In-Reply-To: <162064@nixpkgs.nixlore.dev>
+References: <162064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#issuecomment-1053684367
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162064#issuecomment-1053689772
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to add the ability to specify several different files?
-
-It was meant to be possible yes! I don't think I changed this part and didn't test but this obviously doesn't work as you've pointed out...
-I'll add a test and fix it.
+I think this is because openjfx17 is [built without webkit](https://github.com/nixos/nixpkgs/blob/master/pkgs/development/compilers/openjdk/openjfx/17.nix#L70) atm.
