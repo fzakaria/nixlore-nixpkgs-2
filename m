@@ -1,15 +1,37 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: add xdg-utils
-Date: Sun, 27 Feb 2022 04:46:11 +0000
-Message-ID: <162019.merged.1645937171@nixpkgs.nixlore.dev>
-In-Reply-To: <162019@nixpkgs.nixlore.dev>
-References: <162019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
+Date: Sun, 27 Feb 2022 05:03:04 +0000
+Message-ID: <161985.rc815388791@nixpkgs.nixlore.dev>
+In-Reply-To: <161985.patch.c8c1d1da9d67@nixpkgs.nixlore.dev>
+References: <161985@nixpkgs.nixlore.dev> <161985.patch.c8c1d1da9d67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162019
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#discussion_r815388791
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22dc22f8cedc58fcb11afe1acb08e9999e78be9c.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -171,13 +177,24 @@ let
+> [...]
+> +      exclude='\(/_\|examples\|Godeps\|testdata'
+> +      if [[ -n "$excludedPackages" ]]; then
+> +        IFS=' ' read -r -a excludedArr <<<$excludedPackages
+> +        if ((''${#excludedArr[@]} > 1)); then
+> +          printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
+> +          excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
+> +          exclude+='\\|'"$excludedAlternates"
+> +        else
+
+Does this need an if/else or can we do this?
+```
+      exclude='\(/_\|examples\|Godeps\|testdata'
+      if [[ -n "$excludedPackages" ]]; then
+        IFS=' ' read -r -a excludedArr <<<$excludedPackages
+        printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
+        excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
+        exclude+='\\|'"$excludedAlternates"
+      fi
+      exclude+='\)'
+```
