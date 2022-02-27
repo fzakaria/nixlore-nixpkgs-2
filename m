@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Packages.composer: 2.2.6 -> 2.2.7
-Date: Sun, 27 Feb 2022 09:59:34 +0000
-Message-ID: <162060.patch.d118f55e2310@nixpkgs.nixlore.dev>
-In-Reply-To: <162060@nixpkgs.nixlore.dev>
-References: <162060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfs: 2.1.1 -> 2.2.0
+Date: Sun, 27 Feb 2022 10:03:46 +0000
+Message-ID: <162059.c1053451337@nixpkgs.nixlore.dev>
+In-Reply-To: <162059@nixpkgs.nixlore.dev>
+References: <162059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162060/commits/d118f55e2310b29fdb037d900e062705edcb27dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162059#issuecomment-1053451337
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index a3920691a8d2..4c94b7421253 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
- let
-   pname = "composer";
--  version = "2.2.6";
-+  version = "2.2.7";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://getcomposer.org/download/${version}/composer.phar";
--    sha256 = "sha256-HVhIa4keWengZMDVS7OFOPdNYBT3VIFULGmthNTpdwQ=";
-+    sha256 = "sha256-EAQN7WY1QZkO74zh9vpEyztKR+FF77jp5ZkHoVBoAz0=";
-   };
- 
-   dontUnpack = true;
+Tested locally, looks good to me.
