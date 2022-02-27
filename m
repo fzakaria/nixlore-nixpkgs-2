@@ -1,39 +1,54 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-CtrlXA: init at 2021-08-09
-Date: Sun, 27 Feb 2022 17:39:56 +0000
-Message-ID: <162102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-CtrlXA: init at 2021-08-09
+Date: Sun, 27 Feb 2022 17:39:57 +0000
+Message-ID: <162102.patch.ce64c80a004f@nixpkgs.nixlore.dev>
+In-Reply-To: <162102@nixpkgs.nixlore.dev>
+References: <162102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162102/commits/ce64c80a004fccae79bde57d265d714656335967
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162102
-base-commit: 6dc6d8c45638b17c378b8dbc7af588cd05332342
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 71bbf865f15e..3651c6ac5e1e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7985,6 +7985,18 @@ final: prev:
+     meta.homepage = "https://github.com/ap/vim-css-color/";
+   };
+ 
++  vim-CtrlXA = buildVimPluginFrom2Nix {
++    pname = "vim-CtrlXA";
++    version = "2021-08-09";
++    src = fetchFromGitHub {
++      owner = "Konfekt";
++      repo = "vim-CtrlXA";
++      rev = "404ea1e055921db5679b3734108d72850d6faa76";
++      sha256 = "10bgyqnwcqly3sxl27np1b690hnj1snqbcvg8pzh4zgdysfgy9xg";
++    };
++    meta.homepage = "https://github.com/Konfekt/vim-CtrlXA/";
++  };
++
+   vim-cue = buildVimPluginFrom2Nix {
+     pname = "vim-cue";
+     version = "2021-06-18";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 969bb19682c4..48e1b99d1d0b 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -378,6 +378,7 @@ kien/rainbow_parentheses.vim
+ knubie/vim-kitty-navigator
+ konfekt/fastfold
+ Konfekt/vim-alias
++Konfekt/vim-CtrlXA
+ konfekt/vim-DetectSpellLang
+ kosayoda/nvim-lightbulb
+ kovisoft/slimv
