@@ -1,19 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.4.8 -> 3.5.2
-Date: Sun, 27 Feb 2022 16:15:45 +0000
-Message-ID: <158191.r894521485@nixpkgs.nixlore.dev>
-In-Reply-To: <158191@nixpkgs.nixlore.dev>
-References: <158191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-parser: fix build on armv7l-linux
+Date: Sun, 27 Feb 2022 18:48:47 +0000
+Message-ID: <158419.c1053643822@nixpkgs.nixlore.dev>
+In-Reply-To: <158419@nixpkgs.nixlore.dev>
+References: <158419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191#pullrequestreview-894521485
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158419#issuecomment-1053643822
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Built and tested messaging and voice chats.
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+@thefloweringash bumping this back up for review!
