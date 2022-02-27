@@ -1,15 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2odt: use resholvePackage
-Date: Sat, 26 Feb 2022 18:11:17 +0000
-Message-ID: <158296.c1052402901@nixpkgs.nixlore.dev>
-In-Reply-To: <158296@nixpkgs.nixlore.dev>
-References: <158296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php: Update extensions and packages
+Date: Sun, 27 Feb 2022 10:59:19 +0000
+Message-ID: <158098.c1053497686@nixpkgs.nixlore.dev>
+In-Reply-To: <158098@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158296#issuecomment-1052402901
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#issuecomment-1053497686
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I aspire to give package conversions 2+ months to air out in unstable before the next nixpkgs release, so I'll get a little shy about marking this as ready beyond ~3 weeks from now. No actual pressure to decide--we can always catch the next bus--so this is just a gentle poke :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/747
