@@ -1,37 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
-Date: Sun, 27 Feb 2022 05:03:04 +0000
-Message-ID: <161985.rc815388791@nixpkgs.nixlore.dev>
-In-Reply-To: <161985.patch.c8c1d1da9d67@nixpkgs.nixlore.dev>
-References: <161985@nixpkgs.nixlore.dev> <161985.patch.c8c1d1da9d67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: update script fixed
+Date: Sun, 27 Feb 2022 05:09:58 +0000
+Message-ID: <161906.r894461830@nixpkgs.nixlore.dev>
+In-Reply-To: <161906@nixpkgs.nixlore.dev>
+References: <161906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#discussion_r815388791
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161906#pullrequestreview-894461830
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -171,13 +177,24 @@ let
-> [...]
-> +      exclude='\(/_\|examples\|Godeps\|testdata'
-> +      if [[ -n "$excludedPackages" ]]; then
-> +        IFS=' ' read -r -a excludedArr <<<$excludedPackages
-> +        if ((''${#excludedArr[@]} > 1)); then
-> +          printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
-> +          excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
-> +          exclude+='\\|'"$excludedAlternates"
-> +        else
+This overall looks good to me!
 
-Does this need an if/else or can we do this?
-```
-      exclude='\(/_\|examples\|Godeps\|testdata'
-      if [[ -n "$excludedPackages" ]]; then
-        IFS=' ' read -r -a excludedArr <<<$excludedPackages
-        printf -v excludedAlternates '%s\\|' "''${excludedArr[@]}"
-        excludedAlternates=''${excludedAlternates%\\|} # drop final \| added by printf
-        exclude+='\\|'"$excludedAlternates"
-      fi
-      exclude+='\)'
-```
+We could split out the `k3sServer` derivation into its own file if we wanted, which could allow using `nix-prefetch` for it too.
+
+The whole `setKV` dance still seems a bit hacky compared to, say, generating a standalone file we could import with all the bits that change... but I guess there's maybe some other tradeoffs there too.
