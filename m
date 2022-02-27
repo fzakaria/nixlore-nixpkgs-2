@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.io-streams-haproxy: Disable version checks
-Date: Sun, 27 Feb 2022 06:24:52 +0000
-Message-ID: <162011.merged.1645943092@nixpkgs.nixlore.dev>
-In-Reply-To: <162011@nixpkgs.nixlore.dev>
-References: <162011@nixpkgs.nixlore.dev>
+Subject: Re: Lutris missing symbols
+Date: Sun, 27 Feb 2022 06:29:37 +0000
+Message-ID: <161945.c1053230004@nixpkgs.nixlore.dev>
+In-Reply-To: <161945@nixpkgs.nixlore.dev>
+References: <161945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162011
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161945#issuecomment-1053230004
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 16e015816d49b0ec1c4495916fb0b05a4cf2810a.
+Fonts have to be installed globally 
+
+Try installing your distros equilevant of `ttf-liberation`
