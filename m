@@ -1,42 +1,73 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aquosctl: init at unstable-2014-04-06
-Date: Sun, 27 Feb 2022 14:54:58 +0000
-Message-ID: <162086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aquosctl: init at unstable-2014-04-06
+Date: Sun, 27 Feb 2022 14:54:59 +0000
+Message-ID: <162086.patch.b3bb79b6b174@nixpkgs.nixlore.dev>
+In-Reply-To: <162086@nixpkgs.nixlore.dev>
+References: <162086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162086/commits/b3bb79b6b1747755846a3c974b6ca0e865bb05ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Commandline software to control Sharp Aquos TVs over RS-232.
-
-The software is 8y old and works flawlessly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162086
-base-commit: ce85e03fe229822f44a51509a035180c8af928ea
+ pkgs/tools/misc/aquosctl/default.nix | 34 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/misc/aquosctl/default.nix
+
+diff --git a/pkgs/tools/misc/aquosctl/default.nix b/pkgs/tools/misc/aquosctl/default.nix
+new file mode 100644
+index 000000000000..d67005053b15
+--- /dev/null
++++ b/pkgs/tools/misc/aquosctl/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++let
++  pname = "aquosctl";
++in
++stdenv.mkDerivation {
++  inherit pname;
++  version = "unstable-2014-04-06";
++
++  src = fetchFromGitHub {
++    owner = "jdwhite";
++    repo = pname;
++    rev = "b5e48d9ef848188b97dfb24bfcc99d5196cab5f6";
++    hash = "sha256-FA3LR58KMG5RzSxxnOkVw1+inM/gMGPtw5+JQwSHBYs=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm0755 aquosctl $out/bin/aquosctl
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Sharp Aquos television RS-232 control application";
++    homepage = "https://github.com/jdwhite/aquosctl";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++    platforms = platforms.linux;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1102d18a20ea..664d16461c89 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1020,6 +1020,8 @@ with pkgs;
+ 
+   albert = libsForQt5.callPackage ../applications/misc/albert {};
+ 
++  aquosctl = callPackage ../tools/misc/aquosctl { };
++
+   arch-install-scripts = callPackage ../tools/misc/arch-install-scripts {};
+ 
+   auditwheel = callPackage ../tools/package-management/auditwheel { };
