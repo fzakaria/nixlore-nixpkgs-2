@@ -1,24 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: investigate using jdupes/fdupes to reduce package sizes
-Date: Sun, 27 Feb 2022 14:26:32 +0000
-Message-ID: <147329.c1053571687@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 18:29:35 +0000
+Message-ID: <147329.c1053639515@nixpkgs.nixlore.dev>
 In-Reply-To: <147329@nixpkgs.nixlore.dev>
 References: <147329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147329#issuecomment-1053571687
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147329#issuecomment-1053639515
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk , I do not have `nix.settings.auto-optimise-store` explicitly  set anywhere on my `configuration.nix`. Find reports 48 links in the package `qogir-con-theme` package on my system:
-
-``` console
-$ grep auto-optimise-store /alt/nixfiles/hosts/romildo/{,hardware-}configuration.nix
-
-$ find /nix/store/*qogir-icon-theme* -links +2 | wc -l
-48
-```
-
-So it seems the hard links are there.
+Note the option was recently renamed from `nix.autoOptimiseStore` to `nix.settings.auto-optimise-store` (#139075). You may have the old option name, or you may have run `nix-store --optimize` manually with or without the option. Exactly how this happened on your system isn’t important. The point is that hard links do not and cannot exist in Nix packages. You can run the commands I demonstrated inside a fresh instance of the `nixos/nix` Docker container if you don’t believe me.
