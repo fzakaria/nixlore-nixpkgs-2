@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_p11: fix on darwin
-Date: Sun, 27 Feb 2022 20:27:32 +0000
-Message-ID: <161170.merged.1645993652@nixpkgs.nixlore.dev>
-In-Reply-To: <161170@nixpkgs.nixlore.dev>
-References: <161170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] punes: 0.108 -> 0.109
+Date: Sun, 27 Feb 2022 20:27:45 +0000
+Message-ID: <161425.c1053670490@nixpkgs.nixlore.dev>
+In-Reply-To: <161425@nixpkgs.nixlore.dev>
+References: <161425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161170
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161425#issuecomment-1053670490
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35e6b714dc414bca4e69030216c9d3de986a75d3.
+Only if the build actually uses the configure phase from CMake's setup hook, which it doesn't due to `dontUseCmakeConfigure = true;`. It's needed, trust me :wink:.
