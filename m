@@ -1,28 +1,29 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] logrotate service enhancements
-Date: Sat, 26 Feb 2022 22:19:39 +0000
-Message-ID: <159187.c1052703132@nixpkgs.nixlore.dev>
-In-Reply-To: <159187@nixpkgs.nixlore.dev>
-References: <159187@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 00:11:57 +0000
+Message-ID: <159187.rc815369335@nixpkgs.nixlore.dev>
+In-Reply-To: <159187.patch.9917af7fe0e3@nixpkgs.nixlore.dev>
+References: <159187@nixpkgs.nixlore.dev> <159187.patch.9917af7fe0e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187#issuecomment-1052703132
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159187#discussion_r815369335
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unless I'm mistaken, it is effectively on by default due to the btmp/wtmp paths defined for systemd?
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -1212,6 +1212,23 @@ in
+> [...]
+> +      "/var/log/wtmp" = mapAttrs (_: mkDefault) {
+> +        frequency = "monthly";
+> +        keep = 1;
+> +        extraConfig = ''
+> +          create 0664 root ${config.users.groups.utmp.name}
+> +        '';
+> +      };
+> +    };
 
-Indeed. The goal is also to integrate logrotate more closely with other services, in my case the real reason for wanting to enable it was nginx logs growing out of control -- services producing logs should take care of cleaning them up.
-In the default system that does means btmp/wtmp though as you've pointed out.
+imo these should only be enabled if logrotate is enabled otherwise this just pulls in unnecessary dependencies
 
-> As described in more detail in https://github.com/NixOS/nixpkgs/issues/162001 this change adds 60 MB to installation media closures as well as quite some build time (note the root cause isn't this PR per se).
-
-Thanks for bringing this up, I didn't realize logrotate was effectively this big... I've never used the mail sending feature of logrotate myself so didn't even know it had one :/
-I'll reply on that ticket separately, I think it deserves some discussion on both regards (install media and not install media)
-
-> wmp/btmp
-
-oh, I was looking at a very old debian for reference which doesn't have the minsize 1M rule. I think it makes sense to add. FWIW fedora does the same (it's rotated in /etc/logrotate.d/wtmp or btmp owned by logrotate package).
-I've opened https://github.com/NixOS/nixpkgs/pull/162022 for this.
+i don't have mailutils or guile on my system and i have lots of packages and modules enabled
