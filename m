@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.weconnect: 0.36.4 -> 0.37.0
-Date: Sun, 27 Feb 2022 22:23:25 +0000
-Message-ID: <161952.r894553359@nixpkgs.nixlore.dev>
-In-Reply-To: <161952@nixpkgs.nixlore.dev>
-References: <161952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: update script fixed
+Date: Sun, 27 Feb 2022 22:26:54 +0000
+Message-ID: <161906.c1053703333@nixpkgs.nixlore.dev>
+In-Reply-To: <161906@nixpkgs.nixlore.dev>
+References: <161906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161952#pullrequestreview-894553359
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161906#issuecomment-1053703333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regressions
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-https://github.com/NixOS/nixpkgs/pull/161952
-
-2 packages failed to build:
-python310Packages.weconnect-mqtt python39Packages.weconnect-mqtt
-
-2 packages built:
-python310Packages.weconnect python39Packages.weconnect
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/445
