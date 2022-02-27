@@ -1,66 +1,32 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/keycloak: fix database provisioning issues
-Date: Sun, 27 Feb 2022 15:57:12 +0000
-Message-ID: <162095.patch.dc5bd4b375fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.keycloak: replace libtidy with html-tidy
+Date: Sun, 27 Feb 2022 15:57:13 +0000
+Message-ID: <162095.patch.0334498c74e9@nixpkgs.nixlore.dev>
 In-Reply-To: <162095@nixpkgs.nixlore.dev>
 References: <162095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162095/commits/dc5bd4b375fce716050adc8a3487227012dd8faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162095/commits/0334498c74e97409ec7ab730aa61e821bf675cac
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following issues with the database provisioning script
-included in the services.keycloak module:
-
-- It lacked permission to access the DB password file specified in the
-  module option 'services.keycloak.database.passwordFile'.
-
-- It prevented Keycloak from starting after the second time if the user
-  chose MySQL for the database.
+Follow-up of cc700ad55b3fc4bc257826b3167c3a1247b50a5b.
 ---
- nixos/modules/services/web-apps/keycloak.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/tests/keycloak.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-index a01f0049b2c7..22c16be76139 100644
---- a/nixos/modules/services/web-apps/keycloak.nix
-+++ b/nixos/modules/services/web-apps/keycloak.nix
-@@ -693,6 +693,7 @@ in
-             RemainAfterExit = true;
-             User = "postgres";
-             Group = "postgres";
-+            LoadCredential = [ "db_password:${cfg.database.passwordFile}" ];
-           };
-           script = ''
-             set -o errexit -o pipefail -o nounset -o errtrace
-@@ -701,7 +702,8 @@ in
-             create_role="$(mktemp)"
-             trap 'rm -f "$create_role"' ERR EXIT
+diff --git a/nixos/tests/keycloak.nix b/nixos/tests/keycloak.nix
+index 1be3fed6acc9..6367ed808e06 100644
+--- a/nixos/tests/keycloak.nix
++++ b/nixos/tests/keycloak.nix
+@@ -40,7 +40,7 @@ let
  
--            echo "CREATE ROLE keycloak WITH LOGIN PASSWORD '$(<'${cfg.database.passwordFile}')' CREATEDB" > "$create_role"
-+            db_password="$(<"$CREDENTIALS_DIRECTORY/db_password")"
-+            echo "CREATE ROLE keycloak WITH LOGIN PASSWORD '$db_password' CREATEDB" > "$create_role"
-             psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='keycloak'" | grep -q 1 || psql -tA --file="$create_role"
-             psql -tAc "SELECT 1 FROM pg_database WHERE datname = 'keycloak'" | grep -q 1 || psql -tAc 'CREATE DATABASE "keycloak" OWNER "keycloak"'
-           '';
-@@ -717,14 +719,14 @@ in
-             RemainAfterExit = true;
-             User = config.services.mysql.user;
-             Group = config.services.mysql.group;
-+            LoadCredential = [ "db_password:${cfg.database.passwordFile}" ];
-           };
-           script = ''
-             set -o errexit -o pipefail -o nounset -o errtrace
-             shopt -s inherit_errexit
--
--            db_password="$(<'${cfg.database.passwordFile}')"
-+            db_password="$(<"$CREDENTIALS_DIRECTORY/db_password")"
-             ( echo "CREATE USER IF NOT EXISTS 'keycloak'@'localhost' IDENTIFIED BY '$db_password';"
--              echo "CREATE DATABASE keycloak CHARACTER SET utf8 COLLATE utf8_unicode_ci;"
-+              echo "CREATE DATABASE IF NOT EXISTS keycloak CHARACTER SET utf8 COLLATE utf8_unicode_ci;"
-               echo "GRANT ALL PRIVILEGES ON keycloak.* TO 'keycloak'@'localhost';"
-             ) | mysql -N
-           '';
+           environment.systemPackages = with pkgs; [
+             xmlstarlet
+-            libtidy
++            html-tidy
+             jq
+           ];
+         };
