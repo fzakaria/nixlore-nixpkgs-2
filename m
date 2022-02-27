@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda: enable parallel building
-Date: Sun, 27 Feb 2022 06:43:56 +0000
-Message-ID: <161957.merged.1645944236@nixpkgs.nixlore.dev>
-In-Reply-To: <161957@nixpkgs.nixlore.dev>
-References: <161957@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client: xdg-mime call doesn't work under certain circumstances
+Date: Sun, 27 Feb 2022 06:54:35 +0000
+Message-ID: <161901.closed.1645944875@nixpkgs.nixlore.dev>
+In-Reply-To: <161901@nixpkgs.nixlore.dev>
+References: <161901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161957
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161901
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eec72b56d773d0e808d8c95c72290a7f16f12962.
+Closed.
