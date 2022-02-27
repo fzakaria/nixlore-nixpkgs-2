@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/switch-to-configuration: Document and test handling of socket-activated services
-Date: Sun, 27 Feb 2022 20:40:14 +0000
-Message-ID: <161838.rc815489078@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 20:44:46 +0000
+Message-ID: <161838.rc815489500@nixpkgs.nixlore.dev>
 In-Reply-To: <161838.rc815487194@nixpkgs.nixlore.dev>
 References: <161838@nixpkgs.nixlore.dev> <161838.rc815487194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161838#discussion_r815489078
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161838#discussion_r815489500
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -                my $socketActivated = 0;
 > +                my $socket_activated = 0;
 
-https://metacpan.org/pod/Perl::Critic::Policy::NamingConventions::Capitalization
+makes sense, but what is `unitsToReload`?
