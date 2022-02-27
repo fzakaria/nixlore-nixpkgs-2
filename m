@@ -1,45 +1,45 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] python3Packages.celery: add patch for CVE-2021-23727
-Date: Sun, 27 Feb 2022 15:28:45 +0000
-Message-ID: <162090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.celery: add patch for CVE-2021-23727
+Date: Sun, 27 Feb 2022 15:28:46 +0000
+Message-ID: <162090.patch.8ef919804564@nixpkgs.nixlore.dev>
+In-Reply-To: <162090@nixpkgs.nixlore.dev>
+References: <162090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162090/commits/8ef919804564e7fad3e837111719b0187509c4d2
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-23727
-GHSA-q4xr-rc97-m4xx
-
-See #154889 for unstable.
-
-Patch includes a test (which runs & passes) and existing tests pass.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162090
-base-commit: 1622abf0e7890a3dac995f6eb5a92f56819ae38e
+ pkgs/development/python-modules/celery/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index cd6d21b7c651..1f15c611a0cb 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -1,6 +1,7 @@
+ { lib, buildPythonPackage, fetchPypi
+ , billiard, click, click-didyoumean, click-plugins, click-repl, kombu, pytz, vine
+ , boto3, case, moto, pytest, pytest-celery, pytest-subtests, pytest-timeout
++, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+@@ -12,6 +13,14 @@ buildPythonPackage rec {
+     sha256 = "8d9a3de9162965e97f8e8cc584c67aad83b3f7a267584fa47701ed11c3e0d4b0";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-23727.patch";
++      url = "https://github.com/celery/celery/commit/1f7ad7e6df1e02039b6ab9eec617d283598cad6b.patch";
++      sha256 = "0dhd4hq2piv0iqjd9dap6dvxhb2c24mrnrgz31f8wcql4vdlf8n1";
++    })
++  ];
++
+   # click  is only used for the repl, in most cases this shouldn't impact
+   # downstream packages
+   postPatch = ''
