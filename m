@@ -1,66 +1,45 @@
-From: "Ivan Popovych" <ivan.popovich000@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 5.34.0 -> 5.37.0
-Date: Sun, 27 Feb 2022 15:25:26 +0000
-Message-ID: <162089.patch.f04b4d064033@nixpkgs.nixlore.dev>
-In-Reply-To: <162089@nixpkgs.nixlore.dev>
-References: <162089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] python3Packages.celery: add patch for CVE-2021-23727
+Date: Sun, 27 Feb 2022 15:28:45 +0000
+Message-ID: <162090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162089/commits/f04b4d064033a7adfb4d1c1838192e63c6239165
-X-GitHub-Login: ipvych
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162090
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-23727
+GHSA-q4xr-rc97-m4xx
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 1d6af843e2fd..5b3231856482 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -23,15 +23,16 @@
- , xdg-utils
- , removeReferencesTo
- , libstemmer
-+, wrapGAppsHook
- }:
- 
- mkDerivation rec {
-   pname = "calibre";
--  version = "5.34.0";
-+  version = "5.37.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-1NQB7vrcU0hR308/8keUn/rHhdvJk5Ab0pOMPyiU1+M=";
-+    hash = "sha256-x2u4v0k05WMATSsuo76NnqChIz8BcTuZfPkZa0uLnMY=";
-   };
- 
-   # https://sources.debian.org/patches/calibre/${version}+dfsg-1
-@@ -62,7 +63,7 @@ mkDerivation rec {
- 
-   dontUseQmakeConfigure = true;
- 
--  nativeBuildInputs = [ pkg-config qmake removeReferencesTo ];
-+  nativeBuildInputs = [ pkg-config qmake removeReferencesTo wrapGAppsHook ];
- 
-   buildInputs = [
-     chmlib
-@@ -154,7 +155,6 @@ mkDerivation rec {
- 
-   # Wrap manually
-   dontWrapQtApps = true;
--  dontWrapGApps = true;
- 
-   # Remove some references to shrink the closure size. This reference (as of
-   # 2018-11-06) was a single string like the following:
-@@ -166,7 +166,6 @@ mkDerivation rec {
-     for program in $out/bin/*; do
-       wrapProgram $program \
-         ''${qtWrapperArgs[@]} \
--        ''${gappsWrapperArgs[@]} \
-         --prefix PYTHONPATH : $PYTHONPATH \
-         --prefix PATH : ${poppler_utils.out}/bin
-     done
+See #154889 for unstable.
+
+Patch includes a test (which runs & passes) and existing tests pass.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162090
+base-commit: 1622abf0e7890a3dac995f6eb5a92f56819ae38e
