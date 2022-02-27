@@ -1,19 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipython: disable clipboard test on darwin (targeting master)
-Date: Sun, 27 Feb 2022 11:19:01 +0000
-Message-ID: <162047.r894490951@nixpkgs.nixlore.dev>
-In-Reply-To: <162047@nixpkgs.nixlore.dev>
-References: <162047@nixpkgs.nixlore.dev>
+Subject: Re: Lutris missing symbols
+Date: Sun, 27 Feb 2022 11:26:50 +0000
+Message-ID: <161945.c1053522475@nixpkgs.nixlore.dev>
+In-Reply-To: <161945@nixpkgs.nixlore.dev>
+References: <161945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162047#pullrequestreview-894490951
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161945#issuecomment-1053522475
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+![Screenshot_20220227_122559](https://user-images.githubusercontent.com/6344099/155880546-200d2b26-5bac-402a-965a-45019d705468.png)
 
-This is what I would do too, rather than stubbing out a fake pbcopy/pbpaste.
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+My RX 480 is also Vulkan capable.
