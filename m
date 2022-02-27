@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.phing: init at 2.17.1
-Date: Sun, 27 Feb 2022 10:57:54 +0000
-Message-ID: <161713.c1053496729@nixpkgs.nixlore.dev>
-In-Reply-To: <161713@nixpkgs.nixlore.dev>
-References: <161713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weconnect: 0.36.4 -> 0.37.0
+Date: Sun, 27 Feb 2022 11:02:44 +0000
+Message-ID: <161952.c1053500372@nixpkgs.nixlore.dev>
+In-Reply-To: <161952@nixpkgs.nixlore.dev>
+References: <161952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161713#issuecomment-1053496729
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161952#issuecomment-1053500372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/747
+Superseded by #162065
