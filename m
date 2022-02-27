@@ -1,20 +1,28 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switch-to-configuration: Document and test handling of socket-activated services
-Date: Sun, 27 Feb 2022 11:38:18 +0000
-Message-ID: <161838.c1053527144@nixpkgs.nixlore.dev>
-In-Reply-To: <161838@nixpkgs.nixlore.dev>
-References: <161838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanctity: init at 1.2.1
+Date: Sun, 27 Feb 2022 12:05:14 +0000
+Message-ID: <162007.rc815429965@nixpkgs.nixlore.dev>
+In-Reply-To: <162007.rc815398459@nixpkgs.nixlore.dev>
+References: <162007@nixpkgs.nixlore.dev> <162007.rc815398459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161838#issuecomment-1053527144
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007#discussion_r815429965
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth thank you for reviewing the change.
-The whole "ExecStop is taken from the new generation" is fixable but I won't do that until we agreed what to do with the other points you mentioned.
-Running the service in the new environment is imo acceptable because it's only very short and it increases general service availability.
-I do however not know each and every service in NixOS and I don't know if services could suffer from this behavior.
+> diff --git a/pkgs/tools/misc/sanctity/default.nix b/pkgs/tools/misc/sanctity/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "sanctity";
+> +  version = "0.7.3";
+> +
+> +  src = fetchGit {
+> +    url = "https://codeberg.org/papojari/sanctity.git";
+> +    ref = "refs/tags/v0.7.3";
+> +  };
 
-Do you have an alternative suggestion I can implement? If we don't come to an agreement I can redo this PR to only clean the code, add test cases, and add docs to at least have the current behavior properly specified and tested.
+Not that hash (the one specifying the commit), but the one verifying the content. The role is similar to `cargoSha256` . 
+An example of how to use fetchgit would be `pkgs/applications/audio/ardour/default.nix`
