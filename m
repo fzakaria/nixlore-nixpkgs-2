@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opendrop: init at 0.13.0
-Date: Fri, 25 Feb 2022 19:56:30 +0000
-Message-ID: <147127.c1051181541@nixpkgs.nixlore.dev>
-In-Reply-To: <147127@nixpkgs.nixlore.dev>
-References: <147127@nixpkgs.nixlore.dev>
+Subject: Re: Printer is not recognized when SANE is enabled
+Date: Sun, 27 Feb 2022 10:27:42 +0000
+Message-ID: <147217.c1053470000@nixpkgs.nixlore.dev>
+In-Reply-To: <147217@nixpkgs.nixlore.dev>
+References: <147217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147127#issuecomment-1051181541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147217#issuecomment-1053470000
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Nice find!
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/745
+Do I understand correctly that when the device is owned by lp scanning does not work and when it is owned by scanner printing does not work?
