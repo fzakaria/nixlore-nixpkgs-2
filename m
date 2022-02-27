@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquosctl: init at unstable-2014-04-06
-Date: Sun, 27 Feb 2022 21:07:08 +0000
-Message-ID: <162086.rc815491930@nixpkgs.nixlore.dev>
-In-Reply-To: <162086.rc815487925@nixpkgs.nixlore.dev>
-References: <162086@nixpkgs.nixlore.dev> <162086.rc815487925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texworks: 0.6.6 -> 0.6.7
+Date: Sun, 27 Feb 2022 21:16:27 +0000
+Message-ID: <162114.c1053684420@nixpkgs.nixlore.dev>
+In-Reply-To: <162114@nixpkgs.nixlore.dev>
+References: <162114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162086#discussion_r815491930
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162114#issuecomment-1053684420
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/aquosctl/default.nix b/pkgs/tools/misc/aquosctl/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +}:
-> +
-> +let
-> +  pname = "aquosctl";
-> +in
-> +stdenv.mkDerivation {
-> +  inherit pname;
-> +  version = "unstable-2014-04-06";
+Result of `nixpkgs-review pr 162114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'd rather use a let binding than make the whole derivation recursive.
+  1 package built:
+
+- texworks
