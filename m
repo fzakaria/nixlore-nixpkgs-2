@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.17.8 -> 0.17.17
-Date: Sun, 27 Feb 2022 06:57:12 +0000
-Message-ID: <162039.merged.1645945032@nixpkgs.nixlore.dev>
-In-Reply-To: <162039@nixpkgs.nixlore.dev>
-References: <162039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sanctity: init at 1.2.1
+Date: Sun, 27 Feb 2022 07:14:24 +0000
+Message-ID: <162007.rc815398459@nixpkgs.nixlore.dev>
+In-Reply-To: <162007.patch.53e39c44a709@nixpkgs.nixlore.dev>
+References: <162007@nixpkgs.nixlore.dev> <162007.patch.53e39c44a709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162039
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007#discussion_r815398459
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ce387ea40d8fe9b56efa46114b7221a4e443c70.
+> diff --git a/pkgs/tools/misc/sanctity/default.nix b/pkgs/tools/misc/sanctity/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "sanctity";
+> +  version = "0.7.3";
+> +
+> +  src = fetchGit {
+> +    url = "https://codeberg.org/papojari/sanctity.git";
+> +    ref = "refs/tags/v0.7.3";
+> +  };
+
+Please add sha256 hash?
