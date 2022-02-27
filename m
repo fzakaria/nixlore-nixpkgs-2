@@ -1,39 +1,48 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtsp-simple-server: 0.17.8 -> 0.17.17
-Date: Sun, 27 Feb 2022 02:42:45 +0000
-Message-ID: <162039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtsp-simple-server: 0.17.8 -> 0.17.17
+Date: Sun, 27 Feb 2022 02:42:46 +0000
+Message-ID: <162039.patch.9e609e9d81c0@nixpkgs.nixlore.dev>
+In-Reply-To: <162039@nixpkgs.nixlore.dev>
+References: <162039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162039/commits/9e609e9d81c0156163e1d0985f5858597fcf79e2
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162039
-base-commit: dc23e69491c746083210618e7b55dd1afb010621
+ pkgs/servers/rtsp-simple-server/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
+index 7be9b53fb9f3..b9ad0a3b5188 100644
+--- a/pkgs/servers/rtsp-simple-server/default.nix
++++ b/pkgs/servers/rtsp-simple-server/default.nix
+@@ -5,22 +5,20 @@
+ 
+ buildGoModule rec {
+   pname = "rtsp-simple-server";
+-  version = "0.17.8";
++  version = "0.17.17";
+ 
+   src = fetchFromGitHub {
+     owner = "aler9";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-wjF7XTiUw5lPSmNiHvqUz4ZswpzLBoYF9S25dL8VPMU=";
++    hash = "sha256-JHqD9/meOOqR5Uds03/YbhfTVm3QApM64oydB0VqTxM=";
+   };
+ 
+-  vendorSha256 = "sha256-rntfePkwNGnyPjIzjLJhBYLTcndHP605Ah/xPcM6sRo=";
++  vendorSha256 = "sha256-8ULyCg36yVSM2En82ZiB+CLak1vQPykgs/i2mNhgebg=";
+ 
+   # Tests need docker
+   doCheck = false;
+ 
+-  # In the future, we might need to switch to `main.Version`, considering:
+-  # https://github.com/aler9/rtsp-simple-server/issues/503
+   ldflags = [
+     "-X github.com/aler9/rtsp-simple-server/internal/core.version=v${version}"
+   ];
