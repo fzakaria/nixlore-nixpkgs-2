@@ -1,25 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] html-xml-utils: 8.2 -> 8.3
-Date: Sun, 27 Feb 2022 15:01:07 +0000
-Message-ID: <161996.r894513423@nixpkgs.nixlore.dev>
-In-Reply-To: <161996@nixpkgs.nixlore.dev>
-References: <161996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.19.0 -> 0.20.0
+Date: Sun, 27 Feb 2022 15:14:16 +0000
+Message-ID: <162051.merged.1645974856@nixpkgs.nixlore.dev>
+In-Reply-To: <162051@nixpkgs.nixlore.dev>
+References: <162051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161996#pullrequestreview-894513423
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162051
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 161996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- html-xml-utils
-
-Binaries working
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 9a9df2bf91b3aca341e8f7f84e843b9106b83b22.
