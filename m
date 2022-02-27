@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] php: Update extensions and packages
-Date: Sun, 27 Feb 2022 10:59:19 +0000
-Message-ID: <158098.c1053497686@nixpkgs.nixlore.dev>
+Date: Sun, 27 Feb 2022 11:00:34 +0000
+Message-ID: <158098.c1053498558@nixpkgs.nixlore.dev>
 In-Reply-To: <158098@nixpkgs.nixlore.dev>
 References: <158098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#issuecomment-1053497686
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#issuecomment-1053498558
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/747
+Going to merge conflicts asap.
