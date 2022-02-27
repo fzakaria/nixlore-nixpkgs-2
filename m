@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bamf: 0.5.5 -> 0.5.6
-Date: Sun, 27 Feb 2022 12:19:00 +0000
-Message-ID: <162041.r894496430@nixpkgs.nixlore.dev>
-In-Reply-To: <162041@nixpkgs.nixlore.dev>
-References: <162041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] soundfile: Fix build on aarch64-darwin
+Date: Sun, 27 Feb 2022 13:15:09 +0000
+Message-ID: <161668.c1053553137@nixpkgs.nixlore.dev>
+In-Reply-To: <161668@nixpkgs.nixlore.dev>
+References: <161668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162041#pullrequestreview-894496430
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668#issuecomment-1053553137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changes look okay.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/748
