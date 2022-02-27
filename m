@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 7.13.0 -> 8.2.0
-Date: Thu, 24 Feb 2022 11:57:27 +0000
-Message-ID: <150182.closed.1645703847@nixpkgs.nixlore.dev>
-In-Reply-To: <150182@nixpkgs.nixlore.dev>
-References: <150182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: enable parallel building
+Date: Sun, 27 Feb 2022 21:03:22 +0000
+Message-ID: <150128.c1053680609@nixpkgs.nixlore.dev>
+In-Reply-To: <150128@nixpkgs.nixlore.dev>
+References: <150128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150182
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150128#issuecomment-1053680609
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I changed the PR to enable parallel building only from ocaml 4.08 (released in 2019) on.
