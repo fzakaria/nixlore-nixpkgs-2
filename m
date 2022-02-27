@@ -1,39 +1,61 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_14: 2022-01-07 -> 14.0.0-rc1
-Date: Sun, 27 Feb 2022 22:24:34 +0000
-Message-ID: <162126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_{git,14}: Replace tabs in lld/default.nix
+Date: Sun, 27 Feb 2022 22:24:35 +0000
+Message-ID: <162126.patch.45cd41de2359@nixpkgs.nixlore.dev>
+In-Reply-To: <162126@nixpkgs.nixlore.dev>
+References: <162126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162126/commits/45cd41de23593be4ab1da45546b883ef14f3e596
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This fixes a CI warning [0]:
+Run cat "$HOME/changed_files" | xargs -r editorconfig-checker -disable-indent-size
+pkgs/development/compilers/llvm/14/lld/default.nix:
+	28: Wrong indent style found (tabs instead of spaces)
+	29: Wrong indent style found (tabs instead of spaces)
+	30: Wrong indent style found (tabs instead of spaces)
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[0]: https://github.com/NixOS/nixpkgs/runs/5351700772
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162126
-base-commit: 899f4107a4ceff0a32b71c648a74970837d0e6ad
+ pkgs/development/compilers/llvm/14/lld/default.nix  | 6 +++---
+ pkgs/development/compilers/llvm/git/lld/default.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/14/lld/default.nix b/pkgs/development/compilers/llvm/14/lld/default.nix
+index cdd2f5f0fa7f..fe655c761129 100644
+--- a/pkgs/development/compilers/llvm/14/lld/default.nix
++++ b/pkgs/development/compilers/llvm/14/lld/default.nix
+@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
+-	# On Darwin the llvm-config is perhaps not working fine as the
+-	# LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
+-	# the include path is not correct.
++    # On Darwin the llvm-config is perhaps not working fine as the
++    # LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
++    # the include path is not correct.
+     ./fix-root-src-dir.patch
+   ];
+ 
+diff --git a/pkgs/development/compilers/llvm/git/lld/default.nix b/pkgs/development/compilers/llvm/git/lld/default.nix
+index cdd2f5f0fa7f..fe655c761129 100644
+--- a/pkgs/development/compilers/llvm/git/lld/default.nix
++++ b/pkgs/development/compilers/llvm/git/lld/default.nix
+@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
+-	# On Darwin the llvm-config is perhaps not working fine as the
+-	# LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
+-	# the include path is not correct.
++    # On Darwin the llvm-config is perhaps not working fine as the
++    # LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
++    # the include path is not correct.
+     ./fix-root-src-dir.patch
+   ];
+ 
