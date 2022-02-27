@@ -1,18 +1,16 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nghttp2: 1.43.0 -> 1.47.0
-Date: Sun, 27 Feb 2022 15:56:10 +0000
-Message-ID: <162093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nghttp2: 1.43.0 -> 1.47.0
+Date: Sun, 27 Feb 2022 15:56:11 +0000
+Message-ID: <162093.patch.32dbdc4388bf@nixpkgs.nixlore.dev>
+In-Reply-To: <162093@nixpkgs.nixlore.dev>
+References: <162093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162093/commits/32dbdc4388bf10e6939da4e5877dfbb93d0cdda8
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-Update nghttp2 apps and lib.
 
 Refactor of the feature switches as there was some invalid combinations.
 {c-ares,libev,openssl,zlib} are all strictly needed if we want to build
@@ -27,32 +25,201 @@ TZDATA environment variable and the `CUnit` tool.
 Those tests are made optionals as we don't want to scope `cunit` and
 `tzdata` when bootstrapping `fetchurl`.
 
-Also install the Bash completions for `h2load`, `nghttp`, `nghttpd` and `nghttpx`.
+Also install the Bash completions for h2load, nghttp, nghttpd and nghttpx.
 
 Finally, add `c0bw3b` as maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162093
-base-commit: ccd4b93696ed7ee618ad3c54b512b155b0f83c43
+ .../development/libraries/nghttp2/default.nix | 106 +++++++++++-------
+ pkgs/top-level/all-packages.nix               |   6 +-
+ pkgs/top-level/python-packages.nix            |   3 +-
+ 3 files changed, 68 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
+index bd639ec3041a..4f22047c5a99 100644
+--- a/pkgs/development/libraries/nghttp2/default.nix
++++ b/pkgs/development/libraries/nghttp2/default.nix
+@@ -1,90 +1,110 @@
+-{ lib, stdenv, fetchurl, pkg-config
++{ lib
++, stdenv
++, fetchurl
++, installShellFiles
++, pkg-config
+ 
+-# Optional Dependencies
+-, openssl ? null, zlib ? null
+-, enableLibEv ? !stdenv.hostPlatform.isWindows, libev ? null
+-, enableCAres ? !stdenv.hostPlatform.isWindows, c-ares ? null
+-, enableHpack ? false, jansson ? null
++# Optional dependencies
++, enableApp ? with stdenv.hostPlatform; !isWindows && !isStatic
++, c-ares ? null, libev ? null, openssl ? null, zlib ? null
+ , enableAsioLib ? false, boost ? null
+ , enableGetAssets ? false, libxml2 ? null
++, enableHpack ? false, jansson ? null
+ , enableJemalloc ? false, jemalloc ? null
+-, enableApp ? with stdenv.hostPlatform; !isWindows && !isStatic
+ , enablePython ? false, python ? null, cython ? null, ncurses ? null, setuptools ? null
+ 
++# Unit tests ; on Darwin CUnit brings an additional dependency on ncurses which is inconvenient here
++, enableTests ? (!stdenv.isDarwin), cunit ? null, tzdata ? null
++
+ # downstream dependencies, for testing
+ , curl
+ , libsoup
+ }:
+ 
+-# Note: this package is used for bootstrapping fetchurl, and thus
+-# cannot use fetchpatch! All mutable patches (generated by GitHub or
+-# cgit) that are needed here should be included directly in Nixpkgs as
+-# files.
++# Note: this package is used for bootstrapping fetchurl, and thus cannot use fetchpatch!
++# All mutable patches (generated by GitHub or cgit) that are needed here
++# should be included directly in Nixpkgs as files.
+ 
+-assert enableHpack -> jansson != null;
++assert enableApp -> c-ares != null && libev != null && openssl != null && zlib != null;
+ assert enableAsioLib -> boost != null;
+-assert enableGetAssets -> libxml2 != null;
+-assert enableJemalloc -> jemalloc != null;
++assert enableGetAssets -> enableApp == true && libxml2 != null;
++assert enableHpack -> enableApp == true && jansson != null;
++assert enableJemalloc -> enableApp == true && jemalloc != null;
+ assert enablePython -> python != null && cython != null && ncurses != null && setuptools != null;
+-
+-let inherit (lib) optional optionals optionalString; in
++assert enableTests -> cunit != null && tzdata != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "nghttp2";
+-  version = "1.43.0";
++  version = "1.47.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "0qhgyphzdv72dgdfxin2xbk9623za3jwbcvhhaxixiwp6djj8vsm";
++    sha256 = "11d6w8iqrhnxmjd9ss9fzf66f7a32d48h2ihyk1580lg8d3rkj07";
+   };
+ 
+   outputs = [ "bin" "out" "dev" "lib" ]
+-    ++ optional enablePython "python";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ]
+-    ++ optional enableLibEv libev
+-    ++ [ zlib ]
+-    ++ optional enableCAres c-ares
+-    ++ optional enableHpack jansson
+-    ++ optional enableAsioLib boost
+-    ++ optional enableGetAssets libxml2
+-    ++ optional enableJemalloc jemalloc
+-    ++ optionals enablePython [ python ncurses setuptools ];
++    ++ lib.optionals (enablePython) [ "python" ];
++
++  nativeBuildInputs = [ pkg-config ]
++    ++ lib.optionals (enableApp) [ installShellFiles ]
++    ++ lib.optionals (enablePython) [ cython ];
++
++  buildInputs = lib.optionals enableApp [ c-ares libev openssl zlib ]
++    ++ lib.optionals (enableAsioLib) [ boost ]
++    ++ lib.optionals (enableGetAssets) [ libxml2 ]
++    ++ lib.optionals (enableHpack) [ jansson ]
++    ++ lib.optionals (enableJemalloc) [ jemalloc ]
++    ++ lib.optionals (enablePython) [ python ncurses setuptools ];
+ 
+   enableParallelBuilding = true;
+ 
+   configureFlags = [
+-    "--with-spdylay=no"
+     "--disable-examples"
+     (lib.enableFeature enableApp "app")
+-  ] ++ optional enableAsioLib "--enable-asio-lib --with-boost-libdir=${boost}/lib"
+-    ++ (if enablePython then [
+-    "--with-cython=${cython}/bin/cython"
+-  ] else [
+-    "--disable-python-bindings"
+-  ]);
+-
+-  preInstall = optionalString enablePython ''
++  ] ++ lib.optionals (enableAsioLib) [ "--enable-asio-lib" "--with-boost-libdir=${boost}/lib" ]
++    ++ lib.optionals (enablePython) [ "--with-cython=${cython}/bin/cython" ];
++
++  # Unit tests require CUnit and setting TZDIR environment variable
++  doCheck = enableTests;
++  checkInputs = lib.optionals (enableTests) [ cunit tzdata ];
++  preCheck = lib.optionalString (enableTests) ''
++    export TZDIR=${tzdata}/share/zoneinfo
++  '';
++
++  preInstall = lib.optionalString (enablePython) ''
+     mkdir -p $out/${python.sitePackages}
+     # convince installer it's ok to install here
+     export PYTHONPATH="$PYTHONPATH:$out/${python.sitePackages}"
+   '';
+-  postInstall = optionalString enablePython ''
++  postInstall = lib.optionalString (enablePython) ''
+     mkdir -p $python/${python.sitePackages}
+     mv $out/${python.sitePackages}/* $python/${python.sitePackages}
++    rm -r $out/lib
++  '' + lib.optionalString (enableApp) ''
++    installShellCompletion --bash doc/bash_completion/{h2load,nghttp,nghttpd,nghttpx}
+   '';
+ 
+-  #doCheck = true;  # requires CUnit ; currently failing at test_util_localtime_date in util_test.cc
+-
+   passthru.tests = {
+     inherit curl libsoup;
+   };
+ 
+   meta = with lib; {
++    description = "HTTP/2 C library and tools";
++    longDescription = ''
++      nghttp2 is an implementation of the HyperText Transfer Protocol version 2 in C.
++      The framing layer of HTTP/2 is implemented as a reusable C library. On top of that,
++      we have implemented an HTTP/2 client, server and proxy. We have also developed
++      load test and benchmarking tools for HTTP/2.
++      An HPACK encoder and decoder are available as a public API.
++      We have Python bindings of this library, but we do not have full code coverage yet.
++      An experimental high level C++ library is also available.
++    '';
++
+     homepage = "https://nghttp2.org/";
+-    description = "A C implementation of HTTP/2";
++    changelog = "https://github.com/nghttp2/nghttp2/releases/tag/v${version}";
++    # News articles with changes summary can be found here: https://nghttp2.org/blog/archives/
+     license = licenses.mit;
++    maintainers = with maintainers; [ c0bw3b ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c02073b649f8..f9438574770f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -652,9 +652,9 @@ with pkgs;
+         };
+         nghttp2 = buildPackages.nghttp2.override {
+           fetchurl = stdenv.fetchurlBoot;
+-          inherit zlib pkg-config openssl;
+-          c-ares = buildPackages.c-ares.override { fetchurl = stdenv.fetchurlBoot; };
+-          libev = buildPackages.libev.override { fetchurl = stdenv.fetchurlBoot; };
++          inherit pkg-config;
++          enableApp = false; # curl just needs libnghttp2
++          enableTests = false; # avoids bringing `cunit` and `tzdata` into scope
+         };
+       });
+     };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 18198e5595a5..95a451ec6d86 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5473,7 +5473,8 @@ in {
+   nghttp2 = (toPythonModule (pkgs.nghttp2.override {
+     inherit (self) python cython setuptools;
+     inherit (pkgs) ncurses;
+-    enablePython = true;
++    enableApp = false; # build only libnghttp2 ...
++    enablePython = true; # ... and its Python bindings
+   })).python;
+ 
+   nibabel = callPackage ../development/python-modules/nibabel { };
