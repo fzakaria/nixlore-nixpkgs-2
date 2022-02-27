@@ -1,15 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htslib: 1.14 -> 1.15
-Date: Sun, 27 Feb 2022 23:18:39 +0000
-Message-ID: <161931.merged.1646003919@nixpkgs.nixlore.dev>
-In-Reply-To: <161931@nixpkgs.nixlore.dev>
-References: <161931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimalloc: 2.0.2 -> 2.0.5
+Date: Sun, 27 Feb 2022 23:20:32 +0000
+Message-ID: <162042.c1053718443@nixpkgs.nixlore.dev>
+In-Reply-To: <162042@nixpkgs.nixlore.dev>
+References: <162042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162042#issuecomment-1053718443
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24383df9d1463965ac43a924337c722abff04574.
+On macos 10.15:
+
+```
+[1/40] Building C object CMakeFiles/mimalloc.dir/src/random.c.o
+FAILED: CMakeFiles/mimalloc.dir/src/random.c.o 
+/nix/store/18i795dcmzx2jlc7560nf65qybp0y41p-clang-wrapper-11.1.0/bin/clang -DMI_MALLOC_OVERRIDE -DMI_OSX_INTERPOSE=1 -DMI_OSX_ZONE=1 -DMI_SHARED_LIB -DMI_SHARED_LIB_EXPORT -Dmimalloc_EXPORTS -I/tmp/nix-build-mimalloc-2.0.5.drv-0/source/include -O3 -DNDEBUG -fPIC -Wall -Wextra -Wno-unknown-pragmas -fvisibility=hidden -Wstrict-prototypes -Wpedantic -Wno-static-in-inline -ftls-model=initial-exec -fno-builtin-malloc -std=gnu11 -MD -MT CMakeFiles/mimalloc.dir/src/random.c.o -MF CMakeFiles/mimalloc.dir/src/random.c.o.d -o CMakeFiles/mimalloc.dir/src/random.c.o -c /tmp/nix-build-mimalloc-2.0.5.drv-0/source/src/random.c
+In file included from /tmp/nix-build-mimalloc-2.0.5.drv-0/source/src/random.c:198:
+/nix/store/c5jrszdq2hy3hj9rpyx3hk9gba60wd1d-Libsystem-1238.60.2/include/CommonCrypto/CommonRandom.h:35:9: error: unknown type name 'CCCryptorStatus'
+typedef CCCryptorStatus CCRNGStatus;
+        ^
+1 error generated.
+
+```
