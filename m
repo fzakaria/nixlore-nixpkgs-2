@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hg-evolve: 10.4.1 -> 10.5.0
-Date: Sun, 27 Feb 2022 11:06:40 +0000
-Message-ID: <161950.c1053503777@nixpkgs.nixlore.dev>
-In-Reply-To: <161950@nixpkgs.nixlore.dev>
-References: <161950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipython: disable clipboard test on darwin (targeting master)
+Date: Sun, 27 Feb 2022 11:19:01 +0000
+Message-ID: <162047.r894490951@nixpkgs.nixlore.dev>
+In-Reply-To: <162047@nixpkgs.nixlore.dev>
+References: <162047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161950#issuecomment-1053503777
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162047#pullrequestreview-894490951
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+This is what I would do too, rather than stubbing out a fake pbcopy/pbpaste.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
