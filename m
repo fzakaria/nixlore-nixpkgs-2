@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: update script fixed
-Date: Sun, 27 Feb 2022 23:05:49 +0000
-Message-ID: <161906.r894558181@nixpkgs.nixlore.dev>
-In-Reply-To: <161906@nixpkgs.nixlore.dev>
-References: <161906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] gitlab: 14.7.3 -> 14.7.4
+Date: Sun, 27 Feb 2022 23:11:32 +0000
+Message-ID: <161971.r894558868@nixpkgs.nixlore.dev>
+In-Reply-To: <161971@nixpkgs.nixlore.dev>
+References: <161971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161906#pullrequestreview-894558181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161971#pullrequestreview-894558868
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 161906 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 161971 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- k3s
+- gitaly
+- gitlab
+- gitlab-ee
+- gitlab-workhorse
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
