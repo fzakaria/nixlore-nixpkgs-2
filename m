@@ -1,45 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/79] speex: patch zero division vector in wave header parser
-Date: Mon, 28 Feb 2022 09:23:38 +0000
-Message-ID: <162184.patch.ed065cad8eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/79] Merge release-21.11 into staging-next-21.11
+Date: Mon, 28 Feb 2022 09:23:39 +0000
+Message-ID: <162184.patch.fff6d2126db5@nixpkgs.nixlore.dev>
 In-Reply-To: <162184@nixpkgs.nixlore.dev>
 References: <162184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/ed065cad8eebcab36547c06e88efcc802d341b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/fff6d2126db5256a33c8ea22061a72d1df731dc8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-23903
-(cherry picked from commit 1eb584fc1521a352a6ff39c3605b218c6db1881f)
----
- pkgs/development/libraries/speex/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/speex/default.nix b/pkgs/development/libraries/speex/default.nix
-index 9633f435fb8e..ff59ea82f9be 100644
---- a/pkgs/development/libraries/speex/default.nix
-+++ b/pkgs/development/libraries/speex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, fftw, speexdsp }:
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, pkg-config, fftw, speexdsp }:
- 
- stdenv.mkDerivation rec {
-   name = "speex-1.2.0";
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-     sed -i '/AC_CONFIG_MACRO_DIR/i PKG_PROG_PKG_CONFIG' configure.ac
-   '';
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-23903.patch";
-+      url = "https://github.com/xiph/speex/commit/870ff845b32f314aec0036641ffe18aba4916887.patch";
-+      sha256 = "sha256-uEMDhDTw/LIWNPPCXW6kF+udBmNO88G/jJTojAA9fs8=";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" "doc" ];
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+[nixlore: commit fff6d2126db5256a33c8ea22061a72d1df731dc8 is a merge and has no patch of its own.]
