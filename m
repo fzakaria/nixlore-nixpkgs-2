@@ -1,13 +1,13 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/1password-gui: init at 8.6.0
-Date: Mon, 28 Feb 2022 18:30:14 +0000
-Message-ID: <158670.rc816147132@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 18:53:51 +0000
+Message-ID: <158670.rc816164322@nixpkgs.nixlore.dev>
 In-Reply-To: <158670.rc801943093@nixpkgs.nixlore.dev>
 References: <158670@nixpkgs.nixlore.dev> <158670.rc801943093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158670#discussion_r816147132
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158670#discussion_r816164322
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    environment.systemPackages = [ package ];
 > +    users.groups.onepassword.gid = cfg.groupId;
 
-@pennae I've discovered that we can't be *completely* random in the `gid` choice. Basically, 1Password requires that the `gid` be >= 1000. Is there a way for me to restrict that? Alternatively, would the team be open to me adding a new mechanism for restricting the `gid`, similar to `subGidRanges` that apply to users?
+that does sound ... rather problematic :confused: a static "large" gid could interfere with mutableUsers = false, so that's out immediately. adding a valid range for each gid *should* be possible but could also have unfortunate effects unless the range given are excessively large. adding that option should certainly be possible, but no idea whether it would be acceptable to others. feels like the better solution would be to somehow get 1password to accept gids < 1000 as well, but no clue what that would take :(
