@@ -1,40 +1,51 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/12]_libwnck:_40.0_=E2=86=92_40.1?=
-Date: Mon, 28 Feb 2022 14:20:13 +0000
-Message-ID: <162229.patch.2d221a2a5643@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] libgda6: fix build
+Date: Mon, 28 Feb 2022 14:20:14 +0000
+Message-ID: <162229.patch.165df3b4e130@nixpkgs.nixlore.dev>
 In-Reply-To: <162229@nixpkgs.nixlore.dev>
 References: <162229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162229/commits/2d221a2a564361524537bbdfd375152f1736a158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162229/commits/165df3b4e130fe08d197588f845379edce40c184
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libwnck/-/compare/40.0...40.1
 ---
- pkgs/development/libraries/libwnck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libgda/6.x.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/libraries/libwnck/default.nix b/pkgs/development/libraries/libwnck/default.nix
-index c78cc192a7cf..9f92ed5fd459 100644
---- a/pkgs/development/libraries/libwnck/default.nix
-+++ b/pkgs/development/libraries/libwnck/default.nix
-@@ -21,14 +21,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwnck";
--  version = "40.0";
-+  version = "40.1";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "MMt5qDn5DNZvPiAvP5jLUWb6DNm5LrVxrZxHCkMCHYM=";
-+    sha256 = "AxNPoRTvP740B1qoNnj1iqLevp/O9OojwHeeKGAdZhE=";
+diff --git a/pkgs/development/libraries/libgda/6.x.nix b/pkgs/development/libraries/libgda/6.x.nix
+index 28235d65d98a..c02c6116e648 100644
+--- a/pkgs/development/libraries/libgda/6.x.nix
++++ b/pkgs/development/libraries/libgda/6.x.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , intltool
+ , meson
+@@ -37,6 +38,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0w564z7krgjk19r39mi5qn4kggpdg9ggbyn9pb4aavb61r14npwr";
    };
  
++  patches = [
++    # Fix undefined behavior
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libgda/-/commit/657b2f8497da907559a6769c5b1d2d7b5bd40688.patch";
++      sha256 = "Qx4S9KQsTAr4M0QJi0Xr5kKuHSp4NwZJHoRPYyxIyTk=";
++    })
++
++    # Fix building vapi
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libgda/-/commit/57f618a3b2a3758ee3dcbf9bbdc566122dd8566d.patch";
++      sha256 = "pyfymUd61m1kHaGyMbUQMma+szB8mlqGWwcFBBQawf8=";
++    })
++  ];
++
    nativeBuildInputs = [
+     pkg-config
+     intltool
