@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signald: 0.15.0 -> 0.17.0
-Date: Mon, 28 Feb 2022 15:58:45 +0000
-Message-ID: <161956.merged.1646063925@nixpkgs.nixlore.dev>
-In-Reply-To: <161956@nixpkgs.nixlore.dev>
-References: <161956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 5.9 -> 5.9.1
+Date: Mon, 28 Feb 2022 17:28:14 +0000
+Message-ID: <161899.r895387610@nixpkgs.nixlore.dev>
+In-Reply-To: <161899@nixpkgs.nixlore.dev>
+References: <161899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161956
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161899#pullrequestreview-895387610
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa688ca64ef75530ee4edbb9a18b87f785cfac44.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
