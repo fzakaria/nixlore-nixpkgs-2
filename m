@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.oslo-db: 11.1.0 -> 11.2.0
-Date: Mon, 28 Feb 2022 10:52:21 +0000
-Message-ID: <162125.merged.1646045541@nixpkgs.nixlore.dev>
-In-Reply-To: <162125@nixpkgs.nixlore.dev>
-References: <162125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles: 2022.2.14-trento -> 2022.2.28-trento-1
+Date: Mon, 28 Feb 2022 10:52:55 +0000
+Message-ID: <162122.c1054130400@nixpkgs.nixlore.dev>
+In-Reply-To: <162122@nixpkgs.nixlore.dev>
+References: <162122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162125
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162122#issuecomment-1054130400
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1db6cab79ff1d1f1425bee624da03b81b5d85c99.
+@psydvl Bottles 2022.2.28-trento-1 has just been [released](https://github.com/bottlesdevs/Bottles/releases/tag/2022.2.28-trento-1).
