@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add Elixir configuration settings format
-Date: Mon, 28 Feb 2022 17:32:36 +0000
-Message-ID: <119049.rc816105492@nixpkgs.nixlore.dev>
-In-Reply-To: <119049.patch.39fb17a7ed0e@nixpkgs.nixlore.dev>
-References: <119049@nixpkgs.nixlore.dev> <119049.patch.39fb17a7ed0e@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 17:36:07 +0000
+Message-ID: <119049.rc816108095@nixpkgs.nixlore.dev>
+In-Reply-To: <119049.rc816105492@nixpkgs.nixlore.dev>
+References: <119049@nixpkgs.nixlore.dev> <119049.rc816105492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119049#discussion_r816105492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119049#discussion_r816108095
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +              check = isElixirType "raw";
 > +            };
 
-Currently the main `elixirConf.type` just uses the standard `lib.types.*` for checking and merging, meaning that values constructed with `mkRaw` is not taken into account, which messes up the merging of values.
+Here's another example of how merging is messed up:
+
+```
+nix-repl> elixirConf = pkgs.formats.elixirConf {}                                                        
+
+nix-repl> elixirConf.lib.types.rawElixir.merge [] [{ value = elixirConf.lib.mkRaw "foo"; } { value = elixirConf.lib.mkRaw "bar"; }]
+{ _elixirType = "raw"; value = "bar"; }
+```
+
+(one definition gets ignored)
