@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sebastian Pipping" <sebastian@pipping.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/79] Merge pull request #160895 from NixOS/backport-160470-to-staging-21.11
-Date: Mon, 28 Feb 2022 09:23:55 +0000
-Message-ID: <162184.patch.27627149b74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/79] expat: 2.4.5 -> 2.4.6
+Date: Mon, 28 Feb 2022 09:23:56 +0000
+Message-ID: <162184.patch.eb722edfb3fe@nixpkgs.nixlore.dev>
 In-Reply-To: <162184@nixpkgs.nixlore.dev>
 References: <162184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/27627149b74a32bd8550253280a18cb76d6ebc6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/eb722edfb3fec0da19fc255cb9d9c9d9563f0219
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 27627149b74a32bd8550253280a18cb76d6ebc6a is a merge and has no patch of its own.]
+(cherry picked from commit 08bd5cbf9c3171698f61081b85e254b52dbaa092)
+---
+ pkgs/development/libraries/expat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
+index 77ad698dc7f0..a6f1bbd25e06 100644
+--- a/pkgs/development/libraries/expat/default.nix
++++ b/pkgs/development/libraries/expat/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "expat";
+-  version = "2.4.5";
++  version = "2.4.6";
+ 
+   src = fetchurl {
+     url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-8q+Px83GOoeSDaOM1tEssRPDw6P0N0lbG2VB4M/zJXk=";
++    sha256 = "sha256-3lV5S3qbwhSFL9wHW+quzYVO/hNhWX5iaO6HlGlRKJs=";
+   };
+ 
+   outputs = [ "out" "dev" ]; # TODO: fix referrers
