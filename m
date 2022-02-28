@@ -1,45 +1,66 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove meutraa
-Date: Mon, 28 Feb 2022 00:58:10 +0000
-Message-ID: <162132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove meutraa
+Date: Mon, 28 Feb 2022 00:58:11 +0000
+Message-ID: <162132.patch.f73cd8791379@nixpkgs.nixlore.dev>
+In-Reply-To: <162132@nixpkgs.nixlore.dev>
+References: <162132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162132/commits/f73cd879137938f275513b194d8fdfe14afff499
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When I was making PR of android-studio and "at" all maintainers,  
-I found one of maintainer "meutraa" deleted the account.
-
-"meutraa" added by #93558, he/she is maintainer of android-studio and mm.
-
-So I wrote an email for asking how we deal with, the reply says we can remove it.
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162132
-base-commit: 9783ef308da620a48a9849d977dd1dfdf7f9ba45
+ maintainers/maintainer-list.nix                             | 6 ------
+ pkgs/applications/editors/android-studio/common.nix         | 6 +++---
+ .../networking/instant-messengers/mm/default.nix            | 2 +-
+ 3 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a55256a7ea42..435e272765e1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7904,12 +7904,6 @@
+     github = "kira-bruneau";
+     githubId = 382041;
+   };
+-  meutraa = {
+-    email = "paul+nixpkgs@lost.host";
+-    name = "Paul Meredith";
+-    github = "meutraa";
+-    githubId = 68550871;
+-  };
+   mephistophiles = {
+     email = "mussitantesmortem@gmail.com";
+     name = "Maxim Zhukov";
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 9e0907147b88..12324088b040 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -216,9 +216,9 @@ in runCommand
+       # source-code itself).
+       platforms = [ "x86_64-linux" ];
+       maintainers = with maintainers; rec {
+-        stable = [ meutraa fabianhjr ];
+-        beta = [ meutraa fabianhjr ];
+-        canary = [ meutraa fabianhjr ];
++        stable = [ fabianhjr ];
++        beta = [ fabianhjr ];
++        canary = [ fabianhjr ];
+         dev = canary;
+       }."${channel}";
+     };
+diff --git a/pkgs/applications/networking/instant-messengers/mm/default.nix b/pkgs/applications/networking/instant-messengers/mm/default.nix
+index c8f24e72a9ae..ce4963df01e8 100644
+--- a/pkgs/applications/networking/instant-messengers/mm/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mm/default.nix
+@@ -16,6 +16,6 @@ buildGoModule {
+     description = "A file system based matrix client";
+     homepage = "https://git.lost.host/meutraa/mm";
+     license = licenses.isc;
+-    maintainers = with maintainers; [ meutraa ];
++    maintainers = with maintainers; [ ];
+   };
+ }
