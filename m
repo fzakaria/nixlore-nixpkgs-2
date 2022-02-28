@@ -1,39 +1,35 @@
-From: "grnnja" <grnnja@users.noreply.github.com>
+From: "grnnja" <grnnja@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jflap: init at 7.1
-Date: Mon, 28 Feb 2022 08:14:36 +0000
-Message-ID: <162172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add grnnja
+Date: Mon, 28 Feb 2022 08:14:37 +0000
+Message-ID: <162172.patch.369bc63ae732@nixpkgs.nixlore.dev>
+In-Reply-To: <162172@nixpkgs.nixlore.dev>
+References: <162172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162172/commits/369bc63ae7327833830469fc137562fba636b95e
 X-GitHub-Login: grnnja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162172
-base-commit: aa58db21c659e63ca4b5bdaf85845a406092998a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a55256a7ea42..26eeec1e1f56 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4638,6 +4638,12 @@
+     githubId = 343415;
+     name = "Greg Roodt";
+   };
++  grnnja = {
++    email = "grnnja@gmail.com";
++    github = "grnnja";
++    githubId = 31556469;
++    name = "Prem Netsuwan";
++  };
+   gruve-p = {
+     email = "groestlcoin@gmail.com";
+     github = "gruve-p";
