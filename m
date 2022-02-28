@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certipy: 2.0.7 -> 2.0.9
-Date: Mon, 28 Feb 2022 02:44:45 +0000
-Message-ID: <162140.patch.1639ba3e819a@nixpkgs.nixlore.dev>
-In-Reply-To: <162140@nixpkgs.nixlore.dev>
-References: <162140@nixpkgs.nixlore.dev>
+Subject: hplip fails to build on `aarch64-linux` for multiple reasons
+Date: Mon, 28 Feb 2022 02:47:19 +0000
+Message-ID: <162141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162140/commits/1639ba3e819abcae801647e89f72c37949261822
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162141
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/certipy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The recent fixes to disable `imageProcessor` in hplip didn't seem to properly work on `aarch64-linux`, making the whole package fail with a cryptic error. Additionally, due to a **dependency failure in PyQt5**, the package further refuses to build unless it's disabled.
 
-diff --git a/pkgs/tools/security/certipy/default.nix b/pkgs/tools/security/certipy/default.nix
-index c6b0efe28a2c..8bf3e6983b6d 100644
---- a/pkgs/tools/security/certipy/default.nix
-+++ b/pkgs/tools/security/certipy/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "certipy";
--  version = "2.0.7";
-+  version = "2.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "ly4k";
-     repo = "Certipy";
-     rev = version;
--    hash = "sha256-/89TO/Dzj53bxndLgMIPCaL3axXJUEpX07+25xtnmws=";
-+    hash = "sha256-84nGRKZ0UlMDAZ1Wo5Hgy9XSAyEh0Tio9+3OZVFZG5k=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. be an aarch64-linux user
+2. `nix build nixpkgs#hplip`
+3. watch it fail due to PyQt5 failure
+4. Realize that PyQt5 support can be disabled
+5. `nix build --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.aarch64-linux.hplip.override { withQt5 = false; }'`
+6. Watch it fail again with `-lImageProcessor`-related errors
+
+### Expected behavior
+hplip works
+
+### Screenshots
+n/a
+
+### Additional context
+Current unstable as of writing this is `github:nixos/nixpkgs/7f9b6e2babf232412682c09e57ed666d8f84ac2d`.
+
+### Notify maintainers
+
+cc @ttuegel as maintainer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162141
