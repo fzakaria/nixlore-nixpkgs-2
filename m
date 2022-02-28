@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.slixmpp: 1.7.1 -> 1.8.0.1
-Date: Mon, 28 Feb 2022 05:24:19 +0000
-Message-ID: <162157.patch.51bbbb19ed24@nixpkgs.nixlore.dev>
-In-Reply-To: <162157@nixpkgs.nixlore.dev>
-References: <162157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: fix protobuf support
+Date: Mon, 28 Feb 2022 05:24:51 +0000
+Message-ID: <162152.c1053903483@nixpkgs.nixlore.dev>
+In-Reply-To: <162152@nixpkgs.nixlore.dev>
+References: <162152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162157/commits/51bbbb19ed244d766c0079cfd11b7435f750ad9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162152#issuecomment-1053903483
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slixmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-index f28708bdf03b..4a4386ff5bc0 100644
---- a/pkgs/development/python-modules/slixmpp/default.nix
-+++ b/pkgs/development/python-modules/slixmpp/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "slixmpp";
--  version = "1.7.1";
-+  version = "1.8.0.1";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-mvg23FdHJZeIZRcm8GLWmm9DDTBt29jmsUHB/smVSec=";
-+    sha256 = "sha256-J3znZl77jST94KhUBQcCxSK0qnsVWIYTG6u3po5FHh8=";
-   };
- 
-   patches = [
+ofborg doesn't seem to start and since this is urgent and trivial, I'll merge.
