@@ -1,15 +1,15 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jax` build failure on x86_64-linux as of `426a50f0`
+Subject: Re: [PATCH 0/1] python3Packages.jax: fix MKL-enabled build on Intel CPUs
 Date: Mon, 28 Feb 2022 18:45:43 +0000
-Message-ID: <161960.closed.1646073943@nixpkgs.nixlore.dev>
-In-Reply-To: <161960@nixpkgs.nixlore.dev>
-References: <161960@nixpkgs.nixlore.dev>
+Message-ID: <162055.merged.1646073943@nixpkgs.nixlore.dev>
+In-Reply-To: <162055@nixpkgs.nixlore.dev>
+References: <162055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162055
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as baf990a73a6dd7d54ecfc88e2bb406e6be1bc301.
