@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipopt: 3.12.13 -> 3.14.5
-Date: Mon, 28 Feb 2022 10:50:22 +0000
-Message-ID: <161980.c1054128467@nixpkgs.nixlore.dev>
-In-Reply-To: <161980@nixpkgs.nixlore.dev>
-References: <161980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteta: 0.26.6 -> 0.26.7
+Date: Mon, 28 Feb 2022 10:52:01 +0000
+Message-ID: <161711.merged.1646045521@nixpkgs.nixlore.dev>
+In-Reply-To: <161711@nixpkgs.nixlore.dev>
+References: <161711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161980#issuecomment-1054128467
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161711
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python39Packages.pygmo python310Packages.pygmo
+Merged into master as b8b1c733b2397dc3b45333a1c9c2929d69ed6f9f.
