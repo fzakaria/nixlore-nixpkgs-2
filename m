@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteta: 0.26.6 -> 0.26.7
-Date: Mon, 28 Feb 2022 10:52:01 +0000
-Message-ID: <161711.merged.1646045521@nixpkgs.nixlore.dev>
-In-Reply-To: <161711@nixpkgs.nixlore.dev>
-References: <161711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.{dask, panel, datashader}: fix packages
+Date: Mon, 28 Feb 2022 11:56:49 +0000
+Message-ID: <161835.c1054182117@nixpkgs.nixlore.dev>
+In-Reply-To: <161835@nixpkgs.nixlore.dev>
+References: <161835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161711
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161835#issuecomment-1054182117
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b1c733b2397dc3b45333a1c9c2929d69ed6f9f.
+Looks interesting. Definitely need to try that with more things.
