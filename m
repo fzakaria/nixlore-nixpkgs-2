@@ -1,27 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyctr: init at 0.6.0
-Date: Mon, 28 Feb 2022 20:56:04 +0000
-Message-ID: <161602.rc816243585@nixpkgs.nixlore.dev>
-In-Reply-To: <161602.rc816160349@nixpkgs.nixlore.dev>
-References: <161602@nixpkgs.nixlore.dev> <161602.rc816160349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zfec: 1.5.5 -> 1.5.7.2
+Date: Mon, 28 Feb 2022 20:59:12 +0000
+Message-ID: <161842.merged.1646081952@nixpkgs.nixlore.dev>
+In-Reply-To: <161842@nixpkgs.nixlore.dev>
+References: <161842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161602#discussion_r816243585
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161842
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyctr/default.nix b/pkgs/development/python-modules/pyctr/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    sha256 = "sha256-05lMcsIeJIHI3LwHQTjr4M+bn1FG+GQscuGq34XxjK8=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pycryptodomex ];
-> +
-> +  pythonImportsCheck = [ "pyctr" ];
-> +
-> +  disabled = pythonOlder "3.7";
-
-Got it, thanks!
+Merged into master as 6554c7428bea220ad70c6d6db455375532b99e46.
