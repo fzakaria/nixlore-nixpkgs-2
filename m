@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Mycroft
-Date: Mon, 28 Feb 2022 22:11:48 +0000
-Message-ID: <161596.rc816289999@nixpkgs.nixlore.dev>
-In-Reply-To: <161596.patch.46a0f4308cd1@nixpkgs.nixlore.dev>
-References: <161596@nixpkgs.nixlore.dev> <161596.patch.46a0f4308cd1@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 22:12:37 +0000
+Message-ID: <161596.rc816290451@nixpkgs.nixlore.dev>
+In-Reply-To: <161596.rc816289999@nixpkgs.nixlore.dev>
+References: <161596@nixpkgs.nixlore.dev> <161596.rc816289999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596#discussion_r816289999
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596#discussion_r816290451
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      group = "mycroft";
 > +      home = "/var/lib/mycroft";
 
-Do you not also need `/opt/mycroft` for skills or does it try to write to different directories as well?
+If it needs that we should patch the hell out of it.
