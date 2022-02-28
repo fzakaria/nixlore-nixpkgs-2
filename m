@@ -1,17 +1,15 @@
-From: "drmrcol" <drmrcol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `emacsPackages.map` fails due to hash mismatch
-Date: Mon, 28 Feb 2022 12:57:10 +0000
-Message-ID: <161544.c1054229807@nixpkgs.nixlore.dev>
-In-Reply-To: <161544@nixpkgs.nixlore.dev>
-References: <161544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whitesur-gtk-theme: 2021-12-28 -> 2022-02-21
+Date: Mon, 28 Feb 2022 13:14:30 +0000
+Message-ID: <161277.c1054244783@nixpkgs.nixlore.dev>
+In-Reply-To: <161277@nixpkgs.nixlore.dev>
+References: <161277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161544#issuecomment-1054229807
-X-GitHub-Login: drmrcol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161277#issuecomment-1054244783
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awesome! `nixos-rebuild switch --upgrade` finally worked after a few few weeks that it was failing!
-
-thank you!
+@ofborg eval
