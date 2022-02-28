@@ -1,41 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] clapper: switch to correct wrapping hook
-Date: Mon, 28 Feb 2022 14:20:12 +0000
-Message-ID: <162229.patch.722efebcf7ce@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/12]_libwnck:_40.0_=E2=86=92_40.1?=
+Date: Mon, 28 Feb 2022 14:20:13 +0000
+Message-ID: <162229.patch.2d221a2a5643@nixpkgs.nixlore.dev>
 In-Reply-To: <162229@nixpkgs.nixlore.dev>
 References: <162229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162229/commits/722efebcf7ce59ef7d618c60ef63230e5a2fe753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162229/commits/2d221a2a564361524537bbdfd375152f1736a158
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrapGAppsHook uses GTK 3
+https://gitlab.gnome.org/GNOME/libwnck/-/compare/40.0...40.1
 ---
- pkgs/applications/video/clapper/default.nix | 4 ++--
+ pkgs/development/libraries/libwnck/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-index 4f09fc14d9f8..0e97eab1773e 100644
---- a/pkgs/applications/video/clapper/default.nix
-+++ b/pkgs/applications/video/clapper/default.nix
-@@ -12,7 +12,7 @@
- , desktop-file-utils
- , makeWrapper
- , shared-mime-info
--, wrapGAppsHook
-+, wrapGAppsHook4
- , meson
- , gjs
- , gtk4
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     python3
-     shared-mime-info # for update-mime-database
--    wrapGAppsHook # for gsettings
-+    wrapGAppsHook4 # for gsettings
-   ];
+diff --git a/pkgs/development/libraries/libwnck/default.nix b/pkgs/development/libraries/libwnck/default.nix
+index c78cc192a7cf..9f92ed5fd459 100644
+--- a/pkgs/development/libraries/libwnck/default.nix
++++ b/pkgs/development/libraries/libwnck/default.nix
+@@ -21,14 +21,14 @@
  
-   buildInputs = [
+ stdenv.mkDerivation rec {
+   pname = "libwnck";
+-  version = "40.0";
++  version = "40.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "MMt5qDn5DNZvPiAvP5jLUWb6DNm5LrVxrZxHCkMCHYM=";
++    sha256 = "AxNPoRTvP740B1qoNnj1iqLevp/O9OojwHeeKGAdZhE=";
+   };
+ 
+   nativeBuildInputs = [
