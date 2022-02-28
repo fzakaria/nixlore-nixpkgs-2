@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 110: archivy-1.6.1: 1 advisory [4.3]
-Date: Sun, 27 Feb 2022 23:14:05 +0000
-Message-ID: <155314.closed.1646003645@nixpkgs.nixlore.dev>
-In-Reply-To: <155314@nixpkgs.nixlore.dev>
-References: <155314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: add support for passing custom build options when using the shard builder
+Date: Mon, 28 Feb 2022 07:04:31 +0000
+Message-ID: <155444.merged.1646031871@nixpkgs.nixlore.dev>
+In-Reply-To: <155444@nixpkgs.nixlore.dev>
+References: <155444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155314
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155444
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8a9421f0285d99b1f3cf19eb449a262c8cadf017.
