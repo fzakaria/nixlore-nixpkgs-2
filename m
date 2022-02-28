@@ -1,38 +1,54 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vscode-extensions.ms-python.python: 2021.11.1422169775 -> 2022.0.1814523869
-Date: Mon, 28 Feb 2022 16:03:13 +0000
-Message-ID: <162241.patch.da7fe57b02f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-extensions.ms-vscode.cpptools: 1.7.1 -> 1.9.1
+Date: Mon, 28 Feb 2022 16:03:14 +0000
+Message-ID: <162241.patch.bece34d43a70@nixpkgs.nixlore.dev>
 In-Reply-To: <162241@nixpkgs.nixlore.dev>
 References: <162241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162241/commits/da7fe57b02f6eda80f4ab6effd9d1af23320d39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162241/commits/bece34d43a7074914a5861ee70de2dfeb1200ac4
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/editors/vscode/extensions/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../vscode/extensions/cpptools/default.nix    | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
-index 09c5c02aee93..8d6834dceebf 100644
---- a/pkgs/applications/editors/vscode/extensions/python/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/python/default.nix
-@@ -59,13 +59,13 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+diff --git a/pkgs/applications/editors/vscode/extensions/cpptools/default.nix b/pkgs/applications/editors/vscode/extensions/cpptools/default.nix
+index 077c3807ecaa..cc935876ded3 100644
+--- a/pkgs/applications/editors/vscode/extensions/cpptools/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/cpptools/default.nix
+@@ -47,15 +47,27 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
    mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2021.11.1422169775";
-+    version = "2022.0.1814523869";
+     name = "cpptools";
+     publisher = "ms-vscode";
+-    version = "1.7.1";
++    version = "1.9.1";
    };
  
    vsix = fetchurl {
-     name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
-     url = "https://github.com/microsoft/vscode-python/releases/download/${mktplcRef.version}/ms-python-release.vsix";
--    sha256 = "sha256-Y8Wbpuieca/edIWqgq+lGSUMABOGvO/GuujGlEGmoKs=";
-+    sha256 = "sha256-JDaimcOUDo9GuFA3mhbbGLwqZE9ejk8pWYc+9PrRhVk=";
+-    name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
+-    url = "https://github.com/microsoft/vscode-cpptools/releases/download/${mktplcRef.version}/cpptools-linux.vsix";
+-    sha256 = "sha256-LqndG/vv8LgVPEX6dGkikDB6M6ISneo2UJ78izXVFbk=";
++    name = "${mktplcRef.publisher}-${mktplcRef.name}.gz";
++    url = "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${mktplcRef.publisher}/vsextensions/${mktplcRef.name}/${mktplcRef.version}/vspackage?targetPlatform=linux-x64";
++    sha256 = "sha256-BtTl9DR8hnwNpO5k99M4dtqcTQ2hTzVbjR8VZh+tdDI=";
    };
  
++  unpackPhase = ''
++    runHook preUnpack
++
++    gzip -d $src --stdout &> temporary.zip
++    unzip temporary.zip
++    rm temporary.zip
++
++    cd extension/
++
++    runHook postUnpack
++  '';
++
    buildInputs = [
+     jq
+   ];
