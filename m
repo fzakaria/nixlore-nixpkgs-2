@@ -1,20 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.0.0 -> 1.0.1
-Date: Mon, 28 Feb 2022 13:33:05 +0000
-Message-ID: <162220.c1054261245@nixpkgs.nixlore.dev>
-In-Reply-To: <162220@nixpkgs.nixlore.dev>
-References: <162220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix versions starting with 'v'
+Date: Mon, 28 Feb 2022 13:37:50 +0000
+Message-ID: <162205.rc815895025@nixpkgs.nixlore.dev>
+In-Reply-To: <162205.rc815837524@nixpkgs.nixlore.dev>
+References: <162205@nixpkgs.nixlore.dev> <162205.rc815837524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162220#issuecomment-1054261245
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162205#discussion_r815895025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/packet/default.nix b/pkgs/development/tools/packet/default.nix
+> @@ -3,12 +3,12 @@
+> [...]
+>  buildGoPackage rec {
+>    pname = "packet";
+> -  version = "v2.2.2";
+> +  version = "2.2.2";
+>  
+>    goPackagePath = "github.com/ebsarr/packet";
+>  
+>    src = fetchgit {
 
-  2 packages built:
-
-- dogdns
-- just
+go2nix is only used for first generation and is kinda outdated/deprecated. This change is fine and also changing to fetchFromGitHub. Also the comment can be removed.
