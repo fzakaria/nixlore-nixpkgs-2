@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Sun, 20 Feb 2022 23:40:41 +0000
-Message-ID: <119132.c1046347767@nixpkgs.nixlore.dev>
-In-Reply-To: <119132@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev>
+Subject: Re: kodi fails to start due to libEGL glibc version mismatch
+Date: Mon, 28 Feb 2022 13:35:28 +0000
+Message-ID: <119329.c1054263420@nixpkgs.nixlore.dev>
+In-Reply-To: <119329@nixpkgs.nixlore.dev>
+References: <119329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-1046347767
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119329#issuecomment-1054263420
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius Yes, this still depends on https://github.com/NixOS/nixpkgs/pull/119049!
+As it works on unstable (and presumably 21.11), I'll close this.
