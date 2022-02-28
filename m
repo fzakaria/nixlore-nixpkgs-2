@@ -1,30 +1,27 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.beam-sqlite: unbreak
-Date: Mon, 28 Feb 2022 22:02:56 +0000
-Message-ID: <162272.patch.1ab2463d561c@nixpkgs.nixlore.dev>
-In-Reply-To: <162272@nixpkgs.nixlore.dev>
-References: <162272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angsd: init at 0.937
+Date: Mon, 28 Feb 2022 22:05:33 +0000
+Message-ID: <162238.rc816286297@nixpkgs.nixlore.dev>
+In-Reply-To: <162238.patch.a47ad1506a22@nixpkgs.nixlore.dev>
+References: <162238@nixpkgs.nixlore.dev> <162238.patch.a47ad1506a22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162272/commits/1ab2463d561cfe1778d5b048bcc14b8526dce040
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162238#discussion_r816286297
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/applications/science/biology/angsd/default.nix b/pkgs/applications/science/biology/angsd/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pname = "angsd";
+> +  version = "0.937";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ANGSD";
+> +    repo = "angsd";
+> +    sha256 = "1020gh066dprqhfi90ywqzqqnq7awn49wrkkjnizmmab52v00kxs";
+> +    rev = "refs/tags/${version}";
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 08c7b55c3fae..88bcce49872f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -323,7 +323,6 @@ broken-packages:
-   - beamable
-   - beam-mysql
-   - beam-newtype-field
--  - beam-sqlite
-   - bech32
-   - bed-and-breakfast
-   - beeminder-api
+Haven't tested it, but I believe the refs/tags/ is implied by git
