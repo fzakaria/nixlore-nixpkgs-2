@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastapi: 0.74.0 -> 0.74.1
-Date: Mon, 28 Feb 2022 08:55:50 +0000
-Message-ID: <162161.merged.1646038550@nixpkgs.nixlore.dev>
-In-Reply-To: <162161@nixpkgs.nixlore.dev>
-References: <162161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkip: 0.18.0 -> 0.18.1
+Date: Mon, 28 Feb 2022 08:57:21 +0000
+Message-ID: <162142.r894803142@nixpkgs.nixlore.dev>
+In-Reply-To: <162142@nixpkgs.nixlore.dev>
+References: <162142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162142#pullrequestreview-894803142
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f531711b8d69be0e87a9124387c8cbbc46401113.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
