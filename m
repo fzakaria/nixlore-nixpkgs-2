@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/79] Merge staging-next-21.11 into staging-21.11
-Date: Mon, 28 Feb 2022 09:23:26 +0000
-Message-ID: <162184.patch.1030cafcdc2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/79] postgresql_10: 10.19 -> 10.20
+Date: Mon, 28 Feb 2022 09:23:27 +0000
+Message-ID: <162184.patch.505b2773d725@nixpkgs.nixlore.dev>
 In-Reply-To: <162184@nixpkgs.nixlore.dev>
 References: <162184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/1030cafcdc2b6b817b37c6ba67f647b2a94132e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/505b2773d725e7e773bcf59232da51ec39536510
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1030cafcdc2b6b817b37c6ba67f647b2a94132e4 is a merge and has no patch of its own.]
+https://www.postgresql.org/docs/release/10.20/
+(cherry picked from commit fb3637ef1de60f2a73ba994d32e3dbb205301520)
+---
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 6e5f41d68828..7263ce816f3d 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -210,9 +210,9 @@ in self: {
+   };
+ 
+   postgresql_10 = self.callPackage generic {
+-    version = "10.19";
++    version = "10.20";
+     psqlSchema = "10.0"; # should be 10, but changing it is invasive
+-    sha256 = "sha256-brgwtCi2DoSuh+IENrzmecTZ0CAr567A5BsMZ9kTQjk=";
++    sha256 = "sha256-h94W1ZvP5C+mBcMSxZvl4pToo+astlXdetR8u5MKZZ8=";
+     this = self.postgresql_10;
+     thisAttr = "postgresql_10";
+     inherit self;
