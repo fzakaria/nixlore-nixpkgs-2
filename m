@@ -1,40 +1,54 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minetest: fix build on aarch64-darwin
-Date: Mon, 28 Feb 2022 11:57:42 +0000
-Message-ID: <162203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minetest: fix build on aarch64-darwin
+Date: Mon, 28 Feb 2022 11:57:43 +0000
+Message-ID: <162203.patch.6c9fe8eaa640@nixpkgs.nixlore.dev>
+In-Reply-To: <162203@nixpkgs.nixlore.dev>
+References: <162203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162203/commits/6c9fe8eaa6401f2e50ef793628b6248fa592ed61
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-minetest's irrlichtMT did not build
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162203
-base-commit: f49aa165fb86e9d524449bfda9fdf829619bdf2b
+ pkgs/games/minetest/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+index 9e94bb6a4a7d..e607fbc71134 100644
+--- a/pkgs/games/minetest/default.nix
++++ b/pkgs/games/minetest/default.nix
+@@ -3,6 +3,7 @@
+ , freetype, gettext, doxygen, ncurses, graphviz, xorg, gmp, libspatialindex
+ , leveldb, postgresql, hiredis, libiconv, zlib, libXrandr, libX11, ninja, prometheus-cpp
+ , OpenGL, OpenAL ? openal, Carbon, Cocoa
++, Kernel
+ }:
+ 
+ with lib;
+@@ -20,7 +21,8 @@ let
+       sha256 = "sha256-YlXn9LrfGkjdb8+zQGDgrInolUYj9nVSF2AXWFpEEkw=";
+     };
+     nativeBuildInputs = [ cmake ];
+-    buildInputs = [ zlib libjpeg libpng libGLU libGL libXrandr libX11 libXxf86vm ];
++    buildInputs = [ zlib libjpeg libpng libGLU libGL libXrandr libX11 libXxf86vm ]
++    ++ lib.optionals stdenv.isDarwin [ Cocoa Kernel ];
+     outputs = [ "out" "dev" ];
+     meta = irrlicht.meta;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5368a4a56780..f9203a6619de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31111,7 +31111,7 @@ with pkgs;
+ 
+   inherit (callPackages ../games/minetest {
+     inherit (darwin) libiconv;
+-    inherit (darwin.apple_sdk.frameworks) OpenGL OpenAL Carbon Cocoa;
++    inherit (darwin.apple_sdk.frameworks) OpenGL OpenAL Carbon Cocoa Kernel;
+   })
+     minetestclient_5 minetestserver_5;
+ 
