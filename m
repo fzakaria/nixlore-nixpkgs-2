@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libvgm & co: init
-Date: Mon, 28 Feb 2022 16:14:33 +0000
-Message-ID: <147503.c1054419719@nixpkgs.nixlore.dev>
-In-Reply-To: <147503@nixpkgs.nixlore.dev>
-References: <147503@nixpkgs.nixlore.dev>
+Subject: Re: clangStdenv can't produce c++ binaries on x86_64-linux
+Date: Mon, 28 Feb 2022 17:10:06 +0000
+Message-ID: <147342.c1054473708@nixpkgs.nixlore.dev>
+In-Reply-To: <147342@nixpkgs.nixlore.dev>
+References: <147342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503#issuecomment-1054419719
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147342#issuecomment-1054473708
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added another libvgm-using tool that only needs GPL-licensed emulation cores, so I can get *some* testing from OfBorg. Will look into the aarch64-darwin failure.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/gnu-stubs-64-h-not-found-cannot-find-lgcc-cross-compiled-clang-fork/17937/2
