@@ -1,23 +1,22 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] logrotate: update to freeform
-Date: Mon, 28 Feb 2022 03:51:17 +0000
-Message-ID: <162063.rc815563320@nixpkgs.nixlore.dev>
-In-Reply-To: <162063.rc815554573@nixpkgs.nixlore.dev>
-References: <162063@nixpkgs.nixlore.dev> <162063.rc815554573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwbxml: init at 0.11.7
+Date: Mon, 28 Feb 2022 04:10:14 +0000
+Message-ID: <162075.rc815567730@nixpkgs.nixlore.dev>
+In-Reply-To: <162075.patch.0ff86e21b27d@nixpkgs.nixlore.dev>
+References: <162075@nixpkgs.nixlore.dev> <162075.patch.0ff86e21b27d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r815563320
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162075#discussion_r815567730
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
-> @@ -36,15 +33,17 @@ let
->          type = with types; nullOr str;
->          default = null;
->          description = ''
-> -          The user account to use for rotation.
-> +          The user account to use for rotation. This setting is deprecated, please use
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7952,6 +7952,12 @@
+>      githubId = 668926;
+>      name = "Maximilian Güntner";
+>    };
+> +  mh = {
 
-(that being said, if the consensus is to deprecate settings the hard way, it'll definitely make this module a bit simpler and I don't particularly mind for myself. We can easily remove everywhere I've marked deprecated and most of the exceptions I added to generateConfig)
+Please put the `maintainers/maintainer-list.nix` edit in a separate commit with commit message `maintainers: add mh`. (So there are exactly 2 commits in this PR).
