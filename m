@@ -1,24 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.glfw: 2.5.0 -> 2.5.1
-Date: Mon, 28 Feb 2022 18:46:48 +0000
-Message-ID: <162226.r895467367@nixpkgs.nixlore.dev>
-In-Reply-To: <162226@nixpkgs.nixlore.dev>
-References: <162226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-support/writeTextFile: fix for names with spaces
+Date: Mon, 28 Feb 2022 18:47:33 +0000
+Message-ID: <162246.rc816160054@nixpkgs.nixlore.dev>
+In-Reply-To: <162246.rc816158269@nixpkgs.nixlore.dev>
+References: <162246@nixpkgs.nixlore.dev> <162246.rc816158269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162226#pullrequestreview-895467367
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#discussion_r816160054
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -121,7 +121,7 @@ rec {
+>          allowSubstitutes = false;
+>        }
+>        ''
+> -        target=$out${destination}
+> +        target="$out${destination}"
 
-LGTM
-
-Result of nixpkgs-review pr 162226 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.glfw
-- python39Packages.glfw
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Oh no, I just realized this is a Nix interpolation.
