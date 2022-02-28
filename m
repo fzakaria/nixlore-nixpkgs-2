@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.2.2 -> 1.2.3
-Date: Mon, 28 Feb 2022 19:11:25 +0000
-Message-ID: <161940.merged.1646075485@nixpkgs.nixlore.dev>
-In-Reply-To: <161940@nixpkgs.nixlore.dev>
-References: <161940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipopt: 3.12.13 -> 3.14.5
+Date: Mon, 28 Feb 2022 19:18:54 +0000
+Message-ID: <161980.c1054582151@nixpkgs.nixlore.dev>
+In-Reply-To: <161980@nixpkgs.nixlore.dev>
+References: <161980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161940
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161980#issuecomment-1054582151
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1b05eec0a9ecf0b82466f9f22877163feff25f1.
+@GrahamcOfBorg build python39Packages.pygmo
