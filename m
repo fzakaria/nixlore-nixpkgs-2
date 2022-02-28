@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge-XT: unstable-2021-12-11 -> 1.0.1
-Date: Sun, 27 Feb 2022 16:26:45 +0000
-Message-ID: <154044.c1053606657@nixpkgs.nixlore.dev>
-In-Reply-To: <154044@nixpkgs.nixlore.dev>
-References: <154044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] bionic-prebuild: Export static libc, libm, libdl as well
+Date: Mon, 28 Feb 2022 04:29:15 +0000
+Message-ID: <153579.merged.1646022555@nixpkgs.nixlore.dev>
+In-Reply-To: <153579@nixpkgs.nixlore.dev>
+References: <153579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154044#issuecomment-1053606657
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153579
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the PR from 1.0.0 to 1.0.1
+Merged into release-21.11 as 0852db1769fc6ef0349adfbb6c7b8c167329a5aa.
