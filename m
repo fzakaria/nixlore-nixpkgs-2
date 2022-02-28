@@ -1,38 +1,44 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromiumBeta: Fix the build
-Date: Mon, 28 Feb 2022 11:38:55 +0000
-Message-ID: <162202.patch.1bdf7862e3f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvmPackages_14.lld: Update fix-root-src-dir.patch to fix the build
+Date: Mon, 28 Feb 2022 11:38:56 +0000
+Message-ID: <162202.patch.3bce8227a001@nixpkgs.nixlore.dev>
 In-Reply-To: <162202@nixpkgs.nixlore.dev>
 References: <162202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162202/commits/1bdf7862e3f8007cdb21bbbde1d496064f869bb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162202/commits/3bce8227a0019104590dfab07d527f7493a9e1f6
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This "fixes" the following error:
-gen/shim_headers/opus_shim/third_party/opus/src/include/opus.h:5:10: error: 'opus.h' file not found with <angled> include; use "quotes" instead
-         ^~~~~~~~
-         "opus.h"
-
-Our system library isn't discovered anymore so I'm switching to the bundled
-Opus library for now since I don't have time to look into it.
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../compilers/llvm/14/lld/fix-root-src-dir.patch | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index c377c0ab2079..0eb1893e95c0 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -96,7 +96,7 @@ let
-     "libpng"
-     "libwebp"
-     "libxslt"
--    "opus"
-+    # "opus"
-   ];
- 
-   opusWithCustomModes = libopus.override {
+diff --git a/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch b/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
+index 26ecef256495..38fb965b472a 100644
+--- a/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
++++ b/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
+@@ -1,13 +1,13 @@
+-diff --git a/lld/CMakeLists.txt b/lld/CMakeLists.txt
+-index e1a29b884d17..9d542f8fbfc1 100644
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 9bcc135665d0..d38679ed41e9 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -64,7 +64,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+- 
+-   set(LLVM_MAIN_INCLUDE_DIR ${MAIN_INCLUDE_DIR} CACHE PATH "Path to llvm/include")
+-   set(LLVM_BINARY_DIR ${LLVM_OBJ_ROOT} CACHE PATH "Path to LLVM build tree")
+--  set(LLVM_MAIN_SRC_DIR ${MAIN_SRC_DIR} CACHE PATH "Path to LLVM source tree")
++@@ -74,7 +74,7 @@ if(LLD_BUILT_STANDALONE)
++
++   set(LLVM_MAIN_INCLUDE_DIR "${MAIN_INCLUDE_DIR}" CACHE PATH "Path to llvm/include")
++   set(LLVM_BINARY_DIR "${LLVM_OBJ_ROOT}" CACHE PATH "Path to LLVM build tree")
++-  set(LLVM_MAIN_SRC_DIR "${MAIN_SRC_DIR}" CACHE PATH "Path to LLVM source tree")
+ +  set(LLVM_MAIN_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../llvm" CACHE PATH "Path to LLVM source tree")
+- 
++
+    find_program(LLVM_TABLEGEN_EXE "llvm-tblgen" ${LLVM_TOOLS_BINARY_DIR}
+      NO_DEFAULT_PATH)
