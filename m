@@ -1,39 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/79] libtiff: standardize the patch URLs
-Date: Mon, 28 Feb 2022 09:24:02 +0000
-Message-ID: <162184.patch.e7b63e3596c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/79] Merge release-21.11 into staging-next-21.11
+Date: Mon, 28 Feb 2022 09:24:03 +0000
+Message-ID: <162184.patch.42aace52cff4@nixpkgs.nixlore.dev>
 In-Reply-To: <162184@nixpkgs.nixlore.dev>
 References: <162184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/e7b63e3596c3cb26cadad28f08cf1c69b7a034cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184/commits/42aace52cff4528fe53268e21018445ed0e47974
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/161295#discussion_r812233936
-(cherry picked from commit ba2687fcfbbfa66af3fcad30a0eadbbf01b14586)
----
- pkgs/development/libraries/libtiff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index f7646dce6f3e..bae340b84938 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -32,12 +32,12 @@ stdenv.mkDerivation rec {
-     })
-     (fetchpatch {
-       name = "CVE-2022-0561.patch";
--      url = "https://gitlab.com/freedesktop-sdk/mirrors/gitlab/libtiff/libtiff/-/commit/eecb0712f4c3a5b449f70c57988260a667ddbdef.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/eecb0712f4c3a5b449f70c57988260a667ddbdef.patch";
-       sha256 = "0m57fdxyvhhr9cc260lvkkn2g4zr4n4v9nricc6lf9h6diagd7mk";
-     })
-     (fetchpatch {
-       name = "CVE-2022-0562.patch";
--      url = "https://gitlab.com/freedesktop-sdk/mirrors/gitlab/libtiff/libtiff/-/commit/561599c99f987dc32ae110370cfdd7df7975586b.patch";
-+      url = "https://gitlab.com/libtiff/libtiff/-/commit/561599c99f987dc32ae110370cfdd7df7975586b.patch";
-       sha256 = "0ycirjjc1vigj03kwjb92n6jszsl9p17ccw5hry7lli9gxyyr0an";
-     })
-   ];
+[nixlore: commit 42aace52cff4528fe53268e21018445ed0e47974 is a merge and has no patch of its own.]
