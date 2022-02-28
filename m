@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.b2sdk: 1.14.0 -> 1.14.1
-Date: Mon, 28 Feb 2022 21:46:11 +0000
-Message-ID: <162267.patch.58163f10ee4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.b2sdk: add format
+Date: Mon, 28 Feb 2022 21:46:12 +0000
+Message-ID: <162267.patch.07449b8a5e74@nixpkgs.nixlore.dev>
 In-Reply-To: <162267@nixpkgs.nixlore.dev>
 References: <162267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162267/commits/58163f10ee4eb4bda4f2a49c8c4cd4e34c8cd176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162267/commits/07449b8a5e741f8153b152c42d04e3835297bc55
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 05f6cdcdaaffe1e5abc2e5524a1b9efad44ea5c0)
+(cherry picked from commit c8d355433e47067c2cab8a9049a060cc9f1699eb)
 ---
- pkgs/development/python-modules/b2sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/b2sdk/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index 5f9eb41bf821..c36435b22975 100644
+index c36435b22975..2adc8b784f10 100644
 --- a/pkgs/development/python-modules/b2sdk/default.nix
 +++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -16,12 +16,12 @@
- 
+@@ -3,7 +3,6 @@
+ , buildPythonPackage
+ , fetchPypi
+ , importlib-metadata
+-, isPy27
+ , logfury
+ , pytestCheckHook
+ , pytest-lazy-fixture
+@@ -17,11 +16,13 @@
  buildPythonPackage rec {
    pname = "b2sdk";
--  version = "1.14.0";
-+  version = "1.14.1";
-   disabled = isPy27;
+   version = "1.14.1";
+-  disabled = isPy27;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "900da60f9e569e02405b85db35541a79e1cac776ace5d054498b107982ea443c";
-+    sha256 = "sha256-fYOeyhKm9mRT61NcQVaXFKeRC8AS9lfIZMO/s6iFaeg=";
+-    sha256 = "sha256-fYOeyhKm9mRT61NcQVaXFKeRC8AS9lfIZMO/s6iFaeg=";
++    hash = "sha256-fYOeyhKm9mRT61NcQVaXFKeRC8AS9lfIZMO/s6iFaeg=";
    };
  
    nativeBuildInputs = [
+@@ -65,5 +66,6 @@ buildPythonPackage rec {
+     description = "Client library and utilities for access to B2 Cloud Storage (backblaze)";
+     homepage = "https://github.com/Backblaze/b2-sdk-python";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
