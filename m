@@ -1,40 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.weconnect-mqtt: 0.30.0 -> 0.30.1
-Date: Mon, 28 Feb 2022 09:21:49 +0000
-Message-ID: <162183.patch.e7d4a05b2d20@nixpkgs.nixlore.dev>
-In-Reply-To: <162183@nixpkgs.nixlore.dev>
-References: <162183@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/79] staging-next: 21.11 iteration 8 - 2022-02-28
+Date: Mon, 28 Feb 2022 09:23:19 +0000
+Message-ID: <162184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162183/commits/e7d4a05b2d20c07c32d68867b6cb1941eac5eb72
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162184
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Documentation: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
 
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index 42a3877cffc1..1bb4c0a4d551 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect-mqtt";
--  version = "0.30.0";
-+  version = "0.30.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-mqtt";
-     rev = "v${version}";
--    sha256 = "sha256-/mlN9gEEy8DJSFef0Pp2PLjHhwStKwANKSzw4nT19eM=";
-+    sha256 = "sha256-J4Sh33onwYWE5k0c7KFlJpoh6X7c/43ZPQtfoD1BIhA=";
-   };
- 
-   propagatedBuildInputs = [
+jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.11
+important job: https://hydra.nixos.org/job/nixpkgs/staging-next-21.11/unstable#tabs-constituents
+
+Previous staging-next PR: https://github.com/NixOS/nixpkgs/pull/158493
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162184
+base-commit: f4a235894d9a69a6be54371d5bf20ad244ea84c8
