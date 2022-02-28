@@ -1,40 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pep257: rename to pydocstyle, python3Packages.pytest-pep257: abandoned by upstream
-Date: Mon, 28 Feb 2022 13:41:35 +0000
-Message-ID: <162222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pydocstyle: disable on older Python releases
+Date: Mon, 28 Feb 2022 13:41:36 +0000
+Message-ID: <162222.patch.163bc257205b@nixpkgs.nixlore.dev>
+In-Reply-To: <162222@nixpkgs.nixlore.dev>
+References: <162222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222/commits/163bc257205b7d4286f69225ce8acb59d29b7aca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/167083624)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162222
-base-commit: d172061281406669cd7b820c9f566a8784b3c21d
+ .../python-modules/pydocstyle/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
+index 0658e1857174..6740e24c3c10 100644
+--- a/pkgs/development/python-modules/pydocstyle/default.nix
++++ b/pkgs/development/python-modules/pydocstyle/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, isPy3k
++, pythonOlder
+ , fetchFromGitHub
+ , snowballstemmer
+ , pytestCheckHook
+@@ -9,15 +9,15 @@
+ buildPythonPackage rec {
+   pname = "pydocstyle";
+   version = "6.1.1";
+-  disabled = !isPy3k;
+-
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
++    hash = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -32,6 +32,10 @@ buildPythonPackage rec {
+     "src/tests/test_integration.py" # runs pip install
+   ];
+ 
++  pythonImportsCheck = [
++    "pydocstyle"
++  ];
++
+   meta = with lib; {
+     description = "Python docstring style checker";
+     homepage = "https://github.com/PyCQA/pydocstyle";
