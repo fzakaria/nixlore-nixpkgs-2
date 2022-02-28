@@ -1,127 +1,45 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schildichat: 1.10.3-sc.0.test.1 -> 1.10.4-sc.1
-Date: Mon, 28 Feb 2022 00:53:26 +0000
-Message-ID: <162131.patch.7da0ee24aeab@nixpkgs.nixlore.dev>
-In-Reply-To: <162131@nixpkgs.nixlore.dev>
-References: <162131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove meutraa
+Date: Mon, 28 Feb 2022 00:58:10 +0000
+Message-ID: <162132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162131/commits/7da0ee24aeaba060ae42e483e8c47ff3079108b0
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162132
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/schildichat/pin.json   | 10 +++---
- .../schildichat/schildichat-web.nix           | 34 ++++++++++++++++---
- .../instant-messengers/schildichat/update.sh  |  4 +++
- 3 files changed, 39 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/schildichat/pin.json b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-index c8f5f30daaf3..d227dc4b0fbe 100644
---- a/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/schildichat/pin.json
-@@ -1,7 +1,9 @@
- {
--  "version": "1.10.3-sc.0.test.1",
--  "rev": "3a8eecb023c832acc4390d3a51c0940eafb2b3bd",
--  "srcHash": "07amc69ghfz39jbps14ysfql4m42dmzbdjq9hqvzirhqz52mshf3",
--  "webYarnHash": "0knkl8sanqcx0lxjclz6s8vm5wpn8aywx9vydz7lda3l6c2g5zqf",
-+  "version": "1.10.4-sc.1",
-+  "rev": "v1.10.4-sc.1",
-+  "srcHash": "0sxibzskbw9pa6wmbk1y3n7p74cfj9zvm2hsw76sp6wfac1wnbwl",
-+  "webYarnHash": "1z8xr35gh74y2iv9kfk6d6b6f3iclcrpkdds5q7rh2irpf14fwpw",
-+  "jsSdkYarnHash": "1cwvb0hwq19dh2937fmcbfvnkkfmalk9wrxf1yv81nsbyjnx86di",
-+  "reactSdkYarnHash": "0j4rxg11q35idfzvjrpmyrwkz9yqgzpwps3xqx1k4qcs844jjs9f",
-   "desktopYarnHash": "0akmgib212gkygvs2snn9c43k3ika3ipg85d480j3hqyb6yxwqmn"
- }
-diff --git a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
-index c3860c9f05c3..f9e00c06470a 100644
---- a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-web.nix
-@@ -25,10 +25,18 @@ in stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  offlineCache = fetchYarnDeps {
-+  webOfflineCache = fetchYarnDeps {
-     yarnLock = src + "/element-web/yarn.lock";
-     sha256 = pinData.webYarnHash;
-   };
-+  jsSdkOfflineCache = fetchYarnDeps {
-+    yarnLock = src + "/matrix-js-sdk/yarn.lock";
-+    sha256 = pinData.jsSdkYarnHash;
-+  };
-+  reactSdkOfflineCache = fetchYarnDeps {
-+    yarnLock = src + "/matrix-react-sdk/yarn.lock";
-+    sha256 = pinData.reactSdkYarnHash;
-+  };
- 
-   nativeBuildInputs = [ yarn fixup_yarn_lock jq nodejs ];
- 
-@@ -37,14 +45,30 @@ in stdenv.mkDerivation rec {
- 
-     export HOME=$PWD/tmp
-     mkdir -p $HOME
-+
-     pushd element-web
--    yarn config --offline set yarn-offline-mirror $offlineCache
-     fixup_yarn_lock yarn.lock
-+    yarn config --offline set yarn-offline-mirror $webOfflineCache
-     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
-+    patchShebangs node_modules
-     rm -rf node_modules/matrix-react-sdk
--    patchShebangs node_modules/ ../matrix-react-sdk/scripts/
-     ln -s $PWD/../matrix-react-sdk node_modules/
--    ln -s $PWD/node_modules ../matrix-react-sdk/
-+    rm -rf node_modules/matrix-js-sdk
-+    ln -s $PWD/../matrix-js-sdk node_modules/
-+    popd
-+
-+    pushd matrix-js-sdk
-+    fixup_yarn_lock yarn.lock
-+    yarn config --offline set yarn-offline-mirror $jsSdkOfflineCache
-+    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
-+    patchShebangs node_modules
-+    popd
-+
-+    pushd matrix-react-sdk
-+    fixup_yarn_lock yarn.lock
-+    yarn config --offline set yarn-offline-mirror $reactSdkOfflineCache
-+    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
-+    patchShebangs node_modules scripts
-     popd
- 
-     runHook postConfigure
-@@ -54,7 +78,7 @@ in stdenv.mkDerivation rec {
-     runHook preBuild
- 
-     pushd matrix-react-sdk
--    node_modules/.bin/reskindex -h ../element-web/src/header
-+    ../element-web/node_modules/.bin/reskindex -h ../element-web/src/header
-     popd
- 
-     pushd element-web
-diff --git a/pkgs/applications/networking/instant-messengers/schildichat/update.sh b/pkgs/applications/networking/instant-messengers/schildichat/update.sh
-index 7abc0f3322bb..6ddc99902c3b 100755
---- a/pkgs/applications/networking/instant-messengers/schildichat/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/schildichat/update.sh
-@@ -27,6 +27,8 @@ src_hash=$(echo $src_data | jq -r .sha256)
- 
- web_yarn_hash=$(prefetch-yarn-deps $src/element-web/yarn.lock)
- desktop_yarn_hash=$(prefetch-yarn-deps $src/element-desktop/yarn.lock)
-+js_sdk_yarn_hash=$(prefetch-yarn-deps $src/matrix-js-sdk/yarn.lock)
-+react_sdk_yarn_hash=$(prefetch-yarn-deps $src/matrix-react-sdk/yarn.lock)
- 
- cat > pin.json << EOF
- {
-@@ -34,6 +36,8 @@ cat > pin.json << EOF
-   "rev": "$rev",
-   "srcHash": "$src_hash",
-   "webYarnHash": "$web_yarn_hash",
-+  "jsSdkYarnHash": "$js_sdk_yarn_hash",
-+  "reactSdkYarnHash": "$react_sdk_yarn_hash",
-   "desktopYarnHash": "$desktop_yarn_hash"
- }
- EOF
+When I was making PR of android-studio and "at" all maintainers,  
+I found one of maintainer "meutraa" deleted the account.
+
+"meutraa" added by #93558, he/she is maintainer of android-studio and mm.
+
+So I wrote an email for asking how we deal with, the reply says we can remove it.
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162132
+base-commit: 9783ef308da620a48a9849d977dd1dfdf7f9ba45
