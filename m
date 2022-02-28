@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilinos: 12.12.1 -> 13.2.0
-Date: Mon, 28 Feb 2022 14:50:30 +0000
-Message-ID: <162233.patch.1a5b1ee38261@nixpkgs.nixlore.dev>
-In-Reply-To: <162233@nixpkgs.nixlore.dev>
-References: <162233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] python3Packages.hydra: exclude failing Python versions
+Date: Mon, 28 Feb 2022 14:55:22 +0000
+Message-ID: <162234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162233/commits/1a5b1ee38261804981a439334070b32733cac2f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162234
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/trilinos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/math/trilinos/default.nix b/pkgs/development/libraries/science/math/trilinos/default.nix
-index 19d2119622e9..2423ea3b0ddd 100644
---- a/pkgs/development/libraries/science/math/trilinos/default.nix
-+++ b/pkgs/development/libraries/science/math/trilinos/default.nix
-@@ -59,13 +59,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "trilinos";
--  version = "12.12.1"; # Xyce 7.4 requires version 12.12.1
-+  version = "13.2.0"; # Xyce 7.4 requires version 13.2.0
- 
-   src = fetchFromGitHub {
-     owner = "trilinos";
-     repo = "Trilinos";
-     rev = "${pname}-release-${lib.replaceStrings [ "." ] [ "-" ] version}";
--    sha256 = "sha256-Nqjr7RAlUHm6vs87a1P84Y7BIZEL0Vs/A1Z6dykfv+o=";
-+    sha256 = "sha256-RwBUMNasVXV1L+hr3i0ms0p2DJju7v5tY/BjexIaLwU=";
-   };
- 
-   nativeBuildInputs = [ cmake gfortran swig ];
+https://hydra.nixos.org/build/167354800/nixlog/4
+
+Deactivated broken test on Python 3.7 and 3.8, disabled for unsupported 3.10
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162234
+base-commit: e387bb3a4d0d63446086abbfbe2117e80fe3522a
