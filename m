@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] txr: 273 -> 274
-Date: Mon, 28 Feb 2022 20:43:31 +0000
-Message-ID: <162228.merged.1646081011@nixpkgs.nixlore.dev>
-In-Reply-To: <162228@nixpkgs.nixlore.dev>
-References: <162228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: rename name to pname
+Date: Mon, 28 Feb 2022 21:03:00 +0000
+Message-ID: <162236.r895590832@nixpkgs.nixlore.dev>
+In-Reply-To: <162236@nixpkgs.nixlore.dev>
+References: <162236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162228
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162236#pullrequestreview-895590832
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d39a026cc2669ab842704c62e586cb8c5195b30a.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
