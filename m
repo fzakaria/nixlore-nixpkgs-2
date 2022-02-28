@@ -1,16 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2odt: use resholvePackage
-Date: Mon, 28 Feb 2022 07:47:03 +0000
-Message-ID: <158296.c1053977622@nixpkgs.nixlore.dev>
-In-Reply-To: <158296@nixpkgs.nixlore.dev>
-References: <158296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 3.4.8 -> 3.5.2
+Date: Mon, 28 Feb 2022 08:59:14 +0000
+Message-ID: <158191.merged.1646038754@nixpkgs.nixlore.dev>
+In-Reply-To: <158191@nixpkgs.nixlore.dev>
+References: <158191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158296#issuecomment-1053977622
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158191
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-On a related note, I tried it out for some software that hasn't been upstreamed and it immediately caught a few missing dependencies that weren't detected because they were picked up from the global environment, so I'm *all in* for this. 1000 internet points from me to you.
+Merged into master as ef8c2381d71b81c8586dc59ca57f1d45444d3f19.
