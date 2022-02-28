@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redhat-official-fonts: 2.3.2 -> 4.0.2
-Date: Sun, 27 Feb 2022 22:01:58 +0000
-Message-ID: <160414.merged.1645999318@nixpkgs.nixlore.dev>
-In-Reply-To: <160414@nixpkgs.nixlore.dev>
-References: <160414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.13.23 -> 0.13.30
+Date: Mon, 28 Feb 2022 04:30:45 +0000
+Message-ID: <160469.c1053877407@nixpkgs.nixlore.dev>
+In-Reply-To: <160469@nixpkgs.nixlore.dev>
+References: <160469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160414
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160469#issuecomment-1053877407
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce85e03fe229822f44a51509a035180c8af928ea.
+Needs rebase for https://github.com/NixOS/nixpkgs/commit/cb2cfba6f7690d4b8754b0dd5a504efe93d7f44d
