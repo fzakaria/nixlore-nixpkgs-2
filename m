@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: 3.4.2 -> 3.4.3
-Date: Mon, 28 Feb 2022 13:43:12 +0000
-Message-ID: <162223.patch.1507783b7f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <162223@nixpkgs.nixlore.dev>
-References: <162223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.24.2 -> 0.24.4
+Date: Mon, 28 Feb 2022 13:43:13 +0000
+Message-ID: <162215.c1054270176@nixpkgs.nixlore.dev>
+In-Reply-To: <162215@nixpkgs.nixlore.dev>
+References: <162215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162223/commits/1507783b7f1e4fba85c7f6707dc40bd8b19c7b7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162215#issuecomment-1054270176
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 04e6e3fb438d..3a63f98c44c3 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -22,13 +22,13 @@
- 
- mkDerivation rec {
-   pname = "nextcloud-client";
--  version = "3.4.2";
-+  version = "3.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "nextcloud";
-     repo = "desktop";
-     rev = "v${version}";
--    sha256 = "sha256-cqpdn2STxJtUTBRFrUh1lRIDaFZfrRkJMxcJuTKxgk8=";
-+    sha256 = "sha256-nryoueoqnbBAJaU11OUXKP5PNrYf4515ojBkdMFIEMA=";
-   };
- 
-   patches = [
+A test fails on macOS. I'll need to investigate.
