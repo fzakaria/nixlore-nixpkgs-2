@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: 0.24.0 -> 0.24.1
-Date: Mon, 28 Feb 2022 19:20:30 +0000
-Message-ID: <162259.patch.d998e019cec4@nixpkgs.nixlore.dev>
-In-Reply-To: <162259@nixpkgs.nixlore.dev>
-References: <162259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ytmusicapi: 0.20.0 -> 0.21.0
+Date: Mon, 28 Feb 2022 19:24:57 +0000
+Message-ID: <162230.c1054587048@nixpkgs.nixlore.dev>
+In-Reply-To: <162230@nixpkgs.nixlore.dev>
+References: <162230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162259/commits/d998e019cec4cafd789b408919f470d7d1929848
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162230#issuecomment-1054587048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trivy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 162230` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index f32a11b73a37..7f7d6ed51d61 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-kpM/9bRUpcqF7dXlCS01Fn8TBfeW9Rr92pBd6w6HA30=";
-+    sha256 = "sha256-/XkHvXzF7SG5niIknd+wh1Uc0ZbfrklgTkZigjz3aNY=";
-   };
- 
--  vendorSha256 = "sha256-lLIlPzmXdz7kY7EEb+l4hUvM7y+1pDNK06/0lB0g2SM=";
-+  vendorSha256 = "sha256-C3JpjDXQ6sUnz9ixO3w2aP3G122nYHezYrNW/FZqlJQ=";
- 
-   excludedPackages = "misc";
- 
+  2 packages marked as broken and skipped:
+
+- libsForQt512.audiotube
+- libsForQt514.audiotube
+
+  1 package failed to build:
+
+- mopidy-ytmusic
+
+  6 packages built:
+
+- libsForQt5.audiotube (libsForQt515.audiotube ,plasma5Packages.audiotube)
+- mopidy-youtube
+- python310Packages.ytmusicapi
+- python39Packages.ytmusicapi
+- spotdl
+- ytmdl
