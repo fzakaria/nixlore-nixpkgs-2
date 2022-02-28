@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird: add patch for babel iface reconfiguration
-Date: Mon, 28 Feb 2022 13:59:23 +0000
-Message-ID: <162049.merged.1646056763@nixpkgs.nixlore.dev>
-In-Reply-To: <162049@nixpkgs.nixlore.dev>
-References: <162049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyctr: init at 0.6.0
+Date: Mon, 28 Feb 2022 14:41:26 +0000
+Message-ID: <161602.rc815949366@nixpkgs.nixlore.dev>
+In-Reply-To: <161602.rc815289260@nixpkgs.nixlore.dev>
+References: <161602@nixpkgs.nixlore.dev> <161602.rc815289260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162049
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161602#discussion_r815949366
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da84a63d7108d643b473b968a9db657643c6ea5d.
+> diff --git a/pkgs/development/python-modules/pyctr/default.nix b/pkgs/development/python-modules/pyctr/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-05lMcsIeJIHI3LwHQTjr4M+bn1FG+GQscuGq34XxjK8=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pycryptodomex ];
+> +  pythonImportsCheck = [ "Cryptodome" ];
+
+I see, I misunderstood what the check was for. Fixed!
