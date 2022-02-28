@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-21.11] vengi-tools: 0.0.14 -> 0.0.18 and related changes
-Date: Mon, 28 Feb 2022 10:30:22 +0000
-Message-ID: <158116.c1054112204@nixpkgs.nixlore.dev>
-In-Reply-To: <158116@nixpkgs.nixlore.dev>
-References: <158116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] php: Update extensions and packages
+Date: Mon, 28 Feb 2022 12:05:17 +0000
+Message-ID: <158098.r895001860@nixpkgs.nixlore.dev>
+In-Reply-To: <158098@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158116#issuecomment-1054112204
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#pullrequestreview-895001860
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau for some reason marvin just undid its last action here https://github.com/NixOS/nixpkgs/pull/158116#event-6153635644
+Changes requested.
+
+I'm not against the changes, but I would like to see a more descriptive PR title and the "Motivation for change" section filled out.
+
+As far as I can see, this PR not only updates extensions and packages, but it also changes the sources of some extensions and packages. IMO this should be clear from the PR title and mentioned in the "Motivation for change", especially as it was pointed out that changing the source may have side-effects.
