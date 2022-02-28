@@ -1,15 +1,27 @@
-From: "amaumene" <amaumene@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update for raspberry pi (kernel 5.10.52 -> 5.10.92 and firmwares 20210805 -> 20220120)
-Date: Mon, 28 Feb 2022 02:55:13 +0000
-Message-ID: <161629.closed.1646016913@nixpkgs.nixlore.dev>
-In-Reply-To: <161629@nixpkgs.nixlore.dev>
-References: <161629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.skyfield: init at 1.42
+Date: Mon, 28 Feb 2022 02:59:26 +0000
+Message-ID: <161918.rc815550255@nixpkgs.nixlore.dev>
+In-Reply-To: <161918.rc815503253@nixpkgs.nixlore.dev>
+References: <161918@nixpkgs.nixlore.dev> <161918.rc815503253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161629
-X-GitHub-Login: amaumene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161918#discussion_r815550255
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/skyfield/default.nix b/pkgs/development/python-modules/skyfield/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-NEf9Opqdq8IIDmpO+1bZiD3s8mGteObJs/GHxPx2Gs4=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ certifi numpy sgp4 jplephem ];
+> +
+> +  checkInputs = [ pandas ipython matplotlib assay ];
+
+I would just disable the network tests. We can hopefully trust upstream to publish only working releases, we want to run tests to ensure that it's not broken.
