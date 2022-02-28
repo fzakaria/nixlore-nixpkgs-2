@@ -1,27 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "mjsir911" <mjsir911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] organicmaps: init at 2021-05-15
-Date: Thu, 24 Feb 2022 18:09:56 +0000
-Message-ID: <123259.rc814140416@nixpkgs.nixlore.dev>
-In-Reply-To: <123259.rc633153665@nixpkgs.nixlore.dev>
-References: <123259@nixpkgs.nixlore.dev> <123259.rc633153665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
+Date: Mon, 28 Feb 2022 19:34:07 +0000
+Message-ID: <123535.c1054593556@nixpkgs.nixlore.dev>
+In-Reply-To: <123535@nixpkgs.nixlore.dev>
+References: <123535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123259#discussion_r814140416
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#issuecomment-1054593556
+X-GitHub-Login: mjsir911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  version = "2021-05-15";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "organicmaps";
-> +    repo = "organicmaps";
-> +    rev = version;
-> +    sha256 = "sha256-g5AV72JZjgcWKTBkve1dAi9W9ocdeWAROy+HCrsILLE=";
-> +    fetchSubmodules = true;
-
-Freetype and icu (the biggest dependency I think) are now devendored! https://github.com/organicmaps/organicmaps/issues/395#issuecomment-1019482630
+@talyz Anything to be done to move this along? I've been using it successfully with 
+```
+let php=(import (builtins.fetchTarball https://github.com/talyz/nixpkgs/archive/refs/heads/php-dev-output.tar.gz) {}).php80;
+```
+for a while now but would love to see this in mainline soon
