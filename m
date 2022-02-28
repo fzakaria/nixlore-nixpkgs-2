@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] samurai: apply upstream CVE fixes (security)
-Date: Mon, 28 Feb 2022 18:48:08 +0000
-Message-ID: <162180.merged.1646074088@nixpkgs.nixlore.dev>
-In-Reply-To: <162180@nixpkgs.nixlore.dev>
-References: <162180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-support/writeTextFile: fix for names with spaces
+Date: Mon, 28 Feb 2022 18:48:23 +0000
+Message-ID: <162246.rc816160603@nixpkgs.nixlore.dev>
+In-Reply-To: <162246.rc816158269@nixpkgs.nixlore.dev>
+References: <162246@nixpkgs.nixlore.dev> <162246.rc816158269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162180
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#discussion_r816160603
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7bb8599a66395bec86a96aa2d2db44cce2aa3955.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -121,7 +121,7 @@ rec {
+>          allowSubstitutes = false;
+>        }
+>        ''
+> -        target=$out${destination}
+> +        target="$out${destination}"
+
+Thanks, applied.
