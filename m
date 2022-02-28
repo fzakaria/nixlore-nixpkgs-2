@@ -1,64 +1,29 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angsd: init at 0.937
-Date: Mon, 28 Feb 2022 15:20:17 +0000
-Message-ID: <162238.patch.a47ad1506a22@nixpkgs.nixlore.dev>
-In-Reply-To: <162238@nixpkgs.nixlore.dev>
-References: <162238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: move mail dependency from package to service
+Date: Mon, 28 Feb 2022 15:21:55 +0000
+Message-ID: <162225.rc815986649@nixpkgs.nixlore.dev>
+In-Reply-To: <162225.patch.83edf7c1c89f@nixpkgs.nixlore.dev>
+References: <162225@nixpkgs.nixlore.dev> <162225.patch.83edf7c1c89f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162238/commits/a47ad1506a221e8be62c75104a9cdcaa6741ae6e
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162225#discussion_r815986649
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/angsd/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/science/biology/angsd/default.nix
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -103,6 +103,13 @@ let
+>      )
+>    );
+>  
+> +  mailOption =
+> +    # add mail option to service if a mail is requested in config
+> +    # this ugly match will be replaced by cleaner attribute check in
+> +    # the near future
+> +    if builtins.match "(.*[[:space:]])?mail[[:space:]].*" (lib.fileContents configFile) != null
 
-diff --git a/pkgs/applications/science/biology/angsd/default.nix b/pkgs/applications/science/biology/angsd/default.nix
-new file mode 100644
-index 000000000000..02e00cd19ad6
---- /dev/null
-+++ b/pkgs/applications/science/biology/angsd/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchFromGitHub, htslib, zlib, bzip2, xz, curl, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "angsd";
-+  version = "0.937";
-+
-+  src = fetchFromGitHub {
-+    owner = "ANGSD";
-+    repo = "angsd";
-+    sha256 = "1020gh066dprqhfi90ywqzqqnq7awn49wrkkjnizmmab52v00kxs";
-+    rev = "${version}";
-+  };
-+
-+  buildInputs = [ htslib zlib bzip2 xz curl openssl ];
-+
-+  makeFlags = [ "HTSSRC=systemwide" "prefix=$(out)" ];
-+
-+  meta = with lib; {
-+    description = "Program for analysing NGS data";
-+    homepage = "http://www.popgen.dk/angsd";
-+    maintainers = [ maintainers.bzizou ];
-+    license = licenses.gpl2;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7e6f16f96da..cdd97f659ab5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31859,6 +31859,8 @@ with pkgs;
- 
-   alliance = callPackage ../applications/science/electronics/alliance { };
- 
-+  angsd = callPackage ../applications/science/biology/angsd { };
-+
-   ants = callPackage ../applications/science/biology/ants {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
+I **think** this is an [IFD](https://nixos.wiki/wiki/Import_From_Derivation), because `fileContents` (a `readFile` in disguise) is applied on `configFile` (a `writeText` derivation in disguise). [But](https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-736779044):
+> We cannot use IFD in NixOS/Nixpkgs. It's disabled on hydra.nixos.org to enforce this,
+> not just because it's bad for Hydra but because it's bad for users
+> (e.g. just evaluating a configuration could trigger an arbitrary amount of building).
