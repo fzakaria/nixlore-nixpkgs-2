@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] wallabag: 2.4.2 -> 2.4.3
-Date: Mon, 28 Feb 2022 04:37:52 +0000
-Message-ID: <161894.merged.1646023072@nixpkgs.nixlore.dev>
-In-Reply-To: <161894@nixpkgs.nixlore.dev>
-References: <161894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
+Date: Mon, 28 Feb 2022 04:42:22 +0000
+Message-ID: <161985.c1053883256@nixpkgs.nixlore.dev>
+In-Reply-To: <161985@nixpkgs.nixlore.dev>
+References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161894
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#issuecomment-1053883256
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 40a635c396bbf2922fca69aa0bd070e53fa156b7.
+Using `excludedPackages` is much nicer now, thanks!
+
+I'll leave this open for a couple of days for others to comment.
