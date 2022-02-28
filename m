@@ -1,60 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydocstyle: disable on older Python releases
-Date: Mon, 28 Feb 2022 13:41:36 +0000
-Message-ID: <162222.patch.163bc257205b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytest-pep257: abandoned by upstream
+Date: Mon, 28 Feb 2022 13:41:37 +0000
+Message-ID: <162222.patch.285b1e3fc9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <162222@nixpkgs.nixlore.dev>
 References: <162222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222/commits/163bc257205b7d4286f69225ce8acb59d29b7aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222/commits/285b1e3fc9b6743a1786af11ffc901f08f14beb5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydocstyle/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-aliases.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-index 0658e1857174..6740e24c3c10 100644
---- a/pkgs/development/python-modules/pydocstyle/default.nix
-+++ b/pkgs/development/python-modules/pydocstyle/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, isPy3k
-+, pythonOlder
- , fetchFromGitHub
- , snowballstemmer
- , pytestCheckHook
-@@ -9,15 +9,15 @@
- buildPythonPackage rec {
-   pname = "pydocstyle";
-   version = "6.1.1";
--  disabled = !isPy3k;
--
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
-+    hash = "sha256-j0WMD2qKDdMaKG2FxrrM/O7zX4waJ1afaRPRv70djkE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -32,6 +32,10 @@ buildPythonPackage rec {
-     "src/tests/test_integration.py" # runs pip install
-   ];
- 
-+  pythonImportsCheck = [
-+    "pydocstyle"
-+  ];
-+
-   meta = with lib; {
-     description = "Python docstring style checker";
-     homepage = "https://github.com/PyCQA/pydocstyle";
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index d6d09a412427..a47c20cda1e9 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -121,6 +121,7 @@ mapAliases ({
+   pyspotify = throw "pyspotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+   pytest_6 = pytest; # added 2022-02-10
+   pytestcov = pytest-cov; # added 2021-01-04
++  pytest-pep257 = throw "pytest-pep257 was removed because it is abandoned and is not compatible with pydocstyle"; # added 2022-03-28
+   pytest-pep8 = pytestpep8; # added 2021-01-04
+   pytest-pep257 = throw "pytest-pep257 was removed, as the pep257 package was migrated into pycodestyle"; # added 2022-04-12
+   pytest-pythonpath = throw "pytest-pythonpath is obsolete as of pytest 7.0.0 and has been removed"; # added 2022-03-09
