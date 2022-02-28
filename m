@@ -1,12 +1,12 @@
 From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] psst: init at 0.1.0
-Date: Mon, 28 Feb 2022 14:47:42 +0000
-Message-ID: <151479.rc815954965@nixpkgs.nixlore.dev>
-In-Reply-To: <151479.rc815901875@nixpkgs.nixlore.dev>
-References: <151479@nixpkgs.nixlore.dev> <151479.rc815901875@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 14:47:45 +0000
+Message-ID: <151479.rc815955022@nixpkgs.nixlore.dev>
+In-Reply-To: <151479.rc815901985@nixpkgs.nixlore.dev>
+References: <151479@nixpkgs.nixlore.dev> <151479.rc815901985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151479#discussion_r815954965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151479#discussion_r815955022
 X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/psst/default.nix b/pkgs/applications/audio/psst/default.nix
 > @@ -0,0 +1,38 @@
 > [...]
-> +    repo = pname;
-> +    rev = "f6eb1fe8d273af43266407d998aacac87df8c04d";
-> +    sha256 = "0w939w7sdalkms63dzgq6s12hwxngbhbqy7rvnq4wyn10g8hv5y1";
+> +  meta = with lib; {
+> +    description = "Fast and multi-platform Spotify client with native GUI";
+> +    homepage = "https://github.com/jpochyla/psst";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.vbrandl ];
 > +  };
 > +
-> +  cargoSha256 = "1zrdd82rdshhczlyndn0g847jq0f801sj27kggyky4jxzl89p28s";
-> +
-> +  meta = with lib; {
+> +  buildInputs = with pkgs; [
 
-Done in 8547a003aab9ee74d88a746233bd25e9e1339288
+Done in 32b11de94ff
