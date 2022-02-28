@@ -1,19 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fragments: 1.5 -> 2.0.2
-Date: Sun, 27 Feb 2022 23:19:32 +0000
-Message-ID: <158706.c1053717998@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 00:37:17 +0000
+Message-ID: <158706.r894571554@nixpkgs.nixlore.dev>
 In-Reply-To: <158706@nixpkgs.nixlore.dev>
 References: <158706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158706#issuecomment-1053717998
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158706#pullrequestreview-894571554
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing that needs to happen here is a [patched](https://gitlab.gnome.org/World/Fragments/-/issues/142#note_1389836) version of transmission. Otherwise each run of `fragments` will leave a transmission-daemon hanging around.
-> 
-> Otherwise this seems to be working nicely.
+Approved.
 
-Patch is applied and seems to work.
+Reviewed-by: VergeDX <VergeDX@users.noreply.github.com>
