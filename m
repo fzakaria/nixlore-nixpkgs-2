@@ -1,17 +1,17 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] php: Update extensions and packages
-Date: Mon, 28 Feb 2022 13:39:44 +0000
-Message-ID: <158098.r895094280@nixpkgs.nixlore.dev>
-In-Reply-To: <158098@nixpkgs.nixlore.dev>
-References: <158098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: default more explicitly to no modules
+Date: Mon, 28 Feb 2022 19:03:51 +0000
+Message-ID: <158333.c1054569700@nixpkgs.nixlore.dev>
+In-Reply-To: <158333@nixpkgs.nixlore.dev>
+References: <158333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#pullrequestreview-895094280
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158333#issuecomment-1054569700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: caugner <caugner@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/749
