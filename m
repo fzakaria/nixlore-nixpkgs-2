@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.0.7168 -> 1.1.54
-Date: Mon, 28 Feb 2022 19:02:47 +0000
-Message-ID: <161809.c1054568888@nixpkgs.nixlore.dev>
-In-Reply-To: <161809@nixpkgs.nixlore.dev>
-References: <161809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-touchpad: 1.1.0 -> 1.2.0
+Date: Mon, 28 Feb 2022 19:06:09 +0000
+Message-ID: <161974.c1054571619@nixpkgs.nixlore.dev>
+In-Reply-To: <161974@nixpkgs.nixlore.dev>
+References: <161974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161809#issuecomment-1054568888
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161974#issuecomment-1054571619
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can do. Also while I'm doing that I'll bump it to 1.1.54
+Successfully created backport PR #162258 for `release-21.11`.
