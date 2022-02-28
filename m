@@ -1,44 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvmPackages_14.lld: Update fix-root-src-dir.patch to fix the build
-Date: Mon, 28 Feb 2022 11:38:56 +0000
-Message-ID: <162202.patch.3bce8227a001@nixpkgs.nixlore.dev>
-In-Reply-To: <162202@nixpkgs.nixlore.dev>
-References: <162202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitoring-plugins: Fix cross compilation
+Date: Mon, 28 Feb 2022 11:54:08 +0000
+Message-ID: <162201.c1054180338@nixpkgs.nixlore.dev>
+In-Reply-To: <162201@nixpkgs.nixlore.dev>
+References: <162201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162202/commits/3bce8227a0019104590dfab07d527f7493a9e1f6
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162201#issuecomment-1054180338
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/14/lld/fix-root-src-dir.patch | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch b/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
-index 26ecef256495..38fb965b472a 100644
---- a/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
-+++ b/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
-@@ -1,13 +1,13 @@
--diff --git a/lld/CMakeLists.txt b/lld/CMakeLists.txt
--index e1a29b884d17..9d542f8fbfc1 100644
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 9bcc135665d0..d38679ed41e9 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -64,7 +64,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-- 
--   set(LLVM_MAIN_INCLUDE_DIR ${MAIN_INCLUDE_DIR} CACHE PATH "Path to llvm/include")
--   set(LLVM_BINARY_DIR ${LLVM_OBJ_ROOT} CACHE PATH "Path to LLVM build tree")
---  set(LLVM_MAIN_SRC_DIR ${MAIN_SRC_DIR} CACHE PATH "Path to LLVM source tree")
-+@@ -74,7 +74,7 @@ if(LLD_BUILT_STANDALONE)
-+
-+   set(LLVM_MAIN_INCLUDE_DIR "${MAIN_INCLUDE_DIR}" CACHE PATH "Path to llvm/include")
-+   set(LLVM_BINARY_DIR "${LLVM_OBJ_ROOT}" CACHE PATH "Path to LLVM build tree")
-+-  set(LLVM_MAIN_SRC_DIR "${MAIN_SRC_DIR}" CACHE PATH "Path to LLVM source tree")
- +  set(LLVM_MAIN_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../llvm" CACHE PATH "Path to LLVM source tree")
-- 
-+
-    find_program(LLVM_TABLEGEN_EXE "llvm-tblgen" ${LLVM_TOOLS_BINARY_DIR}
-      NO_DEFAULT_PATH)
+Looks fine to me - but can I trouble you to remove me as a maintainer? Haven't been using these for a while now.
