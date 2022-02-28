@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "loafofpiecrust" <loafofpiecrust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2odt: use resholvePackage
-Date: Mon, 28 Feb 2022 02:34:59 +0000
-Message-ID: <158296.merged.1646015699@nixpkgs.nixlore.dev>
-In-Reply-To: <158296@nixpkgs.nixlore.dev>
-References: <158296@nixpkgs.nixlore.dev>
+Subject: Re: fwupd cannot update its config
+Date: Mon, 28 Feb 2022 04:08:42 +0000
+Message-ID: <158497.c1053864801@nixpkgs.nixlore.dev>
+In-Reply-To: <158497@nixpkgs.nixlore.dev>
+References: <158497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158296
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158497#issuecomment-1053864801
+X-GitHub-Login: loafofpiecrust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9363ec256daa0e2b1e51ff124c27e96156d9837c.
+This also makes it currently impossible to use the `lvfs-testing` remote because the `lvfs-testing.conf` file linked from the nix store has `Enabled = false`. The CLI can't write to this file and there's no config to change it. Personally, I would just like to have a nixos option that let's me specify which remotes I want to enable.
+
+Either that or the `remotes.d` folder in etc could be mutable but the rest of fwupd config be read-only? I think other programs just have an explicit state folder that the program will setup if empty. For example, iwd has `/etc/iwd` which is immutable but also `/var/lib/iwd` for things like network config that's mutable at runtime.
