@@ -1,17 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.51 -> 1.52
-Date: Mon, 28 Feb 2022 12:15:40 +0000
-Message-ID: <162162.r895011236@nixpkgs.nixlore.dev>
-In-Reply-To: <162162@nixpkgs.nixlore.dev>
-References: <162162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix versions starting with 'v'
+Date: Mon, 28 Feb 2022 12:17:10 +0000
+Message-ID: <162205.rc815837524@nixpkgs.nixlore.dev>
+In-Reply-To: <162205.patch.1573dbdcd012@nixpkgs.nixlore.dev>
+References: <162205@nixpkgs.nixlore.dev> <162205.patch.1573dbdcd012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162162#pullrequestreview-895011236
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162205#discussion_r815837524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/packet/default.nix b/pkgs/development/tools/packet/default.nix
+> @@ -3,12 +3,12 @@
+> [...]
+>  buildGoPackage rec {
+>    pname = "packet";
+> -  version = "v2.2.2";
+> +  version = "2.2.2";
+>  
+>    goPackagePath = "github.com/ebsarr/packet";
+>  
+>    src = fetchgit {
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+A candidate for fetchfromGitHub.
