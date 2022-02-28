@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] build-support/writeTextFile: fix for names with spaces
-Date: Mon, 28 Feb 2022 17:07:08 +0000
-Message-ID: <162246.r895362667@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 17:11:20 +0000
+Message-ID: <162246.c1054474879@nixpkgs.nixlore.dev>
 In-Reply-To: <162246@nixpkgs.nixlore.dev>
 References: <162246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#pullrequestreview-895362667
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#issuecomment-1054474879
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@ofborg build prusa-slicer
