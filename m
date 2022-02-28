@@ -1,12 +1,12 @@
 From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: add git wrapper
-Date: Mon, 28 Feb 2022 17:30:16 +0000
-Message-ID: <161737.r895389871@nixpkgs.nixlore.dev>
-In-Reply-To: <161737@nixpkgs.nixlore.dev>
-References: <161737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.13.0 -> 0.14.0
+Date: Mon, 28 Feb 2022 17:30:46 +0000
+Message-ID: <161702.r895390412@nixpkgs.nixlore.dev>
+In-Reply-To: <161702@nixpkgs.nixlore.dev>
+References: <161702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161737#pullrequestreview-895389871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161702#pullrequestreview-895390412
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
