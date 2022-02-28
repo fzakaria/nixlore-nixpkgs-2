@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildichat: 1.10.3-sc.0.test.1 -> 1.10.4-sc.1
-Date: Mon, 28 Feb 2022 23:39:49 +0000
-Message-ID: <162131.c1054819230@nixpkgs.nixlore.dev>
-In-Reply-To: <162131@nixpkgs.nixlore.dev>
-References: <162131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-support/writeTextFile: fix for names with spaces
+Date: Mon, 28 Feb 2022 23:47:21 +0000
+Message-ID: <162246.c1054822806@nixpkgs.nixlore.dev>
+In-Reply-To: <162246@nixpkgs.nixlore.dev>
+References: <162246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162131#issuecomment-1054819230
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#issuecomment-1054822806
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone planning to review this?
+`prusa-slicer` existed prior to this PR. I noticed it earlier in another PR but didn't get around to fixing it.
