@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ytmusicapi: 0.20.0 -> 0.21.0
-Date: Mon, 28 Feb 2022 19:32:43 +0000
-Message-ID: <162230.merged.1646076763@nixpkgs.nixlore.dev>
-In-Reply-To: <162230@nixpkgs.nixlore.dev>
-References: <162230@nixpkgs.nixlore.dev>
+Subject: Re: networking.interfaces.<name>.ipv4.routes makes network-addresses-<name>.service fail on boot
+Date: Mon, 28 Feb 2022 19:35:13 +0000
+Message-ID: <162260.c1054594268@nixpkgs.nixlore.dev>
+In-Reply-To: <162260@nixpkgs.nixlore.dev>
+References: <162260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162230
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162260#issuecomment-1054594268
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5645dd73bbfa7aba81fbc190fcc78087120a760.
+I‘m able to reproduce this issue.
+A workaround for me was to add a dependency for dhcpcd to the service.
+```nix
+systemd.services.network-addresses-ens192 = {
+   after = [ "dhcpcd.service" ];
+}
+```
+I guess there should be a better workaround  - haven’t found the time yet!
