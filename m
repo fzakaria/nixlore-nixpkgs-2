@@ -1,40 +1,52 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "Riley Inman" <rileyminman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamlink-twitch-gui-bin: 1.11.0 -> 2.0.0
-Date: Mon, 28 Feb 2022 17:35:03 +0000
-Message-ID: <162250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamlink-twitch-gui-bin: 1.11.0 -> 2.0.0
+Date: Mon, 28 Feb 2022 17:35:04 +0000
+Message-ID: <162250.patch.50cf9ec2caed@nixpkgs.nixlore.dev>
+In-Reply-To: <162250@nixpkgs.nixlore.dev>
+References: <162250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162250/commits/50cf9ec2caed5a3546ddfe95d8e7b0af9f047e93
 X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes the non-functional update #159783.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162250
-base-commit: 93a789543ae6b5831ae8040532202caa927f314c
+ pkgs/applications/video/streamlink-twitch-gui/bin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
+index 911373c58e30..395da881ea9f 100644
+--- a/pkgs/applications/video/streamlink-twitch-gui/bin.nix
++++ b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
+@@ -27,7 +27,7 @@
+ }:
+ let
+   basename = "streamlink-twitch-gui";
+-  runtimeLibs = lib.makeLibraryPath [ libudev0-shim ];
++  runtimeLibs = lib.makeLibraryPath [ gtk3-x11 libudev0-shim ];
+   runtimeBins = lib.makeBinPath [ streamlink ];
+   arch =
+     if stdenv.hostPlatform.system == "x86_64-linux"
+@@ -39,16 +39,16 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "${basename}-bin";
+-  version = "1.11.0";
++  version = "2.0.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-${arch}.tar.gz";
+-    sha256 =
++    hash =
+       if arch == "linux64"
+       then
+-        "0y96nziavvpdvrpn58p6a175kaa8cgadp19rnbm250x9cypn1d9y"
++        "sha256-5AgQ+nvv/J493Zi+F+6QRT/DGg8JyusXsP5qVuXtiG4="
+       else
+-        "0sfmhqf55w7wavqy4idsqpkf5p7l8sapjxap6xvyzpz4z5z6xr7y";
++        "sha256-+jgTpIYb4BPM7Ixmo+YUeOX5OlQlMaRVEXf3WzS2lAI=";
+   };
+ 
+   nativeBuildInputs = with xorg; [
