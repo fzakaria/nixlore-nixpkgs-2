@@ -1,20 +1,15 @@
 From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ccache: 4.5.1 -> 4.6
-Date: Mon, 28 Feb 2022 03:38:13 +0000
-Message-ID: <162139.c1053849839@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 03:38:20 +0000
+Message-ID: <162139.merged.1646019500@nixpkgs.nixlore.dev>
 In-Reply-To: <162139@nixpkgs.nixlore.dev>
 References: <162139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162139#issuecomment-1053849839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162139
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162139` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- ccache
-- ccacheStdenv
+Merged into master as ffd3ac8e8126f422174f356b6822549fc92191fc.
