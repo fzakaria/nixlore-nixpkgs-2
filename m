@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR #157519 breaks filebeat service
-Date: Mon, 28 Feb 2022 10:37:13 +0000
-Message-ID: <160869.closed.1646044633@nixpkgs.nixlore.dev>
-In-Reply-To: <160869@nixpkgs.nixlore.dev>
-References: <160869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
+Date: Mon, 28 Feb 2022 10:42:39 +0000
+Message-ID: <160733.c1054122364@nixpkgs.nixlore.dev>
+In-Reply-To: <160733@nixpkgs.nixlore.dev>
+References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160869
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1054122364
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Ok, done. Does the hackage update script handle deprecations thinking ?
+
+Deprecations are ignored, afaik, a deprecation doesn't prevent you from depending on a package anyways.
