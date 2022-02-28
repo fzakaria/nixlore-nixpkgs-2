@@ -1,15 +1,15 @@
-From: "markus-heinrich" <markus-heinrich@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libwbxml: init at 0.11.7
-Date: Mon, 28 Feb 2022 18:37:05 +0000
-Message-ID: <162075.c1054549715@nixpkgs.nixlore.dev>
-In-Reply-To: <162075@nixpkgs.nixlore.dev>
-References: <162075@nixpkgs.nixlore.dev>
+Subject: Re: libjfxwebkit.so missing in jdk in unstable channel
+Date: Mon, 28 Feb 2022 21:03:15 +0000
+Message-ID: <162064.c1054658456@nixpkgs.nixlore.dev>
+In-Reply-To: <162064@nixpkgs.nixlore.dev>
+References: <162064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162075#issuecomment-1054549715
-X-GitHub-Login: markus-heinrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162064#issuecomment-1054658456
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback. I applied your suggestions.
+Unfortunately I didn't manage to get it built with webkit enabled as it was trying to download some zips during the build that I did not manage to get into the fixed output derivation. But somebody else is welcome to try.
