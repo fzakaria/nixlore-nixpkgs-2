@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wkhtmltopdf-bin: init at 0.12.6-1
-Date: Sat, 26 Feb 2022 23:07:00 +0000
-Message-ID: <144539.c1052759733@nixpkgs.nixlore.dev>
-In-Reply-To: <144539@nixpkgs.nixlore.dev>
-References: <144539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Package the (Pop!_OS) COSMIC Desktop Environment
+Date: Mon, 28 Feb 2022 23:18:48 +0000
+Message-ID: <144411.c1054801817@nixpkgs.nixlore.dev>
+In-Reply-To: <144411@nixpkgs.nixlore.dev>
+References: <144411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539#issuecomment-1052759733
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144411#issuecomment-1054801817
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me, anything else needs to be done before we can merge this ?
+I believe this was fully implemented with the merge of https://github.com/NixOS/nixpkgs/pull/147542. Feel free to reopen/comment if that's not the case!
