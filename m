@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyisy: 3.0.2 -> 3.0.3
-Date: Mon, 28 Feb 2022 04:30:23 +0000
-Message-ID: <162155.patch.18dd3c28845c@nixpkgs.nixlore.dev>
-In-Reply-To: <162155@nixpkgs.nixlore.dev>
-References: <162155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plexapi: 4.9.2 -> 4.10.0
+Date: Mon, 28 Feb 2022 04:30:29 +0000
+Message-ID: <162151.r894642414@nixpkgs.nixlore.dev>
+In-Reply-To: <162151@nixpkgs.nixlore.dev>
+References: <162151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162155/commits/18dd3c28845c327a83c1a2c06073d75afc34565e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162151#pullrequestreview-894642414
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyisy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyisy/default.nix b/pkgs/development/python-modules/pyisy/default.nix
-index b671dbde59ef..67a3892cdc02 100644
---- a/pkgs/development/python-modules/pyisy/default.nix
-+++ b/pkgs/development/python-modules/pyisy/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyisy";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "automicus";
-     repo = "PyISY";
-     rev = "v${version}";
--    hash = "sha256-ad3hVs0B3uBHj/LVWwAXAkUMbjHPtyaeKueRPcmIMFg=";
-+    hash = "sha256-zQ0IBfbWEGv5t+b3EKF+6tEpmwfAWFMndPqSNSQZ5b4=";
-   };
- 
-   postPatch = ''
+LGTM
+
+Result of nixpkgs-review pr 162151 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- home-assistant-component-tests.cast
+- home-assistant-component-tests.plex
+- home-assistant-component-tests.sonos
+- python310Packages.plexapi
+- python39Packages.plexapi
+- tauon
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
