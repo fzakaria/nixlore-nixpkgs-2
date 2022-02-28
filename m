@@ -1,36 +1,19 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] txr: no longer needs bison/flex unless in maintainer mode
-Date: Mon, 28 Feb 2022 14:15:44 +0000
-Message-ID: <162228.patch.b02fa5e19094@nixpkgs.nixlore.dev>
-In-Reply-To: <162228@nixpkgs.nixlore.dev>
-References: <162228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet: refactor
+Date: Mon, 28 Feb 2022 14:19:57 +0000
+Message-ID: <162227.c1054304706@nixpkgs.nixlore.dev>
+In-Reply-To: <162227@nixpkgs.nixlore.dev>
+References: <162227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162228/commits/b02fa5e190944c43c45695676bd73a7907b030f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162227#issuecomment-1054304706
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/txr/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Result of `nixpkgs-review pr 162227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
-index c1f75c852f37..4b521ed9ddaa 100644
---- a/pkgs/tools/misc/txr/default.nix
-+++ b/pkgs/tools/misc/txr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, bison, flex, libffi, coreutils }:
-+{ lib, stdenv, fetchurl, libffi, coreutils }:
- 
- stdenv.mkDerivation rec {
-   pname = "txr";
-@@ -9,7 +9,6 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-bWgz0kmPLN0V0rkFRiCqxkBjhN8FV9fL+Vu8GSw9Ja4=";
-   };
- 
--  nativeBuildInputs = [ bison flex ];
-   buildInputs = [ libffi ];
- 
-   enableParallelBuilding = true;
+  1 package built:
+
+- packet
