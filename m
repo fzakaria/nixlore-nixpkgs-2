@@ -1,33 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] txr: latest clang stdenv, fixes w/musl
-Date: Mon, 28 Feb 2022 14:15:43 +0000
-Message-ID: <162228.patch.b96b3d020e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] txr: no longer needs bison/flex unless in maintainer mode
+Date: Mon, 28 Feb 2022 14:15:44 +0000
+Message-ID: <162228.patch.b02fa5e19094@nixpkgs.nixlore.dev>
 In-Reply-To: <162228@nixpkgs.nixlore.dev>
 References: <162228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162228/commits/b96b3d020e188ad269a1b98b8bb076b0b3ca3713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162228/commits/b02fa5e190944c43c45695676bd73a7907b030f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not identified a cause but since this resolves the issue
-let's use latest clang for now.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/txr/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5368a4a56780..cf58e57423ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10605,7 +10605,7 @@ with pkgs;
+diff --git a/pkgs/tools/misc/txr/default.nix b/pkgs/tools/misc/txr/default.nix
+index c1f75c852f37..4b521ed9ddaa 100644
+--- a/pkgs/tools/misc/txr/default.nix
++++ b/pkgs/tools/misc/txr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, bison, flex, libffi, coreutils }:
++{ lib, stdenv, fetchurl, libffi, coreutils }:
  
-   twurl = callPackage ../tools/misc/twurl { };
+ stdenv.mkDerivation rec {
+   pname = "txr";
+@@ -9,7 +9,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-bWgz0kmPLN0V0rkFRiCqxkBjhN8FV9fL+Vu8GSw9Ja4=";
+   };
  
--  txr = callPackage ../tools/misc/txr { stdenv = clangStdenv; };
-+  txr = callPackage ../tools/misc/txr { inherit (llvmPackages_latest) stdenv; };
+-  nativeBuildInputs = [ bison flex ];
+   buildInputs = [ libffi ];
  
-   txt2man = callPackage ../tools/misc/txt2man { };
- 
+   enableParallelBuilding = true;
