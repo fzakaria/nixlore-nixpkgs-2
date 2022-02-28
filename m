@@ -1,27 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyripper: 0.6.2 -> 0.8.0rc3
-Date: Mon, 28 Feb 2022 14:42:43 +0000
-Message-ID: <161591.rc815950460@nixpkgs.nixlore.dev>
-In-Reply-To: <161591.rc815482444@nixpkgs.nixlore.dev>
-References: <161591@nixpkgs.nixlore.dev> <161591.rc815482444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests: remove unneded trustme dependency
+Date: Mon, 28 Feb 2022 15:17:09 +0000
+Message-ID: <162045.merged.1646061429@nixpkgs.nixlore.dev>
+In-Reply-To: <162045@nixpkgs.nixlore.dev>
+References: <162045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161591#discussion_r815950460
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162045
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/rubyripper/default.nix b/pkgs/applications/audio/rubyripper/default.nix
-> @@ -1,26 +1,37 @@
-> [...]
->    '';
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "High quality CD audio ripper";
-> -    platforms = platforms.linux;
-> -    license = licenses.gpl3;
-> +    license = lib.licenses.gpl3;
-
-Got it, thanks!
+Merged into staging as 5cba5c7151f8cb167c934e218f24ffeadcf32f79.
