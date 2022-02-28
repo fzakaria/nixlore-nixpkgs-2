@@ -1,26 +1,17 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
-Date: Mon, 28 Feb 2022 02:09:40 +0000
-Message-ID: <161985.rc815537327@nixpkgs.nixlore.dev>
-In-Reply-To: <161985.rc815366576@nixpkgs.nixlore.dev>
-References: <161985@nixpkgs.nixlore.dev> <161985.rc815366576@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 02:11:45 +0000
+Message-ID: <161985.c1053800702@nixpkgs.nixlore.dev>
+In-Reply-To: <161985@nixpkgs.nixlore.dev>
+References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#discussion_r815537327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#issuecomment-1053800702
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -51,6 +51,12 @@
->  , buildFlags ? ""
->  , buildFlagsArray ? ""
->  
-> +# string or list of strings used to filter out packages
-> +, excludedPackages ? ""
-> +
-> +# string or list of strings used to determine packages to build
-> +, subPackages ? ""
+> I'll rework the commits and get rid of some of the intermediate stages. Do you mean for just 2 commits though? That seems like squashing down a bit to far to me tbh.
 
-No, please remove them. There are others that are not explicitly included and some were only added to allow us to reject them during evals.
+Three commits in total. https://github.com/NixOS/nixpkgs/commit/d7d4df94c35d590c13b04e4e43b5ab15172d19a9, https://github.com/NixOS/nixpkgs/commit/334afc0330b276872a911f8d6677040045e736ef can be left as they are. The changes to `go-{modules,packages}` + docs can be squashed into one commit.
