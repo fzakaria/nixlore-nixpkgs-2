@@ -1,40 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyctr: init at 0.6.0
-Date: Mon, 28 Feb 2022 18:48:01 +0000
-Message-ID: <161602.rc816160349@nixpkgs.nixlore.dev>
-In-Reply-To: <161602.patch.b227d1339bf8@nixpkgs.nixlore.dev>
-References: <161602@nixpkgs.nixlore.dev> <161602.patch.b227d1339bf8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.0.7168 -> 1.1.54
+Date: Mon, 28 Feb 2022 19:02:47 +0000
+Message-ID: <161809.c1054568888@nixpkgs.nixlore.dev>
+In-Reply-To: <161809@nixpkgs.nixlore.dev>
+References: <161809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161602#discussion_r816160349
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161809#issuecomment-1054568888
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyctr/default.nix b/pkgs/development/python-modules/pyctr/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    sha256 = "sha256-05lMcsIeJIHI3LwHQTjr4M+bn1FG+GQscuGq34XxjK8=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pycryptodomex ];
-> +
-> +  pythonImportsCheck = [ "pyctr" ];
-> +
-> +  disabled = pythonOlder "3.7";
-
-to be more aligned with other expressions. `disabled` should follow version
-```suggestion
-  version = "0.6.0";
-  disabled = pythonOlder "3.7";
-
-  src = fetchPypi {
-    inherit pname version;
-    sha256 = "sha256-05lMcsIeJIHI3LwHQTjr4M+bn1FG+GQscuGq34XxjK8=";
-  };
-
-  propagatedBuildInputs = [ pycryptodomex ];
-
-  pythonImportsCheck = [ "pyctr" ];
-```
+Can do. Also while I'm doing that I'll bump it to 1.1.54
