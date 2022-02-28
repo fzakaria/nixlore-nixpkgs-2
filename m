@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial.withExtensions: deprecate phases
-Date: Mon, 28 Feb 2022 11:54:06 +0000
-Message-ID: <161543.merged.1646049246@nixpkgs.nixlore.dev>
-In-Reply-To: <161543@nixpkgs.nixlore.dev>
-References: <161543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: fix AppendToName
+Date: Mon, 28 Feb 2022 12:10:50 +0000
+Message-ID: <161414.rc815833453@nixpkgs.nixlore.dev>
+In-Reply-To: <161414.rc815800967@nixpkgs.nixlore.dev>
+References: <161414@nixpkgs.nixlore.dev> <161414.rc815800967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161543
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161414#discussion_r815833453
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f49aa165fb86e9d524449bfda9fdf829619bdf2b.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20115,7 +20110,7 @@ with pkgs;
+>  
+>    sqlitecpp = callPackage ../development/libraries/sqlitecpp { };
+>  
+> -  sqlite-interactive = appendToName "interactive" (sqlite.override { interactive = true; }).bin;
+> +  sqlite-interactive = sqlite.override { interactive = true; };
+
+good catch. should be fixed now
