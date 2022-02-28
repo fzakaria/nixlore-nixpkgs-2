@@ -1,27 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Mon, 28 Feb 2022 20:24:06 +0000
-Message-ID: <158605.rc816224135@nixpkgs.nixlore.dev>
-In-Reply-To: <158605.rc815501235@nixpkgs.nixlore.dev>
-References: <158605@nixpkgs.nixlore.dev> <158605.rc815501235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: 3.2.9 -> 3.2.10
+Date: Mon, 28 Feb 2022 21:07:13 +0000
+Message-ID: <159044.r895594439@nixpkgs.nixlore.dev>
+In-Reply-To: <159044@nixpkgs.nixlore.dev>
+References: <159044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r816224135
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159044#pullrequestreview-895594439
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/matrix-synapse.nix b/nixos/modules/services/matrix/matrix-synapse.nix
-> @@ -0,0 +1,768 @@
-> [...]
-> +            };
-> +
-> +            database.args.database = mkOption {
-> +              type = types.str;
-> +              default = {
-> +                sqlite3 = "${cfg.dataDir}/homeserver.db";
-> +                psycopg2 = "matrix-synapse";
-> +              }.${cfg.settings.database.name};
+Approved.
 
-Applied in [`b9a4444` (#158605)](https://github.com/NixOS/nixpkgs/pull/158605/commits/b9a4444ad7b407d1ee9d22ff28185b7e190b6622)
+Result of `nixpkgs-review pr 159044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- chatty
+- go-neb
+- gomuks
+- matrix-commander
+- matrixcli
+- mautrix-facebook
+- mautrix-signal
+- mautrix-telegram
+- mautrix-whatsapp
+- mirage-im
+- mtxclient
+- neochat
+- nheko
+- olm
+- opsdroid
+- pantalaimon
+- pantalaimon-headless
+- purple-matrix
+- python310Packages.matrix-nio
+- python310Packages.python-olm
+- python39Packages.matrix-nio
+- python39Packages.python-olm
+- weechatScripts.weechat-matrix
+- weechatScripts.weechat-matrix-bridge
+
+Upstream indicates... [no changes](https://gitlab.matrix.org/matrix-org/olm/-/blob/master/CHANGELOG.rst)! 😸
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
