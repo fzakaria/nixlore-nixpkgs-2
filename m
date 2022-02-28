@@ -1,12 +1,12 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] droidmote: init at 3.0.6
-Date: Mon, 28 Feb 2022 19:48:05 +0000
-Message-ID: <160246.rc816200437@nixpkgs.nixlore.dev>
+Date: Mon, 28 Feb 2022 19:48:38 +0000
+Message-ID: <160246.rc816200935@nixpkgs.nixlore.dev>
 In-Reply-To: <160246.patch.ad605efb5fbd@nixpkgs.nixlore.dev>
 References: <160246@nixpkgs.nixlore.dev> <160246.patch.ad605efb5fbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160246#discussion_r816200437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160246#discussion_r816200935
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/inputmethods/droidmote/default.nix b/pkgs/tools/inputmethods/droidmote/default.nix
 > @@ -0,0 +1,51 @@
 > [...]
+> +  pname = "droidmote";
+> +  version = "3.0.6";
+> +
+> +  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsurpported system: ${stdenv.hostPlatform.system}");
 > +
 > +  phases = [ "installPhase" ];
 > +
 > +  setSourceRoot = ".";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -m755 -D ${src} $out/bin/droidmote
 
 ```suggestion
-    install -m755 -D $src $out/bin/droidmote
+  sourceRoot = ".";
 ```
