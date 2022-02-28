@@ -1,31 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building package with bazel and clang fails due to C++ headers not found
-Date: Fri, 25 Feb 2022 14:51:12 +0000
-Message-ID: <150655.c1050919804@nixpkgs.nixlore.dev>
-In-Reply-To: <150655@nixpkgs.nixlore.dev>
-References: <150655@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-21.11]_openafs:_1.8.8_?= =?utf-8?q?=E2=86=92_1.8.8.1?=
+Date: Mon, 28 Feb 2022 05:15:37 +0000
+Message-ID: <150747.merged.1646025337@nixpkgs.nixlore.dev>
+In-Reply-To: <150747@nixpkgs.nixlore.dev>
+References: <150747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150655#issuecomment-1050919804
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150747
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've ran into this issue and found following workaround for passing C++ headers to Bazel builds: I've [added](https://github.com/YorikSar/dotfiles/commit/777782aed8d72fcaecac175243c12d059cb163eb) `BAZEL_CXXOPTS` to --repo_env flag in my global `.bazelrc` in `home-manager` config:
-```
-  home.file.".bazelrc".text = ''
-    build --repo_env=BAZEL_CXXOPTS="-I${pkgs.libcxx.dev}/include/c++/v1"
-  '';
-```
-You can achieve similar result without `home-manager` like this:
-```
-% nix build nixpkgs#libcxx
-% export BAZEL_CXXOPTS="-I$(nix path-info nixpkgs#libcxx.dev)/include/c++/v1"
-```
-before running bazel, or like this:
-```
-% nix build nixpkgs#libcxx
-% echo "build --repo_env=BAZEL_CXXOPTS=\"-I$(nix path-info nixpkgs#libcxx.dev)/include/c++/v1\"" >> ~/.bazelrc
-```
-to add it to `~/.bazelrc`.
+Merged into release-21.11 as 475dea6ff7319077c02005090a16283a9ec8d24b.
