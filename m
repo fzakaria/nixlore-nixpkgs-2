@@ -1,21 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyoverkiz: 1.3.9 -> 1.3.10
-Date: Tue, 01 Mar 2022 18:51:08 +0000
-Message-ID: <162404.c1055750509@nixpkgs.nixlore.dev>
-In-Reply-To: <162404@nixpkgs.nixlore.dev>
-References: <162404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mullvad-vpn: 2021.6 -> 2022.1
+Date: Tue, 01 Mar 2022 18:53:12 +0000
+Message-ID: <162408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162404#issuecomment-1055750509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162408
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update mullvad-vpn to the latest version
 
-  3 packages built:
+###### Things done
 
-- home-assistant-component-tests.overkiz
-- python310Packages.pyoverkiz
-- python39Packages.pyoverkiz
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162408
+base-commit: 18bd82edcc752d6a0e6cce1401ba0c81353a03ca
