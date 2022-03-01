@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: 2022.02.21.00 -> 2022.02.28.00
-Date: Tue, 01 Mar 2022 05:37:12 +0000
-Message-ID: <162314.patch.6c335de816fe@nixpkgs.nixlore.dev>
-In-Reply-To: <162314@nixpkgs.nixlore.dev>
-References: <162314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-iam: 2.5.1 -> 2.6.0
+Date: Tue, 01 Mar 2022 05:40:09 +0000
+Message-ID: <162306.c1055042271@nixpkgs.nixlore.dev>
+In-Reply-To: <162306@nixpkgs.nixlore.dev>
+References: <162306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162314/commits/6c335de816fe6adc3ecb806a2a0bedd579c2932a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162306#issuecomment-1055042271
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/folly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 162306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 9f0585e0eff1..dfc194f1d4cd 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "folly";
--  version = "2022.02.21.00";
-+  version = "2022.02.28.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "sha256-QCL+GLc6b4Ae3jUj7VCxnE7Yc1JJ8+P0/r41Zf0KYos=";
-+    sha256 = "sha256-9h2NsfQMQ7ps9Rt0HhTD+YKwk/soGchCC9GyEJGcm4g=";
-   };
- 
-   nativeBuildInputs = [
+  1 package failed to build:
+
+- dvc-with-remotes
+
+  22 packages built:
+
+- python310Packages.gcsfs
+- python310Packages.gensim
+- python310Packages.google-cloud-automl
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-iam
+- python310Packages.google-cloud-storage
+- python310Packages.pathy
+- python310Packages.smart-open
+- python310Packages.spacy
+- python310Packages.textacy
+- python39Packages.gcsfs
+- python39Packages.gensim
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-iam
+- python39Packages.google-cloud-storage
+- python39Packages.pathy
+- python39Packages.smart-open
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- snakemake
