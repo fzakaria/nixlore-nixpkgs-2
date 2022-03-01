@@ -1,15 +1,17 @@
-From: "Baltoli" <Baltoli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] z3: use cmake build system
-Date: Mon, 28 Feb 2022 14:53:47 +0000
-Message-ID: <147853.closed.1646060027@nixpkgs.nixlore.dev>
-In-Reply-To: <147853@nixpkgs.nixlore.dev>
-References: <147853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nomad: fix multi-plugin-dir path
+Date: Tue, 01 Mar 2022 01:46:57 +0000
+Message-ID: <147670.c1054894067@nixpkgs.nixlore.dev>
+In-Reply-To: <147670@nixpkgs.nixlore.dev>
+References: <147670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147853
-X-GitHub-Login: Baltoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147670#issuecomment-1054894067
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/446
