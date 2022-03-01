@@ -1,46 +1,19 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxwidgets: 3.1.4 -> 3.1.5
-Date: Tue, 01 Mar 2022 13:57:42 +0000
-Message-ID: <162366.c1055467721@nixpkgs.nixlore.dev>
-In-Reply-To: <162366@nixpkgs.nixlore.dev>
-References: <162366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.16.0 -> 3.17.0
+Date: Tue, 01 Mar 2022 14:01:41 +0000
+Message-ID: <162279.r896335942@nixpkgs.nixlore.dev>
+In-Reply-To: <162279@nixpkgs.nixlore.dev>
+References: <162279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162366#issuecomment-1055467721
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162279#pullrequestreview-896335942
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  28 packages built:
+Change looks good to me.
 
-- audacity
-- audacity-gtk3
-- cubicsdr
-- diff-pdf
-- freedv
-- freqtweak
-- gnudatalanguage
-- grandorgue
-- kicad
-- kicad-small
-- kicad-unstable
-- kicad-unstable-small
-- pcem
-- poedit
-- prusa-slicer
-- python310Packages.kicad
-- python39Packages.kicad
-- rehex
-- saga
-- super-slicer (super-slicer-latest)
-- tenacity
-- treesheets
-- wxGTK31
-- wxGTK31-gtk3
-- wxformbuilder
-- wxhexeditor
-- zeroad
-- zeroadPackages.zeroad-unwrapped
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
