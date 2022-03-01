@@ -1,20 +1,27 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: why Sandboxing is not working on your platform nixos,and it doesn't matter,right ?
-Date: Tue, 01 Mar 2022 16:23:21 +0000
-Message-ID: <162377.c1055619640@nixpkgs.nixlore.dev>
-In-Reply-To: <162377@nixpkgs.nixlore.dev>
-References: <162377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.graphql-subscription-manager: 0.4.3 -> 0.5.0
+Date: Tue, 01 Mar 2022 16:25:05 +0000
+Message-ID: <162359.r896533129@nixpkgs.nixlore.dev>
+In-Reply-To: <162359@nixpkgs.nixlore.dev>
+References: <162359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162377#issuecomment-1055619640
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162359#pullrequestreview-896533129
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was crossposted as https://github.com/ocaml/opam/issues/5077, which has more information.
-Running OCaml in a FHS is not officially supported on NixOS, so when building the FHS you have to take care of dependencies yourself, especially Bubblewrap.
-In general, please see the Manual about OCaml in Nix:
-https://nixos.org/manual/nixpkgs/stable/#sec-language-ocaml
+Approved.
 
-This thread in Discourse also has a link to a Telegram group, if you need more support: https://discourse.nixos.org/t/ocaml-builddunepackage-not-working-in-21-05/13700/5
+LGTM
+
+Result of nixpkgs-review pr 162359 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- home-assistant-component-tests.tibber
+- python310Packages.graphql-subscription-manager
+- python310Packages.pytibber
+- python39Packages.graphql-subscription-manager
+- python39Packages.pytibber
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
