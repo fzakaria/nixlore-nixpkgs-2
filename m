@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-redis: 2.6.0 -> 2.7.0
-Date: Tue, 01 Mar 2022 08:52:06 +0000
-Message-ID: <162309.merged.1646124726@nixpkgs.nixlore.dev>
-In-Reply-To: <162309@nixpkgs.nixlore.dev>
-References: <162309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: 0.7.4 -> 0.7.5
+Date: Tue, 01 Mar 2022 08:57:11 +0000
+Message-ID: <162303.merged.1646125031@nixpkgs.nixlore.dev>
+In-Reply-To: <162303@nixpkgs.nixlore.dev>
+References: <162303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162309
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162303
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89b8180d8d8073361df38e13c5d8465a03e0ca07.
+Merged into master as b9278059489ade3dc0da7d28f4dc952a90c907f5.
