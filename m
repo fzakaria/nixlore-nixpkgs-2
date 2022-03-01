@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/powerdns: replace extraConfig with settings option
-Date: Tue, 01 Mar 2022 01:06:10 +0000
-Message-ID: <156111.rc816371552@nixpkgs.nixlore.dev>
-In-Reply-To: <156111.rc790121299@nixpkgs.nixlore.dev>
-References: <156111@nixpkgs.nixlore.dev> <156111.rc790121299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-containers: add option for user-specified container dependencies
+Date: Tue, 01 Mar 2022 07:56:29 +0000
+Message-ID: <156509.closed.1646121389@nixpkgs.nixlore.dev>
+In-Reply-To: <156509@nixpkgs.nixlore.dev>
+References: <156509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156111#discussion_r816371552
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156509
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/powerdns.nix b/nixos/modules/services/networking/powerdns.nix
-> @@ -4,15 +4,24 @@ with lib;
-> [...]
->      services.powerdns = {
->        enable = mkEnableOption "PowerDNS domain name server";
->  
-> -      extraConfig = mkOption {
-> -        type = types.lines;
-> -        default = "launch=bind";
-> +      settings = mkOption {
-> +        type = with types; attrsOf (oneOf [ bool int str ]);
-
-Thanks for the answer @Infinisil.
+Closed without merging.
