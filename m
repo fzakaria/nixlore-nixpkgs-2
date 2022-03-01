@@ -1,40 +1,53 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clisp,clisp-tip: rename name to pname&version
-Date: Tue, 01 Mar 2022 11:01:38 +0000
-Message-ID: <162349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clisp,clisp-tip: rename name to pname&version
+Date: Tue, 01 Mar 2022 11:01:39 +0000
+Message-ID: <162349.patch.595e6f522a6f@nixpkgs.nixlore.dev>
+In-Reply-To: <162349@nixpkgs.nixlore.dev>
+References: <162349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162349/commits/595e6f522a6f9348f1966f88828b719e29f2dcf8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162349
-base-commit: 22280e4ab21ae607187da3bdc0ddd49b7147bc1c
+ pkgs/development/interpreters/clisp/default.nix | 6 +++---
+ pkgs/development/interpreters/clisp/hg.nix      | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+index 2a387d34f470..926308f0d30c 100644
+--- a/pkgs/development/interpreters/clisp/default.nix
++++ b/pkgs/development/interpreters/clisp/default.nix
+@@ -24,11 +24,11 @@ assert x11Support -> (libX11 != null && libXau != null && libXt != null
+   && libXpm != null && xorgproto != null && libXext != null);
+ 
+ stdenv.mkDerivation rec {
+-  v = "2.49";
+-  name = "clisp-${v}";
++  version = "2.49";
++  pname = "clisp";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/clisp/release/${v}/${name}.tar.bz2";
++    url = "mirror://gnu/clisp/release/${version}/clisp-${version}.tar.bz2";
+     sha256 = "8132ff353afaa70e6b19367a25ae3d5a43627279c25647c220641fed00f8e890";
+   };
+ 
+diff --git a/pkgs/development/interpreters/clisp/hg.nix b/pkgs/development/interpreters/clisp/hg.nix
+index 7ab4134facb9..7b10d2cad0e5 100644
+--- a/pkgs/development/interpreters/clisp/hg.nix
++++ b/pkgs/development/interpreters/clisp/hg.nix
+@@ -23,8 +23,8 @@ assert x11Support -> (libX11 != null && libXau != null && libXt != null
+   && libXpm != null && xorgproto != null && libXext != null);
+ 
+ stdenv.mkDerivation rec {
+-  v = "2.50pre20171114";
+-  name = "clisp-${v}";
++  version = "2.50pre20171114";
++  pname = "clisp";
+ 
+   src = fetchhg {
+     url = "http://hg.code.sf.net/p/clisp/clisp";
