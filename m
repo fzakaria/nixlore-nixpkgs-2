@@ -1,27 +1,28 @@
-From: "shayne" <shayne@users.noreply.github.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.datadog_trace: init at 0.70.0
-Date: Tue, 01 Mar 2022 14:45:37 +0000
-Message-ID: <162376.rc816834991@nixpkgs.nixlore.dev>
-In-Reply-To: <162376.patch.72c95f2878c5@nixpkgs.nixlore.dev>
-References: <162376@nixpkgs.nixlore.dev> <162376.patch.72c95f2878c5@nixpkgs.nixlore.dev>
+Subject: why Sandboxing is not working on your platform nixos,and it doesn't matter,right ?
+Date: Tue, 01 Mar 2022 14:51:16 +0000
+Message-ID: <162377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162376#discussion_r816834991
-X-GitHub-Login: shayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162377
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +buildPecl rec {
-> +  pname = "ddtrace";
-> +  version = "0.70.0";
-> +
-> +  src = fetchurl {
-> +    url = "http://pecl.php.net/get/datadog_trace-${version}.tgz";
-> +    sha256 = "s1uJNAP7LI6FmNIcitCJaoRxTgceWOopIHQH9PkZ6vI=";
-> +  };
+fhs-chrootenv:prehonor@prehonor:~/.opam/4.13.1/.opam-switch/build/ocaml-base-compiler.4.13.1$ opam init --reinit -ni
+No configuration file found, using built-in defaults.
+Checking for available remotes: rsync and local, git, mercurial, darcs. Perfect!
+[ERROR] Sandboxing is not working on your platform nixos:
+        "~/.opam/opam-init/hooks/sandbox.sh build sh -c echo SUCCESS >$TMPDIR/opam-sandbox-check-out && cat
+        $TMPDIR/opam-sandbox-check-out; rm -f $TMPDIR/opam-sandbox-check-out" exited with code 1 "bwrap: execvp sh: No such file or
+        directory"
+Do you want to disable it?  Note that this will result in less secure package builds, so please ensure that you have some other
+isolation mechanisms in place (such as running within a container or virtual machine). [y/N] N
 
-`ddtrace.so` is what's built, hence the pname. Pecl has the project as `datadog_trace-...` so we include a `src = fetchurl` to satisfy the pattern in the url
+<><> Updating repositories ><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+[default] no changes from https://opam.ocaml.org
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162377
