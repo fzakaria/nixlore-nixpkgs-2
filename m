@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangStdenv can't produce c++ binaries on x86_64-linux
-Date: Mon, 28 Feb 2022 17:10:06 +0000
-Message-ID: <147342.c1054473708@nixpkgs.nixlore.dev>
-In-Reply-To: <147342@nixpkgs.nixlore.dev>
-References: <147342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libvgm & co: init
+Date: Tue, 01 Mar 2022 18:46:26 +0000
+Message-ID: <147503.c1055747154@nixpkgs.nixlore.dev>
+In-Reply-To: <147503@nixpkgs.nixlore.dev>
+References: <147503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147342#issuecomment-1054473708
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503#issuecomment-1055747154
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I don't quite understand what could be wrong on aarch64-darwin, the logs between aarch64 & x86_64 look pretty much the same but only one of them links fine. On aarch64 it isn't using `fixDarwinDylibNames`, but adding that didn't seem to fix anything.
 
-https://discourse.nixos.org/t/gnu-stubs-64-h-not-found-cannot-find-lgcc-cross-compiled-clang-fork/17937/2
+Maybe someone from @NixOS/darwin-maintainers could help me out here? I don't have access to aarch64-darwin hardware to debug this myself.
