@@ -1,68 +1,41 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_14: Mark broken packages
-Date: Tue, 01 Mar 2022 22:37:41 +0000
-Message-ID: <162423.patch.5040ab914926@nixpkgs.nixlore.dev>
-In-Reply-To: <162423@nixpkgs.nixlore.dev>
-References: <162423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [21.11] Backport llvmPackages_14
+Date: Tue, 01 Mar 2022 22:43:44 +0000
+Message-ID: <162424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162423/commits/5040ab914926ec2bd480646613268941caedd925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162424
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quickly went over the latest Hydra evaluation:
-https://hydra.nixos.org/eval/1746327?filter=llvmPackages_14&compare=1746266&full=#tabs-still-fail
----
- pkgs/development/compilers/llvm/14/libcxxabi/default.nix | 1 +
- pkgs/development/compilers/llvm/14/libunwind/default.nix | 1 +
- pkgs/development/compilers/llvm/14/lldb/default.nix      | 1 +
- pkgs/development/compilers/llvm/14/openmp/default.nix    | 1 +
- 4 files changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix b/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
-index d64708ab040a..07aaa2737cea 100644
---- a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
-@@ -82,5 +82,6 @@ stdenv.mkDerivation rec {
-     # the UIUC License (a BSD-like license)":
-     license = with lib.licenses; [ mit ncsa ];
-     maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
-+    broken = true; # TODO: gnu-install-dirs.patch fails to apply
-   };
- }
-diff --git a/pkgs/development/compilers/llvm/14/libunwind/default.nix b/pkgs/development/compilers/llvm/14/libunwind/default.nix
-index c6d9eda5e474..109b92f1e027 100644
---- a/pkgs/development/compilers/llvm/14/libunwind/default.nix
-+++ b/pkgs/development/compilers/llvm/14/libunwind/default.nix
-@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
-       I). It is a dependency of the C++ ABI library, and sometimes is a
-       dependency of other runtimes.
-     '';
-+    broken = true; # TODO: gnu-install-dirs.patch fails to apply
-   };
- }
-diff --git a/pkgs/development/compilers/llvm/14/lldb/default.nix b/pkgs/development/compilers/llvm/14/lldb/default.nix
-index a2c68b224775..fdfb550c2802 100644
---- a/pkgs/development/compilers/llvm/14/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/14/lldb/default.nix
-@@ -115,6 +115,7 @@ stdenv.mkDerivation (rec {
-       larger LLVM Project, such as the Clang expression parser and LLVM
-       disassembler.
-     '';
-+    broken = stdenv.isDarwin; # error: use of undeclared identifier 'CPU_SUBTYPE_ARM64E'
-   };
- } // lib.optionalAttrs enableManpages {
-   pname = "lldb-manpages";
-diff --git a/pkgs/development/compilers/llvm/14/openmp/default.nix b/pkgs/development/compilers/llvm/14/openmp/default.nix
-index 7add0c7ed465..2b580a9c169c 100644
---- a/pkgs/development/compilers/llvm/14/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/14/openmp/default.nix
-@@ -50,5 +50,6 @@ stdenv.mkDerivation rec {
-     # "All of the code is dual licensed under the MIT license and the UIUC
-     # License (a BSD-like license)":
-     license = with lib.licenses; [ mit ncsa ];
-+    broken = true; # TODO: gnu-install-dirs.patch fails to apply
-   };
- }
+Required for Chromium M99.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162424
+base-commit: b099eaa0e01a45fc3459bbe987c3405c425ef05c
