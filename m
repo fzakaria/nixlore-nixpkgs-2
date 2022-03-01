@@ -1,17 +1,17 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fluffychat: flutter-based Matrix client
-Date: Wed, 23 Feb 2022 21:05:22 +0000
-Message-ID: <101111.c1049215246@nixpkgs.nixlore.dev>
-In-Reply-To: <101111@nixpkgs.nixlore.dev>
-References: <101111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghdl: fix llvm backend, add passthru.tests
+Date: Tue, 01 Mar 2022 11:59:27 +0000
+Message-ID: <101423.c1055359600@nixpkgs.nixlore.dev>
+In-Reply-To: <101423@nixpkgs.nixlore.dev>
+References: <101423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101111#issuecomment-1049215246
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101423#issuecomment-1055359600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is solved -> some bugs exists, e.g. missing libcrypto.so.1.1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-maybe solved in #160942, let's take a look after buildserver run.
+https://discourse.nixos.org/t/rstudio-cant-install-data-table/8708/3
