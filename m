@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TS3Client crashes on accessing the microphone
-Date: Tue, 01 Mar 2022 08:42:50 +0000
-Message-ID: <161395.c1055163758@nixpkgs.nixlore.dev>
-In-Reply-To: <161395@nixpkgs.nixlore.dev>
-References: <161395@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gitSVN,gitMinimal:_remove_appendToName_to_have_?= =?utf-8?q?a_consistent_package_n=E2=80=A6?=
+Date: Tue, 01 Mar 2022 09:47:32 +0000
+Message-ID: <161390.merged.1646128052@nixpkgs.nixlore.dev>
+In-Reply-To: <161390@nixpkgs.nixlore.dev>
+References: <161390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161395#issuecomment-1055163758
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bad is 184d6ba76bc9db589223ba522027533c6c55f015.
-
-(Note: Injecting a cached qtwebengine saves a lot of time here and doesn't falsify results.)
+Merged into staging as cba041c35d4817f83892e6a49c52fe34dde494d7.
