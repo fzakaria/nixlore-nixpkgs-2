@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
-Date: Tue, 01 Mar 2022 08:48:00 +0000
-Message-ID: <162317.c1055168020@nixpkgs.nixlore.dev>
-In-Reply-To: <162317@nixpkgs.nixlore.dev>
-References: <162317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-speech: 2.12.0 -> 2.13.0
+Date: Tue, 01 Mar 2022 08:48:17 +0000
+Message-ID: <162282.r896008700@nixpkgs.nixlore.dev>
+In-Reply-To: <162282@nixpkgs.nixlore.dev>
+References: <162282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055168020
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162282#pullrequestreview-896008700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure is almost surely running out of memory.  At least that's what was reported several days ago.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
