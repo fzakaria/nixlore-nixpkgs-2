@@ -1,38 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.11] Electron updates
-Date: Tue, 01 Mar 2022 19:16:04 +0000
-Message-ID: <162399.r896720443@nixpkgs.nixlore.dev>
-In-Reply-To: <162399@nixpkgs.nixlore.dev>
-References: <162399@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
+Date: Tue, 01 Mar 2022 19:18:28 +0000
+Message-ID: <162317.c1055775059@nixpkgs.nixlore.dev>
+In-Reply-To: <162317@nixpkgs.nixlore.dev>
+References: <162317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162399#pullrequestreview-896720443
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055775059
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Wow, we got a successful evaluation: https://hydra.nixos.org/eval/1746348
 
-LGTM
-
-Result of nixpkgs-review pr 162399 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  16 packages built:
-
-- deltachat-desktop
-- electron (electron_16)
-- electron_15
-- element-desktop
-- element-desktop-wayland
-- freetube
-- indigenous-desktop
-- jitsi-meet-electron
-- nix-tour
-- sharedown
-- stretchly
-- threema-desktop
-- todoist-electron
-- tutanota-desktop
-- uivonim
-- vieb
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It's a shame that the "Evaluation Errors" tab is so often unusable (in our practice).
