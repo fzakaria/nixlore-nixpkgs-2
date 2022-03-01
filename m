@@ -1,29 +1,32 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "teoljungberg" <teoljungberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rich-rst: init at 1.1.5
-Date: Tue, 01 Mar 2022 11:31:30 +0000
-Message-ID: <162321.rc816687480@nixpkgs.nixlore.dev>
-In-Reply-To: <162321.rc816674830@nixpkgs.nixlore.dev>
-References: <162321@nixpkgs.nixlore.dev> <162321.rc816674830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 3.1.0 -> 3.1.1
+Date: Tue, 01 Mar 2022 11:32:59 +0000
+Message-ID: <162348.rc816688530@nixpkgs.nixlore.dev>
+In-Reply-To: <162348.rc816675928@nixpkgs.nixlore.dev>
+References: <162348@nixpkgs.nixlore.dev> <162348.rc816675928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162321#discussion_r816687480
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162348#discussion_r816688530
+X-GitHub-Login: teoljungberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rich-rst/default.nix b/pkgs/development/python-modules/rich-rst/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -268,9 +268,9 @@ in {
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "wasi-master";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0g1whhw07jgy46a1x85pd23gs356j1cc229wqf5j3x4r11kin6i5";
-> +  };
-> +
-> +  propagatedBuildInputs = [ docutils rich ];
+>  
+>    ruby_3_1 = generic {
+> -    version = rubyVersion "3" "1" "0" "";
+> +    version = rubyVersion "3" "1" "1" "";
+>      sha256 = {
+> -      src = "sha256-UKBQTG7ctNYc5rjP292qlXBxlfqw7Ne16SZUsqlBKFQ=";
+> +      src = "sha256-/m5Hgt6XRDl43bqLpL440iKqJNw+PwKmqOdwHA7rYZ0=";
+>        git = "sha256-TcsoWY+zVZeue1/ypV1L0WERp1UVK35WtVtYPYiJh4c=";
 
-Is this meant to say `doCheck`? I can't find any documentation for `noCheck`.
+That was it
 
-I've pushed some changes that have `doCheck`.
+```
+% ./result/bin/ruby --version
+ruby 3.1.1p18 (2022-02-18) [x86_64-darwin21]
+```
