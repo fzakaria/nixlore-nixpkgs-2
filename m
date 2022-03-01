@@ -1,15 +1,29 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SANE hangs when using brscan5 backend with certain scanners
-Date: Tue, 01 Mar 2022 22:44:43 +0000
-Message-ID: <162304.c1055934162@nixpkgs.nixlore.dev>
-In-Reply-To: <162304@nixpkgs.nixlore.dev>
-References: <162304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: 6.0.3 -> 6.1
+Date: Tue, 01 Mar 2022 22:45:01 +0000
+Message-ID: <162388.c1055934370@nixpkgs.nixlore.dev>
+In-Reply-To: <162388@nixpkgs.nixlore.dev>
+References: <162388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162304#issuecomment-1055934162
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162388#issuecomment-1055934370
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed report. I don't have an ADS-2XXX scanner to test with but I'll try to explore this issue when I make some time.
+On nixos x86_64, `tortoisehg` fails to build with:
+
+```
+running install tests
+test: thg smoke test
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/build/runtime-nixbld'
+Fontconfig error: Cannot load default config file: No such file: (null)
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+thg help output was not captured. Seems like package is broken.
+```
