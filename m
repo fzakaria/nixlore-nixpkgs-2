@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipopt: 3.12.13 -> 3.14.5
-Date: Tue, 01 Mar 2022 07:58:39 +0000
-Message-ID: <161980.merged.1646121519@nixpkgs.nixlore.dev>
-In-Reply-To: <161980@nixpkgs.nixlore.dev>
-References: <161980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron: update
+Date: Tue, 01 Mar 2022 08:00:44 +0000
+Message-ID: <162033.c1055129255@nixpkgs.nixlore.dev>
+In-Reply-To: <162033@nixpkgs.nixlore.dev>
+References: <162033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161980
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162033#issuecomment-1055129255
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 684c73c9e6ac8f4d0c6dea3251292e758ac375b5.
+Please split each change into an individual commit. Also please include change for updating electron_15 to 15.4.0. So there will be 3 commits addressing electron_15, electron_16 and electron_17 respectively.
