@@ -1,39 +1,155 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] LibreArp: init at 2.2
-Date: Tue, 01 Mar 2022 23:38:55 +0000
-Message-ID: <162428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] LibreArp: init at 2.2
+Date: Tue, 01 Mar 2022 23:38:56 +0000
+Message-ID: <162428.patch.28befce93498@nixpkgs.nixlore.dev>
+In-Reply-To: <162428@nixpkgs.nixlore.dev>
+References: <162428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162428/commits/28befce934987dcae4e907b28e7eb6bd6142c3a6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162428
-base-commit: f30dbd05fe0f81623758f35db600bf1a7ad407d7
+ pkgs/applications/audio/LibreArp/default.nix | 53 ++++++++++++++++++++
+ pkgs/applications/audio/LibreArp/lv2.nix     | 53 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 ++
+ 3 files changed, 110 insertions(+)
+ create mode 100644 pkgs/applications/audio/LibreArp/default.nix
+ create mode 100644 pkgs/applications/audio/LibreArp/lv2.nix
+
+diff --git a/pkgs/applications/audio/LibreArp/default.nix b/pkgs/applications/audio/LibreArp/default.nix
+new file mode 100644
+index 000000000000..2374059e95a8
+--- /dev/null
++++ b/pkgs/applications/audio/LibreArp/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv, lib, fetchFromGitLab, cmake, pkg-config, cairo, libxkbcommon
++, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
++, alsa-lib, libjack2, lv2, gcc-unwrapped, curl}:
++
++stdenv.mkDerivation rec {
++  pname = "LibreArp";
++  version = "2.2";
++
++  src = fetchFromGitLab {
++    owner = "LibreArp";
++    repo = "LibreArp";
++    rev = version;
++    hash = "sha256-jCUT/sflO9L57xRTqNR90RbwJ0uZ+xJVXnB3n+FhWBo=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [
++    cairo
++    libxkbcommon
++    xcbutilcursor
++    xcbutilkeysyms
++    xcbutil
++    libXrandr
++    libXinerama
++    libXcursor
++    alsa-lib
++    libjack2
++    lv2
++    curl
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
++    "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib"
++    "-DCMAKE_NM=${gcc-unwrapped}/bin/gcc-nm"
++  ];
++
++  installPhase = ''
++    mkdir -p $out/lib/vst3
++    cd LibreArp_artefacts/Release
++    cp -r VST3/LibreArp.vst3 $out/lib/vst3
++  '';
++
++  meta = with lib; {
++    description =
++      "A pattern-based arpeggio generator plugin.";
++    homepage = "https://librearp.gitlab.io/";
++    license = licenses.gpl3Plus;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ magnetophon ];
++  };
++}
+diff --git a/pkgs/applications/audio/LibreArp/lv2.nix b/pkgs/applications/audio/LibreArp/lv2.nix
+new file mode 100644
+index 000000000000..ce70fd112f2f
+--- /dev/null
++++ b/pkgs/applications/audio/LibreArp/lv2.nix
+@@ -0,0 +1,53 @@
++{ stdenv, lib, fetchFromGitLab, cmake, pkg-config, cairo, libxkbcommon
++, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor
++, alsa-lib, libjack2, lv2, gcc-unwrapped, curl}:
++
++stdenv.mkDerivation rec {
++  pname = "LibreArp-lv2";
++  version = "2.2";
++
++  src = fetchFromGitLab {
++    owner = "LibreArp";
++    repo = "LibreArp";
++    rev = "${version}-lv2";
++    hash = "sha256-j5SksuhC4ZXXILfOpwXNqIu5fO07a/6tiZ5qUo+p0Ug=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [
++    cairo
++    libxkbcommon
++    xcbutilcursor
++    xcbutilkeysyms
++    xcbutil
++    libXrandr
++    libXinerama
++    libXcursor
++    alsa-lib
++    libjack2
++    lv2
++    curl
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_AR=${gcc-unwrapped}/bin/gcc-ar"
++    "-DCMAKE_RANLIB=${gcc-unwrapped}/bin/gcc-ranlib"
++    "-DCMAKE_NM=${gcc-unwrapped}/bin/gcc-nm"
++  ];
++
++  installPhase = ''
++    mkdir -p $out/lib/lv2
++    cd LibreArp_artefacts/Release
++    cp -r LV2/LibreArp.lv2 $out/lib/lv2
++  '';
++
++  meta = with lib; {
++    description =
++      "A pattern-based arpeggio generator plugin.";
++    homepage = "https://librearp.gitlab.io/";
++    license = licenses.gpl3Plus;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ magnetophon ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96fa0b7d0a2f..c47c687e8009 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26049,6 +26049,10 @@ with pkgs;
+ 
+   libquvi = callPackage ../applications/video/quvi/library.nix { };
+ 
++  LibreArp = callPackage ../applications/audio/LibreArp { };
++
++  LibreArp-lv2 = callPackage ../applications/audio/LibreArp/lv2.nix { };
++
+   librespot = callPackage ../applications/audio/librespot {
+     withALSA = stdenv.isLinux;
+     withPulseAudio = config.pulseaudio or stdenv.isLinux;
