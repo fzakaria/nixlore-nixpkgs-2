@@ -1,36 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-dlp: 3.6.0 -> 3.6.1
-Date: Tue, 01 Mar 2022 07:13:12 +0000
-Message-ID: <162323.patch.36e565b055ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-dlp: disable on older Python releases
+Date: Tue, 01 Mar 2022 07:13:13 +0000
+Message-ID: <162323.patch.ba58cd2b539c@nixpkgs.nixlore.dev>
 In-Reply-To: <162323@nixpkgs.nixlore.dev>
 References: <162323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162323/commits/36e565b055cef30bec51c71942f8e875be1b8c61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162323/commits/ba58cd2b539c6e4d918e7b52f2dccbf56448e0ee
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../google-cloud-dlp/default.nix              | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-index d2e3abef82d1..b2423c31863b 100644
+index b2423c31863b..90e229857858 100644
 --- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-@@ -13,11 +13,11 @@
+@@ -9,20 +9,34 @@
+ , pytest-asyncio
+ , pytz
+ , mock
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "google-cloud-dlp";
--  version = "3.6.0";
-+  version = "3.6.1";
+   version = "3.6.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "20abce8d8d3939db243cbc0da62a73ff1a4e3b3b341f7ced0cfeb5e2c4a66621";
-+    sha256 = "sha256-zDGLdyBvm2haNaWRanHkRJZqHl+yvBuHRxCGqXYO7Ow=";
+-    sha256 = "sha256-zDGLdyBvm2haNaWRanHkRJZqHl+yvBuHRxCGqXYO7Ow=";
++    hash = "sha256-zDGLdyBvm2haNaWRanHkRJZqHl+yvBuHRxCGqXYO7Ow=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
+-  propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
++  propagatedBuildInputs = [
++    google-api-core
++    libcst
++    proto-plus
++    pytz
++  ];
+ 
+-  checkInputs = [ google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
++  checkInputs = [
++    google-cloud-testutils
++    mock
++    pytestCheckHook
++    pytest-asyncio
++  ];
+ 
+   disabledTests = [
+     # requires credentials
