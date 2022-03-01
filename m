@@ -1,45 +1,70 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] llvmPackages_14.lld: Update fix-root-src-dir.patch to fix the build
-Date: Tue, 01 Mar 2022 22:43:49 +0000
-Message-ID: <162424.patch.10dc23d1cf9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] llvmPackages_14: Mark broken packages
+Date: Tue, 01 Mar 2022 22:43:50 +0000
+Message-ID: <162424.patch.0a0a14f9d86e@nixpkgs.nixlore.dev>
 In-Reply-To: <162424@nixpkgs.nixlore.dev>
 References: <162424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162424/commits/10dc23d1cf9f2f2f8f5db9b07503e2230f54198d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162424/commits/0a0a14f9d86e5ab80e3e13bcaa596ff7c551c0ca
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bce8227a0019104590dfab07d527f7493a9e1f6)
----
- .../compilers/llvm/14/lld/fix-root-src-dir.patch | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+I quickly went over the latest Hydra evaluation:
+https://hydra.nixos.org/eval/1746327?filter=llvmPackages_14&compare=1746266&full=#tabs-still-fail
 
-diff --git a/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch b/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
-index 26ecef256495..38fb965b472a 100644
---- a/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
-+++ b/pkgs/development/compilers/llvm/14/lld/fix-root-src-dir.patch
-@@ -1,13 +1,13 @@
--diff --git a/lld/CMakeLists.txt b/lld/CMakeLists.txt
--index e1a29b884d17..9d542f8fbfc1 100644
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 9bcc135665d0..d38679ed41e9 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -64,7 +64,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-- 
--   set(LLVM_MAIN_INCLUDE_DIR ${MAIN_INCLUDE_DIR} CACHE PATH "Path to llvm/include")
--   set(LLVM_BINARY_DIR ${LLVM_OBJ_ROOT} CACHE PATH "Path to LLVM build tree")
---  set(LLVM_MAIN_SRC_DIR ${MAIN_SRC_DIR} CACHE PATH "Path to LLVM source tree")
-+@@ -74,7 +74,7 @@ if(LLD_BUILT_STANDALONE)
-+
-+   set(LLVM_MAIN_INCLUDE_DIR "${MAIN_INCLUDE_DIR}" CACHE PATH "Path to llvm/include")
-+   set(LLVM_BINARY_DIR "${LLVM_OBJ_ROOT}" CACHE PATH "Path to LLVM build tree")
-+-  set(LLVM_MAIN_SRC_DIR "${MAIN_SRC_DIR}" CACHE PATH "Path to LLVM source tree")
- +  set(LLVM_MAIN_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../llvm" CACHE PATH "Path to LLVM source tree")
-- 
-+
-    find_program(LLVM_TABLEGEN_EXE "llvm-tblgen" ${LLVM_TOOLS_BINARY_DIR}
-      NO_DEFAULT_PATH)
+(cherry picked from commit 5040ab914926ec2bd480646613268941caedd925)
+---
+ pkgs/development/compilers/llvm/14/libcxxabi/default.nix | 1 +
+ pkgs/development/compilers/llvm/14/libunwind/default.nix | 1 +
+ pkgs/development/compilers/llvm/14/lldb/default.nix      | 1 +
+ pkgs/development/compilers/llvm/14/openmp/default.nix    | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix b/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
+index d64708ab040a..07aaa2737cea 100644
+--- a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
+@@ -82,5 +82,6 @@ stdenv.mkDerivation rec {
+     # the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
+     maintainers = llvm_meta.maintainers ++ [ lib.maintainers.vlstill ];
++    broken = true; # TODO: gnu-install-dirs.patch fails to apply
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/14/libunwind/default.nix b/pkgs/development/compilers/llvm/14/libunwind/default.nix
+index c6d9eda5e474..109b92f1e027 100644
+--- a/pkgs/development/compilers/llvm/14/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/14/libunwind/default.nix
+@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
+       I). It is a dependency of the C++ ABI library, and sometimes is a
+       dependency of other runtimes.
+     '';
++    broken = true; # TODO: gnu-install-dirs.patch fails to apply
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/14/lldb/default.nix b/pkgs/development/compilers/llvm/14/lldb/default.nix
+index a2c68b224775..fdfb550c2802 100644
+--- a/pkgs/development/compilers/llvm/14/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/14/lldb/default.nix
+@@ -115,6 +115,7 @@ stdenv.mkDerivation (rec {
+       larger LLVM Project, such as the Clang expression parser and LLVM
+       disassembler.
+     '';
++    broken = stdenv.isDarwin; # error: use of undeclared identifier 'CPU_SUBTYPE_ARM64E'
+   };
+ } // lib.optionalAttrs enableManpages {
+   pname = "lldb-manpages";
+diff --git a/pkgs/development/compilers/llvm/14/openmp/default.nix b/pkgs/development/compilers/llvm/14/openmp/default.nix
+index 7add0c7ed465..2b580a9c169c 100644
+--- a/pkgs/development/compilers/llvm/14/openmp/default.nix
++++ b/pkgs/development/compilers/llvm/14/openmp/default.nix
+@@ -50,5 +50,6 @@ stdenv.mkDerivation rec {
+     # "All of the code is dual licensed under the MIT license and the UIUC
+     # License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
++    broken = true; # TODO: gnu-install-dirs.patch fails to apply
+   };
+ }
