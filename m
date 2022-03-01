@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-gitlab: 3.1.1 -> 3.2.0
-Date: Tue, 01 Mar 2022 16:36:38 +0000
-Message-ID: <162326.r896548716@nixpkgs.nixlore.dev>
-In-Reply-To: <162326@nixpkgs.nixlore.dev>
-References: <162326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: 0.32.0 -> 0.32.1
+Date: Tue, 01 Mar 2022 16:38:39 +0000
+Message-ID: <162299.r896551372@nixpkgs.nixlore.dev>
+In-Reply-To: <162299@nixpkgs.nixlore.dev>
+References: <162299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162326#pullrequestreview-896548716
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162299#pullrequestreview-896551372
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-
-Result of nixpkgs-review pr 162326 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python310Packages.criticality-score
-- python310Packages.python-gitlab
-- python39Packages.criticality-score
-- python39Packages.python-gitlab
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+We need to add a dependency on `doas`, see https://github.com/digint/btrbk/commit/177f8547e3b99def7e9f9bc0878a151814954857
