@@ -1,25 +1,19 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] witness: 0.1.1 -> 0.1.6
-Date: Tue, 01 Mar 2022 09:39:34 +0000
-Message-ID: <161824.rc816601528@nixpkgs.nixlore.dev>
-In-Reply-To: <161824.rc816579595@nixpkgs.nixlore.dev>
-References: <161824@nixpkgs.nixlore.dev> <161824.rc816579595@nixpkgs.nixlore.dev>
+Date: Tue, 01 Mar 2022 09:42:31 +0000
+Message-ID: <161824.c1055222940@nixpkgs.nixlore.dev>
+In-Reply-To: <161824@nixpkgs.nixlore.dev>
+References: <161824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161824#discussion_r816601528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161824#issuecomment-1055222940
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/witness/default.nix b/pkgs/tools/security/witness/default.nix
-> @@ -1,25 +1,57 @@
-> -{ lib, buildGoModule, fetchFromGitHub }:
-> +{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
->  
->  buildGoModule rec {
->    pname = "witness";
-> -  version = "0.1.1";
-> +  version = "0.1.5";
+Result of `nixpkgs-review pr 161824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-sorry, didn't force push. sorted
+  1 package built:
+
+- witness
