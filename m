@@ -1,15 +1,23 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sptlrx: 0.1.0 -> 0.2.0
-Date: Tue, 01 Mar 2022 21:06:04 +0000
-Message-ID: <162106.c1055857090@nixpkgs.nixlore.dev>
-In-Reply-To: <162106@nixpkgs.nixlore.dev>
-References: <162106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile-client: 8.0.5 -> 8.0.6
+Date: Tue, 01 Mar 2022 21:07:00 +0000
+Message-ID: <162170.r896822366@nixpkgs.nixlore.dev>
+In-Reply-To: <162170@nixpkgs.nixlore.dev>
+References: <162170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162106#issuecomment-1055857090
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162170#pullrequestreview-896822366
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me
+Approved.
+
+Result of `nixpkgs-review pr 162170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- seafile-client
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
