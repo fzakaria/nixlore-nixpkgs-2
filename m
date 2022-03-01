@@ -1,17 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimalloc: 2.0.2 -> 2.0.5
-Date: Tue, 01 Mar 2022 00:24:31 +0000
-Message-ID: <162042.c1054846337@nixpkgs.nixlore.dev>
-In-Reply-To: <162042@nixpkgs.nixlore.dev>
-References: <162042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zanshin: move to pkgs/application/kde
+Date: Tue, 01 Mar 2022 02:33:44 +0000
+Message-ID: <161880.merged.1646102024@nixpkgs.nixlore.dev>
+In-Reply-To: <161880@nixpkgs.nixlore.dev>
+References: <161880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162042#issuecomment-1054846337
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161880
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @risicle 
-
-Just updated the PR, works like a charm on *-linux
+Merged into master as 07b0970f188b37ef58af311156343ba7d7a6943a.
