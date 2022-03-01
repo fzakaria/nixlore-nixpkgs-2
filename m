@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 3.2.2 -> 3.2.3
-Date: Tue, 01 Mar 2022 14:23:59 +0000
-Message-ID: <158707.c1055498241@nixpkgs.nixlore.dev>
-In-Reply-To: <158707@nixpkgs.nixlore.dev>
-References: <158707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] hadoop: add aarch64 support
+Date: Tue, 01 Mar 2022 14:59:08 +0000
+Message-ID: <158613.merged.1646146748@nixpkgs.nixlore.dev>
+In-Reply-To: <158613@nixpkgs.nixlore.dev>
+References: <158613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158707#issuecomment-1055498241
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158613
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- agate
+Merged into master as 43a765422f931e96cc1c1299a3164adf6bfe5e84.
