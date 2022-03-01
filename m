@@ -1,19 +1,27 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] oil-buku: init at 0.3.2
-Date: Tue, 01 Mar 2022 13:48:00 +0000
-Message-ID: <162262.r896319882@nixpkgs.nixlore.dev>
-In-Reply-To: <162262@nixpkgs.nixlore.dev>
-References: <162262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich-rst: init at 1.1.5
+Date: Tue, 01 Mar 2022 13:48:28 +0000
+Message-ID: <162321.rc816783173@nixpkgs.nixlore.dev>
+In-Reply-To: <162321.rc816674830@nixpkgs.nixlore.dev>
+References: <162321@nixpkgs.nixlore.dev> <162321.rc816674830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162262#pullrequestreview-896319882
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162321#discussion_r816783173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rich-rst/default.nix b/pkgs/development/python-modules/rich-rst/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "wasi-master";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0g1whhw07jgy46a1x85pd23gs356j1cc229wqf5j3x4r11kin6i5";
+> +  };
+> +
+> +  propagatedBuildInputs = [ docutils rich ];
 
-Since it is a new package it fits into the criteria for backporting. The program is working fine, so everything seems ok.
-
-Reviewed-by: AtilaSaraiva <AtilaSaraiva@users.noreply.github.com>
+yeah, this should be doCheck
