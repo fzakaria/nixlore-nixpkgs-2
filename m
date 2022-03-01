@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flipr-api: 1.4.1 -> 1.4.2
-Date: Tue, 01 Mar 2022 14:03:27 +0000
-Message-ID: <162367.c1055473307@nixpkgs.nixlore.dev>
+Date: Tue, 01 Mar 2022 14:04:29 +0000
+Message-ID: <162367.c1055474983@nixpkgs.nixlore.dev>
 In-Reply-To: <162367@nixpkgs.nixlore.dev>
 References: <162367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162367#issuecomment-1055473307
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162367#issuecomment-1055474983
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
