@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-automl: 2.7.0 -> 2.7.1
-Date: Tue, 01 Mar 2022 09:15:06 +0000
-Message-ID: <162325.r896040337@nixpkgs.nixlore.dev>
-In-Reply-To: <162325@nixpkgs.nixlore.dev>
-References: <162325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] pythonPackages.cerberus: missing propagated build input
+Date: Tue, 01 Mar 2022 09:15:46 +0000
+Message-ID: <162333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162325#pullrequestreview-896040337
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162333
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #162281.
 
-Change looks good to me.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162333
+base-commit: 25da763feee71991124b1698c16d29d665755f9d
