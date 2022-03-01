@@ -1,44 +1,49 @@
-From: "teoljungberg" <teoljungberg@users.noreply.github.com>
+From: "Teo Ljungberg" <teo@teoljungberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: 3.1.0 -> 3.1.1
-Date: Tue, 01 Mar 2022 11:01:29 +0000
-Message-ID: <162348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby: 3.1.0 -> 3.1.1
+Date: Tue, 01 Mar 2022 11:01:30 +0000
+Message-ID: <162348.patch.4ad8b43ce248@nixpkgs.nixlore.dev>
+In-Reply-To: <162348@nixpkgs.nixlore.dev>
+References: <162348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162348/commits/4ad8b43ce2480aa6649e2ec364f5515bd036b796
 X-GitHub-Login: teoljungberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR updates Ruby 3.1 to the latest and greatest version, which as of
-18/2 - 22 is 3.1.1. See release notes for more:
-
-https://www.ruby-lang.org/en/news/2022/02/18/ruby-3-1-1-released/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162348
-base-commit: 3222d8665d246414f5a1588412db7a1f46cc35e8
+ pkgs/development/interpreters/ruby/default.nix   | 6 +++---
+ pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index c676a7b05e55..ea31f354d0d7 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -268,10 +268,10 @@ in {
+   };
+ 
+   ruby_3_1 = generic {
+-    version = rubyVersion "3" "1" "0" "";
++    version = rubyVersion "3" "1" "1" "";
+     sha256 = {
+-      src = "sha256-UKBQTG7ctNYc5rjP292qlXBxlfqw7Ne16SZUsqlBKFQ=";
+-      git = "sha256-TcsoWY+zVZeue1/ypV1L0WERp1UVK35WtVtYPYiJh4c=";
++      src = "sha256-/m5Hgt6XRDl43bqLpL440iKqJNw+PwKmqOdwHA7rYZ0=";
++      git = "sha256-76t/tGyK5nz7nvcRdHJTjjckU+Kv+/kbTMiNWJ93jU8=";
+     };
+   };
+ }
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index 2e51670a9f81..b76dc1a23b16 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -10,6 +10,6 @@
+     "${patchSet}/patches/ruby/3.0/head/railsexpress/01-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/3.0/head/railsexpress/02-malloc-trim.patch"
+   ];
+-  "3.1.0" = ops useRailsExpress [ # no patches yet (2021-12-25)
++  "3.1.1" = ops useRailsExpress [ # no patches yet (2021-12-25)
+   ];
+ }
