@@ -1,23 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: rename name to pname
-Date: Tue, 01 Mar 2022 11:10:15 +0000
-Message-ID: <162347.rc816672956@nixpkgs.nixlore.dev>
-In-Reply-To: <162347.rc816669911@nixpkgs.nixlore.dev>
-References: <162347@nixpkgs.nixlore.dev> <162347.rc816669911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: init at 0.1.15
+Date: Tue, 01 Mar 2022 11:10:33 +0000
+Message-ID: <162320.r896168356@nixpkgs.nixlore.dev>
+In-Reply-To: <162320@nixpkgs.nixlore.dev>
+References: <162320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162347#discussion_r816672956
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162320#pullrequestreview-896168356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -19,7 +19,7 @@ in
->  
->  rec {
->    rustc = stdenv.mkDerivation {
-> -    name = "rustc-${versionType}-${version}";
-> +    pname = "rustc-${versionType}";
+Approved.
 
-thanks for noticing. should be fixed
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/162320#issuecomment-1055180124)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
