@@ -1,781 +1,679 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] treewide: add strictDeps = true to most packages depending on ocaml
-Date: Tue, 01 Mar 2022 15:46:47 +0000
-Message-ID: <162385.patch.376e9ceeadc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] buildDunePackage: default to strictDeps = true
+Date: Tue, 01 Mar 2022 15:46:48 +0000
+Message-ID: <162385.patch.f12b9ea461c3@nixpkgs.nixlore.dev>
 In-Reply-To: <162385@nixpkgs.nixlore.dev>
 References: <162385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162385/commits/376e9ceeadc4c4e06f34b33bf347a504a4b3bd65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162385/commits/f12b9ea461c3a5c75df219b08f17f9a7856894ae
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/llpp/default.nix       |   6 +-
- .../networking/p2p/mldonkey/default.nix       |  10 +-
- .../networking/sync/unison/default.nix        |   6 +-
- .../science/logic/abella/default.nix          |   4 +-
- .../science/logic/cryptoverif/default.nix     |   4 +-
- .../science/logic/ekrhyper/default.nix        |   6 +-
- .../science/logic/hol_light/default.nix       |   4 +-
- .../science/logic/iprover/default.nix         |   5 +-
- .../science/logic/leo2/default.nix            |   6 +-
- .../science/logic/ott/default.nix             |   7 +-
- .../science/logic/prooftree/default.nix       |   7 +-
- .../science/logic/proverif/default.nix        |   4 +-
- .../science/logic/satallax/default.nix        |   7 +-
- .../science/logic/statverif/default.nix       |   4 +-
- .../science/logic/tlaplus/tlaps.nix           |   4 +-
- .../science/logic/why3/default.nix            |  10 +-
- .../applications/science/logic/z3/default.nix |   6 +-
- .../monotone-viz/default.nix                  |   4 +-
- .../virtualization/virt-top/default.nix       |   6 +-
- pkgs/development/compilers/mezzo/default.nix  |   5 +-
- .../development/compilers/obliv-c/default.nix |   5 +-
- pkgs/development/compilers/reason/default.nix |  11 +-
- .../coq-modules/compcert/default.nix          |   6 +-
- pkgs/development/interpreters/eff/default.nix |   8 +-
- .../ocaml-modules/ocaml-gettext/stub.nix      |   2 +-
- .../ocaml-modules/ppx_import/default.nix      |   4 +-
- .../tools/analysis/flow/default.nix           |   5 +-
- .../tools/analysis/frama-c/default.nix        |   7 +-
- .../development/tools/java/sawjap/default.nix |   5 +-
- pkgs/tools/audio/liquidsoap/full.nix          | 123 +++++++++---------
- pkgs/tools/misc/bibtex2html/default.nix       |   4 +-
- pkgs/tools/misc/ledit/default.nix             |   4 +-
- pkgs/tools/misc/wyrd/default.nix              |   4 +-
- pkgs/tools/typesetting/hevea/default.nix      |   2 +
- .../tools/typesetting/pdfsandwich/default.nix |   5 +-
- 35 files changed, 187 insertions(+), 123 deletions(-)
+ .../from_md/release-notes/rl-2305.section.xml   | 17 ++++++++++++++++-
+ .../doc/manual/release-notes/rl-2305.section.md |  4 +++-
+ pkgs/build-support/ocaml/dune.nix               |  2 ++
+ .../ocaml-modules/atdgen/default.nix            |  1 -
+ .../ocaml-modules/bigarray-overlap/default.nix  |  2 --
+ .../ocaml-modules/biniou/default.nix            |  2 --
+ pkgs/development/ocaml-modules/bitv/default.nix |  2 --
+ .../ocaml-modules/calendar/default.nix          |  2 --
+ .../ocaml-modules/camlimages/default.nix        |  2 --
+ .../ocaml-modules/camomile/default.nix          |  2 --
+ .../ocaml-modules/cfstream/default.nix          |  5 ++---
+ pkgs/development/ocaml-modules/coin/default.nix |  2 --
+ .../ocaml-modules/digestif/default.nix          |  2 --
+ .../ocaml-modules/dolmen/default.nix            |  4 ----
+ pkgs/development/ocaml-modules/gen/default.nix  |  3 ---
+ .../ocaml-modules/graphql_ppx/default.nix       |  2 --
+ .../ocaml-modules/happy-eyeballs/default.nix    |  2 --
+ .../ocaml-modules/happy-eyeballs/lwt.nix        |  2 --
+ .../ocaml-modules/happy-eyeballs/mirage.nix     |  2 --
+ .../ocaml-modules/hidapi/default.nix            |  2 --
+ .../ocaml-modules/inotify/default.nix           |  2 --
+ pkgs/development/ocaml-modules/irmin/ppx.nix    |  2 --
+ .../ocaml-modules/janestreet/0.15.nix           |  4 +---
+ .../ocaml-modules/janestreet/janePackage.nix    |  2 --
+ .../janestreet/janePackage_0_12.nix             |  2 --
+ .../janestreet/janePackage_0_14.nix             |  3 +--
+ .../janestreet/janePackage_0_15.nix             |  3 +--
+ .../ocaml-modules/lambda-term/default.nix       |  2 --
+ pkgs/development/ocaml-modules/lwt/default.nix  |  2 --
+ .../ocaml-modules/merlin-extend/default.nix     |  2 --
+ .../ocaml-modules/mirage-crypto/default.nix     |  2 --
+ .../ocaml-modules/mirage-crypto/pk.nix          |  2 --
+ .../ocaml-modules/mirage-crypto/rng-mirage.nix  |  2 --
+ .../ocaml-modules/ocamlfuse/default.nix         |  3 ---
+ .../development/ocaml-modules/odate/default.nix |  2 --
+ .../development/ocaml-modules/otoml/default.nix |  2 --
+ .../ocaml-modules/ppx_cstubs/default.nix        |  2 --
+ .../ocaml-modules/ppx_tools/default.nix         |  2 --
+ .../ocaml-modules/psmt2-frontend/default.nix    |  2 --
+ .../development/ocaml-modules/ptmap/default.nix |  2 --
+ .../ocaml-modules/reactivedata/default.nix      |  2 --
+ .../ocaml-modules/stdcompat/default.nix         |  2 --
+ pkgs/development/ocaml-modules/uuuu/default.nix |  2 --
+ .../ocaml-modules/yojson/default.nix            |  2 --
+ 44 files changed, 26 insertions(+), 89 deletions(-)
 
-diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
-index b1d3a5c0d6fc..443a03c2ad22 100644
---- a/pkgs/applications/misc/llpp/default.nix
-+++ b/pkgs/applications/misc/llpp/default.nix
-@@ -19,8 +19,10 @@ stdenv.mkDerivation rec {
-     src = ./fix-build-bash.patch;
-   });
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index b8affabb8647..e8fdcf82f664 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -189,7 +189,22 @@
+           <literal>doInstallCheck</literal> is set. (Note that this
+           change will not cause breakage to derivations with
+           <literal>strictDeps</literal> unset, which are most packages
+-          except python, rust and go packages).
++          except python, rust, ocaml and go packages).
++        </para>
++      </listitem>
++      <listitem>
++        <para>
++          <literal>buildDunePackage</literal> now defaults to
++          <literal>strictDeps = true</literal> which means that any
++          library should go into <literal>buildInputs</literal> or
++          <literal>checkInputs</literal>. Any executable that is run on
++          the building machine should go into
++          <literal>nativeBuildInputs</literal> or
++          <literal>nativeCheckInputs</literal> respectively. Example of
++          executables are <literal>ocaml</literal>,
++          <literal>findlib</literal> and <literal>menhir</literal>. PPXs
++          are libraries which are built by dune and should therefore not
++          go into <literal>nativeBuildInputs</literal>.
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 96f67673211d..38cad40fffb6 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -54,7 +54,9 @@ In addition to numerous new and upgraded packages, this release has the followin
  
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ ocaml mupdf libX11 libGLU libGL freetype zlib gumbo jbig2dec openjpeg libjpeg lcms2 harfbuzz ];
-+  strictDeps = true;
+ - `carnix` and `cratesIO` has been removed due to being unmaintained, use alternatives such as [naersk](https://github.com/nix-community/naersk) and [crate2nix](https://github.com/kolloch/crate2nix) instead.
+ 
+-- `checkInputs` have been renamed to `nativeCheckInputs`, because they behave the same as `nativeBuildInputs` when `doCheck` is set. `checkInputs` now denote a new type of dependencies, added to `buildInputs` when `doCheck` is set. As a rule of thumb, `nativeCheckInputs` are tools on `$PATH` used during the tests, and `checkInputs` are libraries which are linked to executables built as part of the tests. Similarly, `installCheckInputs` are renamed to `nativeInstallCheckInputs`, corresponding to `nativeBuildInputs`, and `installCheckInputs` are a new type of dependencies added to `buildInputs` when `doInstallCheck` is set. (Note that this change will not cause breakage to derivations with `strictDeps` unset, which are most packages except python, rust and go packages).
++- `checkInputs` have been renamed to `nativeCheckInputs`, because they behave the same as `nativeBuildInputs` when `doCheck` is set. `checkInputs` now denote a new type of dependencies, added to `buildInputs` when `doCheck` is set. As a rule of thumb, `nativeCheckInputs` are tools on `$PATH` used during the tests, and `checkInputs` are libraries which are linked to executables built as part of the tests. Similarly, `installCheckInputs` are renamed to `nativeInstallCheckInputs`, corresponding to `nativeBuildInputs`, and `installCheckInputs` are a new type of dependencies added to `buildInputs` when `doInstallCheck` is set. (Note that this change will not cause breakage to derivations with `strictDeps` unset, which are most packages except python, rust, ocaml and go packages).
 +
-+  nativeBuildInputs = [ makeWrapper ocaml ];
-+  buildInputs = [ mupdf libX11 libGLU libGL freetype zlib gumbo jbig2dec openjpeg libjpeg lcms2 harfbuzz ];
++- `buildDunePackage` now defaults to `strictDeps = true` which means that any library should go into `buildInputs` or `checkInputs`. Any executable that is run on the building machine should go into `nativeBuildInputs` or `nativeCheckInputs` respectively. Example of executables are `ocaml`, `findlib` and `menhir`. PPXs are libraries which are built by dune and should therefore not go into `nativeBuildInputs`.
  
-   dontStrip = true;
+ - `borgbackup` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.borgbackup.jobs.<name>.inhibitsSleep`](#opt-services.borgbackup.jobs._name_.inhibitsSleep).
  
-diff --git a/pkgs/applications/networking/p2p/mldonkey/default.nix b/pkgs/applications/networking/p2p/mldonkey/default.nix
-index fda9d87681a9..1291caa088ff 100644
---- a/pkgs/applications/networking/p2p/mldonkey/default.nix
-+++ b/pkgs/applications/networking/p2p/mldonkey/default.nix
-@@ -27,13 +27,9 @@ stdenv.mkDerivation rec {
-       '${ocamlPackages.camlp4}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/camlp4'
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+index 0a68b73f8956..ce3b389b9cee 100644
+--- a/pkgs/build-support/ocaml/dune.nix
++++ b/pkgs/build-support/ocaml/dune.nix
+@@ -34,6 +34,8 @@ stdenv.mkDerivation ({
+     runHook postInstall
    '';
  
--  buildInputs = (with ocamlPackages; [
--    ocaml
--    camlp4
--    num
--  ]) ++ [
--    zlib
--  ];
 +  strictDeps = true;
-+  nativeBuildInputs = with ocamlPackages; [ ocaml camlp4];
-+  buildInputs = (with ocamlPackages; [ num ]) ++ [ zlib ];
++
+ } // (builtins.removeAttrs args [ "minimalOCamlVersion"  "duneVersion" ]) // {
+ 
+   name = "ocaml${ocaml.version}-${pname}-${version}";
+diff --git a/pkgs/development/ocaml-modules/atdgen/default.nix b/pkgs/development/ocaml-modules/atdgen/default.nix
+index cd56271e655f..07ee079cae30 100644
+--- a/pkgs/development/ocaml-modules/atdgen/default.nix
++++ b/pkgs/development/ocaml-modules/atdgen/default.nix
+@@ -10,7 +10,6 @@ buildDunePackage {
+ 
+   propagatedBuildInputs = [ atdgen-runtime ];
+ 
+-  strictDeps = true;
+   doCheck = true;
+   nativeCheckInputs = [ atd (python3.withPackages (ps: [ ps.jsonschema ]))];
+   checkInputs = [ alcotest atdgen-codec-runtime ];
+diff --git a/pkgs/development/ocaml-modules/bigarray-overlap/default.nix b/pkgs/development/ocaml-modules/bigarray-overlap/default.nix
+index 80b61e2bdf3e..2674369f37e0 100644
+--- a/pkgs/development/ocaml-modules/bigarray-overlap/default.nix
++++ b/pkgs/development/ocaml-modules/bigarray-overlap/default.nix
+@@ -14,8 +14,6 @@ buildDunePackage rec {
+   minimumOCamlVersion = "4.07";
+   useDune2 = true;
+ 
+-  strictDeps = true;
+-
+   propagatedBuildInputs = [ bigarray-compat ];
+ 
+   nativeBuildInputs = [ findlib pkg-config ];
+diff --git a/pkgs/development/ocaml-modules/biniou/default.nix b/pkgs/development/ocaml-modules/biniou/default.nix
+index 22d2b643b279..2c58a4081401 100644
+--- a/pkgs/development/ocaml-modules/biniou/default.nix
++++ b/pkgs/development/ocaml-modules/biniou/default.nix
+@@ -11,8 +11,6 @@ buildDunePackage rec {
+ 
+   propagatedBuildInputs = [ camlp-streams easy-format ];
+ 
+-  strictDeps = true;
+-
+   meta = {
+     description = "Binary data format designed for speed, safety, ease of use and backward compatibility as protocols evolve";
+     homepage = "https://github.com/ocaml-community/biniou";
+diff --git a/pkgs/development/ocaml-modules/bitv/default.nix b/pkgs/development/ocaml-modules/bitv/default.nix
+index a986a46f2935..25906f1432f0 100644
+--- a/pkgs/development/ocaml-modules/bitv/default.nix
++++ b/pkgs/development/ocaml-modules/bitv/default.nix
+@@ -17,8 +17,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook which ocaml findlib ];
+ 
+-  strictDeps = true;
+-
+   createFindlibDestdir = true;
  
    meta = {
-     broken = stdenv.isDarwin;
-diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
-index 97ee3ed58625..c6ce7c8f593a 100644
---- a/pkgs/applications/networking/sync/unison/default.nix
-+++ b/pkgs/applications/networking/sync/unison/default.nix
-@@ -23,9 +23,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-taA8eZ/wOe9uMccXVYfe34/XzWgqYKA3tLZnIOahOrQ=";
-   };
+diff --git a/pkgs/development/ocaml-modules/calendar/default.nix b/pkgs/development/ocaml-modules/calendar/default.nix
+index cf349eeb8bb1..8fd3f5befef9 100644
+--- a/pkgs/development/ocaml-modules/calendar/default.nix
++++ b/pkgs/development/ocaml-modules/calendar/default.nix
+@@ -14,8 +14,6 @@ buildDunePackage rec {
  
--  nativeBuildInputs = [ makeWrapper ]
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeWrapper ocamlPackages.ocaml ]
-     ++ lib.optional enableX11 copyDesktopItems;
--  buildInputs = [ ocamlPackages.ocaml ncurses ];
-+  buildInputs = [ ncurses ];
+   propagatedBuildInputs = [ re ];
  
-   preBuild = lib.optionalString enableX11 ''
-     sed -i "s|\(OCAMLOPT=.*\)$|\1 -I $(echo "${ocamlPackages.lablgtk}"/lib/ocaml/*/site-lib/lablgtk2)|" src/Makefile.OCaml
-diff --git a/pkgs/applications/science/logic/abella/default.nix b/pkgs/applications/science/logic/abella/default.nix
-index 3d752b7d7b93..1d0c72359cfc 100644
---- a/pkgs/applications/science/logic/abella/default.nix
-+++ b/pkgs/applications/science/logic/abella/default.nix
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-/eOiebMFHgrurtrSHPlgZO3xmmxBOUmyAzswXZLd3Yc=";
-   };
- 
--  buildInputs = [ rsync ] ++ (with ocamlPackages; [ ocaml ocamlbuild findlib ]);
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ rsync ] ++ (with ocamlPackages; [ ocaml ocamlbuild findlib ]);
- 
-   installPhase = ''
-     mkdir -p $out/bin
-diff --git a/pkgs/applications/science/logic/cryptoverif/default.nix b/pkgs/applications/science/logic/cryptoverif/default.nix
-index 195dd98aa3b4..f056b3e433fb 100644
---- a/pkgs/applications/science/logic/cryptoverif/default.nix
-+++ b/pkgs/applications/science/logic/cryptoverif/default.nix
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-F5eVN5ATYo9Ivpi2eYh96ktuTWUeoqgWMR4BqHu8EFs=";
-   };
- 
--  buildInputs = [ ocaml ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml ];
- 
-   /* Fix up the frontend to load the 'default' cryptoverif library
-   ** from under $out/libexec. By default, it expects to find the files
-diff --git a/pkgs/applications/science/logic/ekrhyper/default.nix b/pkgs/applications/science/logic/ekrhyper/default.nix
-index d6d9bb11a9a0..187cbc9a92ae 100644
---- a/pkgs/applications/science/logic/ekrhyper/default.nix
-+++ b/pkgs/applications/science/logic/ekrhyper/default.nix
-@@ -9,10 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-fEe0DIMGj7wO+79/BZf45kykgyTXpbZJsyFSt31XqpM=";
-   };
- 
--  buildInputs = [
--    ocaml
--    perl
--  ];
-+  strictDeps = true;
-+  nativeBuildInputs = [ ocaml perl ];
-   setSourceRoot = "export sourceRoot=$(echo */ekrh/src/)";
-   preInstall = "export INSTALLDIR=$out";
-   postInstall = ''for i in "$out/casc"/*; do ln -s "$i" "$out/bin/ekrh-casc-$(basename $i)"; done '';
-diff --git a/pkgs/applications/science/logic/hol_light/default.nix b/pkgs/applications/science/logic/hol_light/default.nix
-index e66fe992e189..4c105a40e20d 100644
---- a/pkgs/applications/science/logic/hol_light/default.nix
-+++ b/pkgs/applications/science/logic/hol_light/default.nix
-@@ -38,7 +38,9 @@ stdenv.mkDerivation {
-     })
-   ];
- 
--  buildInputs = [ ocaml camlp5 ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml camlp5 ];
-   propagatedBuildInputs = [ num ];
- 
-   installPhase = ''
-diff --git a/pkgs/applications/science/logic/iprover/default.nix b/pkgs/applications/science/logic/iprover/default.nix
-index ff88586e0353..6485681e3313 100644
---- a/pkgs/applications/science/logic/iprover/default.nix
-+++ b/pkgs/applications/science/logic/iprover/default.nix
-@@ -9,7 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0lik8p7ayhjwpkln1iwf0ri84ramhch74j5nj6z7ph6wfi92pgg8";
-   };
- 
--  buildInputs = [ ocaml eprover zlib ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml eprover ];
-+  buildInputs = [ zlib ];
- 
-   preConfigure = "patchShebangs .";
- 
-diff --git a/pkgs/applications/science/logic/leo2/default.nix b/pkgs/applications/science/logic/leo2/default.nix
-index cbc85c5544cc..4087763aa0c5 100644
---- a/pkgs/applications/science/logic/leo2/default.nix
-+++ b/pkgs/applications/science/logic/leo2/default.nix
-@@ -9,8 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256:1b2q7vsz6s9ighypsigqjm1mzjiq3xgnz5id5ssb4rh9zm190r82";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ eprover ocaml camlp4 perl zlib ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeWrapper eprover ocaml camlp4 perl ];
-+  buildInputs = [ zlib ];
- 
-   patches = [ (fetchpatch {
-       url = "https://github.com/niklasso/minisat/commit/7eb6015313561a2586032574788fcb133eeaa19f.patch";
-diff --git a/pkgs/applications/science/logic/ott/default.nix b/pkgs/applications/science/logic/ott/default.nix
-index bbc96b2b681c..a00c565fb4e0 100644
---- a/pkgs/applications/science/logic/ott/default.nix
-+++ b/pkgs/applications/science/logic/ott/default.nix
-@@ -11,8 +11,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-GzeEiok5kigcmfqf/K/UxvlKkl55zy0vOyiRZ2HyMiE=";
-   };
- 
--  nativeBuildInputs = [ pkg-config opaline ];
--  buildInputs = with ocamlPackages; [ ocaml findlib ocamlgraph ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ pkg-config opaline ] ++ (with ocamlPackages; [ findlib ocaml ]);
-+  buildInputs = with ocamlPackages; [ ocamlgraph ];
- 
-   installTargets = "ott.install";
- 
-diff --git a/pkgs/applications/science/logic/prooftree/default.nix b/pkgs/applications/science/logic/prooftree/default.nix
-index 2606b94f4bbb..4e65c018d1a2 100644
---- a/pkgs/applications/science/logic/prooftree/default.nix
-+++ b/pkgs/applications/science/logic/prooftree/default.nix
-@@ -9,9 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0z1z4wqbqwgppkh2bm89fgy07a0y2m6g4lvcyzs09sm1ysklk2dh";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ ncurses ] ++ (with ocamlPackages; [
--    ocaml findlib camlp5 lablgtk ]);
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ pkg-config ] ++ (with ocamlPackages; [ ocaml findlib camlp5 ]);
-+  buildInputs = [ ncurses ] ++ (with ocamlPackages; [ lablgtk ]);
- 
-   dontAddPrefix = true;
-   configureFlags = [ "--prefix" "$(out)" ];
-diff --git a/pkgs/applications/science/logic/proverif/default.nix b/pkgs/applications/science/logic/proverif/default.nix
-index b6d15162fec3..57220aa523cf 100644
---- a/pkgs/applications/science/logic/proverif/default.nix
-+++ b/pkgs/applications/science/logic/proverif/default.nix
-@@ -9,7 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256:0xgwnp59779xc40sb7ck8rmfn620pilxyq79l3bymj9m7z0mwvm9";
-   };
- 
--  buildInputs = with ocamlPackages; [ ocaml findlib ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = with ocamlPackages; [ ocaml findlib ];
- 
-   buildPhase = "./build -nointeract";
-   installPhase = ''
-diff --git a/pkgs/applications/science/logic/satallax/default.nix b/pkgs/applications/science/logic/satallax/default.nix
-index 648ebee6550c..5e5fe9925376 100644
---- a/pkgs/applications/science/logic/satallax/default.nix
-+++ b/pkgs/applications/science/logic/satallax/default.nix
-@@ -3,8 +3,11 @@ stdenv.mkDerivation rec {
-   pname = "satallax";
-   version = "2.7";
- 
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ ocaml zlib which eprover coq ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeWrapper ocaml which eprover coq ];
-+  buildInputs = [ zlib ];
-+
-   src = fetchurl {
-     url = "https://www.ps.uni-saarland.de/~cebrown/satallax/downloads/${pname}-${version}.tar.gz";
-     sha256 = "1kvxn8mc35igk4vigi5cp7w3wpxk2z3bgwllfm4n3h2jfs0vkpib";
-diff --git a/pkgs/applications/science/logic/statverif/default.nix b/pkgs/applications/science/logic/statverif/default.nix
-index 07365eef33fa..1f6238977551 100644
---- a/pkgs/applications/science/logic/statverif/default.nix
-+++ b/pkgs/applications/science/logic/statverif/default.nix
-@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
-     sha256 = "113jjhi1qkcggbsmbw8fa9ln8vs7vy2r288szks7rn0jjn0wxmbw";
-   };
- 
--  buildInputs = [ ocaml ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml ];
- 
-   patchPhase = "patch -p1 < ${pf-patch}";
-   buildPhase = "./build";
-diff --git a/pkgs/applications/science/logic/tlaplus/tlaps.nix b/pkgs/applications/science/logic/tlaplus/tlaps.nix
-index 14b3055ab36b..59afbc094e40 100644
---- a/pkgs/applications/science/logic/tlaplus/tlaps.nix
-+++ b/pkgs/applications/science/logic/tlaplus/tlaps.nix
-@@ -17,7 +17,9 @@ stdenv.mkDerivation rec {
-     sha256 = "c296998acd14d5b93a8d5be7ee178007ef179957465966576bda26944b1b7fca";
-   };
- 
--  buildInputs = [ ocaml isabelle cvc3 perl wget which ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml isabelle cvc3 perl wget which ];
- 
-   installPhase = ''
-     mkdir -pv "$out"
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index 8ca2a6baa889..55b59ff2e3b0 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -10,8 +10,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-vNR7WeiSvg+763GcovoZBFDfncekJMeqNegP4fVw06I=";
-   };
- 
-+  strictDeps = true;
-+
-+  nativeBuildInputs = with ocamlPackages;  [
-+    ocaml findlib menhir
-+    # Coq Support
-+    coqPackages.coq
-+  ];
-+
-   buildInputs = with ocamlPackages; [
--    ocaml findlib ocamlgraph zarith menhir
-+    ocamlgraph zarith
-     # Emacs compilation of why3.el
-     emacs
-     # Documentation
-diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
-index bcc00417bced..928c0b6abebc 100644
---- a/pkgs/applications/science/logic/z3/default.nix
-+++ b/pkgs/applications/science/logic/z3/default.nix
-@@ -29,8 +29,10 @@ let common = { version, sha256, patches ? [ ] }:
-       sha256 = sha256;
-     };
- 
--    nativeBuildInputs = optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--    buildInputs = [ python ]
-+    strictDeps = true;
-+
-+    nativeBuildInputs = [ python ]
-+      ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
-       ++ optional javaBindings jdk
-       ++ optionals ocamlBindings [ ocaml findlib ]
-     ;
-diff --git a/pkgs/applications/version-management/monotone-viz/default.nix b/pkgs/applications/version-management/monotone-viz/default.nix
-index 20edc2af502b..2e71206aff23 100644
---- a/pkgs/applications/version-management/monotone-viz/default.nix
-+++ b/pkgs/applications/version-management/monotone-viz/default.nix
-@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
-   version = "1.0.2";
-   pname = "monotone-viz";
- 
--  nativeBuildInputs = [ pkg-config makeWrapper ];
--  buildInputs = [ocaml lablgtk libgnomecanvas glib graphviz_2_0 camlp4];
-+  nativeBuildInputs = [ pkg-config makeWrapper ocaml camlp4 ];
-+  buildInputs = [ lablgtk libgnomecanvas glib graphviz_2_0 ];
-   src = fetchurl {
-     url = "http://oandrieu.nerim.net/monotone-viz/${pname}-${version}-nolablgtk.tar.gz";
-     sha256 = "1l5x4xqz5g1aaqbc1x80mg0yzkiah9ma9k9mivmn08alkjlakkdk";
-diff --git a/pkgs/applications/virtualization/virt-top/default.nix b/pkgs/applications/virtualization/virt-top/default.nix
-index 8918574c4372..dc6f79d6a7e5 100644
---- a/pkgs/applications/virtualization/virt-top/default.nix
-+++ b/pkgs/applications/virtualization/virt-top/default.nix
-@@ -16,14 +16,14 @@ stdenv.mkDerivation rec {
-     autoreconfHook
-     pkg-config
-     getopt
-+    ocamlPackages.ocaml
-+    ocamlPackages.findlib
-   ];
+-  strictDeps = true;
 -
-   buildInputs = with ocamlPackages; [
-+    ocamlPackages.ocaml
-     calendar
-     curses
--    findlib
-     gettext-stub
--    ocaml
-     ocaml_libvirt
-   ] ++ [ libxml2 ];
- 
-diff --git a/pkgs/development/compilers/mezzo/default.nix b/pkgs/development/compilers/mezzo/default.nix
-index 4f2b081b4db2..903fdb54fee1 100644
---- a/pkgs/development/compilers/mezzo/default.nix
-+++ b/pkgs/development/compilers/mezzo/default.nix
-@@ -22,7 +22,10 @@ stdenv.mkDerivation {
-     sha256 = "0yck5r6di0935s3iy2mm9538jkf77ssr789qb06ms7sivd7g3ip6";
+   meta = {
+     inherit (src.meta) homepage;
+     description = "A library for handling dates and times";
+diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
+index a83c7c474ac5..b6768cfe8c1a 100644
+--- a/pkgs/development/ocaml-modules/camlimages/default.nix
++++ b/pkgs/development/ocaml-modules/camlimages/default.nix
+@@ -17,8 +17,6 @@ buildDunePackage rec {
+     sha256 = "1m2c76ghisg73dikz2ifdkrbkgiwa0hcmp21f2fm2rkbf02rq3f4";
    };
  
--  buildInputs = [ ocaml findlib ocamlbuild yojson menhir menhirLib ulex pprint fix functory ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml findlib ocamlbuild ];
-+  buildInputs = [ yojson menhir menhirLib ulex pprint fix functory ];
- 
-   # Sets warning 3 as non-fatal
-   prePatch = lib.optionalString (check-ocaml-version "4.02") ''
-diff --git a/pkgs/development/compilers/obliv-c/default.nix b/pkgs/development/compilers/obliv-c/default.nix
-index af895131dec9..3e13b9247fb9 100644
---- a/pkgs/development/compilers/obliv-c/default.nix
-+++ b/pkgs/development/compilers/obliv-c/default.nix
-@@ -1,8 +1,11 @@
- { lib, stdenv, libgcrypt, fetchFromGitHub, ocamlPackages, perl }:
- stdenv.mkDerivation rec {
-   pname = "obliv-c";
-+
-   version = "0.0pre20210621";
--  buildInputs = [ perl ]
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [ perl ]
-   ++ (with ocamlPackages; [ ocaml findlib ocamlbuild ]);
-   propagatedBuildInputs = [ libgcrypt ];
-   src = fetchFromGitHub {
-diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
-index 6dca665ad99d..732d33608e35 100644
---- a/pkgs/development/compilers/reason/default.nix
-+++ b/pkgs/development/compilers/reason/default.nix
-@@ -12,19 +12,20 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-etzEXbILje+CrfJxIhH7jthEMoSJdS6O33QoG8HrLvI=";
-   };
- 
-+  strictDeps = true;
-   nativeBuildInputs = [
-     makeWrapper
-     menhir
--  ];
+-  strictDeps = true;
 -
--  buildInputs = [
-+    ocaml
-+    menhir
-     cppo
-     dune_3
-     findlib
-+  ];
-+
-+  buildInputs = [
-     fix
--    menhir
-     menhirSdk
--    ocaml
-     ppxlib
-     utop
-   ] ++ lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
-diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-index fb33f92bcc2a..0e7225a184a2 100644
---- a/pkgs/development/coq-modules/compcert/default.nix
-+++ b/pkgs/development/coq-modules/compcert/default.nix
-@@ -27,8 +27,10 @@ let compcert = mkCoqDerivation rec {
-     "3.11".sha256 = "sha256-ZISs/ZAJVWtxp9+Sg5qV5Rss1gI9hK769GnBfawLa6A=";
-   };
+   nativeBuildInputs = [ cppo ];
+   buildInputs = [ dune-configurator graphics lablgtk stdio ];
  
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = with ocamlPackages; [ ocaml findlib menhir menhirLib ] ++ [ coq coq2html ];
+diff --git a/pkgs/development/ocaml-modules/camomile/default.nix b/pkgs/development/ocaml-modules/camomile/default.nix
+index e5fe67021312..ea2a65393682 100644
+--- a/pkgs/development/ocaml-modules/camomile/default.nix
++++ b/pkgs/development/ocaml-modules/camomile/default.nix
+@@ -15,8 +15,6 @@ buildDunePackage rec {
+ 
+   nativeBuildInputs = [ cppo ];
+ 
+-  strictDeps = true;
+-
+   configurePhase = ''
+     runHook preConfigure
+     ocaml configure.ml --share $out/share/camomile
+diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+index aeedb414a3bb..b39cb471e4cb 100644
+--- a/pkgs/development/ocaml-modules/cfstream/default.nix
++++ b/pkgs/development/ocaml-modules/cfstream/default.nix
+@@ -17,11 +17,10 @@ buildDunePackage rec {
+ 
+   patches = [ ./git_commit.patch ];
+ 
+-  # This currently fails with dune
+-  strictDeps = false;
 +  strictDeps = true;
-+
-+  nativeBuildInputs = with ocamlPackages; [ makeWrapper ocaml findlib menhir coq coq2html ];
-+  buildInputs = with ocamlPackages; [ menhirLib ];
-   propagatedBuildInputs = [ flocq ];
  
-   enableParallelBuilding = true;
-diff --git a/pkgs/development/interpreters/eff/default.nix b/pkgs/development/interpreters/eff/default.nix
-index cddb773ec168..489d3b0128d9 100644
---- a/pkgs/development/interpreters/eff/default.nix
-+++ b/pkgs/development/interpreters/eff/default.nix
-@@ -15,10 +15,14 @@ stdenv.mkDerivation rec {
-     substituteInPlace setup.ml --replace js_of_ocaml.ocamlbuild js_of_ocaml-ocamlbuild
-   '';
- 
--  buildInputs = [ which ] ++ (with ocamlPackages; [
--    ocaml findlib ocamlbuild menhir js_of_ocaml js_of_ocaml-ocamlbuild
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ which ] ++ (with ocamlPackages; [
-+    ocaml findlib ocamlbuild menhir
-   ]);
- 
-+  buildInputs = with ocamlPackages; [ js_of_ocaml js_of_ocaml-ocamlbuild ];
-+
-   doCheck = true;
-   checkTarget = "test";
- 
-diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
-index d8999dcbae58..75e739959c3c 100644
---- a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
-@@ -12,7 +12,7 @@ buildDunePackage rec {
- 
-   doCheck = true;
- 
+   nativeBuildInputs = [ m4 ];
 -  nativeCheckInputs = [ ounit ];
 +  checkInputs = [ ounit ];
+   propagatedBuildInputs = [ core_kernel ];
  
-   meta = builtins.removeAttrs ocaml_gettext.meta  [ "mainProgram" ];
- }
-diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
-index dca50972e3db..120ce1893b27 100644
---- a/pkgs/development/ocaml-modules/ppx_import/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_import/default.nix
-@@ -25,8 +25,6 @@ buildDunePackage rec {
-   pname = "ppx_import";
-   inherit version;
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/coin/default.nix b/pkgs/development/ocaml-modules/coin/default.nix
+index 5996cd7adb61..c9b6ad3128f3 100644
+--- a/pkgs/development/ocaml-modules/coin/default.nix
++++ b/pkgs/development/ocaml-modules/coin/default.nix
+@@ -24,8 +24,6 @@ buildDunePackage rec {
+   nativeBuildInputs = [ findlib ];
+   buildInputs = [ re ];
+ 
+-  strictDeps = true;
+-
+   doCheck = true;
+ 
+   meta = {
+diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
+index 80ca209b9b12..75ecb7fc58fb 100644
+--- a/pkgs/development/ocaml-modules/digestif/default.nix
++++ b/pkgs/development/ocaml-modules/digestif/default.nix
+@@ -15,8 +15,6 @@ buildDunePackage rec {
+     sha256 = "sha256-edNM5ROxFIV+OAqr328UcyGPGwXdflHQOJB3ntAbRmY=";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ findlib which ocaml pkg-config ];
+ 
+   propagatedBuildInputs = [ eqaf ];
+diff --git a/pkgs/development/ocaml-modules/dolmen/default.nix b/pkgs/development/ocaml-modules/dolmen/default.nix
+index 7a7a14192f9e..b27efe501944 100644
+--- a/pkgs/development/ocaml-modules/dolmen/default.nix
++++ b/pkgs/development/ocaml-modules/dolmen/default.nix
+@@ -7,8 +7,6 @@ buildDunePackage rec {
+   pname = "dolmen";
+   version = "0.6";
  
 -  useDune2 = true;
 -
-   minimalOCamlVersion = "4.05";
+   minimalOCamlVersion = "4.08";
  
    src = fetchurl {
-@@ -38,7 +36,7 @@ buildDunePackage rec {
-     ppxlib
-   ];
- 
--  nativeCheckInputs = [
-+  checkInputs = [
-     ounit
-     ppx_deriving
-     ppx_sexp_conv
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index a7cc801c70cd..7a4ed91b9530 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -18,7 +18,10 @@ stdenv.mkDerivation rec {
-     install -Dm644 resources/shell/bash-completion $out/share/bash-completion/completions/flow
-   '';
- 
--  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild ocaml-migrate-parsetree-2 dtoa fileutils core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec visitors wtf8 ])
-+  strictDeps = true;
-+
-+  nativeBuildInputs = with ocamlPackages; [ ocaml findlib ocamlbuild ];
-+  buildInputs = with ocamlPackages; [ ocaml-migrate-parsetree-2 dtoa fileutils core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec visitors wtf8 ]
-     ++ lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 9dba3692ad3a..761662053c1d 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -44,13 +44,14 @@ stdenv.mkDerivation rec {
+@@ -16,8 +14,6 @@ buildDunePackage rec {
+     sha256 = "133l23mwxa9xy340izvk4zp5jqjz2cwsm2innsgs2kg85pd39c41";
    };
  
-   preConfigure = lib.optionalString stdenv.cc.isClang "configureFlagsArray=(\"--with-cpp=clang -E -C\")";
+-  strictDeps = true;
 -
-   postConfigure = "patchShebangs src/plugins/value/gen-api.sh";
+   nativeBuildInputs = [ menhir ];
+   propagatedBuildInputs = [ menhirLib fmt ];
  
--  nativeBuildInputs = [ autoconf wrapGAppsHook ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ autoconf wrapGAppsHook ] ++ (with ocamlPackages; [ ocaml findlib ]);
+diff --git a/pkgs/development/ocaml-modules/gen/default.nix b/pkgs/development/ocaml-modules/gen/default.nix
+index 699af9f5f204..ee932bffd5e6 100644
+--- a/pkgs/development/ocaml-modules/gen/default.nix
++++ b/pkgs/development/ocaml-modules/gen/default.nix
+@@ -16,11 +16,8 @@ buildDunePackage rec {
+     hash = "sha256-YWoVcl2TQoMIgU1LoKL16ia31zJjwAMwuphtSXnhtvw=";
+   };
  
-   buildInputs = with ocamlPackages; [
--    ncurses ocaml findlib ltl2ba ocamlgraph yojson menhirLib camlzip
-+    ncurses ltl2ba ocamlgraph yojson menhirLib camlzip
-     lablgtk3 lablgtk3-sourceview3 coq graphviz zarith apron why3 mlgmpidl doxygen
-     ppx_deriving ppx_import
-     gdk-pixbuf
-diff --git a/pkgs/development/tools/java/sawjap/default.nix b/pkgs/development/tools/java/sawjap/default.nix
-index b4c682bbd220..0686d4fb2ed4 100644
---- a/pkgs/development/tools/java/sawjap/default.nix
-+++ b/pkgs/development/tools/java/sawjap/default.nix
-@@ -10,7 +10,10 @@ stdenv.mkDerivation {
+-  strictDeps = true;
+-
+   buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ seq ];
+-  nativeCheckInputs = [ qcheck ounit2 ];
+   checkInputs = [ qcheck ounit2 ];
  
-   prePatch = "cd test";
+   doCheck = lib.versionAtLeast ocaml.version "4.08";
+diff --git a/pkgs/development/ocaml-modules/graphql_ppx/default.nix b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
+index 003482ca08ab..9314c1033d4c 100644
+--- a/pkgs/development/ocaml-modules/graphql_ppx/default.nix
++++ b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
+@@ -18,8 +18,6 @@ buildDunePackage rec {
+     sha256 = "sha256-+WJhA2ixZHiSZBoX14dnQKk7JfVAIME4JooNSnhRp44=";
+   };
  
--  buildInputs = [ ocaml findlib sawja ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml findlib ];
-+  buildInputs = [ sawja ];
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ reason ];
  
-   buildPhase = ''
-     runHook preBuild
-diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
-index 411aaece5329..5f61a9660f2a 100644
---- a/pkgs/tools/audio/liquidsoap/full.nix
-+++ b/pkgs/tools/audio/liquidsoap/full.nix
-@@ -23,70 +23,75 @@ stdenv.mkDerivation {
-       --prefix PATH : ${lib.makeBinPath runtimePackages}
-   '';
+   buildInputs = [ ppxlib reason ];
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+index d5b0691fdffa..a3a2a3cff1f9 100644
+--- a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
++++ b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+@@ -13,8 +13,6 @@ buildDunePackage rec {
+     hash = "sha256-gR9q4J/DnYJz8oYmk/wy17h4F6wxbllba/gkor5i1nQ=";
+   };
  
--  nativeBuildInputs = [ makeWrapper pkg-config ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs =
-+    [ makeWrapper pkg-config which
-+      ocamlPackages.ocaml ocamlPackages.findlib ocamlPackages.menhir
-+    ];
-+
+-  strictDeps = true;
+-
+   propagatedBuildInputs = [
+     domain-name
+     duration
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/lwt.nix b/pkgs/development/ocaml-modules/happy-eyeballs/lwt.nix
+index 9160b9233fa5..50f1f9455739 100644
+--- a/pkgs/development/ocaml-modules/happy-eyeballs/lwt.nix
++++ b/pkgs/development/ocaml-modules/happy-eyeballs/lwt.nix
+@@ -19,8 +19,6 @@ buildDunePackage {
+   minimalOCamlVersion = "4.08";
+   duneVersion = "3";
+ 
+-  strictDeps = true;
+-
    buildInputs = [
--      libjpeg
--      which
--      ocamlPackages.ocaml ocamlPackages.findlib
-+    libjpeg
+     cmdliner
+     duration
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/mirage.nix b/pkgs/development/ocaml-modules/happy-eyeballs/mirage.nix
+index 22f17111e44b..eb15706efac9 100644
+--- a/pkgs/development/ocaml-modules/happy-eyeballs/mirage.nix
++++ b/pkgs/development/ocaml-modules/happy-eyeballs/mirage.nix
+@@ -21,8 +21,6 @@ buildDunePackage {
+   minimalOCamlVersion = "4.08";
+   duneVersion = "3";
  
--      # Mandatory dependencies
--      ocamlPackages.dtools
--      ocamlPackages.duppy
--      ocamlPackages.mm
--      ocamlPackages.ocaml_pcre
--      ocamlPackages.menhir ocamlPackages.menhirLib
--      ocamlPackages.camomile
--      ocamlPackages.ocurl
--      ocamlPackages.uri
--      ocamlPackages.sedlex
-+    # Mandatory dependencies
-+    ocamlPackages.dtools
-+    ocamlPackages.duppy
-+    ocamlPackages.mm
-+    ocamlPackages.ocaml_pcre
-+    ocamlPackages.menhir ocamlPackages.menhirLib
-+    ocamlPackages.camomile
-+    ocamlPackages.ocurl
-+    ocamlPackages.uri
-+    ocamlPackages.sedlex
- 
--      # Recommended dependencies
--      ocamlPackages.ffmpeg
-+    # Recommended dependencies
-+    ocamlPackages.ffmpeg
- 
--      # Optional dependencies
--      ocamlPackages.camlimages
--      ocamlPackages.gd4o
--      ocamlPackages.alsa
--      ocamlPackages.ao
--      ocamlPackages.bjack
--      ocamlPackages.cry
--      ocamlPackages.dssi
--      ocamlPackages.faad
--      ocamlPackages.fdkaac
--      ocamlPackages.flac
--      ocamlPackages.frei0r
--      ocamlPackages.gstreamer
--      ocamlPackages.inotify
--      ocamlPackages.ladspa
--      ocamlPackages.lame
--      ocamlPackages.lastfm
--      ocamlPackages.lilv
--      ocamlPackages.lo
--      ocamlPackages.mad
--      ocamlPackages.magic
--      ocamlPackages.ogg
--      ocamlPackages.opus
--      ocamlPackages.portaudio
--      ocamlPackages.pulseaudio
--      ocamlPackages.shine
--      ocamlPackages.samplerate
--      ocamlPackages.soundtouch
--      ocamlPackages.speex
--      ocamlPackages.srt
--      ocamlPackages.ssl
--      ocamlPackages.taglib
--      ocamlPackages.theora
--      ocamlPackages.vorbis
--      ocamlPackages.xmlplaylist
--      ocamlPackages.posix-time2
--      ocamlPackages.tsdl
--      ocamlPackages.tsdl-image
--      ocamlPackages.tsdl-ttf
-+    # Optional dependencies
-+    ocamlPackages.camlimages
-+    ocamlPackages.gd4o
-+    ocamlPackages.alsa
-+    ocamlPackages.ao
-+    ocamlPackages.bjack
-+    ocamlPackages.cry
-+    ocamlPackages.dssi
-+    ocamlPackages.faad
-+    ocamlPackages.fdkaac
-+    ocamlPackages.flac
-+    ocamlPackages.frei0r
-+    ocamlPackages.gstreamer
-+    ocamlPackages.inotify
-+    ocamlPackages.ladspa
-+    ocamlPackages.lame
-+    ocamlPackages.lastfm
-+    ocamlPackages.lilv
-+    ocamlPackages.lo
-+    ocamlPackages.mad
-+    ocamlPackages.magic
-+    ocamlPackages.ogg
-+    ocamlPackages.opus
-+    ocamlPackages.portaudio
-+    ocamlPackages.pulseaudio
-+    ocamlPackages.shine
-+    ocamlPackages.samplerate
-+    ocamlPackages.soundtouch
-+    ocamlPackages.speex
-+    ocamlPackages.srt
-+    ocamlPackages.ssl
-+    ocamlPackages.taglib
-+    ocamlPackages.theora
-+    ocamlPackages.vorbis
-+    ocamlPackages.xmlplaylist
-+    ocamlPackages.posix-time2
-+    ocamlPackages.tsdl
-+    ocamlPackages.tsdl-image
-+    ocamlPackages.tsdl-ttf
- 
--      # Undocumented dependencies
--      ocamlPackages.graphics
--      ocamlPackages.cohttp-lwt-unix
--    ];
-+    # Undocumented dependencies
-+    ocamlPackages.graphics
-+    ocamlPackages.cohttp-lwt-unix
-+  ];
- 
-   meta = with lib; {
-     description = "Swiss-army knife for multimedia streaming";
-diff --git a/pkgs/tools/misc/bibtex2html/default.nix b/pkgs/tools/misc/bibtex2html/default.nix
-index 0add7340ed5a..2e5ebd1e56a2 100644
---- a/pkgs/tools/misc/bibtex2html/default.nix
-+++ b/pkgs/tools/misc/bibtex2html/default.nix
-@@ -9,7 +9,9 @@ stdenv.mkDerivation {
-     sha256 = "07gzrs4lfrkvbn48cgn2gn6c7cx3jsanakkrb2irj0gmjzfxl96j";
+-  strictDeps = true;
+-
+   buildInputs = [
+     duration
+     ipaddr
+diff --git a/pkgs/development/ocaml-modules/hidapi/default.nix b/pkgs/development/ocaml-modules/hidapi/default.nix
+index b4492f438ccc..68fc506222de 100644
+--- a/pkgs/development/ocaml-modules/hidapi/default.nix
++++ b/pkgs/development/ocaml-modules/hidapi/default.nix
+@@ -13,8 +13,6 @@ buildDunePackage rec {
+     sha256 = "1j7rd7ajrzla76r3sxljx6fb18f4f4s3jd7vhv59l2ilxyxycai2";
    };
  
--  buildInputs = [ ocaml perl ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ocaml perl ];
+-  strictDeps = true;
+-
+   minimumOCamlVersion = "4.03";
+ 
+   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/development/ocaml-modules/inotify/default.nix b/pkgs/development/ocaml-modules/inotify/default.nix
+index 8a2b0c415072..2dce9320afd4 100644
+--- a/pkgs/development/ocaml-modules/inotify/default.nix
++++ b/pkgs/development/ocaml-modules/inotify/default.nix
+@@ -18,8 +18,6 @@ buildDunePackage rec {
+ 
+   checkInputs = [ ounit2 fileutils ];
+ 
+-  strictDeps = true;
+-
+   doCheck = true;
+ 
+   meta = {
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+index 2e21331c22e6..83cd5b1d7f5f 100644
+--- a/pkgs/development/ocaml-modules/irmin/ppx.nix
++++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
+@@ -11,8 +11,6 @@ buildDunePackage rec {
+ 
+   minimalOCamlVersion = "4.10";
+ 
+-  strictDeps = false; # We must provide nativeCheckInputs as buildInputs because dune builds tests at build time
+-
+   propagatedBuildInputs = [
+     ppx_repr
+     ppxlib
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+index 8bf230a18258..7433c116b68f 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+@@ -958,9 +958,7 @@ with self;
+     meta.description = "Yet another implementation of fork&exec and related functionality";
+     buildInputs = [ jst-config ];
+     propagatedBuildInputs = [ textutils ];
+-    nativeCheckInputs = [ ounit ];
+-    # This currently fails with dune
+-    strictDeps = false;
++    checkInputs = [ ounit ];
+   };
+ 
+   shexp = janePackage {
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage.nix b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
+index da2687576015..9552268abc2e 100644
+--- a/pkgs/development/ocaml-modules/janestreet/janePackage.nix
++++ b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
+@@ -16,8 +16,6 @@ buildDunePackage (args // {
+     sha256 = hash;
+   };
+ 
+-  strictDeps = true;
+-
+   meta = {
+     license = lib.licenses.asl20;
+     homepage = "https://github.com/janestreet/${pname}";
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix
+index 5b9186835701..d61f1b6d41c2 100644
+--- a/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix
++++ b/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix
+@@ -16,8 +16,6 @@ buildDunePackage (args // {
+     sha256 = hash;
+   };
+ 
+-  strictDeps = true;
+-
+   meta = {
+     license = lib.licenses.mit;
+     homepage = "https://github.com/janestreet/${pname}";
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
+index d124baea8972..e3c3efc9999e 100644
+--- a/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
++++ b/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
+@@ -6,12 +6,11 @@
+ , minimumOCamlVersion ? "4.08"
+ , doCheck ? true
+ , buildInputs ? []
+-, strictDeps ? true
+ , ...}@args:
+ 
+ buildDunePackage (args // {
+   useDune2 = true;
+-  inherit version buildInputs strictDeps;
++  inherit version buildInputs;
+ 
+   inherit minimumOCamlVersion;
+ 
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
+index 678599089946..7306ce46bf99 100644
+--- a/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
+@@ -6,12 +6,11 @@
+ , minimumOCamlVersion ? "4.11"
+ , doCheck ? true
+ , buildInputs ? []
+-, strictDeps ? true
+ , ...}@args:
+ 
+ buildDunePackage (args // {
+   useDune2 = true;
+-  inherit version buildInputs strictDeps;
++  inherit version buildInputs;
+ 
+   inherit minimumOCamlVersion;
+ 
+diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+index c073ddf39cd2..a2294822a0ca 100644
+--- a/pkgs/development/ocaml-modules/lambda-term/default.nix
++++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
+@@ -16,8 +16,6 @@ buildDunePackage rec {
+ 
+   duneVersion = if lib.versionAtLeast ocaml.version "4.08" then "3" else "2";
+ 
+-  strictDeps = true;
+-
+   src = fetchFromGitHub {
+     owner = "ocaml-community";
+     repo = pname;
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index 9be06c2e6112..8004cfcd4bb4 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -15,8 +15,6 @@ buildDunePackage rec {
+     sha256 = "sha256-XstKs0tMwliCyXnP0Vzi5WC27HKJGnATUYtbbQmH1TE=";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ cppo ];
+   buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ libev ocplib-endian ];
+diff --git a/pkgs/development/ocaml-modules/merlin-extend/default.nix b/pkgs/development/ocaml-modules/merlin-extend/default.nix
+index b295c0eda0f7..a8ccd2cf4a01 100644
+--- a/pkgs/development/ocaml-modules/merlin-extend/default.nix
++++ b/pkgs/development/ocaml-modules/merlin-extend/default.nix
+@@ -11,8 +11,6 @@ buildDunePackage rec {
+     sha256 = "0hvc4mz92x3rl2dxwrhvhzwl4gilnyvvwcqgr45vmdpyjyp3dwn2";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ cppo ];
  
    meta = with lib; {
-     description = "A collection of tools for translating from BibTeX to HTML";
-diff --git a/pkgs/tools/misc/ledit/default.nix b/pkgs/tools/misc/ledit/default.nix
-index 18efb8c95285..6070bfb2fafb 100644
---- a/pkgs/tools/misc/ledit/default.nix
-+++ b/pkgs/tools/misc/ledit/default.nix
-@@ -14,7 +14,9 @@ stdenv.mkDerivation {
-     substituteInPlace Makefile --replace /bin/rm rm --replace BINDIR=/usr/local/bin BINDIR=$out/bin
-   '';
- 
--  buildInputs = [
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-     ocaml
-     camlp5
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+index ea2780a7ab67..d5f110948dc9 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+@@ -25,8 +25,6 @@ buildDunePackage rec {
+     ocaml-freestanding
    ];
-diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
-index d1244cc73c47..df8b4933aa69 100644
---- a/pkgs/tools/misc/wyrd/default.nix
-+++ b/pkgs/tools/misc/wyrd/default.nix
-@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
-     substituteInPlace curses/curses.ml --replace 'pp gcc' "pp $CC"
-   '';
  
--  buildInputs = [ ocamlPackages.ocaml ncurses remind ocamlPackages.camlp4 ];
-+  strictDeps = true;
-+  nativeBuildInputs = [ ocamlPackages.ocaml ocamlPackages.camlp4  ];
-+  buildInputs = [ ncurses remind ];
+-  strictDeps = true;
+-
+   meta = with lib; {
+     homepage = "https://github.com/mirage/mirage-crypto";
+     description = "Simple symmetric cryptography for the modern age";
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/pk.nix b/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
+index 412eec1011b9..b79f49c64bd4 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
+@@ -10,8 +10,6 @@ buildDunePackage rec {
+   propagatedBuildInputs = [ cstruct mirage-crypto mirage-crypto-rng
+                             zarith eqaf sexplib0 ];
  
-   preferLocalBuild = true;
+-  strictDeps = true;
+-
+   doCheck = true;
+   checkInputs = [ ounit2 randomconv ];
  
-diff --git a/pkgs/tools/typesetting/hevea/default.nix b/pkgs/tools/typesetting/hevea/default.nix
-index a0eb1f75a35d..f03ee980583f 100644
---- a/pkgs/tools/typesetting/hevea/default.nix
-+++ b/pkgs/tools/typesetting/hevea/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-XWdZ13AqKVx2oSwbKhoWdUqw7B/+1z/J0LE4tB5yBkg=";
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+index 02eba14c3185..c3703a5a60ab 100644
+--- a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
++++ b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+@@ -14,8 +14,6 @@ buildDunePackage rec {
+   propagatedBuildInputs = [ duration cstruct mirage-crypto-rng mirage-runtime
+                             mirage-time mirage-clock logs lwt ];
+ 
+-  strictDeps = true;
+-
+   meta = mirage-crypto-rng.meta // {
+     description = "Entropy collection for a cryptographically secure PRNG";
+   };
+diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+index 13ac62f64514..1efcbf382dbf 100644
+--- a/pkgs/development/ocaml-modules/ocamlfuse/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+@@ -11,9 +11,6 @@ buildDunePackage rec {
+     sha256 = "6nmPXZx38hBGlg+gV9nnlRpPfeSAqDj4zBPcjUNvTRo=";
    };
  
-+  strictDeps = true;
-+
-   nativeBuildInputs = with ocamlPackages; [ ocaml ocamlbuild ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
-diff --git a/pkgs/tools/typesetting/pdfsandwich/default.nix b/pkgs/tools/typesetting/pdfsandwich/default.nix
-index 755ac6bb32a3..26037b05664d 100644
---- a/pkgs/tools/typesetting/pdfsandwich/default.nix
-+++ b/pkgs/tools/typesetting/pdfsandwich/default.nix
-@@ -10,8 +10,9 @@ stdenv.mkDerivation {
-     sha256 = "1420c33divch087xrr61lvyf975bapqkgjqaighl581i69nlzsm6";
+-  # This currently fails with dune
+-  strictDeps = false;
+-
+   nativeBuildInputs = [ camlidl ];
+   buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ camlidl fuse ];
+diff --git a/pkgs/development/ocaml-modules/odate/default.nix b/pkgs/development/ocaml-modules/odate/default.nix
+index 24d2c04c6ca6..a16fbc578d33 100644
+--- a/pkgs/development/ocaml-modules/odate/default.nix
++++ b/pkgs/development/ocaml-modules/odate/default.nix
+@@ -15,8 +15,6 @@ buildDunePackage rec {
+     sha256 = "1dk33lr0g2jnia2gqsm6nnc7nf256qgkm3v30w477gm6y2ppfm3h";
    };
  
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ ocaml perl ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeWrapper ocaml perl ];
-   installPhase = ''
-     mkdir -p $out/bin
-     cp -p pdfsandwich $out/bin
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ menhir ];
+ 
+   # Ensure compatibility of v0.6 with menhir ≥ 20220210
+diff --git a/pkgs/development/ocaml-modules/otoml/default.nix b/pkgs/development/ocaml-modules/otoml/default.nix
+index 3f06a098d0e1..4a2e605f4cef 100644
+--- a/pkgs/development/ocaml-modules/otoml/default.nix
++++ b/pkgs/development/ocaml-modules/otoml/default.nix
+@@ -19,8 +19,6 @@ buildDunePackage rec {
+     sha256 = "sha256-Xd3fHBN1f+tvgRFCxD/Gz8/lIvezknz7Zy3EtdqoTEM=";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ menhir ];
+ 
+   propagatedBuildInputs = [ menhirLib uutf ];
+diff --git a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
+index c58004b9adca..88f187cc706a 100644
+--- a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
+@@ -42,8 +42,6 @@ buildDunePackage rec {
+     ctypes
+   ];
+ 
+-  strictDeps = true;
+-
+   meta = with lib; {
+     homepage = "https://github.com/fdopen/ppx_cstubs";
+     changelog = "https://github.com/fdopen/ppx_cstubs/raw/${version}/CHANGES.md";
+diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+index d3af0ea154ea..2d5f73be42b8 100644
+--- a/pkgs/development/ocaml-modules/ppx_tools/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+@@ -58,8 +58,6 @@ then
+     inherit pname src meta;
+     inherit (param) version buildInputs nativeBuildInputs;
+     duneVersion = "3";
+-
+-    strictDeps = true;
+   }
+ else
+   stdenv.mkDerivation {
+diff --git a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+index 1cb14f75faa8..ef88bdcdab7b 100644
+--- a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
++++ b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+@@ -13,8 +13,6 @@ buildDunePackage rec {
+ 
+   minimalOCamlVersion = "4.03";
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ menhir ];
+ 
+   meta = {
+diff --git a/pkgs/development/ocaml-modules/ptmap/default.nix b/pkgs/development/ocaml-modules/ptmap/default.nix
+index a3c0eb55f968..edc9e1c6dcbd 100644
+--- a/pkgs/development/ocaml-modules/ptmap/default.nix
++++ b/pkgs/development/ocaml-modules/ptmap/default.nix
+@@ -14,8 +14,6 @@ buildDunePackage rec {
+     sha256 = "1apk61fc1y1g7x3m3c91fnskvxp6i0vk5nxwvipj56k7x2pzilgb";
+   };
+ 
+-  strictDeps = true;
+-
+   buildInputs = [ stdlib-shims ];
+   propagatedBuildInputs = [ seq ];
+ 
+diff --git a/pkgs/development/ocaml-modules/reactivedata/default.nix b/pkgs/development/ocaml-modules/reactivedata/default.nix
+index 3aafd9807a01..49b1357f5491 100644
+--- a/pkgs/development/ocaml-modules/reactivedata/default.nix
++++ b/pkgs/development/ocaml-modules/reactivedata/default.nix
+@@ -15,8 +15,6 @@ buildDunePackage rec {
+ 
+   propagatedBuildInputs = [ react ];
+ 
+-  strictDeps = true;
+-
+   meta = with lib; {
+     description = "An OCaml module for functional reactive programming (FRP) based on React";
+     homepage = "https://github.com/ocsigen/reactiveData";
+diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
+index b8dcc81bfe7e..33e93967e192 100644
+--- a/pkgs/development/ocaml-modules/stdcompat/default.nix
++++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
+@@ -12,8 +12,6 @@ buildDunePackage rec {
+     sha256 = "sha256-DKQGd4nnIN6SPls6hcA/2Jvc7ivYNpeMU6rYsVc1ClU=";
+   };
+ 
+-  strictDeps = true;
+-
+   # Otherwise ./configure script will run and create files conflicting with dune.
+   dontConfigure = true;
+ 
+diff --git a/pkgs/development/ocaml-modules/uuuu/default.nix b/pkgs/development/ocaml-modules/uuuu/default.nix
+index e84addcac8ba..4473cd8217c0 100644
+--- a/pkgs/development/ocaml-modules/uuuu/default.nix
++++ b/pkgs/development/ocaml-modules/uuuu/default.nix
+@@ -25,8 +25,6 @@ buildDunePackage rec {
+ 
+   buildInputs = [ angstrom ];
+ 
+-  strictDeps = true;
+-
+   nativeCheckInputs = [ re ];
+   doCheck = true;
+ 
+diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
+index d191892e67a1..38960dceb5e3 100644
+--- a/pkgs/development/ocaml-modules/yojson/default.nix
++++ b/pkgs/development/ocaml-modules/yojson/default.nix
+@@ -9,8 +9,6 @@ buildDunePackage rec {
+     sha256 = "sha256-h2u284r3OoSilDij2jXkhXxgoUVWpgZSWxSMb9vlRhs=";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [ cppo ];
+   propagatedBuildInputs = [ seq ];
+ 
