@@ -1,17 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Tue, 01 Mar 2022 14:01:11 +0000
-Message-ID: <160733.c1055470839@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
+Date: Tue, 01 Mar 2022 15:15:37 +0000
+Message-ID: <161003.c1055552067@nixpkgs.nixlore.dev>
+In-Reply-To: <161003@nixpkgs.nixlore.dev>
+References: <161003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1055470839
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#issuecomment-1055552067
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for reference, maralorn asked about test failures for `base64`: https://github.com/emilypi/base64/issues/39
+I assume the information is coming from the .desktop file? I thought only MIME types could be associated in a .desktop file, so all we need to do is figure out the UTI that correspond to those MIME types?
 
-(I imagine this is blocking a few things, including one of my own packages: `password`)
+I'm not concerned with rewriting. If it gets too complex I support picking a different language.
