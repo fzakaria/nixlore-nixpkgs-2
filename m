@@ -1,28 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jsierles" <jsierles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce `types.optionType` and use it for `freeformType`
-Date: Tue, 01 Mar 2022 10:35:51 +0000
-Message-ID: <149689.rc816647174@nixpkgs.nixlore.dev>
-In-Reply-To: <149689.patch.5cbeddfde486@nixpkgs.nixlore.dev>
-References: <149689@nixpkgs.nixlore.dev> <149689.patch.5cbeddfde486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitaly: fix x86_64-darwin build
+Date: Tue, 01 Mar 2022 16:24:19 +0000
+Message-ID: <149901.c1055620534@nixpkgs.nixlore.dev>
+In-Reply-To: <149901@nixpkgs.nixlore.dev>
+References: <149901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149689#discussion_r816647174
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149901#issuecomment-1055620534
+X-GitHub-Login: jsierles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -525,6 +529,31 @@ rec {
-> [...]
-> +              options = lib.mkOption {
-> +                type = value;
-> +              };
-> +            }
-> +          ) defs;
-> +          # Merges all the types into a single one, including submodule merging.
-> +          # This also propagates file information to all submodules
-> +          mergedOption = fixupOptionType loc (mergeOptionDecls loc optionModules);
-
-Do we need `fixupOptionType`?
-I don't think this type will be used on (legacy) option sets.
+This PR breaks builds of the `grpc` gem beyond `v.0.31` due to the substitution rule for `libtool` not matching the contents of `extconf.rb`. Is there another way this could be achieved without using substitutions? See https://github.com/grpc/grpc/blob/master/src/ruby/ext/grpc/extconf.rb#L43-L46
