@@ -1,40 +1,54 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adoptopenjdk-bin: rename name to pname&version
-Date: Tue, 01 Mar 2022 16:13:03 +0000
-Message-ID: <162389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adoptopenjdk-bin: rename name to pname&version
+Date: Tue, 01 Mar 2022 16:13:04 +0000
+Message-ID: <162389.patch.9d53c38f615d@nixpkgs.nixlore.dev>
+In-Reply-To: <162389@nixpkgs.nixlore.dev>
+References: <162389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162389/commits/9d53c38f615d9e683e88a1899fd6ffc368bf4be8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162389
-base-commit: 2039cf71f9667013ecee0c2566096716f7c6caf4
+ .../compilers/adoptopenjdk-bin/jdk-darwin-base.nix         | 7 ++++---
+ .../compilers/adoptopenjdk-bin/jdk-linux-base.nix          | 6 +++---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+index ef3e4b7219e4..68d33b657c68 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+@@ -10,9 +10,10 @@ assert (stdenv.isDarwin && stdenv.isx86_64);
+ 
+ let cpuName = stdenv.hostPlatform.parsed.cpu.name;
+     result = stdenv.mkDerivation {
+-  name = if sourcePerArch.packageType == "jdk"
+-    then "adoptopenjdk-${sourcePerArch.vmType}-bin-${sourcePerArch.${cpuName}.version}"
+-    else "adoptopenjdk-${sourcePerArch.packageType}-${sourcePerArch.vmType}-bin-${sourcePerArch.${cpuName}.version}";
++  pname = if sourcePerArch.packageType == "jdk"
++    then "adoptopenjdk-${sourcePerArch.vmType}-bin"
++    else "adoptopenjdk-${sourcePerArch.packageType}-${sourcePerArch.vmType}-bin";
++  version = sourcePerArch.${cpuName}.version or (throw "unsupported CPU ${cpuName}");
+ 
+   src = fetchurl {
+     inherit (sourcePerArch.${cpuName}) url sha256;
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+index 39685131edd3..6fc96b4d1825 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+@@ -33,9 +33,9 @@ let
+ in
+ 
+ let result = stdenv.mkDerivation rec {
+-  name = if sourcePerArch.packageType == "jdk"
+-    then "adoptopenjdk-${sourcePerArch.vmType}-bin-${version}"
+-    else "adoptopenjdk-${sourcePerArch.packageType}-${sourcePerArch.vmType}-bin-${version}";
++  pname = if sourcePerArch.packageType == "jdk"
++    then "adoptopenjdk-${sourcePerArch.vmType}-bin"
++    else "adoptopenjdk-${sourcePerArch.packageType}-${sourcePerArch.vmType}-bin";
+ 
+   version = sourcePerArch.${cpuName}.version or (throw "unsupported CPU ${cpuName}");
+ 
