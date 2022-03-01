@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ipopt: 3.12.13 -> 3.14.5
-Date: Tue, 01 Mar 2022 11:49:43 +0000
-Message-ID: <161980.c1055345432@nixpkgs.nixlore.dev>
-In-Reply-To: <161980@nixpkgs.nixlore.dev>
-References: <161980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jupyter-lsp: init at 1.5.1
+Date: Tue, 01 Mar 2022 12:36:16 +0000
+Message-ID: <162023.merged.1646138176@nixpkgs.nixlore.dev>
+In-Reply-To: <162023@nixpkgs.nixlore.dev>
+References: <162023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161980#issuecomment-1055345432
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162023
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🎉
-
-Thanks again for all of your help!
+Merged into master as 2ca7e57c453148b0377787ec5ab97afb4e26a24e.
