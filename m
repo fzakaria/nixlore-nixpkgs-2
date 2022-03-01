@@ -1,36 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-speech: 2.12.0 -> 2.13.0
-Date: Tue, 01 Mar 2022 00:51:45 +0000
-Message-ID: <162282.patch.ab03df769c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-speech: disable on older Python releases
+Date: Tue, 01 Mar 2022 00:51:46 +0000
+Message-ID: <162282.patch.76a6ac14e48f@nixpkgs.nixlore.dev>
 In-Reply-To: <162282@nixpkgs.nixlore.dev>
 References: <162282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162282/commits/ab03df769c2aed7b5d7b543cc237dec4a3b35f4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162282/commits/76a6ac14e48ff112383812d12ba358c3790fbc80
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-speech/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../google-cloud-speech/default.nix           | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
-index 5f2737912e2c..0382674b0a50 100644
+index 0382674b0a50..097da842100f 100644
 --- a/pkgs/development/python-modules/google-cloud-speech/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
-@@ -11,11 +11,11 @@
+@@ -7,25 +7,37 @@
+ , proto-plus
+ , pytestCheckHook
+ , pytest-asyncio
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "google-cloud-speech";
--  version = "2.12.0";
-+  version = "2.13.0";
+   version = "2.13.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "acbf9948ce3870c72b45089356985de9df3cd881830d1127a10cb80ada9786c7";
-+    sha256 = "sha256-NO2oxVszbm2KYiN2NCn3edIyBx+E++sttJTgZd/yXzQ=";
+-    sha256 = "sha256-NO2oxVszbm2KYiN2NCn3edIyBx+E++sttJTgZd/yXzQ=";
++    hash = "sha256-NO2oxVszbm2KYiN2NCn3edIyBx+E++sttJTgZd/yXzQ=";
    };
  
-   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
+-  propagatedBuildInputs = [ libcst google-api-core proto-plus ];
++  propagatedBuildInputs = [
++    libcst
++    google-api-core
++    proto-plus
++  ];
+ 
+-  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
++  checkInputs = [
++    mock
++    pytestCheckHook
++    pytest-asyncio
++  ];
+ 
+-  pytestFlagsArray = [
+-    # requrire credentials
+-    "--ignore=tests/system/gapic/v1/test_system_speech_v1.py"
+-    "--ignore=tests/system/gapic/v1p1beta1/test_system_speech_v1p1beta1.py"
++  disabledTestPaths = [
++    # Requrire credentials
++    "tests/system/gapic/v1/test_system_speech_v1.py"
++    "tests/system/gapic/v1p1beta1/test_system_speech_v1p1beta1.py"
+   ];
+ 
+   pythonImportsCheck = [
