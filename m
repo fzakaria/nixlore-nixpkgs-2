@@ -1,28 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] add misskey package and module
-Date: Tue, 01 Mar 2022 16:36:25 +0000
-Message-ID: <161855.rc816942861@nixpkgs.nixlore.dev>
-In-Reply-To: <161855.rc816428396@nixpkgs.nixlore.dev>
-References: <161855@nixpkgs.nixlore.dev> <161855.rc816428396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyctr: init at 0.6.0
+Date: Tue, 01 Mar 2022 16:48:06 +0000
+Message-ID: <161602.c1055642163@nixpkgs.nixlore.dev>
+In-Reply-To: <161602@nixpkgs.nixlore.dev>
+References: <161602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161855#discussion_r816942861
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161602#issuecomment-1055642163
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misskey/default.nix b/pkgs/servers/misskey/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +    yarn build
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/packages/client
-> +    ln -s /var/lib/misskey $out/files
-> +    ln -s /etc/misskey $out/.config
-
-Nevermind that was about passing the arguments to sed or the likes on the command line.
-I will change this to use envsubst.
+Thanks!
