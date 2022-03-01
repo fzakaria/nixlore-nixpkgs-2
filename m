@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-language: 2.3.2 -> 2.4.0
-Date: Tue, 01 Mar 2022 14:17:07 +0000
-Message-ID: <162372.patch.990eb0d3400c@nixpkgs.nixlore.dev>
-In-Reply-To: <162372@nixpkgs.nixlore.dev>
-References: <162372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: backport 9p-darwin to v6.2.0
+Date: Tue, 01 Mar 2022 14:21:09 +0000
+Message-ID: <162243.c1055495532@nixpkgs.nixlore.dev>
+In-Reply-To: <162243@nixpkgs.nixlore.dev>
+References: <162243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162372/commits/990eb0d3400cd4182da3cffbd13a02d64d256763
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#issuecomment-1055495532
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-language/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is one piece of a many-part puzzle to solve various other issues, so you're right to ask how to test it. 
 
-diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
-index b817c50ad5a5..c8adfc54469b 100644
---- a/pkgs/development/python-modules/google-cloud-language/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-language/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-language";
--  version = "2.3.2";
-+  version = "2.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "90af7858911f52350191575bb729305114c3c80d1f585d0f6cea39ab1ab3e409";
-+    sha256 = "sha256-ZqnwvpXfWGEc+yiImNGRGUXVJGiNzGFeMSmjn7MzuQE=";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+For nix users, https://github.com/NixOS/nixpkgs/issues/108984 is the most relevant set of use cases, but this only solves one of multiple set of issues (finally merging all the random QEMU patches and forks mentioned there into nixpkgs).
+
+To test a smaller use case of whether this version of QEMU integrates 9p correctly, https://github.com/containers/podman/issues/13256 is probably your best bet. Unfortunately, it still requires fixing podman on nixpkgs. You can probably test it for now if you use homebrew's podman and nix's QEMU.
