@@ -1,25 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
-Date: Tue, 01 Mar 2022 18:20:57 +0000
-Message-ID: <162317.c1055726933@nixpkgs.nixlore.dev>
-In-Reply-To: <162317@nixpkgs.nixlore.dev>
-References: <162317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich-rst: init at 1.1.5
+Date: Tue, 01 Mar 2022 18:22:17 +0000
+Message-ID: <162321.rc817030588@nixpkgs.nixlore.dev>
+In-Reply-To: <162321.rc816674830@nixpkgs.nixlore.dev>
+References: <162321@nixpkgs.nixlore.dev> <162321.rc816674830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055726933
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162321#discussion_r817030588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my system, with the version of hydra-unstable in nixpkgs, `hydra-eval-jobs -I . nixos/release-combined.nix --option allow-import-from-derivation false --verbose` dies with
+> diff --git a/pkgs/development/python-modules/rich-rst/default.nix b/pkgs/development/python-modules/rich-rst/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "wasi-master";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0g1whhw07jgy46a1x85pd23gs356j1cc229wqf5j3x4r11kin6i5";
+> +  };
+> +
+> +  propagatedBuildInputs = [ docutils rich ];
 
-```
-error: aggregate job 'tested' references non-existent job 'nixos.tests.nano.x86_64-linux'
-```
-
-presumably due to
-
-- #161707
-
-With the newer version of hydra-unstable from #160202, this isn’t fatal to `hydra-eval-jobs` (NixOS/hydra#1025), though I’m guessing it would still be channel-blocking.
+Sorry, typo.
