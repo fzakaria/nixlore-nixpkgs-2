@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
-Date: Tue, 01 Mar 2022 19:18:28 +0000
-Message-ID: <162317.c1055775059@nixpkgs.nixlore.dev>
-In-Reply-To: <162317@nixpkgs.nixlore.dev>
-References: <162317@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.165.0_=E2=86=92_0.165.1?=
+Date: Tue, 01 Mar 2022 19:18:38 +0000
+Message-ID: <162369.r896722863@nixpkgs.nixlore.dev>
+In-Reply-To: <162369@nixpkgs.nixlore.dev>
+References: <162369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055775059
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162369#pullrequestreview-896722863
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, we got a successful evaluation: https://hydra.nixos.org/eval/1746348
+Approved.
 
-It's a shame that the "Evaluation Errors" tab is so often unusable (in our practice).
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
