@@ -1,24 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xave" <xave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-texttospeech: 2.10.0 -> 2.10.1
-Date: Tue, 01 Mar 2022 16:32:35 +0000
-Message-ID: <162378.r896542927@nixpkgs.nixlore.dev>
-In-Reply-To: <162378@nixpkgs.nixlore.dev>
-References: <162378@nixpkgs.nixlore.dev>
+Subject: `perlPackages.XMLLibXSLT` fails on M1 Mac
+Date: Tue, 01 Mar 2022 16:32:42 +0000
+Message-ID: <162390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162378#pullrequestreview-896542927
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162390
+X-GitHub-Login: xave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
 
-LGTM
+Running the command  ```nix-env -iA nixpkgs.texlive.combined.scheme-full``` fails with errors on M1 Mac. 
 
-Result of nixpkgs-review pr 162378 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+See log.
 
-- python310Packages.google-cloud-texttospeech
-- python39Packages.google-cloud-texttospeech
+**Steps To Reproduce**
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+1. Run nix-env -iA nixpkgs.texlive.combined.scheme-full
+2. Failure.
+
+**Expected Behavior**
+A successful installation of the package.
+
+**nix-env --version output**
+```nix-env (Nix) 2.6.1```
+
+**Additional context**
+[texlive-nix-log.txt](https://github.com/NixOS/nix/files/8155234/texlive-nix-log.txt)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162390
