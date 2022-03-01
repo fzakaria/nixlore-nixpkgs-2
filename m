@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x11docker: 7.1.0 -> 7.1.1
-Date: Tue, 01 Mar 2022 19:09:35 +0000
-Message-ID: <162413.patch.3c778d442db3@nixpkgs.nixlore.dev>
-In-Reply-To: <162413@nixpkgs.nixlore.dev>
-References: <162413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] geckodriver: 0.29.1 -> 0.30.0
+Date: Tue, 01 Mar 2022 19:12:14 +0000
+Message-ID: <162412.c1055770200@nixpkgs.nixlore.dev>
+In-Reply-To: <162412@nixpkgs.nixlore.dev>
+References: <162412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162413/commits/3c778d442db3fe669fbb0f3dcf44fa098096ed06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162412#issuecomment-1055770200
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/x11docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Apparently there is a DNS-rebinding vulnerability (CVE-2021-4138) allowing arbitrary code execution fixed with this version.
+Refs:
+* https://github.com/NixOS/nixpkgs/issues/146697
+* https://www.openwall.com/lists/oss-security/2022/02/07/3
+* https://github.com/mozilla/geckodriver/releases/tag/v0.30.0
 
-diff --git a/pkgs/applications/virtualization/x11docker/default.nix b/pkgs/applications/virtualization/x11docker/default.nix
-index 6ac7377122de..67345952655c 100644
---- a/pkgs/applications/virtualization/x11docker/default.nix
-+++ b/pkgs/applications/virtualization/x11docker/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchFromGitHub, makeWrapper, nx-libs, xorg, getopt, gnugrep, gawk, ps, mount, iproute2 }:
- stdenv.mkDerivation rec {
-   pname = "x11docker";
--  version = "7.1.0";
-+  version = "7.1.1";
-   src = fetchFromGitHub {
-     owner = "mviereck";
-     repo = "x11docker";
-     rev = "v${version}";
--    sha256 = "sha256-SBX50wQbNUvgmnO0B0iXiEXEmJrkVmtNqUUv0O6yRic=";
-+    sha256 = "sha256-SUHWqcDL/oDljCpngkhUvzOvMIlZSc1p0j0wjupPBqw=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
- 
+---
+
+@drperceptron and @jyooru > are you able to test this does not break anything for r21.11 users?
+
+It seems this is a change from 0.29.x:
+> geckodriver restricts connections to local IP addresses. This can interfere
+with deployments in which geckodriver is running on a different network node
+to the tests e.g. some container or virtual-machine based setups.
