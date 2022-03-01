@@ -1,40 +1,36 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tox-node: fix config hash and url
-Date: Tue, 01 Mar 2022 19:03:20 +0000
-Message-ID: <162411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tox-node: fix config
+Date: Tue, 01 Mar 2022 19:03:21 +0000
+Message-ID: <162411.patch.d94be445264f@nixpkgs.nixlore.dev>
+In-Reply-To: <162411@nixpkgs.nixlore.dev>
+References: <162411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162411/commits/d94be445264f6e376502fcf07622451423b756d8
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix tox-node service. It doesn't build because master config was changed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162411
-base-commit: d26d5d86827500826b0dbb713d26749a791f7be5
+ nixos/modules/services/networking/tox-node.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
+index c24e7fd12850..c6e5c2d6e819 100644
+--- a/nixos/modules/services/networking/tox-node.nix
++++ b/nixos/modules/services/networking/tox-node.nix
+@@ -8,12 +8,7 @@ let
+   homeDir = "/var/lib/tox-node";
+ 
+   configFile = let
+-    # fetchurl should be switched to getting this file from tox-node.src once
+-    # the dpkg directory is in a release
+-    src = pkgs.fetchurl {
+-      url = "https://raw.githubusercontent.com/tox-rs/tox-node/master/dpkg/config.yml";
+-      sha256 = "1431wzpzm786mcvyzk1rp7ar418n45dr75hdggxvlm7pkpam31xa";
+-    };
++    src = "${pkg.src}/dpkg/config.yml";
+     confJSON = pkgs.writeText "config.json" (
+       builtins.toJSON {
+         log-type = cfg.logType;
