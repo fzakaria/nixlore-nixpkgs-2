@@ -1,12 +1,12 @@
 From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsMacport: get rid of stdenv override, fix aarch64-darwin build
-Date: Tue, 01 Mar 2022 10:07:13 +0000
-Message-ID: <138424.rc816624404@nixpkgs.nixlore.dev>
+Date: Tue, 01 Mar 2022 10:12:12 +0000
+Message-ID: <138424.rc816628437@nixpkgs.nixlore.dev>
 In-Reply-To: <138424.rc816621123@nixpkgs.nixlore.dev>
 References: <138424@nixpkgs.nixlore.dev> <138424.rc816621123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138424#discussion_r816624404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138424#discussion_r816628437
 X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sigtool
 > +  ];
 
-It's been a while, so I'm unable to give a proper answer. But something to do with ARM macOS requiring a code signature, while Intel macOS does not.
+IIRC emacs build system does not invoke sigtool on x86_64-darwin at all, so I didn't find it necessary to declare it as a dependency for it. Doesn't hurt to remove conditional, I just go by declaring bare minimum required to build & run the thing successfully.
