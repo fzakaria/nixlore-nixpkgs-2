@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.python-vlc: 3.0.12118 -> 3.0.16120
-Date: Tue, 01 Mar 2022 08:14:27 +0000
-Message-ID: <162330.patch.7d34bb2077ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-vlc: disable on older Python releases
+Date: Tue, 01 Mar 2022 08:14:28 +0000
+Message-ID: <162330.patch.9a26d7cce56b@nixpkgs.nixlore.dev>
 In-Reply-To: <162330@nixpkgs.nixlore.dev>
 References: <162330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162330/commits/7d34bb2077ab77233d925992c1f57616578f8823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162330/commits/9a26d7cce56bd770f3ecb166678fe0b85d2d0b60
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-vlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/python-vlc/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-vlc/default.nix b/pkgs/development/python-modules/python-vlc/default.nix
-index 2690f8ea7ebe..1a7c388bfb5f 100644
+index 1a7c388bfb5f..de14a4010b65 100644
 --- a/pkgs/development/python-modules/python-vlc/default.nix
 +++ b/pkgs/development/python-modules/python-vlc/default.nix
-@@ -8,11 +8,11 @@
+@@ -4,11 +4,15 @@
+ , setuptools
+ , libvlc
+ , substituteAll
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "python-vlc";
--  version = "3.0.12118";
-+  version = "3.0.16120";
+   version = "3.0.16120";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Vm8vfDA/aACFHKzAFt8cbu7AlK1j4KSdh9udaYCU8fs=";
-+    hash = "sha256-kvmP7giPcr1tBjs7MxLQvSmzfnrWXd6zpzAzIDAMKAc=";
-   };
+@@ -27,9 +31,12 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
-   patches = [
+-  doCheck = false; # no tests
++  # Module has no tests
++  doCheck = false;
+ 
+-  pythonImportsCheck = [ "vlc" ];
++  pythonImportsCheck = [
++    "vlc"
++  ];
+ 
+   meta = with lib; {
+     description = "Python bindings for VLC, the cross-platform multimedia player and framework";
