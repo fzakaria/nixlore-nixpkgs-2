@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: init at 0.1.15
-Date: Tue, 01 Mar 2022 09:02:18 +0000
-Message-ID: <162320.c1055180124@nixpkgs.nixlore.dev>
-In-Reply-To: <162320@nixpkgs.nixlore.dev>
-References: <162320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
+Date: Tue, 01 Mar 2022 09:04:26 +0000
+Message-ID: <162317.c1055182992@nixpkgs.nixlore.dev>
+In-Reply-To: <162317@nixpkgs.nixlore.dev>
+References: <162317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162320#issuecomment-1055180124
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055182992
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hydra has done many evaluation attempts in the past few days, as I increased the frequency to 10/day in hope that at least sometimes we could get lucky and fit the RAM, but apparently we're too high now.  Now I also tried with empty `limitedSupportedSystems`.
 
-  2 packages built:
-
-- python310Packages.textual
-- python39Packages.textual
+/cc @grahamc
