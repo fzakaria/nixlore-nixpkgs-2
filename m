@@ -1,29 +1,41 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_unex?= =?utf-8?q?pected_EOF_reading_a_line=E2=80=9D?=
-Date: Tue, 01 Mar 2022 06:47:46 +0000
-Message-ID: <162317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.everforest: init at 2022-02-20
+Date: Tue, 01 Mar 2022 06:58:37 +0000
+Message-ID: <162318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162318
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-unstable` has been blocked for a week, and currently [fails to evaluate](https://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors) with the dreaded `error: unexpected EOF reading a line`, which gives no information about where the real failure originated.
+###### Motivation for this change
 
-Previous/related issues:
-- #83647
-- #99236
-- #108304
-- #143937
-- NixOS/hydra#728
-- NixOS/hydra#822
-- NixOS/hydra#1025
-- #143216
-- #144044
-- #152427
-- #160202
+Add vimPlugins.everforest #162053. User `update.py` occured some network error, so I manual edited `generated.nix` and `vim-plugin-names`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/162317
+GitHub: https://github.com/NixOS/nixpkgs/pull/162318
+base-commit: 13e74fc7ff2f691da0791db67fe65930403b391d
