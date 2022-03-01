@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] glibc: 2.33-117 -> 2.33-123
-Date: Mon, 28 Feb 2022 23:55:27 +0000
-Message-ID: <162188.c1054826488@nixpkgs.nixlore.dev>
-In-Reply-To: <162188@nixpkgs.nixlore.dev>
-References: <162188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.287.1 -> 2.288.0
+Date: Tue, 01 Mar 2022 00:17:38 +0000
+Message-ID: <162129.r895729723@nixpkgs.nixlore.dev>
+In-Reply-To: <162129@nixpkgs.nixlore.dev>
+References: <162129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162188#issuecomment-1054826488
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162129#pullrequestreview-895729723
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pair of builds succeeded locally on x86_64-linux.
+Approved.
+
+Runs on `aarch64-linux`, thanks for the update!
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
