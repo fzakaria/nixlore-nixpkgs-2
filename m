@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjpeg: 2.1.2 -> 2.1.3
-Date: Tue, 01 Mar 2022 18:16:03 +0000
-Message-ID: <162400.patch.e3360ea46cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <162400@nixpkgs.nixlore.dev>
-References: <162400@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
+Date: Tue, 01 Mar 2022 18:20:57 +0000
+Message-ID: <162317.c1055726933@nixpkgs.nixlore.dev>
+In-Reply-To: <162317@nixpkgs.nixlore.dev>
+References: <162317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162400/commits/e3360ea46cf66371a241621ddf7a1dabfcb1f842
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055726933
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On my system, with the version of hydra-unstable in nixpkgs, `hydra-eval-jobs -I . nixos/release-combined.nix --option allow-import-from-derivation false --verbose` dies with
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index 92aaf6201b93..75ec20545cae 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -16,13 +16,13 @@ assert !(enableJpeg7 && enableJpeg8);  # pick only one or none, not both
- stdenv.mkDerivation rec {
- 
-   pname = "libjpeg-turbo";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "libjpeg-turbo";
-     repo = "libjpeg-turbo";
-     rev = version;
--    sha256 = "sha256-mlHueKAU/uNUdV9s4jWKAE+XVJdpEFhw2hxGvqRwAGc=";
-+    sha256 = "sha256-GbOYoCNAsOESXrEsBb6OHVB4TKhPUEU04PBp8qXVMug=";
-   };
- 
-   # This is needed by freeimage
+```
+error: aggregate job 'tested' references non-existent job 'nixos.tests.nano.x86_64-linux'
+```
+
+presumably due to
+
+- #161707
+
+With the newer version of hydra-unstable from #160202, this isn’t fatal to `hydra-eval-jobs` (NixOS/hydra#1025), though I’m guessing it would still be channel-blocking.
