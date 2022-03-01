@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoin: nc0.21.1 -> nc0.22.0
-Date: Thu, 24 Feb 2022 18:11:37 +0000
-Message-ID: <138261.closed.1645726297@nixpkgs.nixlore.dev>
-In-Reply-To: <138261@nixpkgs.nixlore.dev>
-References: <138261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsMacport: get rid of stdenv override, fix aarch64-darwin build
+Date: Tue, 01 Mar 2022 10:02:53 +0000
+Message-ID: <138424.rc816621123@nixpkgs.nixlore.dev>
+In-Reply-To: <138424.patch.84e8bdba7983@nixpkgs.nixlore.dev>
+References: <138424@nixpkgs.nixlore.dev> <138424.patch.84e8bdba7983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138261
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138424#discussion_r816621123
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+> @@ -27,13 +27,26 @@ stdenv.mkDerivation rec {
+> [...]
+>    enableParallelBuilding = true;
+>  
+> -  nativeBuildInputs = [ pkg-config autoconf automake ];
+> +  nativeBuildInputs = [
+> +    pkg-config autoconf automake
+> +  ] ++ lib.optionals stdenv.isAarch64 [
+> +    sigtool
+> +  ];
+
+Why only on aarch64?
