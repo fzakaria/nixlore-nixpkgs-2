@@ -1,52 +1,42 @@
-From: "Joel" <joel@joel.tokyo>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rich: 11.0.0 -> 11.2.0
-Date: Tue, 01 Mar 2022 07:07:09 +0000
-Message-ID: <162319.patch.fb034041d85a@nixpkgs.nixlore.dev>
-In-Reply-To: <162319@nixpkgs.nixlore.dev>
-References: <162319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.textual: init at 0.1.15
+Date: Tue, 01 Mar 2022 07:07:10 +0000
+Message-ID: <162320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162319/commits/fb034041d85a6d4fa5086d6664e3035c8c38075f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162320
 X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/Textualize/rich/releases/tag/v11.2.0
-- https://github.com/Textualize/rich/releases/tag/v11.1.0
----
- pkgs/development/python-modules/rich/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index f6194970adbd..3e7055d274ef 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -13,15 +13,15 @@
- 
- buildPythonPackage rec {
-   pname = "rich";
--  version = "11.0.0";
-+  version = "11.2.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
--    owner = "willmcgugan";
-+    owner = "Textualize";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vkwar22rv1j6a3kqj3c016j0vnnha0kwi79fkd90ib1n501m7rn";
-+    sha256 = "19k8c8jnqj1v0ji8kkx3r2ny6wlpwy58ir7lyrh2qyjvzkw08i58";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal";
--    homepage = "https://github.com/willmcgugan/rich";
-+    homepage = "https://github.com/Textualize/rich";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ris ];
-   };
+Add https://github.com/Textualize/textual
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  `python -m textual.app`
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162320
+base-commit: 13e74fc7ff2f691da0791db67fe65930403b391d
