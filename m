@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.packages.linux_4_4: drop
-Date: Mon, 28 Feb 2022 22:40:02 +0000
-Message-ID: <159237.r895670143@nixpkgs.nixlore.dev>
-In-Reply-To: <159237@nixpkgs.nixlore.dev>
-References: <159237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.respx: 0.19.1 -> 0.19.2
+Date: Tue, 01 Mar 2022 14:02:14 +0000
+Message-ID: <159248.merged.1646143334@nixpkgs.nixlore.dev>
+In-Reply-To: <159248@nixpkgs.nixlore.dev>
+References: <159248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159237#pullrequestreview-895670143
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good. Add to release notes?
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Merged into staging as d50824f96fbba38adcfb1cdddae941d0cda415eb.
