@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumBeta: 99.0.4844.45 -> 99.0.4844.51
-Date: Tue, 01 Mar 2022 20:23:53 +0000
-Message-ID: <162353.merged.1646166233@nixpkgs.nixlore.dev>
-In-Reply-To: <162353@nixpkgs.nixlore.dev>
-References: <162353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: backport 9p-darwin to v6.2.0
+Date: Tue, 01 Mar 2022 20:24:29 +0000
+Message-ID: <162243.c1055827645@nixpkgs.nixlore.dev>
+In-Reply-To: <162243@nixpkgs.nixlore.dev>
+References: <162243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162353
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#issuecomment-1055827645
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fff624af89009aa8dfd7fd72baca8d86918bbf6.
+Hah.. Thanks for your detailed instructions @willcohen but after half an hour of messing around with it I realized _of course_ it's not going to work on the mac I'm currently working on - it's virtualized itself. Anyway, builds & unit tests still pass as far as I can test :+1:
