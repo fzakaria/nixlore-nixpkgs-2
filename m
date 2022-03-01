@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cerberus: missing propagated build input
-Date: Tue, 01 Mar 2022 09:00:26 +0000
-Message-ID: <162281.r896024059@nixpkgs.nixlore.dev>
-In-Reply-To: <162281@nixpkgs.nixlore.dev>
-References: <162281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: init at 0.1.15
+Date: Tue, 01 Mar 2022 09:02:18 +0000
+Message-ID: <162320.c1055180124@nixpkgs.nixlore.dev>
+In-Reply-To: <162320@nixpkgs.nixlore.dev>
+References: <162320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162281#pullrequestreview-896024059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162320#issuecomment-1055180124
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 162320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python310Packages.textual
+- python39Packages.textual
