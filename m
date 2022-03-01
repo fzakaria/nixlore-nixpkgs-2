@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos-unstable_blocked_on_evaluation_error_=E2=80=9Cerror:_?= =?utf-8?q?unexpected_EOF_reading_a_line=E2=80=9D?=
-Date: Tue, 01 Mar 2022 09:04:26 +0000
-Message-ID: <162317.c1055182992@nixpkgs.nixlore.dev>
-In-Reply-To: <162317@nixpkgs.nixlore.dev>
-References: <162317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-speech: 2.12.0 -> 2.13.0
+Date: Tue, 01 Mar 2022 09:08:19 +0000
+Message-ID: <162282.c1055187701@nixpkgs.nixlore.dev>
+In-Reply-To: <162282@nixpkgs.nixlore.dev>
+References: <162282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162317#issuecomment-1055182992
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162282#issuecomment-1055187701
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra has done many evaluation attempts in the past few days, as I increased the frequency to 10/day in hope that at least sometimes we could get lucky and fit the RAM, but apparently we're too high now.  Now I also tried with empty `limitedSupportedSystems`.
-
-/cc @grahamc
+@ofborg eval
