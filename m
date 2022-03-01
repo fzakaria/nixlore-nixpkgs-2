@@ -1,10 +1,12 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.mozc: 2.26.4423.100 -> 2.26.4660.102
-Date: Tue, 01 Mar 2022 08:40:03 +0000
-Message-ID: <162331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.mozc: 2.26.4423.100 -> 2.26.4660.102
+Date: Tue, 01 Mar 2022 08:40:04 +0000
+Message-ID: <162331.patch.8be147d7c9e1@nixpkgs.nixlore.dev>
+In-Reply-To: <162331@nixpkgs.nixlore.dev>
+References: <162331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162331/commits/8be147d7c9e195e738552f45d8afb84bcf9b0105
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,26 +15,30 @@ Content-Transfer-Encoding: 8bit
 mozc's version numbering is a bit weird, but this corresponds to a bump
 from a commit about ~8 months ago to a commit ~a few days ago.
 
-###### Motivation for this change
-
-Rote version bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-    * package has no tests
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-     - I've been using this updated package on my machine for a few days, and it works as expected.
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-    * No release notes as I do not think any action is required nor is any notable feature introduced.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I was running into a likely unrelated ibus bug, and figured I'd update
+mozc while I was at it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162331
-base-commit: 70e51d715e87e77505909ea6ce28cd5a88673240
+ pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+index 44a44b3af2bf..049e369e296e 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus-mozc";
+-  version = "2.26.4423.100";
++  version = "2.26.4660.102";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "mozc";
+-    rev = "7654223979067e3c5ae52ea238d43880c5508f85";
+-    sha256 = "aZVuhj4I9ZCsVR9dOplOd9zinYMgYw5SF5wG3IxBTO0=";
++    rev = "063c41f1d7c1a877f44c1f8caad6be1897350336";
++    sha256 = "sha256-sgsfJZALpPHFB5bXu4OkRssViRDaPcgLfEyGhbqvJbI=";
+     fetchSubmodules = true;
+   };
+ 
