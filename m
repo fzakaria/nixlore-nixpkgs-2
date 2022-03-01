@@ -1,17 +1,25 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: 0.32.0 -> 0.32.1
-Date: Tue, 01 Mar 2022 16:38:39 +0000
-Message-ID: <162299.r896551372@nixpkgs.nixlore.dev>
-In-Reply-To: <162299@nixpkgs.nixlore.dev>
-References: <162299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ipyparallel: 8.1.0 -> 8.2.0
+Date: Tue, 01 Mar 2022 16:39:03 +0000
+Message-ID: <162365.r896551882@nixpkgs.nixlore.dev>
+In-Reply-To: <162365@nixpkgs.nixlore.dev>
+References: <162365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162299#pullrequestreview-896551372
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162365#pullrequestreview-896551882
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-We need to add a dependency on `doas`, see https://github.com/digint/btrbk/commit/177f8547e3b99def7e9f9bc0878a151814954857
+LGTM
+
+Result of nixpkgs-review pr 162365 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python310Packages.ipyparallel
+- python39Packages.ipyparallel
+- python39Packages.pygmo
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
