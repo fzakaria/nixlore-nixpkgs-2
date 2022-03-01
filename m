@@ -1,21 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg: 2.1.2 -> 2.1.3
-Date: Tue, 01 Mar 2022 23:55:00 +0000
-Message-ID: <162400.r896954850@nixpkgs.nixlore.dev>
-In-Reply-To: <162400@nixpkgs.nixlore.dev>
-References: <162400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: 4.2.4 -> 4.2.6
+Date: Tue, 01 Mar 2022 23:57:56 +0000
+Message-ID: <162336.merged.1646179076@nixpkgs.nixlore.dev>
+In-Reply-To: <162336@nixpkgs.nixlore.dev>
+References: <162336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162400#pullrequestreview-896954850
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162336
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commit LGTM
-* [ ] Haven't tested/run nix-review
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Merged into master as 0c5696f9daee082243a13b6d165f6099c3a60c05.
