@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.20.631 -> 0.20.643
-Date: Tue, 01 Mar 2022 19:38:34 +0000
-Message-ID: <162174.merged.1646163514@nixpkgs.nixlore.dev>
-In-Reply-To: <162174@nixpkgs.nixlore.dev>
-References: <162174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: backport 9p-darwin to v6.2.0
+Date: Tue, 01 Mar 2022 19:54:07 +0000
+Message-ID: <162243.c1055802255@nixpkgs.nixlore.dev>
+In-Reply-To: <162243@nixpkgs.nixlore.dev>
+References: <162243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162174
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#issuecomment-1055802255
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0255ddd063bc5d902fcd31c88319347c4383d4.
+With https://github.com/NixOS/nixpkgs/pull/122420#issuecomment-1055801168, I think we can consider this feature-complete enough to safely merge v9 as a backport. @alyssais and @domenkozar let me know what you both think!
