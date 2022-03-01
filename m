@@ -1,15 +1,25 @@
-From: "teoljungberg" <teoljungberg@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 3.1.0 -> 3.1.1
-Date: Tue, 01 Mar 2022 11:05:44 +0000
-Message-ID: <162348.c1055309867@nixpkgs.nixlore.dev>
-In-Reply-To: <162348@nixpkgs.nixlore.dev>
-References: <162348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: rename name to pname
+Date: Tue, 01 Mar 2022 11:06:00 +0000
+Message-ID: <162347.rc816669911@nixpkgs.nixlore.dev>
+In-Reply-To: <162347.patch.6381ee34b5a8@nixpkgs.nixlore.dev>
+References: <162347@nixpkgs.nixlore.dev> <162347.patch.6381ee34b5a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162348#issuecomment-1055309867
-X-GitHub-Login: teoljungberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162347#discussion_r816669911
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unsure if I should point this PR to master, or another branch.
+> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+> @@ -19,7 +19,7 @@ in
+>  
+>  rec {
+>    rustc = stdenv.mkDerivation {
+> -    name = "rustc-${versionType}-${version}";
+> +    pname = "rustc-${versionType}";
+
+There is another one in this file?
+
+https://github.com/NixOS/nixpkgs/blob/22280e4ab21ae607187da3bdc0ddd49b7147bc1c/pkgs/development/compilers/rust/binary.nix#L73-L74
