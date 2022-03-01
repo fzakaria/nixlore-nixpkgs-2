@@ -1,85 +1,45 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] llvmPackages_14: init at 2022-01-07
-Date: Tue, 01 Mar 2022 22:43:46 +0000
-Message-ID: <162424.patch.9bbba5cb8ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] llvmPackages_14: Replace tabs in lld/default.nix
+Date: Tue, 01 Mar 2022 22:43:47 +0000
+Message-ID: <162424.patch.d4eb3d27f94c@nixpkgs.nixlore.dev>
 In-Reply-To: <162424@nixpkgs.nixlore.dev>
 References: <162424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162424/commits/9bbba5cb8ec818927bc502d02a6901b587d2c707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162424/commits/d4eb3d27f94c89c3b590f1c709a40f67c785d44a
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a temporary hack until I have time to update the patches for
-14.0.0-rc1. We need llvmPackages_14 *NOW* for Chromium M99.
+This fixes a CI warning [0]:
+Run cat "$HOME/changed_files" | xargs -r editorconfig-checker -disable-indent-size
+pkgs/development/compilers/llvm/14/lld/default.nix:
+	28: Wrong indent style found (tabs instead of spaces)
+	29: Wrong indent style found (tabs instead of spaces)
+	30: Wrong indent style found (tabs instead of spaces)
 
-(cherry picked from commit d61e45b686bba959ae361425a47a881a43a56fad)
+[0]: https://github.com/NixOS/nixpkgs/runs/5351700772
+
+(cherry picked from commit 45cd41de23593be4ab1da45546b883ef14f3e596)
 ---
- pkgs/development/compilers/llvm/14/default.nix |  2 +-
- pkgs/top-level/all-packages.nix                | 12 ++++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/14/lld/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index 0f45acffb279..7bf9127c67cf 100644
---- a/pkgs/development/compilers/llvm/14/default.nix
-+++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/compilers/llvm/14/lld/default.nix b/pkgs/development/compilers/llvm/14/lld/default.nix
+index cdd2f5f0fa7f..fe655c761129 100644
+--- a/pkgs/development/compilers/llvm/14/lld/default.nix
++++ b/pkgs/development/compilers/llvm/14/lld/default.nix
+@@ -25,9 +25,9 @@ stdenv.mkDerivation rec {
  
- let
-   release_version = "14.0.0";
--  candidate = ""; # empty or "rcN"
-+  candidate = "rc0"; # empty or "rcN"
-   dash-candidate = lib.optionalString (candidate != "") "-${candidate}";
-   rev = "fb1582f6c54422995c6fb61ba4c55126b357f64e"; # When using a Git commit
-   rev-version = "unstable-2022-01-07"; # When using a Git commit
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8f66b70d6b8..e4f3ed8d2f34 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11485,6 +11485,7 @@ with pkgs;
-     };
-   };
+   patches = [
+     ./gnu-install-dirs.patch
+-	# On Darwin the llvm-config is perhaps not working fine as the
+-	# LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
+-	# the include path is not correct.
++    # On Darwin the llvm-config is perhaps not working fine as the
++    # LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
++    # the include path is not correct.
+     ./fix-root-src-dir.patch
+   ];
  
-+  clang_14 = llvmPackages_14.clang;
-   clang_13 = llvmPackages_13.clang;
-   clang_12 = llvmPackages_12.clang;
-   clang_11 = llvmPackages_11.clang;
-@@ -12481,6 +12482,7 @@ with pkgs;
-   lld_11 = llvmPackages_11.lld;
-   lld_12 = llvmPackages_12.lld;
-   lld_13 = llvmPackages_13.lld;
-+  lld_14 = llvmPackages_14.lld;
- 
-   lldb = llvmPackages_latest.lldb;
-   lldb_5 = llvmPackages_5.lldb;
-@@ -12492,11 +12494,13 @@ with pkgs;
-   lldb_11 = llvmPackages_11.lldb;
-   lldb_12 = llvmPackages_12.lldb;
-   lldb_13 = llvmPackages_13.lldb;
-+  lldb_14 = llvmPackages_14.lldb;
- 
-   llvm = llvmPackages.llvm;
-   libllvm = llvmPackages.libllvm;
-   llvm-manpages = llvmPackages.llvm-manpages;
- 
-+  llvm_14 = llvmPackages_14.llvm;
-   llvm_13 = llvmPackages_13.llvm;
-   llvm_12 = llvmPackages_12.llvm;
-   llvm_11 = llvmPackages_11.llvm;
-@@ -12591,6 +12595,14 @@ with pkgs;
-     inherit (llvmPackages_11) stdenv;
-   }));
- 
-+  llvmPackages_14 = recurseIntoAttrs (callPackage ../development/compilers/llvm/14 ({
-+    inherit (stdenvAdapters) overrideCC;
-+    buildLlvmTools = buildPackages.llvmPackages_14.tools;
-+    targetLlvmLibraries = targetPackages.llvmPackages_14.libraries or llvmPackages_14.libraries;
-+  } // lib.optionalAttrs (stdenv.hostPlatform.isi686 && buildPackages.stdenv.cc.isGNU) {
-+    stdenv = gcc7Stdenv;
-+  }));
-+
-   llvmPackages_latest = llvmPackages_13;
- 
-   llvmPackages_rocm = recurseIntoAttrs (callPackage ../development/compilers/llvm/rocm { });
