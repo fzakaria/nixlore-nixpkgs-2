@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Mycroft
-Date: Tue, 01 Mar 2022 21:15:44 +0000
-Message-ID: <161596.rc817145970@nixpkgs.nixlore.dev>
-In-Reply-To: <161596.patch.ebd8d07e84c9@nixpkgs.nixlore.dev>
-References: <161596@nixpkgs.nixlore.dev> <161596.patch.ebd8d07e84c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Tue, 01 Mar 2022 21:16:29 +0000
+Message-ID: <161788.rc817146446@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.patch.3ec2fd8203d3@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.patch.3ec2fd8203d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596#discussion_r817145970
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r817146446
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mycroft.nix b/nixos/tests/mycroft.nix
-> @@ -0,0 +1,377 @@
+> diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+> @@ -1,24 +1,26 @@
 > [...]
-> +    "recording_timeout_with_silence": 3.0
-> +  },
-> +
-> +  // Settings used for any precise wake words
-> +  "precise": {
-> +    "use_precise": true,
-> +    "dist_url": "https://github.com/MycroftAI/precise-data/raw/dist/{arch}/latest",
-> +    "model_url": "https://raw.githubusercontent.com/MycroftAI/precise-data/models/{wake_word}.tar.gz"
+> +, qtbase, qtquickcontrols, qtsvg, qttools, qtwebengine, util-linux, tzdata
+> +, ckbcomp, xkeyboard_config, mkDerivation, nixos-extensions ? false
+>  }:
+>  
+>  mkDerivation rec {
+>    pname = "calamares";
+> -  version = "3.2.44.3";
+> +  version = "3.2.49.1";
 
-Maybe we can patch it to not download unpatched executable and compile / patch mycroft instead.
+It seem your image does still have the old version.
+
+![Screenshot from 2022-03-01 22-14-20](https://user-images.githubusercontent.com/91113/156250082-9789135b-616a-4fd8-8da1-b8e934d2a101.png)
+
+Please update the image after you have incorporated all the suggestions, so we can retest.
