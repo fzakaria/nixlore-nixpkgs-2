@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build-support/writeTextFile: fix for names with spaces
-Date: Wed, 02 Mar 2022 23:46:15 +0000
-Message-ID: <162246.c1057514140@nixpkgs.nixlore.dev>
-In-Reply-To: <162246@nixpkgs.nixlore.dev>
-References: <162246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bandit: 1.7.2 -> 1.7.3
+Date: Wed, 02 Mar 2022 23:53:27 +0000
+Message-ID: <162209.c1057517504@nixpkgs.nixlore.dev>
+In-Reply-To: <162209@nixpkgs.nixlore.dev>
+References: <162209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#issuecomment-1057514140
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162209#issuecomment-1057517504
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd swear @dasJ fixed this a couple of months ago. Must have been a different function.
-
-Could you add a test?
-
-Have a look at `pkgs/test/default.nix`. That one contains `[nixpkgs]$ nix-build -A tests.trivial-builders` for example.
+@bobby285271 Thank you! didn't knew that could happen
