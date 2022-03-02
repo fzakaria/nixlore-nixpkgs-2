@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.tpm2-pytss: 0.1.9 -> 1.0.0
-Date: Wed, 02 Mar 2022 21:48:01 +0000
-Message-ID: <162538.patch.69c14e851026@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.tqdm: 4.62.3 -> 4.63.0
+Date: Wed, 02 Mar 2022 21:48:02 +0000
+Message-ID: <162538.patch.629e4ebaeaa3@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/69c14e851026d4b1451f177890101bb5bf0dac8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/629e4ebaeaa3a103147674fd12f57b6092d4dddf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tpm2-pytss/default.nix | 4 ++--
+ pkgs/development/python-modules/tqdm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
-index 544c1a3084a6..5cd14c7704d8 100644
---- a/pkgs/development/python-modules/tpm2-pytss/default.nix
-+++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
-@@ -9,12 +9,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index 3973d68b6c38..2613a2b587d7 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -14,11 +14,11 @@
  
-   # Last version on github is 0.2.4, but it looks
-   # like a mistake (it's missing commits from 0.1.9)
--  version = "0.1.9";
-+  version = "1.0.0";
-   disabled = pythonOlder "3.5";
+ buildPythonPackage rec {
+   pname = "tqdm";
+-  version = "4.62.3";
++  version = "4.63.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-v5Xth0A3tFnLFg54nvWYL2TD201e/GWv+2y5Qc60CmU=";
-+    sha256 = "sha256-Gx1nIXYuhTmQva9LmtTYvd1nyRH/pBQZ5bJ8OLcc1lo=";
+-    sha256 = "d359de7217506c9851b7869f3708d8ee53ed70a1b8edbba4dbcb47442592920d";
++    sha256 = "sha256-HZg17ejjlLuMncv/vKAtcXIXETrcZ5I2hz7qrFvAs80=";
    };
-   postPatch = ''
-     substituteInPlace tpm2_pytss/config.py --replace \
+ 
+   nativeBuildInputs = [
