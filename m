@@ -1,27 +1,19 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-pve-exporter: init at 2.2.2
-Date: Wed, 02 Mar 2022 18:35:51 +0000
-Message-ID: <159986.rc817988897@nixpkgs.nixlore.dev>
-In-Reply-To: <159986.rc817978814@nixpkgs.nixlore.dev>
-References: <159986@nixpkgs.nixlore.dev> <159986.rc817978814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flexget: override jsonschema
+Date: Wed, 02 Mar 2022 20:57:05 +0000
+Message-ID: <160003.c1057369708@nixpkgs.nixlore.dev>
+In-Reply-To: <160003@nixpkgs.nixlore.dev>
+References: <160003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159986#discussion_r817988897
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160003#issuecomment-1057369708
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/pve-exporter.nix b/pkgs/servers/monitoring/prometheus/pve-exporter.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    werkzeug
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "pve_exporter" ];
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 160003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll keep this in mind. Thanks!
+  1 package built:
+
+- flexget
