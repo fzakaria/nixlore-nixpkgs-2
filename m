@@ -1,40 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gojq: init at 0.12.7
-Date: Wed, 02 Mar 2022 15:00:22 +0000
-Message-ID: <162301.rc817776570@nixpkgs.nixlore.dev>
-In-Reply-To: <162301.rc817738891@nixpkgs.nixlore.dev>
-References: <162301@nixpkgs.nixlore.dev> <162301.rc817738891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.datadog_trace: init at 0.70.0
+Date: Wed, 02 Mar 2022 15:00:45 +0000
+Message-ID: <162376.rc817776960@nixpkgs.nixlore.dev>
+In-Reply-To: <162376.rc816855118@nixpkgs.nixlore.dev>
+References: <162376@nixpkgs.nixlore.dev> <162376.rc816855118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162301#discussion_r817776570
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162376#discussion_r817776960
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gojq/default.nix b/pkgs/development/tools/gojq/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-hdrxd1eyr5y2G1LsQgmih7H6I3Dsbo0qmXr2WhpeghQ=";
-> +  };
+> diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
+> @@ -0,0 +1,20 @@
+> +{ buildPecl, curl, fetchurl, lib, pcre2 }:
 > +
-> +  vendorSha256 = "sha256-1wN1nMpvkkrKISuI9tCxX8nL73TQr9snHS9A1UWCArQ=";
+> +buildPecl rec {
+> +  pname = "ddtrace";
+> +  version = "0.70.0";
 > +
-> +  CGO_ENABLED = 0;
+> +  src = fetchurl {
+> +    url = "http://pecl.php.net/get/datadog_trace-${version}.tgz";
 
-We typically leave `CGO_ENABLED` unless disabling it fixes a build or to match an upstream release.
-
-It's easy enough for someone to `.overrideAttrs(_: { CGO_ENABLED = 0; })` if they really need a CGO disabled build
-
----
-
-Also I built gojq with `CGO_ENABLED` unset and forced to `1` and both times I got a static binary
-
-```
-λ ldd ./result/bin/gojq
-$	not a dynamic executable
-```
-
-so it looks like it doesn't depend on anything that uses CGO anyway so `CGO_ENABLED = 0;` does nothing
+We are having this conversation everyday since I published this PR https://github.com/NixOS/nixpkgs/pull/158098 . I think we should move away from downloading the tarballs from PECL and use Github exclusively.
+I know that #162442 has been updated despite the fact that it's not using `fetchFromGitHub`, but there are many other packages that are not.
