@@ -1,27 +1,19 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hdrmerge: init at unstable-2020-11-12
-Date: Wed, 02 Mar 2022 14:10:45 +0000
-Message-ID: <157087.rc817726695@nixpkgs.nixlore.dev>
-In-Reply-To: <157087.rc817723042@nixpkgs.nixlore.dev>
-References: <157087@nixpkgs.nixlore.dev> <157087.rc817723042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
+Date: Wed, 02 Mar 2022 15:11:21 +0000
+Message-ID: <157056.r897714264@nixpkgs.nixlore.dev>
+In-Reply-To: <157056@nixpkgs.nixlore.dev>
+References: <157056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087#discussion_r817726695
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#pullrequestreview-897714264
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/hdrmerge/default.nix b/pkgs/applications/graphics/hdrmerge/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      mkdir -p $out/share/icons/ $out/share/applications/
-> +      cp ../data/images/logo.png $out/share/icons/hdrmerge.png
-> +      cp $desktopItem/share/applications/* $out/share/applications/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/jcelaya/hdrmerge";
-> +    description = "Combines two or more raw images into an HDR.";
+Approved.
 
-There seems to be a lot of packages that don't follow this but I got this same comment in a review a while ago from @SuperSandro2000 so I guess my advice to look at other packages was bad :P
+I agree with @edolstra and @Ericson2314's intent. In a perfect world, their argument would block this change, but in our messy one, we have to deal with stuff like [incompatibilities](https://github.com/nix-community/home-manager/pull/2371/files#diff-1bba468fa864734bfd337eafe284d45505d6253da4cebfb85259173a43368589R10-R12) between nixpkgs versions and potentially other use cases. `lib.extend` already [exists](https://github.com/NixOS/nixpkgs/pull/38522) and [continues to exist](https://github.com/NixOS/nixpkgs/pull/149881#issuecomment-990058439) for such reasons. Just that it shouldn't be the preferred choice, doesn't mean that it should be crippled.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
