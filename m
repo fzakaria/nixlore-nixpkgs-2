@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "juboba" <juboba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rich: 11.0.0 -> 11.2.0
-Date: Wed, 02 Mar 2022 20:55:13 +0000
-Message-ID: <162319.r898159428@nixpkgs.nixlore.dev>
-In-Reply-To: <162319@nixpkgs.nixlore.dev>
-References: <162319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LibreArp: init at 2.2
+Date: Wed, 02 Mar 2022 20:58:17 +0000
+Message-ID: <162428.r898162323@nixpkgs.nixlore.dev>
+In-Reply-To: <162428@nixpkgs.nixlore.dev>
+References: <162428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162319#pullrequestreview-898159428
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162428#pullrequestreview-898162323
+X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Thank you! I will definitely try LibreApp.
 
-Result of nixpkgs-review pr 162319 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- python3Packages.rich
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: juboba <juboba@users.noreply.github.com>
