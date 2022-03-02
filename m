@@ -1,27 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.43.0 -> 1.47.0
-Date: Wed, 02 Mar 2022 11:30:39 +0000
-Message-ID: <162093.rc817602666@nixpkgs.nixlore.dev>
-In-Reply-To: <162093.rc816787269@nixpkgs.nixlore.dev>
-References: <162093@nixpkgs.nixlore.dev> <162093.rc816787269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 14.8.0 -> 14.8.2
+Date: Wed, 02 Mar 2022 11:32:55 +0000
+Message-ID: <162416.merged.1646220775@nixpkgs.nixlore.dev>
+In-Reply-To: <162416@nixpkgs.nixlore.dev>
+References: <162416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162093#discussion_r817602666
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162416
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-> @@ -1,65 +1,72 @@
-> [...]
->  assert enableAsioLib -> boost != null;
-> -assert enableGetAssets -> libxml2 != null;
-> -assert enableJemalloc -> jemalloc != null;
-> +assert enableGetAssets -> enableApp == true && libxml2 != null;
-> +assert enableHpack -> enableApp == true && jansson != null;
-> +assert enableJemalloc -> enableApp == true && jemalloc != null;
->  assert enablePython -> python != null && cython != null && ncurses != null && setuptools != null;
-> +assert enableTests -> cunit != null && tzdata != null;
-
-Or it can be safely kept as it is now, in a known working derivation.
+Merged into master as b2897c202b9a84000fcf29b7931c41a21a5797ef.
