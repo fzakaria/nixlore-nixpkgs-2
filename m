@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phd2: 2.6.10 -> 2.6.11
-Date: Wed, 02 Mar 2022 03:15:37 +0000
-Message-ID: <162443.patch.04ee1b8975c1@nixpkgs.nixlore.dev>
-In-Reply-To: <162443@nixpkgs.nixlore.dev>
-References: <162443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.1.2 -> 7.2.1
+Date: Wed, 02 Mar 2022 03:21:53 +0000
+Message-ID: <162433.r897055700@nixpkgs.nixlore.dev>
+In-Reply-To: <162433@nixpkgs.nixlore.dev>
+References: <162433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162443/commits/04ee1b8975c1c3e8eb13783a75baa59e85f44704
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162433#pullrequestreview-897055700
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/phd2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/astronomy/phd2/default.nix b/pkgs/applications/science/astronomy/phd2/default.nix
-index 543e6820a763..52049302a27b 100644
---- a/pkgs/applications/science/astronomy/phd2/default.nix
-+++ b/pkgs/applications/science/astronomy/phd2/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "phd2";
--  version = "2.6.10";
-+  version = "2.6.11";
- 
-   src = fetchFromGitHub {
-     owner = "OpenPHDGuiding";
-     repo = "phd2";
-     rev = "v${version}";
--    sha256 = "sha256-2ZiPjhlguWXFcC53xG1aqAode7twtoHWszFUMQkK5xU=";
-+    sha256 = "sha256-iautgHOVzdLWYGOVu3wHBDt30uCbaP58mDz/l7buB1k=";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 162433 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- python310Packages.mypy-boto3-builder
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
