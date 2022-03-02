@@ -1,17 +1,31 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.10.0 -> 0.10.1
-Date: Wed, 02 Mar 2022 19:12:27 +0000
-Message-ID: <162289.c1057286163@nixpkgs.nixlore.dev>
-In-Reply-To: <162289@nixpkgs.nixlore.dev>
-References: <162289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weasyprint: 54.1 -> 54.2
+Date: Wed, 02 Mar 2022 19:18:19 +0000
+Message-ID: <162517.r898048117@nixpkgs.nixlore.dev>
+In-Reply-To: <162517@nixpkgs.nixlore.dev>
+References: <162517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162289#issuecomment-1057286163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162517#pullrequestreview-898048117
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+Approved.
 
- `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+LGTM
+
+Result of nixpkgs-review pr 162517 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+
+- python310Packages.dnachisel
+- python310Packages.flametree
+- python310Packages.weasyprint
+- python310Packages.xml2rfc
+- python39Packages.dnachisel
+- python39Packages.flametree
+- python39Packages.weasyprint
+- xml2rfc (python39Packages.xml2rfc)
+- sourcehut.metasrht
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
