@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.twine: 3.7.1 -> 3.8.0
-Date: Wed, 02 Mar 2022 21:48:07 +0000
-Message-ID: <162538.patch.9ca8121a056a@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.Twisted: 21.7.0 -> 22.1.0
+Date: Wed, 02 Mar 2022 21:48:08 +0000
+Message-ID: <162538.patch.d644daeae555@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/9ca8121a056a043849be4370b81cb21d03329f41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/d644daeae5550a74724aca31fa93bb7cdabfb3b1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twine/default.nix | 4 ++--
+ pkgs/development/python-modules/twisted/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
-index 82c157722d28..d6fea5942117 100644
---- a/pkgs/development/python-modules/twine/default.nix
-+++ b/pkgs/development/python-modules/twine/default.nix
-@@ -14,13 +14,13 @@
- 
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index b09ccebde198..055fdd441489 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -17,12 +17,12 @@
+ }:
  buildPythonPackage rec {
-   pname = "twine";
--  version = "3.7.1";
-+  version = "3.8.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
+   pname = "Twisted";
+-  version = "21.7.0";
++  version = "22.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "28460a3db6b4532bde6a5db6755cf2dce6c5020bada8a641bb2c5c7a9b1f35b8";
-+    sha256 = "sha256-jvpSZY4K53BoahO2dVaTKPH7qYN+XeGGe/5fRqmu/hk=";
+     extension = "tar.gz";
+-    sha256 = "01lh225d7lfnmfx4f4kxwl3963gjc9yg8jfkn1w769v34ia55mic";
++    sha256 = "sha256-t5ceyYBbD4Dh3LGjch17+tY21fkJ3mh0MM43OXnWe2E=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [ zope_interface incremental automat constantly hyperlink pyhamcrest attrs setuptools typing-extensions ];
