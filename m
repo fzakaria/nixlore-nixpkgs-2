@@ -1,41 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] [21.11] Prepare for backporting Chromium M99
-Date: Wed, 02 Mar 2022 19:39:19 +0000
-Message-ID: <162526@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] chromium: no need to eval makeWrapper
+Date: Wed, 02 Mar 2022 19:39:20 +0000
+Message-ID: <162526.patch.622514a902cb@nixpkgs.nixlore.dev>
+In-Reply-To: <162526@nixpkgs.nixlore.dev>
+References: <162526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/622514a902cb313ced1b99361b8c6b0b13124094
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Also contains various bug fixes / improvements.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit ee1c5b7856d3a08516f8b7f7cb0425805e8c410b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162526
-base-commit: 4c7acd97f026138de921ba1363e03707c678120d
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index c4521c89caa6..8888ff3fb1f6 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -182,8 +182,8 @@ in stdenv.mkDerivation {
+   in with lib; ''
+     mkdir -p "$out/bin"
+ 
+-    eval makeWrapper "${browserBinary}" "$out/bin/chromium" \
+-      --add-flags ${escapeShellArg (escapeShellArg commandLineArgs)}
++    makeWrapper "${browserBinary}" "$out/bin/chromium" \
++      --add-flags ${escapeShellArg commandLineArgs}
+ 
+     ed -v -s "$out/bin/chromium" << EOF
+     2i
