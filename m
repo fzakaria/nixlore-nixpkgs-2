@@ -1,15 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xandikos: backport systemd socket activation
-Date: Wed, 02 Mar 2022 22:49:17 +0000
-Message-ID: <161690.c1057471386@nixpkgs.nixlore.dev>
-In-Reply-To: <161690@nixpkgs.nixlore.dev>
-References: <161690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_buildFHSUserEnv{Chroot,Bubblewrap}:_link_gsetti?= =?utf-8?q?ngs-schemas_to_the_FHS=E2=80=A6?=
+Date: Wed, 02 Mar 2022 23:22:45 +0000
+Message-ID: <161739.c1057490213@nixpkgs.nixlore.dev>
+In-Reply-To: <161739@nixpkgs.nixlore.dev>
+References: <161739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161690#issuecomment-1057471386
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161739#issuecomment-1057490213
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While writing a test I noticed that the permission of the socket are too strict to be useful. Changing the services UMask does not seem appropriate. We should probably put this off until systemd's socket activation makes it into xandikos, see <https://github.com/jelmer/xandikos/pull/155>.
+moved `mkdir -p $out/share/glib-2.0/schemas` out of a if block to make sure it always exists
