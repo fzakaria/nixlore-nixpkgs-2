@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix parsed static desktop items by allowing "true" | "false"
-Date: Wed, 02 Mar 2022 07:32:48 +0000
-Message-ID: <162460.c1056461265@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 07:35:40 +0000
+Message-ID: <162460.c1056466121@nixpkgs.nixlore.dev>
 In-Reply-To: <162460@nixpkgs.nixlore.dev>
 References: <162460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162460#issuecomment-1056461265
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162460#issuecomment-1056466121
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then you're going to want to change it to `terminal = false` (literal `false`, not the string `"false"`), and `categories = ["Chat"]` (a list instead of one string. Also, you can drop `type = "Application"` as that's the default anyway.
+I had done the Chat already... but haven't pushed to my remote in a while. This is all resolved now. Thanks. 
 
-Edit: actually, you can remove `terminal` entirely, as `false` is also the default.
+I was equally confused why a copied file would have failed here....
