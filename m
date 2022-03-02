@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.PyChromecast: 10.2.3 -> 10.3.0
-Date: Wed, 02 Mar 2022 19:29:32 +0000
-Message-ID: <162500.r898059404@nixpkgs.nixlore.dev>
-In-Reply-To: <162500@nixpkgs.nixlore.dev>
-References: <162500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [21.11] Backport llvmPackages_14
+Date: Wed, 02 Mar 2022 19:30:35 +0000
+Message-ID: <162424.merged.1646249435@nixpkgs.nixlore.dev>
+In-Reply-To: <162424@nixpkgs.nixlore.dev>
+References: <162424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162500#pullrequestreview-898059404
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162424
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 162500 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- gnomecast
-- home-assistant-component-tests.cast
-- mkchromecast
-- pulseaudio-dlna
-- python310Packages.PyChromecast
-- python39Packages.PyChromecast
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into release-21.11 as 4c7acd97f026138de921ba1363e03707c678120d.
