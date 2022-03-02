@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.fiblary3: init at 0.1.12
-Date: Wed, 23 Feb 2022 16:44:33 +0000
-Message-ID: <114049.merged.1645634673@nixpkgs.nixlore.dev>
-In-Reply-To: <114049@nixpkgs.nixlore.dev>
-References: <114049@nixpkgs.nixlore.dev>
+Subject: Re: Coq setupHook searches paths of the form $prefix/lib/coq/$version which is not standard
+Date: Wed, 02 Mar 2022 11:48:49 +0000
+Message-ID: <113695.c1056840943@nixpkgs.nixlore.dev>
+In-Reply-To: <113695@nixpkgs.nixlore.dev>
+References: <113695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114049
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113695#issuecomment-1056840943
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e93b6abd353ad1943f88f54d38a5843826c56982.
+Would the relocation suffice to stop relying on `COQMF_COQLIB` / `COQLIB` and allow using `DESTROOT` or `DESTDIR` instead?
