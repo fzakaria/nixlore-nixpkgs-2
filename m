@@ -1,52 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@c3d2.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nncp: 8.5.0 -> 8.6.0
-Date: Wed, 02 Mar 2022 15:18:37 +0000
-Message-ID: <162495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nncp: 8.5.0 -> 8.6.0
+Date: Wed, 02 Mar 2022 15:18:38 +0000
+Message-ID: <162495.patch.a4e10921a9f1@nixpkgs.nixlore.dev>
+In-Reply-To: <162495@nixpkgs.nixlore.dev>
+References: <162495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162495/commits/a4e10921a9f1409f4dfa80990bd40a45f2b72a46
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The main improvements for this release are:
-
-* "nncp-xfer" checks if locally copied packet’s checksum differs from the source’s one.
-
-* "nncp-call" has bad return code if its queues contain unfinished jobs.
-
-* "nncp-ack" command appeared, that sends explicit packet receipt acknowledgement (ACK packet).  That acknowledgement deletes referenced packet from the outbound spool.
-
-* Ability to turn "fsync" operation off using "$NNCPNOSYNC=1" environment variable.
-
-* Added various indices in documentation, that should help searching in it.
-
-NixOS module PR: #162003
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162495
-base-commit: 408e9de300f1eae941d47f63bbf9439cd81f11d2
+ pkgs/tools/misc/nncp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+index a9c2a43734e9..0e27139b5b39 100644
+--- a/pkgs/tools/misc/nncp/default.nix
++++ b/pkgs/tools/misc/nncp/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nncp";
+-  version = "8.5.0";
++  version = "8.6.0";
+   outputs = [ "out" "doc" "info" ];
+ 
+   src = fetchurl {
+     url = "http://www.nncpgo.org/download/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-6IUNJ3DE+nRc+bmpDO7l1gXlD6UDGggTSYRMFT57v/Q=";
++    sha256 = "sha256-rhbwoJwbfR2jdn4cD0ENnCmsyuYypEipVdtKDxW/g48=";
+   };
+ 
+   nativeBuildInputs = [ go redo-apenwarr ];
