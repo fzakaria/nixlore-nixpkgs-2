@@ -1,17 +1,35 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libvgm & co: init
-Date: Wed, 02 Mar 2022 03:53:05 +0000
-Message-ID: <147503.c1056140974@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 22:29:08 +0000
+Message-ID: <147503.c1057458528@nixpkgs.nixlore.dev>
 In-Reply-To: <147503@nixpkgs.nixlore.dev>
 References: <147503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503#issuecomment-1056140974
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147503#issuecomment-1057458528
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the feedback. It looks like `pkgconf` is using `removeReferencesTo` in its `postFixup` phase to remove some unneeded references in its binaries & libraries. `removeReferencesTo` has a setup hook on aarch64-darwin which will redo the codesigning in the _`fixupPhase`_.
+Added some collections of related & often used tools for the format.
 
-The `removeReferencesTo` script is meant to correct the signature automatically. The hook configuration is internal to `removeReferencesTo`, though the name is a bit confusing. There's a bug in the script itself which doesn't apply the fixupHooks to all of the modified files, which let the pkgconf library slip through without being fixed up. I've made https://github.com/NixOS/nixpkgs/pull/162447 to fix it.
+Result of `nixpkgs-review pr 147503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- fmtoy
+- libvgm
+- mmlgui
+- vgmplay-libvgm
+- vgmtools
+
+Result of `nixpkgs-review pr 147503` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- fmtoy
+- libvgm
+- mmlgui
+- vgmplay-libvgm
+- vgmtools
