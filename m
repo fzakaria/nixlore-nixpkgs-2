@@ -1,18 +1,17 @@
-From: "guillemcanal" <guillemcanal@users.noreply.github.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: set PHP_INI_SCAN_DIR only when not provided
-Date: Wed, 02 Mar 2022 08:04:02 +0000
-Message-ID: <157287.c1056514194@nixpkgs.nixlore.dev>
-In-Reply-To: <157287@nixpkgs.nixlore.dev>
-References: <157287@nixpkgs.nixlore.dev>
+Subject: Re: shells-environment: Consider putting local bin paths last
+Date: Wed, 02 Mar 2022 14:10:33 +0000
+Message-ID: <157383.c1056972358@nixpkgs.nixlore.dev>
+In-Reply-To: <157383@nixpkgs.nixlore.dev>
+References: <157383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157287#issuecomment-1056514194
-X-GitHub-Login: guillemcanal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157383#issuecomment-1056972358
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I write a test covering the use case, will it do ?
-@talyz For the issue reported in #127677, can you provide the steps to reproduce the issue ?
+I realized that `environment.variables.PATH = "$PATH:$HOME/.local/bin";` has some weird effects.
 
- Thanks.
+It looks like setting `environment.variables` already has the effect of `<whatever you added>:$<ENV>`, so it ends up becoming like `$PATH:$HOME/.local/bin:$PATH`. It "works", but looks ugly.
