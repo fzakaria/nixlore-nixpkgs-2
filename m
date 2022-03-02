@@ -1,15 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian depends on an electron version that is EOL
-Date: Wed, 02 Mar 2022 08:50:41 +0000
-Message-ID: <158956.c1056599297@nixpkgs.nixlore.dev>
-In-Reply-To: <158956@nixpkgs.nixlore.dev>
-References: <158956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages: bump default 5.10 -> 5.15
+Date: Wed, 02 Mar 2022 09:28:27 +0000
+Message-ID: <158919.c1056669944@nixpkgs.nixlore.dev>
+In-Reply-To: <158919@nixpkgs.nixlore.dev>
+References: <158919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158956#issuecomment-1056599297
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158919#issuecomment-1056669944
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting won't be a problem. Let's wait until the official release.
+From long-term perspective, I'd find it confusing to keep the test in -small jobsets even if it does not block the corresponding channels. (And I confirm it does not block them.)  Example: https://hydra.nixos.org/jobset/nixos/unstable-small
