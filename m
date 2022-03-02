@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliases.nix: convert or remove aliases older than 2019-06-01
-Date: Wed, 02 Mar 2022 12:38:46 +0000
-Message-ID: <161146.c1056884579@nixpkgs.nixlore.dev>
-In-Reply-To: <161146@nixpkgs.nixlore.dev>
-References: <161146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RFC] treewide: some desktop file cleanups
+Date: Wed, 02 Mar 2022 13:49:19 +0000
+Message-ID: <161374.c1056952126@nixpkgs.nixlore.dev>
+In-Reply-To: <161374@nixpkgs.nixlore.dev>
+References: <161374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161146#issuecomment-1056884579
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161374#issuecomment-1056952126
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem with that is that it becomes a blessed name as well (and shows up in search etc.) which is maybe not a good idea always?
+This broke `freeoffice`, since the new API can't escape semicolons in lists.
 
-Maybe, but I can't see sufficient motivation to add more categories to the two that we have (blessed and deprecated).
+This change was merged without all files having been evaluated?
