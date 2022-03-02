@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.pyrsistent: 0.18.0 -> 0.18.1
-Date: Wed, 02 Mar 2022 21:46:53 +0000
-Message-ID: <162538.patch.6340108b4e43@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.pyspark: 3.2.0 -> 3.2.1
+Date: Wed, 02 Mar 2022 21:46:54 +0000
+Message-ID: <162538.patch.5ba76cabd20a@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/6340108b4e43fbd47b06d22c899efc7d153ebbd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/5ba76cabd20ad8a109c03446987b051c861bc9cc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrsistent/default.nix | 4 ++--
+ pkgs/development/python-modules/pyspark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
-index 75cecc7d7091..5a1b66bfa26c 100644
---- a/pkgs/development/python-modules/pyrsistent/default.nix
-+++ b/pkgs/development/python-modules/pyrsistent/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
+index 2e6f41aa2332..c424e3195e7d 100644
+--- a/pkgs/development/python-modules/pyspark/default.nix
++++ b/pkgs/development/python-modules/pyspark/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "pyrsistent";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   disabled = isPy27;
+   pname = "pyspark";
+-  version = "3.2.0";
++  version = "3.2.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "773c781216f8c2900b42a7b638d5b517bb134ae1acbebe4d1e8f1f41ea60eb4b";
-+    sha256 = "sha256-1NYfi5k6clW6cU3zrKUnAPgSUon4T3BM+AkWUXxG65Y=";
+-    sha256 = "bfea06179edbfb4bc76a0f470bd3c38e12f00e1023e3ad0373558d07cff102ab";
++    sha256 = "sha256-C4E1kmLsbprHjDUzROfeAmAn0UDG3vlJ/w2Aq3D4mlQ=";
    };
  
-   propagatedBuildInputs = [ six ];
+   # pypandoc is broken with pandoc2, so we just lose docs.
