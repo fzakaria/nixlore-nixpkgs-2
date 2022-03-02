@@ -1,33 +1,46 @@
-From: "K900" <me@0upti.me>
+From: "mh182" <mh182@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeoffice: fix mimeTypes in desktop entry
-Date: Wed, 02 Mar 2022 13:54:06 +0000
-Message-ID: <162488.patch.107d591b65d0@nixpkgs.nixlore.dev>
-In-Reply-To: <162488@nixpkgs.nixlore.dev>
-References: <162488@nixpkgs.nixlore.dev>
+Subject: Error installing package - attribute 'jless' in selection path 'nixos.jless' not found
+Date: Wed, 02 Mar 2022 13:55:14 +0000
+Message-ID: <162489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162488/commits/107d591b65d0b5153b6936cfc16ccc825c99e14b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162489
+X-GitHub-Login: mh182
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/softmaker/desktop_items.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Describe the bug
+When I try to install `jless` as described on the [NixOS Search Packages](https://search.nixos.org/packages?channel=21.11&show=jless&from=0&size=50&sort=relevance&type=packages&query=jless) I get an error.
 
-diff --git a/pkgs/applications/office/softmaker/desktop_items.nix b/pkgs/applications/office/softmaker/desktop_items.nix
-index dfdf45da9e51..a97b3f7d37b6 100644
---- a/pkgs/applications/office/softmaker/desktop_items.nix
-+++ b/pkgs/applications/office/softmaker/desktop_items.nix
-@@ -25,7 +25,9 @@
-       "application/vnd.openxmlformats-officedocument.spreadsheetml.template"
-       "application/vnd.ms-excel.sheet.macroenabled.12"
-       "application/vnd.ms-excel.template.macroEnabled.12"
--      "application/x-dif;text/spreadsheet;text/csv"
-+      "application/x-dif"
-+      "text/spreadsheet"
-+      "text/csv"
-       "application/x-prn"
-       "application/vnd.ms-excel.sheet.binary.macroenabled.12"
-     ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Copy installation command from the NixOS package search to install `jless` (see link above)
+2. Paste the command into the command shell 
+```
+❯ nix-env -iA nixos.jless
+error: attribute 'jless' in selection path 'nixos.jless' not found
+```
+
+### Expected behavior
+`jless` is installed.
+
+### Notify maintainers
+@jfchevrette
+
+### Metadata
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.8, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.336020.2128d0aa28e"`
+ - channels(max): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162489
