@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20220227 -> 20220301
-Date: Wed, 02 Mar 2022 18:42:17 +0000
-Message-ID: <162501.c1057260983@nixpkgs.nixlore.dev>
-In-Reply-To: <162501@nixpkgs.nixlore.dev>
-References: <162501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: Fix functionTo description
+Date: Wed, 02 Mar 2022 18:42:48 +0000
+Message-ID: <162283.merged.1646246568@nixpkgs.nixlore.dev>
+In-Reply-To: <162283@nixpkgs.nixlore.dev>
+References: <162283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162501#issuecomment-1057260983
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162283
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162501` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signalbackup-tools
+Merged into master as 6bcfd611090b40d94d000b65179b19636cc8fe6c.
