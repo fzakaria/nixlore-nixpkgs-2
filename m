@@ -1,27 +1,24 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.43.0 -> 1.47.0
-Date: Wed, 02 Mar 2022 22:11:02 +0000
-Message-ID: <162093.rc818145931@nixpkgs.nixlore.dev>
-In-Reply-To: <162093.rc816787441@nixpkgs.nixlore.dev>
-References: <162093@nixpkgs.nixlore.dev> <162093.rc816787441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.35.103 -> 1.36.109
+Date: Wed, 02 Mar 2022 22:13:28 +0000
+Message-ID: <162544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162093#discussion_r818145931
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162544
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-> @@ -1,65 +1,72 @@
-> [...]
-> -assert enableJemalloc -> jemalloc != null;
-> +assert enableGetAssets -> enableApp == true && libxml2 != null;
-> +assert enableHpack -> enableApp == true && jansson != null;
-> +assert enableJemalloc -> enableApp == true && jemalloc != null;
->  assert enablePython -> python != null && cython != null && ncurses != null && setuptools != null;
-> +assert enableTests -> cunit != null && tzdata != null;
->  
->  let inherit (lib) optional optionals optionalString; in
+###### Motivation for this change
+https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md#136109
 
-Changed for a consistent use of `lib.optionals` and lists.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162544
+base-commit: d9aa42326fdfb8d04a97b98b5ef0363e5d9f6d48
