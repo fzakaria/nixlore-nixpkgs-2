@@ -1,12 +1,12 @@
 From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbxfs: init at 1.0.58
-Date: Wed, 02 Mar 2022 21:16:28 +0000
-Message-ID: <155134.rc818108537@nixpkgs.nixlore.dev>
-In-Reply-To: <155134.rc815903936@nixpkgs.nixlore.dev>
-References: <155134@nixpkgs.nixlore.dev> <155134.rc815903936@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 21:16:35 +0000
+Message-ID: <155134.rc818108597@nixpkgs.nixlore.dev>
+In-Reply-To: <155134.rc815903843@nixpkgs.nixlore.dev>
+References: <155134@nixpkgs.nixlore.dev> <155134.rc815903843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155134#discussion_r818108537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155134#discussion_r818108597
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,99 @@
 > [...]
 > +  };
-> +  fusepyng = python3Packages.buildPythonPackage rec {
-> +    pname = "fusepyng";
-> +    version = "1.0.7";
+> +  userspacefs = python3Packages.buildPythonPackage rec {
+> +    pname = "userspacefs";
+> +    version = "2.0.5";
 > +
 > +    src = python3Packages.fetchPypi {
 > +      inherit version;
