@@ -1,15 +1,15 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.keter: unbreak
-Date: Wed, 02 Mar 2022 14:41:21 +0000
-Message-ID: <162486.c1057004875@nixpkgs.nixlore.dev>
-In-Reply-To: <162486@nixpkgs.nixlore.dev>
-References: <162486@nixpkgs.nixlore.dev>
+Subject: Re: freeoffice: error: Values in list must not contain semicolons!
+Date: Wed, 02 Mar 2022 14:42:36 +0000
+Message-ID: <162485.c1057006084@nixpkgs.nixlore.dev>
+In-Reply-To: <162485@nixpkgs.nixlore.dev>
+References: <162485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162486#issuecomment-1057004875
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162485#issuecomment-1057006084
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-helps with: https://github.com/NixOS/nixpkgs/pull/162484
+Maybe this is fixed in https://github.com/NixOS/nixpkgs/pull/162488?
