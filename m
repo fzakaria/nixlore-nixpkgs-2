@@ -1,57 +1,72 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] python3Packages.zwave-js-server-python: 0.34.0 -> 0.35.1
-Date: Wed, 02 Mar 2022 20:30:42 +0000
-Message-ID: <162529.patch.efb006d478ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] python3Packages.asyncsleepiq: init at 1.1.0
+Date: Wed, 02 Mar 2022 20:30:43 +0000
+Message-ID: <162529.patch.28074cabbf4a@nixpkgs.nixlore.dev>
 In-Reply-To: <162529@nixpkgs.nixlore.dev>
 References: <162529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162529/commits/efb006d478ce61c9f798771e3d7be26911e790d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162529/commits/28074cabbf4a6b77020eb9f3f6f8fbc76692ff1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zwave-js-server-python/default.nix     | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/asyncsleepiq/default.nix   | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asyncsleepiq/default.nix
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index 543056972723..171e838fa321 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -2,6 +2,7 @@
- , aiohttp
- , buildPythonPackage
- , fetchFromGitHub
-+, pydantic
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
-@@ -9,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.34.0";
-+  version = "0.35.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,13 +19,16 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-hqq/CYlM9ZahDiH3iFLFzfE22CB19WQnFIDt+gCrEXU=";
-+    sha256 = "sha256-WmpXQttcQ3Z/SFkNPfmvPWPGzWectQBoI9+bL2QYeaY=";
-   };
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    pydantic
-   ];
- 
-+  doCheck = lib.versionAtLeast pytest-aiohttp.version "1.0.0";
+diff --git a/pkgs/development/python-modules/asyncsleepiq/default.nix b/pkgs/development/python-modules/asyncsleepiq/default.nix
+new file mode 100644
+index 000000000000..41847e5162d4
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncsleepiq/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++}:
 +
-   checkInputs = [
-     pytest-aiohttp
-     pytestCheckHook
++buildPythonPackage rec {
++  pname = "asyncsleepiq";
++  version = "1.1.0";
++
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "93c944ff84fd23832b188320b10681a3b1caf935dd584cdd4e508a9bcc8fec1b";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "asyncsleepiq" ];
++
++  meta = with lib; {
++    description = "Async interface to SleepIQ API";
++    homepage = "https://github.com/kbickar/asyncsleepiq";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbf04320b1c3..e6b7a1f76b49 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -714,6 +714,8 @@ in {
+ 
+   asyncpg = callPackage ../development/python-modules/asyncpg { };
+ 
++  asyncsleepiq = callPackage ../development/python-modules/asyncsleepiq { };
++
+   asyncssh = callPackage ../development/python-modules/asyncssh { };
+ 
+   asyncstdlib = callPackage ../development/python-modules/asyncstdlib { };
