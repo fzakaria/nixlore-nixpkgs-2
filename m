@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Elixir configuration settings format
-Date: Mon, 28 Feb 2022 18:01:35 +0000
-Message-ID: <119049.r895356067@nixpkgs.nixlore.dev>
-In-Reply-To: <119049@nixpkgs.nixlore.dev>
-References: <119049@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip does not work correctly with unicode file names
+Date: Wed, 02 Mar 2022 12:08:56 +0000
+Message-ID: <118612.c1056857659@nixpkgs.nixlore.dev>
+In-Reply-To: <118612@nixpkgs.nixlore.dev>
+References: <118612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119049#pullrequestreview-895356067
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118612#issuecomment-1056857659
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have much time in the past couple months to make any reviews. Last Friday I finally did have some time, but I didn't want to review the code before first making sure that [a better approach pushing the complexity outside of Nix](https://github.com/NixOS/nixpkgs/pull/119049#pullrequestreview-894077312) could be viable.
-
-Anyways, I think the code regarding the types doesn't work very well like this.
-
-Fixing it might take some more thought though, type merging is not trivial in this case
+We have also observed an issue related to Unicode in file names with `fetchzip` but it only affected Darwin. See: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-933322839
