@@ -1,30 +1,35 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mattermost: add secretFile option for declarative configs (again)
-Date: Wed, 02 Mar 2022 13:26:13 +0000
-Message-ID: <162479.rc817688043@nixpkgs.nixlore.dev>
-In-Reply-To: <162479.rc817685533@nixpkgs.nixlore.dev>
-References: <162479@nixpkgs.nixlore.dev> <162479.rc817685533@nixpkgs.nixlore.dev>
+Subject: freeoffice: error: Values in list must not contain semicolons!
+Date: Wed, 02 Mar 2022 13:35:57 +0000
+Message-ID: <162485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162479#discussion_r817688043
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162485
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-> @@ -184,6 +184,25 @@ in
-> [...]
-> +
-> +          Note that this merging will result in overwriting options which are
-> +          set declaratively.
-> +
-> +          if <option>services.mattermost.mutableConfig"</option>
-> +          is set to <literal>true</literal>, then this option has no effect.
-> +        '';
-> +      };
-
-Unit further down would need, but I can't suggest the change there.
-```nix
- EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+### Describe the bug
+Building freeoffice in nixos-unstable fails with the error:
+```console
+$ nix-build --option sandbox true -K -A freeoffice
+error: Values in list must not contain semicolons!
+(use '--show-trace' to show detailed location information)
 ```
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.10, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162485
