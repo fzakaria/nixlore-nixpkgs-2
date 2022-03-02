@@ -1,21 +1,24 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
-Date: Wed, 02 Mar 2022 00:10:54 +0000
-Message-ID: <162374.c1055995222@nixpkgs.nixlore.dev>
-In-Reply-To: <162374@nixpkgs.nixlore.dev>
-References: <162374@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 00:11:08 +0000
+Message-ID: <162374.rc817244174@nixpkgs.nixlore.dev>
+In-Reply-To: <162374.rc816942728@nixpkgs.nixlore.dev>
+References: <162374@nixpkgs.nixlore.dev> <162374.rc816942728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#issuecomment-1055995222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#discussion_r817244174
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Especially since the compiler build itself is not affected, this doesn't seem necessary?
-
-I see your point, though I'm not sure how useful the default compiler is, given most packages fails to build. Ideally, we should fix the linking errors, but avoiding gmp is the only way I've found so far.
-
-> Can you add a package to the staticHaskellPackages jobset in pkgs/top-level/release-haskell.nix which doesn't build without -fexternal-dynamic-refs? This would help keeping tabs on it.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -55,7 +55,8 @@ in
+>  , changelog ? null
+>  , mainProgram ? null
+>  , doCoverage ? false
+> -, doHaddock ? !(ghc.isHaLVM or false)
+> +# See the [HADDOCK_DOCS] note in pkgs/development/compilers/ghc/9.0.2.nix
+> +, doHaddock ? !(ghc.isHaLVM or false) && !isCross
 
 Done.
