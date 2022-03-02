@@ -1,53 +1,30 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.git-annex: patch for aeson 2.0 compat
-Date: Wed, 02 Mar 2022 16:56:48 +0000
-Message-ID: <162508.patch.23a1ec37b199@nixpkgs.nixlore.dev>
-In-Reply-To: <162508@nixpkgs.nixlore.dev>
-References: <162508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.12.10 -> 0.12.11
+Date: Wed, 02 Mar 2022 16:56:50 +0000
+Message-ID: <162466.c1057154943@nixpkgs.nixlore.dev>
+In-Reply-To: <162466@nixpkgs.nixlore.dev>
+References: <162466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162508/commits/23a1ec37b199308ea55fd2748948553c941f16f5
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162466#issuecomment-1057154943
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix    | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 162466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8e8eab69a673..8400e79c7e8e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -88,7 +88,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "11idvicisp4wnw15lk7f9fs0kqpssngs1j8f98050f3jrqsccj0j";
-+      sha256 = "1f656rcc6z3jp1n7hh4bczj3inahg1asayxc93vzk3im28a8gr2f";
-       # delete android and Android directories which cause issues on
-       # darwin (case insensitive directory). Since we don't need them
-       # during the build process, we can delete it to prevent a hash
-@@ -98,6 +98,21 @@ self: super: {
-       '';
-     };
- 
-+    patches = drv.patches or [] ++ [
-+      # Intermediate, inconsequential patch we need to add so the next one applies
-+      (pkgs.fetchpatch {
-+        name = "git-annex-enable-package-imports.patch";
-+        url = "https://git.joeyh.name/index.cgi/git-annex.git/patch/?id=952664641a38ee4da940c1bb8f1bf6c3e699137f";
-+        sha256 = "0ablfa5jh98rgpx9wd0kgjdr6j1vyqygfnsisvn45dh7f3svkhx9";
-+      })
-+      # Allows compilation with aeson >= 2.0, submitted upstream as well
-+      (pkgs.fetchpatch {
-+        name = "git-annex-aeson-2.0.patch";
-+        url = "https://git.joeyh.name/index.cgi/git-annex.git/patch/?id=ca596e7c54ed08e2bec3b6b3e669ccf5ded9aff8";
-+        sha256 = "18m164xwx6axw50bm2c833772rqcyqk3aqzap2pzawbb5d024ss6";
-+      })
-+    ];
-+
-     # Git annex provides a restricted login shell. Setting
-     # passthru.shellPath here allows a user's login shell to be set to
-     # `git-annex-shell` by making `shell = haskellPackages.git-annex`.
+  4 packages failed to build:
+
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.textacy
+- python310Packages.wandb
+
+  5 packages built:
+
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.wandb
