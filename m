@@ -1,36 +1,39 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] chromium: use pkgsBuildHost.jre8_headless instead of pkgsBuildHost.jre8
-Date: Wed, 02 Mar 2022 19:39:29 +0000
-Message-ID: <162526.patch.1e2403582d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] chromium: Suffix instead of prefix ${xdg-utils}/bin to $PATH
+Date: Wed, 02 Mar 2022 19:39:30 +0000
+Message-ID: <162526.patch.75293781d6c7@nixpkgs.nixlore.dev>
 In-Reply-To: <162526@nixpkgs.nixlore.dev>
 References: <162526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/1e2403582d239b2b1206e8b12c3d87a7d85ec083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/75293781d6c757fe60961896169673daef3215ab
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium appears to require bin/java at build-time.  This patch causes
-the chromium derivation to use jre8_headless instead of jre8, in order
-to avoid dragging in all of gnome.
+This is important so that users can choose to use other implementations
+(e.g., self-written Bash scripts).
+We only provide xdg-utils as a fallback in case the system isn't
+properly configured.
 
-(cherry picked from commit 02ae3defed9086d07963fcecb287f13da1cfe49b)
+(cherry picked from commit 37a19c55df912a111d10f4b78367ad906db031b0)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 0f021b207508..c377c0ab2079 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -220,7 +220,7 @@ let
-       # Link to our own Node.js and Java (required during the build):
-       mkdir -p third_party/node/linux/node-linux-x64/bin
-       ln -s "${pkgsBuildHost.nodejs}/bin/node" third_party/node/linux/node-linux-x64/bin/node
--      ln -s "${pkgsBuildHost.jre8}/bin/java" third_party/jdk/current/bin/
-+      ln -s "${pkgsBuildHost.jre8_headless}/bin/java" third_party/jdk/current/bin/
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 8888ff3fb1f6..e3b4266c3937 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -206,8 +206,8 @@ in stdenv.mkDerivation {
  
-       # Allow building against system libraries in official builds
-       sed -i 's/OFFICIAL_BUILD/GOOGLE_CHROME_BUILD/' tools/generate_shim_headers/generate_shim_headers.py
+     export XDG_DATA_DIRS=$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH\''${XDG_DATA_DIRS:+:}\$XDG_DATA_DIRS
+ 
+-    # Mainly for xdg-open but also other xdg-* tools:
+-    export PATH="${xdg-utils}/bin\''${PATH:+:}\$PATH"
++    # Mainly for xdg-open but also other xdg-* tools (this is only a fallback; \$PATH is suffixed so that other implementations can be used):
++    export PATH="\$PATH\''${PATH:+:}${xdg-utils}/bin"
+ 
+     .
+     w
