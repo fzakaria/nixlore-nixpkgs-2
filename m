@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] desktopToDarwinBundle: fix squircle icons
-Date: Wed, 02 Mar 2022 03:21:47 +0000
-Message-ID: <161003.rc817316386@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 03:34:11 +0000
+Message-ID: <161003.rc817320712@nixpkgs.nixlore.dev>
 In-Reply-To: <161003.rc817310785@nixpkgs.nixlore.dev>
 References: <161003@nixpkgs.nixlore.dev> <161003.rc817310785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#discussion_r817316386
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161003#discussion_r817320712
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    local -ra iconSizes=(16 32 48 128 256 512)
 
-That’s what this change does. `findIcon` will return a 1x scale 48x48 icon if it finds one. There’s no harm including it in the output if it’s found along with other sizes. macOS will use an appropriate size when it displays the icon.
+Ok, sounds good!
