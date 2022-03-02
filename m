@@ -1,40 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] chromiumBeta: Fix the build
-Date: Wed, 02 Mar 2022 19:39:34 +0000
-Message-ID: <162526.patch.ab3092245596@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] chromiumBeta: 99.0.4844.45 -> 99.0.4844.51
+Date: Wed, 02 Mar 2022 19:39:35 +0000
+Message-ID: <162526.patch.ce98f1ad3e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <162526@nixpkgs.nixlore.dev>
 References: <162526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/ab30922455961404423bbc44850a415c829362db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/ce98f1ad3e0f47b49890e6d0d7c41fd1eb20d064
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This "fixes" the following error:
-gen/shim_headers/opus_shim/third_party/opus/src/include/opus.h:5:10: error: 'opus.h' file not found with <angled> include; use "quotes" instead
-         ^~~~~~~~
-         "opus.h"
-
-Our system library isn't discovered anymore so I'm switching to the bundled
-Opus library for now since I don't have time to look into it.
-
-(cherry picked from commit 1bdf7862e3f8007cdb21bbbde1d496064f869bb3)
+(cherry picked from commit c70635eedb3dc862e40f3a1a4b2f762f7bb4ad1d)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index c377c0ab2079..0eb1893e95c0 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -96,7 +96,7 @@ let
-     "libpng"
-     "libwebp"
-     "libxslt"
--    "opus"
-+    # "opus"
-   ];
- 
-   opusWithCustomModes = libopus.override {
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 45250322fb3c..c74b4fe22619 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "99.0.4844.45",
+-    "sha256": "1j6s9r2k6zyyjk3f74k2103zlih96wrr2a83bk79fwc582af9505",
+-    "sha256bin64": "0lqps8lf7yg9nn5z2iy6hfrx2df59hif8vhf0camx2lfmrkgw8qa",
++    "version": "99.0.4844.51",
++    "sha256": "1qxsn8zvvvsnn0k7nn606rhaial8ikrlfh175msqpp50xibjxicp",
++    "sha256bin64": "1bayx03xf94ra0wid1jn10vysa6src4hmrdzdxf566rx9wcg29pk",
+     "deps": {
+       "gn": {
+         "version": "2022-01-10",
