@@ -1,24 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.20.0 -> 3.20.1
-Date: Wed, 02 Mar 2022 19:11:10 +0000
-Message-ID: <162464.r898040918@nixpkgs.nixlore.dev>
-In-Reply-To: <162464@nixpkgs.nixlore.dev>
-References: <162464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.10.0 -> 0.10.1
+Date: Wed, 02 Mar 2022 19:12:27 +0000
+Message-ID: <162289.c1057286163@nixpkgs.nixlore.dev>
+In-Reply-To: <162289@nixpkgs.nixlore.dev>
+References: <162289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162464#pullrequestreview-898040918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162289#issuecomment-1057286163
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-LGTM
-
-Result of nixpkgs-review pr 162464 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
