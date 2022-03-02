@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyskyqremote: 0.3.2 -> 0.3.5
-Date: Wed, 02 Mar 2022 19:31:44 +0000
-Message-ID: <162493.r898061676@nixpkgs.nixlore.dev>
-In-Reply-To: <162493@nixpkgs.nixlore.dev>
-References: <162493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-cli: 0.18.1 -> 0.18.2
+Date: Wed, 02 Mar 2022 19:31:46 +0000
+Message-ID: <162506.r898061720@nixpkgs.nixlore.dev>
+In-Reply-To: <162506@nixpkgs.nixlore.dev>
+References: <162506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162493#pullrequestreview-898061676
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162506#pullrequestreview-898061720
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Result of nixpkgs-review pr 162493 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.pyskyqremote
-- python39Packages.pyskyqremote
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
