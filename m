@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freeoffice: error: Values in list must not contain semicolons!
-Date: Wed, 02 Mar 2022 14:42:36 +0000
-Message-ID: <162485.c1057006084@nixpkgs.nixlore.dev>
-In-Reply-To: <162485@nixpkgs.nixlore.dev>
-References: <162485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gojq: init at 0.12.7
+Date: Wed, 02 Mar 2022 14:46:57 +0000
+Message-ID: <162301.rc817762777@nixpkgs.nixlore.dev>
+In-Reply-To: <162301.rc817738891@nixpkgs.nixlore.dev>
+References: <162301@nixpkgs.nixlore.dev> <162301.rc817738891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162485#issuecomment-1057006084
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162301#discussion_r817762777
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is fixed in https://github.com/NixOS/nixpkgs/pull/162488?
+> diff --git a/pkgs/development/tools/gojq/default.nix b/pkgs/development/tools/gojq/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-hdrxd1eyr5y2G1LsQgmih7H6I3Dsbo0qmXr2WhpeghQ=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-1wN1nMpvkkrKISuI9tCxX8nL73TQr9snHS9A1UWCArQ=";
+> +
+> +  CGO_ENABLED = 0;
+
+No perticular reasons. Just to disable CGO. Any problems?
