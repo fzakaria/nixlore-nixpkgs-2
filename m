@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: start freshclan after network-online target
-Date: Tue, 01 Mar 2022 10:20:59 +0000
-Message-ID: <155207.c1055269568@nixpkgs.nixlore.dev>
-In-Reply-To: <155207@nixpkgs.nixlore.dev>
-References: <155207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbxfs: init at 1.0.58
+Date: Wed, 02 Mar 2022 21:16:28 +0000
+Message-ID: <155134.rc818108537@nixpkgs.nixlore.dev>
+In-Reply-To: <155134.rc815903936@nixpkgs.nixlore.dev>
+References: <155134@nixpkgs.nixlore.dev> <155134.rc815903936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155207#issuecomment-1055269568
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155134#discussion_r818108537
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #162342 for `release-21.11`.
+> diff --git a/pkgs/tools/filesystems/dbxfs/default.nix b/pkgs/tools/filesystems/dbxfs/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  };
+> +  fusepyng = python3Packages.buildPythonPackage rec {
+> +    pname = "fusepyng";
+> +    version = "1.0.7";
+> +
+> +    src = python3Packages.fetchPypi {
+> +      inherit version;
+> +      inherit pname;
+
+applied in https://github.com/NixOS/nixpkgs/pull/155134/commits/6b30949169f06715eb8973b6ddb13b19467be98a
