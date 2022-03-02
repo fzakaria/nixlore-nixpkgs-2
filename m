@@ -1,29 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] soundfile: Fix build on aarch64-darwin
-Date: Wed, 02 Mar 2022 19:44:33 +0000
-Message-ID: <161668.rc818039606@nixpkgs.nixlore.dev>
-In-Reply-To: <161668@nixpkgs.nixlore.dev>
-References: <161668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Steam native remove
+Date: Wed, 02 Mar 2022 20:09:12 +0000
+Message-ID: <161997.c1057333062@nixpkgs.nixlore.dev>
+In-Reply-To: <161997@nixpkgs.nixlore.dev>
+References: <161997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668#discussion_r818039606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#issuecomment-1057333062
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/soundfile/aarch64-darwin.patch b/pkgs/development/python-modules/soundfile/aarch64-darwin.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index b275081..517ef2a 100644
-> +--- a/setup.py
-> ++++ b/setup.py
-> +@@ -16,6 +16,7 @@ MACOSX_VERSIONS = '.'.join([
-> +     'macosx_10_6_intel',
-> +     'macosx_10_9_intel',
-> +     'macosx_10_9_x86_64',
-> ++    'macosx_11_0_arm64',
+```
+https://github.com/NixOS/nixpkgs/pull/161997
 
-this isn't nix-specific, do you mind creating an upstream patch?
+1 package marked as broken and skipped:
+steam-run-native
 
-best would to then use `fetchpatch` to pull from the PR
+13 packages built:
+bottles itch itch-setup kodiPackages.steam-launcher lutris minigalaxy playonlinux protontricks steam steam-run steam-tui steamcmd wpsoffice
+```
