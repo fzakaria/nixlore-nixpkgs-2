@@ -1,17 +1,15 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shells-environment: Consider putting local bin paths last
-Date: Wed, 02 Mar 2022 14:10:33 +0000
-Message-ID: <157383.c1056972358@nixpkgs.nixlore.dev>
-In-Reply-To: <157383@nixpkgs.nixlore.dev>
-References: <157383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isabelle: Enable and use naproche from nixpkgs
+Date: Wed, 02 Mar 2022 19:00:09 +0000
+Message-ID: <157515.c1057274838@nixpkgs.nixlore.dev>
+In-Reply-To: <157515@nixpkgs.nixlore.dev>
+References: <157515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157383#issuecomment-1056972358
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157515#issuecomment-1057274838
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I realized that `environment.variables.PATH = "$PATH:$HOME/.local/bin";` has some weird effects.
-
-It looks like setting `environment.variables` already has the effect of `<whatever you added>:$<ENV>`, so it ends up becoming like `$PATH:$HOME/.local/bin:$PATH`. It "works", but looks ugly.
+@gebner now this can be merged as well
