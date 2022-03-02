@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.python-heatclient: 2.5.0 -> 2.5.1
-Date: Wed, 02 Mar 2022 21:47:11 +0000
-Message-ID: <162538.patch.00154ce2689a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.python-ironicclient: 4.10.0 -> 4.11.0
+Date: Wed, 02 Mar 2022 21:47:12 +0000
+Message-ID: <162538.patch.50d5d5f72784@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/00154ce2689a5affe0320c49e8b300cf9113447e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/50d5d5f72784e3eb1ddbcb7538598ed32fccc408
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-heatclient/default.nix | 4 ++--
+ .../python-modules/python-ironicclient/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-heatclient/default.nix b/pkgs/development/python-modules/python-heatclient/default.nix
-index 8ba5c7dd21fc..d78682a8c66c 100644
---- a/pkgs/development/python-modules/python-heatclient/default.nix
-+++ b/pkgs/development/python-modules/python-heatclient/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
+index c193cf7cd1ad..83449a9285d3 100644
+--- a/pkgs/development/python-modules/python-ironicclient/default.nix
++++ b/pkgs/development/python-modules/python-ironicclient/default.nix
+@@ -20,11 +20,11 @@
  
  buildPythonApplication rec {
-   pname = "python-heatclient";
--  version = "2.5.0";
-+  version = "2.5.1";
+   pname = "python-ironicclient";
+-  version = "4.10.0";
++  version = "4.11.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b610748eb3f18f6bd762e0808accdf872308289a77c3b19ed2d8b9f306393a42";
-+    sha256 = "sha256-3l7XyxKm18BAM1DhNsCmRwcZR224+8m/jQ1YHrwLHCs=";
+-    sha256 = "8f3ad8ae1fc4df524ea05a458ad2567b58144e881807dbbb985e282902d732fd";
++    sha256 = "sha256-zGG/3Cq7mARyuGGvqa4KGWFmx/UN+W2KMuy+RNenzXM=";
    };
  
    propagatedBuildInputs = [
