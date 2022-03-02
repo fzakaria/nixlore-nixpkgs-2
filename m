@@ -1,57 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.pytest-runner: 5.3.1 -> 6.0.0
-Date: Wed, 02 Mar 2022 21:47:03 +0000
-Message-ID: <162538.patch.2a2cc0763c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.pytest-socket: 0.5.0 -> 0.5.1
+Date: Wed, 02 Mar 2022 21:47:04 +0000
+Message-ID: <162538.patch.d8b5604f1a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/2a2cc0763c4405279c1c592dbf94d46124bd3b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/d8b5604f1a4ecc9ef7e1ec240946afe4cc5d51b4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-runner/default.nix  | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pytest-socket/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-runner/default.nix b/pkgs/development/python-modules/pytest-runner/default.nix
-index d99f72299dd7..baca23d77491 100644
---- a/pkgs/development/python-modules/pytest-runner/default.nix
-+++ b/pkgs/development/python-modules/pytest-runner/default.nix
-@@ -1,20 +1,29 @@
--{ lib, buildPythonPackage, fetchPypi, setuptools-scm, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools-scm
-+, pytest
-+}:
+diff --git a/pkgs/development/python-modules/pytest-socket/default.nix b/pkgs/development/python-modules/pytest-socket/default.nix
+index 1376d3e8412f..bcd4abb4d410 100644
+--- a/pkgs/development/python-modules/pytest-socket/default.nix
++++ b/pkgs/development/python-modules/pytest-socket/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pytest-runner";
--  version = "5.3.1";
-+  version = "6.0.0";
-+  format = "pyproject";
+   pname = "pytest-socket";
+-  version = "0.5.0";
++  version = "0.5.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0fce5b8dc68760f353979d99fdd6b3ad46330b6b1837e2077a89ebcf204aac91";
-+    sha256 = "sha256-tNhTYu0ptMNIZ43nl99Djw8FCUl924xkcJbAKm2HtoU=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "miketheman";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-HdGkpIHFsoAG2+8UyL9jSb3Dm8bWkYzREdY3i15ls/Q=";
++    hash = "sha256-QKHnuq2pqWMVUhF9nnhJggEK6SSyp6zBEfQX9tGND2E=";
    };
  
--  nativeBuildInputs = [ setuptools-scm pytest ];
--
-   postPatch = ''
-     rm pytest.ini
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools-scm
-+    pytest
-+  ];
-+
-   checkPhase = ''
-     py.test tests
-   '';
+   nativeBuildInputs = [
