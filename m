@@ -1,13 +1,13 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "ghostbuster91" <ghostbuster91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tmux-thumbs: init at 0.7.1
-Date: Wed, 02 Mar 2022 21:12:05 +0000
-Message-ID: <162121.rc818105616@nixpkgs.nixlore.dev>
-In-Reply-To: <162121.patch.23554630946f@nixpkgs.nixlore.dev>
-References: <162121@nixpkgs.nixlore.dev> <162121.patch.23554630946f@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 21:14:15 +0000
+Message-ID: <162121.rc818107095@nixpkgs.nixlore.dev>
+In-Reply-To: <162121.rc818105616@nixpkgs.nixlore.dev>
+References: <162121@nixpkgs.nixlore.dev> <162121.rc818105616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162121#discussion_r818105616
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162121#discussion_r818107095
+X-GitHub-Login: ghostbuster91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "fcsonline";
 > +    repo = pname;
 
-```suggestion
-    repo = pluginName;
-```
-Sorry, I forgot that this needed to change too
+Np, I already fixed that ;)
