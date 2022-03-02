@@ -1,42 +1,35 @@
-From: "Vandr0iy" <vandr0iy@pm.me>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leiningen: 2.9.7 -> 2.9.8
-Date: Wed, 02 Mar 2022 14:11:53 +0000
-Message-ID: <162490.patch.393c9f1ebbdb@nixpkgs.nixlore.dev>
-In-Reply-To: <162490@nixpkgs.nixlore.dev>
-References: <162490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prosody: add cloud_notify_encrypted module
+Date: Wed, 02 Mar 2022 14:13:12 +0000
+Message-ID: <162491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162490/commits/393c9f1ebbdb17bdcac35f0070b9aaf918432209
-X-GitHub-Login: vandr0iy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162491
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/leiningen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/leiningen/default.nix b/pkgs/development/tools/build-managers/leiningen/default.nix
-index 7dfb6c9b2ad5..80919cfc377f 100644
---- a/pkgs/development/tools/build-managers/leiningen/default.nix
-+++ b/pkgs/development/tools/build-managers/leiningen/default.nix
-@@ -3,16 +3,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "leiningen";
--  version = "2.9.7";
-+  version = "2.9.8";
- 
-   src = fetchurl {
-     url = "https://raw.github.com/technomancy/leiningen/${version}/bin/lein-pkg";
--    sha256 = "sha256-948g0ZMfAoJw53vA8MAKWg76Tst6VnYwSjSuT0aeKB0=";
-+    sha256 = "1sgnxw58srjxqnskl700p7r7n23pfpjvqpiqnz1m8r6c76jwnllr";
-   };
- 
-   jarsrc = fetchurl {
-     url = "https://github.com/technomancy/leiningen/releases/download/${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-gvAUFKzs3bsOvW1XFQW7Zxpv0JMja82sJGjP5fLqqAI=";
-+    sha256 = "13f4n15i0gsk9jq52gxivnsk32qjahmxgrddm54cf8ynw0a923ia";
-   };
- 
-   JARNAME = "${pname}-${version}-standalone.jar";
+I've been pointed out in https://github.com/tigase/siskin-im/issues/177 that this module exists: https://modules.prosody.im/mod_cloud_notify_encrypted
+regardless of my success with the actual issue linked I think the module would be useful in general.
+
+I'm not sure what to do with new modules, should I add it with default enable=false for a while first?
+
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162491
+base-commit: 3b570f9078dfca553577ada0e6081a14becfe4d1
