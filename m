@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grpc: 1.43.0 -> 1.44.0
-Date: Wed, 02 Mar 2022 23:15:15 +0000
-Message-ID: <160596.merged.1646262915@nixpkgs.nixlore.dev>
-In-Reply-To: <160596@nixpkgs.nixlore.dev>
-References: <160596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
+Date: Wed, 02 Mar 2022 23:21:41 +0000
+Message-ID: <160733.c1057489640@nixpkgs.nixlore.dev>
+In-Reply-To: <160733@nixpkgs.nixlore.dev>
+References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160596
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1057489640
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0505a9ad9dfe2a6569123a4e75398f349d540ed2.
+Regression in latest hackage bump: https://github.com/haskell-foundation/foundation/issues/560
