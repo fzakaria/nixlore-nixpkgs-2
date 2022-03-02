@@ -1,30 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python updates 2022-03-02
-Date: Wed, 02 Mar 2022 21:46:30 +0000
-Message-ID: <162538@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.platformdirs: 2.5.0 -> 2.5.1
+Date: Wed, 02 Mar 2022 21:46:31 +0000
+Message-ID: <162538.patch.9b3f008c56d2@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/9b3f008c56d244a9cf0a6b4ac5252b2f3dd0e4db
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a major python update cycle that we do every once in a while. The last major update cycle started around mid-january (https://github.com/NixOS/nixpkgs/pull/154969).
-
-https://hydra.nixos.org/job/nixpkgs/python-updates/tested#tabs-constituents
-
-Things to watch out for:
-- AWS packages (`awscli`, `boto3`, `botocore`, `moto`) package have very narrow version constraints
-- Updates of `hypothesis` can be fragile for a huge number of package tests
-  - 6.39.0 caused issues with pytest-asyncio, downgraded to 6.38.0
-- `slackclient` before version 3.0, after that it's called `slack-sdk`, they're two distinct packages
-  - false update dropped
-
-Evaluations will appear shortly over at https://hydra.nixos.org/jobset/nixpkgs/python-updates.
-
-The previous cycle can be found in #160067.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162538
-base-commit: dc0ec4b5242fda6c545bcf81e921c446d83c7978
+ pkgs/development/python-modules/platformdirs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index 2be8928f630f..584d9361fb76 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "platformdirs";
+-  version = "2.5.0";
++  version = "2.5.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-fppwtY8VX8IQ96H930xItO7mS8LlxxHgBcKlwIL5P2E=";
++    sha256 = "sha256-z6WIwTWLlc/chNRxt3dqqa/IxYj1BBTcQ6OcfliHrvA=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
