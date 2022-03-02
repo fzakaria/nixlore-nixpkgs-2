@@ -1,17 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] invidious: unstable-2021-11-08 -> unstable-2022-03-16
-Date: Tue, 01 Mar 2022 20:34:37 +0000
-Message-ID: <150898.r896784280@nixpkgs.nixlore.dev>
-In-Reply-To: <150898@nixpkgs.nixlore.dev>
-References: <150898@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 12:12:32 +0000
+Message-ID: <150898.rc817632615@nixpkgs.nixlore.dev>
+In-Reply-To: <150898.rc817113303@nixpkgs.nixlore.dev>
+References: <150898@nixpkgs.nixlore.dev> <150898.rc817113303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898#pullrequestreview-896784280
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898#discussion_r817632615
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/invidious/update.sh b/pkgs/servers/invidious/update.sh
+> @@ -0,0 +1,99 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p common-updater-scripts curl crystal crystal2nix jq git gnused nix nix-prefetch-git nix-update pkg-config
+> +git_url='https://github.com/iv-org/invidious.git'
+> +git_branch='master'
+> +git_dir='/var/tmp/invidious.git'
 
-In addition to the below comments, I feel like the update script would be much less hacky if the versions and hashes were stored in JSON files, which are then imported from Nix, instead of Nix directly.
+By not cleaning it the repository can be reused in between runs of the update script.
