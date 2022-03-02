@@ -1,165 +1,39 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fragments: 1.5 -> 2.0.2
-Date: Wed, 02 Mar 2022 21:45:12 +0000
-Message-ID: <162536.patch.af3552e8d4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <162536@nixpkgs.nixlore.dev>
-References: <162536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.22.1 -> 3.25.1
+Date: Wed, 02 Mar 2022 21:45:35 +0000
+Message-ID: <162537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162536/commits/af3552e8d4e0ee82f1e7da3d13f3381f3dd8d460
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162537
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/p2p/fragments/default.nix      | 59 +++++++++++--------
- .../p2p/fragments/dependency-resolution.patch | 25 --------
- 2 files changed, 33 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/networking/p2p/fragments/dependency-resolution.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
-index a07869209c7d..f1b2ed4a2ab8 100644
---- a/pkgs/applications/networking/p2p/fragments/default.nix
-+++ b/pkgs/applications/networking/p2p/fragments/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , fetchFromGitLab
- , meson
--, vala
-+, rustPlatform
- , ninja
- , pkg-config
- , wrapGAppsHook
-@@ -10,68 +10,75 @@
- , appstream-glib
- , python3
- , glib
--, gtk3
--, libhandy
-+, gtk4
- , libtransmission
--, libb64
--, libutp
--, miniupnpc
--, dht
--, libnatpmp
--, libevent
-+, transmission
- , curl
- , openssl
- , zlib
-+, sqlite
-+, dbus
-+, libadwaita
-+, git
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "fragments";
--  version = "1.5";
-+  version = "2.0.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Fragments";
-     rev = version;
--    sha256 = "0x1kafhlgyi65l4w67c24r8mpvasg3q3c4wlgnjc9sxvp6ki7xbn";
-+    sha256 = "sha256-CMa1yka0kOxMhxSuazlJxTk4fzxuuwKYLBpEMwHbBUE=";
-   };
- 
--  patches = [
--    # Fix dependency resolution
--    ./dependency-resolution.patch
--  ];
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    sha256 = "sha256-/rFZcbpITYkpSCEZp9XH253u90RGmuVLEBGIRNBgI/o=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs build-aux/meson/postinstall.py
-+  '';
- 
-   nativeBuildInputs = [
-     meson
--    vala
-+    rustPlatform.rust.cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.rust.rustc
-     ninja
-     pkg-config
-     wrapGAppsHook
-     desktop-file-utils
-     appstream-glib
-     python3
-+    git
-   ];
- 
-   buildInputs = [
-     glib
--    gtk3
--    libhandy
-+    gtk4
-     libtransmission
--    libb64
--    libutp
--    miniupnpc
--    dht
--    libnatpmp
--    libevent
-     curl
-     openssl
-     zlib
-+    sqlite
-+    dbus
-+    libadwaita
-   ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/fragments \
-+      --prefix PATH : ${lib.makeBinPath [transmission]}
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://gitlab.gnome.org/World/Fragments";
--    description = "A GTK3 BitTorrent Client";
--    maintainers = with maintainers; [ emilytrau ];
-+    description = "A BitTorrent Client";
-+    maintainers = with maintainers; [ emilytrau fgaz ];
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
-diff --git a/pkgs/applications/networking/p2p/fragments/dependency-resolution.patch b/pkgs/applications/networking/p2p/fragments/dependency-resolution.patch
-deleted file mode 100644
-index 0446bc1390c7..000000000000
---- a/pkgs/applications/networking/p2p/fragments/dependency-resolution.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--diff --git a/meson.build b/meson.build
--index 5030d0c..6de7a20 100644
----- a/meson.build
--+++ b/meson.build
--@@ -32,10 +32,11 @@ transmission_dep = declare_dependency(
-- 				meson.get_compiler('c').find_library('dht'),
-- 				meson.get_compiler('c').find_library('natpmp'),
-- 				meson.get_compiler('c').find_library('event'),
---				meson.get_compiler('c').find_library('libcurl'),
---				meson.get_compiler('c').find_library('libcrypto'),
--+				meson.get_compiler('c').find_library('curl'),
--+				meson.get_compiler('c').find_library('crypto'),
--+				meson.get_compiler('c').find_library('ssl'),
-- 				meson.get_compiler('c').find_library('libpthread'),
---				meson.get_compiler('c').find_library('libz'),
--+				meson.get_compiler('c').find_library('z'),
-- 				transmission_vapi,
-- 				transmission_lib
-- 			])
--@@ -45,4 +46,4 @@ subdir('data')
-- subdir('po')
-- subdir('src')
-- 
---meson.add_install_script('build-aux/postinstall.py')
--+meson.add_install_script('python3', '../build-aux/postinstall.py')
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162537
+base-commit: 40cc4ae2940ddb9b4fe90ec8ba558b005499e4ea
