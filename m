@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: 4.2.4 -> 4.2.6
-Date: Tue, 01 Mar 2022 23:57:56 +0000
-Message-ID: <162336.merged.1646179076@nixpkgs.nixlore.dev>
-In-Reply-To: <162336@nixpkgs.nixlore.dev>
-References: <162336@nixpkgs.nixlore.dev>
+Subject: Re: Disallow declaring options named `config` and `options` (and others)
+Date: Wed, 02 Mar 2022 00:05:40 +0000
+Message-ID: <162398.c1055992287@nixpkgs.nixlore.dev>
+In-Reply-To: <162398@nixpkgs.nixlore.dev>
+References: <162398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162336
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162398#issuecomment-1055992287
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c5696f9daee082243a13b6d165f6099c3a60c05.
+What about the `settings` RFC and options inside there that are named upstream like this? Could this cause problems?
