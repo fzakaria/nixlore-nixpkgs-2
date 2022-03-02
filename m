@@ -1,26 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
-Date: Wed, 02 Mar 2022 09:24:57 +0000
-Message-ID: <162374.rc817499343@nixpkgs.nixlore.dev>
-In-Reply-To: <162374.rc817295416@nixpkgs.nixlore.dev>
-References: <162374@nixpkgs.nixlore.dev> <162374.rc817295416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.17.2 -> 0.17.3
+Date: Wed, 02 Mar 2022 09:26:09 +0000
+Message-ID: <162414.r897307429@nixpkgs.nixlore.dev>
+In-Reply-To: <162414@nixpkgs.nixlore.dev>
+References: <162414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#discussion_r817499343
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162414#pullrequestreview-897307429
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
-> @@ -107,8 +107,8 @@ let
->    '' + lib.optionalString (!enableProfiledLibs) ''
->      GhcLibWays = "v dyn"
->    '' + lib.optionalString enableRelocatedStaticLibs ''
-> -    GhcLibHcOpts += -fPIC
-> -    GhcRtsHcOpts += -fPIC
-> +    GhcLibHcOpts += -fPIC -fexternal-dynamic-refs
-> +    GhcRtsHcOpts += -fPIC -fexternal-dynamic-refs
+Approved.
 
-I have to admit I'm baffled by this too and was kind of expecting the haskell maintainers would know better.
-Basically, I'm implementing the solution proposed in this blog post: https://www.tweag.io/blog/2020-09-30-bazel-static-haskell/.
+Reviewed-by: sayanarijit <sayanarijit@users.noreply.github.com>
