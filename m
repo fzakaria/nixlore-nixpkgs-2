@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Provide NSS modules globally, make nscd unnecessary (v2)
-Date: Wed, 02 Mar 2022 15:58:57 +0000
-Message-ID: <155655.c1057089854@nixpkgs.nixlore.dev>
-In-Reply-To: <155655@nixpkgs.nixlore.dev>
-References: <155655@nixpkgs.nixlore.dev>
+Subject: Re: add crowdsec packages (agents and bouncer)
+Date: Wed, 02 Mar 2022 19:21:38 +0000
+Message-ID: <155822.c1057293315@nixpkgs.nixlore.dev>
+In-Reply-To: <155822@nixpkgs.nixlore.dev>
+References: <155822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155655#issuecomment-1057089854
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155822#issuecomment-1057293315
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where do these files go today? Say they are just in an output of libc, and programs reference that output. What goes wrong?
+working on this
