@@ -1,31 +1,17 @@
-From: "Jason Pickens" <jasonpickensnz@gmail.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chromiumDev: init at 102.0.4997.0 (darwin)
-Date: Wed, 02 Mar 2022 01:45:07 +0000
-Message-ID: <162436.patch.ee3962e34b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <162436@nixpkgs.nixlore.dev>
-References: <162436@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3B+ does not boot with latest kernel from 21.11
+Date: Wed, 02 Mar 2022 01:48:16 +0000
+Message-ID: <162435.c1056050292@nixpkgs.nixlore.dev>
+In-Reply-To: <162435@nixpkgs.nixlore.dev>
+References: <162435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162436/commits/ee3962e34b9e83fb38a4d068dd1d987bf2b55304
-X-GitHub-Login: steinybot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162435#issuecomment-1056050292
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json             | 2 ++
- 1 file changed, 2 insertions(+)
+Following the recommendations from https://github.com/NixOS/nixpkgs/issues/142848#issuecomment-1033465663, I downloaded a new u-boot build from https://hydra.nixos.org/build/166809101 and that successfully brought my system back up.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 9fef66946662..c13641c4607f 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -36,6 +36,8 @@
-     }
-   },
-   "dev": {
-+    "version_darwin": "102.0.4997.0",
-+    "sha256_darwin": "12hi4nyanbjxiizp5gajknl6ppm2lfnik8kava6azvfvpwr2j73x",
-     "version": "102.0.4997.0",
-     "sha256": "05y9b426wcarq18faw5i79qrfqy158dinvba5d7lwrcjnbqyfr1f",
-     "sha256bin64": "0846y3dbs7vghrb8s2s57a2lk7a0x2dha5q0d915qrn29g5x9c6p",
+Would be great if there's a reminder to sync u-boot (or automatically update it).
