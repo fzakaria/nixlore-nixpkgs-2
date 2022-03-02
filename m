@@ -1,30 +1,40 @@
-From: "shayne" <shayne@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.datadog_trace: init at 0.70.0
-Date: Wed, 02 Mar 2022 14:54:39 +0000
-Message-ID: <162376.rc817770579@nixpkgs.nixlore.dev>
-In-Reply-To: <162376.rc816855118@nixpkgs.nixlore.dev>
-References: <162376@nixpkgs.nixlore.dev> <162376.rc816855118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyskyqremote: 0.3.2 -> 0.3.5
+Date: Wed, 02 Mar 2022 14:59:57 +0000
+Message-ID: <162493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162376#discussion_r817770579
-X-GitHub-Login: shayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-> @@ -0,0 +1,20 @@
-> +{ buildPecl, curl, fetchurl, lib, pcre2 }:
-> +
-> +buildPecl rec {
-> +  pname = "ddtrace";
-> +  version = "0.70.0";
-> +
-> +  src = fetchurl {
-> +    url = "http://pecl.php.net/get/datadog_trace-${version}.tgz";
+###### Motivation for this change
+https://github.com/RogerSelwyn/skyq_remote/blob/master/CHANGELOG.md#v035-20220301
 
-The reason it's not just version and sha is because the url pattern for this extension doesn't conform to convention. 
+###### Things done
 
-The pname is "ddtrace" but url to the package is "datadog_trace". The default behavior uses the pname in the url. 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-What would you like me to do? I see examples of both methods in other extensions.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162493
+base-commit: 408e9de300f1eae941d47f63bbf9439cd81f11d2
