@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "steinybot" <steinybot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.12.10 -> 0.12.11
-Date: Wed, 02 Mar 2022 08:59:52 +0000
-Message-ID: <162466.c1056616127@nixpkgs.nixlore.dev>
-In-Reply-To: <162466@nixpkgs.nixlore.dev>
-References: <162466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] google-chrome: add support for Apple M1
+Date: Wed, 02 Mar 2022 08:59:55 +0000
+Message-ID: <162467.c1056616228@nixpkgs.nixlore.dev>
+In-Reply-To: <162467@nixpkgs.nixlore.dev>
+References: <162467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162466#issuecomment-1056616127
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162467#issuecomment-1056616228
+X-GitHub-Login: steinybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.textacy
-- python310Packages.wandb
-- python39Packages.spacy
-- python39Packages.spacy-loggers
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- python39Packages.wandb
+This depends on https://github.com/NixOS/nixpkgs/pull/162436
