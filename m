@@ -1,53 +1,36 @@
-From: "Brandon Weeks" <me@brandonweeks.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] google-chrome: passthrough CHROME_WRAPPER environment variable
-Date: Wed, 02 Mar 2022 19:39:23 +0000
-Message-ID: <162526.patch.b7575de10c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] chromiumBeta: 99.0.4844.17 -> 99.0.4844.27
+Date: Wed, 02 Mar 2022 19:39:24 +0000
+Message-ID: <162526.patch.88ace2a89a85@nixpkgs.nixlore.dev>
 In-Reply-To: <162526@nixpkgs.nixlore.dev>
 References: <162526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/b7575de10c1c6052496228b9e7e996b05f3de75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162526/commits/88ace2a89a85f5dabafc37163c7c5733ec0e8d68
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The XDG desktop menu entries created by Chrome for Progressive Web Apps
-are currently broken due to Exec being set to the path of the upstream
-Chrome wrapper instead of the Nixpkgs wrapper. This causes Chrome to
-crash becaues LD_LIBRARY_PATH is not set.
-
-Chrome obtains the path to be included in the menu entry from the
-CHROME_WRAPPER environment variable, which is currently set by the
-upstream wrapper to its own path. By setting the variable to the path of
-the Nixpkgs wrapper instead, launching PWAs works as expected.
-
-https://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/shell_integration_linux.cc
-https://source.chromium.org/chromium/chromium/src/+/main:chrome/installer/linux/common/wrapper
-(cherry picked from commit 4ec7d05099f639e8370ed3506d1a7b17af1ceb6b)
+(cherry picked from commit c05f46f8bcd667eac968220091b0010215886b00)
 ---
- .../networking/browsers/google-chrome/default.nix             | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index e93ea8ca66d1..35eb47446193 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -118,6 +118,9 @@ in stdenv.mkDerivation {
-     cp -a opt/* $out/share
-     cp -a usr/share/* $out/share
- 
-+
-+    substituteInPlace $out/share/google/$appname/google-$appname \
-+      --replace 'CHROME_WRAPPER' 'WRAPPER'
-     substituteInPlace $out/share/applications/google-$appname.desktop \
-       --replace /usr/bin/google-chrome-$dist $exe
-     substituteInPlace $out/share/gnome-control-center/default-apps/google-$appname.xml \
-@@ -143,6 +146,7 @@ in stdenv.mkDerivation {
-       --prefix LD_LIBRARY_PATH : "$rpath" \
-       --prefix PATH            : "$binpath" \
-       --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addOpenGLRunpath.driverLink}/share" \
-+      --set CHROME_WRAPPER  "google-chrome-$dist" \
-       --add-flags ${escapeShellArg commandLineArgs}
- 
-     for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary},nacl_helper}; do
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 9978656812cb..f3259ce70af0 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "99.0.4844.17",
+-    "sha256": "18bhfy64rz4bilbzml33856azwzq4bhiisc2jlbncdnmk3x6n71s",
+-    "sha256bin64": "1vaxcfgiww4skanny5ks431jyrnf0rgx7g850m29v8v49c3qflm8",
++    "version": "99.0.4844.27",
++    "sha256": "07srkycb92sajbxcjbwgjcj0xgb17k9i4b7cg50dvz3pwdvm7y8y",
++    "sha256bin64": "1a3a66kmcim3f8wvi19330m2iixxngsfiwv44g8zz51qk4rg4wx3",
+     "deps": {
+       "gn": {
+         "version": "2022-01-10",
