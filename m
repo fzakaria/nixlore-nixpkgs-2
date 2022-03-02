@@ -1,218 +1,226 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos: init corosync, pacemaker modules
-Date: Wed, 02 Mar 2022 21:42:35 +0000
-Message-ID: <162535.patch.a60ab35dd653@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/pacemaker: init
+Date: Wed, 02 Mar 2022 21:42:36 +0000
+Message-ID: <162535.patch.70c1e849c0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <162535@nixpkgs.nixlore.dev>
 References: <162535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162535/commits/a60ab35dd653b0969c014ced93396d212f1c460c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162535/commits/70c1e849c0b5741e07e7d8d0d418764e2fdb4e24
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   2 +
- .../services/cluster/corosync/default.nix     | 112 ++++++++++++++++++
- .../services/cluster/pacemaker/default.nix    |  52 ++++++++
- 3 files changed, 166 insertions(+)
- create mode 100644 nixos/modules/services/cluster/corosync/default.nix
- create mode 100644 nixos/modules/services/cluster/pacemaker/default.nix
+ .../from_md/release-notes/rl-2205.section.xml |   6 +
+ .../manual/release-notes/rl-2205.section.md   |   2 +
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/pacemaker.nix                     | 110 ++++++++++++++++++
+ pkgs/misc/logging/pacemaker/default.nix       |   7 +-
+ pkgs/servers/corosync/default.nix             |   4 +
+ 6 files changed, 129 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/pacemaker.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6430993d5c63..446a8477803f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -301,6 +301,7 @@
-   ./services/backup/znapzend.nix
-   ./services/blockchain/ethereum/geth.nix
-   ./services/backup/zrepl.nix
-+  ./services/cluster/corosync/default.nix
-   ./services/cluster/hadoop/default.nix
-   ./services/cluster/k3s/default.nix
-   ./services/cluster/kubernetes/addons/dns.nix
-@@ -313,6 +314,7 @@
-   ./services/cluster/kubernetes/pki.nix
-   ./services/cluster/kubernetes/proxy.nix
-   ./services/cluster/kubernetes/scheduler.nix
-+  ./services/cluster/pacemaker/default.nix
-   ./services/cluster/spark/default.nix
-   ./services/computing/boinc/client.nix
-   ./services/computing/foldingathome/client.nix
-diff --git a/nixos/modules/services/cluster/corosync/default.nix b/nixos/modules/services/cluster/corosync/default.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 4f4a5a3394e6..2f89e7144da5 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -280,6 +280,12 @@
+           with many features.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://clusterlabs.org/pacemaker/">pacemaker</link>
++          cluster resource manager
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.05-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index c4281561f165..68bccce6738c 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -81,6 +81,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [blocky](https://0xerr0r.github.io/blocky/), fast and lightweight DNS proxy as ad-blocker for local network with many features.
+ 
++- [pacemaker](https://clusterlabs.org/pacemaker/) cluster resource manager
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## Backward Incompatibilities {#sec-release-22.05-incompatibilities}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 15b54cd9fe1d..4f077a540dde 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -383,6 +383,7 @@ in
+   os-prober = handleTestOn ["x86_64-linux"] ./os-prober.nix {};
+   osrm-backend = handleTest ./osrm-backend.nix {};
+   overlayfs = handleTest ./overlayfs.nix {};
++  pacemaker = handleTest ./pacemaker.nix {};
+   packagekit = handleTest ./packagekit.nix {};
+   pam-file-contents = handleTest ./pam/pam-file-contents.nix {};
+   pam-oath-login = handleTest ./pam/pam-oath-login.nix {};
+diff --git a/nixos/tests/pacemaker.nix b/nixos/tests/pacemaker.nix
 new file mode 100644
-index 000000000000..b4144917feea
+index 000000000000..684557614953
 --- /dev/null
-+++ b/nixos/modules/services/cluster/corosync/default.nix
-@@ -0,0 +1,112 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/pacemaker.nix
+@@ -0,0 +1,110 @@
++import ./make-test-python.nix  ({ pkgs, lib, ... }: rec {
++  name = "pacemaker";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ astro ];
++  };
 +
-+with lib;
-+let
-+  cfg = config.services.corosync;
-+in
-+{
-+  # interface
-+  options.services.corosync = {
-+    enable = mkEnableOption "corosync";
++  nodes =
++    let
++      node = i: {
++        networking.interfaces.eth1.ipv4.addresses = [ {
++          address = "192.168.0.${toString i}";
++          prefixLength = 24;
++        } ];
 +
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.corosync;
-+      defaultText = literalExpression "pkgs.corosync";
-+      description = "Package that should be used for corosync.";
-+    };
-+
-+    clusterName = mkOption {
-+      type = types.str;
-+      default = "nixcluster";
-+      description = "Name of the corosync cluster.";
-+    };
-+
-+    extraOptions = mkOption {
-+      type = with types; listOf str;
-+      default = [];
-+      description = "Additional options with which to start corosync.";
-+    };
-+
-+    nodelist = mkOption {
-+      description = "Corosync nodelist: all cluster members.";
-+      default = [];
-+      type = with types; listOf (submodule {
-+        options = {
-+          nodeid = mkOption {
-+            type = int;
-+            description = "Node ID number";
-+          };
-+          name = mkOption {
-+            type = str;
-+            description = "Node name";
-+          };
-+          ring_addrs = mkOption {
-+            type = listOf str;
-+            description = "List of addresses, one for each ring.";
-+          };
++        services.corosync = {
++          enable = true;
++          clusterName = "zentralwerk-network";
++          nodelist = lib.imap (i: name: {
++            nodeid = i;
++            inherit name;
++            ring_addrs = [
++              (builtins.head nodes.${name}.networking.interfaces.eth1.ipv4.addresses).address
++            ];
++          }) (builtins.attrNames nodes);
 +        };
-+      });
-+    };
-+  };
++        environment.etc."corosync/authkey" = {
++          source = builtins.toFile "authkey"
++            # minimum length: 128 bytes
++            "testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttest";
++          mode = "0400";
++        };
 +
-+  # implementation
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
++        services.pacemaker.enable = true;
 +
-+    environment.etc."corosync/corosync.conf".text = ''
-+      totem {
-+        version: 2
-+        secauth: on
-+        cluster_name: ${cfg.clusterName}
-+        transport: knet
-+      }
-+
-+      nodelist {
-+        ${concatMapStrings ({ nodeid, name, ring_addrs }: ''
-+          node {
-+            nodeid: ${toString nodeid}
-+            name: ${name}
-+            ${concatStrings (imap0 (i: addr: ''
-+              ring${toString i}_addr: ${addr}
-+            '') ring_addrs)}
-+          }
-+        '') cfg.nodelist}
-+      }
-+
-+      quorum {
-+        # only corosync_votequorum is supported
-+        provider: corosync_votequorum
-+        wait_for_all: 0
-+        ${optionalString (builtins.length cfg.nodelist < 3) ''
-+          two_node: 1
-+        ''}
-+      }
-+
-+      logging {
-+        to_syslog: yes
-+      }
-+    '';
-+
-+    environment.etc."corosync/uidgid.d/root".text = ''
-+      # allow pacemaker connection by root
-+      uidgid {
-+        uid: 0
-+        gid: 0
-+      }
-+    '';
-+
-+    systemd.packages = [ cfg.package ];
-+    systemd.services.corosync = {
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        StateDirectory = "corosync";
-+        StateDirectoryMode = "0700";
++        # used for pacemaker resource
++        systemd.services.ha-cat = {
++          description = "Highly available netcat";
++          serviceConfig.ExecStart = "${pkgs.netcat}/bin/nc -l discard";
++        };
 +      };
++    in {
++      node1 = node 1;
++      node2 = node 2;
++      node3 = node 3;
 +    };
 +
-+    environment.etc."sysconfig/corosync".text = lib.optionalString (cfg.extraOptions != []) ''
-+      COROSYNC_OPTIONS="${lib.escapeShellArgs cfg.extraOptions}"
-+    '';
-+  };
-+}
-diff --git a/nixos/modules/services/cluster/pacemaker/default.nix b/nixos/modules/services/cluster/pacemaker/default.nix
-new file mode 100644
-index 000000000000..7eeadffcc586
---- /dev/null
-+++ b/nixos/modules/services/cluster/pacemaker/default.nix
-@@ -0,0 +1,52 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+let
-+  cfg = config.services.pacemaker;
-+in
-+{
-+  # interface
-+  options.services.pacemaker = {
-+    enable = mkEnableOption "pacemaker";
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.pacemaker;
-+      defaultText = literalExpression "pkgs.pacemaker";
-+      description = "Package that should be used for pacemaker.";
-+    };
-+  };
-+
-+  # implementation
-+  config = mkIf cfg.enable {
-+    assertions = [ {
-+      assertion = config.services.corosync.enable;
-+      message = ''
-+        Enabling services.pacemaker requires a services.corosync configuration.
++  # sets up pacemaker with resources configuration, then crashes a
++  # node and waits for service restart on another node
++  testScript =
++    let
++      resources = builtins.toFile "cib-resources.xml" ''
++        <resources>
++          <primitive id="cat" class="systemd" type="ha-cat">
++            <operations>
++              <op id="stop-cat" name="start" interval="0" timeout="1s"/>
++              <op id="start-cat" name="start" interval="0" timeout="1s"/>
++              <op id="monitor-cat" name="monitor" interval="1s" timeout="1s"/>
++            </operations>
++          </primitive>
++        </resources>
 +      '';
-+    } ];
++    in ''
++      import re
++      import time
 +
-+    environment.systemPackages = [ cfg.package ];
++      start_all()
 +
-+    # required by pacemaker
-+    users.users.hacluster = {
-+      isSystemUser = true;
-+      group = "pacemaker";
-+      home = "/var/lib/pacemaker";
-+    };
-+    users.groups.pacemaker = {};
++      ${lib.concatMapStrings (node: ''
++        ${node}.wait_until_succeeds("corosync-quorumtool")
++        ${node}.wait_for_unit("pacemaker.service")
++      '') (builtins.attrNames nodes)}
 +
-+    systemd.tmpfiles.rules = [
-+      "d /var/log/pacemaker 0700 hacluster pacemaker -"
-+    ];
++      # No STONITH device
++      node1.succeed("crm_attribute -t crm_config -n stonith-enabled -v false")
++      # Configure the cat resource
++      node1.succeed("cibadmin --replace --scope resources --xml-file ${resources}")
 +
-+    systemd.packages = [ cfg.package ];
-+    systemd.services.pacemaker = {
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        StateDirectory = "pacemaker";
-+        StateDirectoryMode = "0700";
-+      };
-+    };
++      # wait until the service is started
++      while True:
++        output = node1.succeed("crm_resource -r cat --locate")
++        match = re.search("is running on: (.+)", output)
++        if match:
++          for machine in machines:
++            if machine.name == match.group(1):
++              current_node = machine
++          break
++        time.sleep(1)
++
++      current_node.log("Service running here!")
++      current_node.crash()
++
++      # pick another node that's still up
++      for machine in machines:
++        if machine.booted:
++          check_node = machine
++      # find where the service has been started next
++      while True:
++        output = check_node.succeed("crm_resource -r cat --locate")
++        match = re.search("is running on: (.+)", output)
++        # output will remain the old current_node until the crash is detected by pacemaker
++        if match and match.group(1) != current_node.name:
++          for machine in machines:
++            if machine.name == match.group(1):
++              next_node = machine
++          break
++        time.sleep(1)
++
++      next_node.log("Service migrated here!")
++  '';
++})
+diff --git a/pkgs/misc/logging/pacemaker/default.nix b/pkgs/misc/logging/pacemaker/default.nix
+index 7277ae091e78..07194380d4a7 100644
+--- a/pkgs/misc/logging/pacemaker/default.nix
++++ b/pkgs/misc/logging/pacemaker/default.nix
+@@ -17,6 +17,7 @@
+ , pam
+ , pkg-config
+ , python3
++, nixosTests
+ 
+ # Pacemaker is compiled twice, once with forOCF = true to extract its
+ # OCF definitions for use in the ocf-resource-agents derivation, then
+@@ -87,11 +88,15 @@ stdenv.mkDerivation rec {
+     rm -r $out/nix
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) pacemaker;
 +  };
-+}
++
+   meta = with lib; {
+     homepage = "https://clusterlabs.org/pacemaker/";
+     description = "Pacemaker is an open source, high availability resource manager suitable for both small and large clusters.";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ryantm ];
++    maintainers = with maintainers; [ ryantm astro ];
+   };
+ }
+diff --git a/pkgs/servers/corosync/default.nix b/pkgs/servers/corosync/default.nix
+index 257837f14146..4df8a547dff5 100644
+--- a/pkgs/servers/corosync/default.nix
++++ b/pkgs/servers/corosync/default.nix
+@@ -65,6 +65,10 @@ stdenv.mkDerivation rec {
+       --prefix PATH ":" "$out/sbin:${libqb}/sbin"
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) pacemaker;
++  };
++
+   meta = {
+     homepage = "http://corosync.org/";
+     description = "A Group Communication System with features for implementing high availability within applications";
