@@ -1,61 +1,36 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endlessh-go: init at 20220213
-Date: Wed, 02 Mar 2022 21:47:45 +0000
-Message-ID: <162540.patch.aff93f52880b@nixpkgs.nixlore.dev>
-In-Reply-To: <162540@nixpkgs.nixlore.dev>
-References: <162540@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.stone: 3.2.1 -> 3.3.1
+Date: Wed, 02 Mar 2022 21:47:46 +0000
+Message-ID: <162538.patch.d2ce22d91d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162540/commits/aff93f52880b36925efb9fd73a4c60348dbd290e
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/d2ce22d91d5af9e45b5425b07de33ace40cde9dc
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/endlessh-go/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/servers/endlessh-go/default.nix
+ pkgs/development/python-modules/stone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/endlessh-go/default.nix b/pkgs/servers/endlessh-go/default.nix
-new file mode 100644
-index 000000000000..ba0dc66a7405
---- /dev/null
-+++ b/pkgs/servers/endlessh-go/default.nix
-@@ -0,0 +1,22 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
-+
-+buildGoModule rec {
-+  pname = "endlessh-go";
-+  version = "20220213";
-+
-+  src = fetchFromGitHub {
-+    owner = "shizunge";
-+    repo = "endlessh-go";
-+    rev = version;
-+    sha256 = "sha256-x/38w0GtzYBGWr0ZkfY2HmDEAUI54R833aH0RZSCTC0=";
-+  };
-+  vendorSha256 = "sha256-h/DpbXO+LUsB9NOAXUfNx3VOfEsiolfBEMBrAqVlU3A=";
-+  proxyVendor = true;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/shizunge/endlessh-go";
-+    description = "An implementation of endlessh exporting Prometheus metrics";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ azahi ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0bc874b8c879..c552fd2ac19e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5203,6 +5203,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/stone/default.nix b/pkgs/development/python-modules/stone/default.nix
+index 8ea42d1f2795..a562840c1d29 100644
+--- a/pkgs/development/python-modules/stone/default.nix
++++ b/pkgs/development/python-modules/stone/default.nix
+@@ -9,11 +9,11 @@
  
-   endlessh = callPackage ../servers/endlessh { };
+ buildPythonPackage rec {
+   pname = "stone";
+-  version = "3.2.1";
++  version = "3.3.1";
  
-+  endlessh-go = callPackage ../servers/endlessh-go { };
-+
-   ericw-tools = callPackage ../applications/misc/ericw-tools { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0xby5mpsms7b2rv8j6mvxzmzz5i9ii01brb9ylxz6kiv2i08piwv";
++    sha256 = "sha256-TvA5dRL2CXV5dffsCbNWOdcrp+PhfOTd85lXg0a0y1A=";
+   };
  
-   cryfs = callPackage ../tools/filesystems/cryfs { };
+   postPatch = ''
