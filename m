@@ -1,65 +1,30 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package adw-gtk3, a port of Gnome's GTK4 libadwaita GTK theme to GTK3
-Date: Wed, 02 Mar 2022 13:24:46 +0000
-Message-ID: <162432.c1056928781@nixpkgs.nixlore.dev>
-In-Reply-To: <162432@nixpkgs.nixlore.dev>
-References: <162432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mattermost: add secretFile option for declarative configs (again)
+Date: Wed, 02 Mar 2022 13:26:13 +0000
+Message-ID: <162479.rc817688043@nixpkgs.nixlore.dev>
+In-Reply-To: <162479.rc817685533@nixpkgs.nixlore.dev>
+References: <162479@nixpkgs.nixlore.dev> <162479.rc817685533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162432#issuecomment-1056928781
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162479#discussion_r817688043
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:thinking: I think this :arrow_down: should work as this theme is GTK3 only and also does not run other stuff like glib-compile-resources.
+> diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+> @@ -184,6 +184,25 @@ in
+> [...]
+> +
+> +          Note that this merging will result in overwriting options which are
+> +          set declaratively.
+> +
+> +          if <option>services.mattermost.mutableConfig"</option>
+> +          is set to <literal>true</literal>, then this option has no effect.
+> +        '';
+> +      };
 
-Feel free to make a pull request for this (sorry I cannot maintain this).
-
+Unit further down would need, but I can't suggest the change there.
 ```nix
-{ stdenvNoCC
-, lib
-, fetchFromGitHub
-, nix-update-script
-, meson
-, ninja
-, sassc
-}:
-
-stdenvNoCC.mkDerivation rec {
-  pname = "adw-gtk3";
-  version = "1.3";
-
-  src = fetchFromGitHub {
-    owner = "lassekongo83";
-    repo = pname;
-    rev = "v${version}";
-    sha256 = "sha256-JTqonPpzKTpJUNxp4IPe6BRf/OmiBFwRqGqrjz1gyI4=";
-  };
-
-  nativeBuildInputs = [
-    meson
-    ninja
-    sassc
-  ];
-
-  postPatch = ''
-    chmod +x gtk/src/adw-gtk3-dark/gtk-3.0/install-dark-theme.sh
-    patchShebangs gtk/src/adw-gtk3-dark/gtk-3.0/install-dark-theme.sh
-  '';
-
-  passthru = {
-    updateScript = nix-update-script {
-      attrPath = pname;
-    };
-  };
-
-  meta = with lib; {
-    description = "The theme from libadwaita ported to GTK-3";
-    homepage = "https://github.com/lassekongo83/adw-gtk3";
-    license = licenses.lgpl21Only;
-    platforms = platforms.linux;
-    maintainers = with maintainers; [ /* TODO */ ];
-  };
-}
+ EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
 ```
