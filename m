@@ -1,48 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "buildDotnetModule: enable RestoreUseStaticGraphEvaluation"
-Date: Wed, 02 Mar 2022 10:16:39 +0000
-Message-ID: <162476.patch.b7500493369c@nixpkgs.nixlore.dev>
-In-Reply-To: <162476@nixpkgs.nixlore.dev>
-References: <162476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.dddvb: 0.9.33-404-ge9ccab3 -> 0.9.38-pre.4
+Date: Wed, 02 Mar 2022 10:17:20 +0000
+Message-ID: <162477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162476/commits/b7500493369cea2fc5207bbb4fbf3af52a995b95
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162477
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0b1856bfe3837b4509b180b4e9e51d19a88231ba.
+###### Motivation for this change
+Updates the version string with the latest tag for that commit.
 
-This broke one of our clients projects where a local libary could no
-longer be found. Since there is no easy way to disable it's better
-if this flag is set per project using `dotnetRestoreFlags`.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/dotnet/build-dotnet-module/default.nix        | 1 -
- .../dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh    | 1 -
- 2 files changed, 2 deletions(-)
-
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-index d3561282d3fd..e721b59decbe 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-@@ -158,7 +158,6 @@ in stdenvNoCC.mkDerivation (args // {
-           ${lib.optionalString (!enableParallelBuilding) "--disable-parallel"} \
-           -p:ContinuousIntegrationBuild=true \
-           -p:Deterministic=true \
--          -p:RestoreUseStaticGraphEvaluation=true \
-           --packages "$HOME/nuget_pkgs" \
-           ${lib.optionalString (dotnetRestoreFlags != []) (builtins.toString dotnetRestoreFlags)} \
-           ${lib.optionalString (dotnetFlags != []) (builtins.toString dotnetFlags)}
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-index e0522dc95ce5..3ca89fdc095e 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-@@ -16,7 +16,6 @@ dotnetConfigureHook() {
-             dotnet restore "$project" \
-                 -p:ContinuousIntegrationBuild=true \
-                 -p:Deterministic=true \
--                -p:RestoreUseStaticGraphEvaluation=true \
-                 --source "@nugetSource@/lib" \
-                 ${parallelFlag-} \
-                 "${dotnetRestoreFlags[@]}" \
+GitHub: https://github.com/NixOS/nixpkgs/pull/162477
+base-commit: 28e52fe4960f5ead65cd9c4e2b032e2511a59afe
