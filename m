@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] viper4linux-gui: init at unstable-2022-04-23
-Date: Wed, 02 Mar 2022 11:40:52 +0000
-Message-ID: <156461.c1056834453@nixpkgs.nixlore.dev>
-In-Reply-To: <156461@nixpkgs.nixlore.dev>
-References: <156461@nixpkgs.nixlore.dev>
+Date: Wed, 02 Mar 2022 14:07:58 +0000
+Message-ID: <156461.rc817724008@nixpkgs.nixlore.dev>
+In-Reply-To: <156461.patch.8a61369c4582@nixpkgs.nixlore.dev>
+References: <156461@nixpkgs.nixlore.dev> <156461.patch.8a61369c4582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156461#issuecomment-1056834453
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156461#discussion_r817724008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/viper4linux-gui/default.nix b/pkgs/applications/audio/viper4linux-gui/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, makeDesktopItem
+> +, viper4linux
+> +, wrapQtAppsHook
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "viper4linux-gui";
+> +  version = "2.2.034f3fe";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/752
+Either use the release tag or the unstable format.
