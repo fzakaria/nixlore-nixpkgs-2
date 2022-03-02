@@ -1,37 +1,31 @@
 From: "Jason Pickens" <jasonpickensnz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] chromium: init at 100.0.4896.127 (darwin)
-Date: Wed, 02 Mar 2022 01:45:05 +0000
-Message-ID: <162436.patch.531ee49236b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] chromiumBeta: init at 101.0.4951.34 (darwin)
+Date: Wed, 02 Mar 2022 01:45:06 +0000
+Message-ID: <162436.patch.68d107c85ad0@nixpkgs.nixlore.dev>
 In-Reply-To: <162436@nixpkgs.nixlore.dev>
 References: <162436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162436/commits/531ee49236b91380d18081444f45e14ecc446754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162436/commits/68d107c85ad0fdcf0cd24607cf0653bda4a60f31
 X-GitHub-Login: steinybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2022/04/stable-channel-update-for-desktop_14.html
-
-This update includes 2 security fixes. Google is aware that an exploit
-for CVE-2022-1364 exists in the wild.
-
-CVEs:
-CVE-2022-1364
 ---
  .../networking/browsers/chromium/upstream-info.json             | 2 ++
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3d27f5b2f4cc..fcda775fbf90 100644
+index fcda775fbf90..9fef66946662 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,5 +1,7 @@
- {
-   "stable": {
-+    "version_darwin": "100.0.4896.127",
-+    "sha256_darwin": "02q8iw2d3cj0frmnq6w9p120a84ahl2pcxkigbvrra6csb44jwvc",
-     "version": "100.0.4896.127",
-     "sha256": "0kgq38dy9mjyc44556i9gxhlsgd7dfvv1xi1ibk92b4p7i2y6427",
-     "sha256bin64": "0mm6lix14bf4ca440dyccnq54z0qvn5c886ghfyzy2q0bqzbq4nh",
+@@ -21,6 +21,8 @@
+     }
+   },
+   "beta": {
++    "version_darwin": "101.0.4951.34",
++    "sha256_darwin": "1v51gh121c1s2qbcjc6i72cb2487dnwxpqaphax5294qw2kfw6i8",
+     "version": "101.0.4951.34",
+     "sha256": "1pqglzc8k31a4x06jn9pd6y8m4nmmb7rv5b3zancmh0d3z0nz3v5",
+     "sha256bin64": "1zhif47j8nqglaj1z3ism3dl6z8n5ilyyr835an32mf6igkfj217",
