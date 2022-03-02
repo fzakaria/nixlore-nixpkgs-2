@@ -1,15 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "titanous" <titanous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-blame-ignore-revs: add a file to ignore certain git revisions
-Date: Wed, 02 Mar 2022 17:57:07 +0000
-Message-ID: <162430.merged.1646243827@nixpkgs.nixlore.dev>
-In-Reply-To: <162430@nixpkgs.nixlore.dev>
-References: <162430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal: 1.15.0 -> 1.15.1
+Date: Wed, 02 Mar 2022 17:59:09 +0000
+Message-ID: <162515.r897960882@nixpkgs.nixlore.dev>
+In-Reply-To: <162515@nixpkgs.nixlore.dev>
+References: <162515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162430
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162515#pullrequestreview-897960882
+X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 863e8630df64e986730651b2f14302da16ca71e4.
+Approved.
+
+Reviewed-by: titanous <titanous@users.noreply.github.com>
