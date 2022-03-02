@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_buildFHSUserEnv{Chroot,Bubblewrap}:_link_gsetti?= =?utf-8?q?ngs-schemas_to_the_FHS=E2=80=A6?=
-Date: Wed, 02 Mar 2022 23:22:45 +0000
-Message-ID: <161739.c1057490213@nixpkgs.nixlore.dev>
-In-Reply-To: <161739@nixpkgs.nixlore.dev>
-References: <161739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-java: fix browsing on https pages
+Date: Wed, 02 Mar 2022 23:29:35 +0000
+Message-ID: <162016.merged.1646263775@nixpkgs.nixlore.dev>
+In-Reply-To: <162016@nixpkgs.nixlore.dev>
+References: <162016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161739#issuecomment-1057490213
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162016
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-moved `mkdir -p $out/share/glib-2.0/schemas` out of a if block to make sure it always exists
+Merged into master as 4e8364f5830d337d5b020528872da17032c6745e.
