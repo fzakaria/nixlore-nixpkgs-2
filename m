@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.superqt: 0.2.5-1 -> 0.3.1
-Date: Wed, 02 Mar 2022 21:47:48 +0000
-Message-ID: <162538.patch.95f1b9489481@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.symengine: 0.9.0 -> 0.9.1
+Date: Wed, 02 Mar 2022 21:47:49 +0000
+Message-ID: <162538.patch.d6c7eb371060@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/95f1b9489481ba88c3a49fbc0b0520c5db748115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/d6c7eb3710604147b92f1206b910fd4ced4235ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/superqt/default.nix | 4 ++--
+ pkgs/development/python-modules/symengine/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index 9890a7000a9a..717ac97fdcd6 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -8,12 +8,12 @@
- , pytestCheckHook
- }: buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.2.5-1";
-+  version = "0.3.1";
+diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
+index c2c223586616..ea093133ed5c 100644
+--- a/pkgs/development/python-modules/symengine/default.nix
++++ b/pkgs/development/python-modules/symengine/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "symengine";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
    src = fetchFromGitHub {
-     owner = "napari";
-     repo = pname;
+     owner = "symengine";
+     repo = "symengine.py";
      rev = "v${version}";
--    sha256 = "sha256-rkTiCJ8mIogS9SDmLPiaAyhhuBx3kk6rXjCc19zbwiM=";
-+    sha256 = "sha256-DPjJxOgybNvZ3YvYHr48fmx59Puck61Dzm2G4M9qKo4=";
+-    sha256 = "sha256-kz4M4ghR9Mi8Ig5K+pZC4zHt8XxoP3vU4ATImejqbgg=";
++    sha256 = "sha256-uyYVxBHkIiZVFcKZ1OKhcCQv42CISNKbCrfDCjKCeUA=";
    };
-   format = "pyproject";
-   nativeBuildInputs = [ setuptools-scm ];
+ 
+   postConfigure = ''
