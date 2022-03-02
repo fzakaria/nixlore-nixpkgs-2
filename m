@@ -1,43 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mips64el support
-Date: Wed, 02 Mar 2022 16:48:36 +0000
-Message-ID: <161158.rc817892539@nixpkgs.nixlore.dev>
-In-Reply-To: <161158.rc816846232@nixpkgs.nixlore.dev>
-References: <161158@nixpkgs.nixlore.dev> <161158.rc816846232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliases.nix: convert or remove aliases older than 2019-06-01
+Date: Wed, 02 Mar 2022 17:06:09 +0000
+Message-ID: <161146.c1057164668@nixpkgs.nixlore.dev>
+In-Reply-To: <161146@nixpkgs.nixlore.dev>
+References: <161146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#discussion_r817892539
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161146#issuecomment-1057164668
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-> @@ -17,6 +17,11 @@ rec {
->      isAarch32      = { cpu = { family = "arm"; bits = 32; }; };
->      isAarch64      = { cpu = { family = "arm"; bits = 64; }; };
->      isMips         = { cpu = { family = "mips"; }; };
-> +    isMips32       = { cpu = { family = "mips"; bits = 32; }; };
-> +    isMips64       = { cpu = { family = "mips"; bits = 64; }; };
-> +    isMips64n32    = { cpu = { family = "mips"; }; abi = { abi = "n32"; }; };
-> +    isMips64n64    =[{ cpu = { family = "mips"; }; abi = { abi = "64";  };  }
-> +                     { cpu = { family = "mips"; bits = 64; }; abi = { name = "musl";  };  } ];
+@Profpatsch fyi you said in your commit message
+> I replaced the packages with the ones the error messages mentioned, I
+have not checked whether they are actually a no-op replacement.
 
-`muslabi64` is defined as
-```nix
-muslabi64    = { abi = "64"; };
-```
-so I still don't see why you need the musl part.
+they're no-op because they're the same packages you were already using
 
-In fact, unless you want to support something like:
-```
-mips-*-(gnu|musl)abi64
-```
-without the the 64 in the arch,
-```nix
-isMips64n64    = { cpu = { family = "mips"; bits = 64; }; abi = { abi = "64";  }; };
-```
-which should match all of
-```
-mips64[el]-*-(gnu|musl)abi64
-```
+
+@sternenseemann
+> I think at the very least aliases should show a warning when used, just like renamed module options.
+
+this would be good and probably should have been implemented when the alias system was added
+
+@teto 
+https://github.com/NixOS/nixpkgs/pull/162511
