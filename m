@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pytorch-metric-learning: 1.1.0 -> 1.2.0
-Date: Wed, 02 Mar 2022 21:47:20 +0000
-Message-ID: <162538.patch.c51a47878a4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.pytorch-pfn-extras: 0.5.6 -> 0.5.7
+Date: Wed, 02 Mar 2022 21:47:21 +0000
+Message-ID: <162538.patch.abb7ae702f19@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/c51a47878a4d8de28b0e1693dae8227c942ef156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/abb7ae702f1984daab9091167a32d35392ffd143
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytorch-metric-learning/default.nix        | 4 ++--
+ .../development/python-modules/pytorch-pfn-extras/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-index e9728b3d676c..64dfca2e94b0 100644
---- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+index 46bd35b9cfb8..3c239d970402 100644
+--- a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
++++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname   = "pytorch-metric-learning";
--  version = "1.1.0";
-+  version = "1.2.0";
+   pname = "pytorch-pfn-extras";
+-  version = "0.5.6";
++  version = "0.5.7";
  
-   disabled = isPy27;
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "KevinMusgrave";
+   src = fetchFromGitHub {
+     owner = "pfnet";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0qvlxgdml22fzrs47yzqpfzak8lfdrzayvapawfz93cq8903h7qp";
-+    sha256 = "sha256-M/iH+pIuamOmvxLtKMzWXiuMCnMXzpVFRb/HfYfCKdc=";
+-    sha256 = "1ch4vhz3zjanj5advqsj51yy7idrp8yvydvcg4ymwa3wsfjrx58g";
++    sha256 = "sha256-gB575ZKXZRAy5K5CkBtfG6KG1yQ9WDREIobsy43CEOc=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ numpy pytorch typing-extensions ];
