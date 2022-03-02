@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.plotly: 5.5.0 -> 5.6.0
-Date: Wed, 02 Mar 2022 21:46:32 +0000
-Message-ID: <162538.patch.5f7603563905@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.poetry-core: 1.0.7 -> 1.0.8
+Date: Wed, 02 Mar 2022 21:46:33 +0000
+Message-ID: <162538.patch.90e8a1dbb463@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/5f7603563905574ef0526f5b07b808499e4c8bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/90e8a1dbb4635fca4a0074e3a954c43a996f0824
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
+ pkgs/development/python-modules/poetry-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index fbe869b07032..fc24a4c2e6f7 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
+index e8632d0ed078..5922d67fc8b7 100644
+--- a/pkgs/development/python-modules/poetry-core/default.nix
++++ b/pkgs/development/python-modules/poetry-core/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "plotly";
--  version = "5.5.0";
-+  version = "5.6.0";
+   pname = "poetry-core";
+-  version = "1.0.7";
++  version = "1.0.8";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "20b8a1a0f0434f9b8d10eb7caa66e947a9a1d698e5a53d40d447bbc0d2ae41f0";
-+    sha256 = "sha256-2G5E69449HU9/5gqubXgPPhyqrj99TpAPpme03gVQzE=";
+   src = fetchFromGitHub {
+     owner = "python-poetry";
+     repo = pname;
+     rev = version;
+-    sha256 = "0v86x8f8pcbviv2cdn7jjbgj3c994qasx0bqk1kr0mj8m6pjwy9z";
++    sha256 = "sha256-cs9SMGD9RdW8Wx/IAMq6gkOUBsney5r19hyGva98grk=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = lib.optionalString (pythonOlder "3.8") ''
