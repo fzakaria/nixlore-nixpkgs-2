@@ -1,39 +1,37 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] linux: 4.19.231 -> 4.19.232
-Date: Wed, 02 Mar 2022 12:39:56 +0000
-Message-ID: <162481.patch.ad2c5846d32e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] linux: 4.9.303 -> 4.9.304
+Date: Wed, 02 Mar 2022 12:39:57 +0000
+Message-ID: <162481.patch.480bf9b1da66@nixpkgs.nixlore.dev>
 In-Reply-To: <162481@nixpkgs.nixlore.dev>
 References: <162481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162481/commits/ad2c5846d32ea381769d3f8e9558326168554a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162481/commits/480bf9b1da6656a88292a087428c4b393f147ff7
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-index 56af836e8d95..0d3aabde3134 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
-@@ -3,7 +3,7 @@
- with lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 83179c4bbe2b..920128b90454 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,12 +1,12 @@
+ { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.19.231";
-+  version = "4.19.232";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
+-  version = "4.9.303";
++  version = "4.9.304";
+   extraMeta.branch = "4.9";
+   extraMeta.broken = stdenv.isAarch64;
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0cc1ipar37gvzr1xdbda5hghnvjmy8pk8an8hs2jspmhnfrj6cb7";
-+    sha256 = "0b520cwwqr5b1skc3gbq35hfjqpidxcl3gq7x5bdqqqdg0afiksg";
+-    sha256 = "1r8s28ckmg0av9716350hadn99q738k2slciw8pzxw1xq47hbsa5";
++    sha256 = "099bkypbkb8an8jsl49f83kg6ic1yw9ssfc1qksaji1jparlnpi9";
    };
  } // (args.argsOverride or {}))
