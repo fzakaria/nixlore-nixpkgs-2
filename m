@@ -1,49 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] home-assistant: pin pytest-aiohttp at 0.3.0
-Date: Wed, 02 Mar 2022 20:30:47 +0000
-Message-ID: <162529.patch.a75deda6aa6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] python3Packages.aiopvpc: disable failing tests with holidays 0.13
+Date: Wed, 02 Mar 2022 20:30:48 +0000
+Message-ID: <162529.patch.adeaf5627c47@nixpkgs.nixlore.dev>
 In-Reply-To: <162529@nixpkgs.nixlore.dev>
 References: <162529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162529/commits/a75deda6aa6e865b29172e3604cd606bfc2af973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162529/commits/adeaf5627c476613768539ca0c4c36c0aa21c4f1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/development/python-modules/aiopvpc/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index e89ea9a84f70..089b953f5fa7 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -31,6 +31,26 @@ let
-     # Override the version of some packages pinned in Home Assistant's setup.py and requirements_all.txt
-     (mkOverride "python-slugify" "4.0.1" "69a517766e00c1268e5bbfc0d010a0a8508de0b18d30ad5a1ff357f8ae724270")
+diff --git a/pkgs/development/python-modules/aiopvpc/default.nix b/pkgs/development/python-modules/aiopvpc/default.nix
+index 54e237898447..032bf995a7d4 100644
+--- a/pkgs/development/python-modules/aiopvpc/default.nix
++++ b/pkgs/development/python-modules/aiopvpc/default.nix
+@@ -46,6 +46,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-+    # pytest-aiohttp>0.3.0 breaks home-assistant tests
-+    (self: super: {
-+      pytest-aiohttp = super.pytest-aiohttp.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.3.0";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0kx4mbs9bflycd8x9af0idcjhdgnzri3nw1qb0vpfyb3751qaaf9";
-+        };
-+      });
-+      aiohomekit = super.aiohomekit.overridePythonAttrs (oldAttrs: {
-+        doCheck = false; # requires aiohttp>=1.0.0
-+      });
-+      hass-nabucasa = super.hass-nabucasa.overridePythonAttrs (oldAttrs: {
-+        doCheck = false; # requires aiohttp>=1.0.0
-+      });
-+      zwave-js-server-python = super.zwave-js-server-python.overridePythonAttrs (oldAttrs: {
-+        doCheck = false; # requires aiohttp>=1.0.0
-+      });
-+    })
++  disabledTests = [
++    # Failures seem related to changes in holidays-0.13, https://github.com/azogue/aiopvpc/issues/44
++    "test_number_of_national_holidays"
++  ];
 +
-     (self: super: {
-       huawei-lte-api = super.huawei-lte-api.overridePythonAttrs (oldAttrs: rec {
-         version = "1.4.18";
+   postPatch = ''
+     substituteInPlace pyproject.toml --replace \
+       " --cov --cov-report term --cov-report html" ""
