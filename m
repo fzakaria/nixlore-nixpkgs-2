@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.pylint-django: 2.5.0 -> 2.5.2
-Date: Wed, 02 Mar 2022 21:46:46 +0000
-Message-ID: <162538.patch.fd1dd8c9c04e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.pymemcache: 3.5.0 -> 3.5.1
+Date: Wed, 02 Mar 2022 21:46:47 +0000
+Message-ID: <162538.patch.2e1380f3ec22@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/fd1dd8c9c04ea5a8cc6f3a99913c7f4c9762f5cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/2e1380f3ec22af6ae6847ee60820d560aa325ef5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint-django/default.nix | 4 ++--
+ pkgs/development/python-modules/pymemcache/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-index 291ef8fba62e..61d49bd3ba0d 100644
---- a/pkgs/development/python-modules/pylint-django/default.nix
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/pymemcache/default.nix b/pkgs/development/python-modules/pymemcache/default.nix
+index f30b6ea06b4c..f2055ca9a791 100644
+--- a/pkgs/development/python-modules/pymemcache/default.nix
++++ b/pkgs/development/python-modules/pymemcache/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "pylint-django";
--  version = "2.5.0";
-+  version = "2.5.2";
-   disabled = !isPy3k;
+   pname = "pymemcache";
+-  version = "3.5.0";
++  version = "3.5.1";
  
    src = fetchFromGitHub {
-     owner = "PyCQA";
+     owner = "pinterest";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1r48dss9qnzlifwy5ylkffdw35aaajmil0486mav056jm1vmi2pr";
-+    sha256 = "sha256-VgGdV1T154LauclGo6jpLPUrYn5vTOWwvO4IXQ9se7c=";
+-    sha256 = "sha256-O2qmcLWCUSc1f32irelIZOOuOziOUQXFGcuQJBXPvvM=";
++    sha256 = "sha256-DKqfv5gf9gzbnEPQSzy2mAaVYJZL9jmTKyGWVzj40T4=";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [
