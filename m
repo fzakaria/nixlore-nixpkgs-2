@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.grumphp: init at 1.8.1
-Date: Tue, 01 Mar 2022 07:33:21 +0000
-Message-ID: <159666.c1055112362@nixpkgs.nixlore.dev>
-In-Reply-To: <159666@nixpkgs.nixlore.dev>
-References: <159666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-pve-exporter: init at 2.2.2
+Date: Wed, 02 Mar 2022 08:40:13 +0000
+Message-ID: <159986.c1056579444@nixpkgs.nixlore.dev>
+In-Reply-To: <159986@nixpkgs.nixlore.dev>
+References: <159986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159666#issuecomment-1055112362
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159986#issuecomment-1056579444
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks !
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-CC @veewee
+https://discourse.nixos.org/t/prs-ready-for-review/3032/751
