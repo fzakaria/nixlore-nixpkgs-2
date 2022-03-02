@@ -1,59 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] python3Packages.radios: init at 0.1.0
-Date: Wed, 02 Mar 2022 20:30:44 +0000
-Message-ID: <162529.patch.abff52620f15@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] python3Packages.gridnet: init at 4.0.0
+Date: Wed, 02 Mar 2022 20:30:45 +0000
+Message-ID: <162529.patch.82f820423c81@nixpkgs.nixlore.dev>
 In-Reply-To: <162529@nixpkgs.nixlore.dev>
 References: <162529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162529/commits/abff52620f154f325c8a92de4938a9e6310940c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162529/commits/82f820423c81dfc94d20da20657e2a57b35e5f0d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/radios/default.nix         | 67 +++++++++++++++++++
+ .../python-modules/gridnet/default.nix        | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/radios/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gridnet/default.nix
 
-diff --git a/pkgs/development/python-modules/radios/default.nix b/pkgs/development/python-modules/radios/default.nix
+diff --git a/pkgs/development/python-modules/gridnet/default.nix b/pkgs/development/python-modules/gridnet/default.nix
 new file mode 100644
-index 000000000000..6c2bba30ead5
+index 000000000000..1288471c6b29
 --- /dev/null
-+++ b/pkgs/development/python-modules/radios/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/gridnet/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
 +, poetry-core
-+, aiodns
 +, aiohttp
-+, awesomeversion
-+, backoff
-+, cachetools
-+, pycountry
-+, pydantic
 +, yarl
++, aresponses
 +, pytest-asyncio
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "radios";
-+  version = "0.1.0";
++  pname = "gridnet";
++  version = "4.0.0";
 +
 +  disabled = pythonOlder "3.9";
 +
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "frenck";
-+    repo = "python-radios";
++    owner = "klaasnicolaas";
++    repo = "python-gridnet";
 +    rev = "v${version}";
-+    hash = "sha256-3xRtOGY9DYnZN0g95213vWDbO3/XZZ5+s7A9sqNmO/w=";
++    hash = "sha256-Ihs8qUx50tAUcRBsVArRhzoLcQUi1vbYh8sPyK75AEk=";
 +  };
 +
 +  postPatch = ''
@@ -67,40 +62,35 @@ index 000000000000..6c2bba30ead5
 +  ];
 +
 +  propagatedBuildInputs = [
-+    aiodns
 +    aiohttp
-+    awesomeversion
-+    backoff
-+    cachetools
-+    pycountry
-+    pydantic
 +    yarl
 +  ];
 +
 +  checkInputs = [
++    aresponses
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "radios" ];
++  pythonImportsCheck = [ "gridnet" ];
 +
 +  meta = with lib; {
-+    description = "Asynchronous Python client for the Radio Browser API";
-+    homepage = "https://github.com/frenck/python-radios";
++    description = "Asynchronous Python client for NET2GRID devices";
++    homepage = "https://github.com/klaasnicolaas/python-gridnet";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6b7a1f76b49..73a7ed96c005 100644
+index 73a7ed96c005..61c3110ce59c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8571,6 +8571,8 @@ in {
+@@ -3579,6 +3579,8 @@ in {
  
-   radio_beam = callPackage ../development/python-modules/radio_beam { };
+   growattserver = callPackage ../development/python-modules/growattserver { };
  
-+  radios = callPackage ../development/python-modules/radios { };
++  gridnet = callPackage ../development/python-modules/gridnet { };
 +
-   radiotherm = callPackage ../development/python-modules/radiotherm { };
+   grip = callPackage ../development/python-modules/grip { };
  
-   radish-bdd = callPackage ../development/python-modules/radish-bdd { };
+   groestlcoin_hash = callPackage ../development/python-modules/groestlcoin_hash { };
