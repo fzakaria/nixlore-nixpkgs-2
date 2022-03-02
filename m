@@ -1,19 +1,15 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charm: 0.9.2 -> 0.10.2
-Date: Wed, 02 Mar 2022 18:57:21 +0000
-Message-ID: <161910.r898024086@nixpkgs.nixlore.dev>
-In-Reply-To: <161910@nixpkgs.nixlore.dev>
-References: <161910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octant: 0.25.0 -> 0.25.1
+Date: Wed, 02 Mar 2022 19:05:44 +0000
+Message-ID: <161850.merged.1646247944@nixpkgs.nixlore.dev>
+In-Reply-To: <161850@nixpkgs.nixlore.dev>
+References: <161850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161910#pullrequestreview-898024086
-X-GitHub-Login: penguwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161850
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm, runs ok on darwin
-
-Reviewed-by: penguwin <penguwin@users.noreply.github.com>
+Merged into master as 6c2fe76f6ff077b01e4d9f5e5391b6bbdbfd9dfa.
