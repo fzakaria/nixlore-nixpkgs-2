@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "steinybot" <steinybot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: backport 9p-darwin to v6.2.0
-Date: Wed, 02 Mar 2022 03:08:33 +0000
-Message-ID: <162243.c1056108980@nixpkgs.nixlore.dev>
-In-Reply-To: <162243@nixpkgs.nixlore.dev>
-References: <162243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Google-Chrome: Add macOS versions
+Date: Wed, 02 Mar 2022 03:10:16 +0000
+Message-ID: <162436.c1056110146@nixpkgs.nixlore.dev>
+In-Reply-To: <162436@nixpkgs.nixlore.dev>
+References: <162436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#issuecomment-1056108980
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162436#issuecomment-1056110146
+X-GitHub-Login: steinybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should be able to see your home directory from there!
-
-This worked for me, on macos 12.2.1, with this branch's qemu and the podman on master (thanks to #161130).
+@primeos The bot didn't add anyone. Are you the right person to review this?
