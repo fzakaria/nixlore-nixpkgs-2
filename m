@@ -1,23 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] invidious: unstable-2021-11-08 -> unstable-2022-03-16
-Date: Wed, 02 Mar 2022 12:12:32 +0000
-Message-ID: <150898.rc817632615@nixpkgs.nixlore.dev>
-In-Reply-To: <150898.rc817113303@nixpkgs.nixlore.dev>
-References: <150898@nixpkgs.nixlore.dev> <150898.rc817113303@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5+XMonad option missing in login manager
+Date: Wed, 02 Mar 2022 16:30:18 +0000
+Message-ID: <150741.c1057122227@nixpkgs.nixlore.dev>
+In-Reply-To: <150741@nixpkgs.nixlore.dev>
+References: <150741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898#discussion_r817632615
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150741#issuecomment-1057122227
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/invidious/update.sh b/pkgs/servers/invidious/update.sh
-> @@ -0,0 +1,99 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p common-updater-scripts curl crystal crystal2nix jq git gnused nix nix-prefetch-git nix-update pkg-config
-> +git_url='https://github.com/iv-org/invidious.git'
-> +git_branch='master'
-> +git_dir='/var/tmp/invidious.git'
-
-By not cleaning it the repository can be reused in between runs of the update script.
+This option was accidentally included in the past because we used a session script to start Plasma instead of the `.desktop` files. You may configure your window manager in Plasma through the `System Settings` application.
