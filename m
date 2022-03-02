@@ -1,41 +1,30 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "Teo Camarasu" <teo.camarasu@tracsis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.ekg-core: fix build by relaxing bounds
-Date: Wed, 02 Mar 2022 10:13:31 +0000
-Message-ID: <162474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.ekg-core: fix build by relaxing bounds
+Date: Wed, 02 Mar 2022 10:13:32 +0000
+Message-ID: <162474.patch.e9eaf5ee7af8@nixpkgs.nixlore.dev>
+In-Reply-To: <162474@nixpkgs.nixlore.dev>
+References: <162474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162474/commits/e9eaf5ee7af8067afdf27cf92e298daa19bf786a
 X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the build for ekg-core. There's an upstream fix but we are just waiting for a hackage release.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162474
-base-commit: 6745e40e2881e6ab1ba5616384f75e0258a62bc5
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 46015ecbbb47..b81f6aaaf196 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2333,4 +2333,7 @@ self: super: {
+   # Too strict bounds on chell: https://github.com/fpco/haskell-filesystem/issues/24
+   system-fileio = doJailbreak super.system-fileio;
+ 
++  # Bounds too strict on base and ghc-prim: https://github.com/tibbe/ekg-core/pull/43 (merged); waiting on hackage release
++  ekg-core  = doJailbreak super.ekg-core;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
