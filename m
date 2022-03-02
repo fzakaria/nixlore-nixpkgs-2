@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Mycroft
-Date: Wed, 02 Mar 2022 10:47:43 +0000
-Message-ID: <161596.c1056782508@nixpkgs.nixlore.dev>
-In-Reply-To: <161596@nixpkgs.nixlore.dev>
-References: <161596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/switch-to-configuration: Document and test handling of socket-activated services
+Date: Wed, 02 Mar 2022 12:11:23 +0000
+Message-ID: <161838.c1056859685@nixpkgs.nixlore.dev>
+In-Reply-To: <161838@nixpkgs.nixlore.dev>
+References: <161838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161596#issuecomment-1056782508
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161838#issuecomment-1056859685
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The license of the files at https://github.com/MycroftAI/precise-data/tree/dist is unclear. Lots of shared libraries and other binaries in there, looking how to build this from source.
-
-https://github.com/MycroftAI/mycroft-precise/blob/dev/requirements.txt#L38
-
-Well, that may well be impossible for us to package.
+If there are no more strong opinions, I'd merge this today or so. It's mostly docs and tests and doesn't touch the logic
