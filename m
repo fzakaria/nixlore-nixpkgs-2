@@ -1,20 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.20.0 -> 3.20.1
-Date: Wed, 02 Mar 2022 10:07:28 +0000
-Message-ID: <162464.c1056741324@nixpkgs.nixlore.dev>
-In-Reply-To: <162464@nixpkgs.nixlore.dev>
-References: <162464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: fix qemu.ga including qemu in it's closure
+Date: Wed, 02 Mar 2022 10:08:41 +0000
+Message-ID: <162473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162464#issuecomment-1056741324
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162473
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built:
+The qemu-ga binary is already moved to a separate
+output but still depends on qemu, adding about
+600MiB to it's closure.
 
-- python310Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
+The command "strings qemu-ga" reveals that something
+like
+
+/nix/store/bqgpvv5qrpb741swczqk3lrdm5gzaqx2-qemu-host-cpu-only-6.2.0/bin
+
+is contained, causing this false positive. So use
+remove-references-to to reduce the closure to about
+600KiB.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162473
+base-commit: 28e52fe4960f5ead65cd9c4e2b032e2511a59afe
