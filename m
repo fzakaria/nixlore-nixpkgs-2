@@ -1,36 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.terminado: 0.12.1 -> 0.13.1
-Date: Wed, 02 Mar 2022 21:47:55 +0000
-Message-ID: <162538.patch.a1bad1b6efbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.testpath: 0.5.0 -> 0.6.0
+Date: Wed, 02 Mar 2022 21:47:56 +0000
+Message-ID: <162538.patch.59b412808fb8@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/a1bad1b6efbfcb302f025b63f532ce1e94f547a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/59b412808fb80331747da629b4571c6890cd52d9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/terminado/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/testpath/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
-index 28b0eb09dbed..6a63fe537168 100644
---- a/pkgs/development/python-modules/terminado/default.nix
-+++ b/pkgs/development/python-modules/terminado/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
+index e11ddeed50a6..4db5aa362f4a 100644
+--- a/pkgs/development/python-modules/testpath/default.nix
++++ b/pkgs/development/python-modules/testpath/default.nix
+@@ -2,18 +2,24 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, flit-core
+ , pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "terminado";
--  version = "0.12.1";
-+  version = "0.13.1";
+   pname = "testpath";
+-  version = "0.5.0";
++  version = "0.6.0";
++  format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b20fd93cc57c1678c799799d117874367cc07a3d2d55be95205b1a88fa08393f";
-+    sha256 = "sha256-W4K1xumR8HBadvlh9DJip/seVbCTwW3Kg/FjhKfzm3s=";
+-    sha256 = "05z4s4d5i1ja16hiv4jhqv63fvg1a4vw77s0ay1sw11hrl5pmkqs";
++    sha256 = "sha256-LxuX5kQsAmgevgG9hPUxAop8rqGvOCUAD1I0XDAoXg8=";
    };
  
-   propagatedBuildInputs = [ ptyprocess tornado ];
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   checkInputs = [
+     pytestCheckHook
+   ];
