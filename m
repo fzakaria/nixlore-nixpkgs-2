@@ -1,74 +1,48 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrome/chromium doesn't launch correctly and breaks other running programs
-Date: Wed, 02 Mar 2022 16:06:10 +0000
-Message-ID: <162499.c1057097318@nixpkgs.nixlore.dev>
-In-Reply-To: <162499@nixpkgs.nixlore.dev>
-References: <162499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timeline: 2.4.0 -> 2.6.0, fix build
+Date: Wed, 02 Mar 2022 16:10:28 +0000
+Message-ID: <162503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162499#issuecomment-1057097318
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162503
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
+###### Motivation for this change
 
-I was hesitant to ping you since you dont use chrome but I also have the issue with chromium @primeos 
+The package did not build. Now it does, but it crashes with
 
-Also since this is pulled from the cache and my pipewire overlay isn't in any config files it's the non overridden pipewire
+> (.timeline-wrapped:2422797): GLib-GIO-ERROR **: 17:05:40.072: No GSettings schemas are installed on the system
+> Trace/breakpoint trap (core dumped)
 
-```
-λ nix repl
-Welcome to Nix 2.6.1. Type :? for help.
+I tried adding `wrapGAppsHook`, `gsettings-desktop-schemas`, and `glib`, but none of those fixed it.
 
-nix-repl> :lf .
+Any ideas?
 
-nix-repl> inputs.nixpkgs.narHash
-"sha256-ILKckkiG074t3a0pwaPLjio8zVWgowpEp7AUwI5HjHE="
+###### Things done
 
-nix-repl> inputs.nixpkgs.rev
-"18bd82edcc752d6a0e6cce1401ba0c81353a03ca"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-λ echo $NIX_PATH
-/home/jk/.nix-defexpr/channels:nixpkgs=/nix/store/c2kq57hv8hlnv43x5yvf64drfix1bnhq-source:home-manager=/nix/store/1df131fdshngr3ydw2l98isy81rw2p4s-source:nixpkgs-master=/nix/store/wla7if4f3hf6csdilz9hf7jbj7n945ss-source:nur=/nix/store/i8wxlnmf6n8ikj9jvwb9zdw8k99gjn34-source
-
-λ nix path-info /nix/store/c2kq57hv8hlnv43x5yvf64drfix1bnhq-source --json | jq
-[
-  {
-    "path": "/nix/store/c2kq57hv8hlnv43x5yvf64drfix1bnhq-source",
-    "narHash": "sha256-ILKckkiG074t3a0pwaPLjio8zVWgowpEp7AUwI5HjHE=",
-    "narSize": 113198936,
-    "references": [],
-    "ca": "fixed:r:sha256:0wcc8y7c055hlx20m8x0ap6kqalfrfiw2addvlnvxlw69299rci0",
-    "registrationTime": 1646226957
-  }
-]
-
-λ nix-shell -p chromium
-these 7 paths will be fetched (95.30 MiB download, 422.96 MiB unpacked):
-  /nix/store/3qja81afrdx04rfpcapjzfpz7p2n210h-libpng-1.6.37
-  /nix/store/8crlfv7s2xzjh7c1dhh8h57vap7y9csf-chromium-unwrapped-98.0.4758.102-sandbox
-  /nix/store/aaj8frg5wrqfksphhnfkrwy0vgvch70i-chromium-unwrapped-98.0.4758.102
-  /nix/store/b8fpbv6v4jmqa1n0c3h00kvbc9m53gnc-chromium-98.0.4758.102
-  /nix/store/irscclymqrrb3zj7bi1h1mrj8r42jc00-pipewire-0.3.45-lib
-  /nix/store/kdlavl97v7x65sx9hn3y2nwsdcm0b70g-libfreeaptx-0.1.1
-  /nix/store/yjlpfxms4v35rhk0aj24rn5x5yqvdp9m-chromium-98.0.4758.102-sandbox
-copying path '/nix/store/8crlfv7s2xzjh7c1dhh8h57vap7y9csf-chromium-unwrapped-98.0.4758.102-sandbox' from 'https://cache.nixos.org'...
-copying path '/nix/store/kdlavl97v7x65sx9hn3y2nwsdcm0b70g-libfreeaptx-0.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/3qja81afrdx04rfpcapjzfpz7p2n210h-libpng-1.6.37' from 'https://cache.nixos.org'...
-copying path '/nix/store/irscclymqrrb3zj7bi1h1mrj8r42jc00-pipewire-0.3.45-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/yjlpfxms4v35rhk0aj24rn5x5yqvdp9m-chromium-98.0.4758.102-sandbox' from 'https://cache.nixos.org'...
-copying path '/nix/store/aaj8frg5wrqfksphhnfkrwy0vgvch70i-chromium-unwrapped-98.0.4758.102' from 'https://cache.nixos.org'...
-copying path '/nix/store/b8fpbv6v4jmqa1n0c3h00kvbc9m53gnc-chromium-98.0.4758.102' from 'https://cache.nixos.org'...
-
-[nix-shell:~]$ chromium
-Maximum number of clients reachedlibva error: /run/opengl-driver/lib/dri/nvidia_drv_video.so init failed
-[59988:60140:0302/160030.530195:ERROR:object_proxy.cc(623)] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
-[59988:60140:0302/160030.531092:ERROR:object_proxy.cc(623)] Failed to call method: org.freedesktop.UPower.GetDisplayDevice: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
-[59988:60140:0302/160030.532047:ERROR:object_proxy.cc(623)] Failed to call method: org.freedesktop.UPower.EnumerateDevices: object_path= /org/freedesktop/UPower: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
-```
-
-a log with [`--enable-logging=stderr --v=1`](https://www.chromium.org/for-testers/enable-logging/)
-
-[error.log](https://github.com/NixOS/nixpkgs/files/8171094/error.log)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162503
+base-commit: ad267cc9cf3d5a6ae63940df31eb31382d6356e6
