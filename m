@@ -1,21 +1,17 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
-Date: Wed, 02 Mar 2022 15:58:16 +0000
-Message-ID: <160782.c1057089232@nixpkgs.nixlore.dev>
-In-Reply-To: <160782@nixpkgs.nixlore.dev>
-References: <160782@nixpkgs.nixlore.dev>
+Subject: Re: Ancient bitmap Lucida fonts are included when unfree packages and xserver are enabled
+Date: Wed, 02 Mar 2022 16:26:00 +0000
+Message-ID: <160740.c1057117780@nixpkgs.nixlore.dev>
+In-Reply-To: <160740@nixpkgs.nixlore.dev>
+References: <160740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#issuecomment-1057089232
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160740#issuecomment-1057117780
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lelongg I have added `wrapGAppsHook`, does it make a difference?
+I think we'd be better off disabling those fonts and waiting for someone to complain. I find it hard to believe that anyone still needs software that has a hard dependency on lucida bitmap. If there is any in Nixpkgs, it should be patched to have lucide in its font path or something.
 
-In both my machines the package works in both my machines and I have been using it for a while. I don't see what could be causing these errors, nor can I reproduce them.
-
-I also uploaded the flake I was using before to run `rustdesk` to a GitHub repo, maybe that works in the meantime: https://github.com/Leixb/rustdesk-flake
-
-Otherwise, I will ask around in discourse tonight, since I am out of ideas.
+We could also make our own bitmap "lucida" stub out of a Free bitmap font that actually looks good.
