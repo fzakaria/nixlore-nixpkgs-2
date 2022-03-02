@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.graphql-subscription-manager: 0.5.0 -> 0.5.1
-Date: Wed, 02 Mar 2022 10:13:54 +0000
-Message-ID: <162475.patch.6d37d805bbd2@nixpkgs.nixlore.dev>
-In-Reply-To: <162475@nixpkgs.nixlore.dev>
-References: <162475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "buildDotnetModule: enable RestoreUseStaticGraphEvaluation"
+Date: Wed, 02 Mar 2022 10:16:38 +0000
+Message-ID: <162476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162475/commits/6d37d805bbd231eb825826d2f47996e7d9c3e4d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162476
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/graphql-subscription-manager/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit 0b1856bfe3837b4509b180b4e9e51d19a88231ba.
 
-diff --git a/pkgs/development/python-modules/graphql-subscription-manager/default.nix b/pkgs/development/python-modules/graphql-subscription-manager/default.nix
-index db3aea752b70..afcbe157a1e2 100644
---- a/pkgs/development/python-modules/graphql-subscription-manager/default.nix
-+++ b/pkgs/development/python-modules/graphql-subscription-manager/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "graphql-subscription-manager";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "PyGraphqlWebsocketManager";
-     rev = version;
--    sha256 = "sha256-18GR0OZeEh6EQT0kKCJyq7ckvKYKDJn/lugN5xlRg64=";
-+    sha256 = "sha256-PVQa6JmBnToXuL/wNkYO0b+K1e9yrQgRUzWNUbFN5mM=";
-   };
- 
-   propagatedBuildInputs = [
+This broke one of our clients projects where a local libary could no
+longer be found. Since there is no easy way to disable it's better
+if this flag is set per project using `dotnetRestoreFlags`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162476
+base-commit: 28e52fe4960f5ead65cd9c4e2b032e2511a59afe
