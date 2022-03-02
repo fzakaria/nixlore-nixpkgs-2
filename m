@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.sip: 6.5.0 -> 6.5.1
-Date: Wed, 02 Mar 2022 21:47:41 +0000
-Message-ID: <162538.patch.2f7494d54e54@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.smbprotocol: 1.8.3 -> 1.9.0
+Date: Wed, 02 Mar 2022 21:47:42 +0000
+Message-ID: <162538.patch.24a3ffd43d7e@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/2f7494d54e549569c38ab38231aba581ae4abef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/24a3ffd43d7e53b7fb2aef505edbccd3f3d1c881
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sip/default.nix | 4 ++--
+ pkgs/development/python-modules/smbprotocol/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index 5cd8136f84ef..be9cae0e1787 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/smbprotocol/default.nix b/pkgs/development/python-modules/smbprotocol/default.nix
+index b5d826c8f8ef..562346b1a476 100644
+--- a/pkgs/development/python-modules/smbprotocol/default.nix
++++ b/pkgs/development/python-modules/smbprotocol/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "sip";
--  version = "6.5.0";
-+  version = "6.5.1";
+   pname = "smbprotocol";
+-  version = "1.8.3";
++  version = "1.9.0";
+   format = "setuptools";
  
-   src = fetchPypi {
-     pname = "sip";
-     inherit version;
--    sha256 = "a1cf8431a8eb9392b3ff6dc61d832d0447bfdcae5b3e4256a5fa74dbc25b0734";
-+    sha256 = "sha256-IE8CQNuJmadJ1jiph7NRhhhD5pI5uBHsPRiBQSw3BqY=";
+   disabled = pythonOlder "3.6";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "jborean93";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-m9C+uzwrEOcbkvBQ3Z+to2BsX2i7cLnUiV/+L7hMUdE=";
++    sha256 = "sha256-u3brP3WsnoqRy3R0OQQkIbq+avS7nemx9GKpvTq+vxg=";
    };
  
-   propagatedBuildInputs = [ packaging toml ];
+   propagatedBuildInputs = [
