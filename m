@@ -1,15 +1,15 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgcli: 3.3.1 -> 3.4.0
-Date: Wed, 02 Mar 2022 11:03:35 +0000
-Message-ID: <161292.c1056796574@nixpkgs.nixlore.dev>
-In-Reply-To: <161292@nixpkgs.nixlore.dev>
-References: <161292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliases.nix: convert or remove aliases older than 2019-06-01
+Date: Wed, 02 Mar 2022 11:09:54 +0000
+Message-ID: <161146.c1056802411@nixpkgs.nixlore.dev>
+In-Reply-To: <161146@nixpkgs.nixlore.dev>
+References: <161146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161292#issuecomment-1056796574
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161146#issuecomment-1056802411
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought python 3.9 was the default, how did you build it so that it uses python 3.10? It uses python 3.9 personally even with my patch 🤔
+just rebased on unstable and had to rename it. I distinguish two types of aliases, the ones to handle renaming (typically a '_' that becomes a '-') for which it is LGTM to hard deprecate but some other aliases are cheap links to help users find software. For instance I've add `tshark` because that's the traditional (package) name for instance on ubuntu https://packages.ubuntu.com/search?keywords=tshark&searchon=names&suite=impish&section=all . The alias made tshark more discoverable so I am against its deletion. Not a hill I am willing to die on though.
