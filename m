@@ -1,49 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.testpath: 0.5.0 -> 0.6.0
-Date: Wed, 02 Mar 2022 21:47:56 +0000
-Message-ID: <162538.patch.59b412808fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.tiledb: 0.12.0 -> 0.13.0
+Date: Wed, 02 Mar 2022 21:47:57 +0000
+Message-ID: <162538.patch.e9d5af6f8859@nixpkgs.nixlore.dev>
 In-Reply-To: <162538@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/59b412808fb80331747da629b4571c6890cd52d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538/commits/e9d5af6f88598c254485959d659ffbde30923b61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/testpath/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tiledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
-index e11ddeed50a6..4db5aa362f4a 100644
---- a/pkgs/development/python-modules/testpath/default.nix
-+++ b/pkgs/development/python-modules/testpath/default.nix
-@@ -2,18 +2,24 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, flit-core
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
+index b310defa45d1..eabb2aff006a 100644
+--- a/pkgs/development/python-modules/tiledb/default.nix
++++ b/pkgs/development/python-modules/tiledb/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "testpath";
--  version = "0.5.0";
-+  version = "0.6.0";
-+  format = "pyproject";
+   pname = "tiledb";
+-  version = "0.12.0";
++  version = "0.13.0";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05z4s4d5i1ja16hiv4jhqv63fvg1a4vw77s0ay1sw11hrl5pmkqs";
-+    sha256 = "sha256-LxuX5kQsAmgevgG9hPUxAop8rqGvOCUAD1I0XDAoXg8=";
+   src = fetchFromGitHub {
+     owner = "TileDB-Inc";
+     repo = "TileDB-Py";
+     rev = version;
+-    sha256 = "0iz16sgr5dpwc1jvb6brcmgvvg0npjdd98q4wgkqmvg7qif92zls";
++    sha256 = "sha256-ku+9kMXXrlPy4teV5KpTXAwExhIoPpAsGAHIBvsl9KI=";
    };
  
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-   checkInputs = [
-     pytestCheckHook
-   ];
+   nativeBuildInputs = [
