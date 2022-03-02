@@ -1,33 +1,43 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] removeReferencesTo: correct region reference in fixupHook
-Date: Wed, 02 Mar 2022 03:47:11 +0000
-Message-ID: <162447.patch.44886930e213@nixpkgs.nixlore.dev>
-In-Reply-To: <162447@nixpkgs.nixlore.dev>
-References: <162447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playonlinux: improve wrapping
+Date: Wed, 02 Mar 2022 03:58:36 +0000
+Message-ID: <162448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162447/commits/44886930e2133a655eca87c11e4a00ac37d0847f
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162448
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was causing some regions to escape the fixupHook. As a concrete
-example, pkgconf's signature on aarch64-darwin was not valid because
-the library was not fixed up.
----
- pkgs/build-support/remove-references-to/remove-references-to.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+add hicolor-icon-theme to fix gtk warning
 
-diff --git a/pkgs/build-support/remove-references-to/remove-references-to.sh b/pkgs/build-support/remove-references-to/remove-references-to.sh
-index d8d38dbd80a9..d8175f9e1ecb 100644
---- a/pkgs/build-support/remove-references-to/remove-references-to.sh
-+++ b/pkgs/build-support/remove-references-to/remove-references-to.sh
-@@ -32,6 +32,6 @@ done
- 
- for region in "${regions[@]}"; do
-     for hook in "${fixupHooks[@]}"; do
--        eval "$hook" "$i"
-+        eval "$hook" "$region"
-     done
- done
+###### Motivation for this change
+
+switch to steam-run motivated by https://github.com/NixOS/nixpkgs/pull/161997
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162448
+base-commit: d5bdc09f3ef9f61adc0cefbd6e8da3e20d715c5e
