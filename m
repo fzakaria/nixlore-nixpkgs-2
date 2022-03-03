@@ -1,42 +1,56 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seabios: 1.15.0 -> 1.16.0
-Date: Thu, 03 Mar 2022 07:52:53 +0000
-Message-ID: <162589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seabios: 1.15.0 -> 1.16.0
+Date: Thu, 03 Mar 2022 07:52:54 +0000
+Message-ID: <162589.patch.beff75796080@nixpkgs.nixlore.dev>
+In-Reply-To: <162589@nixpkgs.nixlore.dev>
+References: <162589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162589/commits/beff75796080a043ebcb1dbfbb80eb5560bfd39c
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Update SeaBIOS to version 1.16.0. Also, use the git repository as
 source, since the release was tagged and announced, but no release
 tarball was published.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162589
-base-commit: ea27b2243bfacde2ed3fa05efdcc2bc842995119
+ .../applications/virtualization/seabios/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/seabios/default.nix b/pkgs/applications/virtualization/seabios/default.nix
+index af2c4939ad04..c6442b57a421 100644
+--- a/pkgs/applications/virtualization/seabios/default.nix
++++ b/pkgs/applications/virtualization/seabios/default.nix
+@@ -1,13 +1,14 @@
+-{ lib, stdenv, fetchurl, acpica-tools, python3 }:
++{ lib, stdenv, fetchgit, acpica-tools, python3 }:
+ 
+ stdenv.mkDerivation rec {
+ 
+   pname = "seabios";
+-  version = "1.15.0";
++  version = "1.16.0";
+ 
+-  src = fetchurl {
+-    url = "https://www.seabios.org/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-YownF8mUMmtFMlFXPRBZ4qOhEtSqSIds4nyz8d4ZiPg=";
++  src = fetchgit {
++    url = "https://git.seabios.org/seabios.git";
++    rev = "rel-${version}";
++    sha256 = "0acal1rr7sya86wlhw2mgimabwhjnr0y1pl5zxwb79j8k1w1r8sh";
+   };
+ 
+   nativeBuildInputs = [ python3 ];
+@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "http://www.seabios.org";
+     license = licenses.lgpl3;
+-    maintainers = [ maintainers.tstrobel ];
++    maintainers = with maintainers; [ tstrobel ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
+   };
+ }
