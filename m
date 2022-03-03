@@ -1,43 +1,46 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sile: 0.12.4
-Date: Thu, 03 Mar 2022 21:15:27 +0000
-Message-ID: <162514.c1058502021@nixpkgs.nixlore.dev>
-In-Reply-To: <162514@nixpkgs.nixlore.dev>
-References: <162514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.43.0 -> 1.47.0
+Date: Thu, 03 Mar 2022 21:25:52 +0000
+Message-ID: <162093.rc819074659@nixpkgs.nixlore.dev>
+In-Reply-To: <162093.rc816787646@nixpkgs.nixlore.dev>
+References: <162093@nixpkgs.nixlore.dev> <162093.rc816787646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162514#issuecomment-1058502021
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162093#discussion_r819074659
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Something has gone sideways with this package, perhaps you have an idea why. Up until just a few days ago I was using some older nix tooling (2.4?) locally. I was able to do things like run `nix-shell` with a sile package and get v0.12.2 working great. I now have `nix` v2.6.1 and am unable to get the same things to work. For example:
+> diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
+> @@ -1,65 +1,72 @@
+> [...]
+> -# Optional Dependencies
+> -, openssl ? null, zlib ? null
+> -, enableLibEv ? !stdenv.hostPlatform.isWindows, libev ? null
+> -, enableCAres ? !stdenv.hostPlatform.isWindows, c-ares ? null
+> -, enableHpack ? false, jansson ? null
+> +# Optional dependencies
+> +, enableApp ? with stdenv.hostPlatform; !isWindows && !isStatic
+> +, c-ares ? null, libev ? null, openssl ? null, zlib ? null
 
-```console
-$ nix run nixpkgs#sile -- --version
-error: builder for '/nix/store/w4myzq4vb7a4piyhr6k4v5pxxjah7cpb-sile-0.12.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > checking luaconf.h presence... yes
-       > checking for luaconf.h... yes
-       > checking for Lua header version... 5.2
-       > checking if Lua header version matches 5.2... yes
-       > checking if LUA_VERSION is defined... yes
-       > checking for library containing exp... -lm
-       > checking for library containing dlopen... -ldl
-       > checking for library containing lua_load... -llua
-       > checking for required Lua library cassowary... not found
-       > configure: error: cannot find Lua library cassowary - install from luarocks package cassowary
-       For full logs, run 'nix log /nix/store/w4myzq4vb7a4piyhr6k4v5pxxjah7cpb-sile-0.12.2.drv'.
-```
+> You use the function always with `callPackage`, 
 
-(truncated because this isn't the first run attempt that shows the initial part of the build).
+What function?
 
-The same thing has started showing up in CI jobs and elsewhere. This is not directly related to this bump, but something seems to have gone wrong with the Lua dependencies and perhaps this bump will just propagate the problem.
+> so the null defaults never get used there.
 
-Incidentally the Flake you setup for this project still works:
+So it would just be equivalent one way or the other?
 
-```console
-$ nix run github:sile-typesetter/sile -- --version
-SILE v0.12.4-f35e505-flake (Lua 5.2)
-```
+> EDIT: and if your point is just docs, the comment that's there seems a better approach.
+
+Sorry I don't understand this one. What comment?
+
+---
+
+This discussion has been awfully vague for me up to now. I still have no idea what _actual issue_ we are talking about.
+And if there is an issue with `? null` in `nghttp2` derivation, why has no one opened a ticket for it or come up with a PR to "solve" it before? Why is this a thing _now_?
+
+My main concern is: I don't want this to stall over something that's bigger than this particular derivation and somewhat out of scope for this PR which is mainly about the version update. There is enough such abandoned PRs lying around the repo.
+
+EDIT: and to clarify, I'm not againt removing `? null` here if there is a rationale for it. I'm just reluctant to take chances at breaking everyone's stdenv.
