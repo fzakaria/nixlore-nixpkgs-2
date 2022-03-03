@@ -1,17 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
-Date: Thu, 03 Mar 2022 14:54:39 +0000
-Message-ID: <162374.c1058122814@nixpkgs.nixlore.dev>
-In-Reply-To: <162374@nixpkgs.nixlore.dev>
-References: <162374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcl2json: init at 0.3.4
+Date: Thu, 03 Mar 2022 15:06:27 +0000
+Message-ID: <162554.rc818748294@nixpkgs.nixlore.dev>
+In-Reply-To: <162554.rc818493593@nixpkgs.nixlore.dev>
+References: <162554@nixpkgs.nixlore.dev> <162554.rc818493593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#issuecomment-1058122814
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162554#discussion_r818748294
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I would be fine with changing the meaning of top level haskellPackages as a compromise,
+> diff --git a/pkgs/applications/misc/hcl2json/default.nix b/pkgs/applications/misc/hcl2json/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "hcl2json";
+> +  version = "0.3.3";
 
-Looks great to me! Thanks for the suggestion.
+haha, this is like an hour after I created the PR
