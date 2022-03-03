@@ -1,92 +1,50 @@
-From: "Ember 'n0emis' Keske" <git@n0emis.eu>
+From: "yhuangh" <yhuangh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/netbox: add nixos test
-Date: Thu, 03 Mar 2022 13:32:30 +0000
-Message-ID: <162624.patch.313b1dc9d02e@nixpkgs.nixlore.dev>
-In-Reply-To: <162624@nixpkgs.nixlore.dev>
-References: <162624@nixpkgs.nixlore.dev>
+Subject: Download nvidia driver failed.
+Date: Thu, 03 Mar 2022 13:45:13 +0000
+Message-ID: <162625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624/commits/313b1dc9d02e90a30f8c82cc36363e8448f2448b
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162625
+X-GitHub-Login: yhuangh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/web-apps/netbox.nix          | 30 ++++++++++++++++++++++++
- pkgs/servers/web-apps/netbox/default.nix |  5 ++++
- 3 files changed, 36 insertions(+)
- create mode 100644 nixos/tests/web-apps/netbox.nix
+## Issue description
+When building nvidia driver, the log tells
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index cb6089983f8c..ffccb6b44660 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -341,6 +341,7 @@ in
-   networking.networkd = handleTest ./networking.nix { networkd = true; };
-   networking.scripted = handleTest ./networking.nix { networkd = false; };
-   specialisation = handleTest ./specialisation.nix {};
-+  netbox = handleTest ./web-apps/netbox.nix {};
-   # TODO: put in networking.nix after the test becomes more complete
-   networkingProxy = handleTest ./networking-proxy.nix {};
-   nextcloud = handleTest ./nextcloud {};
-diff --git a/nixos/tests/web-apps/netbox.nix b/nixos/tests/web-apps/netbox.nix
-new file mode 100644
-index 000000000000..95f24029ec92
---- /dev/null
-+++ b/nixos/tests/web-apps/netbox.nix
-@@ -0,0 +1,30 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "netbox";
-+
-+  meta = with lib.maintainers; {
-+    maintainers = [ n0emis ];
-+  };
-+
-+  machine = { ... }: {
-+    services.netbox = {
-+      enable = true;
-+      secretKeyFile = pkgs.writeText "secret" ''
-+        abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
-+      '';
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("netbox.target")
-+    machine.wait_until_succeeds("journalctl --since -1m --unit netbox --grep Listening")
-+
-+    with subtest("Home screen loads"):
-+        machine.succeed(
-+            "curl -sSfL http://[::1]:8001 | grep '<title>Home | NetBox</title>'"
-+        )
-+
-+    with subtest("Staticfiles are generated"):
-+        machine.succeed("test -e /var/lib/netbox/static/netbox.js")
-+  '';
-+})
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 9ae6a520e968..a8abcf9d8573 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , pkgs
- , fetchFromGitHub
-+, nixosTests
- , python3
- 
- , plugins ? ps: [] }:
-@@ -101,6 +102,10 @@ py.pkgs.buildPythonApplication rec {
-     passthru = {
-       # PYTHONPATH of all dependencies used by the package
-       pythonPath = python3.pkgs.makePythonPath propagatedBuildInputs;
-+
-+      tests = {
-+        inherit (nixosTests) netbox;
-+      };
-     };
- 
-     meta = with lib; {
+```
+building '/nix/store/r0av8y74mag315g2nqnfkr168xayj2y8-NVIDIA-Linux-x86_64-495.44.run.drv'...
+
+trying https://us.download.nvidia.com/XFree86/Linux-x86_64/495.44/NVIDIA-Linux-x86_64-495.44.run
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:04:21 --:--:--     0
+curl: (35) OpenSSL SSL_connect: Connection reset by peer in connection to us.download.nvidia.com:443 
+error: cannot download NVIDIA-Linux-x86_64-495.44.run from any mirror
+```
+
+Try to access `https://us.download.nvidia.com/...run-file-path...` in firefox, but it failed too. But trying `https://download.nvidia.com/...run-file-path...` is OK. This is most likely due to the Internet environment in China. How about replacing the url in [pkgs/os-specific/linux/nvidia-x11/generic.nix](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/os-specific/linux/nvidia-x11/generic.nix) to `https://download.nvidia.com/...run-file-path...`?
+
+### Steps to reproduce
+1. add `services.xserver.videoDrivers = [ "nvidia" ];` in configurations.nix
+2. `# nixos-rebuild boot`
+
+
+## Technical details
+
+```
+yh@nixos ~ [1]> nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
+  /nix/store/977rrqjf3hfda1qbqlpp2pz22m6phczy-bash-interactive-5.1-p8-dev
+copying path '/nix/store/977rrqjf3hfda1qbqlpp2pz22m6phczy-bash-interactive-5.1-p8-dev' from 'https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.102, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162625
