@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bitarray: 2.3.7 -> 2.4.0
-Date: Thu, 03 Mar 2022 06:07:35 +0000
-Message-ID: <162581.patch.4ca730677a71@nixpkgs.nixlore.dev>
-In-Reply-To: <162581@nixpkgs.nixlore.dev>
-References: <162581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests: fix flaky cntr test
+Date: Thu, 03 Mar 2022 06:10:11 +0000
+Message-ID: <162582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162581/commits/4ca730677a71ccb1e8062c7ab2720eb8aa55efa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162582
+X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index ea2c20df2051..be7f69fbd8dc 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "2.3.7";
-+  version = "2.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-TaeQqxk+mTEH8/8K68T41q1RlqGQcfuvrRawKJikT9c=";
-+    sha256 = "sha256-8SA+kC1R3zGRfXfuupw/540DKHOirXjHN+JkIPAIDlg=";
-   };
- 
-   checkPhase = ''
+The cntr test sometimes hangs until the 10-hour hydra limit – this is currently the sole thing stopping trunk-combined from advancing. 
+
+###### Things done
+
+This behaviour appears to be an edge-case related to the type of TTY in which the cntr command runs during test execution. We can work around this by running the command as a background job.
+
+I additionally added a wait_for_open_port to fix nondeterministic test failures I observed after fixing the hanging issue.
+
+!ofborg test cntr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162582
+base-commit: ea27b2243bfacde2ed3fa05efdcc2bc842995119
