@@ -1,40 +1,102 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "Ember 'n0emis' Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] netbox: init at 3.1.10
-Date: Thu, 03 Mar 2022 13:32:25 +0000
-Message-ID: <162624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.social-auth-core: init at 4.2.0
+Date: Thu, 03 Mar 2022 13:32:26 +0000
+Message-ID: <162624.patch.6959e91eb6b1@nixpkgs.nixlore.dev>
+In-Reply-To: <162624@nixpkgs.nixlore.dev>
+References: <162624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624/commits/6959e91eb6b1f1b5f34aee87bf3e4c2182e44ee5
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #77448
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162624
-base-commit: 0a2ae8bc533dc4320f8460949ec154398800fb09
+ .../social-auth-core/default.nix              | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/social-auth-core/default.nix
+
+diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
+new file mode 100644
+index 000000000000..ede138218e01
+--- /dev/null
++++ b/pkgs/development/python-modules/social-auth-core/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests
++, oauthlib
++, requests_oauthlib
++, pyjwt
++, cryptography
++, defusedxml
++, python3-openid
++, python-jose
++, python3-saml
++, pytestCheckHook
++, httpretty
++}:
++
++buildPythonPackage rec {
++  pname = "social-auth-core";
++  version = "4.2.0";
++
++  src = fetchFromGitHub {
++    owner = "python-social-auth";
++    repo = "social-core";
++    rev = version;
++    sha256 = "sha256-kaL6sfAyQlzxszCEbhW7sns/mcOv0U+QgplmUd6oegQ=";
++  };
++
++  # Disable checking the code coverage
++  prePatch = ''
++    substituteInPlace social_core/tests/requirements.txt \
++      --replace "coverage>=3.6" "" \
++      --replace "pytest-cov>=2.7.1" ""
++
++    substituteInPlace tox.ini \
++      --replace "{posargs:-v --cov=social_core}" "{posargs:-v}"
++  '';
++
++  propagatedBuildInputs = [
++    requests
++    oauthlib
++    requests_oauthlib
++    pyjwt
++    cryptography
++    defusedxml
++    python3-openid
++    python-jose
++    python3-saml
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    httpretty
++  ];
++
++  pythonImportsCheck = [ "social_core" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/python-social-auth/social-core";
++    description = "Python Social Auth - Core";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ n0emis ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 57a1e39a5ac2..4b0394cc759d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9379,6 +9379,8 @@ in {
+ 
+   socketio-client = callPackage ../development/python-modules/socketio-client { };
+ 
++  social-auth-core = callPackage ../development/python-modules/social-auth-core { };
++
+   socialscan = callPackage ../development/python-modules/socialscan { };
+ 
+   socid-extractor =  callPackage ../development/python-modules/socid-extractor { };
