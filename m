@@ -1,24 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lapce
-Date: Thu, 03 Mar 2022 13:57:03 +0000
-Message-ID: <162630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] python310Packages.treq: 21.5.0 -> 22.1.0
+Date: Thu, 03 Mar 2022 14:01:50 +0000
+Message-ID: <162631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162630
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162631
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Lightning-fast and Powerful Code Editor written in Rust.
+Bot-based backport to `release-21.11`, triggered by a label in #157505.
 
-**Metadata**
-
-* homepage URL: https://lapce.dev/
-* source URL: https://github.com/lapce/lapce
-* license: Apache-2.0
-* platforms: linux
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/162630
+GitHub: https://github.com/NixOS/nixpkgs/pull/162631
+base-commit: ed02c2ba0384b2800db41333045a6fb781f12aac
