@@ -1,40 +1,122 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devpi-client: add missing input, switch to pytestCheckHook
-Date: Thu, 03 Mar 2022 12:18:15 +0000
-Message-ID: <162614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devpi-client: add missing input, switch to pytestCheckHook
+Date: Thu, 03 Mar 2022 12:18:16 +0000
+Message-ID: <162614.patch.b543a5e27db6@nixpkgs.nixlore.dev>
+In-Reply-To: <162614@nixpkgs.nixlore.dev>
+References: <162614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162614/commits/b543a5e27db60f05cd8cb924e9d5af64c9f5bc26
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/167846556)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162614
-base-commit: ef7ad5789eeea31c171a9cf80521766a8e3b6c7b
+ .../tools/devpi-client/default.nix            | 66 ++++++++++++-------
+ 1 file changed, 42 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/tools/devpi-client/default.nix b/pkgs/development/tools/devpi-client/default.nix
+index 2b122326bfe5..863336257251 100644
+--- a/pkgs/development/tools/devpi-client/default.nix
++++ b/pkgs/development/tools/devpi-client/default.nix
+@@ -1,26 +1,24 @@
+ { lib
++, argon2-cffi-bindings
+ , buildPythonApplication
++, check-manifest
++, devpi-common
++, devpi-server
+ , fetchPypi
+-# buildInputs
++, git
+ , glibcLocales
++, mercurial
++, mock
+ , pkginfo
+-, check-manifest
+-# propagatedBuildInputs
+-, py
+-, devpi-common
+ , pluggy
+-, setuptools
+-# CheckInputs
+-, pytest
++, py
++, pytestCheckHook
+ , pytest-flake8
+-, webtest
+-, mock
+-, devpi-server
+-, tox
++, setuptools
+ , sphinx
++, tox
++, webtest
+ , wheel
+-, git
+-, mercurial
+ }:
+ 
+ buildPythonApplication rec {
+@@ -29,24 +27,45 @@ buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "362eb26e95136a792491861cc2728d14a6309a9d4c4f13a7b9c3e6fd39de58ec";
++    hash = "sha256-Ni6ybpUTankkkYYcwnKNFKYwmp1MTxOnucPm/TneWOw=";
+   };
+ 
+-  buildInputs = [ glibcLocales ];
++  buildInputs = [
++    glibcLocales
++  ];
+ 
+-  propagatedBuildInputs = [ py devpi-common pluggy setuptools check-manifest pkginfo ];
++  propagatedBuildInputs = [
++    argon2-cffi-bindings
++    check-manifest
++    devpi-common
++    pkginfo
++    pluggy
++    py
++    setuptools
++  ];
+ 
+   checkInputs = [
+-    pytest pytest-flake8 webtest mock
+-    devpi-server tox
+-    sphinx wheel git mercurial
++    devpi-server
++    git
++    mercurial
++    mock
++    pytestCheckHook
++    pytest-flake8
++    sphinx
++    tox
++    webtest
++    wheel
+   ];
+ 
+-  # --fast skips tests which try to start a devpi-server improperly
+-  checkPhase = ''
+-    HOME=$TMPDIR py.test --fast
++  preCheck = ''
++    export HOME=$(mktemp -d);
+   '';
+ 
++  pytestFlagsArray = [
++    # --fast skips tests which try to start a devpi-server improperly
++    "--fast"
++  ];
++
+   LC_ALL = "en_US.UTF-8";
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -57,5 +76,4 @@ buildPythonApplication rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ lewo makefu ];
+   };
+-
+ }
