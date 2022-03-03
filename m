@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] php: Update extensions and packages
-Date: Thu, 03 Mar 2022 15:47:35 +0000
-Message-ID: <158098.r899115082@nixpkgs.nixlore.dev>
-In-Reply-To: <158098@nixpkgs.nixlore.dev>
-References: <158098@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 17:02:56 +0000
+Message-ID: <158098.rc818866948@nixpkgs.nixlore.dev>
+In-Reply-To: <158098.rc818787756@nixpkgs.nixlore.dev>
+References: <158098@nixpkgs.nixlore.dev> <158098.rc818787756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#pullrequestreview-899115082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158098#discussion_r818866948
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+> @@ -1,13 +1,11 @@
+> [...]
+>    version = "2.2.7";
+> -in
+> -mkDerivation {
+> -  inherit pname version;
+>  
+>    src = fetchurl {
+> -    url = "https://getcomposer.org/download/${version}/composer.phar";
+> +    url = "https://github.com/${pname}/${pname}/releases/download/${version}/composer.phar";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Why is this even done to begin with? The original URL should be the official upstream source, right?
