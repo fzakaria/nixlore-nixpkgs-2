@@ -1,67 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python310Packages.treq: 21.5.0 -> 22.1.0
-Date: Thu, 03 Mar 2022 14:15:54 +0000
-Message-ID: <162631.c1058084823@nixpkgs.nixlore.dev>
-In-Reply-To: <162631@nixpkgs.nixlore.dev>
-References: <162631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.base_0_12: Add dune_1 to build inputs for dune.configurator
+Date: Thu, 03 Mar 2022 14:20:14 +0000
+Message-ID: <162636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162631#issuecomment-1058084823
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162636
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaks `python3Packages.klein` @exarkun
-```
-klein.test.test_form
-  TestForms
-    test_cookieWithToken ...                                             [FAIL]
-```
-```
-[FAIL]
-Traceback (most recent call last):
-  File "/nix/store/jq6cv7aaqs4zygddddvcx2aklahyyjx1-python3.9-klein-21.8.0/lib/python3.9/site-packages/klein/test/test_form.py", line 763, in test_cookieWithToken
-    self.assertEqual(to.calls, [("hello", 1234)])
-  File "/nix/store/dv9mv0fmmhkbxczqflhcq6ifvkcvyr72-python3.9-Twisted-21.7.0/lib/python3.9/site-packages/twisted/trial/_synctest.py", line 424, in assertEqual
-    super().assertEqual(first, second, msg)
-  File "/nix/store/cgxc3jz7idrb1wnb2lard9rvcx6aw2si-python3-3.9.6/lib/python3.9/unittest/case.py", line 831, in assertEqual
-    assertion_func(first, second, msg=msg)
-  File "/nix/store/cgxc3jz7idrb1wnb2lard9rvcx6aw2si-python3-3.9.6/lib/python3.9/unittest/case.py", line 1037, in assertListEqual
-    self.assertSequenceEqual(list1, list2, msg, seq_type=list)
-  File "/nix/store/cgxc3jz7idrb1wnb2lard9rvcx6aw2si-python3-3.9.6/lib/python3.9/unittest/case.py", line 1019, in assertSequenceEqual
-    self.fail(msg)
-twisted.trial.unittest.FailTest: Lists differ: [] != [('hello', 1234)]
+###### Motivation for this change
 
-Second list contains 1 additional elements.
-First extra element 0:
-('hello', 1234)
+`ppx_let` was broken for OCaml 4.07 by #161344.
+This change fixes the breakage by adding a force override to build with dune 2, This is useful when it's used in janestreet libs 0.12 where it's problematic.
 
-- []
-+ [('hello', 1234)]
+###### Things done
 
-klein.test.test_form.TestForms.test_cookieWithToken
-```
-  2 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python38Packages.klein
-- python39Packages.klein
-
-  16 packages built:
-
-- buildbot (python39Packages.buildbot)
-- buildbot-full (python39Packages.buildbot-full)
-- buildbot-ui (python39Packages.buildbot-ui)
-- gnome-keysign
-- magic-wormhole (python39Packages.magic-wormhole)
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- python38Packages.buildbot
-- python38Packages.buildbot-full
-- python38Packages.buildbot-ui
-- python38Packages.magic-wormhole
-- python38Packages.magic-wormhole-mailbox-server
-- python38Packages.treq
-- python39Packages.magic-wormhole-mailbox-server
-- python39Packages.treq
-- tahoe-lafs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162636
+base-commit: eda91ea70dd0ea08ec2ff41162faf78e4613df35
