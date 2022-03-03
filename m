@@ -1,27 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: backport 9p-darwin to v6.2.0
-Date: Thu, 03 Mar 2022 14:14:14 +0000
-Message-ID: <162243.rc818696011@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 14:14:16 +0000
+Message-ID: <162243.rc818696044@nixpkgs.nixlore.dev>
 In-Reply-To: <162243.patch.acd6320ac3b8@nixpkgs.nixlore.dev>
 References: <162243@nixpkgs.nixlore.dev> <162243.patch.acd6320ac3b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#discussion_r818696011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#discussion_r818696044
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -113,6 +128,13 @@ stdenv.mkDerivation rec {
+> @@ -88,14 +88,29 @@ stdenv.mkDerivation rec {
 > [...]
->        --replace 'has_statx = cc.links(statx_test)' 'has_statx = false'
-> +  '' + lib.optionalString stdenv.isDarwin ''
-> +    # Can likely be removed when updating derivation to 7.0
-> +    # Seems similar to https://github.com/containers/podman/issues/8016#issuecomment-1044945831
-> +    # If issue remains with 7.0, may need to be fixed upstream, or derivation may need other fix
-> +    # to stop setting CONFIG_LINUX.
-> +    sed -i "/fs_ss.add(when: 'CONFIG_LINUX', if_true: files('9p-util-linux.c'))/d" \
-> +        hw/9pfs/meson.build
+> +    #
+> +    # QEMU upstream does not demand compatibility to pre-10.13, so 9p-darwin
+> +    # support on nixrequires utimensat fallback. The final commit in this patch
+> +    # set (f787ff6c128da93c2fd2ae92add20617a9941b48) was removed during the
+> +    # process of upstreaming this functionality, and will still be needed in nix
+> +    # until the macOS SDK reaches 10.13+.
+> +    (fetchpatch {
+> +      url = "https://github.com/willcohen/qemu/compare/v6.2.0..f787ff6c128da93c2fd2ae92add20617a9941b48.diff";
 
-I don't much like this, but as long as it's temporary (until 7.0) I think it's fine.
+Can we fetch this from the QEMU 9p.next tree instead? Just because it's a little more official. https://github.com/cschoenebeck/qemu/commits/9p.next
