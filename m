@@ -1,15 +1,15 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mill: allow to override jre/jdk easily
-Date: Thu, 03 Mar 2022 04:52:08 +0000
-Message-ID: <162471.c1057664995@nixpkgs.nixlore.dev>
-In-Reply-To: <162471@nixpkgs.nixlore.dev>
-References: <162471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang13Stdenv: init
+Date: Thu, 03 Mar 2022 05:16:22 +0000
+Message-ID: <162346.merged.1646284582@nixpkgs.nixlore.dev>
+In-Reply-To: <162346@nixpkgs.nixlore.dev>
+References: <162346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162471#issuecomment-1057664995
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162346
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh does that work? 😯 I'm away from my computer until Sunday eve, I'll definitely try that, thanks @Artturin!
+Merged into master as ea27b2243bfacde2ed3fa05efdcc2bc842995119.
