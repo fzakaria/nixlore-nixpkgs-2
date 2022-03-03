@@ -1,27 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sanctity: init at 1.2.1
-Date: Thu, 03 Mar 2022 15:31:02 +0000
-Message-ID: <162007.rc818773082@nixpkgs.nixlore.dev>
-In-Reply-To: <162007.rc818759627@nixpkgs.nixlore.dev>
-References: <162007@nixpkgs.nixlore.dev> <162007.rc818759627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
+Date: Thu, 03 Mar 2022 15:31:16 +0000
+Message-ID: <161985.c1058160144@nixpkgs.nixlore.dev>
+In-Reply-To: <161985@nixpkgs.nixlore.dev>
+References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007#discussion_r818773082
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#issuecomment-1058160144
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sanctity/default.nix b/pkgs/tools/misc/sanctity/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "sanctity";
-> +  version = "0.7.3";
-> +
-> +  src = fetchGit {
-> +    url = "https://codeberg.org/papojari/sanctity.git";
-> +    ref = "refs/tags/v0.7.3";
-> +  };
-
-What the heck why are the other commits gone? I just squashed.
+@zowoq ping, lets get this merged?
