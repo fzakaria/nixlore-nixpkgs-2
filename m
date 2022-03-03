@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-compute: 26.0.0 -> 26.1.0
-Date: Thu, 03 Mar 2022 15:35:31 +0000
-Message-ID: <162645.patch.12a5c20c8942@nixpkgs.nixlore.dev>
-In-Reply-To: <162645@nixpkgs.nixlore.dev>
-References: <162645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery: 2.34.0 -> 2.34.1
+Date: Thu, 03 Mar 2022 15:35:45 +0000
+Message-ID: <162615.r899097893@nixpkgs.nixlore.dev>
+In-Reply-To: <162615@nixpkgs.nixlore.dev>
+References: <162615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162645/commits/12a5c20c894229b1d7d164ee607f89d9980aa99c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162615#pullrequestreview-899097893
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 3038f8720e70..3dbb8f5a87ab 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "26.0.0";
-+  version = "26.1.0";
-   pname = "azure-mgmt-compute";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-nGot8UIeL0DNuw5+v7XmLjrNiJMfpsk1z2K2Tdo4Q+s=";
-+    sha256 = "sha256-K63nT8sx2PCIFhc+1eCAs/ItESbv9xA+8GDn2hZCJHU=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 162615 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.google-cloud-bigquery
+- python39Packages.google-cloud-bigquery
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
