@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.22.2 -> 1.22.4
-Date: Thu, 03 Mar 2022 19:08:39 +0000
-Message-ID: <161401.c1058392718@nixpkgs.nixlore.dev>
-In-Reply-To: <161401@nixpkgs.nixlore.dev>
-References: <161401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-02-22
+Date: Thu, 03 Mar 2022 19:16:23 +0000
+Message-ID: <161366.c1058399222@nixpkgs.nixlore.dev>
+In-Reply-To: <161366@nixpkgs.nixlore.dev>
+References: <161366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161401#issuecomment-1058392718
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366#issuecomment-1058399222
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+https://shells.darmstadt.ccc.de/~hexa/1746103.html
