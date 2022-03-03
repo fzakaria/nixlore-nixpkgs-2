@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.eclipse-java: fix browsing on https pages
-Date: Wed, 02 Mar 2022 23:29:35 +0000
-Message-ID: <162016.merged.1646263775@nixpkgs.nixlore.dev>
-In-Reply-To: <162016@nixpkgs.nixlore.dev>
-References: <162016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htop: add test with expect
+Date: Thu, 03 Mar 2022 00:13:24 +0000
+Message-ID: <161853.c1057528648@nixpkgs.nixlore.dev>
+In-Reply-To: <161853@nixpkgs.nixlore.dev>
+References: <161853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162016
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161853#issuecomment-1057528648
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e8364f5830d337d5b020528872da17032c6745e.
+This is awesome, but it times out on ofborg on macOS. Any idea why it would hang?
+Otherwise, disabling on darwin seems acceptable.
