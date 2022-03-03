@@ -1,27 +1,23 @@
 From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Thu, 03 Mar 2022 02:39:04 +0000
-Message-ID: <161788.rc818266753@nixpkgs.nixlore.dev>
-In-Reply-To: <161788.rc815828294@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev> <161788.rc815828294@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 02:40:52 +0000
+Message-ID: <161788.rc818267488@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.rc817109215@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.rc817109215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r818266753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r818267488
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/calamares-nixos-extensions/default.nix b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    cp -r config/* $out/share/calamares/
-> +    cp -r branding $out/share/calamares/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Calamares modules for NixOS";
-> +    license = with licenses; [ gpl3Plus bsd2 ];
-> +    platforms = platforms.linux;
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -35,7 +35,7 @@ with lib;
+>    # Enable sound in graphical iso's.
+>    hardware.pulseaudio.enable = true;
+>  
+> -  environment.systemPackages = [
+> +  environment.defaultPackages = [
 
-For the maintainer, I'm unsure who to add. Should I just add myself?
+Tested installation with the change and appears to work without issue
