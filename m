@@ -1,23 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aws: 4.2.0 -> 4.3.0
-Date: Thu, 03 Mar 2022 15:07:46 +0000
-Message-ID: <162640.c1058136176@nixpkgs.nixlore.dev>
-In-Reply-To: <162640@nixpkgs.nixlore.dev>
-References: <162640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convco: 0.3.8 -> 0.3.9
+Date: Thu, 03 Mar 2022 15:08:03 +0000
+Message-ID: <162563.r899057086@nixpkgs.nixlore.dev>
+In-Reply-To: <162563@nixpkgs.nixlore.dev>
+References: <162563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162640#issuecomment-1058136176
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162563#pullrequestreview-899057086
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162640` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Thanks!
 
-- terraform-full
-
-  1 package built:
-
-- terraform-providers.aws
+Reviewed-by: Hoverbear <Hoverbear@users.noreply.github.com>
