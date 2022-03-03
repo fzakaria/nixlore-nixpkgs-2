@@ -1,22 +1,17 @@
-From: "psydvl" <psydvl@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitignore: add .envrc
-Date: Thu, 03 Mar 2022 04:11:21 +0000
-Message-ID: <162462.c1057646714@nixpkgs.nixlore.dev>
-In-Reply-To: <162462@nixpkgs.nixlore.dev>
-References: <162462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clightning: add darwin support
+Date: Thu, 03 Mar 2022 04:44:06 +0000
+Message-ID: <162395.c1057662142@nixpkgs.nixlore.dev>
+In-Reply-To: <162395@nixpkgs.nixlore.dev>
+References: <162395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162462#issuecomment-1057646714
-X-GitHub-Login: psydvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162395#issuecomment-1057662142
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a small one file: 
-``` "console"
-export NIXPKGS_GIT=$PWD
-```
+@prusnak thanks, that suggestion worked.
 
-And using it like this: `nix-shell -I nixpkgs=$NIXPKGS_GIT -p programToTest`
-So, mine, probably, not best to start
-Also, I think each maintainer may have different values for packages in their interest
+@nepet please patch use postPatch to change the source instead of overriding the sed derivation.
