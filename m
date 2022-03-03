@@ -1,20 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.base_0_12: Add dune_1 to build inputs for dune.configurator
-Date: Thu, 03 Mar 2022 14:36:44 +0000
-Message-ID: <162636.r899011377@nixpkgs.nixlore.dev>
-In-Reply-To: <162636@nixpkgs.nixlore.dev>
-References: <162636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thermald: disable -Werror
+Date: Thu, 03 Mar 2022 14:44:17 +0000
+Message-ID: <162568.c1058112804@nixpkgs.nixlore.dev>
+In-Reply-To: <162568@nixpkgs.nixlore.dev>
+References: <162568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162636#pullrequestreview-899011377
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162568#issuecomment-1058112804
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This looks really wrong.
-
-Here is a suspicious change in the other PR:
-https://github.com/nixOS/nixpkgs/commit/a13cdfe520d87db401dd000fbd67cad728162a60#diff-d4cd7e64992766eaf78d6937055c74118c78eb50eed2c992e948f5c4f05a0544R10
+@ymatsiuk  I'm pulling your branch as an overlay and then I try to rebuild my system. I didn't pay attention and called it with `super.python3Packages.callPackage`. Sorry my mistake.
