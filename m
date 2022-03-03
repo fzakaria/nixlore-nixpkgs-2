@@ -1,27 +1,17 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-11-12
-Date: Thu, 03 Mar 2022 01:37:17 +0000
-Message-ID: <162522.rc818243355@nixpkgs.nixlore.dev>
-In-Reply-To: <162522.patch.2b0cf6d5d42d@nixpkgs.nixlore.dev>
-References: <162522@nixpkgs.nixlore.dev> <162522.patch.2b0cf6d5d42d@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 01:37:56 +0000
+Message-ID: <162522.r898359575@nixpkgs.nixlore.dev>
+In-Reply-To: <162522@nixpkgs.nixlore.dev>
+References: <162522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162522#discussion_r818243355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162522#pullrequestreview-898359575
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/kakoune-cr/default.nix b/pkgs/tools/misc/kakoune-cr/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  postInstall = ''
-> +    install -Dm555 share/kcr/commands/*/kcr-* -t $out/bin
-> +    install -Dm444 share/kcr/applications/kcr.desktop -t $out/share/applications
-> +    install -Dm444 ${icon} $out/share/icons/hicolor/scalable/apps/kcr.svg
-> +    cp -r share/kcr $out/share/
-> +  '';
-> +
-> +  doInstallCheck = false;
+Changes requested.
 
-Why?
+A few minor things need addressing
