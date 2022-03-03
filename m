@@ -1,17 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python39Packages.opensfm: init at 0.5.2
-Date: Wed, 02 Mar 2022 13:34:13 +0000
-Message-ID: <152957.c1056937480@nixpkgs.nixlore.dev>
-In-Reply-To: <152957@nixpkgs.nixlore.dev>
-References: <152957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
+Date: Thu, 03 Mar 2022 09:17:17 +0000
+Message-ID: <152733.c1057836075@nixpkgs.nixlore.dev>
+In-Reply-To: <152733@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152957#issuecomment-1056937480
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#issuecomment-1057836075
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thank you for all of your comments and advice, this has been a pleasant journey
+Result of `nixpkgs-review pr 152733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The derivation can still see some improvement, but I'll try to get the remaining patches upstream first!
+  1 package built:
+
+- soundconverter
