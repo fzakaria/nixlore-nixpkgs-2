@@ -1,31 +1,23 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyprecice: Remove import check
-Date: Thu, 03 Mar 2022 18:13:58 +0000
-Message-ID: <162659.patch.4e4f41e146a4@nixpkgs.nixlore.dev>
-In-Reply-To: <162659@nixpkgs.nixlore.dev>
-References: <162659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyprecice: fix typo
+Date: Thu, 03 Mar 2022 18:14:08 +0000
+Message-ID: <162560.rc818935063@nixpkgs.nixlore.dev>
+In-Reply-To: <162560.rc818371715@nixpkgs.nixlore.dev>
+References: <162560@nixpkgs.nixlore.dev> <162560.rc818371715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162659/commits/4e4f41e146a4b71563dd8c54666e5e6da296dd02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162560#discussion_r818935063
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyprecice/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pyprecice/default.nix b/pkgs/development/python-modules/pyprecice/default.nix
+> @@ -15,7 +15,7 @@ buildPythonPackage rec {
+>    propagatedBuildInputs = [ numpy mpi4py precice ];
+>  
+>    doCheck = false; # Disable Test because everything depends on open mpi which requires network.
+> -  pythonImportChecks = [ "precice" ];
+> +  pythonImportsCheck = [ "precice" ];
 
-diff --git a/pkgs/development/python-modules/pyprecice/default.nix b/pkgs/development/python-modules/pyprecice/default.nix
-index 9f2c457bc753..7c278d6e1be9 100644
---- a/pkgs/development/python-modules/pyprecice/default.nix
-+++ b/pkgs/development/python-modules/pyprecice/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ numpy mpi4py precice ];
- 
-   doCheck = false; # Disable Test because everything depends on open mpi which requires network.
--  pythonImportChecks = [ "precice" ];
-+  # Do not use pythonImportsCheck because this will also initialize mpi which requires a network interface
- 
-   meta = with lib; {
-     description = "Python language bindings for preCICE";
+https://github.com/NixOS/nixpkgs/pull/162560
