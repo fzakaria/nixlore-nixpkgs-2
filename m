@@ -1,16 +1,15 @@
-From: "aisamu" <aisamu@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package npm separately, or allow override in nodejs packages
-Date: Fri, 25 Feb 2022 17:33:59 +0000
-Message-ID: <129632.c1051053640@nixpkgs.nixlore.dev>
-In-Reply-To: <129632@nixpkgs.nixlore.dev>
-References: <129632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systembus-notify: introduce module
+Date: Thu, 03 Mar 2022 01:45:30 +0000
+Message-ID: <130003.c1057577071@nixpkgs.nixlore.dev>
+In-Reply-To: <130003@nixpkgs.nixlore.dev>
+References: <130003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129632#issuecomment-1051053640
-X-GitHub-Login: aisamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003#issuecomment-1057577071
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into a similar issue! 
-The quick "fix" was to add `nodePackages.npm` explicitly (and _before_ node), but suspect this might have other implications/have limited applicability.
+What is the output of `systemctl --user status graphical-session.target` ?
