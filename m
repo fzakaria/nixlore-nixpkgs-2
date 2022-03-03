@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nomad: fix multi-plugin-dir path
-Date: Tue, 01 Mar 2022 01:46:57 +0000
-Message-ID: <147670.c1054894067@nixpkgs.nixlore.dev>
-In-Reply-To: <147670@nixpkgs.nixlore.dev>
-References: <147670@nixpkgs.nixlore.dev>
+Subject: Re: Trouble running waydroid
+Date: Thu, 03 Mar 2022 10:55:52 +0000
+Message-ID: <147596.c1057923783@nixpkgs.nixlore.dev>
+In-Reply-To: <147596@nixpkgs.nixlore.dev>
+References: <147596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147670#issuecomment-1054894067
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147596#issuecomment-1057923783
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@CajuM I'm` having the same issue as the above poster.  
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/446
+Here's the logcat output:
+https://gist.github.com/tgunnoe/72f772084b676fc8b70bc7c271440112
+
+I tried switching from nixos-unstable's latest kernel to xanmod and added `"binder_linux" `to `boot.kernelModules`, troubleshooted with directory steps above, etc.  Not sure what's missing
