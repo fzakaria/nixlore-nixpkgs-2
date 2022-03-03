@@ -1,32 +1,41 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "darwin.apple_sdk.frameworks.IOSurface: use Libsystem instead of xpc (#161561)"
-Date: Thu, 03 Mar 2022 21:31:00 +0000
-Message-ID: <162677.patch.371463be00b5@nixpkgs.nixlore.dev>
-In-Reply-To: <162677@nixpkgs.nixlore.dev>
-References: <162677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssh_hpn: 8.8p1 -> 8.9p1
+Date: Thu, 03 Mar 2022 21:31:04 +0000
+Message-ID: <162678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162677/commits/371463be00b5a2121811daeb36898efa468cb3ed
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162678
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 92074a45f308a1c42de2c57233471bfd7cc6189c.
----
- pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-index 5f26a14341f5..96c0475c087e 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
-@@ -89,7 +89,7 @@
-   IOBluetooth                      = { inherit CoreBluetooth IOKit; };
-   IOBluetoothUI                    = { inherit IOBluetooth; };
-   IOKit                            = {};
--  IOSurface                        = { inherit IOKit Libsystem; };
-+  IOSurface                        = { inherit IOKit xpc; };
-   IOUSBHost                        = {};
-   IdentityLookup                   = {};
-   ImageCaptureCore                 = {};
+Update HPN patch from the latest HPN patch from The FreeBSD project.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162678
+base-commit: 51ceca24be1958d2ab9385b3d56162658a5c98cd
