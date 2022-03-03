@@ -1,49 +1,25 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "bartsch" <bartsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: Add patch to avoid segfault
-Date: Thu, 03 Mar 2022 16:15:10 +0000
-Message-ID: <162650.patch.f83fd1f3ce33@nixpkgs.nixlore.dev>
-In-Reply-To: <162650@nixpkgs.nixlore.dev>
-References: <162650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: Add Olimex A20 OLinuXino Lime2 with eMMC
+Date: Thu, 03 Mar 2022 16:27:05 +0000
+Message-ID: <162605.c1058231075@nixpkgs.nixlore.dev>
+In-Reply-To: <162605@nixpkgs.nixlore.dev>
+References: <162605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162650/commits/f83fd1f3ce339b39fb3110e6c5830625919739d5
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162605#issuecomment-1058231075
+X-GitHub-Login: bartsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waybar segfaults at startup when a keyboard layout is used that is
-somehow unknown to waybar.
+> > I made the eMMC version default, because ["Since rev. K all Lime2 boards are equipped with SPI NOR flash."](https://linux-sunxi.org/Olimex_A20-OLinuXino-Lime2#Booting_from_SPI_Flash) and I've a rev. K.
+> 
+> SPI NOR Flash is unrelated to eMMC.
 
-See https://github.com/Alexays/Waybar/pull/1406
----
- pkgs/applications/misc/waybar/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Then they mix it up on the page I'm linking to, which in turn links to a page talking about eMMC.
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 5e5e1bead5a1..ddaa9006f95c 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , meson
- , pkg-config
- , ninja
-@@ -39,6 +40,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-yXvT9NMXtUxr9VVLADoL6PUOMko5yFFc51zNsfHz6S4=";
-   };
- 
-+  patches = [
-+    # Note: remove for version > 0.9.9
-+    (fetchpatch {
-+      url = "https://github.com/Alexays/Waybar/commit/96caa9f094f26755217156a77f4d5bf4a46ce91b.patch";
-+      sha256 = "sha256-p8X1JZLNHUUy7Qn1gebWVozl+55SPePlyNfJLBw0rTY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson ninja pkg-config scdoc wrapGAppsHook
-   ] ++ lib.optional withMediaPlayer gobject-introspection;
+> I'm not sure either what you mean by "made the eMMC version default", I don't see a default here, only a new build added. Which is fine.
+
+I've meant, there's an uboot config for the Lime2 without eMMC: ```A20-OLinuXino-Lime2_defconfig```
+But, I've used the one with eMMC: ```A20-OLinuXino-Lime2-eMMC_defconfig```
+Though, I just named the build: ```ubootA20OlinuxinoLime2```
