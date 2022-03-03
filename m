@@ -1,41 +1,67 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Improve src meta position
-Date: Thu, 03 Mar 2022 11:36:24 +0000
-Message-ID: <162609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchurl: Set meta.position to caller pos
+Date: Thu, 03 Mar 2022 11:36:25 +0000
+Message-ID: <162609.patch.58c4b02ebac8@nixpkgs.nixlore.dev>
+In-Reply-To: <162609@nixpkgs.nixlore.dev>
+References: <162609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162609/commits/58c4b02ebac8ea4be90f1d2fc391dcd9a30276f9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make source pin locations easier to find. Mostly useful with generated code.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162609
-base-commit: a6bba0562d9d1fe47dfb75cba3e8513b31e064bd
+ pkgs/build-support/fetchurl/default.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 776089dab999..f2e69a2ce022 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -4,6 +4,8 @@
+ 
+ let
+ 
++  inherit (builtins) unsafeGetAttrPos;
++
+   mirrors = import ./mirrors.nix;
+ 
+   # Write the list of mirrors to a file that we can reuse between
+@@ -37,6 +39,7 @@ let
+ 
+ in
+ 
++args@
+ { # URL to fetch.
+   url ? ""
+ 
+@@ -98,6 +101,15 @@ in
+ 
+   # Additional packages needed as part of a fetch
+ , nativeBuildInputs ? [ ]
++
++  # Source position for meta.position
++, pos ?
++    if (args?sha256) then unsafeGetAttrPos "sha256" args
++    else if (args?sha1) then unsafeGetAttrPos "sha1" args
++    else if (args?sha512) then unsafeGetAttrPos "sha512" args
++    else if (args?md5) then unsafeGetAttrPos "md5" args
++    else if (args?url) then unsafeGetAttrPos "url" args
++    else null
+ }:
+ 
+ assert sha512 != "" -> builtins.compareVersions "1.11" builtins.nixVersion <= 0;
+@@ -161,6 +173,9 @@ stdenvNoCC.mkDerivation {
+     curlOpts="$curlOpts --netrc-file $PWD/netrc"
+   '';
+ 
+-  inherit meta;
+-  inherit passthru;
++  inherit
++    meta
++    passthru
++    pos
++    ;
+ }
