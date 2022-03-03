@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Python updates 2022-02-15
-Date: Thu, 03 Mar 2022 20:50:43 +0000
-Message-ID: <160067.c1058484736@nixpkgs.nixlore.dev>
-In-Reply-To: <160067@nixpkgs.nixlore.dev>
-References: <160067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: only build on linux
+Date: Thu, 03 Mar 2022 22:23:50 +0000
+Message-ID: <160241.c1058565422@nixpkgs.nixlore.dev>
+In-Reply-To: <160241@nixpkgs.nixlore.dev>
+References: <160241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160067#issuecomment-1058484736
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160241#issuecomment-1058565422
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see two different tests failing with that update, maybe we should just disable those.
+For some reason I can't see hydra at the moment so I can't be sure but it is highly unlikely it was caused by this, probably just a flaky build that needs to be restarted, I'll check hydra again in a few hours.
