@@ -1,31 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Thu, 03 Mar 2022 17:40:18 +0000
-Message-ID: <161788.rc818903674@nixpkgs.nixlore.dev>
-In-Reply-To: <161788.rc815828294@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev> <161788.rc815828294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voms: init at 2021-05-04, xrootd: add voms support
+Date: Thu, 03 Mar 2022 17:47:09 +0000
+Message-ID: <161732.c1058317243@nixpkgs.nixlore.dev>
+In-Reply-To: <161732@nixpkgs.nixlore.dev>
+References: <161732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r818903674
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161732#issuecomment-1058317243
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/calamares-nixos-extensions/default.nix b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    cp -r config/* $out/share/calamares/
-> +    cp -r branding $out/share/calamares/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Calamares modules for NixOS";
-> +    license = with licenses; [ gpl3Plus bsd2 ];
-> +    platforms = platforms.linux;
+Update: The error comes from `xrootd`, and can be reproduced by running `xrdcp -vd 3` against a `root://` URL on LXPLUS.
 
-if you want to maintain it, sure.
-
-for such an important component it would be good to have at least 2 maintainers.
-
-maybe @manveru (current maintainer of calamares package) can do that too?
+It complains in the debug message that `libXrdSec-5.so` is missing, whereas the outpath of `xrootd.out` is already presented.
