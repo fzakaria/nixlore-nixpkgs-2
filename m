@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.radios: init at 0.1.0
-Date: Thu, 03 Mar 2022 02:12:34 +0000
-Message-ID: <162419.closed.1646273554@nixpkgs.nixlore.dev>
-In-Reply-To: <162419@nixpkgs.nixlore.dev>
-References: <162419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/os-release: generate from attrset
+Date: Thu, 03 Mar 2022 02:45:26 +0000
+Message-ID: <162168.r898390925@nixpkgs.nixlore.dev>
+In-Reply-To: <162168@nixpkgs.nixlore.dev>
+References: <162168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162419
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162168#pullrequestreview-898390925
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I like it 👍
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
