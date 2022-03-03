@@ -1,32 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Introduce `lib.updateManyAttrsByPath`
-Date: Thu, 03 Mar 2022 15:06:15 +0000
-Message-ID: <147077.c1058134616@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 17:01:01 +0000
+Message-ID: <147077.c1058263779@nixpkgs.nixlore.dev>
 In-Reply-To: <147077@nixpkgs.nixlore.dev>
 References: <147077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#issuecomment-1058134616
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#issuecomment-1058263779
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> RFC
+@Profpatsch Your `mergePatch` looks nice. There are some small differences I want to point out:
+- `mergePatch` can't set fields to `null`, since it uses `null` to mean removal of an attribute
+- Since `mergePatch` isn't based on modification functions, it's easy for information to be accidentally overridden
+- `mergePatch` can only do static changes. It can't e.g. rename an attribute unless you access the previous value directly (outside of `mergePatch`)
+- Accessing nested old attribute values outside of `mergePatch` is a bit inefficient, since you need to go through the attribute path again, e.g. the following needs to access `old.a.b.c` many times:
+  ```nix
+  let old = {
+    a.b.c.x = 0;
+    a.b.c.y = 1;
+    a.b.c.z = 2;
+  }; in mergePatch old {
+    a.b.c.x = old.a.b.c.x + 1;
+    a.b.c.y = old.a.b.c.y + 1;
+    a.b.c.z = old.a.b.c.z + 1;
+  }
+  ```
+- `mergePatch` is hard to use for dynamic updates, where the attribute paths to update are only determined through some processing. That is because the patch input to `mergePatch` is a nested attribute set, which is hard to process, since there's no way to indicate when the attribute path nesting ends and the data to process starts. This relates to `mapAttrsRecursiveCond`, which I think is pretty hard to understand and use properly
 
-_IETF_ [RFC 7396](https://datatracker.ietf.org/doc/html/rfc7396). Interesting.
-
-> so I’d expect it to be proven useful in practice.
-
-I'm a teapot ;)
-But yeah, there's a non-zero chance a Nix user may encounter it somewhere.
-
-Both algorithms are useful.
-
-In my experience working with functions like these, you want to use the least powerful function that satisfies your requirements, as it is generally the simplest and fastest. The latter is relevant for `lib` code like the module system.
-
-So I'm also in favor of having both.
-
-> https://code.tvl.fyi/tree/users/Profpatsch/lens.nix?id=4b5271e69851dcbf42794c3a1056a57b80a89041#n106
-
-Profpatsch patching profunctors? :D quite a mouthful
+Major advantage to `mergePatch` is that it is much simpler to use for static updates (where it should also be faster), and that it has a proper specification backing it. So I think it would probably also be worthwhile to have it in nixpkgs, but I also think that it can't replace the function from this PR fully.
