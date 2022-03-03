@@ -1,50 +1,40 @@
-From: "yhuangh" <yhuangh@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Download nvidia driver failed.
-Date: Thu, 03 Mar 2022 13:45:13 +0000
-Message-ID: <162625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sickgear: 0.25.26 -> 0.25.28
+Date: Thu, 03 Mar 2022 13:48:13 +0000
+Message-ID: <162626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162625
-X-GitHub-Login: yhuangh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162626
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When building nvidia driver, the log tells
+###### Motivation for this change
+minor version bump, tested working on nixos-21.11
 
-```
-building '/nix/store/r0av8y74mag315g2nqnfkr168xayj2y8-NVIDIA-Linux-x86_64-495.44.run.drv'...
+###### Things done
 
-trying https://us.download.nvidia.com/XFree86/Linux-x86_64/495.44/NVIDIA-Linux-x86_64-495.44.run
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:--  0:04:21 --:--:--     0
-curl: (35) OpenSSL SSL_connect: Connection reset by peer in connection to us.download.nvidia.com:443 
-error: cannot download NVIDIA-Linux-x86_64-495.44.run from any mirror
-```
-
-Try to access `https://us.download.nvidia.com/...run-file-path...` in firefox, but it failed too. But trying `https://download.nvidia.com/...run-file-path...` is OK. This is most likely due to the Internet environment in China. How about replacing the url in [pkgs/os-specific/linux/nvidia-x11/generic.nix](https://github.com/NixOS/nixpkgs/blob/634141959076a8ab69ca2cca0f266852256d79ee/pkgs/os-specific/linux/nvidia-x11/generic.nix) to `https://download.nvidia.com/...run-file-path...`?
-
-### Steps to reproduce
-1. add `services.xserver.videoDrivers = [ "nvidia" ];` in configurations.nix
-2. `# nixos-rebuild boot`
-
-
-## Technical details
-
-```
-yh@nixos ~ [1]> nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/977rrqjf3hfda1qbqlpp2pz22m6phczy-bash-interactive-5.1-p8-dev
-copying path '/nix/store/977rrqjf3hfda1qbqlpp2pz22m6phczy-bash-interactive-5.1-p8-dev' from 'https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.102, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5.0pre20211206_d1aaa7e`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/162625
+GitHub: https://github.com/NixOS/nixpkgs/pull/162626
+base-commit: 6a7c7ec68b26027888c4b598c006a71e4685807d
