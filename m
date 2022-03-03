@@ -1,39 +1,38 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.cfn-lint: 0.56.4 -> 0.58.2
-Date: Thu, 03 Mar 2022 22:34:38 +0000
-Message-ID: <162682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.cfn-lint: 0.56.4 -> 0.58.2
+Date: Thu, 03 Mar 2022 22:34:39 +0000
+Message-ID: <162682.patch.886c14f3d41e@nixpkgs.nixlore.dev>
+In-Reply-To: <162682@nixpkgs.nixlore.dev>
+References: <162682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162682/commits/886c14f3d41e22ba6a9b740a78dfaa5ea938f5e0
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162682
-base-commit: 446a90e111594471139cb565a463f5a7aa1832d7
+ pkgs/development/python-modules/cfn-lint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index 354f90f12b6b..1c5b96ea48cd 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -19,13 +19,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "cfn-lint";
+-  version = "0.56.4";
++  version = "0.58.2";
+ 
+   src = fetchFromGitHub {
+     owner = "aws-cloudformation";
+     repo = "cfn-python-lint";
+     rev = "v${version}";
+-    sha256 = "0li8zkdvmgfxqzqs1rvd48mwim0bhjwmxlywqxjix0a43kvkvh77";
++    sha256 = "sha256-ArpvP4tbRf1fK8BPokRXqS3YyaFiOLBrR8uQHko5iKo=";
+   };
+ 
+   postPatch = ''
