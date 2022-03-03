@@ -1,40 +1,70 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agkozak-zsh-prompt: init at 3.11.1
-Date: Thu, 03 Mar 2022 17:31:36 +0000
-Message-ID: <162657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agkozak-zsh-prompt: init at 3.11.1
+Date: Thu, 03 Mar 2022 17:31:37 +0000
+Message-ID: <162657.patch.0fb036a25fa7@nixpkgs.nixlore.dev>
+In-Reply-To: <162657@nixpkgs.nixlore.dev>
+References: <162657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162657/commits/0fb036a25fa702737a0bedb0fb246938355bb13e
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162657
-base-commit: 0c5586c2f26249527c09efab70d12d7ff63a3ff1
+ .../shells/zsh/agkozak-zsh-prompt/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/shells/zsh/agkozak-zsh-prompt/default.nix
+
+diff --git a/pkgs/shells/zsh/agkozak-zsh-prompt/default.nix b/pkgs/shells/zsh/agkozak-zsh-prompt/default.nix
+new file mode 100644
+index 000000000000..91d1bd3022b2
+--- /dev/null
++++ b/pkgs/shells/zsh/agkozak-zsh-prompt/default.nix
+@@ -0,0 +1,31 @@
++{ stdenvNoCC, lib, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "agkozak-zsh-prompt";
++  version = "3.11.1";
++
++  src = fetchFromGitHub {
++    owner = "agkozak";
++    repo = "agkozak-zsh-prompt";
++    rev = "v${version}";
++    sha256 = "sha256-TOfAWxw1uIV0hKV9o4EJjOlp+jmGWCONDex86ipegOY=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    plugindir="$out/share/zsh/site-functions"
++
++    mkdir -p "$plugindir"
++    cp -r -- lib/*.zsh agkozak-zsh-prompt.plugin.zsh prompt_agkozak-zsh-prompt_setup "$plugindir"/
++  '';
++
++  meta = with lib; {
++    description = "A fast, asynchronous Zsh prompt";
++    homepage = "https://github.com/agkozak/agkozak-zsh-prompt";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ambroisie ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index efdea8b5f26c..5c14a1a815a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15967,6 +15967,8 @@ with pkgs;
+ 
+   agg = callPackage ../development/libraries/agg { };
+ 
++  agkozak-zsh-prompt = callPackage ../shells/zsh/agkozak-zsh-prompt { };
++
+   alass = callPackage ../applications/video/alass { };
+ 
+   allegro = allegro4;
