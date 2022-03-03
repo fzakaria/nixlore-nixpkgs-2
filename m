@@ -1,17 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clightning: add darwin support
-Date: Thu, 03 Mar 2022 04:44:06 +0000
-Message-ID: <162395.c1057662142@nixpkgs.nixlore.dev>
-In-Reply-To: <162395@nixpkgs.nixlore.dev>
-References: <162395@nixpkgs.nixlore.dev>
+Subject: Re: mill: allow to override jre/jdk easily
+Date: Thu, 03 Mar 2022 04:52:08 +0000
+Message-ID: <162471.c1057664995@nixpkgs.nixlore.dev>
+In-Reply-To: <162471@nixpkgs.nixlore.dev>
+References: <162471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162395#issuecomment-1057662142
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162471#issuecomment-1057664995
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak thanks, that suggestion worked.
-
-@nepet please patch use postPatch to change the source instead of overriding the sed derivation.
+Oh does that work? 😯 I'm away from my computer until Sunday eve, I'll definitely try that, thanks @Artturin!
