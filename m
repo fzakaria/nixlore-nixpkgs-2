@@ -1,36 +1,91 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_17: 1.17.7 -> 1.17.8
-Date: Thu, 03 Mar 2022 21:05:31 +0000
-Message-ID: <162671.patch.41476435dece@nixpkgs.nixlore.dev>
-In-Reply-To: <162671@nixpkgs.nixlore.dev>
-References: <162671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: put virtiofsd in bin/
+Date: Thu, 03 Mar 2022 21:06:17 +0000
+Message-ID: <162635.c1058495396@nixpkgs.nixlore.dev>
+In-Reply-To: <162635@nixpkgs.nixlore.dev>
+References: <162635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162671/commits/41476435dece2a6c419c513c7303d3da72d75add
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162635#issuecomment-1058495396
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.17.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 162635` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-index a72593587490..5c1cff94053c 100644
---- a/pkgs/development/compilers/go/1.17.nix
-+++ b/pkgs/development/compilers/go/1.17.nix
-@@ -54,11 +54,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.17.7";
-+  version = "1.17.8";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-wQjNM7c7GRGgK2l3Qd896kPgGlxOCOQJ6LOg43RdK00=";
-+    sha256 = "sha256-Lv/NiYFA2nmgYfN4TKT42LE9gR+yq+na0kBEQtq733o=";
-   };
- 
-   # perl is used for testing go vet
+  8 packages marked as broken and skipped:
+
+- aqemu
+- linuxKernel.packages.hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- multibootusb
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+
+  1 package blacklisted:
+
+- tests.nixos-functions.nixosTest-test
+
+  48 packages built:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- colima
+- cot (python39Packages.cot)
+- diffoscope
+- gnome.gnome-boxes
+- libguestfs
+- lima
+- linuxKernel.packages.linux_4_14.virtualbox
+- linuxPackages_4_14_hardened.virtualbox (linuxKernel.packages.linux_4_14_hardened.virtualbox)
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
+- linuxKernel.packages.linux_4_4.virtualbox
+- linuxKernel.packages.linux_4_9.virtualbox
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
+- linuxPackages.virtualbox (linuxKernel.packages.linux_5_15.virtualbox)
+- linuxPackages_hardened.virtualbox (linuxPackages_5_15_hardened.virtualbox)
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_5_16.virtualbox)
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxPackages_5_4_hardened.virtualbox (linuxKernel.packages.linux_5_4_hardened.virtualbox)
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_testing_bcachefs.virtualbox (linuxKernel.packages.linux_testing_bcachefs.virtualbox)
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- out-of-tree
+- python310Packages.cot
+- python310Packages.guestfs
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_full
+- qemu_kvm
+- qemu_test
+- qtemu
+- quickemu
+- solo5
+- tests.trivial-builders.references
+- vagrant
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+
+<hr>
+
+As the author of the [preceding PR](https://github.com/NixOS/nixpkgs/pull/153007) this looks mergeable. I didn't test the priority though.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-162635]$ virtiofsd --version
+virtiofsd version 6.2.0
+Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
+using FUSE kernel interface version 7.33
+```
