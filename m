@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/testing: factor out VM functionality
-Date: Tue, 01 Mar 2022 04:31:57 +0000
-Message-ID: <139788.c1055005689@nixpkgs.nixlore.dev>
-In-Reply-To: <139788@nixpkgs.nixlore.dev>
-References: <139788@nixpkgs.nixlore.dev>
+Subject: Re: Desktop entries don't update when performing `nixos-rebuild switch` after adding/removing derivations containing desktop items
+Date: Thu, 03 Mar 2022 04:30:30 +0000
+Message-ID: <139999.c1057656306@nixpkgs.nixlore.dev>
+In-Reply-To: <139999@nixpkgs.nixlore.dev>
+References: <139999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788#issuecomment-1055005689
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139999#issuecomment-1057656306
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem like a chicken and egg problem, but the sort I think @Ma27 is uniquely well positioned to untangle :).
+Fixed by #118100
