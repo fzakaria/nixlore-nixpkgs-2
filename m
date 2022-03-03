@@ -1,79 +1,38 @@
-From: "Chuang Zhu" <chuang@melty.land>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gotktrix: init at 0.1.1
-Date: Thu, 03 Mar 2022 04:41:55 +0000
-Message-ID: <162571.patch.04c59b6768d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Apply suggestions from code review
+Date: Thu, 03 Mar 2022 04:41:56 +0000
+Message-ID: <162571.patch.fbd9d49ba5f8@nixpkgs.nixlore.dev>
 In-Reply-To: <162571@nixpkgs.nixlore.dev>
 References: <162571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162571/commits/04c59b6768d47466841a9eaadfd07265282686ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162571/commits/fbd9d49ba5f814265664658d0f85a8c2b7de572b
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/gotktrix/default.nix   | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/gotktrix/default.nix
+ .../networking/instant-messengers/gotktrix/default.nix          | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/networking/instant-messengers/gotktrix/default.nix b/pkgs/applications/networking/instant-messengers/gotktrix/default.nix
-new file mode 100644
-index 000000000000..49fc4872627d
---- /dev/null
+index 49fc4872627d..0500302ddedb 100644
+--- a/pkgs/applications/networking/instant-messengers/gotktrix/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/gotktrix/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, gtk4
-+, glib
-+, gobject-introspection
-+, pkg-config
-+, go
-+}:
+@@ -18,6 +18,7 @@ buildGoModule rec {
+     rev = "v${version}";
+     sha256 = "sha256-9feKg/rnkWdJRolHBQ5WT6Rl3xTFe82M8HyxJK3VuN4=";
+   };
 +
-+buildGoModule rec {
-+  pname = "gotktrix";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "diamondburned";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-9feKg/rnkWdJRolHBQ5WT6Rl3xTFe82M8HyxJK3VuN4=";
-+  };
-+  vendorSha256 = "sha256-eO/2MvWOVCeeCsiU2mSwgSEVlSbCXOp8qHyoG0lmk+Q=";
-+
-+  buildInputs = [
-+    gtk4
-+    glib
-+    gobject-introspection
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  # Checking requires a working display
-+  doCheck = false;
-+  meta = with lib; {
-+    description = "Matrix client written in Go using GTK4";
-+    homepage = "https://github.com/diamondburned/gotktrix";
-+    license = licenses.agpl3Plus;
-+    maintainers = with maintainers; [ chuangzhu ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c3b79a20c3a..423e2c039635 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1882,6 +1882,8 @@ with pkgs;
+   vendorSha256 = "sha256-eO/2MvWOVCeeCsiU2mSwgSEVlSbCXOp8qHyoG0lmk+Q=";
  
-   gopacked = callPackage ../applications/misc/gopacked { };
+   buildInputs = [
+@@ -30,6 +31,7 @@ buildGoModule rec {
  
-+  gotktrix = callPackage ../applications/networking/instant-messengers/gotktrix { };
+   # Checking requires a working display
+   doCheck = false;
 +
-   gucci = callPackage ../tools/text/gucci { };
- 
-   guglielmo = libsForQt5.callPackage ../applications/radio/guglielmo { };
+   meta = with lib; {
+     description = "Matrix client written in Go using GTK4";
+     homepage = "https://github.com/diamondburned/gotktrix";
