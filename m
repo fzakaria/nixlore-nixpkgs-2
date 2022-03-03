@@ -1,102 +1,73 @@
 From: "Ember 'n0emis' Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.social-auth-core: init at 4.2.0
-Date: Thu, 03 Mar 2022 13:32:26 +0000
-Message-ID: <162624.patch.6959e91eb6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.social-auth-app-django: init at 5.0.0
+Date: Thu, 03 Mar 2022 13:32:27 +0000
+Message-ID: <162624.patch.64225de6ffa7@nixpkgs.nixlore.dev>
 In-Reply-To: <162624@nixpkgs.nixlore.dev>
 References: <162624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624/commits/6959e91eb6b1f1b5f34aee87bf3e4c2182e44ee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624/commits/64225de6ffa770adc48c4c6c606a7a241565ec84
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../social-auth-core/default.nix              | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/social-auth-core/default.nix
+ .../social-auth-app-django/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/social-auth-app-django/default.nix
 
-diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
+diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
 new file mode 100644
-index 000000000000..ede138218e01
+index 000000000000..bd38ef3a5a24
 --- /dev/null
-+++ b/pkgs/development/python-modules/social-auth-core/default.nix
-@@ -0,0 +1,63 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests
-+, oauthlib
-+, requests_oauthlib
-+, pyjwt
-+, cryptography
-+, defusedxml
-+, python3-openid
-+, python-jose
-+, python3-saml
-+, pytestCheckHook
-+, httpretty
-+}:
++++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
+@@ -0,0 +1,34 @@
++{ lib, buildPythonPackage, fetchFromGitHub, social-auth-core, django, python }:
 +
 +buildPythonPackage rec {
-+  pname = "social-auth-core";
-+  version = "4.2.0";
++  pname = "social-auth-app-django";
++  version = "5.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "python-social-auth";
-+    repo = "social-core";
++    repo = "social-app-django";
 +    rev = version;
-+    sha256 = "sha256-kaL6sfAyQlzxszCEbhW7sns/mcOv0U+QgplmUd6oegQ=";
++    sha256 = "sha256-ONhdXxclHRpVtijpKEZlmGDhjid/jnTaPq6LQtjxCC4=";
 +  };
 +
-+  # Disable checking the code coverage
-+  prePatch = ''
-+    substituteInPlace social_core/tests/requirements.txt \
-+      --replace "coverage>=3.6" "" \
-+      --replace "pytest-cov>=2.7.1" ""
-+
-+    substituteInPlace tox.ini \
-+      --replace "{posargs:-v --cov=social_core}" "{posargs:-v}"
-+  '';
-+
 +  propagatedBuildInputs = [
-+    requests
-+    oauthlib
-+    requests_oauthlib
-+    pyjwt
-+    cryptography
-+    defusedxml
-+    python3-openid
-+    python-jose
-+    python3-saml
++    social-auth-core
 +  ];
++
++  pythonImportsCheck = [ "social_django" ];
 +
 +  checkInputs = [
-+    pytestCheckHook
-+    httpretty
++    django
 +  ];
 +
-+  pythonImportsCheck = [ "social_core" ];
++  checkPhase = ''
++    ${python.interpreter} -m django test --settings="tests.settings"
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/python-social-auth/social-core";
-+    description = "Python Social Auth - Core";
++    homepage = "https://github.com/python-social-auth/social-app-django";
++    description = "Python Social Auth - Application - Django";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ n0emis ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57a1e39a5ac2..4b0394cc759d 100644
+index 4b0394cc759d..84dd3512e9de 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -9379,6 +9379,8 @@ in {
  
    socketio-client = callPackage ../development/python-modules/socketio-client { };
  
-+  social-auth-core = callPackage ../development/python-modules/social-auth-core { };
++  social-auth-app-django = callPackage ../development/python-modules/social-auth-app-django { };
 +
-   socialscan = callPackage ../development/python-modules/socialscan { };
+   social-auth-core = callPackage ../development/python-modules/social-auth-core { };
  
-   socid-extractor =  callPackage ../development/python-modules/socid-extractor { };
+   socialscan = callPackage ../development/python-modules/socialscan { };
