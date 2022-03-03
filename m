@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] expat: 2.4.5 -> 2.4.6
-Date: Thu, 03 Mar 2022 20:47:06 +0000
-Message-ID: <161090.c1058482314@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 21:02:58 +0000
+Message-ID: <161090.c1058493172@nixpkgs.nixlore.dev>
 In-Reply-To: <161090@nixpkgs.nixlore.dev>
 References: <161090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161090#issuecomment-1058482314
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161090#issuecomment-1058493172
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, well the main complication I see is that expat changes are very expensive for NixPkgs.
+@vcunat I didn't mean to suggest application of that pull request in NixPkgs prior to a release. My intention behind sharing that link was to highlight that a fix has been in the making upstream. But maybe I'm misreading your reply?
