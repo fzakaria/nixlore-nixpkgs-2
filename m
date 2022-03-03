@@ -1,23 +1,20 @@
-From: "page-down" <page-down@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty: 0.24.2 -> 0.24.4
-Date: Thu, 03 Mar 2022 11:57:23 +0000
-Message-ID: <162215.c1057969939@nixpkgs.nixlore.dev>
-In-Reply-To: <162215@nixpkgs.nixlore.dev>
-References: <162215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: unstable-2021-06-12 -> unstable-2022-02-26
+Date: Thu, 03 Mar 2022 12:07:37 +0000
+Message-ID: <162415.c1057978173@nixpkgs.nixlore.dev>
+In-Reply-To: <162415@nixpkgs.nixlore.dev>
+References: <162415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162215#issuecomment-1057969939
-X-GitHub-Login: page-down
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162415#issuecomment-1057978173
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi
+Result of `nixpkgs-review pr 162415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This should be updated to `fish2` (the second version of fish completion).
-In terms of style, the `+complete` namespace is recommended. (Without the space in between. (Just a suggestion, consistent with all styles in the official documentation.)
-```text
-installShellCompletion --cmd kitty \
-...
---fish <("$out/bin/kitty" + complete setup fish) \
-```
+  2 packages built:
+
+- google-fonts
+- ricty
