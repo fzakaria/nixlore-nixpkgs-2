@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildDotnetModule: allow fetching dependencies at compile time
-Date: Thu, 03 Mar 2022 13:08:52 +0000
-Message-ID: <162548.rc818638477@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 13:12:05 +0000
+Message-ID: <162548.rc818641146@nixpkgs.nixlore.dev>
 In-Reply-To: <162548.rc818491369@nixpkgs.nixlore.dev>
 References: <162548@nixpkgs.nixlore.dev> <162548.rc818491369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162548#discussion_r818638477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162548#discussion_r818641146
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +# If any floating version is requested, an error will be thrown. Note that this option is mutually exclusive with the `nugetDeps` attribute.
 > +, nugetSha256 ? null
 
-fixed output derivations are not invalidated. We would either need to copy the rust method or change name.
+> fixed output derivations are not invalidated.
+
+but wouldn't the package still fail to build if the old dependency FOD is used (and is incompatible with the new src)?
