@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.apple_sdk.frameworks.IOSurface: use Libsystem instead of xpc
-Date: Thu, 03 Mar 2022 21:18:40 +0000
-Message-ID: <161561.c1058504237@nixpkgs.nixlore.dev>
-In-Reply-To: <161561@nixpkgs.nixlore.dev>
-References: <161561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
+Date: Thu, 03 Mar 2022 21:32:38 +0000
+Message-ID: <161788.rc819079062@nixpkgs.nixlore.dev>
+In-Reply-To: <161788.rc817109215@nixpkgs.nixlore.dev>
+References: <161788@nixpkgs.nixlore.dev> <161788.rc817109215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161561#issuecomment-1058504237
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r819079062
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@malob I would submit a PR with revert. This kind of regressions usually doesn't get traction when filed as an issue.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
+> @@ -35,7 +35,7 @@ with lib;
+>    # Enable sound in graphical iso's.
+>    hardware.pulseaudio.enable = true;
+>  
+> -  environment.systemPackages = [
+> +  environment.defaultPackages = [
+
+Just directly adding nano and rsync to the defaultPackages should be then right?
