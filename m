@@ -1,26 +1,25 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcl2json: init at 0.3.4
-Date: Thu, 03 Mar 2022 09:58:53 +0000
-Message-ID: <162554.rc818493593@nixpkgs.nixlore.dev>
-In-Reply-To: <162554.patch.a4a65127de84@nixpkgs.nixlore.dev>
-References: <162554@nixpkgs.nixlore.dev> <162554.patch.a4a65127de84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
+Date: Thu, 03 Mar 2022 10:05:01 +0000
+Message-ID: <162374.rc818499050@nixpkgs.nixlore.dev>
+In-Reply-To: <162374.rc818237113@nixpkgs.nixlore.dev>
+References: <162374@nixpkgs.nixlore.dev> <162374.rc818237113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162554#discussion_r818493593
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#discussion_r818499050
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hcl2json/default.nix b/pkgs/applications/misc/hcl2json/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "hcl2json";
-> +  version = "0.3.3";
+> diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
+> @@ -106,8 +106,8 @@ let
+>    '' + lib.optionalString (!enableProfiledLibs) ''
+>      GhcLibWays = "v dyn"
+>    '' + lib.optionalString enableRelocatedStaticLibs ''
+> -    GhcLibHcOpts += -fPIC
+> -    GhcRtsHcOpts += -fPIC
+> +    GhcLibHcOpts += -fPIC -fexternal-dynamic-refs
+> +    GhcRtsHcOpts += -fPIC -fexternal-dynamic-refs
 
-Upstream tagged a new version: https://github.com/tmccombs/hcl2json/releases/tag/v0.3.4
+Thanks, I added something like this.
