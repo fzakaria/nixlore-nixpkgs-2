@@ -1,42 +1,31 @@
-From: "oati" <oati@users.noreply.github.com>
+From: "Erin Kim" <79354991+erinkim4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thermald: disable -Werror
-Date: Thu, 03 Mar 2022 04:10:43 +0000
-Message-ID: <162568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thermald: disable -Werror
+Date: Thu, 03 Mar 2022 04:10:44 +0000
+Message-ID: <162568.patch.7ea654576d25@nixpkgs.nixlore.dev>
+In-Reply-To: <162568@nixpkgs.nixlore.dev>
+References: <162568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162568/commits/7ea654576d25d28af9aa765851a15b1d52bfc596
 X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Fixes broken builds due to deprecations in dependencies
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162568
-base-commit: 2ec61aa313e1596414768bd9b5127a9671233585
+ pkgs/tools/system/thermald/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
+index eb1e8ab5a346..f2fae161daa8 100644
+--- a/pkgs/tools/system/thermald/default.nix
++++ b/pkgs/tools/system/thermald/default.nix
+@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
+     "--enable-gtk-doc"
+     "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
+     "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
++    "--disable-werror"
+   ];
+ 
+   preConfigure = "NO_CONFIGURE=1 ./autogen.sh";
