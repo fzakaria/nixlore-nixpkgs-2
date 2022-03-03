@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-songpal: 0.14 -> 0.14.1
-Date: Thu, 03 Mar 2022 15:56:22 +0000
-Message-ID: <162644.r899128641@nixpkgs.nixlore.dev>
-In-Reply-To: <162644@nixpkgs.nixlore.dev>
-References: <162644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-compute: 26.0.0 -> 26.1.0
+Date: Thu, 03 Mar 2022 15:56:56 +0000
+Message-ID: <162645.r899129528@nixpkgs.nixlore.dev>
+In-Reply-To: <162645@nixpkgs.nixlore.dev>
+References: <162645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162644#pullrequestreview-899128641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162645#pullrequestreview-899129528
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 162644 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 162645 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- home-assistant-component-tests.songpal
-- python310Packages.python-songpal
-- python39Packages.python-songpal
+- appdaemon
+- azure-cli
+- python310Packages.azure-mgmt-compute
+- python39Packages.azure-mgmt-compute
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
