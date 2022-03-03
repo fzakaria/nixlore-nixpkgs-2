@@ -1,17 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.16.2 -> 1.16.3
-Date: Thu, 03 Mar 2022 19:39:27 +0000
-Message-ID: <162617.r899432284@nixpkgs.nixlore.dev>
-In-Reply-To: <162617@nixpkgs.nixlore.dev>
-References: <162617@nixpkgs.nixlore.dev>
+Subject: thermald is broken due to use of deprecated functions
+Date: Thu, 03 Mar 2022 19:48:18 +0000
+Message-ID: <162665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162617#pullrequestreview-899432284
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162665
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+see here: https://github.com/intel/thermal_daemon/issues/340 and https://github.com/intel/thermal_daemon/pull/338
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+I'm patching locally for now, hopefully they merge it and tag a release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162665
