@@ -1,26 +1,29 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mips64el support
-Date: Thu, 03 Mar 2022 15:58:51 +0000
-Message-ID: <161158.rc818802189@nixpkgs.nixlore.dev>
-In-Reply-To: <161158.rc816846232@nixpkgs.nixlore.dev>
-References: <161158@nixpkgs.nixlore.dev> <161158.rc816846232@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 16:07:00 +0000
+Message-ID: <161158.rc818810040@nixpkgs.nixlore.dev>
+In-Reply-To: <161158.patch.8a1235f77511@nixpkgs.nixlore.dev>
+References: <161158@nixpkgs.nixlore.dev> <161158.patch.8a1235f77511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#discussion_r818802189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#discussion_r818810040
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-> @@ -17,6 +17,11 @@ rec {
->      isAarch32      = { cpu = { family = "arm"; bits = 32; }; };
->      isAarch64      = { cpu = { family = "arm"; bits = 64; }; };
->      isMips         = { cpu = { family = "mips"; }; };
-> +    isMips32       = { cpu = { family = "mips"; bits = 32; }; };
-> +    isMips64       = { cpu = { family = "mips"; bits = 64; }; };
-> +    isMips64n32    = { cpu = { family = "mips"; }; abi = { abi = "n32"; }; };
-> +    isMips64n64    =[{ cpu = { family = "mips"; }; abi = { abi = "64";  };  }
-> +                     { cpu = { family = "mips"; bits = 64; }; abi = { name = "musl";  };  } ];
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -246,6 +246,8 @@ let
+>              gnueabihf = lib.systems.parse.abis.musleabihf;
+>              musleabi = lib.systems.parse.abis.musleabi;
+>              musleabihf = lib.systems.parse.abis.musleabihf;
+> +            muslabin32 = lib.systems.parse.abis.muslabin32;
+> +            muslabi64 = lib.systems.parse.abis.muslabi64;
 
-The solution is not change this, but changing how `pkgsStatic` works.
+If you had ` gnuabi64 = muslabi64` and friends, you will fix the issue.
+
+The point of this bit here is to be an ideompotent glibc -> musl function. Having the musl entries ensures that it won't normalize `musl*` to `musl`, but there is still the `gnuXXX` -> `muslXXX` part to worry about! Sorry I forgot about that when I left the suggestion before.
+
+This should fix the `pkgsStatic` issue you identified above.
+
+(BTW, someone should eventually should pull this out put it in `lib/systems`, but that's a project for another PR.)
