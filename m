@@ -1,23 +1,15 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Thu, 03 Mar 2022 21:32:38 +0000
-Message-ID: <161788.rc819079062@nixpkgs.nixlore.dev>
-In-Reply-To: <161788.rc817109215@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev> <161788.rc817109215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Go: Better subPackages and excludedPackages
+Date: Thu, 03 Mar 2022 22:18:39 +0000
+Message-ID: <161985.c1058556965@nixpkgs.nixlore.dev>
+In-Reply-To: <161985@nixpkgs.nixlore.dev>
+References: <161985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#discussion_r819079062
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161985#issuecomment-1058556965
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-> @@ -35,7 +35,7 @@ with lib;
->    # Enable sound in graphical iso's.
->    hardware.pulseaudio.enable = true;
->  
-> -  environment.systemPackages = [
-> +  environment.defaultPackages = [
-
-Just directly adding nano and rsync to the defaultPackages should be then right?
+Needs to go to staging due to the number of rebuilds, I'll watch for any conflicts or new uses of `excludedPackages` that need to be fixed in the meantime.
