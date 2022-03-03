@@ -1,21 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Introduce `lib.updateManyAttrsByPath`
-Date: Wed, 02 Mar 2022 20:39:07 +0000
-Message-ID: <147077.c1057356279@nixpkgs.nixlore.dev>
+Date: Thu, 03 Mar 2022 14:29:33 +0000
+Message-ID: <147077.c1058098124@nixpkgs.nixlore.dev>
 In-Reply-To: <147077@nixpkgs.nixlore.dev>
 References: <147077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#issuecomment-1057356279
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147077#issuecomment-1058098124
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's looking really good now. One thing I'm not yet sure about though is the name of this function. Which of these (or others) is best?
-- `updateManyAttrPaths` (current name)
-- `updateAttrPaths` (many is implicit from the `Paths`)
-- `updateByAttrPaths` (but actually it's not updating the attribute paths, but rather the values at these paths, so add `By`)
-- `updateAttrsByPaths` (but then we should probably mirror `lib.setAttrByPath` like this)
+Hm, is this doing something that mergePatch can’t? I’ve got an implementation of that here: https://code.tvl.fyi/tree/nix/mergePatch/default.nix?id=4b5271e69851dcbf42794c3a1056a57b80a89041#n1
 
-I feel like the last one is maybe the best
+The advantages about mergePatch are that there is an RFC for it, so I’d expect it to be proven useful in practice.
