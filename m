@@ -1,40 +1,66 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hcl2json: init at 0.3.4
-Date: Thu, 03 Mar 2022 01:46:10 +0000
-Message-ID: <162554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hcl2json: init at 0.3.4
+Date: Thu, 03 Mar 2022 01:46:11 +0000
+Message-ID: <162554.patch.a4a65127de84@nixpkgs.nixlore.dev>
+In-Reply-To: <162554@nixpkgs.nixlore.dev>
+References: <162554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162554/commits/a4a65127de84442017852c4c88093f91a436ed11
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted a good tool to convert hcl to json
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162554
-base-commit: 05c062a1c62ea77fadc648ee8775df1caf0dd1b1
+ pkgs/applications/misc/hcl2json/default.nix | 27 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/misc/hcl2json/default.nix
+
+diff --git a/pkgs/applications/misc/hcl2json/default.nix b/pkgs/applications/misc/hcl2json/default.nix
+new file mode 100644
+index 000000000000..236af7c446d9
+--- /dev/null
++++ b/pkgs/applications/misc/hcl2json/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "hcl2json";
++  version = "0.3.4";
++
++  src = fetchFromGitHub {
++    owner = "tmccombs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-Xr94Bq3w2j+hUoGy1mSLy3WCQiwrfS/5IL6i6CwKiPs=";
++  };
++
++  vendorSha256 = "sha256-Mz97GBxx/7oFjW6u5DG6JhvPRzn+hqtfqHdYv47L898=";
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "Convert hcl2 to json";
++    homepage = "https://github.com/tmccombs/hcl2json";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bc874b8c879..e91f190aff76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6435,6 +6435,8 @@ with pkgs;
+ 
+   hardinfo = callPackage ../tools/system/hardinfo { };
+ 
++  hcl2json = callPackage ../applications/misc/hcl2json { };
++
+   hcxtools = callPackage ../tools/security/hcxtools { };
+ 
+   hcxdumptool = callPackage ../tools/security/hcxdumptool { };
