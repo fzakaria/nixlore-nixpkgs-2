@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] coqPackages.metacoq: create package
-Date: Thu, 03 Mar 2022 17:57:12 +0000
-Message-ID: <162639.c1058326161@nixpkgs.nixlore.dev>
-In-Reply-To: <162639@nixpkgs.nixlore.dev>
-References: <162639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.133 -> 0.0.134
+Date: Thu, 03 Mar 2022 18:09:32 +0000
+Message-ID: <162648.merged.1646330972@nixpkgs.nixlore.dev>
+In-Reply-To: <162648@nixpkgs.nixlore.dev>
+References: <162648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162639#issuecomment-1058326161
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162648
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_11.metacoq coqPackages_8_12.metacoq
+Merged into master as 86a48d31bf0ae616c7305103b7fa8ded6963802f.
