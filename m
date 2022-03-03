@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/input-remapper: Fix missing [], add more options, add test
-Date: Thu, 03 Mar 2022 14:28:40 +0000
-Message-ID: <160777.c1058097251@nixpkgs.nixlore.dev>
-In-Reply-To: <160777@nixpkgs.nixlore.dev>
-References: <160777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
+Date: Thu, 03 Mar 2022 14:51:40 +0000
+Message-ID: <160782.c1058119855@nixpkgs.nixlore.dev>
+In-Reply-To: <160782@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160777#issuecomment-1058097251
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#issuecomment-1058119855
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Seems that c169a9c40d4942593e045f19bf23440b621aa420 changed categories in `makeDesktopItem`. I should have rebased to master :sweat_smile:.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+I have also fixed `libyuv` in `aarch64` by adding an optional cmakeFlag. 
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@IvarWithoutBones `nixpkgs-review` should work now. Hopefully this also fixes @lelongg's build.
