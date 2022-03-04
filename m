@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtm: init at 0.6.0
-Date: Fri, 04 Mar 2022 10:52:53 +0000
-Message-ID: <161464.rc819468360@nixpkgs.nixlore.dev>
-In-Reply-To: <161464.patch.d1fa1ca77841@nixpkgs.nixlore.dev>
-References: <161464@nixpkgs.nixlore.dev> <161464.patch.d1fa1ca77841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krunner-ssh: init at 1.0
+Date: Fri, 04 Mar 2022 11:04:39 +0000
+Message-ID: <161443.c1059063040@nixpkgs.nixlore.dev>
+In-Reply-To: <161443@nixpkgs.nixlore.dev>
+References: <161443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161464#discussion_r819468360
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161443#issuecomment-1059063040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-{ lib
-, stdenv
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/447
