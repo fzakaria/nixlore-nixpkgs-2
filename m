@@ -1,28 +1,15 @@
-From: "heph2" <heph2@users.noreply.github.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfstream: init at 6.3.5
-Date: Fri, 04 Mar 2022 12:14:21 +0000
-Message-ID: <162743.rc819520418@nixpkgs.nixlore.dev>
-In-Reply-To: <162743.rc819472613@nixpkgs.nixlore.dev>
-References: <162743@nixpkgs.nixlore.dev> <162743.rc819472613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages/libllvm:_do_not_include_static_arc?= =?utf-8?q?hives_when_shared_is_r=E2=80=A6?=
+Date: Fri, 04 Mar 2022 12:14:24 +0000
+Message-ID: <162607.c1059110901@nixpkgs.nixlore.dev>
+In-Reply-To: <162607@nixpkgs.nixlore.dev>
+References: <162607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162743#discussion_r819520418
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162607#issuecomment-1059110901
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nfstream/default.nix b/pkgs/development/python-modules/nfstream/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "nfstream";
-> +  version = "6.3.5";
-> +  format = "wheel";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    format = "wheel";
-
-I tried a while ago, without success..
-https://discourse.nixos.org/t/python-package-wheel-no-matching-distribution-found/15659/31
+I'm not happy with duplicating the exact same change 11 times with this commit, but I fear that's the style the different LLVM versions are handled in nixpkgs. So I think getting rid of the duplication would be out of scope here, if it is desirable at all.
