@@ -1,46 +1,94 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: Remove upstream-deprecated alertManagerTimeout
-Date: Fri, 04 Mar 2022 14:27:37 +0000
-Message-ID: <162777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: Remove upstream-deprecated alertManagerTimeout
+Date: Fri, 04 Mar 2022 14:27:38 +0000
+Message-ID: <162777.patch.3bbfc7849e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <162777@nixpkgs.nixlore.dev>
+References: <162777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162777/commits/3bbfc7849e9ab88ffac01a16b214e54862572c4c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 When started, Prometheus prints:
 
 > The flag --alertmanager.timeout has no effect and will be removed in
 > the future.
 
-See also https://github.com/prometheus/prometheus/commit/2316062d4ed661e63c5b5079724ca334b560f28d
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See also
+https://github.com/prometheus/prometheus/commit/2316062d4ed661e63c5b5079724ca334b560f28d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162777
-base-commit: 23413cf4d3f2ba8263a5896bb0a42339ceef48ec
+ .../manual/from_md/release-notes/rl-2205.section.xml  |  7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md     |  2 ++
+ .../services/monitoring/prometheus/default.nix        | 11 ++---------
+ 3 files changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index abb176196135..51395b1f2105 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -443,6 +443,13 @@
+ }
+ </programlisting>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>services.prometheus.alertManagerTimeout</literal> has
++          been removed as it has been deprecated upstream and has no
++          effect.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The DHCP server (<literal>services.dhcpd4</literal>,
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 909b6cd8b7ba..51d7b2db8956 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -150,6 +150,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+   }
+   ```
+ 
++- `services.prometheus.alertManagerTimeout` has been removed as it has been deprecated upstream and has no effect.
++
+ - The DHCP server (`services.dhcpd4`, `services.dhcpd6`) has been hardened.
+   The service is now using the systemd's `DynamicUser` mechanism to run as an unprivileged dynamically-allocated user with limited capabilities.
+   The dhcpd state files are now always stored in `/var/lib/dhcpd{4,6}` and the `services.dhcpd4.stateDir` and `service.dhcpd6.stateDir` options have been removed.
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index f563861b61c0..52525e8935ba 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -74,7 +74,6 @@ let
+     }"
+     "--web.listen-address=${cfg.listenAddress}:${builtins.toString cfg.port}"
+     "--alertmanager.notification-queue-capacity=${toString cfg.alertmanagerNotificationQueueCapacity}"
+-    "--alertmanager.timeout=${toString cfg.alertmanagerTimeout}s"
+   ] ++ optional (cfg.webExternalUrl != null) "--web.external-url=${cfg.webExternalUrl}"
+     ++ optional (cfg.retentionTime != null) "--storage.tsdb.retention.time=${cfg.retentionTime}";
+ 
+@@ -1563,6 +1562,8 @@ in
+     (mkRenamedOptionModule [ "services" "prometheus2" ] [ "services" "prometheus" ])
+     (mkRemovedOptionModule [ "services" "prometheus" "environmentFile" ]
+       "It has been removed since it was causing issues (https://github.com/NixOS/nixpkgs/issues/126083) and Prometheus now has native support for secret files, i.e. `basic_auth.password_file` and `authorization.credentials_file`.")
++    (mkRemovedOptionModule [ "services" "prometheus" "alertmanagerTimeout" ]
++      "Deprecated upstream and no longer had any effect")
+   ];
+ 
+   options.services.prometheus = {
+@@ -1719,14 +1720,6 @@ in
+       '';
+     };
+ 
+-    alertmanagerTimeout = mkOption {
+-      type = types.int;
+-      default = 10;
+-      description = ''
+-        Alert manager HTTP API timeout (in seconds).
+-      '';
+-    };
+-
+     webExternalUrl = mkOption {
+       type = types.nullOr types.str;
+       default = null;
