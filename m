@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Fri, 04 Mar 2022 11:09:09 +0000
-Message-ID: <162538.rc819479324@nixpkgs.nixlore.dev>
-In-Reply-To: <162538.patch.1295bdd6d4dd@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev> <162538.patch.1295bdd6d4dd@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 11:09:56 +0000
+Message-ID: <162538.rc819479912@nixpkgs.nixlore.dev>
+In-Reply-To: <162538.rc819479324@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev> <162538.rc819479324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r819479324
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r819479912
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preCheck = ''
 
-```suggestion
-  postPatch = ''
-```
+Aha, what's the benefit? To me doing this closer to the `checkPhase` makes sense, since it allows for better context and ultimately it isn't part of the output anyway.
