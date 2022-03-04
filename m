@@ -1,41 +1,31 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <abutler@riotgames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffr: fix cargoSha256
-Date: Fri, 04 Mar 2022 01:03:21 +0000
-Message-ID: <162691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffr: fix cargoSha256
+Date: Fri, 04 Mar 2022 01:03:22 +0000
+Message-ID: <162691.patch.543aa6308108@nixpkgs.nixlore.dev>
+In-Reply-To: <162691@nixpkgs.nixlore.dev>
+References: <162691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162691/commits/543aa6308108733eb8461a38d5e23e1e0397cac4
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It seems that changing the version format in https://github.com/NixOS/nixpkgs/pull/162205 affects the `cargoSha256`. FYI @Stunkymonkey.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162691
-base-commit: b685f44ef2adbcc4b4330e22e427c03bdb03ef72
+ pkgs/tools/text/diffr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/diffr/default.nix b/pkgs/tools/text/diffr/default.nix
+index 844a09f0d581..85d78ffb7329 100644
+--- a/pkgs/tools/text/diffr/default.nix
++++ b/pkgs/tools/text/diffr/default.nix
+@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "18ks5g4bx6iz9hdjxmi6a41ncxpb1hnsscdlddp2gr40k3vgd0pa";
+   };
+ 
+-  cargoSha256 = "05rfjangmyvmqm0bvl4bcvc7m4zhg66gknh85sxr3bzrlwzacwgw";
++  cargoSha256 = "0pn3vqv13n29h8069a38306vjlzlxf1m08ldv7lpzgqxhl8an00r";
+ 
+   buildInputs = (lib.optional stdenv.isDarwin Security);
+ 
