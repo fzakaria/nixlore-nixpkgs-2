@@ -1,19 +1,23 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffr: fix cargoSha256
-Date: Fri, 04 Mar 2022 01:07:59 +0000
-Message-ID: <162691.c1058725144@nixpkgs.nixlore.dev>
-In-Reply-To: <162691@nixpkgs.nixlore.dev>
-References: <162691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] JabRef: build from source
+Date: Fri, 04 Mar 2022 01:22:37 +0000
+Message-ID: <162593.rc819194602@nixpkgs.nixlore.dev>
+In-Reply-To: <162593.rc818938973@nixpkgs.nixlore.dev>
+References: <162593@nixpkgs.nixlore.dev> <162593.rc818938973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162691#issuecomment-1058725144
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162593#discussion_r819194602
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+> @@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
+>      unzip $out/lib/javafx-web-17.0.1-linux.jar libjfxwebkit.so -d $out/lib/
+>  
+>      wrapProgram $out/bin/JabRef \
+> -      --prefix PATH : ${lib.makeBinPath [ xdg_utils ]} \
+> +      --prefix PATH : ${lib.makeBinPath ([] ++ lib.optionals stdenv.isLinux [ xdg_utils ])} \
 
-  1 package built:
-
-- diffr
+The CI failed without this. I guess there is no xdg-utils in OSX.
