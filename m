@@ -1,75 +1,39 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.nonstd,facile: run `dune upgrade` for newer ocaml versions
-Date: Fri, 04 Mar 2022 10:37:35 +0000
-Message-ID: <162745.patch.6d2c62dd95cf@nixpkgs.nixlore.dev>
-In-Reply-To: <162745@nixpkgs.nixlore.dev>
-References: <162745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goflow: init at 3.4.3
+Date: Fri, 04 Mar 2022 10:37:38 +0000
+Message-ID: <162746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745/commits/6d2c62dd95cf2d879816b050d0b8ef8b964fc3fd
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162746
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to build the packages on OCaml >=4.12
+###### Motivation for this change
+This application is a NetFlow/IPFIX/sFlow collector in Go.
+###### Things done
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/ocaml-modules/facile/default.nix | 7 ++++---
- pkgs/development/ocaml-modules/nonstd/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/facile/default.nix b/pkgs/development/ocaml-modules/facile/default.nix
-index df228603e9f4..3eab7d3417fc 100644
---- a/pkgs/development/ocaml-modules/facile/default.nix
-+++ b/pkgs/development/ocaml-modules/facile/default.nix
-@@ -1,11 +1,9 @@
--{ lib, fetchurl, buildDunePackage }:
-+{ lib, fetchurl, buildDunePackage, ocaml }:
- 
- buildDunePackage rec {
-   pname = "facile";
-   version = "1.1.4";
- 
--  useDune2 = false;
--
-   src = fetchurl {
-     url = "https://github.com/Emmanuel-PLF/facile/releases/download/${version}/facile-${version}.tbz";
-     sha256 = "0jqrwmn6fr2vj2rrbllwxq4cmxykv7zh0y4vnngx29f5084a04jp";
-@@ -13,6 +11,9 @@ buildDunePackage rec {
- 
-   doCheck = true;
- 
-+  useDune2 = lib.versionAtLeast ocaml.version "4.12";
-+  postPatch = lib.optionalString useDune2 "dune upgrade";
-+
-   meta = {
-     homepage = "http://opti.recherche.enac.fr/facile/";
-     license = lib.licenses.lgpl21Plus;
-diff --git a/pkgs/development/ocaml-modules/nonstd/default.nix b/pkgs/development/ocaml-modules/nonstd/default.nix
-index 82b1feed540b..696cdff52196 100644
---- a/pkgs/development/ocaml-modules/nonstd/default.nix
-+++ b/pkgs/development/ocaml-modules/nonstd/default.nix
-@@ -1,11 +1,9 @@
--{ lib, fetchzip, buildDunePackage }:
-+{ lib, fetchzip, buildDunePackage, ocaml }:
- 
- buildDunePackage rec {
-   pname = "nonstd";
-   version = "0.0.3";
- 
--  useDune2 = false;
--
-   minimalOCamlVersion = "4.02";
- 
-   src = fetchzip {
-@@ -13,6 +11,8 @@ buildDunePackage rec {
-     sha256 = "0ccjwcriwm8fv29ij1cnbc9win054kb6pfga3ygzdbjpjb778j46";
-   };
- 
-+  useDune2 = lib.versionAtLeast ocaml.version "4.12";
-+  postPatch = lib.optionalString useDune2 "dune upgrade";
-   doCheck = true;
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/162746
+base-commit: 55face65be766a52d8277404b3b2023778e7f408
