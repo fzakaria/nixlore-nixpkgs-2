@@ -1,24 +1,24 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mips64el support
-Date: Fri, 04 Mar 2022 03:42:48 +0000
-Message-ID: <161158.rc819242631@nixpkgs.nixlore.dev>
-In-Reply-To: <161158.patch.12371a51e647@nixpkgs.nixlore.dev>
-References: <161158@nixpkgs.nixlore.dev> <161158.patch.12371a51e647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minimap2: enable aarch64 builds
+Date: Fri, 04 Mar 2022 05:17:24 +0000
+Message-ID: <161169.rc819271494@nixpkgs.nixlore.dev>
+In-Reply-To: <161169.patch.03471f1df61f@nixpkgs.nixlore.dev>
+References: <161169@nixpkgs.nixlore.dev> <161169.patch.03471f1df61f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#discussion_r819242631
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161169#discussion_r819271494
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-> @@ -17,6 +17,10 @@ rec {
->      isAarch32      = { cpu = { family = "arm"; bits = 32; }; };
->      isAarch64      = { cpu = { family = "arm"; bits = 64; }; };
->      isMips         = { cpu = { family = "mips"; }; };
-> +    isMips32       = { cpu = { family = "mips"; bits = 32; }; };
-> +    isMips64       = { cpu = { family = "mips"; bits = 64; }; };
-> +    isMips64n32    = { cpu = { family = "mips"; }; abi = { abi = "n32"; }; };
+> diff --git a/pkgs/applications/science/biology/minimap2/default.nix b/pkgs/applications/science/biology/minimap2/default.nix
+> @@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ zlib ];
+>  
+> +  makeFlags = lib.optional stdenv.isAarch64 [ "arm_neon=1" "aarch64=1" ];
 
-Should this have an `bits = 64;` for the CPU?
+```suggestion
+  makeFlags = lib.optionals stdenv.isAarch64 [ "arm_neon=1" "aarch64=1" ];
+```
