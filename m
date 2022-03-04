@@ -1,15 +1,15 @@
-From: "asjur" <asjur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitkraken: 8.2.1 > 8.3.0
-Date: Fri, 04 Mar 2022 11:48:55 +0000
-Message-ID: <161419.closed.1646394535@nixpkgs.nixlore.dev>
-In-Reply-To: <161419@nixpkgs.nixlore.dev>
-References: <161419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krunner-ssh: init at 1.0
+Date: Fri, 04 Mar 2022 13:46:52 +0000
+Message-ID: <161443.merged.1646401612@nixpkgs.nixlore.dev>
+In-Reply-To: <161443@nixpkgs.nixlore.dev>
+References: <161443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161419
-X-GitHub-Login: asjur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161443
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f74045c683f24f89db0821d19ac65289883f0e7f.
