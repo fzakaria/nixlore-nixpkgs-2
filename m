@@ -1,17 +1,42 @@
-From: "roidelapluie" <roidelapluie@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.17.7 -> 1.17.8
-Date: Fri, 04 Mar 2022 14:10:28 +0000
-Message-ID: <162773.c1059195240@nixpkgs.nixlore.dev>
-In-Reply-To: <162773@nixpkgs.nixlore.dev>
-References: <162773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [DRAFT] monica: init at 3.7.0 & nixos-module
+Date: Fri, 04 Mar 2022 14:14:04 +0000
+Message-ID: <162775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162773#issuecomment-1059195240
-X-GitHub-Login: roidelapluie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162775
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this is a security fix, I would have expected it to go straight to unstable.
+###### Motivation for this change
+This is a first pass at adding the [monica personal crm](https://github.com/monicahq/monica) package and nixos-module. The module was adapted from the bookstack module. It seems to work without a problem but probably needs more feedback. It's definitely alpha quality
 
-![image](https://user-images.githubusercontent.com/291750/156778309-0b03d10e-6046-46ae-a8ec-1e70e1616a69.png)
+This would close #106354
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162775
+base-commit: 047ac8cca2b01ea1030740baab5a6d4bdc46e64b
