@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tmux-thumbs: init at 0.7.1
-Date: Fri, 04 Mar 2022 13:53:06 +0000
-Message-ID: <162121.rc819586778@nixpkgs.nixlore.dev>
-In-Reply-To: <162121.patch.23554630946f@nixpkgs.nixlore.dev>
-References: <162121@nixpkgs.nixlore.dev> <162121.patch.23554630946f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logrotate: move mail dependency from package to service
+Date: Fri, 04 Mar 2022 14:06:56 +0000
+Message-ID: <162225.r900267057@nixpkgs.nixlore.dev>
+In-Reply-To: <162225@nixpkgs.nixlore.dev>
+References: <162225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162121#discussion_r819586778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162225#pullrequestreview-900267057
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/tmux-thumbs/default.nix b/pkgs/misc/tmux-plugins/tmux-thumbs/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, mkTmuxPlugin, fetchFromGitHub, thumbs }:
-> +mkTmuxPlugin rec {
+Approved.
 
-```suggestion
-{ lib, mkTmuxPlugin, fetchFromGitHub, thumbs }:
+This resolves the immediate issue. Thanks!
 
-mkTmuxPlugin rec {
-```
+Reviewed-by: ius <ius@users.noreply.github.com>
