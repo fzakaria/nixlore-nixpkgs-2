@@ -1,17 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wasm-pack attempts to build or download and run executables.
-Date: Fri, 04 Mar 2022 21:28:10 +0000
-Message-ID: <156890.c1059544349@nixpkgs.nixlore.dev>
-In-Reply-To: <156890@nixpkgs.nixlore.dev>
-References: <156890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
+Date: Fri, 04 Mar 2022 22:28:27 +0000
+Message-ID: <156858.c1059577912@nixpkgs.nixlore.dev>
+In-Reply-To: <156858@nixpkgs.nixlore.dev>
+References: <156858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156890#issuecomment-1059544349
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1059577912
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we can change the default of this flag on NixOS. It doesn't work anyways on NixOS so it just saves a lot of time and energy having it trying to compile some rust programs before failing.
-
-I've given up on wasm-pack now so I probably won't bother fixing this myself.
+I'd be against gating this on the `stateVersion` as well. In that case, existing NixOS installations wouldn't benefit from it: The general rule is that one doesn't change the `stateVersion`, but in this case this would mean a lot of users miss a potential security/hardening improvement.
