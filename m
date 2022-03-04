@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fullykubed" <fullykubed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dropbox: 11.27.0 -> 11.28.0
-Date: Fri, 04 Mar 2022 01:29:46 +0000
-Message-ID: <162692.patch.5b8945e582c4@nixpkgs.nixlore.dev>
-In-Reply-To: <162692@nixpkgs.nixlore.dev>
-References: <162692@nixpkgs.nixlore.dev>
+Subject: Invalid bubblewrap config in lutris
+Date: Fri, 04 Mar 2022 01:32:46 +0000
+Message-ID: <162693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162692/commits/5b8945e582c41a9f56c8475218ee32ba60ca0811
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162693
+X-GitHub-Login: fullykubed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dropbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/dropbox/default.nix b/pkgs/development/python-modules/dropbox/default.nix
-index 8f53ff4ebbf7..2e2490568e9d 100644
---- a/pkgs/development/python-modules/dropbox/default.nix
-+++ b/pkgs/development/python-modules/dropbox/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "dropbox";
--  version = "11.27.0";
-+  version = "11.28.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "dropbox";
-     repo = "dropbox-sdk-python";
-     rev = "v${version}";
--    sha256 = "sha256-atIrrK4BgTfu0UaHTqJ66AxEeSJLanrmYx8myrOCOfo=";
-+    sha256 = "sha256-xNenBmeCRIYxQqAkV8IDpPpIHyVAYJs1jAFr8w1tz2Y=";
-   };
- 
-   propagatedBuildInputs = [
+Launching the latest Lutris package on NixOS from either the `21.11` or `unstable` channels causes the following error immediately:
+
+`bwrap: Unexpected capabilities but not setuid, old file caps config?`
+
+This occurs prior to any GUI launching and was tested on `GNOME Shell 41.1.`
+
+No additional logs were produced.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install lutris 
+2. Try to launch lutris via the desktop environment or terminal
+3. Observe bubblewrap error
+
+### Expected behavior
+
+No bubblewrap error should exist
+
+### Additional context
+
+Unwrapped version launches fine (but of course fails at later stages like installing games).
+
+### Notify maintainers
+
+@chiiruno
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.25, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11.336249.b099eaa0e01"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162693
