@@ -1,23 +1,29 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireguard-tools: remove dependency on wireguard-go
-Date: Fri, 04 Mar 2022 20:36:49 +0000
-Message-ID: <160951.c1059513429@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 22:02:56 +0000
+Message-ID: <160951.c1059563479@nixpkgs.nixlore.dev>
 In-Reply-To: <160951@nixpkgs.nixlore.dev>
 References: <160951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#issuecomment-1059513429
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160951#issuecomment-1059563479
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After some reading, it seems like Darwin lacks an in-kernel implementation of wireguard (bummer), and must use a userspace implementation instead.
+> note the [WireGuard website](https://www.wireguard.com/install/#nix-on-darwin-userspace-go-tools) currently suggests installing `wireguard-tools` for Darwin.
 
-Yes, this was the reasoning behind my comment. But, I was unaware of the separate `wireguard-go` package - also note the [WireGuard website](https://www.wireguard.com/install/#nix-on-darwin-userspace-go-tools) currently suggests installing `wireguard-tools` for Darwin.
+That is recommended that for *all* nixpkgs-based users, not just Darwin; the instructions aren't wrong, they're just incomplete.  They should read something like:
 
-> I still think the Darwin-related logic shouldn't be in `wireguard-tools`, since that is kernel/platform-independent part of wireguard.
+```
+nix-env -iA nixpkgs.wireguard-tools nixpkgs.wireguard-go
+```
 
-Given there's a separate package for the Go implementation, just like you I don't understand why it's referenced here. Looks like it's introduced in https://github.com/NixOS/nixpkgs/pull/40907.
+> In any case, if this gets merged the WireGuard website should be updated accordingly (cc @zx2c4) to mention both packages.
 
-In any case, if this gets merged the WireGuard website should be updated accordingly (cc @zx2c4) to mention both packages. I don't run Darwin myself, so maybe someone else might be able to explain (@sowelisuwi) ?)
+I agree.  Note that the wireguard website can be updated *before* this merges -- the extra package installation will not hurt Darwin users.  So the website update should probably happen sooner rather than later.
+
+> I don't run Darwin myself
+
+Me neither, so we should probably get somebody with a Mac to sanity-check this.
