@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clightning: add darwin support
-Date: Fri, 04 Mar 2022 15:09:43 +0000
-Message-ID: <162395.c1059245365@nixpkgs.nixlore.dev>
-In-Reply-To: <162395@nixpkgs.nixlore.dev>
-References: <162395@nixpkgs.nixlore.dev>
+Subject: Re: mill: allow to override jre/jdk easily
+Date: Fri, 04 Mar 2022 15:16:09 +0000
+Message-ID: <162471.closed.1646406969@nixpkgs.nixlore.dev>
+In-Reply-To: <162471@nixpkgs.nixlore.dev>
+References: <162471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162395#issuecomment-1059245365
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162471
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build clightning
+Closed.
