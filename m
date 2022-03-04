@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] inform6: 6.34-6.12.2 -> 6.34-6.12.4-1
-Date: Thu, 24 Feb 2022 18:56:08 +0000
-Message-ID: <113360.closed.1645728968@nixpkgs.nixlore.dev>
-In-Reply-To: <113360@nixpkgs.nixlore.dev>
-References: <113360@nixpkgs.nixlore.dev>
+Subject: Re: QEmu: virtiofsd prone to be garbage collected.
+Date: Fri, 04 Mar 2022 12:42:08 +0000
+Message-ID: <113172.closed.1646397728@nixpkgs.nixlore.dev>
+In-Reply-To: <113172@nixpkgs.nixlore.dev>
+References: <113172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113360
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113172
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
