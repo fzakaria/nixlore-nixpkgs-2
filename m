@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
-Date: Fri, 04 Mar 2022 11:01:12 +0000
-Message-ID: <162745.rc819474042@nixpkgs.nixlore.dev>
-In-Reply-To: <162745.patch.6d2c62dd95cf@nixpkgs.nixlore.dev>
-References: <162745@nixpkgs.nixlore.dev> <162745.patch.6d2c62dd95cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubiomes-viewer: 1.12.1 -> 2
+Date: Fri, 04 Mar 2022 11:01:20 +0000
+Message-ID: <162566.c1059060469@nixpkgs.nixlore.dev>
+In-Reply-To: <162566@nixpkgs.nixlore.dev>
+References: <162566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#discussion_r819474042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162566#issuecomment-1059060469
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/facile/default.nix b/pkgs/development/ocaml-modules/facile/default.nix
-> @@ -11,6 +11,8 @@ buildDunePackage rec {
->  
->    doCheck = true;
->  
-> +  postPatch = if lib.versionAtLeast ocaml.version "4.12" then "dune upgrade" else "";
-
-```suggestion
-  postPatch = lib.optionalString (lib.versionAtLeast ocaml.version "4.12") "dune upgrade";
-```
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/162751
