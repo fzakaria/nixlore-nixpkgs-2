@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Throw an error for options without a type
-Date: Fri, 04 Mar 2022 13:38:35 +0000
-Message-ID: <162271.c1059170010@nixpkgs.nixlore.dev>
-In-Reply-To: <162271@nixpkgs.nixlore.dev>
-References: <162271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tmux-thumbs: init at 0.7.1
+Date: Fri, 04 Mar 2022 13:51:59 +0000
+Message-ID: <162121.rc819585888@nixpkgs.nixlore.dev>
+In-Reply-To: <162121.patch.3dc0287de026@nixpkgs.nixlore.dev>
+References: <162121@nixpkgs.nixlore.dev> <162121.patch.3dc0287de026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162271#issuecomment-1059170010
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162121#discussion_r819585888
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/thumbs/default.nix b/pkgs/tools/misc/thumbs/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, rustPlatform, fetchFromGitHub }:
+> +rustPlatform.buildRustPackage rec {
 
-https://discourse.nixos.org/t/tweag-nix-dev-update-25/18003/1
+```suggestion
+{ lib, rustPlatform, fetchFromGitHub }:
+
+rustPlatform.buildRustPackage rec {
+```
