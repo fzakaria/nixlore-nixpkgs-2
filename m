@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kitty: 0.24.2 -> 0.24.4
-Date: Fri, 04 Mar 2022 13:28:20 +0000
-Message-ID: <162215.rc819568968@nixpkgs.nixlore.dev>
-In-Reply-To: <162215@nixpkgs.nixlore.dev>
-References: <162215@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 13:30:39 +0000
+Message-ID: <162215.rc819570537@nixpkgs.nixlore.dev>
+In-Reply-To: <162215.rc819568968@nixpkgs.nixlore.dev>
+References: <162215@nixpkgs.nixlore.dev> <162215.rc819568968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162215#discussion_r819568968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162215#discussion_r819570537
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +--- a/shell.nix
 > ++++ b/shell.nix
 
-Can we use the shell at all?
+No, I was just testing. I want to see the the contents of a variable, see https://github.com/kovidgoyal/kitty/issues/4782. I'll remove the commit and finish this PR once I have my answer.
