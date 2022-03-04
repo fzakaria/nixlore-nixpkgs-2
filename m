@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesctl: 2.0.1 -> 3.0.0
-Date: Fri, 04 Mar 2022 10:59:14 +0000
-Message-ID: <162750.patch.71237d0c8e72@nixpkgs.nixlore.dev>
-In-Reply-To: <162750@nixpkgs.nixlore.dev>
-References: <162750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfstream: init at 6.3.5
+Date: Fri, 04 Mar 2022 10:59:23 +0000
+Message-ID: <162743.rc819472834@nixpkgs.nixlore.dev>
+In-Reply-To: <162743.patch.8fe8abe874f4@nixpkgs.nixlore.dev>
+References: <162743@nixpkgs.nixlore.dev> <162743.patch.8fe8abe874f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162750/commits/71237d0c8e72ea9935e43bba98d820c19cec6e47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162743#discussion_r819472834
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/limesctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/nfstream/default.nix b/pkgs/development/python-modules/nfstream/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    format = "wheel";
+> +    sha256 = "1wqcz4vavay56gf8nn55s67wp61rmyw8s1mzki3b3zbbzwl1zbvy";
+> +    abi = "cp39";
+> +    python = "cp39";
+> +    platform = "manylinux1_x86_64";
+> +  };
+> +
+> +  propagatedBuildInputs = [ psutil numpy dpkt cffi pandas ];
 
-diff --git a/pkgs/applications/misc/limesctl/default.nix b/pkgs/applications/misc/limesctl/default.nix
-index eadd6c8db55a..73c8abaa13fe 100644
---- a/pkgs/applications/misc/limesctl/default.nix
-+++ b/pkgs/applications/misc/limesctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "limesctl";
--  version = "2.0.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "sapcc";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-E6LwNiCykBqjkifUSi6oBWqCEhkRO+03HSKn4p45kh0=";
-+    sha256 = "sha256-52Tq6gKozM/IFUyAy8N+YDqlbcFNQw6b2tc268Zco6g=";
-   };
- 
--  vendorSha256 = "sha256-SzgiWqPuDZuSH8I9im8r+06E085PWyHwLjwxcaoJgQo=";
-+  vendorSha256 = "sha256-7QEb5J5IaxisKjbulyHq5PGVeKAX022Pz+5OV5qD7Uo=";
- 
-   subPackages = [ "." ];
- 
+pythonImportsCheck and tests missing.
