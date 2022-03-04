@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: add isPy310 and isPy311
-Date: Fri, 04 Mar 2022 07:40:02 +0000
-Message-ID: <162707.merged.1646379602@nixpkgs.nixlore.dev>
-In-Reply-To: <162707@nixpkgs.nixlore.dev>
-References: <162707@nixpkgs.nixlore.dev>
+Subject: Re: thermald is broken due to use of deprecated functions
+Date: Fri, 04 Mar 2022 07:45:08 +0000
+Message-ID: <162665.c1058916121@nixpkgs.nixlore.dev>
+In-Reply-To: <162665@nixpkgs.nixlore.dev>
+References: <162665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162707
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162665#issuecomment-1058916121
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e407256c370931a327166851e03a0d8dfc23467.
+I guess #162568 fixed this in the meantime.
