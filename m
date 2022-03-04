@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.weconnect: 0.37.0 -> 0.37.1, python3Packages.weconnect-mqtt: 0.30.0 -> 0.30.1
-Date: Fri, 04 Mar 2022 09:22:37 +0000
-Message-ID: <162183.merged.1646385757@nixpkgs.nixlore.dev>
-In-Reply-To: <162183@nixpkgs.nixlore.dev>
-References: <162183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avizo: 1.1 -> 1.2
+Date: Fri, 04 Mar 2022 10:22:01 +0000
+Message-ID: <162539.merged.1646389321@nixpkgs.nixlore.dev>
+In-Reply-To: <162539@nixpkgs.nixlore.dev>
+References: <162539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162539
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ba9277c564a2e80c92da89523320128f2062798f.
+Merged into master as 78dd3171e664c83cf9d969e96e5eed92ea0ad65c.
