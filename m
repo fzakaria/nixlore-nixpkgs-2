@@ -1,26 +1,27 @@
 From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins: check cargoSha256 in update script
-Date: Fri, 04 Mar 2022 20:49:56 +0000
-Message-ID: <162815.rc819908460@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 20:50:57 +0000
+Message-ID: <162815.rc819908975@nixpkgs.nixlore.dev>
 In-Reply-To: <162815.patch.1b2c2c0219c8@nixpkgs.nixlore.dev>
 References: <162815@nixpkgs.nixlore.dev> <162815.patch.1b2c2c0219c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162815#discussion_r819908460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162815#discussion_r819908975
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -34,6 +35,10 @@
->  sys.path.insert(0, os.path.join(ROOT.parent.parent.parent.parent.parent, "maintainers", "scripts"))
->  import pluginupdate
+> @@ -84,9 +89,21 @@ def generate_nix(self, plugins: List[Tuple[pluginupdate.PluginDesc, pluginupdate
+> [...]
+> +                check=True,
+> +                cwd=Path(__file__).parent / "../../../../../"
+> +            )
+> +        except subprocess.CalledProcessError:
+> +            sys.exit(f"ERROR: Build of {nix_attr} failed!")
 >  
-> +RUST_PLUGINS = [
-> +    "vim-clap"
-> +]
+>  def main():
+> +    check_rust_plugins()
 
-I think this is the most annoying part, if someone has a better idea of a way to determine which plugins to use please let me know.
-
-If people agree though that it's good enough I will update the Vim README in this PR to mention this.
+Currently this is the first function called, but that's only for fast testing since running the actual plugin update takes a long time. If the general idea here is accepted I'd move it to after `pluginupdate.update_plugins(editor, args)`.
