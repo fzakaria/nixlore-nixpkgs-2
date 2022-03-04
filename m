@@ -1,46 +1,25 @@
-From: "Jakub Darul" <daruljakub@protonmail.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: enable native wayland support with NIXOS_OZONE_WL
-Date: Fri, 04 Mar 2022 19:45:02 +0000
-Message-ID: <162811.patch.62f5a23f6683@nixpkgs.nixlore.dev>
-In-Reply-To: <162811@nixpkgs.nixlore.dev>
-References: <162811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
+Date: Fri, 04 Mar 2022 19:50:33 +0000
+Message-ID: <162790.rc819865171@nixpkgs.nixlore.dev>
+In-Reply-To: <162790.patch.d63249ac27e9@nixpkgs.nixlore.dev>
+References: <162790@nixpkgs.nixlore.dev> <162790.patch.d63249ac27e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162811/commits/62f5a23f66838f6055acee8666d3649209c20b02
-X-GitHub-Login: JakDar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r819865171
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -10,6 +10,10 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>  
+>  ###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 6fb29619ab9d..42efa94020f9 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -37,6 +37,7 @@
- , pango
- , pipewire
- , udev
-+, wayland
- , xorg
- , zlib
- , xdg-utils
-@@ -82,6 +83,7 @@ rpath = lib.makeLibraryPath [
-   pango
-   pipewire
-   udev
-+  wayland
-   xdg-utils
-   xorg.libxcb
-   zlib
-@@ -160,6 +162,7 @@ stdenv.mkDerivation rec {
-   preFixup = ''
-     # Add command line args to wrapGApp.
-     gappsWrapperArgs+=(--add-flags ${lib.escapeShellArg commandLineArgs})
-+    gappsWrapperArgs+=(--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}")
-   '';
- 
-   installCheckPhase = ''
+Should the heading still be "Motivation"? 
+> mo·ti·va·tion
+> noun: motivation; plural noun: motivations
+>    the reason or reasons one has for acting or behaving in a particular way.
+
+I can't really think of anything better but currently it is mismatched with the added instructions.
