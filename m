@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 2.6.10 -> 2.7.13
-Date: Fri, 04 Mar 2022 10:56:15 +0000
-Message-ID: <161813.merged.1646391375@nixpkgs.nixlore.dev>
-In-Reply-To: <161813@nixpkgs.nixlore.dev>
-References: <161813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python39Packages.pymc3: fix
+Date: Fri, 04 Mar 2022 11:20:10 +0000
+Message-ID: <161947.rc819486664@nixpkgs.nixlore.dev>
+In-Reply-To: <161947.patch.c32d5cf7ca34@nixpkgs.nixlore.dev>
+References: <161947@nixpkgs.nixlore.dev> <161947.patch.c32d5cf7ca34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161813
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161947#discussion_r819486664
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c043cac7712338421f28bd1ae344f84e86ac1fc.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13977,4 +13977,10 @@
+>      github = "nigelgbanks";
+>      githubId = 487373;
+>    };
+> +  nidabdella = {
+
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
