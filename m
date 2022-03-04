@@ -1,24 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: check cargoSha256 in update script
-Date: Fri, 04 Mar 2022 20:51:45 +0000
-Message-ID: <162815.rc819909352@nixpkgs.nixlore.dev>
-In-Reply-To: <162815.rc819908460@nixpkgs.nixlore.dev>
-References: <162815@nixpkgs.nixlore.dev> <162815.rc819908460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages/libllvm:_do_not_include_static_arc?= =?utf-8?q?hives_when_shared_is_r=E2=80=A6?=
+Date: Fri, 04 Mar 2022 20:52:39 +0000
+Message-ID: <162607.c1059522251@nixpkgs.nixlore.dev>
+In-Reply-To: <162607@nixpkgs.nixlore.dev>
+References: <162607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162815#discussion_r819909352
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162607#issuecomment-1059522251
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-> @@ -34,6 +35,10 @@
->  sys.path.insert(0, os.path.join(ROOT.parent.parent.parent.parent.parent, "maintainers", "scripts"))
->  import pluginupdate
->  
-> +RUST_PLUGINS = [
-> +    "vim-clap"
-> +]
-
-I see there's some Nix magic in `GET_PLUGINS` I might be able to use...
+This should probably target `staging` not `master`.
