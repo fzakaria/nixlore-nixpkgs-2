@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink-twitch-gui-bin: 1.11.0 -> 2.0.0
-Date: Fri, 04 Mar 2022 18:27:50 +0000
-Message-ID: <162804.patch.17fe1a4ed141@nixpkgs.nixlore.dev>
-In-Reply-To: <162804@nixpkgs.nixlore.dev>
-References: <162804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20220301 -> 20220303
+Date: Fri, 04 Mar 2022 18:28:00 +0000
+Message-ID: <162799.c1059413243@nixpkgs.nixlore.dev>
+In-Reply-To: <162799@nixpkgs.nixlore.dev>
+References: <162799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162804/commits/17fe1a4ed14154940d96e3225e9ec3892c611632
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162799#issuecomment-1059413243
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/streamlink-twitch-gui/bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 162799` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-index 911373c58e30..2079adb9544d 100644
---- a/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-+++ b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-@@ -39,14 +39,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "${basename}-bin";
--  version = "1.11.0";
-+  version = "2.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-${arch}.tar.gz";
-     sha256 =
-       if arch == "linux64"
-       then
--        "0y96nziavvpdvrpn58p6a175kaa8cgadp19rnbm250x9cypn1d9y"
-+        "sha256-5AgQ+nvv/J493Zi+F+6QRT/DGg8JyusXsP5qVuXtiG4="
-       else
-         "0sfmhqf55w7wavqy4idsqpkf5p7l8sapjxap6xvyzpz4z5z6xr7y";
-   };
+  1 package built:
+
+- signalbackup-tools
