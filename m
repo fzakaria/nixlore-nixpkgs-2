@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Steam native remove
-Date: Fri, 04 Mar 2022 23:26:49 +0000
-Message-ID: <161997.rc819981152@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 23:46:10 +0000
+Message-ID: <161997.rc819986892@nixpkgs.nixlore.dev>
 In-Reply-To: <161997.rc819977673@nixpkgs.nixlore.dev>
 References: <161997@nixpkgs.nixlore.dev> <161997.rc819977673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r819981152
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r819986892
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -    })
 > -  ] else [
 
-it's not really used, steam will manage it's own runtimes, the one's packaged within nix are considered bootstrap runtimes, and they are just there to make sure it launches (IIRC)
+Shouldn't we strive to make nativeOnly a thing then? If all we need is bootstrap for Steam to launch its own runtime, we don't need to package and distribute a huge runtime of Ubuntu packages.
