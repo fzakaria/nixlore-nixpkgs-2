@@ -1,19 +1,25 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genact: 0.11.0 -> 0.12.0
-Date: Fri, 04 Mar 2022 23:41:10 +0000
-Message-ID: <161323.c1059607286@nixpkgs.nixlore.dev>
-In-Reply-To: <161323@nixpkgs.nixlore.dev>
-References: <161323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dxvk: init at 1.10
+Date: Fri, 04 Mar 2022 23:52:26 +0000
+Message-ID: <161522.rc819988571@nixpkgs.nixlore.dev>
+In-Reply-To: <161522.rc819971359@nixpkgs.nixlore.dev>
+References: <161522@nixpkgs.nixlore.dev> <161522.rc819971359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161323#issuecomment-1059607286
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161522#discussion_r819988571
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/dxvk/default.nix b/pkgs/misc/dxvk/default.nix
+> @@ -0,0 +1,78 @@
+> +{ lib
+> +, pkgs
+> +, stdenv
+> +, fetchFromGitHub
+> +, pkgsCross
+> +  # Make it easy for users to build different versions of DXVK if those have better compatability
+> +  # with their games.
 
-  1 package built:
-
-- genact
+I’ll refactor it to use the self pattern and add comments explaining why it’s doing what it’s doing, but DXVK needs to be two derivations. The core derivation builds Windows DLLs. The one that most users will use is for Unix and builds the Windows derivation with the correct cross compilers. It provides a setup script (to set up a Wine prefix for DXVK) and the DLLs in a `bin` output.
