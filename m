@@ -1,21 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes: only build on linux
-Date: Fri, 04 Mar 2022 20:44:10 +0000
-Message-ID: <160241.c1059517546@nixpkgs.nixlore.dev>
-In-Reply-To: <160241@nixpkgs.nixlore.dev>
-References: <160241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discourse: 2.9.0.beta1 -> 2.9.0.beta2
+Date: Fri, 04 Mar 2022 21:27:54 +0000
+Message-ID: <160242.c1059544189@nixpkgs.nixlore.dev>
+In-Reply-To: <160242@nixpkgs.nixlore.dev>
+References: <160242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160241#issuecomment-1059517546
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160242#issuecomment-1059544189
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed once and hasn't been attempted again.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://hydra.nixos.org/build/168106547
-
-@jonringer @vcunat Could you restart it please?
-
-I should probably just get access to restart builds for myself, who do I need to ask for that?
+https://discourse.nixos.org/t/request-for-help-fixing-discourse-in-nixpkgs/18009/1
