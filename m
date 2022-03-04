@@ -1,42 +1,71 @@
 From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [DRAFT] monica: init at 3.7.0 & nixos-module
-Date: Fri, 04 Mar 2022 14:14:04 +0000
-Message-ID: <162775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] monica: init at 3.7.0
+Date: Fri, 04 Mar 2022 14:14:05 +0000
+Message-ID: <162775.patch.aff87ca03e76@nixpkgs.nixlore.dev>
+In-Reply-To: <162775@nixpkgs.nixlore.dev>
+References: <162775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162775/commits/aff87ca03e760b638117f6ce83016a242db9c374
 X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a first pass at adding the [monica personal crm](https://github.com/monicahq/monica) package and nixos-module. The module was adapted from the bookstack module. It seems to work without a problem but probably needs more feedback. It's definitely alpha quality
-
-This would close #106354
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162775
-base-commit: 047ac8cca2b01ea1030740baab5a6d4bdc46e64b
+ pkgs/servers/web-apps/monica/default.nix | 32 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/monica/default.nix
+
+diff --git a/pkgs/servers/web-apps/monica/default.nix b/pkgs/servers/web-apps/monica/default.nix
+new file mode 100644
+index 000000000000..811e6931de3f
+--- /dev/null
++++ b/pkgs/servers/web-apps/monica/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, lib, fetchurl, dataDir ? "/var/lib/monica" }:
++
++stdenv.mkDerivation rec {
++  pname = "monica";
++  version = "3.7.0";
++
++  src = fetchurl {
++    url = "https://github.com/monicahq/monica/releases/download/v${version}/monica-v${version}.tar.bz2";
++    hash = "sha256-YqGGMXRRqPnji9NoQTqX80lYaFxnANQ+WgIaYBedU+4=";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir $out
++    cp -R * $out/
++    rm -rf $out/storage
++    ln -s ${dataDir}/.env $out/.env
++    ln -s ${dataDir}/storage $out/storage
++  '';
++
++  meta = {
++    description = "Personal CRM";
++    homepage = "https://www.monicahq.com/";
++    longDescription = ''
++      Remember everything about your friends, family and business
++      relationships.
++    '';
++    license = lib.licenses.agpl3Plus;
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 575ca2a4c020..2913136ec3c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3522,6 +3522,8 @@ with pkgs;
+     inherit (gst_all_1) gstreamer gst-plugins-base;
+   };
+ 
++  monica = callPackage ../servers/web-apps/monica { };
++
+   mons = callPackage ../tools/misc/mons {};
+ 
+   monsoon = callPackage ../tools/security/monsoon {};
