@@ -1,23 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Fri, 04 Mar 2022 13:25:30 +0000
-Message-ID: <162538.rc819566982@nixpkgs.nixlore.dev>
-In-Reply-To: <162538.rc819480943@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev> <162538.rc819480943@nixpkgs.nixlore.dev>
+Subject: Re: SANE hangs when using brscan5 backend with certain scanners
+Date: Fri, 04 Mar 2022 13:25:32 +0000
+Message-ID: <162304.c1059160395@nixpkgs.nixlore.dev>
+In-Reply-To: <162304@nixpkgs.nixlore.dev>
+References: <162304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r819566982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162304#issuecomment-1059160395
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-> @@ -7,14 +7,14 @@
->  
->  buildPythonPackage rec {
->    pname = "rasterio";
-> -  version = "1.2.6";
-> +  version = "4";
+Arch wiki has an [entry](https://wiki.archlinux.org/title/SANE#Firewall) about firewall-related stuff causing hanging that sounds similar. I know you said you tried by disabling the firewall and such, but it might be illuminating to see what's happening on the wire.
 
-I pushed an update to 1.2.10 that I tested on master.
+Could you try to do a packet capture of the sane traffic? I think something like this should work:
+`sudo tcpdump -i lo port 6566 -w saned.pcap`
+
+Additionally, can you enable debug logging for the sane daemon? 
+```nix
+  systemd.services."saned@" = {
+      environment = {
+        SANE_DEBUG_DLL="128"; SANE_DEBUG_BROTHER5="128"; SANE_DEBUG_NET="128";
+      };
+  };
+```
+I think that should get us some more detailed logs from the sane daemon.
