@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.APScheduler: 3.9.0.post1 -> 3.9.1
-Date: Fri, 04 Mar 2022 17:37:34 +0000
-Message-ID: <162794.r900522619@nixpkgs.nixlore.dev>
-In-Reply-To: <162794@nixpkgs.nixlore.dev>
-References: <162794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furo: 2022.2.23 -> 2022.3.4
+Date: Fri, 04 Mar 2022 17:39:03 +0000
+Message-ID: <162780.r900523992@nixpkgs.nixlore.dev>
+In-Reply-To: <162780@nixpkgs.nixlore.dev>
+References: <162780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162794#pullrequestreview-900522619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162780#pullrequestreview-900523992
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 162794 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+Result of nixpkgs-review pr 162780 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-- flexget
-- home-assistant-component-tests.telegram
-- python310Packages.APScheduler
-- python310Packages.automate-home
-- python310Packages.python-telegram-bot
-- python39Packages.APScheduler
-- python39Packages.automate-home
-- python39Packages.python-telegram-bot
+- kitty
+- python310Packages.furo
+- python39Packages.furo
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
