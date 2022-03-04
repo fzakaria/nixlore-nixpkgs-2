@@ -1,50 +1,39 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatoolkit_11_6: 11.6.0 -> 11.6.1
-Date: Fri, 04 Mar 2022 03:23:06 +0000
-Message-ID: <162704.patch.03a4f90f697f@nixpkgs.nixlore.dev>
-In-Reply-To: <162704@nixpkgs.nixlore.dev>
-References: <162704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pbr: 5.8.0 -> 5.8.1
+Date: Fri, 04 Mar 2022 03:24:53 +0000
+Message-ID: <162705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162704/commits/03a4f90f697f2b8baf3cca75d8e7a510cd781f12
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162705
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cudatoolkit/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                    | 3 ++-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-index a284caffa5d1..6e6b27c2cf7c 100644
---- a/pkgs/development/compilers/cudatoolkit/default.nix
-+++ b/pkgs/development/compilers/cudatoolkit/default.nix
-@@ -80,9 +80,9 @@ rec {
-   };
- 
-   cudatoolkit_11_6 = common {
--    version = "11.6.0";
--    url = "https://developer.download.nvidia.com/compute/cuda/11.6.0/local_installers/cuda_11.6.0_510.39.01_linux.run";
--    sha256 = "10wcv42ljp7hz1k0wzgwb4hi8834rfipzdc01428c1wpcdnxm0qp";
-+    version = "11.6.1";
-+    url = "https://developer.download.nvidia.com/compute/cuda/11.6.1/local_installers/cuda_11.6.1_510.47.03_linux.run";
-+    sha256 = "sha256-qyGa/OALdCABEyaYZvv/derQN7z8I1UagzjCaEyYTX4=";
-     gcc = gcc10; # can bump to 11 along with stdenv.cc
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4155c46a0573..6d1117270c4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4544,7 +4544,8 @@ with pkgs;
-     cudatoolkit_11_2
-     cudatoolkit_11_3
-     cudatoolkit_11_4
--    cudatoolkit_11_5;
-+    cudatoolkit_11_5
-+    cudatoolkit_11_6;
- 
-   cudatoolkit = cudatoolkit_10;
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162705
+base-commit: b1dfd7c1df8b19af325e3b43efd20d9ea33699c2
