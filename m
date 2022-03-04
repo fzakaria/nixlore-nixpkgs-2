@@ -1,13 +1,13 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] invidious: unstable-2021-11-08 -> unstable-2022-03-16
-Date: Fri, 04 Mar 2022 01:01:34 +0000
-Message-ID: <150898.rc819186633@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 02:33:30 +0000
+Message-ID: <150898.rc819219910@nixpkgs.nixlore.dev>
 In-Reply-To: <150898.rc817113303@nixpkgs.nixlore.dev>
 References: <150898@nixpkgs.nixlore.dev> <150898.rc817113303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898#discussion_r819186633
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150898#discussion_r819219910
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +git_branch='master'
 > +git_dir='/var/tmp/invidious.git'
 
-I think [/var/tmp](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch05s15.html) is made for this.
+Interesting, I initially thought this was like how `/var/run` is symlinked to `/run` on NixOS, the same doesn't hold for `/var/tmp` and `/tmp` though. I'm thinking that `/var/tmp` is about the system-wide equivalent to the user-local `~/.cache`.
+
+I think I'd probably still prefer the `XDG_CACHE_HOME` with the `~/.cache` fallback since it's configurable and a fairly popular [specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html), but I think `/var/tmp` is fine too.
