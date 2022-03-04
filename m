@@ -1,156 +1,40 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Frequent `Killed: 9` with rust on M1 Mac
-Date: Fri, 04 Mar 2022 16:16:04 +0000
-Message-ID: <162795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alejandra: 0.7.0 -> 1.0.0
+Date: Fri, 04 Mar 2022 16:18:26 +0000
+Message-ID: <162796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162795
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162796
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
+Upgrade to [1.0.0](https://github.com/kamadorueda/alejandra/releases/tag/1.0.0) incorporating these [changes](https://github.com/kamadorueda/alejandra/compare/0.7.0...1.0.0).
 
-I'm writing my first `shell.nix`:
-```nix
-{ pkgs ? import <nixpkgs> { } }:
-with pkgs;
-pkgs.mkShell {
-  nativeBuildInputs = [
-    cargo
-    cargo-edit
-    libiconv
-    openssl
-    pkg-config
-    rust-analyzer
-    rustc
-    rustfmt
-    darwin.apple_sdk.frameworks.Security
-  ];
-}
-```
-It runs a (currently trivial) Rust script:
-```rust
-use rss::Channel;
+###### Things done
 
-async fn get_channel() -> anyhow::Result<Channel> {
-    let ua = "killed-9-example";
-    let client = reqwest::Client::builder().user_agent(ua).build()?;
-    let content = client
-        .get("https://n8henrie.com/feed.xml")
-        .send()
-        .await?
-        .bytes()
-        .await?;
-    let channel = Channel::read_from(&content[..])?;
-    Ok(channel)
-}
-
-#[tokio::main]
-async fn main() -> anyhow::Result<()> {
-    let result = get_channel().await?;
-    for item in result.items() {
-        for cat in &item.categories {
-            println!("{:?}", cat)
-        }
-    }
-    Ok(())
-}
-```
-The code runs and works as expected. Sometimes. Unfortunately, I find that when I make a few trivial changes, `cargo run` results in `Killed: 9`. `cargo clean && cargo run` and it usually works again.
-
-I made an example repo <https://github.com/n8henrie/killed-9-example> -- though it looks like an even more trivial example reproduces the bug (example below).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```console
-$ git clone https://github.com/n8henrie/killed-9-example
-$ cd ./killed-9-example
-$ nix-shell
-$ cargo run
-... it works ... 
-$ nvim -u NONE src/main.rs 
-... make a trivial change ... 
-$ cargo run
-   Compiling killed-9-example v0.1.0 (/private/var/folders/kb/tw_lp_xd2_bbv0hqk4m0bvt80000gn/T/tmp.jfRdy7s1HQ/killed-9-example)
-    Finished dev [unoptimized + debuginfo] target(s) in 0.58s
-     Running `target/debug/killed-9-example`
-Killed: 9
-$ cargo run
-    Finished dev [unoptimized + debuginfo] target(s) in 0.03s
-     Running `target/debug/killed-9-example`
-Killed: 9
-$ cargo clean
-$ cargo run
-... it works again ...
-```
-An even simpler example, with no Rust dependencies:
-```console
-$ cargo new simpletest
-     Created binary (application) `simpletest` package
-$ cd simpletest/
-$ cat <<'EOF' > shell.nix
-{ pkgs ? import <nixpkgs> { } }:
-with pkgs;
-pkgs.mkShell {
-  nativeBuildInputs = [
-    cargo
-    cargo-edit
-    libiconv
-    openssl
-    pkg-config
-    rust-analyzer
-    rustc
-    rustfmt
-    darwin.apple_sdk.frameworks.Security
-  ];
-}
-EOF
-$ nix-shell
-$ cargo run
-   Compiling simpletest v0.1.0 (/private/var/folders/kb/tw_lp_xd2_bbv0hqk4m0bvt80000gn/T/tmp.n5qubIFyw2/simpletest)
-    Finished dev [unoptimized + debuginfo] target(s) in 0.24s
-     Running `target/debug/simpletest`
-Hello, world!
-$ nvim -u NONE src/main.rs
-... trivial change, "hello world" -> "hello worlds"
-$ cargo run
-   Compiling simpletest v0.1.0 (/private/var/folders/kb/tw_lp_xd2_bbv0hqk4m0bvt80000gn/T/tmp.n5qubIFyw2/simpletest)
-    Finished dev [unoptimized + debuginfo] target(s) in 0.14s
-     Running `target/debug/simpletest`
-Killed: 9
-$ echo $?
-137
-```
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-`cargo run` works without `Killed: 9`
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-I think the above examples should suffice
-
-### Notify maintainers
-
-@Mic92 @LnL7 @zowoq
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.3.0, macOS 12.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - channels(n8henrie): `""`
- - channels(root): `"darwin, nixpkgs-22.05pre358510.d34f7085a90"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/162795
+GitHub: https://github.com/NixOS/nixpkgs/pull/162796
+base-commit: b5fa1aa46ff09fa01dede932195004a1ffe7b89d
