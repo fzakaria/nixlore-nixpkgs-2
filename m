@@ -1,27 +1,23 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 1.5.2 -> 1.6.0
-Date: Fri, 04 Mar 2022 16:35:52 +0000
-Message-ID: <162761.rc819723920@nixpkgs.nixlore.dev>
-In-Reply-To: <162761.rc819520153@nixpkgs.nixlore.dev>
-References: <162761@nixpkgs.nixlore.dev> <162761.rc819520153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igrep: 0.1.2 -> 0.2.0
+Date: Fri, 04 Mar 2022 16:39:15 +0000
+Message-ID: <162793.c1059324776@nixpkgs.nixlore.dev>
+In-Reply-To: <162793@nixpkgs.nixlore.dev>
+References: <162793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162761#discussion_r819723920
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162793#issuecomment-1059324776
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-> @@ -2,29 +2,48 @@
-> [...]
-> +  ];
-> +
-> +  postBuild = ''
-> +    # cmd/cosign/webhook should be called cosigned
-> +    mv $GOPATH/bin/{webhook,cosigned}
-> +  '';
-> +
-> +  # tests currently hang part way through
+Result of `nixpkgs-review pr 162793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ah ok, that's super helpful
+  1 package built:
+
+- igrep
+
+<hr>
+
+Output runs fine, searched for "helo" and got a few results.
