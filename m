@@ -1,53 +1,23 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to update system with home-manager and `podman`
-Date: Fri, 04 Mar 2022 01:41:09 +0000
-Message-ID: <162694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] discord-canary: 0.0.133 -> 0.0.134
+Date: Fri, 04 Mar 2022 01:47:36 +0000
+Message-ID: <162674.r899726743@nixpkgs.nixlore.dev>
+In-Reply-To: <162674@nixpkgs.nixlore.dev>
+References: <162674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162694
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162674#pullrequestreview-899726743
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-With `podman` installed to `home.packages`, running `home-manager switch` results in:
+LGTM
 
-```
-building '/nix/store/8rir90i2sgmyyqcsazm8vmac5wxgrp52-home-manager-path.drv'...
-error: not a directory: `/nix/store/yyqyc86np5bisl5a1g25wvdvvamrxc1v-podman-wrapper-4.0.2/etc'
-builder for '/nix/store/8rir90i2sgmyyqcsazm8vmac5wxgrp52-home-manager-path.drv' failed with exit code 2
-```
+Result of nixpkgs-review pr 162674 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-### Steps To Reproduce
+- discord-canary
 
-1. Add `podman` to `home.packages`
-2. `home-manager switch`
-
-### Expected behavior
-
-Switch continues without error.
-
-### Additional context
-
-Strangely, building in `nixpkgs` seems to work fine: `nix-build -A podman`. If I pin podman to 4ee1f9eafc15a291bbb838f80a47bf2f4c97ce80 there is no problem. So it seems related to https://github.com/NixOS/nixpkgs/pull/161130.
-
-### Notify maintainers
-
-@marsam @zowoq 
-
-### Metadata
-
-```yaml
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.3.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.6`
- - channels(abutler): `"home-manager, nixpkgs-22.05pre358575.ad267cc9cf3"`
- - nixpkgs: `/Users/abutler/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/162694
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
