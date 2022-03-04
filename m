@@ -1,26 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Steam native remove
-Date: Fri, 04 Mar 2022 23:46:10 +0000
-Message-ID: <161997.rc819986892@nixpkgs.nixlore.dev>
-In-Reply-To: <161997.rc819977673@nixpkgs.nixlore.dev>
-References: <161997@nixpkgs.nixlore.dev> <161997.rc819977673@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 23:46:26 +0000
+Message-ID: <161997.c1059608912@nixpkgs.nixlore.dev>
+In-Reply-To: <161997@nixpkgs.nixlore.dev>
+References: <161997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r819986892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#issuecomment-1059608912
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -163,60 +141,44 @@ in buildFHSUserEnv rec {
->      xorg.libxshmfence
->      xorg.libXxf86vm
->      libelf
-> -  ] ++ (if (!nativeOnly) then [
-> -    (steamPackages.steam-runtime-wrapped.override {
-> -      inherit runtimeOnly;
-> -    })
-> -  ] else [
+> > This broke Steam for me, it's now unable to locate its state dir.
+> 
+> Like the game directory? I was able to access my library fine
 
-Shouldn't we strive to make nativeOnly a thing then? If all we need is bootstrap for Steam to launch its own runtime, we don't need to package and distribute a huge runtime of Ubuntu packages.
+Sorry, missed your reply. It can't find the Steam directory:
+
+    Couldn't find Steam content, did you move it?
+
+My case is a bit special as my Steam directory is a symlink to somewhere else, that might be why?
