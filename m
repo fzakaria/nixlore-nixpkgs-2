@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Fri, 04 Mar 2022 13:19:52 +0000
-Message-ID: <162538.rc819563035@nixpkgs.nixlore.dev>
-In-Reply-To: <162538.rc819479324@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev> <162538.rc819479324@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 13:22:44 +0000
+Message-ID: <162538.rc819565000@nixpkgs.nixlore.dev>
+In-Reply-To: <162538.rc819482721@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev> <162538.rc819482721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r819563035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r819565000
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-> @@ -13,19 +13,45 @@
+> diff --git a/pkgs/development/python-modules/pybluez/default.nix b/pkgs/development/python-modules/pybluez/default.nix
+> @@ -2,11 +2,14 @@
 > [...]
-> +    jedi
-> +    pyopenssl
-> +    pytestCheckHook
-> +    trustme
-> +    yapf
-> +  ];
-> +
-> +  preCheck = ''
+> +, isPy3k
+>  }:
+>  
+>  buildPythonPackage rec {
+>    version = "unstable-20160819";
+>    pname = "pybluez";
+> +  # requires use2to3, which is no longer supported in setuptools>58
+> +  disabled = isPy3k;
 
-That all code patching is done in patches or postPatch and this isn't changing after building, installing or checking. Doing patching in multiple places is getting really messy the more things are changed especially when it is done in multiple phases.
+Ah, you are right. I thought python2Packages wasn't overlayed https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python2-packages.nix#L1-L3
