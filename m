@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Fri, 04 Mar 2022 18:12:33 +0000
-Message-ID: <162801.patch.74aa8edfbee5@nixpkgs.nixlore.dev>
-In-Reply-To: <162801@nixpkgs.nixlore.dev>
-References: <162801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
+Date: Fri, 04 Mar 2022 18:13:08 +0000
+Message-ID: <162790.c1059402660@nixpkgs.nixlore.dev>
+In-Reply-To: <162790@nixpkgs.nixlore.dev>
+References: <162790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162801/commits/74aa8edfbee583f6200013e03e111bcefb0c44ea
-X-GitHub-Login: juboba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#issuecomment-1059402660
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/smug/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Isn't that what meta is for?
 
-diff --git a/pkgs/tools/misc/smug/default.nix b/pkgs/tools/misc/smug/default.nix
-index 41ae21ebadee..cf78662620ce 100644
---- a/pkgs/tools/misc/smug/default.nix
-+++ b/pkgs/tools/misc/smug/default.nix
-@@ -17,7 +17,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  ldflags = [ "-X=main.version=${version}" ];
-+  ldflags = [ "-s" "-w" "-X=main.version=${version}" ];
- 
-   postInstall = ''
-     installManPage ./man/man1/smug.1
+If you don't take the time to copy-paste a few lines from meta into the PR then you are wasting other peoples' time by making them click though github dialogs.
+
+If someone can't be bothered to demonstrate that they understand the PR that they are making, we cannot hold them accountable to what they are requesting, nor can we hold whoever merged the PR responsible for more than looking at a few checkboxes.
