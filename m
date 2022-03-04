@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] lzip: 1.22 -> 1.23, split output
-Date: Fri, 04 Mar 2022 17:24:22 +0000
-Message-ID: <158183.r900508537@nixpkgs.nixlore.dev>
-In-Reply-To: <158183@nixpkgs.nixlore.dev>
-References: <158183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pydeconz: 86 -> 87
+Date: Fri, 04 Mar 2022 18:23:35 +0000
+Message-ID: <158326.c1059410304@nixpkgs.nixlore.dev>
+In-Reply-To: <158326@nixpkgs.nixlore.dev>
+References: <158326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158183#pullrequestreview-900508537
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158326#issuecomment-1059410304
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Duplicate of #158221 and #158249
