@@ -1,23 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] discord-canary: 0.0.133 -> 0.0.134
-Date: Fri, 04 Mar 2022 01:47:36 +0000
-Message-ID: <162674.r899726743@nixpkgs.nixlore.dev>
-In-Reply-To: <162674@nixpkgs.nixlore.dev>
-References: <162674@nixpkgs.nixlore.dev>
+Subject: Re: Unable to update system with home-manager and `podman`
+Date: Fri, 04 Mar 2022 01:48:14 +0000
+Message-ID: <162694.c1058744761@nixpkgs.nixlore.dev>
+In-Reply-To: <162694@nixpkgs.nixlore.dev>
+References: <162694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162674#pullrequestreview-899726743
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162694#issuecomment-1058744761
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+nix-env -f. -iA podman
+installing 'podman-wrapper-4.0.2'
+building '/nix/store/l5mbkbd0mz2y1990wdsnvbhjm37df09h-user-environment.drv'...
+warning: skipping dangling symlink '/nix/store/5z3fngz1sp8jini75wjm4xknb8x52h0i-user-environment/etc'
+warning: skipping dangling symlink '/nix/store/5z3fngz1sp8jini75wjm4xknb8x52h0i-user-environment/lib'
+```
 
-LGTM
-
-Result of nixpkgs-review pr 162674 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- discord-canary
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Seems `home-manager` turns the warnings into an error.
