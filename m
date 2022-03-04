@@ -1,52 +1,83 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 1.5.2 -> 1.6.0
-Date: Fri, 04 Mar 2022 12:11:17 +0000
-Message-ID: <162761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 1.5.2 -> 1.6.0
+Date: Fri, 04 Mar 2022 12:11:18 +0000
+Message-ID: <162761.patch.b489e63c3c62@nixpkgs.nixlore.dev>
+In-Reply-To: <162761@nixpkgs.nixlore.dev>
+References: <162761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162761/commits/b489e63c3c62ab21ece235a9b5a4b9a4c7aede5b
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump cosign to `1.6.0`
-
-I've also swapped from `excludePackages` to `subPackages` so we can specify the packages we want rather than having to exclude another thing every time someone throws yet another dev tool in the `cmd` dir
-Using `subPackages` does limit which tests are ran but this can be resolved via `unset subPackages` and also the tests were hanging before any of these changes anyway so they're disabled.
-
-Also they changed the tags used for the version details
-
-And I noticed they build releases for `cosign` `sget` and `cosigned` so I added back `webhook` (aka `cosigned`)
-
-<https://github.com/sigstore/cosign/releases/tag/v1.6.0>
-
-cc: @LeSuisse
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Thomas Gerbet <thomas@gerbet.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162761
-base-commit: b5fa1aa46ff09fa01dede932195004a1ffe7b89d
+ pkgs/tools/security/cosign/default.nix | 35 +++++++++++++++++++-------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
+index 5bfc16718bf7..63d36e99032e 100644
+--- a/pkgs/tools/security/cosign/default.nix
++++ b/pkgs/tools/security/cosign/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "cosign";
+-  version = "1.5.2";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-37jahAGgQn7HwwdRTlAS/oJQ3BxTkMViI6iJMBYFgjI=";
++    sha256 = "sha256-jAkTIO+tmb1vjS2eRWU9Fau7qzPCBlXJCk00iwNpULE=";
+   };
+ 
+   buildInputs = lib.optional (stdenv.isLinux && pivKeySupport) (lib.getDev pcsclite)
+@@ -16,19 +16,36 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ pkg-config installShellFiles ];
+ 
+-  vendorSha256 = "sha256-d3aOX4iMlhlxgYbqCHCIFKXunVha0Fw4ZBmy4OA6EhI=";
++  vendorSha256 = "sha256-E9zeRlPIIoXo/EfagHC3aDnW747SdsPiqIA384D7NQI=";
+ 
+-  excludedPackages = "\\(sample\\|webhook\\|help\\)";
++  subPackages = [
++    "cmd/cosign"
++    "cmd/cosign/webhook"
++    "cmd/sget"
++  ];
+ 
+   tags = [] ++ lib.optionals pivKeySupport [ "pivkey" ] ++ lib.optionals pkcs11Support [ "pkcs11key" ];
+ 
+-  ldflags = [ "-s" "-w" "-X github.com/sigstore/cosign/pkg/version.GitVersion=v${version}" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=v${version}"
++    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
++  ];
+ 
+-  postPatch = ''
+-    rm pkg/cosign/tuf/client_test.go # Require network access
+-    rm internal/pkg/cosign/fulcio/signer_test.go # Require network access
+-    rm internal/pkg/cosign/rekor/signer_test.go # Require network access
++  postBuild = ''
++    # cmd/cosign/webhook should be called cosigned
++    mv $GOPATH/bin/{webhook,cosigned}
++  '';
++
++  preCheck = ''
++    # test all paths
++    unset subPackages
++
++    rm cmd/cosign/cli/fulcio/fulcioroots/fulcioroots_test.go # Require network access
+     rm pkg/cosign/kubernetes/webhook/validator_test.go # Require network access
++    rm pkg/cosign/tlog_test.go # Require network access
++    rm pkg/cosign/tuf/client_test.go # Require network access
+   '';
+ 
+   postInstall = ''
