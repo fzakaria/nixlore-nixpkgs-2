@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: support for cross-compiling to mips64el
-Date: Fri, 04 Mar 2022 19:22:15 +0000
-Message-ID: <161162.c1059448269@nixpkgs.nixlore.dev>
-In-Reply-To: <161162@nixpkgs.nixlore.dev>
-References: <161162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dxvk: init at 1.10
+Date: Fri, 04 Mar 2022 21:58:23 +0000
+Message-ID: <161522.c1059561120@nixpkgs.nixlore.dev>
+In-Reply-To: <161522@nixpkgs.nixlore.dev>
+References: <161522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161162#issuecomment-1059448269
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161522#issuecomment-1059561120
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest push squashes to a single commit and rebases on #161159; no other changes.
+DXVK 1.10 was released today. Pushed an update to rebase on that version. Edit: Also rebase on latest nixpkgs HEAD.
