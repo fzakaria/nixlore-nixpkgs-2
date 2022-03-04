@@ -1,15 +1,17 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "r3dl3g" <r3dl3g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avizo: 1.1 -> 1.2
-Date: Fri, 04 Mar 2022 07:14:17 +0000
-Message-ID: <162539.c1058898459@nixpkgs.nixlore.dev>
-In-Reply-To: <162539@nixpkgs.nixlore.dev>
-References: <162539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jameica: Added icon to desktop file
+Date: Fri, 04 Mar 2022 08:59:39 +0000
+Message-ID: <162523.r899963659@nixpkgs.nixlore.dev>
+In-Reply-To: <162523@nixpkgs.nixlore.dev>
+References: <162523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162539#issuecomment-1058898459
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162523#pullrequestreview-899963659
+X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, forgot to delete that file.
+Approved.
+
+Reviewed-by: r3dl3g <r3dl3g@users.noreply.github.com>
