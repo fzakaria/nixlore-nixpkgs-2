@@ -1,27 +1,25 @@
-From: "diogox" <diogox@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] decentr: init at 1.1.4
-Date: Fri, 04 Mar 2022 16:12:52 +0000
-Message-ID: <160030.rc819705147@nixpkgs.nixlore.dev>
-In-Reply-To: <160030.rc819692769@nixpkgs.nixlore.dev>
-References: <160030@nixpkgs.nixlore.dev> <160030.rc819692769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs: 12.22.9 -> 12.22.10, 14.18.3 -> 14.19.0, 16.13.2 -> 16.14.0, 17.4.0 -> 17.5.0
+Date: Fri, 04 Mar 2022 17:19:54 +0000
+Message-ID: <159668.c1059363594@nixpkgs.nixlore.dev>
+In-Reply-To: <159668@nixpkgs.nixlore.dev>
+References: <159668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160030#discussion_r819705147
-X-GitHub-Login: diogox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159668#issuecomment-1059363594
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/decentr/default.nix b/pkgs/applications/networking/browsers/decentr/default.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +    # Bypass upstream wrapper which suppresses errors
-> +    $out/opt/decentr.org/decentr-unstable/decentr --version
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://decentr.org/";
-> +    #  TODO: Refactor everything below. I copied this from Brave Browser's.
-> +    description = "Browse to earn";
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-Done!
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-159668-to-release-21.11 origin/release-21.11
+cd .worktree/backport-159668-to-release-21.11
+git checkout -b backport-159668-to-release-21.11
+ancref=$(git merge-base 4bbc7561c33f6c1d3b1212e354a087479579c298 ec4b194eef1fbb244c57aa5d3d92078fad0c5631)
+git cherry-pick -x $ancref..ec4b194eef1fbb244c57aa5d3d92078fad0c5631
+```
