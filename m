@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sarasa-gothic: 0.35.9 -> 0.36.0
-Date: Fri, 04 Mar 2022 02:28:24 +0000
-Message-ID: <162658.merged.1646360904@nixpkgs.nixlore.dev>
-In-Reply-To: <162658@nixpkgs.nixlore.dev>
-References: <162658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.32.24 -> 14.32.28
+Date: Fri, 04 Mar 2022 02:28:33 +0000
+Message-ID: <162688.r899744692@nixpkgs.nixlore.dev>
+In-Reply-To: <162688@nixpkgs.nixlore.dev>
+References: <162688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162658
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162688#pullrequestreview-899744692
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed484d689c531f4719b0df471c613906d3a898e8.
+Approved.
+
+I did some basic tests and jmol is working fine. However, the "About Jmol" menu item reports the version as 14.32.25.
+
+Reviewed-by: collares <collares@users.noreply.github.com>
