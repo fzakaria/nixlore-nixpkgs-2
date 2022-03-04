@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Steam native remove
-Date: Fri, 04 Mar 2022 23:50:59 +0000
-Message-ID: <161997.rc819988281@nixpkgs.nixlore.dev>
-In-Reply-To: <161997.rc819977673@nixpkgs.nixlore.dev>
-References: <161997@nixpkgs.nixlore.dev> <161997.rc819977673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.44.3 -> 3.2.51
+Date: Fri, 04 Mar 2022 23:51:34 +0000
+Message-ID: <161765.c1059610595@nixpkgs.nixlore.dev>
+In-Reply-To: <161765@nixpkgs.nixlore.dev>
+References: <161765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r819988281
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161765#issuecomment-1059610595
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -163,60 +141,44 @@ in buildFHSUserEnv rec {
->      xorg.libxshmfence
->      xorg.libXxf86vm
->      libelf
-> -  ] ++ (if (!nativeOnly) then [
-> -    (steamPackages.steam-runtime-wrapped.override {
-> -      inherit runtimeOnly;
-> -    })
-> -  ] else [
+Result of `nixpkgs-review pr 161765` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It has been broken for years
+  1 package built:
+
+- calamares
