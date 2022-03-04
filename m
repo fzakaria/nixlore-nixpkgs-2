@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Steam native remove
-Date: Fri, 04 Mar 2022 23:15:57 +0000
-Message-ID: <161997.rc819977673@nixpkgs.nixlore.dev>
-In-Reply-To: <161997.patch.c4aaa4ce1c6d@nixpkgs.nixlore.dev>
-References: <161997@nixpkgs.nixlore.dev> <161997.patch.c4aaa4ce1c6d@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 23:16:18 +0000
+Message-ID: <161997.rc819977786@nixpkgs.nixlore.dev>
+In-Reply-To: <161997.rc819977673@nixpkgs.nixlore.dev>
+References: <161997@nixpkgs.nixlore.dev> <161997.rc819977673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r819977673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r819977786
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -    })
 > -  ] else [
 
-Have a closer look at this if expression; everything below this are the *packages for nativeOnly*.
-
-This change makes it so nativeOnly packages are always included. That's not what we want!
+Deleting all of the nativeOnly packages again fixes my issue.
