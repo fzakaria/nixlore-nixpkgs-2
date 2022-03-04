@@ -1,17 +1,15 @@
-From: "dccsillag" <dccsillag@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marp-cli: init at 0.18.1
-Date: Fri, 11 Feb 2022 19:48:08 +0000
-Message-ID: <90241.c1036562431@nixpkgs.nixlore.dev>
-In-Reply-To: <90241@nixpkgs.nixlore.dev>
-References: <90241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: ability to calls an external command
+Date: Fri, 04 Mar 2022 01:36:19 +0000
+Message-ID: <90490.c1058739025@nixpkgs.nixlore.dev>
+In-Reply-To: <90490@nixpkgs.nixlore.dev>
+References: <90490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90241#issuecomment-1036562431
-X-GitHub-Login: dccsillag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90490#issuecomment-1058739025
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, thank you very much!
-
-(No need to rush it, though.)
+Considering this has been stale for over a year, and the pam rework PR was closed: is there any interest in a version of this being merged, at least while the pam rework stuff is being sorted out?
