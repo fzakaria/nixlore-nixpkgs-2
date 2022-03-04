@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-randr: init at 0.1.1
-Date: Fri, 04 Mar 2022 10:54:47 +0000
-Message-ID: <162468.rc819469687@nixpkgs.nixlore.dev>
-In-Reply-To: <162468.patch.387905aa1436@nixpkgs.nixlore.dev>
-References: <162468@nixpkgs.nixlore.dev> <162468.patch.387905aa1436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Fri, 04 Mar 2022 10:55:17 +0000
+Message-ID: <162538.c1059056063@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162468#discussion_r819469687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1059056063
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/gnome-randr/default.nix b/pkgs/tools/wayland/gnome-randr/default.nix
-> @@ -0,0 +1,32 @@
-> +{
-> +  dbus,
-> +  fetchFromGitHub,
-> +  lib,
-> +  pkg-config,
-> +  rustPlatform,
-
-```suggestion
-{ lib
-, fetchFromGitHub
-, dbus
-, pkg-config
-, rustPlatform
-```
+Will rebase as soon as hydra is back and trigger another eval. I think we're getting pretty close, but we still need to solve the `scikit-learn` problem.
