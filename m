@@ -1,12 +1,12 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.20.643 -> 0.20.660
-Date: Fri, 04 Mar 2022 21:10:45 +0000
-Message-ID: <162463.c1059533107@nixpkgs.nixlore.dev>
-In-Reply-To: <162463@nixpkgs.nixlore.dev>
-References: <162463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgbob: 0.6.5 -> 0.6.6
+Date: Fri, 04 Mar 2022 21:22:01 +0000
+Message-ID: <162186.c1059541038@nixpkgs.nixlore.dev>
+In-Reply-To: <162186@nixpkgs.nixlore.dev>
+References: <162186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162463#issuecomment-1059533107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162186#issuecomment-1059541038
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
