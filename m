@@ -1,23 +1,16 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] JabRef: build from source
-Date: Fri, 04 Mar 2022 04:31:12 +0000
-Message-ID: <162593.rc819256813@nixpkgs.nixlore.dev>
-In-Reply-To: <162593.rc818938973@nixpkgs.nixlore.dev>
-References: <162593@nixpkgs.nixlore.dev> <162593.rc818938973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.32.24 -> 14.32.28
+Date: Fri, 04 Mar 2022 04:34:53 +0000
+Message-ID: <162688.c1058819445@nixpkgs.nixlore.dev>
+In-Reply-To: <162688@nixpkgs.nixlore.dev>
+References: <162688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162593#discussion_r819256813
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162688#issuecomment-1058819445
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
-> @@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
->      unzip $out/lib/javafx-web-17.0.1-linux.jar libjfxwebkit.so -d $out/lib/
->  
->      wrapProgram $out/bin/JabRef \
-> -      --prefix PATH : ${lib.makeBinPath [ xdg_utils ]} \
-> +      --prefix PATH : ${lib.makeBinPath ([] ++ lib.optionals stdenv.isLinux [ xdg_utils ])} \
-
-Thanks!
+@ofborg eval
+@ofborg build sage sageWithDoc
