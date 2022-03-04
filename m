@@ -1,23 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Steam native remove
-Date: Fri, 04 Mar 2022 23:46:26 +0000
-Message-ID: <161997.c1059608912@nixpkgs.nixlore.dev>
-In-Reply-To: <161997@nixpkgs.nixlore.dev>
-References: <161997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.2.07 -> 6.2.09
+Date: Fri, 04 Mar 2022 23:48:46 +0000
+Message-ID: <161699.c1059609705@nixpkgs.nixlore.dev>
+In-Reply-To: <161699@nixpkgs.nixlore.dev>
+References: <161699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#issuecomment-1059608912
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161699#issuecomment-1059609705
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This broke Steam for me, it's now unable to locate its state dir.
-> 
-> Like the game directory? I was able to access my library fine
+Result of `nixpkgs-review pr 161699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry, missed your reply. It can't find the Steam directory:
+  1 package built:
 
-    Couldn't find Steam content, did you move it?
-
-My case is a bit special as my Steam directory is a symlink to somewhere else, that might be why?
+- praat
