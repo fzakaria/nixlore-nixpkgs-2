@@ -1,50 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyobihai: add format
-Date: Fri, 04 Mar 2022 05:54:14 +0000
-Message-ID: <162717.patch.fd2c89dc6b58@nixpkgs.nixlore.dev>
-In-Reply-To: <162717@nixpkgs.nixlore.dev>
-References: <162717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ejson2env: init at 2.0.2
+Date: Fri, 04 Mar 2022 05:54:48 +0000
+Message-ID: <162718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162717/commits/fd2c89dc6b589ac097a871ecbcdd69cc3b712c5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162718
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyobihai/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyobihai/default.nix b/pkgs/development/python-modules/pyobihai/default.nix
-index de4f7320db98..0cc62311f329 100644
---- a/pkgs/development/python-modules/pyobihai/default.nix
-+++ b/pkgs/development/python-modules/pyobihai/default.nix
-@@ -8,12 +8,14 @@
- buildPythonPackage rec {
-   pname = "pyobihai";
-   version = "1.3.2";
--  disabled = pythonOlder "3.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   # GitHub release, https://github.com/dshokouhi/pyobihai/issues/10
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-zhsnJyhXlugK0nJ7FJZZcrq2VDQt1a9uCgsJAIABZ28=";
-+    hash = "sha256-zhsnJyhXlugK0nJ7FJZZcrq2VDQt1a9uCgsJAIABZ28=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -23,7 +25,9 @@ buildPythonPackage rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "pyobihai" ];
-+  pythonImportsCheck = [
-+    "pyobihai"
-+  ];
- 
-   meta = with lib; {
-     description = "Python package to interact with Obihai devices";
+Add ejson2env tool
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162718
+base-commit: b80a39b91b0730277c116ce766387b5f0862f47b
