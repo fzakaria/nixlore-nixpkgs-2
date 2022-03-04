@@ -1,19 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.32.24 -> 14.32.28
-Date: Fri, 04 Mar 2022 02:28:33 +0000
-Message-ID: <162688.r899744692@nixpkgs.nixlore.dev>
-In-Reply-To: <162688@nixpkgs.nixlore.dev>
-References: <162688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.6.8 -> 0.6.9
+Date: Fri, 04 Mar 2022 02:34:26 +0000
+Message-ID: <162575.merged.1646361266@nixpkgs.nixlore.dev>
+In-Reply-To: <162575@nixpkgs.nixlore.dev>
+References: <162575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162688#pullrequestreview-899744692
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162575
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I did some basic tests and jmol is working fine. However, the "About Jmol" menu item reports the version as 14.32.25.
-
-Reviewed-by: collares <collares@users.noreply.github.com>
+Merged into master as c9302fdce0de052c1efca13522400bb6c359f261.
