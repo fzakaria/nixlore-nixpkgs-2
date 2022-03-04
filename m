@@ -1,57 +1,63 @@
 From: "Heph" <srht@mrkeebs.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] comitium: init at 1.8.1
-Date: Fri, 04 Mar 2022 09:18:08 +0000
-Message-ID: <162737.patch.f5706c7c1c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kamid: init at 0.1
+Date: Fri, 04 Mar 2022 09:18:09 +0000
+Message-ID: <162737.patch.4ca6b6415ec7@nixpkgs.nixlore.dev>
 In-Reply-To: <162737@nixpkgs.nixlore.dev>
 References: <162737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162737/commits/f5706c7c1c28fd0461f5deed3bb25a6f68bfb79e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162737/commits/4ca6b6415ec78ffcce84e38f39d7eb0ae5277e7f
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../feedreaders/comitium/default.nix          | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/feedreaders/comitium/default.nix
+ pkgs/servers/ftp/kamid/default.nix | 38 ++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/servers/ftp/kamid/default.nix
 
-diff --git a/pkgs/applications/networking/feedreaders/comitium/default.nix b/pkgs/applications/networking/feedreaders/comitium/default.nix
+diff --git a/pkgs/servers/ftp/kamid/default.nix b/pkgs/servers/ftp/kamid/default.nix
 new file mode 100644
-index 000000000000..948ef326208e
+index 000000000000..259bae046177
 --- /dev/null
-+++ b/pkgs/applications/networking/feedreaders/comitium/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule, scdoc, fetchurl, lib }:
++++ b/pkgs/servers/ftp/kamid/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv
++, lib
++, pkg-config
++, libevent
++, libressl
++, libbsd
++, fetchurl
++, readline
++}:
 +
-+buildGoModule rec {
-+  pname = "comitium";
-+  version = "1.8.1";
++stdenv.mkDerivation rec {
++  pname = "kamid";
++  version = "0.1";
 +
 +  src = fetchurl {
-+    url = "https://git.nytpu.com/comitium/snapshot/${pname}-${version}.tar.bz2";
-+    sha256 = "0xvnv8wmgpyl16vignnf8mfkah6agc5j83nnz04hk7kk1ai0y5j7";
++    url = "https://github.com/omar-polo/kamid/releases/download/0.1/${pname}-${version}.tar.gz";
++    sha256 = "16gi82dgaxwy8fgg05hbam796pk51i6xlyrx8qhghi7ikxr5jd19";
 +  };
 +
-+  nativeBuildInputs = [ scdoc ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
 +
-+  buildPhase = ''
-+    make COMMIT=tarball
-+  '';
-+
-+  installPhase = ''
-+    make PREFIX=$out install
-+  '';
-+
-+  doCheck = false;
-+  vendorSha256 = "sha256-6xtXTmSqaN2me0kyRk948ASNNtv7P5XBvtv9UWjNHoo=";
++  buildInputs = [
++    libevent
++    libressl
++    readline
++    libbsd
++  ];
 +
 +  meta = with lib; {
-+    description = "Gemini feed aggregator that supports Atom, RSS and Gemini feeds";
-+    homepage = "https://git.nytpu.com/comitium/";
-+    license = licenses.agpl3Only;
++    description = "A FREE, easy-to-use and portable implementation of a 9p file server daemon for UNIX-like systems";
++    homepage = "https://kamid.omarpolo.com";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ heph2 ];
-+    platforms = platforms.linux;
++    platforms = platforms.unix;
 +  };
 +}
