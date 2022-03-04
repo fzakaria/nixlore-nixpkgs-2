@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimgolf: init at 0.5.0
-Date: Fri, 04 Mar 2022 13:54:00 +0000
-Message-ID: <157642.rc819587479@nixpkgs.nixlore.dev>
-In-Reply-To: <157642.rc819471694@nixpkgs.nixlore.dev>
-References: <157642@nixpkgs.nixlore.dev> <157642.rc819471694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.5.1 -> 0.6.5
+Date: Fri, 04 Mar 2022 17:01:45 +0000
+Message-ID: <157923.c1059342406@nixpkgs.nixlore.dev>
+In-Reply-To: <157923@nixpkgs.nixlore.dev>
+References: <157923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157642#discussion_r819587479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157923#issuecomment-1059342406
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29500,6 +29500,8 @@ with pkgs;
->  
->    qtile = callPackage ../applications/window-managers/qtile { };
->  
-> +  vimgolf = callPackage ../games/vimgolf/default.nix { };
-
-GITHUB!!! 😠 Why can't I apply this!? 😑
+0.6.5 is released (and contains PushNotification support 😍 - if nixos release it in 21.11, I will migrate it from my archlinux to my nixos server ... any help needed?)
