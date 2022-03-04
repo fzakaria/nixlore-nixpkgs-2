@@ -1,13 +1,13 @@
-From: "spinylobster" <spinylobster@users.noreply.github.com>
+From: "alex-demetriou" <alex-demetriou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slack: init aarch64 darwin
-Date: Sun, 27 Feb 2022 03:37:28 +0000
-Message-ID: <125051.rc815383229@nixpkgs.nixlore.dev>
-In-Reply-To: <125051.patch.5facd430d4ae@nixpkgs.nixlore.dev>
-References: <125051@nixpkgs.nixlore.dev> <125051.patch.5facd430d4ae@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 22:36:20 +0000
+Message-ID: <125051.rc819962568@nixpkgs.nixlore.dev>
+In-Reply-To: <125051.rc815383229@nixpkgs.nixlore.dev>
+References: <125051@nixpkgs.nixlore.dev> <125051.rc815383229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r815383229
-X-GitHub-Login: spinylobster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r819962568
+X-GitHub-Login: alex-demetriou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,10 @@ Content-Transfer-Encoding: 8bit
 > +      # on aarch64-darwin we get: Could not write domain com.tinyspeck.slackmacgap; exiting
 > +      /usr/bin/defaults write com.tinyspeck.slackmacgap SlackNoAutoUpdates -Bool YES
 
-https://github.com/hlolli/nixpkgs/blob/5facd430d4aedae75f8c4027fa62624225b9e752/pkgs/applications/networking/instant-messengers/slack/default.nix#L199
-`-Bool` is wrong. `-bool` was correct.
-When Intel Mac users are trying install Slack, it fails.
+> `-Bool` is wrong. `-bool` was correct.
+
+Yup, I can run the command myself successfully when I use the correct casing `-bool`.
+From the `installPhase`, though, it's still not happy.
+> When Intel Mac users are trying install Slack, it fails.
+
+Looks like the original issue was not limited to `aarch64-darwin` after all. Maybe something changed at the OS level, or whoever tested on Intel had something different in their nix setup. I'm having the same issue on `x86_64-darwin`.
