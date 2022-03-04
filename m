@@ -1,23 +1,20 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
-Date: Fri, 04 Mar 2022 11:21:42 +0000
-Message-ID: <162745.rc819487635@nixpkgs.nixlore.dev>
-In-Reply-To: <162745.rc819473569@nixpkgs.nixlore.dev>
-References: <162745@nixpkgs.nixlore.dev> <162745.rc819473569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] macvim: 8.2.1719 -> 8.2.3455
+Date: Fri, 04 Mar 2022 11:22:24 +0000
+Message-ID: <162752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#discussion_r819487635
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162752
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/elina/default.nix b/pkgs/development/ocaml-modules/elina/default.nix
-> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
->  
->    propagatedBuildInputs = [ apron camlidl gmp mpfr ];
->  
-> -  strictDeps = true;
-> +  strictDeps = false;
+Bot-based backport to `release-21.11`, triggered by a label in #159735.
 
-For some reason it's not installed properly when it's set to true, I've tried finding the root cause but at some point we just have to un-break it. Having it in this file explicitly helps us grep for it in the future as well.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162752
+base-commit: 0fc9d50c3104c8ddb11cf0c83a045eb78ad17058
