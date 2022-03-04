@@ -1,27 +1,21 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/phosh: add Phosh, the Phone Shell
-Date: Fri, 04 Mar 2022 13:02:58 +0000
-Message-ID: <153940.rc819551680@nixpkgs.nixlore.dev>
-In-Reply-To: <153940.rc780624455@nixpkgs.nixlore.dev>
-References: <153940@nixpkgs.nixlore.dev> <153940.rc780624455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dsmr-parser: 0.31 -> 0.32
+Date: Fri, 04 Mar 2022 16:43:12 +0000
+Message-ID: <153593.c1059327857@nixpkgs.nixlore.dev>
+In-Reply-To: <153593@nixpkgs.nixlore.dev>
+References: <153593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153940#discussion_r819551680
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153593#issuecomment-1059327857
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      user = mkOption {
-> +        type = types.string;
-> +      };
-> +
-> +      group = mkOption {
+Result of `nixpkgs-review pr 153593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is mandatory by default: https://nixos.wiki/wiki/Module#Declarations
+  3 packages built:
+
+- home-assistant
+- python38Packages.dsmr-parser
+- python39Packages.dsmr-parser
