@@ -1,12 +1,12 @@
 From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] decentr: init at 1.1.4
-Date: Fri, 04 Mar 2022 16:10:37 +0000
-Message-ID: <160030.rc819703320@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 16:12:52 +0000
+Message-ID: <160030.rc819705147@nixpkgs.nixlore.dev>
 In-Reply-To: <160030.rc819692769@nixpkgs.nixlore.dev>
 References: <160030@nixpkgs.nixlore.dev> <160030.rc819692769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160030#discussion_r819703320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160030#discussion_r819705147
 X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    #  TODO: Refactor everything below. I copied this from Brave Browser's.
 > +    description = "Browse to earn";
 
-I smell crypto :man_shrugging: 
-
-Anyway, I just noticed I forgot to remove the `TODO` above, I'll do that now :+1:
+Done!
