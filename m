@@ -1,16 +1,25 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bind: 9.16.25 -> 9.18.0
-Date: Fri, 04 Mar 2022 18:04:25 +0000
-Message-ID: <161427.c1059395936@nixpkgs.nixlore.dev>
-In-Reply-To: <161427@nixpkgs.nixlore.dev>
-References: <161427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: support for cross-compiling to mips64el
+Date: Fri, 04 Mar 2022 19:11:04 +0000
+Message-ID: <161162.rc819837077@nixpkgs.nixlore.dev>
+In-Reply-To: <161162.rc819490124@nixpkgs.nixlore.dev>
+References: <161162@nixpkgs.nixlore.dev> <161162.rc819490124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161427#issuecomment-1059395936
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161162#discussion_r819837077
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -34,6 +34,11 @@ assert enableNumpy -> enablePython;
+>  # Boost <1.69 can't be built on linux with clang >8, because pth was removed
+>  assert with lib; ((stdenv.isLinux && toolset == "clang" && !(versionOlder stdenv.cc.version "8.0.0")) -> !(versionOlder version "1.69"));
+> 
+> +# boost-context lacks support for the N32 ABI on mips64.  The build
+> +# will succeed, but packages depending on boost-context will fail with
+> +# a very cryptic error message.
+> +assert !stdenv.hostPlatform.isMips64n32;
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Implemented.
