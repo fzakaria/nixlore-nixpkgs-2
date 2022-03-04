@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ioztat: 1.1.0 -> 2.0.1
-Date: Fri, 04 Mar 2022 09:15:49 +0000
-Message-ID: <162735.patch.c7a2c60f158a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ioztat: install bin as exec
+Date: Fri, 04 Mar 2022 09:15:50 +0000
+Message-ID: <162735.patch.38f975064465@nixpkgs.nixlore.dev>
 In-Reply-To: <162735@nixpkgs.nixlore.dev>
 References: <162735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162735/commits/c7a2c60f158a3c4fea153a6e28336c0b838e5a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162735/commits/38f975064465eba08400ede0ffbebb61fc40c1cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/ioztat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/ioztat/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/ioztat/default.nix b/pkgs/tools/filesystems/ioztat/default.nix
-index e87b96482c69..a141f95a1a4f 100644
+index a141f95a1a4f..b28f0a36661b 100644
 --- a/pkgs/tools/filesystems/ioztat/default.nix
 +++ b/pkgs/tools/filesystems/ioztat/default.nix
-@@ -7,13 +7,13 @@
+@@ -24,12 +24,15 @@ stdenv.mkDerivation rec {
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "ioztat";
--  version = "1.1.0";
-+  version = "2.0.1";
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp ioztat $out/bin
++    runHook preInstall
++
++    install -vDt $out/bin -m 0555 ioztat
  
-   src = fetchFromGitHub {
-     owner = "jimsalterjrs";
-     repo = "ioztat";
-     rev = "v${version}";
--    sha256 = "wDRcFlXmXTc1J9MQZqILfPp5jUhX6wW4nOnqspIWVjQ=";
-+    sha256 = "sha256-8svMijgVxSuquPFO2Q2HeqGLdMkwhiujS1DSxC/LRRk=";
-   };
+     if [ -f ioztat.8 ]; then
+       installManPage ioztat.8
+     fi
++
++    runHook postInstall
+   '';
  
-   nativeBuildInputs = [ installShellFiles ];
+   meta = with lib; {
