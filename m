@@ -1,15 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-confinement: Allow shipped unit file
-Date: Wed, 02 Mar 2022 21:35:29 +0000
-Message-ID: <157840.c1057415972@nixpkgs.nixlore.dev>
-In-Reply-To: <157840@nixpkgs.nixlore.dev>
-References: <157840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimgolf: init at 0.5.0
+Date: Fri, 04 Mar 2022 07:15:06 +0000
+Message-ID: <157642.c1058898921@nixpkgs.nixlore.dev>
+In-Reply-To: <157642@nixpkgs.nixlore.dev>
+References: <157642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157840#issuecomment-1057415972
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157642#issuecomment-1058898921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/754
