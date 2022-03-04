@@ -1,115 +1,65 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lowdown: 0.10.0 -> 0.11.1
-Date: Fri, 04 Mar 2022 18:05:13 +0000
-Message-ID: <162058.c1059396855@nixpkgs.nixlore.dev>
+Date: Fri, 04 Mar 2022 18:07:39 +0000
+Message-ID: <162058.c1059398890@nixpkgs.nixlore.dev>
 In-Reply-To: <162058@nixpkgs.nixlore.dev>
 References: <162058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162058#issuecomment-1059396855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162058#issuecomment-1059398890
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+UPDATE: both are existing failures. Please ignore.
 
-  4 packages marked as broken and skipped:
+Failure details:
 
-- libsForQt512.discover
-- libsForQt514.discover
-- nixui
-- ovftool
+```
+$ nix log /nix/store/vi4wy9vl5sxjsk1vdyyys3qphvik3a35-nix-plugins-8.0.0.drv | tail -n 20
+building
+build flags: -j16 -l16 SHELL=/nix/store/4nmqxajzaf60yjribkgvj5j54x9yvr1r-bash-5.1-p12/bin/bash
+[ 50%] Building CXX object CMakeFiles/nix-extra-builtins.dir/extra-builtins.cc.o
+/build/source/extra-builtins.cc: In function 'void extraBuiltins(nix::EvalState&, const nix::Pos&, nix::Value**, nix::Value&)':
+/build/source/extra-builtins.cc:45:19: error: 'class nix::EvalState' has no member named 'mkAttrs'
+   45 |             state.mkAttrs(*arg, 2);
+      |                   ^~~~~~~
+/build/source/extra-builtins.cc:57:9: error: 'mkApp' was not declared in this scope
+   57 |         mkApp(v, *fun, *arg);
+      |         ^~~~~
+/build/source/extra-builtins.cc:62:9: error: 'mkNull' was not declared in this scope
+   62 |         mkNull(v);
+      |         ^~~~~~
+/build/source/extra-builtins.cc: In function 'void cflags(nix::EvalState&, const nix::Pos&, nix::Value**, nix::Value&)':
+/build/source/extra-builtins.cc:72:11: error: 'class nix::EvalState' has no member named 'mkAttrs'
+   72 |     state.mkAttrs(v, 3);
+      |           ^~~~~~~
+make[2]: *** [CMakeFiles/nix-extra-builtins.dir/build.make:76: CMakeFiles/nix-extra-builtins.dir/extra-builtins.cc.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/nix-extra-builtins.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+```
 
-  3 packages blacklisted:
+```
+$ nix log /nix/store/fxkdjbbz7wp3ykpa5ld27sqd7khdcs1m-nix-doc-0.5.2.drv | tail -n 20
+  cargo:warning=plugin.cpp:46:9: error: 'mkNull' was not declared in this scope
+  cargo:warning=   46 |         mkNull(v);
+  cargo:warning=      |         ^~~~~~
+  cargo:warning=plugin.cpp:49:9: error: 'mkString' was not declared in this scope
+  cargo:warning=   49 |         mkString(v, doc);
+  cargo:warning=      |         ^~~~~~~~
+  cargo:warning=plugin.cpp: In function 'void prim_printDoc(nix::EvalState&, const nix::Pos&, nix::Value**, nix::Value&)':
+  cargo:warning=plugin.cpp:74:5: error: 'mkNull' was not declared in this scope
+  cargo:warning=   74 |     mkNull(v);
+  cargo:warning=      |     ^~~~~~
+  exit status: 1
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
+  --- stderr
 
-  2 packages failed to build:
 
-- nix-doc (not new)
-- nix-plugins (not new)
+  error occurred: Command "/nix/store/pja9g36cy32z3d51942jqk91a6l2d5nv-gcc-wrapper-10.3.0/bin/c++" "-O2" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "-shared" "-Wall" "-Wextra" "-std=c++17" "-isystem" "/nix/store/l5rwizpl3g5iwm3k893bhnr8phqg2hch-nix-2.6.1-dev/include/nix" "-isystem" "/nix/store/hrw0nskq4rd42bvnca3h6fh65f8wn1y0-boehm-gc-8.0.6-dev/include" "-L\"/nix/store/f9zspskb0vjpxpw28bzsz7xpbsz2n320-nix-2.6.1/lib\"" "-L\"/nix/store/i5fv5cd3q3gljyhjq1axcpcv8z4ps068-boehm-gc-8.0.6/lib\"" "-lnixexpr" "-lnixstore" "-lnixutil" "-lgc" "-lpthread" "-ldl" "-isystem" "/nix/store/l5rwizpl3g5iwm3k893bhnr8phqg2hch-nix-2.6.1-dev/include/nix" "-L\"/nix/store/f9zspskb0vjpxpw28bzsz7xpbsz2n320-nix-2.6.1/lib\"" "-lnixstore" "-lnixutil" "-isystem" "/nix/store/l5rwizpl3g5iwm3k893bhnr8phqg2hch-nix-2.6.1-dev/include/nix" "-L\"/nix/store/f9zspskb0vjpxpw28bzsz7xpbsz2n320-nix-2.6.1/lib\"" "-lnixmain" "-DNIX_2_4_0" "-o" "/build/source/target/x86_64-unknown-linux-gnu/release/build/nix-doc-plugin-497da909487a3b2d/out/plugin.o" "-c" "plugin.cpp" with args "c++" did not execute successfully (status code exit status: 1).
 
-  79 packages built:
 
-- bundix
-- cabal2nix
-- cached-nix-shell
-- cachix
-- comma
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- gnome.gnome-packagekit
-- gnome.gnome-software
-- simple-scan (gnome.simple-scan)
-- go2nix
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cli
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- hci
-- hercules-ci-agent
-- hubstaff
-- hydra-unstable
-- libnixxml
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
-- libsForQt5.packagekit-qt (libsForQt515.packagekit-qt ,plasma5Packages.packagekit-qt)
-- libsForQt512.packagekit-qt
-- libsForQt514.packagekit-qt
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- lowdown
-- nix (nixVersions.nix_2_6 ,nixVersions.stable)
-- nix-bundle
-- nix-direnv
-- nix-du
-- nix-eval-jobs
-- nix-index
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-simple-deploy
-- nix-template
-- nix-update
-- nix-update-source
-- nixStatic
-- nixVersions.nix_2_4
-- nixVersions.nix_2_5
-- nixVersions.unstable
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nvfetcher
-- packagekit
-- pantheon.appcenter
-- pantheon.elementary-onboarding
-- prefetch-yarn-deps
-- python310Packages.nix-kernel
-- python39Packages.nix-kernel
-- rnix-lsp
-- system-config-printer
-- terranix
-- tests.trivial-builders.references
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-- yarn2nix
+warning: build failed, waiting for other jobs to finish...
+error: build failed
+```
