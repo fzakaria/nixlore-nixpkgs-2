@@ -1,42 +1,19 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: element-{web,}: 1.10.6
-Date: Fri, 04 Mar 2022 08:49:50 +0000
-Message-ID: <162733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-03-01 -> 2022-03-03
+Date: Fri, 04 Mar 2022 08:49:55 +0000
+Message-ID: <162611.r899953825@nixpkgs.nixlore.dev>
+In-Reply-To: <162611@nixpkgs.nixlore.dev>
+References: <162611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162733
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162611#pullrequestreview-899953825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+Change looks good to me.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: element-web
-
-current version: 1.10.4
-desired version: 1.10.6
-
-###### Notify maintainers
-
-maintainers:
-@Ma27
-@fadenb
-@mguentner
-@Ekleog
-@Ralith
-@mjlbach
-@dandellion
-@sumnerevans
-
-###### Note for maintainers
-
-Myself i am waiting for an [unreleased patch](https://github.com/matrix-org/matrix-react-sdk/pull/7973), ... please keep an eye on the release.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/162733
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
