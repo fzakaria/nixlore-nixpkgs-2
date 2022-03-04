@@ -1,41 +1,50 @@
-From: "juboba" <juboba@users.noreply.github.com>
+From: "Julio Borja Barra" <juboba@genial.ly>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] smug: add man page
-Date: Fri, 04 Mar 2022 18:12:30 +0000
-Message-ID: <162801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] smug: add man page
+Date: Fri, 04 Mar 2022 18:12:31 +0000
+Message-ID: <162801.patch.2c068108c77c@nixpkgs.nixlore.dev>
+In-Reply-To: <162801@nixpkgs.nixlore.dev>
+References: <162801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162801/commits/2c068108c77ccb9b65e7bb6a03a85fbdd44d1e63
 X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Man page for `smug` is missing.
-
-###### Things done
-Added man page to the derivation so it is available to users.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162801
-base-commit: f770dd06271a211d533b0013e9de7022efd8ba19
+ pkgs/tools/misc/smug/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/smug/default.nix b/pkgs/tools/misc/smug/default.nix
+index afa21afa6666..41ae21ebadee 100644
+--- a/pkgs/tools/misc/smug/default.nix
++++ b/pkgs/tools/misc/smug/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "smug";
+@@ -9,12 +9,20 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "ivaaaan";
+     repo = "smug";
+-    rev = "3399f02a6e01324f5bb881f6b049c9e8d94733ee";
++    rev = "v${version}";
+     sha256 = "178125835dhnaq9k42yv4pfxpyhgb5179wrxkimb59fy0nk8jzx8";
+   };
+ 
+   vendorSha256 = "1rba5rpvlr8dyhj145b5i57pm4skfpj3vm7vydkn79k6ak6x985x";
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [ "-X=main.version=${version}" ];
++
++  postInstall = ''
++    installManPage ./man/man1/smug.1
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/ivaaaan/smug";
+     description = "Smug - tmux session manager";
