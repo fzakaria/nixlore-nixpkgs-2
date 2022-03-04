@@ -1,15 +1,24 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-square: 22.02.06 -> 22.03.01
-Date: Fri, 04 Mar 2022 09:20:31 +0000
-Message-ID: <162731.merged.1646385631@nixpkgs.nixlore.dev>
-In-Reply-To: <162731@nixpkgs.nixlore.dev>
-References: <162731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: 4.17 -> 5.4.1
+Date: Fri, 04 Mar 2022 09:20:43 +0000
+Message-ID: <162656.c1058985012@nixpkgs.nixlore.dev>
+In-Reply-To: <162656@nixpkgs.nixlore.dev>
+References: <162656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162731
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162656#issuecomment-1058985012
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71424c5877b60e3867a281d151e0d0563b2d916c.
+Result of `nixpkgs-review pr 162656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- squid
