@@ -1,63 +1,30 @@
-From: "Heph" <srht@mrkeebs.eu>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kamid: init at 0.1
-Date: Fri, 04 Mar 2022 09:18:09 +0000
-Message-ID: <162737.patch.4ca6b6415ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] podman: ensure paths exist for the wrapper
+Date: Fri, 04 Mar 2022 09:18:10 +0000
+Message-ID: <162737.patch.2a745ffac0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <162737@nixpkgs.nixlore.dev>
 References: <162737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162737/commits/4ca6b6415ec78ffcce84e38f39d7eb0ae5277e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162737/commits/2a745ffac0b5119e645e2d72fedecb00ff7d0eac
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/ftp/kamid/default.nix | 38 ++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/servers/ftp/kamid/default.nix
+ pkgs/applications/virtualization/podman/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/ftp/kamid/default.nix b/pkgs/servers/ftp/kamid/default.nix
-new file mode 100644
-index 000000000000..259bae046177
---- /dev/null
-+++ b/pkgs/servers/ftp/kamid/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
-+, lib
-+, pkg-config
-+, libevent
-+, libressl
-+, libbsd
-+, fetchurl
-+, readline
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "kamid";
-+  version = "0.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/omar-polo/kamid/releases/download/0.1/${pname}-${version}.tar.gz";
-+    sha256 = "16gi82dgaxwy8fgg05hbam796pk51i6xlyrx8qhghi7ikxr5jd19";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libevent
-+    libressl
-+    readline
-+    libbsd
-+  ];
-+
-+  meta = with lib; {
-+    description = "A FREE, easy-to-use and portable implementation of a 9p file server daemon for UNIX-like systems";
-+    homepage = "https://kamid.omarpolo.com";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ heph2 ];
-+    platforms = platforms.unix;
-+  };
-+}
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index 456141629ea8..7d783b211bbd 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -58,6 +58,7 @@ buildGoModule rec {
+ 
+   installPhase = ''
+     runHook preInstall
++    mkdir -p {$out/{bin,etc,lib,share},$man} # ensure paths exist for the wrapper
+     ${if stdenv.isDarwin then ''
+       mv bin/{darwin/podman,podman}
+     '' else ''
