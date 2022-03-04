@@ -1,57 +1,31 @@
 From: "Heph" <srht@mrkeebs.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] comitium: init at 1.8.1
-Date: Fri, 04 Mar 2022 09:50:37 +0000
-Message-ID: <162740.patch.51a90e06929e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Add comitium to top-level packages
+Date: Fri, 04 Mar 2022 09:50:38 +0000
+Message-ID: <162740.patch.f7f5258af156@nixpkgs.nixlore.dev>
 In-Reply-To: <162740@nixpkgs.nixlore.dev>
 References: <162740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162740/commits/51a90e06929e113734fe04a6de1074b3e562d99d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162740/commits/f7f5258af156178b73ee246d44d13bae3eeff852
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../feedreaders/comitium/default.nix          | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/feedreaders/comitium/default.nix
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/feedreaders/comitium/default.nix b/pkgs/applications/networking/feedreaders/comitium/default.nix
-new file mode 100644
-index 000000000000..948ef326208e
---- /dev/null
-+++ b/pkgs/applications/networking/feedreaders/comitium/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule, scdoc, fetchurl, lib }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 048df57d6a2c..51c095038675 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -305,6 +305,8 @@ with pkgs;
+ 
+   comedilib = callPackage ../development/libraries/comedilib {  };
+ 
++  comitium = callPackage ../pkgs/applications/networking/feedreaders/comitium { };
 +
-+buildGoModule rec {
-+  pname = "comitium";
-+  version = "1.8.1";
-+
-+  src = fetchurl {
-+    url = "https://git.nytpu.com/comitium/snapshot/${pname}-${version}.tar.bz2";
-+    sha256 = "0xvnv8wmgpyl16vignnf8mfkah6agc5j83nnz04hk7kk1ai0y5j7";
-+  };
-+
-+  nativeBuildInputs = [ scdoc ];
-+
-+  buildPhase = ''
-+    make COMMIT=tarball
-+  '';
-+
-+  installPhase = ''
-+    make PREFIX=$out install
-+  '';
-+
-+  doCheck = false;
-+  vendorSha256 = "sha256-6xtXTmSqaN2me0kyRk948ASNNtv7P5XBvtv9UWjNHoo=";
-+
-+  meta = with lib; {
-+    description = "Gemini feed aggregator that supports Atom, RSS and Gemini feeds";
-+    homepage = "https://git.nytpu.com/comitium/";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ heph2 ];
-+    platforms = platforms.linux;
-+  };
-+}
+   commitlint = nodePackages."@commitlint/cli";
+ 
+   commit-formatter = callPackage ../applications/version-management/commit-formatter { };
