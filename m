@@ -1,21 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
-Date: Thu, 03 Mar 2022 18:26:23 +0000
-Message-ID: <157056.c1058355132@nixpkgs.nixlore.dev>
-In-Reply-To: <157056@nixpkgs.nixlore.dev>
-References: <157056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdrmerge: init at unstable-2020-11-12
+Date: Fri, 04 Mar 2022 01:20:55 +0000
+Message-ID: <157087.rc819193974@nixpkgs.nixlore.dev>
+In-Reply-To: <157087.rc818642800@nixpkgs.nixlore.dev>
+References: <157087@nixpkgs.nixlore.dev> <157087.rc818642800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#issuecomment-1058355132
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157087#discussion_r819193974
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's confusing and bad for UX
+> diff --git a/pkgs/applications/graphics/hdrmerge/patch-hdrmerge-CMake.patch b/pkgs/applications/graphics/hdrmerge/patch-hdrmerge-CMake.patch
+> @@ -0,0 +1,28 @@
+> [...]
+> ++    PATHS
+> ++    ${ALGLIB_DIR}/lib
+> ++    $ENV{ALGLIB_DIR}/lib
+> ++    )
+> ++
+> + 
+> + # handle the QUIETLY and REQUIRED arguments and set ALGLIB_FOUND to TRUE if
+> + # all listed variables are TRUE
 
-It's supposed to be an end user thing!
-
-> What exactly is the problem with putting one's own functions in `my-lib` or whatever, instead of globally injecting it into `lib`?
-
-`{ lib, my-lib, ... }: with lib; with my-lib; ...` is just awful
+Removed.
