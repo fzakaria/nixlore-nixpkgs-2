@@ -1,21 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.32.24 -> 14.32.28
-Date: Fri, 04 Mar 2022 02:25:31 +0000
-Message-ID: <162688.c1058762757@nixpkgs.nixlore.dev>
-In-Reply-To: <162688@nixpkgs.nixlore.dev>
-References: <162688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: 0.35.9 -> 0.36.0
+Date: Fri, 04 Mar 2022 02:28:19 +0000
+Message-ID: <162658.c1058763972@nixpkgs.nixlore.dev>
+In-Reply-To: <162658@nixpkgs.nixlore.dev>
+References: <162658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162688#issuecomment-1058762757
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162658#issuecomment-1058763972
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- jmol
-- sage
-- sageWithDoc
+Build result LGTM, tested with gnome-font-viewer
