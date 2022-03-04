@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Fri, 04 Mar 2022 18:10:04 +0000
-Message-ID: <162538.c1059400503@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mercurial: 6.0.3 -> 6.1
+Date: Fri, 04 Mar 2022 18:26:08 +0000
+Message-ID: <162388.c1059411952@nixpkgs.nixlore.dev>
+In-Reply-To: <162388@nixpkgs.nixlore.dev>
+References: <162388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1059400503
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162388#issuecomment-1059411952
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I disabled all tests related to KernelPCA and a few other ones.
-
-@DavHau I don't think simply disabling the tests is really an option here. These are crashers, which suggest a serious problem with the built extension. It could potentially even be a security issue to allow it to be released like this.
+Ah, thanks @pacien <3
