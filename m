@@ -1,17 +1,15 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] cmark-gfm: 0.29.0.gfm.2 -> 0.29.0.gfm.3
-Date: Fri, 04 Mar 2022 10:59:34 +0000
-Message-ID: <162749.r900088254@nixpkgs.nixlore.dev>
-In-Reply-To: <162749@nixpkgs.nixlore.dev>
-References: <162749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.slack-sdk: 3.15.1 -> 3.15.2
+Date: Fri, 04 Mar 2022 10:59:37 +0000
+Message-ID: <162732.merged.1646391577@nixpkgs.nixlore.dev>
+In-Reply-To: <162732@nixpkgs.nixlore.dev>
+References: <162732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162749#pullrequestreview-900088254
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cyplo <cyplo@users.noreply.github.com>
+Merged into master as 94ac42184f03d3cf1c32e6084ebb27de36a40df3.
