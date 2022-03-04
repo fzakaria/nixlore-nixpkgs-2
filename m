@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/polkit: don't enable by default
-Date: Fri, 04 Mar 2022 22:28:27 +0000
-Message-ID: <156858.c1059577912@nixpkgs.nixlore.dev>
-In-Reply-To: <156858@nixpkgs.nixlore.dev>
-References: <156858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: 1.21.5 -> 1.23.1
+Date: Fri, 04 Mar 2022 22:51:56 +0000
+Message-ID: <156578.c1059587921@nixpkgs.nixlore.dev>
+In-Reply-To: <156578@nixpkgs.nixlore.dev>
+References: <156578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156858#issuecomment-1059577912
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156578#issuecomment-1059587921
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be against gating this on the `stateVersion` as well. In that case, existing NixOS installations wouldn't benefit from it: The general rule is that one doesn't change the `stateVersion`, but in this case this would mean a lot of users miss a potential security/hardening improvement.
+It's looking like this is some sort of heap corruption. Which is painful to debug because it only throws errors when things are deallocated, long after the culprit has finished executing.
