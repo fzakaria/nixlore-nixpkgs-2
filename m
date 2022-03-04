@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty: 0.24.2 -> 0.24.4
-Date: Fri, 04 Mar 2022 19:08:17 +0000
-Message-ID: <162215.c1059439367@nixpkgs.nixlore.dev>
-In-Reply-To: <162215@nixpkgs.nixlore.dev>
-References: <162215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Fri, 04 Mar 2022 19:21:09 +0000
+Message-ID: <162538.c1059447575@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162215#issuecomment-1059439367
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1059447575
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, I removed it from the milestone.
+(just rebased on top of staging)
