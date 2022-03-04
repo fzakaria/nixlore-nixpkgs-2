@@ -1,41 +1,31 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-clap: fix cargoSha256
-Date: Fri, 04 Mar 2022 04:50:17 +0000
-Message-ID: <162711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-clap: fix cargoSha256
+Date: Fri, 04 Mar 2022 04:50:18 +0000
+Message-ID: <162711.patch.1940031dfe56@nixpkgs.nixlore.dev>
+In-Reply-To: <162711@nixpkgs.nixlore.dev>
+References: <162711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162711/commits/1940031dfe56faac051fe091e32af27e38accfec
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Like https://github.com/NixOS/nixpkgs/pull/147937, https://github.com/NixOS/nixpkgs/pull/137391, and https://github.com/NixOS/nixpkgs/pull/126024 before...
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162711
-base-commit: b1dfd7c1df8b19af325e3b43efd20d9ea33699c2
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 059622495731..bb8e6a50cf73 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -820,7 +820,7 @@ self: super: {
+             libiconv
+           ];
+ 
+-          cargoSha256 = "sha256-JKi51kzCHMctUX6tT8K2Rq1slV3Ek67dCgbPjBkwPTE=";
++          cargoSha256 = "12xaxpg4ws09rnp9prrqcac8581ggr36mpy39xyfngjy5xvcalaq";
+         };
+       in
+       ''
