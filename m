@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roidelapluie" <roidelapluie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Packages.phing: 2.17.1 -> 2.17.2
-Date: Fri, 04 Mar 2022 14:08:17 +0000
-Message-ID: <162772.r900268570@nixpkgs.nixlore.dev>
-In-Reply-To: <162772@nixpkgs.nixlore.dev>
-References: <162772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.17.7 -> 1.17.8
+Date: Fri, 04 Mar 2022 14:10:28 +0000
+Message-ID: <162773.c1059195240@nixpkgs.nixlore.dev>
+In-Reply-To: <162773@nixpkgs.nixlore.dev>
+References: <162773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162772#pullrequestreview-900268570
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162773#issuecomment-1059195240
+X-GitHub-Login: roidelapluie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As this is a security fix, I would have expected it to go straight to unstable.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+![image](https://user-images.githubusercontent.com/291750/156778309-0b03d10e-6046-46ae-a8ec-1e70e1616a69.png)
