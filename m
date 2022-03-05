@@ -1,27 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 0.14.2 -> 0.14.3
-Date: Sat, 05 Mar 2022 21:43:20 +0000
-Message-ID: <162800.rc820150881@nixpkgs.nixlore.dev>
-In-Reply-To: <162800.rc819907823@nixpkgs.nixlore.dev>
-References: <162800@nixpkgs.nixlore.dev> <162800.rc819907823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sq: init at 0.15.4
+Date: Sat, 05 Mar 2022 21:43:42 +0000
+Message-ID: <162835.c1059835598@nixpkgs.nixlore.dev>
+In-Reply-To: <162835@nixpkgs.nixlore.dev>
+References: <162835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162800#discussion_r820150881
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162835#issuecomment-1059835598
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-> @@ -1,11 +1,11 @@
-> [...]
-> -  vendorSha256 = "sha256-cd2iNMxWmkSWqqkPLYocUG+fCUXoeUXEuGQxjUWQnXk=";
-> -  pkgsVersion = "0.9.0-4-gc875fbe";
-> -  extrasVersion = "0.7.0-2-gb4c9d21";
-> +  version = "0.14.3";
-> +  sha256 = "sha256-toEbWUZxnJkUe9jkZRdJrcPXu+CIh62fUKyX38OkXxU=";
-> +  vendorSha256 = "sha256-Pj1918TIOGfhkRiFEKkURL4xMFgWroiNsNU6yWzT8yk=";
-> +  pkgsVersion = "v0.9.0-6-gbfcc795";
-> +  extrasVersion = "v0.7.0-2-gb4c9d21";
+##### Reviewed points
 
-I'd be up to changing this back to having the `v` in fronts, once we have an updater script, but as of now, this seems to be the much less error-prone flavour.
+- [X] package path fits guidelines
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package build on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] `meta.description` is set and fits guidelines
+- [X] `meta.license` fits upstream license
+- [X] `meta.platforms` is set
+- [X] `meta.maintainers` is set
+- [X] build time only dependencies are declared in `nativeBuildInputs`
+- [X] source is fetched using the appropriate function
+- [X] phases are respected
+- [X] patches that are remotely available are fetched with `fetchpatch`
