@@ -1,30 +1,35 @@
 From: "Simarra" <loic.martel@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] fix(cozy-drive): Fix unwanted deletion on clipcat rl
-Date: Sat, 05 Mar 2022 10:19:23 +0000
-Message-ID: <162870.patch.83980cf6b6ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] pkg(cozy-drive): Add rl-2111 section ran with script
+Date: Sat, 05 Mar 2022 10:19:24 +0000
+Message-ID: <162870.patch.8777d26aa16a@nixpkgs.nixlore.dev>
 In-Reply-To: <162870@nixpkgs.nixlore.dev>
 References: <162870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/83980cf6b6ed51f0d1b6a907b44274e5eff264b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/8777d26aa16a7354e2858e285708b3930402f306
 X-GitHub-Login: Simarra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2111.section.md | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 19e27ddb9ea7..1354d0e1f637 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -27,6 +27,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- - [btrbk](https://digint.ch/btrbk/index.html), a backup tool for btrfs subvolumes, taking advantage of btrfs specific capabilities to create atomic snapshots and transfer them incrementally to your backup locations. Available as [services.btrbk](options.html#opt-services.brtbk.instances).
- 
- - [clipcat](https://github.com/xrelkd/clipcat/), an X11 clipboard manager written in Rust. Available at [services.clipcat](options.html#o
-+pt-services.clipcat.enable).
- 
- - [geoipupdate](https://github.com/maxmind/geoipupdate), a GeoIP database updater from MaxMind. Available as [services.geoipupdate](options.html#opt-services.geoipupdate.enable).
- 
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index f314272a18dd..7766317f0411 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -847,6 +847,12 @@ Superuser created successfully.
+           2020 to 2021
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>cozy-drive</literal> package has been added.
++          v3.29.0.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           the <literal>mingw-64</literal> package has been upgraded from
