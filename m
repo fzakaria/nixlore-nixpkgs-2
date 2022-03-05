@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anpryl" <anpryl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.24.1 -> 0.24.2
-Date: Sat, 05 Mar 2022 10:35:36 +0000
-Message-ID: <162813.merged.1646476536@nixpkgs.nixlore.dev>
-In-Reply-To: <162813@nixpkgs.nixlore.dev>
-References: <162813@nixpkgs.nixlore.dev>
+Subject: Package duplicates xdragon and dragon-drop
+Date: Sat, 05 Mar 2022 10:37:16 +0000
+Message-ID: <162874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162813
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162874
+X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ec8259ca3381cca706fd2e094243de9ec11a1a5.
+### Describe the bug
+There are two same packages with different names: [xdragon](https://github.com/NixOS/nixpkgs/blob/nixos-21.11/pkgs/applications/misc/xdragon/default.nix#L23) and [dragon-drop](https://github.com/NixOS/nixpkgs/blob/nixos-21.11/pkgs/tools/X11/dragon-drop/default.nix#L22).
+
+I believe one of them can be removed and another one aliased to first.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162874
