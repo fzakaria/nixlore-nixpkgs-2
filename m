@@ -1,37 +1,36 @@
 From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vivaldi: fix update script for ffmpeg
-Date: Sat, 05 Mar 2022 14:11:30 +0000
-Message-ID: <162895.patch.519572c4f26d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vivaldi: 5.1.2567.49-1 -> 5.1.2567.66-1
+Date: Sat, 05 Mar 2022 14:11:31 +0000
+Message-ID: <162895.patch.fd654d3c3e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <162895@nixpkgs.nixlore.dev>
 References: <162895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162895/commits/519572c4f26d2d17d4e1c29b091e3f9571be2554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162895/commits/fd654d3c3e2ccea298685af77ee15fcb7d555958
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/vivaldi/update.sh | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/update.sh b/pkgs/applications/networking/browsers/vivaldi/update.sh
-index 2e6c2853eb14..caf9148805cd 100755
---- a/pkgs/applications/networking/browsers/vivaldi/update.sh
-+++ b/pkgs/applications/networking/browsers/vivaldi/update.sh
-@@ -36,9 +36,13 @@ git commit -m "vivaldi: ${vivaldi_version_old} -> ${vivaldi_version}"
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index fc66f471e4ba..bce4fe533673 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -20,11 +20,11 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "5.1.2567.49-1";
++  version = "5.1.2567.66-1";
  
- # Check vivaldi-ffmpeg-codecs version.
- chromium_version_old=$(version vivaldi-ffmpeg-codecs)
--chromium_version=$(bsdtar xOf "$path" data.tar.xz | bsdtar xOf - ./opt/vivaldi/vivaldi-bin | strings | grep '^[0-9]\{2,\}\.[0-9]\+\.[0-9]\{4,\}\+\.[0-9]\+$')
-+ffmpeg_update_script=$(bsdtar xOf "$path" data.tar.xz | bsdtar xOf - ./opt/vivaldi/update-ffmpeg)
-+chromium_version=$(sed -rne 's/FFMPEG_VERSION_DEB\=([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+).*/\1/p' <<< $ffmpeg_update_script)
-+download_subdir=$(sed -rne 's/.*FFMPEG_URL_DEB\=https:\/\/launchpadlibrarian\.net\/([0-9]+)\/.*_amd64\.deb/\1/p' <<< $ffmpeg_update_script)
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
+-    sha256 = "1cyd789apjh71vzry2zjxb0c215yarfryb9jzxjmkfvrqg4g23xr";
++    sha256 = "1v9hcjgvblscpsw8c2nm8x7frzkfv2ph8l5hibyidnfjppx1qqz2";
+   };
  
- if [[ "$chromium_version" != "$chromium_version_old" ]]; then
-+  # replace the download prefix
-+  sed -i $ffmpeg_nix -e "s/\(https:\/\/launchpadlibrarian\.net\/\)[0-9]\+/\1$download_subdir/g"
-   (cd "$root" && update-source-version vivaldi-ffmpeg-codecs "$chromium_version")
- 
-   git add "${ffmpeg_nix}"
+   unpackPhase = ''
