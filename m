@@ -1,17 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fwupd: 1.7.2 -> 1.7.6
-Date: Sat, 05 Mar 2022 12:56:20 +0000
-Message-ID: <161935.c1059759302@nixpkgs.nixlore.dev>
-In-Reply-To: <161935@nixpkgs.nixlore.dev>
-References: <161935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/slurm: rewrite module to RFC 0042 style settings
+Date: Sat, 05 Mar 2022 13:17:58 +0000
+Message-ID: <161815.c1059763124@nixpkgs.nixlore.dev>
+In-Reply-To: <161815@nixpkgs.nixlore.dev>
+References: <161815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161935#issuecomment-1059759302
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161815#issuecomment-1059763124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sadly, fwupd is not installed to bin, so we'll have to replace fwupdmgr-p2p.sh: in nix.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done. `fwupd.tests` is now passing.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/758
