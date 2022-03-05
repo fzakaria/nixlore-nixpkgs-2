@@ -1,39 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-desktop: 1.26.0 -> 1.28.0
-Date: Sat, 05 Mar 2022 04:48:20 +0000
-Message-ID: <162847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-desktop: 1.26.0 -> 1.28.0
+Date: Sat, 05 Mar 2022 04:48:21 +0000
+Message-ID: <162847.patch.d7389d91770c@nixpkgs.nixlore.dev>
+In-Reply-To: <162847@nixpkgs.nixlore.dev>
+References: <162847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162847/commits/d7389d91770c11c6dad8cc6a3fe80bd4fb806248
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/deltachat/deltachat-desktop/releases/tag/v1.28.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162847
-base-commit: f33719eda108fea4611a95d7d54a0dfb91c9ebc5
+ .../deltachat-desktop/default.nix             |   44 +-
+ .../deltachat-desktop/package.json            |   19 +-
+ .../deltachat-desktop/update.sh               |    2 +-
+ .../node-packages/node-packages.nix           | 5273 +++++++++--------
+ 4 files changed, 2741 insertions(+), 2597 deletions(-)
+
+[nixlore: this patch is 501973 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/package.json b/pkgs/applications/networking/instant-messengers/deltachat-desktop/package.json
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/update.sh b/pkgs/applications/networking/instant-messengers/deltachat-desktop/update.sh
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d7389d91770c11c6dad8cc6a3fe80bd4fb806248.patch
