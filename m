@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mubeng: 0.9.2 -> 0.9.3
-Date: Sat, 05 Mar 2022 08:28:46 +0000
-Message-ID: <162608.r900933131@nixpkgs.nixlore.dev>
-In-Reply-To: <162608@nixpkgs.nixlore.dev>
-References: <162608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfripper: 1.4.2 -> 1.5.0
+Date: Sat, 05 Mar 2022 08:31:41 +0000
+Message-ID: <162700.c1059721030@nixpkgs.nixlore.dev>
+In-Reply-To: <162700@nixpkgs.nixlore.dev>
+References: <162700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162608#pullrequestreview-900933131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162700#issuecomment-1059721030
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 162700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- cfripper
