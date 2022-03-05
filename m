@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spdx-license-list-data: make all formats available
-Date: Sat, 05 Mar 2022 13:41:35 +0000
-Message-ID: <161958.merged.1646487695@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 13:50:58 +0000
+Message-ID: <161958.c1059768762@nixpkgs.nixlore.dev>
 In-Reply-To: <161958@nixpkgs.nixlore.dev>
 References: <161958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161958
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161958#issuecomment-1059768762
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ce61012339d93c3ad4cf69d077a7e27b975c4f.
+Thanks again. Just fyi, I have rebased #159034 as it kind of depends on this PR.
