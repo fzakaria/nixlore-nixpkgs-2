@@ -1,44 +1,39 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf: 97.0.1-1 -> 97.0.2-1
-Date: Sat, 05 Mar 2022 19:55:01 +0000
-Message-ID: <162922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf: 97.0.1-1 -> 97.0.2-1
+Date: Sat, 05 Mar 2022 19:55:02 +0000
+Message-ID: <162922.patch.537bdc0f62cc@nixpkgs.nixlore.dev>
+In-Reply-To: <162922@nixpkgs.nixlore.dev>
+References: <162922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162922/commits/537bdc0f62cce59778dac7b6e181821d9d66732e
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.mozilla.org/en-US/firefox/97.0.2/releasenotes/
-
-https://gitlab.com/librewolf-community/browser/source/-/releases#97.0.2-1
-
-Fixes: CVE-2022-26485, CVE-2022-26486
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162922
-base-commit: d91f8b3685db019fe198f92434e87a4956c9755d
+ .../networking/browsers/firefox/librewolf/src.json     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/librewolf/src.json b/pkgs/applications/networking/browsers/firefox/librewolf/src.json
+index bcedf9d22d87..bf1e1e2f4e43 100644
+--- a/pkgs/applications/networking/browsers/firefox/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/firefox/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "97.0.1-1",
++  "packageVersion": "97.0.2-1",
+   "source": {
+-    "rev": "97.0.1-1",
+-    "sha256": "10gbnkmyivawwqn3gf5c98l49b03j70gbniaar8bfl80j8av0v5j"
++    "rev": "97.0.2-1",
++    "sha256": "0pk9ci0wvz61879w3fvy8p1w4w8anv5s7rfiimz21m351gcf3d7m"
+   },
+   "firefox": {
+-    "version": "97.0.1",
+-    "sha512": "8620aace77167593aab5acd230860eb3e67eeddc49c0aad0491b5dc20bd0ddb6089dbb8975aed241426f57b2ad772238b04d03b95390175f580cbd80bb6d5f6c"
++    "version": "97.0.2",
++    "sha512": "efbf33723f5979025454b6cc183927afb4bc72a51c00b5d45940122da596b8ac99080f3a6a59f5dd85a725e356349ec57e7eba1c36cdab7d55a28b04895d274c"
+   }
+ }
