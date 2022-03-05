@@ -1,17 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fwupd: 1.7.2 -> 1.7.6
-Date: Sat, 05 Mar 2022 14:26:29 +0000
-Message-ID: <161935.r900977396@nixpkgs.nixlore.dev>
-In-Reply-To: <161935@nixpkgs.nixlore.dev>
-References: <161935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Steam native remove
+Date: Sat, 05 Mar 2022 15:09:37 +0000
+Message-ID: <161997.rc820114214@nixpkgs.nixlore.dev>
+In-Reply-To: <161997.rc819977673@nixpkgs.nixlore.dev>
+References: <161997@nixpkgs.nixlore.dev> <161997.rc819977673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161935#pullrequestreview-900977396
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r820114214
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -163,60 +141,44 @@ in buildFHSUserEnv rec {
+>      xorg.libxshmfence
+>      xorg.libXxf86vm
+>      libelf
+> -  ] ++ (if (!nativeOnly) then [
+> -    (steamPackages.steam-runtime-wrapped.override {
+> -      inherit runtimeOnly;
+> -    })
+> -  ] else [
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I know but that was before Steam did its own sandboxing.
