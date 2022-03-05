@@ -1,15 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] qemu: add patch for fixing IO errors
-Date: Sat, 05 Mar 2022 08:47:41 +0000
-Message-ID: <161345.closed.1646470061@nixpkgs.nixlore.dev>
-In-Reply-To: <161345@nixpkgs.nixlore.dev>
-References: <161345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genact: 0.11.0 -> 0.12.0
+Date: Sat, 05 Mar 2022 09:27:46 +0000
+Message-ID: <161323.r900939010@nixpkgs.nixlore.dev>
+In-Reply-To: <161323@nixpkgs.nixlore.dev>
+References: <161323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161345
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161323#pullrequestreview-900939010
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Result of `nixpkgs-review pr 161323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- genact
+
+Works 👌
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
