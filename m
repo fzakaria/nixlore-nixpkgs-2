@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Sat, 05 Mar 2022 10:49:49 +0000
-Message-ID: <162538.c1059741535@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] geckodriver: 0.29.1 -> 0.30.0
+Date: Sat, 05 Mar 2022 11:45:37 +0000
+Message-ID: <162412.r900951006@nixpkgs.nixlore.dev>
+In-Reply-To: <162412@nixpkgs.nixlore.dev>
+References: <162412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1059741535
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162412#pullrequestreview-900951006
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/1746691.html
+Approved.
+
+Reviewed-by: jyooru <jyooru@users.noreply.github.com>
