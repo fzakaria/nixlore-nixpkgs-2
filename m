@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.14.0 -> 0.15.0
-Date: Sat, 05 Mar 2022 14:16:30 +0000
-Message-ID: <161680.merged.1646489790@nixpkgs.nixlore.dev>
-In-Reply-To: <161680@nixpkgs.nixlore.dev>
-References: <161680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.44.3 -> 3.2.51
+Date: Sat, 05 Mar 2022 14:17:50 +0000
+Message-ID: <161765.merged.1646489870@nixpkgs.nixlore.dev>
+In-Reply-To: <161765@nixpkgs.nixlore.dev>
+References: <161765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161765
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a66a8bd29d1f4835ac998731971704ccaf35f212.
+Merged into master as 302500b235e6fefda39407774af5f01d7698ea87.
