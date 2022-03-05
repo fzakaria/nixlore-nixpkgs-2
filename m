@@ -1,48 +1,82 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skytemple: 1.3.2 -> 1.3.10
-Date: Sat, 05 Mar 2022 21:30:22 +0000
-Message-ID: <162931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.gbulb: init at 0.6.3
+Date: Sat, 05 Mar 2022 21:30:23 +0000
+Message-ID: <162931.patch.009eb36cc8c8@nixpkgs.nixlore.dev>
+In-Reply-To: <162931@nixpkgs.nixlore.dev>
+References: <162931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162931/commits/009eb36cc8c88bb7bb9f6b777b47668908eedebf
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A new version was released, including an important (for me), as well as some other interesting feature.
-
-###### Things done
-
-As I needed to recompile basically everything, I didn't tested it with webgitgtk (disabled this input locally)
-
-Also disabled a flaky test in a depency. It refused to build on the first try, but succeded in the second, with no change in library code.
-
-Target staging due to using function stabilized in rust 1.59
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Ping @xfix
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162931
-base-commit: 5bab1af40b535555fb8ea1864a23f0a581b3b08c
+ .../python-modules/gbulb/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gbulb/default.nix
+
+diff --git a/pkgs/development/python-modules/gbulb/default.nix b/pkgs/development/python-modules/gbulb/default.nix
+new file mode 100644
+index 000000000000..fe0c1b21d288
+--- /dev/null
++++ b/pkgs/development/python-modules/gbulb/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pygobject3
++, pytestCheckHook
++, gtk3
++, gobject-introspection
++}:
++
++buildPythonPackage rec {
++  pname = "gbulb";
++  version = "0.6.3";
++
++  src = fetchFromGitHub {
++    owner = "beeware";
++    repo = "gbulb";
++    rev = "v${version}";
++    sha256 = "sha256-QNpZf1zfe6r6MtmYMWSrXPsXm5iX36oMx4GnXiTYPaQ=";
++  };
++
++  propagatedBuildInputs = [
++    pygobject3
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    gtk3
++    gobject-introspection
++  ];
++
++  disabledTests = [
++    "test_glib_events.TestBaseGLibEventLoop" # Somtimes fail due to imprecise timing
++  ];
++
++  pythonImportsCheck = [ "gbulb" ];
++
++  meta = with lib; {
++    description = "GLib implementation of PEP 3156";
++    homepage = "https://github.com/beeware/gbulb";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ marius851000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 16c87e27223f..d025b6a8c12e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3255,6 +3255,8 @@ in {
+ 
+   gbinder-python = callPackage ../development/python-modules/gbinder-python { };
+ 
++  gbulb = callPackage ../development/python-modules/gbulb { };
++
+   gcovr = callPackage ../development/python-modules/gcovr { };
+ 
+   gcsfs = callPackage ../development/python-modules/gcsfs { };
