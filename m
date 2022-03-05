@@ -1,42 +1,35 @@
 From: "Simarra" <loic.martel@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] cozy-drive: init. Fix maintenair name
-Date: Sat, 05 Mar 2022 10:19:28 +0000
-Message-ID: <162870.patch.c71894f17eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] cozy-drive: init. remove unwanted rl section
+Date: Sat, 05 Mar 2022 10:19:29 +0000
+Message-ID: <162870.patch.1a0b561c2148@nixpkgs.nixlore.dev>
 In-Reply-To: <162870@nixpkgs.nixlore.dev>
 References: <162870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/c71894f17eae29e3e1dfd49f9615bb947100e557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/1a0b561c2148e3d4a6cc2db3d4034ce5581f4d27
 X-GitHub-Login: Simarra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cozy-drive/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cozy-drive/default.nix b/pkgs/applications/networking/cozy-drive/default.nix
-index a3c62e5feac7..2d42337ad489 100644
---- a/pkgs/applications/networking/cozy-drive/default.nix
-+++ b/pkgs/applications/networking/cozy-drive/default.nix
-@@ -19,8 +19,8 @@ appimageTools.wrapType2 {
-   inherit name src;
-   extraInstallCommands = ''
-     mv $out/bin/${name} $out/bin/${pname}
--    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
--    substituteInPlace $out/share/applications/${pname}.desktop \
-+    install -m 444 -D ${appimageContents}/cozydrive.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/cozydrive.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
-     cp -r ${appimageContents}/usr/share/icons $out/share
-   '';
-@@ -29,7 +29,7 @@ appimageTools.wrapType2 {
-     description = "Cozy Drive is a synchronization tool for your files and folders with Cozy Cloud.";
-     homepage = "https://cozy.io";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ Simarra ];
-+    maintainers = with maintainers; [ "Simarra" ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 7766317f0411..f314272a18dd 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -847,12 +847,6 @@ Superuser created successfully.
+           2020 to 2021
+         </para>
+       </listitem>
+-      <listitem>
+-        <para>
+-          The <literal>cozy-drive</literal> package has been added.
+-          v3.29.0.
+-        </para>
+-      </listitem>
+       <listitem>
+         <para>
+           the <literal>mingw-64</literal> package has been upgraded from
