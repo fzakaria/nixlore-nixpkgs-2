@@ -1,27 +1,39 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Caddy module + ACME integration gives more permissions than desired
-Date: Sat, 05 Mar 2022 20:35:20 +0000
-Message-ID: <162924.c1059827780@nixpkgs.nixlore.dev>
-In-Reply-To: <162924@nixpkgs.nixlore.dev>
-References: <162924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 98.0.4758.102 -> 99.0.4844.51
+Date: Sat, 05 Mar 2022 20:35:58 +0000
+Message-ID: <162926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162924#issuecomment-1059827780
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162926
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrt Caddy, not only do your two points stand, but it is also naive to assume that the cert's group will be acme as it is configurable per-cert. At the very least, it should be iterating the certs its configured to use and pulling unique group names, or (alternatively to using `SupplementaryGroups`) doing [the same thing Nginx and HTTPD does](https://github.com/NixOS/nixpkgs/blob/d91f8b3685db019fe198f92434e87a4956c9755d/nixos/modules/services/web-servers/nginx/default.nix#L967) and setting a default for the cert's group to something it can access.
+###### Motivation for this change
 
-Wrt using `SupplementaryGroups` everywhere there's some issues that have come to mind.
+###### Things done
 
-Firstly, the point you made that "This may be undesirable for some users from a security standpoint" would still stand. There was in the past some concern raised around granting the `acme` group to other service accounts because it would grant them access to more certs than you may want. Thanks to the assertion you added, we're letting users know that the permissions are incorrect and they have to decide how to solve it, rather than us just blanket-granting access to certs.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-However a valid counter argument here is what if an attack comes from the other direction AKA from the acme service/lego. In this case, the group assigned to the cert would be accessible to the attacker and this could be potentially worse than just losing some (renewable) certs (e.g., nginx group, and now all your web directories are compromised). As a result I think this concern cancels itself out, but that's not to say we can't keep both parties happy. All you would need to do is ensure `SupplementaryGroups` reads the appropriate group(s) from the cert configs that are being used by a service (e.g. the certs assigned to caddy).
-
-Secondly I am wondering if `SupplementaryGroups` will increase or decrease complexity in a sensible way. If it increases complexity of the modules but decreases misconfigurations and errors for users, then it's probably worth it. The assertion is nice because it's stating that you will likely have an issue and it makes the user aware of the solution. With this proposal, it would either "just work" or you would otherwise have no idea how ACME certs are accessible to your service without reading the module source or generated service config. We've gone almost a year now with no issue reports about ACME which is amazing IMO 😄 but would be putting a spanner in user's understanding of the module if we did this?
-
-Lastly there are still some cases where people/services want root as the cert owner. Before the useRoot option was added to acme, LoadCredential was the only solution here: https://github.com/NixOS/nixpkgs/pull/123261 (although I just noticed this hasn't been merged). I bring this up because `LoadCredential` would also be a valid solution instead of `SupplementaryGroups`, but because credentials are not re-read from disk when they change, it's not ideal for ACME usage (no hot reloading, need systemd restart).
-
-So my conclusion here is yes, I agree that SupplementalGroups might be a better solution than our current rigmarole of group setting on the cert + service levels, but like all new changes to the ACME module, it comes with its own set of issues/drawbacks that need to be considered from an end user perspective.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162926
+base-commit: c45608c6cc881ab47cec27e3aa889de9a90db394
