@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
-Date: Sat, 05 Mar 2022 18:47:31 +0000
-Message-ID: <162624.rc820136451@nixpkgs.nixlore.dev>
-In-Reply-To: <162624.patch.64225de6ffa7@nixpkgs.nixlore.dev>
-References: <162624@nixpkgs.nixlore.dev> <162624.patch.64225de6ffa7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox{,bin}: 97.0.1 -> 97.0.2; firefox-esr: 91.6.0esr -> 91.6.1esr
+Date: Sat, 05 Mar 2022 18:48:04 +0000
+Message-ID: <162837.c1059813963@nixpkgs.nixlore.dev>
+In-Reply-To: <162837@nixpkgs.nixlore.dev>
+References: <162837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#discussion_r820136451
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162837#issuecomment-1059813963
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -9312,6 +9316,10 @@ in {
->  
->    socketio-client = callPackage ../development/python-modules/socketio-client { };
->  
-> +  social-auth-core = callPackage ../development/python-modules/social-auth-core { };
-> +
-> +  social-auth-app-django = callPackage ../development/python-modules/social-auth-app-django { };
-
-`i` before `k`
+Well, for merge-commit message I went much simpler.
