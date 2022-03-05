@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dinkopehar" <dinkopehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy: 1.21.5 -> 1.23.1
-Date: Fri, 04 Mar 2022 22:51:56 +0000
-Message-ID: <156578.c1059587921@nixpkgs.nixlore.dev>
-In-Reply-To: <156578@nixpkgs.nixlore.dev>
-References: <156578@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crystal:_1.2.2_=E2=86=92_1.3.2?=
+Date: Sat, 05 Mar 2022 07:11:24 +0000
+Message-ID: <156882.c1059710731@nixpkgs.nixlore.dev>
+In-Reply-To: <156882@nixpkgs.nixlore.dev>
+References: <156882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156578#issuecomment-1059587921
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156882#issuecomment-1059710731
+X-GitHub-Login: dinkopehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's looking like this is some sort of heap corruption. Which is painful to debug because it only throws errors when things are deallocated, long after the culprit has finished executing.
+Closing this. I thought it would be a simple version bump, but due to my unfamiliarity with building Crystal from source, I didn't managed to build it. I'll try to contribute to some smaller packages at first in NixOS. My bad it took so long to respond :disappointed:
