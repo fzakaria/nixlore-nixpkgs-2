@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: improve wording in "Options Types" and "Option Declarations"
-Date: Sat, 05 Mar 2022 13:55:52 +0000
-Message-ID: <162814.c1059769438@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 13:56:16 +0000
+Message-ID: <162814.c1059769495@nixpkgs.nixlore.dev>
 In-Reply-To: <162814@nixpkgs.nixlore.dev>
 References: <162814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162814#issuecomment-1059769438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162814#issuecomment-1059769495
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
