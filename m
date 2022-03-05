@@ -1,27 +1,24 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: init at 0.15.4
-Date: Sat, 05 Mar 2022 21:44:12 +0000
-Message-ID: <162835.rc820150953@nixpkgs.nixlore.dev>
-In-Reply-To: <162835.patch.9f19ba380e63@nixpkgs.nixlore.dev>
-References: <162835@nixpkgs.nixlore.dev> <162835.patch.9f19ba380e63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastavro: 1.4.9 -> 1.4.10
+Date: Sat, 05 Mar 2022 21:51:11 +0000
+Message-ID: <162872.c1059836489@nixpkgs.nixlore.dev>
+In-Reply-To: <162872@nixpkgs.nixlore.dev>
+References: <162872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162835#discussion_r820150953
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162872#issuecomment-1059836489
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sq/default.nix b/pkgs/development/tools/sq/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  vendorSha256 = "sha256-lNpWXKtnzwySzinNPxAKuaLqweWuS6zz8s2W4xXWlqM=";
-> +
-> +  # Some tests violates sandbox constraints.
-> +  doCheck = false;
+Result of `nixpkgs-review pr 162872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why this though?
+  6 packages built:
+
+- python310Packages.fastavro
+- python310Packages.hdfs
+- python39Packages.apache-beam
+- python39Packages.fastavro
+- python39Packages.hdfs
+- python39Packages.tensorflow-datasets
