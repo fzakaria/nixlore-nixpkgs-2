@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package duplicates xdragon and dragon-drop
-Date: Sat, 05 Mar 2022 14:54:13 +0000
-Message-ID: <162874.c1059778198@nixpkgs.nixlore.dev>
-In-Reply-To: <162874@nixpkgs.nixlore.dev>
-References: <162874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] kea: 2.0.1 -> 2.0.2
+Date: Sat, 05 Mar 2022 14:59:00 +0000
+Message-ID: <162899.c1059778887@nixpkgs.nixlore.dev>
+In-Reply-To: <162899@nixpkgs.nixlore.dev>
+References: <162899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162874#issuecomment-1059778198
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162899#issuecomment-1059778887
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: from my side, I have no preference but having both is unnecessary :)
+Backporting within its minor release for bugfixes only.
