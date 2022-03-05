@@ -1,31 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx no index for virtualhost
-Date: Sat, 05 Mar 2022 11:11:43 +0000
-Message-ID: <162840.c1059744475@nixpkgs.nixlore.dev>
-In-Reply-To: <162840@nixpkgs.nixlore.dev>
-References: <162840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.4.2 -> 8.4.3
+Date: Sat, 05 Mar 2022 11:46:09 +0000
+Message-ID: <162637.merged.1646480769@nixpkgs.nixlore.dev>
+In-Reply-To: <162637@nixpkgs.nixlore.dev>
+References: <162637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162840#issuecomment-1059744475
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162637
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct variant:
-```
-...
-        server {
-                listen 0.0.0.0:80 ;
-                listen [::0]:80 ;
-                server_name default ;
-                root /nix/store/rjrbyzasdhjvv038dg3hc27j3jdc7z5v-src;
-                extraConfig = ''
-                  index index.php;
-                  location / {
-                        ...
-                  }
-                '';
-        }
-...
-```
+Merged into master as e72e35d655a99f61aa9d7f604a7c230c9b871eb3.
