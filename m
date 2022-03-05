@@ -1,21 +1,23 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] systemd: 249 -> 250
-Date: Sat, 05 Mar 2022 17:04:44 +0000
-Message-ID: <156096.r900986176@nixpkgs.nixlore.dev>
-In-Reply-To: <156096@nixpkgs.nixlore.dev>
-References: <156096@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 17:15:23 +0000
+Message-ID: <156096.rc820127729@nixpkgs.nixlore.dev>
+In-Reply-To: <156096.rc820119051@nixpkgs.nixlore.dev>
+References: <156096@nixpkgs.nixlore.dev> <156096.rc820119051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#pullrequestreview-900986176
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156096#discussion_r820127729
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -435,7 +460,12 @@ stdenv.mkDerivation {
+>      "-Dsmack=true"
+>      "-Db_pie=true"
+>      "-Dinstall-sysconfdir=false"
+> -    "-Defi-ld=${stdenv.cc.bintools.targetPrefix}ld"
+> +    "-Defi-ld=gold"
 
-Fails to build on EFI enabled RISC-V because the requested EFI linker (`efi-ld=gold`) is unsupported. According to Wikipedia gold only supports x86, x86-64, ARM, PowerPC, TileGX.
-
-~~If there is no particular reason to pick gold over bfd, I suggest passing `-Defi-ld=bfd` instead.~~
-
-Edit: I suggest just removing the option altogether, so it will figure out a suitable default by itself. See comment about changed semantics below as to why this is okay for v250.
+Did this build before this PR?
