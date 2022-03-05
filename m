@@ -1,41 +1,40 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyperfine: 1.12.0 -> 1.13.0
-Date: Sat, 05 Mar 2022 19:33:11 +0000
-Message-ID: <162921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperfine: 1.12.0 -> 1.13.0
+Date: Sat, 05 Mar 2022 19:33:12 +0000
+Message-ID: <162921.patch.ca43e4a43866@nixpkgs.nixlore.dev>
+In-Reply-To: <162921@nixpkgs.nixlore.dev>
+References: <162921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162921/commits/ca43e4a438662e5ce3ba46d1e0f1d67dfb4c0fe7
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates hyperfine to 1.13.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162921
-base-commit: 737b8e22a85e589cf0bd5187eae5f65679e1b588
+ pkgs/tools/misc/hyperfine/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/hyperfine/default.nix b/pkgs/tools/misc/hyperfine/default.nix
+index 684d62b464f2..1a5cc30264f9 100644
+--- a/pkgs/tools/misc/hyperfine/default.nix
++++ b/pkgs/tools/misc/hyperfine/default.nix
+@@ -8,14 +8,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hyperfine";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-Vs754nvtYV5d736xsZ2foawfxMc25bUfMhm8Vxqxw6U=";
++    sha256 = "sha256-1TWaLw1JxUE8RjPVVTldCbMSArNb+uhXM865iuJaJUo=";
+   };
+ 
+-  cargoSha256 = "sha256-X9WFnKP2+GM8V1kyd5VxpwBXql8Be5mugBVGrYdSsaM=";
++  cargoSha256 = "sha256-kzDjxWMXie6qjherzdXvHxrS4i8FAXcKiuk/+wbMkAA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = lib.optional stdenv.isDarwin Security;
