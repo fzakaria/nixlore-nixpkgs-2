@@ -1,93 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remove networkmanager098
-Date: Sat, 05 Mar 2022 16:56:53 +0000
-Message-ID: <162904.c1059796318@nixpkgs.nixlore.dev>
-In-Reply-To: <162904@nixpkgs.nixlore.dev>
-References: <162904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil-buku: fixed syntax
+Date: Sat, 05 Mar 2022 17:00:49 +0000
+Message-ID: <162845.r900992584@nixpkgs.nixlore.dev>
+In-Reply-To: <162845@nixpkgs.nixlore.dev>
+References: <162845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162904#issuecomment-1059796318
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162845#pullrequestreview-900992584
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using none of those apps either.
+Approved.
 
-Result of `nixpkgs-review pr 162904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM
 
-  1 package blacklisted:
+```
+https://github.com/NixOS/nixpkgs/pull/162845
 
-- appimage-run-tests
+1 package built:
+oil-buku
+```
 
-  69 packages built:
-
-- Sylk
-- altair
-- anki-bin
-- anytype
-- appimage-run
-- apple-music-electron
-- beekeeper-studio
-- betterdiscord-installer
-- bloomrpc
-- bottles
-- buttercup-desktop
-- chrysalis
-- cozy-drive
-- crypto-org-wallet
-- devdocs-desktop
-- electron-mail
-- electronplayer
-- firefly-desktop
-- flexoptix-app
-- fspy
-- heroic
-- irccloud
-- itch
-- itch-setup
-- joplin-desktop
-- keeweb
-- kodiPackages.steam-launcher
-- lbry
-- ledger-live-desktop
-- lens
-- losslesscut-bin
-- lunar-client
-- lutris
-- marktext
-- mathpix-snipping-tool
-- minigalaxy
-- mobilecoin-wallet
-- molotov
-- mycrypto
-- neo4j-desktop
-- notable
-- notion-app-enhanced
-- nuclear
-- octant-desktop
-- p3x-onenote
-- playonlinux
-- plexamp
-- protontricks
-- radicle-upstream
-- rambox-pro
-- saleae-logic-2
-- session-desktop-appimage
-- ssb-patchwork
-- standardnotes
-- station
-- steam
-- steam-run
-- steam-tui
-- steamcmd
-- timeular
-- trezor-suite
-- tusk
-- unityhub
-- via
-- vial
-- wootility
-- ytmdesktop
-- zettlr
-- zulip
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
