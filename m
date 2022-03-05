@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Sat, 05 Mar 2022 00:00:12 +0000
-Message-ID: <158605.rc819990535@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 00:06:17 +0000
+Message-ID: <158605.rc819991996@nixpkgs.nixlore.dev>
 In-Reply-To: <158605.rc815501934@nixpkgs.nixlore.dev>
 References: <158605@nixpkgs.nixlore.dev> <158605.rc815501934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r819990535
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r819991996
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    buildDocsInSandbox = false;
 
-it hasn't been done, partly because it does mess with the readability of modules and partly because we just forgot. and yes, the suggestion is to split the module into two files: one importing the other, but crucially that *other* file only contains option descriptions that can't be sandboxed. at that point the main module *can* be sandboxed since the option/doc merging will pick up the descriptions from the non-sandboxed bit and everything else from the sandboxed bit. this is only really worth it for large modules though.
+I'd argue that it isn't even worth splitting large modules into multiple files. Therefore, I'd prefer to keep the module as is pending a better support for this use case.
