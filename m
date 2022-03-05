@@ -1,43 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot_fts_xapian: 1.5.2 -> 1.5.4
-Date: Sat, 05 Mar 2022 14:43:46 +0000
-Message-ID: <162900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot_fts_xapian: 1.5.2 -> 1.5.4
+Date: Sat, 05 Mar 2022 14:43:47 +0000
+Message-ID: <162900.patch.a70ed538918e@nixpkgs.nixlore.dev>
+In-Reply-To: <162900@nixpkgs.nixlore.dev>
+References: <162900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162900/commits/a70ed538918e7fe09d4720961693b8e145ac06a6
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-changelog: https://github.com/grosjo/fts-xapian/releases
-
-needs a small update to nixos-mailserver test: https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/merge_requests/270
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162900
-base-commit: 5556fc8f8f0ef423a670724b71d106a0aef19231
+ pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix b/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
+index 9af34371490d..1ae541cdf8ac 100644
+--- a/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
++++ b/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, pkg-config, dovecot, libtool, xapian, icu64 }:
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, sqlite, pkg-config, dovecot, libtool, xapian, icu64 }:
+ stdenv.mkDerivation rec {
+   pname = "dovecot-fts-xapian";
+-  version = "1.5.2";
++  version = "1.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "grosjo";
+     repo = "fts-xapian";
+     rev = version;
+-    sha256 = "1ap4jb43gvy7caa8lg2hg811q0n5c2gqbmcjl4126wz44hb7waa1";
++    sha256 = "sha256-3vrcaBsarJNECwfzUOrUnjD555E2dgbFiiEJR5bN3qM=";
+   };
+ 
+-  buildInputs = [ dovecot xapian icu64 ];
++  buildInputs = [ dovecot xapian icu64 sqlite ];
+ 
+   nativeBuildInputs = [ autoconf automake libtool pkg-config ];
+ 
