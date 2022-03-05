@@ -1,20 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
-Date: Sat, 05 Mar 2022 17:27:40 +0000
-Message-ID: <162790.rc820129017@nixpkgs.nixlore.dev>
-In-Reply-To: <162790.rc819865171@nixpkgs.nixlore.dev>
-References: <162790@nixpkgs.nixlore.dev> <162790.rc819865171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmacct: 1.7.6 -> 1.7.7
+Date: Sat, 05 Mar 2022 17:31:14 +0000
+Message-ID: <162819.c1059801760@nixpkgs.nixlore.dev>
+In-Reply-To: <162819@nixpkgs.nixlore.dev>
+References: <162819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r820129017
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162819#issuecomment-1059801760
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -10,6 +10,10 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
->  
->  ###### Motivation for this change
-
-Done, changed to "description".
+@ofborg eval
