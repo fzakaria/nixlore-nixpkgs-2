@@ -1,38 +1,26 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "DerickEddington" <DerickEddington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.35.103 -> 1.36.109
-Date: Sat, 05 Mar 2022 03:07:18 +0000
-Message-ID: <162843.patch.03bb519e4c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <162843@nixpkgs.nixlore.dev>
-References: <162843@nixpkgs.nixlore.dev>
+Subject: comixcursors: longDescription renders wrong
+Date: Sat, 05 Mar 2022 03:17:29 +0000
+Message-ID: <162844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162843/commits/03bb519e4c4e1711c24fa1d996a6f8c5f8b52795
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162844
+X-GitHub-Login: DerickEddington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/brave/brave-browser/blob/master/CHANGELOG_DESKTOP.md#136109
-(cherry picked from commit 7276b95fe4e7f6ab5c5a3f9aab84c1b71b5a8d1f)
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 8f340b57f5d2..5f0ada3a99af 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -93,11 +93,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.35.103";
-+  version = "1.36.109";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "UgperKruN2quKdFTf/iTa+dd2GB57nt+mu6KBe4VvYk=";
-+    sha256 = "KKoMpMagq5lVoRFyWNs92LdPwNIlmAjfwqxfOArIFeo=";
-   };
- 
-   dontConfigure = true;
+The [`comixcursors`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/icons/comixcursors/default.nix) package (which I added and maintain) has a `meta.longDescription` that is rendering wrong at <https://search.nixos.org>.  It seems that I used the wrong markup language.
+
+I'd like to ask: what is the markup language that we're supposed to use in `meta.longDescription`s?
+
+I've been unable to find an answer to this in the documentation, and unable to find a working example in some package's `.nix` file, even though IIRC I've come across some description in search results that correctly rendered some quoted code with extra styling.  When I first wrote my package's description, it was 4 months ago with NixOS 21.05, and I'd somehow thought that DocBook was the correct language to use.  Looking at other packages' descriptions, I see some other attempts to use markup (or Markdown), which is maybe what influenced me, but now I see that these are also rendering wrong.  My longer more-structured description looks especially bad, so it should be fixed.
+
+### Steps to reproduce
+
+<https://search.nixos.org/packages?channel=unstable&show=comixcursors&query=comixcursors>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162844
