@@ -1,40 +1,93 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't build unstable.kicad
-Date: Sat, 05 Mar 2022 16:49:18 +0000
-Message-ID: <162913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove networkmanager098
+Date: Sat, 05 Mar 2022 16:56:53 +0000
+Message-ID: <162904.c1059796318@nixpkgs.nixlore.dev>
+In-Reply-To: <162904@nixpkgs.nixlore.dev>
+References: <162904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162913
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162904#issuecomment-1059796318
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Was looking to upgrade to KiCAD 6, but get the below error related to wxWidgets when trying to build KiCAD from unstable
+I'm using none of those apps either.
 
-### Steps To Reproduce
-Run `nix develop` with [this](https://github.com/mayl/kicadDevshell) flake.
+Result of `nixpkgs-review pr 162904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Expected behavior
-Working KiCAD build.
+  1 package blacklisted:
 
-### Screenshots
-```
--- Found Phoenix 4.1.1/gtk3 (wxWidgets 3.1.5)
-CMake Error at /nix/store/sgsvy949kd2sr2vsxcffz5jkv855rmib-cmake-3.22.2/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
-  Could NOT find wxWidgets: Found unsuitable version "3.1.4", but required is
-  at least "3.1.5" (found
-  -L/nix/store/pcc4pldpa2xwqh65gazrlvv2z5y9xmbs-wxwidgets-3.1.4/lib;-pthread;;;-L/nix/store/5lzlfgrc37wqj400b4qgpaa6kc9d2wr1-libglvnd-1.4.0/lib;-L/nix/store/04yj0nllw5bqzzlay5m6zzbmyw7csgnk-g>
-Call Stack (most recent call first):
-  /nix/store/sgsvy949kd2sr2vsxcffz5jkv855rmib-cmake-3.22.2/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:592 (_FPHSA_FAILURE_MESSAGE)
-  CMakeModules/FindwxWidgets.cmake:1019 (find_package_handle_standard_args)
-  CMakeLists.txt:876 (find_package)
-```
+- appimage-run-tests
 
+  69 packages built:
 
-### Notify maintainers
-@evils @Kiwi
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/162913
+- Sylk
+- altair
+- anki-bin
+- anytype
+- appimage-run
+- apple-music-electron
+- beekeeper-studio
+- betterdiscord-installer
+- bloomrpc
+- bottles
+- buttercup-desktop
+- chrysalis
+- cozy-drive
+- crypto-org-wallet
+- devdocs-desktop
+- electron-mail
+- electronplayer
+- firefly-desktop
+- flexoptix-app
+- fspy
+- heroic
+- irccloud
+- itch
+- itch-setup
+- joplin-desktop
+- keeweb
+- kodiPackages.steam-launcher
+- lbry
+- ledger-live-desktop
+- lens
+- losslesscut-bin
+- lunar-client
+- lutris
+- marktext
+- mathpix-snipping-tool
+- minigalaxy
+- mobilecoin-wallet
+- molotov
+- mycrypto
+- neo4j-desktop
+- notable
+- notion-app-enhanced
+- nuclear
+- octant-desktop
+- p3x-onenote
+- playonlinux
+- plexamp
+- protontricks
+- radicle-upstream
+- rambox-pro
+- saleae-logic-2
+- session-desktop-appimage
+- ssb-patchwork
+- standardnotes
+- station
+- steam
+- steam-run
+- steam-tui
+- steamcmd
+- timeular
+- trezor-suite
+- tusk
+- unityhub
+- via
+- vial
+- wootility
+- ytmdesktop
+- zettlr
+- zulip
