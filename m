@@ -1,39 +1,109 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-solanum: init at 3.0.1
-Date: Sat, 05 Mar 2022 08:24:08 +0000
-Message-ID: <162862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-solanum: init at 3.0.1
+Date: Sat, 05 Mar 2022 08:24:09 +0000
+Message-ID: <162862.patch.17b4223d210a@nixpkgs.nixlore.dev>
+In-Reply-To: <162862@nixpkgs.nixlore.dev>
+References: <162862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162862/commits/17b4223d210a71c65d3bbfc576ec8eaf9dba2250
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162862
-base-commit: 5556fc8f8f0ef423a670724b71d106a0aef19231
+ .../misc/gnome-solanum/default.nix            | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/applications/misc/gnome-solanum/default.nix
+
+diff --git a/pkgs/applications/misc/gnome-solanum/default.nix b/pkgs/applications/misc/gnome-solanum/default.nix
+new file mode 100644
+index 000000000000..8ad1267afa93
+--- /dev/null
++++ b/pkgs/applications/misc/gnome-solanum/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, rustPlatform
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook
++, python3
++, git
++, glib
++, gtk4
++, gst_all_1
++, libadwaita
++}:
++
++stdenv.mkDerivation rec {
++  pname = "solanum";
++  version = "3.0.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "Solanum";
++    rev = "v${version}";
++    sha256 = "0cga6cz6jfbipzp008rjznkz7844licdc34lk133fcyqil0cg0ap";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    sha256 = "10kzv98b2fiql9f6n2fv6lrgq4fdzxq0h4nzcq9jrw3fsggzl0wb";
++  };
++
++  postPatch = ''
++    patchShebangs build-aux
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++    python3
++    git
++    desktop-file-utils
++  ] ++ (with rustPlatform; [
++    cargoSetupHook
++    rust.cargo
++    rust.rustc
++  ]);
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-bad
++  ];
++
++  meta = with lib; {
++    homepage = "https://gitlab.gnome.org/World/Solanum";
++    description = "A pomodoro timer for the GNOME desktop";
++    maintainers = with maintainers; [ linsui ];
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b53cd082929..d5cd0daaa71e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6030,6 +6030,8 @@ with pkgs;
+ 
+   gnome-secrets = callPackage ../applications/misc/gnome-secrets { };
+ 
++  gnome-solanum = callPackage ../applications/misc/gnome-solanum { };
++
+   gnome-podcasts = callPackage ../applications/audio/gnome-podcasts { };
+ 
+   gnome-photos = callPackage ../applications/graphics/gnome-photos { };
