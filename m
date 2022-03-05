@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbeans: 12.6 -> 13
-Date: Sat, 05 Mar 2022 13:32:47 +0000
-Message-ID: <162882.c1059765723@nixpkgs.nixlore.dev>
-In-Reply-To: <162882@nixpkgs.nixlore.dev>
-References: <162882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] firefox: 97.0.1 -> 97.0.2; firefox-esr: 91.6.0esr -> 91.6.1esr
+Date: Sat, 05 Mar 2022 13:35:19 +0000
+Message-ID: <162861.merged.1646487319@nixpkgs.nixlore.dev>
+In-Reply-To: <162861@nixpkgs.nixlore.dev>
+References: <162861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162882#issuecomment-1059765723
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162861
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Merged into release-21.11 as 23327899e0fa449af94e6032d14da1d4b9ae6c6c.
