@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: Reexec when using flakes
-Date: Sat, 05 Mar 2022 16:46:58 +0000
-Message-ID: <153981.rc820124855@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 16:51:52 +0000
+Message-ID: <153981.rc820125324@nixpkgs.nixlore.dev>
 In-Reply-To: <153981.rc820066858@nixpkgs.nixlore.dev>
 References: <153981@nixpkgs.nixlore.dev> <153981.rc820066858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153981#discussion_r820124855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153981#discussion_r820125324
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else
 > +        if p=$(nix "${flakeFlags[@]}" build --no-link --json "$flake#$flakeAttr.config.system.build.nixos-rebuild" "${extraBuildFlags[@]}" "${lockFlags[@]}" | jq -r ".[0].outputs.out"); then
 
-My point is that `nixos-rebuild` already dependent on `jq` on the past, so this is nothing new.
+BTW, I was the person that removed `jq` and the only reason I removed it was because the feature that was using it was removed because of an issue.
