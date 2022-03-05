@@ -1,33 +1,47 @@
 From: "Simarra" <loic.martel@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] cozy-drive: init fix syntax
-Date: Sat, 05 Mar 2022 10:19:26 +0000
-Message-ID: <162870.patch.e0378b6ad1bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] maintainers: add Simarra
+Date: Sat, 05 Mar 2022 10:19:27 +0000
+Message-ID: <162870.patch.767b7ee90749@nixpkgs.nixlore.dev>
 In-Reply-To: <162870@nixpkgs.nixlore.dev>
 References: <162870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/e0378b6ad1bddcdb3ec702eb3c1333e5a60f0a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/767b7ee90749eddfa6e4f09d915476a5ff255308
 X-GitHub-Login: Simarra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix syntax on with meta lib
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/networking/cozy-drive/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ maintainers/maintainer-list.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cozy-drive/default.nix b/pkgs/applications/networking/cozy-drive/default.nix
-index d70627ba2dd6..a3c62e5feac7 100644
---- a/pkgs/applications/networking/cozy-drive/default.nix
-+++ b/pkgs/applications/networking/cozy-drive/default.nix
-@@ -25,7 +25,6 @@ appimageTools.wrapType2 {
-     cp -r ${appimageContents}/usr/share/icons $out/share
-   '';
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b16a9fd7486a..ad6e33c4ded9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10112,6 +10112,12 @@
+       fingerprint = "ADF4 C13D 0E36 1240 BD01  9B51 D1DE 6D7F 6936 63A5";
+     }];
+   };
++  simarra = {
++    name = "simarra";
++    email = "loic.martel@protonmail.com";
++    github = "simarra";
++    githubId = 14372987;
++  };
+   simonchatts = {
+     email = "code@chatts.net";
+     github = "simonchatts";
+@@ -12572,11 +12578,5 @@
+     github = "mbprtpmnr";
+     githubId = 88109321;
+   };
+-  simarra = {
+-    name = "simarra";
+-    email = "loic.martel@protonmail.com";
+-    github = "simarra";
+-    githubId = 14372987;
+-  };
  
--
-   meta = with lib; {
-     description = "Cozy Drive is a synchronization tool for your files and folders with Cozy Cloud.";
-     homepage = "https://cozy.io";
+ }
