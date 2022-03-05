@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Sat, 05 Mar 2022 13:44:08 +0000
-Message-ID: <162538.c1059767637@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.9.2 -> 2.9.3
+Date: Sat, 05 Mar 2022 13:48:00 +0000
+Message-ID: <162520.merged.1646488080@nixpkgs.nixlore.dev>
+In-Reply-To: <162520@nixpkgs.nixlore.dev>
+References: <162520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1059767637
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162520
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle I think I prefer rebases because they create less noise in our commit history and we can fixup broken commits instead of piling on new git objects. In these large batch update scenarios meaningful commit signing isn't really realistic anyway.
+Merged into master as 36812feb85dc046a42d0818e0885767f267dc726.
