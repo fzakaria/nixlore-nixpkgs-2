@@ -1,24 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fastavro: 1.4.9 -> 1.4.10
-Date: Sat, 05 Mar 2022 21:51:11 +0000
-Message-ID: <162872.c1059836489@nixpkgs.nixlore.dev>
-In-Reply-To: <162872@nixpkgs.nixlore.dev>
-References: <162872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 0.14.2 -> 0.14.3
+Date: Sat, 05 Mar 2022 21:52:29 +0000
+Message-ID: <162800.rc820151525@nixpkgs.nixlore.dev>
+In-Reply-To: <162800.rc819907823@nixpkgs.nixlore.dev>
+References: <162800@nixpkgs.nixlore.dev> <162800.rc819907823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162872#issuecomment-1059836489
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162800#discussion_r820151525
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
+> @@ -1,11 +1,11 @@
+> [...]
+> -  vendorSha256 = "sha256-cd2iNMxWmkSWqqkPLYocUG+fCUXoeUXEuGQxjUWQnXk=";
+> -  pkgsVersion = "0.9.0-4-gc875fbe";
+> -  extrasVersion = "0.7.0-2-gb4c9d21";
+> +  version = "0.14.3";
+> +  sha256 = "sha256-toEbWUZxnJkUe9jkZRdJrcPXu+CIh62fUKyX38OkXxU=";
+> +  vendorSha256 = "sha256-Pj1918TIOGfhkRiFEKkURL4xMFgWroiNsNU6yWzT8yk=";
+> +  pkgsVersion = "v0.9.0-6-gbfcc795";
+> +  extrasVersion = "v0.7.0-2-gb4c9d21";
 
-  6 packages built:
-
-- python310Packages.fastavro
-- python310Packages.hdfs
-- python39Packages.apache-beam
-- python39Packages.fastavro
-- python39Packages.hdfs
-- python39Packages.tensorflow-datasets
+Going against the predominate nixpkgs style seems likely to be error prone for the next people to edit/review to edit this ...
