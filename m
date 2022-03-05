@@ -1,15 +1,15 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minecraftServers questions/feedback
-Date: Sat, 05 Mar 2022 12:22:32 +0000
-Message-ID: <162456.c1059754017@nixpkgs.nixlore.dev>
-In-Reply-To: <162456@nixpkgs.nixlore.dev>
-References: <162456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Sat, 05 Mar 2022 12:22:46 +0000
+Message-ID: <162538.c1059754035@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162456#issuecomment-1059754017
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1059754035
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, thank you for your response. I'll open a PR soon.
+One more rebase and a few dropped commits, also triggered another eval.
