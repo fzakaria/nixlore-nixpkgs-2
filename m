@@ -1,19 +1,23 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.11] i2pd: 2.39.0 -> 2.41.0
-Date: Sat, 05 Mar 2022 15:33:43 +0000
-Message-ID: <162896.r900984388@nixpkgs.nixlore.dev>
-In-Reply-To: <162896@nixpkgs.nixlore.dev>
-References: <162896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
+Date: Sat, 05 Mar 2022 15:36:46 +0000
+Message-ID: <162790.rc820117067@nixpkgs.nixlore.dev>
+In-Reply-To: <162790.rc819865171@nixpkgs.nixlore.dev>
+References: <162790@nixpkgs.nixlore.dev> <162790.rc819865171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162896#pullrequestreview-900984388
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r820117067
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -10,6 +10,10 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>  
+>  ###### Motivation for this change
 
-LGTM.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+I like it, seems a bit more unambiguously generic and doesn't stretch the word.
+```suggestion
+###### Description of this change
+```
