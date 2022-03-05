@@ -1,22 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-solanum: init at 3.0.1
-Date: Sat, 05 Mar 2022 14:07:08 +0000
-Message-ID: <162862.rc820107592@nixpkgs.nixlore.dev>
-In-Reply-To: <162862@nixpkgs.nixlore.dev>
-References: <162862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
+Date: Sat, 05 Mar 2022 14:07:15 +0000
+Message-ID: <162790.rc820107600@nixpkgs.nixlore.dev>
+In-Reply-To: <162790.rc819865171@nixpkgs.nixlore.dev>
+References: <162790@nixpkgs.nixlore.dev> <162790.rc819865171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162862#discussion_r820107592
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r820107600
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-> @@ -277,6 +277,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -10,6 +10,10 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
 >  
->    pomodoro = callPackage ./misc/pomodoro { };
->  
-> +  solanum = callPackage ./misc/solanum { };
+>  ###### Motivation for this change
 
-New non-core apps should go to all-packages.nix.
+Well, I'd argue that the upstream changes can be a driving factor, so requesting a changelog here sound very reasonable to me.
