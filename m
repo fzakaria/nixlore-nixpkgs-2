@@ -1,15 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.4.2 -> 8.4.3
-Date: Sat, 05 Mar 2022 11:50:43 +0000
-Message-ID: <162637.c1059749432@nixpkgs.nixlore.dev>
-In-Reply-To: <162637@nixpkgs.nixlore.dev>
-References: <162637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s: enable enableUnifiedCgroupHierarchy
+Date: Sat, 05 Mar 2022 11:57:14 +0000
+Message-ID: <162866.rc820089068@nixpkgs.nixlore.dev>
+In-Reply-To: <162866.patch.e6d1c597f137@nixpkgs.nixlore.dev>
+References: <162866@nixpkgs.nixlore.dev> <162866.patch.e6d1c597f137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162637#issuecomment-1059749432
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162866#discussion_r820089068
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #162879 for `release-21.11`.
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+> @@ -364,6 +364,20 @@
+> [...]
+> +      <listitem>
+> +        <para>
+> +          <literal>services.k3s.enable</literal> no longer implies
+> +          <literal>systemd.enableUnifiedCgroupHierarchy</literal>, and
+> +          will default to the <quote>systemd</quote> cgroup driver when
+> +          using <literal>services.k3s.docker = true</literal>. This
+> +          change may require a reboot to take effect, and k3s may not be
+> +          able to run if the boot cgroup heirarchy does not match its
+
+```suggestion
+          able to run if the boot cgroup hierarchy does not match its
+```
