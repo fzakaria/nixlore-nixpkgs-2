@@ -1,19 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiowaveform: 1.5.1 -> 1.6.0
-Date: Fri, 04 Mar 2022 22:54:31 +0000
-Message-ID: <160864.c1059588955@nixpkgs.nixlore.dev>
-In-Reply-To: <160864@nixpkgs.nixlore.dev>
-References: <160864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiodiscover: 1.4.7 -> 1.4.8
+Date: Sat, 05 Mar 2022 08:48:29 +0000
+Message-ID: <160952.closed.1646470109@nixpkgs.nixlore.dev>
+In-Reply-To: <160952@nixpkgs.nixlore.dev>
+References: <160952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160864#issuecomment-1059588955
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 160864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- audiowaveform
+Closed without merging.
