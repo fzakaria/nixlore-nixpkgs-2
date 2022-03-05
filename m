@@ -1,15 +1,20 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-feeds: add glib-networking as buildInput
-Date: Sat, 05 Mar 2022 20:14:33 +0000
-Message-ID: <160198.merged.1646511273@nixpkgs.nixlore.dev>
-In-Reply-To: <160198@nixpkgs.nixlore.dev>
-References: <160198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.11] mysql80: 8.0.26 -> 8.0.28
+Date: Sat, 05 Mar 2022 20:31:28 +0000
+Message-ID: <160350.c1059827296@nixpkgs.nixlore.dev>
+In-Reply-To: <160350@nixpkgs.nixlore.dev>
+References: <160350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160198
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160350#issuecomment-1059827296
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 389e6ad504ff677f56574f5079bc059391ef387c.
+Result of `nixpkgs-review pr 160350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- libmysqlconnectorcpp
+- mysql80
