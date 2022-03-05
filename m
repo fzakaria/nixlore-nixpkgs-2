@@ -1,47 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geant4.data: fix evaluation
-Date: Sat, 05 Mar 2022 08:05:36 +0000
-Message-ID: <162860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geant4.data: fix evaluation
+Date: Sat, 05 Mar 2022 08:05:37 +0000
+Message-ID: <162860.patch.181d3f75f951@nixpkgs.nixlore.dev>
+In-Reply-To: <162860@nixpkgs.nixlore.dev>
+References: <162860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162860/commits/181d3f75f9517e4e0cf0f80f83ef49e25fc81836
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current evaluation of this attribute fails with:
-```
-error: 'name' attribute missing in a call to 'listToAttrs', at /nix/store/jzdpq2a116acg34z81zkp1bphghs74fp-3e072546ea98db00c2364b81491b893673267827.tar.gz/pkgs/development/libraries/physics/geant4/datasets.nix:35:3
-(use '--show-trace' to show detailed location information)
-
-```
-This should be related to a previous refactoring...
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162860
-base-commit: 989e6b7bc134dfc47a6daf2f5f2b6f4356040c5d
+ pkgs/development/libraries/physics/geant4/datasets.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/physics/geant4/datasets.nix b/pkgs/development/libraries/physics/geant4/datasets.nix
+index 80de299793a4..18809654c467 100644
+--- a/pkgs/development/libraries/physics/geant4/datasets.nix
++++ b/pkgs/development/libraries/physics/geant4/datasets.nix
+@@ -32,7 +32,7 @@ let
+       };
+     };
+ in
+-  builtins.listToAttrs (map (a: { inherit (a) pname; value = mkDataset a; }) [
++  builtins.listToAttrs (map (a: { name = a.pname; value = mkDataset a; }) [
+     {
+       pname = "G4NDL";
+       version = "4.6";
