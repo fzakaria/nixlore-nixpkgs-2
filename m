@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
-Date: Fri, 04 Mar 2022 23:45:09 +0000
-Message-ID: <158605.rc819986611@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 00:00:12 +0000
+Message-ID: <158605.rc819990535@nixpkgs.nixlore.dev>
 In-Reply-To: <158605.rc815501934@nixpkgs.nixlore.dev>
 References: <158605@nixpkgs.nixlore.dev> <158605.rc815501934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r819986611
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605#discussion_r819990535
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    buildDocsInSandbox = false;
 
-@pennae Has this already been done before in nixpkgs? Also, if you suggest splitting out the module into a second file, that would be really ugly. Are there options to do what you said but keep it in one file?
-
-The first naive approach would be to have both modules in a `let` binding on a single file and then merge them at the bottom. The second idea that comes to my head are submodules—can they have their own `meta` attribute that only applies to the options within them?
-
-As a third option, and this one requires changes to the system: how about having the option to disable the sandbox selectively for a list of options in the `meta` section?
+it hasn't been done, partly because it does mess with the readability of modules and partly because we just forgot. and yes, the suggestion is to split the module into two files: one importing the other, but crucially that *other* file only contains option descriptions that can't be sandboxed. at that point the main module *can* be sandboxed since the option/doc merging will pick up the descriptions from the non-sandboxed bit and everything else from the sandboxed bit. this is only really worth it for large modules though.
