@@ -1,21 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flask-security-too: 4.1.2 -> 4.1.3
-Date: Sat, 05 Mar 2022 09:35:17 +0000
-Message-ID: <162825.c1059729835@nixpkgs.nixlore.dev>
-In-Reply-To: <162825@nixpkgs.nixlore.dev>
-References: <162825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastapi: 0.74.1 -> 0.75.0
+Date: Sat, 05 Mar 2022 09:39:03 +0000
+Message-ID: <162850.r900940047@nixpkgs.nixlore.dev>
+In-Reply-To: <162850@nixpkgs.nixlore.dev>
+References: <162850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162825#issuecomment-1059729835
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162850#pullrequestreview-900940047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- pgadmin4
-- python310Packages.flask-security-too
-- python39Packages.flask-security-too
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
