@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lucky-commit: 2.1.0 -> 2.1.1
-Date: Sat, 05 Mar 2022 15:58:21 +0000
-Message-ID: <162722.merged.1646495901@nixpkgs.nixlore.dev>
-In-Reply-To: <162722@nixpkgs.nixlore.dev>
-References: <162722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
+Date: Sat, 05 Mar 2022 15:58:25 +0000
+Message-ID: <162624.r900986450@nixpkgs.nixlore.dev>
+In-Reply-To: <162624@nixpkgs.nixlore.dev>
+References: <162624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162722
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#pullrequestreview-900986450
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cb36ada9d82369941d9434af592bc693d8d1a88.
+Changes requested.
+
+Needs to be split into one commit per introduced attribute.
