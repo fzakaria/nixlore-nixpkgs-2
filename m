@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: init at 0.15.4
-Date: Sat, 05 Mar 2022 21:36:17 +0000
-Message-ID: <162835.c1059834660@nixpkgs.nixlore.dev>
-In-Reply-To: <162835@nixpkgs.nixlore.dev>
-References: <162835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfs: 2.2.0 -> 2.4.0
+Date: Sat, 05 Mar 2022 21:40:00 +0000
+Message-ID: <162869.c1059835114@nixpkgs.nixlore.dev>
+In-Reply-To: <162869@nixpkgs.nixlore.dev>
+References: <162869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162835#issuecomment-1059834660
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162869#issuecomment-1059835114
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@papojari Done!
+Tested on my side, looks good to me.
