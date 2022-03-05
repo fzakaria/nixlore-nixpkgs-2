@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pex: 2.1.69 -> 2.1.70
-Date: Sat, 05 Mar 2022 03:02:24 +0000
-Message-ID: <162842.patch.4880c420aa85@nixpkgs.nixlore.dev>
-In-Reply-To: <162842@nixpkgs.nixlore.dev>
-References: <162842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] brave: 1.35.103 -> 1.36.109
+Date: Sat, 05 Mar 2022 03:07:17 +0000
+Message-ID: <162843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162842/commits/4880c420aa85af2b21221f564ac3e60d37a324b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162843
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #162544.
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 7648a7440a75..dd1dd5cf5e6f 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.69";
-+  version = "2.1.70";
-   format = "flit";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-JbQ8yn/uALjjVSRgqKXsQOC4rOCGkMPxb50KqWg89kM=";
-+    sha256 = "sha256-vd8yl2W/4dt9LOgzbeL5m3O6y3ifzBx4iC+lIYPMW/0=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162843
+base-commit: c78fc23f108b9a3bea9bf8693d2943ee0269c804
