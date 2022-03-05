@@ -1,17 +1,17 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pixcat: init at 0.1.4
-Date: Sat, 05 Mar 2022 19:21:13 +0000
-Message-ID: <162556.c1059818686@nixpkgs.nixlore.dev>
-In-Reply-To: <162556@nixpkgs.nixlore.dev>
-References: <162556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: 1.0.4.0 -> 1.0.5.0
+Date: Sat, 05 Mar 2022 19:22:49 +0000
+Message-ID: <162920.r901002980@nixpkgs.nixlore.dev>
+In-Reply-To: <162920@nixpkgs.nixlore.dev>
+References: <162920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162556#issuecomment-1059818686
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162920#pullrequestreview-901002980
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this is `python310Packages.pixcat` then why is `python39Packages.pixcat` being built too?
+Approved.
 
-While `nixpkgs-review` says that both package were built I can only find the 3.10 binary in the results.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
