@@ -1,27 +1,27 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Reexec when using flakes
-Date: Sat, 05 Mar 2022 10:18:34 +0000
-Message-ID: <153981.rc820078994@nixpkgs.nixlore.dev>
-In-Reply-To: <153981.rc820066858@nixpkgs.nixlore.dev>
-References: <153981@nixpkgs.nixlore.dev> <153981.rc820066858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/phosh: add Phosh, the Phone Shell
+Date: Sat, 05 Mar 2022 11:58:09 +0000
+Message-ID: <153940.rc820089149@nixpkgs.nixlore.dev>
+In-Reply-To: <153940.patch.e0daeb01a780@nixpkgs.nixlore.dev>
+References: <153940@nixpkgs.nixlore.dev> <153940.patch.e0daeb01a780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153981#discussion_r820078994
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153940#discussion_r820089149
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -343,6 +333,25 @@ if [[ -n $flake ]]; then
+> diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +# Re-execute nixos-rebuild from the Nixpkgs tree.
-> +if [[ -z $_NIXOS_REBUILD_REEXEC && -n $canRun && -z $fast ]]; then
-> +    if [[ -z $flake ]]; then
-> +        if p=$(nix-build --no-out-link --expr 'with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild' "${extraBuildFlags[@]}"); then
-> +            SHOULD_REEXEC=1
-> +        fi
-> +    else
-> +        if p=$(nix "${flakeFlags[@]}" build --no-link --json "$flake#$flakeAttr.config.system.build.nixos-rebuild" "${extraBuildFlags[@]}" "${lockFlags[@]}" | jq -r ".[0].outputs.out"); then
+> +        ExecStart = "${cfg.package}/bin/phosh";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        PAMName = "login";
+> +        WorkingDirectory = "~";
+> +        Restart = "always";
+> +
+> +        TTYPath = "/dev/tty7";
 
-I'd prefer not adding unnecessary dependencies to a tool that might be used in various rescue situations.
+Do we also need to make sure that GDM is not loaded (since they would both try to acquire `/dev/tty7`)?
