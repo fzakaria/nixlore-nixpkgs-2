@@ -1,42 +1,39 @@
-From: "JensAc" <JensAc@users.noreply.github.com>
+From: "Jens Schneider" <jens.schneider.ac@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dcpj315w{lpr, -cupswrapper}: init at 1.1.3
-Date: Sat, 05 Mar 2022 10:22:02 +0000
-Message-ID: <162871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add jensac to maintainers list
+Date: Sat, 05 Mar 2022 10:22:03 +0000
+Message-ID: <162871.patch.db379d62304c@nixpkgs.nixlore.dev>
+In-Reply-To: <162871@nixpkgs.nixlore.dev>
+References: <162871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871/commits/db379d62304c52b15ce39e88aab90908880aa47c
 X-GitHub-Login: JensAc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add drivers for brother dcpj315w on NixOS. For me this enabled printing and I hope it can do so for others, too :printer:
-Moreover, I added myself as maintainer. As long as my dcpj315w is alive a can take care for the package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162871
-base-commit: a8c080b0b9a6d580859a28539df1b48fb2fa39ca
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e803c5ceb4d3..13cbd37cf25c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5637,6 +5637,16 @@
+     githubId = 9425955;
+     name = "Jean-François Labonté";
+   };
++  jensac = {
++    email = "jens.schneider.ac@posteo.de";
++    github = "jensac";
++    githubId = 17930863;
++    name = "Jens Schneider";
++    keys = [{
++      longkeyid = "rsa4096/0x955C9CF126CE94C3";
++      fingerprint = "B6CB 48B1 8625 6F28 B29F  1E22 955C 9CF1 26CE 94C3";
++    }];
++  };
+   jensbin = {
+     email = "jensbin+git@pm.me";
+     github = "jensbin";
