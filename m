@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] talosctl: 0.14.2 -> 0.14.3
-Date: Sat, 05 Mar 2022 21:42:28 +0000
-Message-ID: <162800.rc820150845@nixpkgs.nixlore.dev>
+Date: Sat, 05 Mar 2022 21:43:20 +0000
+Message-ID: <162800.rc820150881@nixpkgs.nixlore.dev>
 In-Reply-To: <162800.rc819907823@nixpkgs.nixlore.dev>
 References: <162800@nixpkgs.nixlore.dev> <162800.rc819907823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162800#discussion_r820150845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162800#discussion_r820150881
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pkgsVersion = "v0.9.0-6-gbfcc795";
 > +  extrasVersion = "v0.7.0-2-gb4c9d21";
 
-This was mostly due to the comment referring to the makefile, and the `v` being very present there.
+I'd be up to changing this back to having the `v` in fronts, once we have an updater script, but as of now, this seems to be the much less error-prone flavour.
