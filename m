@@ -1,47 +1,42 @@
 From: "Simarra" <loic.martel@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] maintainers: add Simarra
-Date: Sat, 05 Mar 2022 10:19:27 +0000
-Message-ID: <162870.patch.767b7ee90749@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] cozy-drive: init. Fix maintenair name
+Date: Sat, 05 Mar 2022 10:19:28 +0000
+Message-ID: <162870.patch.c71894f17eae@nixpkgs.nixlore.dev>
 In-Reply-To: <162870@nixpkgs.nixlore.dev>
 References: <162870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/767b7ee90749eddfa6e4f09d915476a5ff255308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162870/commits/c71894f17eae29e3e1dfd49f9615bb947100e557
 X-GitHub-Login: Simarra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/cozy-drive/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b16a9fd7486a..ad6e33c4ded9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10112,6 +10112,12 @@
-       fingerprint = "ADF4 C13D 0E36 1240 BD01  9B51 D1DE 6D7F 6936 63A5";
-     }];
+diff --git a/pkgs/applications/networking/cozy-drive/default.nix b/pkgs/applications/networking/cozy-drive/default.nix
+index a3c62e5feac7..2d42337ad489 100644
+--- a/pkgs/applications/networking/cozy-drive/default.nix
++++ b/pkgs/applications/networking/cozy-drive/default.nix
+@@ -19,8 +19,8 @@ appimageTools.wrapType2 {
+   inherit name src;
+   extraInstallCommands = ''
+     mv $out/bin/${name} $out/bin/${pname}
+-    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/${pname}.desktop \
++    install -m 444 -D ${appimageContents}/cozydrive.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/cozydrive.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+     cp -r ${appimageContents}/usr/share/icons $out/share
+   '';
+@@ -29,7 +29,7 @@ appimageTools.wrapType2 {
+     description = "Cozy Drive is a synchronization tool for your files and folders with Cozy Cloud.";
+     homepage = "https://cozy.io";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ Simarra ];
++    maintainers = with maintainers; [ "Simarra" ];
+     platforms = [ "x86_64-linux" ];
    };
-+  simarra = {
-+    name = "simarra";
-+    email = "loic.martel@protonmail.com";
-+    github = "simarra";
-+    githubId = 14372987;
-+  };
-   simonchatts = {
-     email = "code@chatts.net";
-     github = "simonchatts";
-@@ -12572,11 +12578,5 @@
-     github = "mbprtpmnr";
-     githubId = 88109321;
-   };
--  simarra = {
--    name = "simarra";
--    email = "loic.martel@protonmail.com";
--    github = "simarra";
--    githubId = 14372987;
--  };
- 
  }
