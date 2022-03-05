@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose_2: 2.2.3 -> 2.3.0
-Date: Sat, 05 Mar 2022 16:46:12 +0000
-Message-ID: <162912.patch.8ec0f86345b7@nixpkgs.nixlore.dev>
-In-Reply-To: <162912@nixpkgs.nixlore.dev>
-References: <162912@nixpkgs.nixlore.dev>
+Subject: Can't build unstable.kicad
+Date: Sat, 05 Mar 2022 16:49:18 +0000
+Message-ID: <162913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162912/commits/8ec0f86345b7c37b0db32e7c8105278c5377d84b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162913
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Was looking to upgrade to KiCAD 6, but get the below error related to wxWidgets when trying to build KiCAD from unstable
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index 35856eae01c8..2f0ff8cc5f5a 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "2.2.3";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     rev = "v${version}";
--    sha256 = "sha256-c6rwRFJ/9moukd56qrmHxOeULhSPHCU0Cj+vw4TQ8+Q=";
-+    sha256 = "sha256-DbZzVyTafBVsXvm1/aSdXJruKxBq5Ff8AIfDREFFVh0=";
-   };
- 
--  vendorSha256 = "sha256-W+bcjUXPZjldjhgaGsUKS1vSvS3yP/kH0QqwyvhL7Ww=";
-+  vendorSha256 = "sha256-ePL1L/A+48JEu6jpbzy8UBWrFY10iqITILSclfYs8Lw=";
- 
-   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
- 
+### Steps To Reproduce
+Run `nix develop` with [this](https://github.com/mayl/kicadDevshell) flake.
+
+### Expected behavior
+Working KiCAD build.
+
+### Screenshots
+```
+-- Found Phoenix 4.1.1/gtk3 (wxWidgets 3.1.5)
+CMake Error at /nix/store/sgsvy949kd2sr2vsxcffz5jkv855rmib-cmake-3.22.2/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
+  Could NOT find wxWidgets: Found unsuitable version "3.1.4", but required is
+  at least "3.1.5" (found
+  -L/nix/store/pcc4pldpa2xwqh65gazrlvv2z5y9xmbs-wxwidgets-3.1.4/lib;-pthread;;;-L/nix/store/5lzlfgrc37wqj400b4qgpaa6kc9d2wr1-libglvnd-1.4.0/lib;-L/nix/store/04yj0nllw5bqzzlay5m6zzbmyw7csgnk-g>
+Call Stack (most recent call first):
+  /nix/store/sgsvy949kd2sr2vsxcffz5jkv855rmib-cmake-3.22.2/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:592 (_FPHSA_FAILURE_MESSAGE)
+  CMakeModules/FindwxWidgets.cmake:1019 (find_package_handle_standard_args)
+  CMakeLists.txt:876 (find_package)
+```
+
+
+### Notify maintainers
+@evils @Kiwi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162913
