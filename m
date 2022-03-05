@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wego: unstable-2019-02-11 -> 2.1
-Date: Sat, 05 Mar 2022 13:45:43 +0000
-Message-ID: <161340.merged.1646487943@nixpkgs.nixlore.dev>
-In-Reply-To: <161340@nixpkgs.nixlore.dev>
-References: <161340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.XlsxWriter: 1.2.9 -> 3.0.2
+Date: Sat, 05 Mar 2022 14:12:20 +0000
+Message-ID: <161217.c1059772390@nixpkgs.nixlore.dev>
+In-Reply-To: <161217@nixpkgs.nixlore.dev>
+References: <161217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161340
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161217#issuecomment-1059772390
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70a7476e0e7047489dbc864166978eb3a47a9b4b.
+I didn't know I was code owner of this random python package
