@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scikit-hep-testdata: 0.4.11 -> 0.4.12
-Date: Sat, 05 Mar 2022 13:32:13 +0000
-Message-ID: <162892.patch.510c11a331db@nixpkgs.nixlore.dev>
-In-Reply-To: <162892@nixpkgs.nixlore.dev>
-References: <162892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbeans: 12.6 -> 13
+Date: Sat, 05 Mar 2022 13:32:45 +0000
+Message-ID: <162882.c1059765714@nixpkgs.nixlore.dev>
+In-Reply-To: <162882@nixpkgs.nixlore.dev>
+References: <162882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162892/commits/510c11a331db782df766e2e0a665b38a5467baf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162882#issuecomment-1059765714
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index d8240fd83333..803daeb2ab3a 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.11";
-+  version = "0.4.12";
-   format = "pyproject";
- 
-   # fetch from github as we want the data files
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "18r5nk8d5y79ihzjkjm5l0hiw2sjgj87px7vwb0bxbs73f5v353b";
-+    sha256 = "sha256-ZnsOmsajW4dDv53I/Cuu97mPJywGiwFhNGpT1WRfxSw=";
-   };
- 
-   nativeBuildInputs = [
+/marvin opt-in
+/status needs_reviewer
