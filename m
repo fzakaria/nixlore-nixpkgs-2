@@ -1,39 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr: 91.6.0esr -> 91.6.1esr
-Date: Sat, 05 Mar 2022 00:59:01 +0000
-Message-ID: <162837.patch.b2f3e4165e88@nixpkgs.nixlore.dev>
-In-Reply-To: <162837@nixpkgs.nixlore.dev>
-References: <162837@nixpkgs.nixlore.dev>
+Subject: Re: Download nvidia driver failed.
+Date: Sat, 05 Mar 2022 01:04:19 +0000
+Message-ID: <162625.c1059634262@nixpkgs.nixlore.dev>
+In-Reply-To: <162625@nixpkgs.nixlore.dev>
+References: <162625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162837/commits/b2f3e4165e8861ddc78cc427a73708bae87154a5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162625#issuecomment-1059634262
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/91.6.1/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2022-09/
-
-Fixes: CVE-2022-26485, CVE-2022-26486
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index bd6879d68ed3..a01c09fe0d06 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
- 
-   firefox-esr-91 = common rec {
-     pname = "firefox-esr";
--    version = "91.6.0esr";
-+    version = "91.6.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "3dd1929f93cdd087a93fc3597f32d9005c986b59832954e01a8c2472b179c92ad611eaa73d3fc000a08b838a0b70da73ff5ba82d6009160655ba6894cf04520e";
-+      sha512 = "e72ff7114e251ec3558f47bb45e4017fe4c665a95e0a108d5818c628b3de44c92f57cfb3dd9f5a25b7abad889be228f89dda838bc20fc9617c90655694184ed5";
-     };
- 
-     meta = {
+That's probably fine, if I remember the reason it is `us.download.nvidia.com` is because that's typically where the links become live first, and waiting up to an extra few days for `download.nvidia.com` is not something I liked when I was experimenting with the updates.
