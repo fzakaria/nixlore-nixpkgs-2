@@ -1,15 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 5.2.4 -> 5.2.5
-Date: Sat, 05 Mar 2022 13:49:05 +0000
-Message-ID: <159034.c1059768518@nixpkgs.nixlore.dev>
-In-Reply-To: <159034@nixpkgs.nixlore.dev>
-References: <159034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/matrix-synapse: migrate to rfc42 settings and formatter
+Date: Sat, 05 Mar 2022 14:23:53 +0000
+Message-ID: <158605.merged.1646490233@nixpkgs.nixlore.dev>
+In-Reply-To: <158605@nixpkgs.nixlore.dev>
+References: <158605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159034#issuecomment-1059768518
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158605
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased this PR against `master` after #161958 landed.
+Merged into master as be4a0e6e406a334b6dc50d343f7f81ff93f9e371.
