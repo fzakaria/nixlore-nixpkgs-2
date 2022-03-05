@@ -1,15 +1,21 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 205 -> 207
-Date: Sat, 05 Mar 2022 18:45:01 +0000
-Message-ID: <162914.merged.1646505901@nixpkgs.nixlore.dev>
-In-Reply-To: <162914@nixpkgs.nixlore.dev>
-References: <162914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
+Date: Sat, 05 Mar 2022 18:46:22 +0000
+Message-ID: <162624.rc820136339@nixpkgs.nixlore.dev>
+In-Reply-To: <162624.patch.313b1dc9d02e@nixpkgs.nixlore.dev>
+References: <162624@nixpkgs.nixlore.dev> <162624.patch.313b1dc9d02e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162914
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#discussion_r820136339
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d918c0c4c2fb44a11ff60ca70f579cf381561350.
+> diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+> @@ -0,0 +1,91 @@
+> +{ lib, pkgs, applyPatches, fetchFromGitHub, python3, plugins }:
+
+```suggestion
+{ lib, pkgs, applyPatches, fetchFromGitHub, python3, plugins ? [] }:
+```
