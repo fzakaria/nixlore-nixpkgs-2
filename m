@@ -1,41 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 1.2.72 -> 1.2.73
-Date: Sat, 05 Mar 2022 20:24:17 +0000
-Message-ID: <162925.patch.feba091524d0@nixpkgs.nixlore.dev>
-In-Reply-To: <162925@nixpkgs.nixlore.dev>
-References: <162925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agkozak-zsh-prompt: init at 3.11.1
+Date: Sat, 05 Mar 2022 20:25:27 +0000
+Message-ID: <162657.rc820144769@nixpkgs.nixlore.dev>
+In-Reply-To: <162657.patch.0fb036a25fa7@nixpkgs.nixlore.dev>
+References: <162657@nixpkgs.nixlore.dev> <162657.patch.0fb036a25fa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162925/commits/feba091524d02d52bde79842f814a00b39b15db7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162657#discussion_r820144769
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/zsh/agkozak-zsh-prompt/default.nix b/pkgs/shells/zsh/agkozak-zsh-prompt/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    cp -r -- lib/ agkozak-zsh-prompt.plugin.zsh prompt_agkozak-zsh-prompt_setup "$plugindir"/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A fast, asynchronous Zsh prompt";
+> +    homepage = "https://github.com/agkozak/agkozak-zsh-prompt";
+> +    license = licenses.mit;
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index 9c9cc56539df..f8dcbc0183ad 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -11,15 +11,15 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.72";
-+  version = "1.2.73";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    sha256 = "sha256-svnZBzFYKj9hIjv4SqPSP65rKIeWQqs2qwnx8J7dUIg=";
-+    sha256 = "sha256-E16p40Pmr9o2946XlO3TUE/xUueG0NBWux23MgAVLlI=";
-   };
--  vendorSha256 = "sha256-75uCGxW6Gqfhk5oImz26fUR8BeGHkikXHGJcCH32MxQ=";
-+  vendorSha256 = "sha256-NHeUj1JWRqElY2BpQ+7ANqwlOYQ5H2R00LGqktcsoF4=";
-   proxyVendor = true;
- 
-   nativeBuildInputs = [ pkg-config ];
+Why only Unix? The project's readme even says
+
+> This prompt has been tested on numerous Linux and BSD distributions, as well as on Solaris, and in Windows environments (MSYS2, Cygwin, and WSL). It should also work perfectly on MacOS.
+
+Therefore I suggest:
+```suggestion
+    platforms = platforms.all;
+```
