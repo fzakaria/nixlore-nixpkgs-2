@@ -1,65 +1,47 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: 0.10.0 -> 0.11.1
-Date: Fri, 04 Mar 2022 18:07:39 +0000
-Message-ID: <162058.c1059398890@nixpkgs.nixlore.dev>
-In-Reply-To: <162058@nixpkgs.nixlore.dev>
-References: <162058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] logrotate: update to freeform
+Date: Sat, 05 Mar 2022 01:24:28 +0000
+Message-ID: <162063.c1059640177@nixpkgs.nixlore.dev>
+In-Reply-To: <162063@nixpkgs.nixlore.dev>
+References: <162063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162058#issuecomment-1059398890
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#issuecomment-1059640177
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE: both are existing failures. Please ignore.
-
-Failure details:
-
+Alright, I think this is getting ready.
+ - I've updated all descriptions and release notes, should be clear paths/extraConfig are going away in the future
+ - I've also added the logrotate-checkconfig service I was thinking of, so we have:
+   - basic syntax errors caughts at build time (which I left because it's better to catch what we can early)
+   - environment-dependant errors (e.g. trying to use a non-existing users, or nomissingok files missing) caught on configuration switch:
 ```
-$ nix log /nix/store/vi4wy9vl5sxjsk1vdyyys3qphvik3a35-nix-plugins-8.0.0.drv | tail -n 20
-building
-build flags: -j16 -l16 SHELL=/nix/store/4nmqxajzaf60yjribkgvj5j54x9yvr1r-bash-5.1-p12/bin/bash
-[ 50%] Building CXX object CMakeFiles/nix-extra-builtins.dir/extra-builtins.cc.o
-/build/source/extra-builtins.cc: In function 'void extraBuiltins(nix::EvalState&, const nix::Pos&, nix::Value**, nix::Value&)':
-/build/source/extra-builtins.cc:45:19: error: 'class nix::EvalState' has no member named 'mkAttrs'
-   45 |             state.mkAttrs(*arg, 2);
-      |                   ^~~~~~~
-/build/source/extra-builtins.cc:57:9: error: 'mkApp' was not declared in this scope
-   57 |         mkApp(v, *fun, *arg);
-      |         ^~~~~
-/build/source/extra-builtins.cc:62:9: error: 'mkNull' was not declared in this scope
-   62 |         mkNull(v);
-      |         ^~~~~~
-/build/source/extra-builtins.cc: In function 'void cflags(nix::EvalState&, const nix::Pos&, nix::Value**, nix::Value&)':
-/build/source/extra-builtins.cc:72:11: error: 'class nix::EvalState' has no member named 'mkAttrs'
-   72 |     state.mkAttrs(v, 3);
-      |           ^~~~~~~
-make[2]: *** [CMakeFiles/nix-extra-builtins.dir/build.make:76: CMakeFiles/nix-extra-builtins.dir/extra-builtins.cc.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/nix-extra-builtins.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2
+# /nix/store/rbjhsv675qjwbgiprj35zih6mq0r8xfd-nixos-system-failingMachine-22.05pre-git/bin/switch-to-configuration test
+starting the following units: logrotate-checkconf.service, nscd.service
+Job for logrotate-checkconf.service failed because the control process exited with error code.
+See "systemctl status logrotate-checkconf.service" and "journalctl -xeu logrotate-checkconf.service" for details.
+warning: the following units failed: logrotate-checkconf.service
+
+× logrotate-checkconf.service - Logrotate configuration check
+     Loaded: loaded (/etc/systemd/system/logrotate-checkconf.service; enabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Sat 2022-03-05 01:21:06 UTC; 183ms ago
+    Process: 1056 ExecStart=/nix/store/bifjan2fvp6k9p3jk4fyv1bykynsj623-logrotate-3.19.0/sbin/logrotate --debug /nix/store/dhd40ayh0wpqzzr6rwgmpdavfq7awr7w-logrotate.conf (code=exited, status=1/FAILURE)
+   Main PID: 1056 (code=exited, status=1/FAILURE)
+         IP: 0B in, 0B out
+        CPU: 2ms
+
+Mar 05 01:21:06 failingMachine logrotate[1056]: error: /nix/store/dhd40ayh0wpqzzr6rwgmpdavfq7awr7w-logrotate.conf:2 unknown user 'notarealuser'
+Mar 05 01:21:06 failingMachine logrotate[1056]: Reading state from file: /var/lib/logrotate.status
+Mar 05 01:21:06 failingMachine logrotate[1056]: state file /var/lib/logrotate.status does not exist
+Mar 05 01:21:06 failingMachine logrotate[1056]: Allocating hash table for state file, size 64 entries
+Mar 05 01:21:06 failingMachine logrotate[1056]: Handling 0 logs
+Mar 05 01:21:06 failingMachine systemd[1]: Failed to start Logrotate configuration check.
+Mar 05 01:21:06 failingMachine systemd[1]: Starting Logrotate configuration check...
+Mar 05 01:21:06 failingMachine systemd[1]: logrotate-checkconf.service: Main process exited, code=exited, status=1/FAILURE
+Mar 05 01:21:06 failingMachine systemd[1]: logrotate-checkconf.service: Failed with result 'exit-code'.
+Mar 05 01:21:06 failingMachine systemd[1]: Failed to start Logrotate configuration check.
 ```
 
-```
-$ nix log /nix/store/fxkdjbbz7wp3ykpa5ld27sqd7khdcs1m-nix-doc-0.5.2.drv | tail -n 20
-  cargo:warning=plugin.cpp:46:9: error: 'mkNull' was not declared in this scope
-  cargo:warning=   46 |         mkNull(v);
-  cargo:warning=      |         ^~~~~~
-  cargo:warning=plugin.cpp:49:9: error: 'mkString' was not declared in this scope
-  cargo:warning=   49 |         mkString(v, doc);
-  cargo:warning=      |         ^~~~~~~~
-  cargo:warning=plugin.cpp: In function 'void prim_printDoc(nix::EvalState&, const nix::Pos&, nix::Value**, nix::Value&)':
-  cargo:warning=plugin.cpp:74:5: error: 'mkNull' was not declared in this scope
-  cargo:warning=   74 |     mkNull(v);
-  cargo:warning=      |     ^~~~~~
-  exit status: 1
-
-  --- stderr
-
-
-  error occurred: Command "/nix/store/pja9g36cy32z3d51942jqk91a6l2d5nv-gcc-wrapper-10.3.0/bin/c++" "-O2" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "-shared" "-Wall" "-Wextra" "-std=c++17" "-isystem" "/nix/store/l5rwizpl3g5iwm3k893bhnr8phqg2hch-nix-2.6.1-dev/include/nix" "-isystem" "/nix/store/hrw0nskq4rd42bvnca3h6fh65f8wn1y0-boehm-gc-8.0.6-dev/include" "-L\"/nix/store/f9zspskb0vjpxpw28bzsz7xpbsz2n320-nix-2.6.1/lib\"" "-L\"/nix/store/i5fv5cd3q3gljyhjq1axcpcv8z4ps068-boehm-gc-8.0.6/lib\"" "-lnixexpr" "-lnixstore" "-lnixutil" "-lgc" "-lpthread" "-ldl" "-isystem" "/nix/store/l5rwizpl3g5iwm3k893bhnr8phqg2hch-nix-2.6.1-dev/include/nix" "-L\"/nix/store/f9zspskb0vjpxpw28bzsz7xpbsz2n320-nix-2.6.1/lib\"" "-lnixstore" "-lnixutil" "-isystem" "/nix/store/l5rwizpl3g5iwm3k893bhnr8phqg2hch-nix-2.6.1-dev/include/nix" "-L\"/nix/store/f9zspskb0vjpxpw28bzsz7xpbsz2n320-nix-2.6.1/lib\"" "-lnixmain" "-DNIX_2_4_0" "-o" "/build/source/target/x86_64-unknown-linux-gnu/release/build/nix-doc-plugin-497da909487a3b2d/out/plugin.o" "-c" "plugin.cpp" with args "c++" did not execute successfully (status code exit status: 1).
-
-
-warning: build failed, waiting for other jobs to finish...
-error: build failed
-```
+The rest hasn't changed from my message two days ago. There's no hurry, please take your time and test/comment :)
