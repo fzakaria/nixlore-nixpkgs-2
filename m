@@ -1,41 +1,136 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oil-buku: fixed syntax
-Date: Sat, 05 Mar 2022 03:53:17 +0000
-Message-ID: <162845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oil-buku: improved syntax
+Date: Sat, 05 Mar 2022 03:53:18 +0000
+Message-ID: <162845.patch.d530f3d3d22f@nixpkgs.nixlore.dev>
+In-Reply-To: <162845@nixpkgs.nixlore.dev>
+References: <162845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162845/commits/d530f3d3d22f3c0b50b7515e5bf0fc28cff62408
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-My PR #160192 for the oil buku package was merged, but it was not accepted for backporting, since the release manager suggested a few fixes in the syntax. However the PR was closed, so I can no longer push commits to it, hence this one.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162845
-base-commit: 8666bd0b693ff34fea3e4b777b4367fa1d6c5e04
+ pkgs/applications/misc/oil-buku/default.nix | 44 ++++++++++++++++++++
+ pkgs/applications/misc/oil/default.nix      | 45 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 3 files changed, 45 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/applications/misc/oil-buku/default.nix
+ delete mode 100644 pkgs/applications/misc/oil/default.nix
+
+diff --git a/pkgs/applications/misc/oil-buku/default.nix b/pkgs/applications/misc/oil-buku/default.nix
+new file mode 100644
+index 000000000000..e0c054882886
+--- /dev/null
++++ b/pkgs/applications/misc/oil-buku/default.nix
+@@ -0,0 +1,44 @@
++{ stdenvNoCC, lib, fetchFromGitHub, jq, gawk, peco, makeWrapper }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "oil-buku";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "AndreiUlmeyda";
++    repo = "oil";
++    rev = version;
++    sha256 = "12g0fd7h11hh94b2pyg3pqwbf8bc7gcnrnm1qqbf18s6z02b6ixr";
++  };
++
++  postPatch = ''
++    substituteInPlace src/oil --replace \
++      "LIBDIR=/usr/local/lib/oil" "LIBDIR=${placeholder "out"}/lib"
++
++    substituteInPlace src/json-to-line.jq --replace \
++      "/usr/bin/env -S jq" "${jq}/bin/jq"
++
++    substituteInPlace src/format-columns.awk --replace \
++      "/usr/bin/env -S awk" "${gawk}/bin/awk"
++  '';
++
++  makeFlags = [
++    "BINDIR=${placeholder "out"}/bin"
++    "LIBDIR=${placeholder "out"}/lib"
++  ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postFixup = ''
++    wrapProgram $out/bin/oil \
++        --prefix PATH : ${lib.makeBinPath [ peco ]}
++  '';
++
++  meta = with lib; {
++    description = "Search-as-you-type cli frontend for the buku bookmarks manager using peco";
++    homepage = "https://github.com/AndreiUlmeyda/oil";
++    license = licenses.gpl3Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ atila ];
++  };
++}
+diff --git a/pkgs/applications/misc/oil/default.nix b/pkgs/applications/misc/oil/default.nix
+deleted file mode 100644
+index 173cea2ee1cb..000000000000
+--- a/pkgs/applications/misc/oil/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ stdenvNoCC, lib, fetchFromGitHub, jq, gawk, peco, makeWrapper }:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "oil-buku";
+-  version = "0.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "AndreiUlmeyda";
+-    repo = "oil";
+-    rev = version;
+-    sha256 = "12g0fd7h11hh94b2pyg3pqwbf8bc7gcnrnm1qqbf18s6z02b6ixr";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace src/oil --replace \
+-      "LIBDIR=/usr/local/lib/oil" "LIBDIR=${placeholder "out"}/lib"
+-
+-    substituteInPlace Makefile --replace \
+-      "LIBDIR ?= /usr/local/lib/oil" "LIBDIR ?= ${placeholder "out"}/lib" \
+-
+-    substituteInPlace Makefile --replace \
+-      "BINDIR ?= /usr/local/bin" "BINDIR ?= ${placeholder "out"}/bin"
+-
+-    substituteInPlace src/json-to-line.jq --replace \
+-      "/usr/bin/env -S jq" "${jq}/bin/jq"
+-
+-    substituteInPlace src/format-columns.awk --replace \
+-      "/usr/bin/env -S awk" "${gawk}/bin/awk"
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/oil \
+-        --prefix PATH : ${lib.makeBinPath [ peco ]}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Search-as-you-type cli frontend for the buku bookmarks manager using peco";
+-    homepage = "https://github.com/AndreiUlmeyda/oil";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ atila ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f70eec52d1b..9ea8956c7a48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3630,7 +3630,7 @@ with pkgs;
+ 
+   odafileconverter = libsForQt5.callPackage ../applications/graphics/odafileconverter {};
+ 
+-  oil-buku = callPackage ../applications/misc/oil { };
++  oil-buku = callPackage ../applications/misc/oil-buku { };
+ 
+   ossutil = callPackage ../tools/admin/ossutil {};
+ 
