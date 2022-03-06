@@ -1,51 +1,40 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/manual: mention gnome now defaulting to pipewire only
-Date: Sun, 06 Mar 2022 22:54:15 +0000
-Message-ID: <163075.patch.269ae36c5cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <163075@nixpkgs.nixlore.dev>
-References: <163075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: 2022.3.1 -> 2022.3.2
+Date: Sun, 06 Mar 2022 22:59:44 +0000
+Message-ID: <163076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163075/commits/269ae36c5cc939b03bad06ddcbf2fa3c5ca50665
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163076
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/from_md/release-notes/rl-2205.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2205.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+###### Motivation for this change
+https://github.com/home-assistant/core/releases/tag/2022.3.2
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 4acf8195a8dd..4868a7dbd85e 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -1065,6 +1065,14 @@
-           options.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          GNOME now defaults to using pipewire only, whereas before the
-+          default configuration would lead to both pulseaudio and
-+          pipewire being enabled. This should fix some issues that arose
-+          due to the two being enabled before.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           The <literal>services.mbpfan</literal> module was converted to
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 366f0552589b..7d65d8009dc1 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -344,6 +344,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - It is now possible to specify wordlists to include as handy to access environment variables using the `config.environment.wordlist` configuration options.
- 
-+- GNOME now defaults to using pipewire only, whereas before the default configuration would lead to both pulseaudio and pipewire being enabled. This should fix some issues that arose due to the two being enabled before.
-+
- - The `services.mbpfan` module was converted to a [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) configuration.
- 
- - The default value for `programs.spacefm.settings.graphical_su` got unset. It previously pointed to `gksu` which has been removed.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163076
+base-commit: 4c20403d71e0c3330172820c764bdb4e8a0aa245
