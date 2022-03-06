@@ -1,48 +1,40 @@
-From: "matthias-t" <matthias-t@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Cider
-Date: Sun, 06 Mar 2022 08:23:26 +0000
-Message-ID: <162683.c1059917685@nixpkgs.nixlore.dev>
-In-Reply-To: <162683@nixpkgs.nixlore.dev>
-References: <162683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mautrix-telegram: add lottieconverter to path
+Date: Sun, 06 Mar 2022 08:32:08 +0000
+Message-ID: <162980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162683#issuecomment-1059917685
-X-GitHub-Login: matthias-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162980
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They ship an AppImage which I use in my own config packaged as follows:
+###### Motivation for this change
+`lottieconverter` is an optional dependency of mautrix-telegram for converting animated stickers to gif. As this is the default behavior of mautrix-telegram, adding it to the path of the systemd unit would greatly enhance the experience of users.
 
-```nix
-{ appimageTools, lib, fetchurl }:
+###### Things done
 
-appimageTools.wrapType2 rec {
-  pname = "cider";
-  version = "unstable-2022-03-06";
-  name = "${pname}-${version}";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  src = fetchurl {
-    url = "https://1084-429851205-gh.circle-artifacts.com/0/%7E/Cider/dist/artifacts/Cider-1.3.1084.AppImage";
-    sha256 = "jeTheWFULW55qd8EwmTXxaEP/MNUlaT99qVLFDxs3PI=";
-  };
-
-  extraInstallCommands = let
-    contents = appimageTools.extract { inherit name src; };
-  in ''
-    mv $out/bin/${name} $out/bin/${pname}
-
-    install -m 444 -D ${contents}/${pname}.desktop -t $out/share/applications
-    substituteInPlace $out/share/applications/${pname}.desktop \
-      --replace 'Exec=AppRun' 'Exec=${pname}'
-    cp -r ${contents}/usr/share/icons $out/share
-  '';
-
-  meta = with lib; {
-    description = "A new look into listening and enjoying Apple Music in style and performance.";
-    homepage = "https://github.com/ciderapp/Cider";
-    license = licenses.agpl3;
-    platforms = [ "x86_64-linux" /* ... */ ];
-  };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162980
+base-commit: 5df33d021668f7422425e1286c5f6c552314c956
