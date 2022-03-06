@@ -1,22 +1,32 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python39Packages.oci: 2.56.0 -> 2.60.0, oci-cli: 3.5.0 -> 3.6.0, lexicon: 3.9.0 -> 3.9.4
-Date: Sun, 06 Mar 2022 14:55:25 +0000
-Message-ID: <163010.c1059977133@nixpkgs.nixlore.dev>
-In-Reply-To: <163010@nixpkgs.nixlore.dev>
-References: <163010@nixpkgs.nixlore.dev>
+Subject: firefox-bin update disabler no longer functional
+Date: Sun, 06 Mar 2022 15:09:50 +0000
+Message-ID: <163019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163010#issuecomment-1059977133
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163019
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-  4 packages built:
+firefox-bin just tried to update itself. `usr/lib/firefox-bin-97.0.2/distribution/policies.json` is empty:
+```
+{"policies":{}}
+```
+### Notify maintainers
 
-- lexicon
-- oci-cli
-- python310Packages.oci
-- python39Packages.oci
+@tekeri @taku0 @lovesegfault
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163019
