@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink-twitch-gui-bin: 1.11.0 -> 2.0.0
-Date: Sun, 06 Mar 2022 18:00:20 +0000
-Message-ID: <163042.patch.9c3f4e950216@nixpkgs.nixlore.dev>
-In-Reply-To: <163042@nixpkgs.nixlore.dev>
-References: <163042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earlyoom: 1.6.2 -> 1.7
+Date: Sun, 06 Mar 2022 18:04:21 +0000
+Message-ID: <162969.merged.1646589861@nixpkgs.nixlore.dev>
+In-Reply-To: <162969@nixpkgs.nixlore.dev>
+References: <162969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163042/commits/9c3f4e95021677c928cd7c4ad01dff97e0b61568
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162969
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/streamlink-twitch-gui/bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-index 911373c58e30..2079adb9544d 100644
---- a/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-+++ b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-@@ -39,14 +39,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "${basename}-bin";
--  version = "1.11.0";
-+  version = "2.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/streamlink/${basename}/releases/download/v${version}/${basename}-v${version}-${arch}.tar.gz";
-     sha256 =
-       if arch == "linux64"
-       then
--        "0y96nziavvpdvrpn58p6a175kaa8cgadp19rnbm250x9cypn1d9y"
-+        "sha256-5AgQ+nvv/J493Zi+F+6QRT/DGg8JyusXsP5qVuXtiG4="
-       else
-         "0sfmhqf55w7wavqy4idsqpkf5p7l8sapjxap6xvyzpz4z5z6xr7y";
-   };
+Merged into master as 4d163783eab1083f0e2e1c91b941926388032dce.
