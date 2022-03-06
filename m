@@ -1,27 +1,17 @@
-From: "TilCreator" <TilCreator@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Mon, 28 Feb 2022 14:19:45 +0000
-Message-ID: <119856.rc815930343@nixpkgs.nixlore.dev>
-In-Reply-To: <119856.patch.371cebacb563@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev> <119856.patch.371cebacb563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
+Date: Sun, 06 Mar 2022 06:03:32 +0000
+Message-ID: <119942.c1059901668@nixpkgs.nixlore.dev>
+In-Reply-To: <119942@nixpkgs.nixlore.dev>
+References: <119942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#discussion_r815930343
-X-GitHub-Login: TilCreator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#issuecomment-1059901668
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/oci/upload-image.sh b/nixos/maintainers/scripts/oci/upload-image.sh
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +EOF
-> +
-> +qcow="oci-image/nixos.qcow2"
-> +if [ ! -f "$qcow" ]; then
-> +    echo "OCI image $qcow does not exist"
-> +    echo "Building image with create-image.sh"
-> +    "$script_dir/create-image.sh"
+@edolstra Given the feedback, are you still opposed to this PR? I would really like to avoid making the perfect stand in the way of the good, and from a user perspective this PR is purely additive (it does add more code to the implementation, but that code is structured as a `makeOverlayable` wrapper and can be skipped over when trying to understand how `mkDerivation` itself works).
 
-This call is missing the required argument of `create-image.sh`
+The idea of soft-deprecating usage of `rec { }` has come up repeatedly over time, and `mkDerivation` is a major driver of usage of `rec { }`. If I grep through current nixpkgs master I see 19501 hits on the word `rec` and 9019 on `mkDerivation rec`, so almost half of the instances of `rec { }` in nixpkgs are trivially due to `mkDerivation`. Skimming through the results, most of the rest are due to language-specific derivation builders like `buildRustPackage`, `buildPythonApplication`, etc. and I would expect these can be upgraded to have similar behavior as this PR does for `mkDerivation`.
