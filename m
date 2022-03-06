@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.913 -> 2.0.918
-Date: Sun, 06 Mar 2022 12:06:56 +0000
-Message-ID: <162989.merged.1646568416@nixpkgs.nixlore.dev>
-In-Reply-To: <162989@nixpkgs.nixlore.dev>
-References: <162989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minidlna: 1.3.0 -> 1.3.1
+Date: Sun, 06 Mar 2022 12:11:34 +0000
+Message-ID: <162992.c1059951345@nixpkgs.nixlore.dev>
+In-Reply-To: <162992@nixpkgs.nixlore.dev>
+References: <162992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162989
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162992#issuecomment-1059951345
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7429dcdcb688c695bc670bd49fa0ad1fdb67d8c3.
+Alternative course of action could be to just apply https://sourceforge.net/p/minidlna/git/ci/c21208508dbc131712281ec5340687e5ae89e940/.
