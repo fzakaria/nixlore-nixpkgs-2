@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Abdillah" <Abdillah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing cursor theme in GNOME
-Date: Wed, 02 Mar 2022 03:26:05 +0000
-Message-ID: <140505.c1056121705@nixpkgs.nixlore.dev>
-In-Reply-To: <140505@nixpkgs.nixlore.dev>
-References: <140505@nixpkgs.nixlore.dev>
+Subject: Re: Rhythmbox Python plugins don't work
+Date: Sun, 06 Mar 2022 06:02:13 +0000
+Message-ID: <140078.c1059901512@nixpkgs.nixlore.dev>
+In-Reply-To: <140078@nixpkgs.nixlore.dev>
+References: <140078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140505#issuecomment-1056121705
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140078#issuecomment-1059901512
+X-GitHub-Login: Abdillah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I deleted `~/.config/dconf` it resolved itself. But that also got rid of all my customization, so probably not a recommended workaround.
+The error come from [here](https://github.com/GNOME/libpeas/blob/1d50694f770b12e1e7447d2c606a1e46533e34b7/loaders/python/peas-plugin-loader-python.c#L258). I think `libpeas` must be patched to initialize using given PATH and PYTHONPATH or `sys.path`.
