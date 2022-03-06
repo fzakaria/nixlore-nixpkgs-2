@@ -1,27 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minidlna: 1.3.0 -> 1.3.1
-Date: Sun, 06 Mar 2022 11:26:47 +0000
-Message-ID: <162992.rc820219562@nixpkgs.nixlore.dev>
-In-Reply-To: <162992.rc820217258@nixpkgs.nixlore.dev>
-References: <162992@nixpkgs.nixlore.dev> <162992.rc820217258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] qemu: fixup basic tests, enable in passthru.tests
+Date: Sun, 06 Mar 2022 11:28:48 +0000
+Message-ID: <162995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162992#discussion_r820219562
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162995
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/minidlna/default.nix b/pkgs/tools/networking/minidlna/default.nix
-> @@ -1,20 +1,25 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/project/minidlna/minidlna/${version}/minidlna-${version}.tar.gz";
-> -    sha256 = "0qrw5ny82p5ybccw4pp9jma8nwl28z927v0j2561m0289imv1na7";
-> +  # tarball for 1.3.1 is missing
-> +  src = fetchgit {
-> +    url = "https://git.code.sf.net/p/${pname}/git";
-> +    rev = "v${builtins.replaceStrings [ "."] [ "_" ] version}";
-> +    hash = "sha256-nbvz/QHSZBTZEqX/utOoOF5vorhrxGqIBA9qfpIZzyU=";
+###### Motivation for this change
+Backport of #144946. I'd consider this safe to bring back as it's only enabled as a passthru test at the moment and shouldn't block any platforms it's not passing for.
 
-Actually, apparently Sourceforge snapshots are short-lived, so probably best not to use snapshot URLs without a dedicated fetcher that ensures they're regenerated before downloading.
+For extreme paranoia have made new argument `socat` optional in case a stable user is explicitly calling this with all args.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162995
+base-commit: c00e157a8f3fc4f8cceb950c58242de0b6d215e7
