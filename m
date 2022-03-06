@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.herepy: 3.5.6 -> 3.5.7
-Date: Sun, 06 Mar 2022 21:23:52 +0000
-Message-ID: <163061.merged.1646601832@nixpkgs.nixlore.dev>
-In-Reply-To: <163061@nixpkgs.nixlore.dev>
-References: <163061@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Sun, 06 Mar 2022 21:32:14 +0000
+Message-ID: <163066.c1060043185@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163061
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1060043185
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60ef79cae18e03c7bb74e118cd1f2c712798e600.
+I've also verified that this isn't resolved by #162730.
