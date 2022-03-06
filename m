@@ -1,31 +1,45 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
-Date: Sun, 06 Mar 2022 15:53:32 +0000
-Message-ID: <162947.rc820252566@nixpkgs.nixlore.dev>
-In-Reply-To: <162947.patch.6e3286cc6365@nixpkgs.nixlore.dev>
-References: <162947@nixpkgs.nixlore.dev> <162947.patch.6e3286cc6365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: disable automatic updates
+Date: Sun, 06 Mar 2022 16:04:02 +0000
+Message-ID: <163025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#discussion_r820252566
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163025
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "Build applications using Go + HTML + CSS + JS";
-> +    homepage = "https://wails.io";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ianmjones ];
-> +    platforms = platforms.linux;
+###### Motivation for this change
 
-```suggestion
-    platforms = platforms.all;
-    broken = platforms.darwin;
-```
-So this then?
+Now that the wrapper is actually working, `firefox-bin` obeys the policies specified by it. [`firefox-bin-unwrapped` sets `DisableAppUpdate`](https://github.com/NixOS/nixpkgs/blob/f0e1d5094f1f963c1b7692e8305e8606105f5190/pkgs/applications/networking/browsers/firefox-bin/default.nix#L76), but [the wrapper (and therefore `firefox-bin`) only sets it if you use `nixExtensions`](https://github.com/NixOS/nixpkgs/blob/3af4b065f1ba10c0a78a0b42237aa29d7e212472/pkgs/applications/networking/browsers/firefox/wrapper.nix#L108).
+
+This effectively reverts a change that made it optional in #105796, @Luis-Hebendanz any comments on why that was done?
+
+Fixes #163019
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163025
+base-commit: f0e1d5094f1f963c1b7692e8305e8606105f5190
