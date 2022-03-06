@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] submitting-changes.chapter.md: explain that purple arrows are manual
-Date: Sun, 06 Mar 2022 02:55:25 +0000
-Message-ID: <162960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] submitting-changes.chapter.md: explain that purple arrows are manual
+Date: Sun, 06 Mar 2022 02:55:26 +0000
+Message-ID: <162960.patch.94c0e08808ce@nixpkgs.nixlore.dev>
+In-Reply-To: <162960@nixpkgs.nixlore.dev>
+References: <162960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162960/commits/94c0e08808ce3529e4ace6584626d94ca07f21ee
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,16 +28,20 @@ less frequently than every six hours.
 Now everything makes a lot more sense.  I suggest the wording change
 in this commit, or something similar, to save future contributors the
 same confusion that I experienced.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-
-~~I deleted the other checkbox items because this is a documentation-only change.  `cd doc; nix-shell` wants to rebuild 317 packages so I will let it run overnight and tick the box in the morning to confirm that I didn't make any markdown syntax errors.~~ rebuild finished.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162960
-base-commit: b358735cd6c907d5b4a624c67e6b02701750d0bb
+ doc/contributing/submitting-changes.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+index 109d051c016f..043acaedefa7 100644
+--- a/doc/contributing/submitting-changes.chapter.md
++++ b/doc/contributing/submitting-changes.chapter.md
+@@ -227,7 +227,7 @@ digraph {
+ }
+ ```
+ 
+-[This GitHub Action](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/periodic-merge-6h.yml) brings changes from `master` to `staging-next` and from `staging-next` to `staging` every 6 hours.
++[This GitHub Action](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/periodic-merge-6h.yml) brings changes from `master` to `staging-next` and from `staging-next` to `staging` every 6 hours; these are the blue arrows in the diagram above.  The purple arrows in the diagram above are done manually and much less frequently.  You can get an idea of how often these merges occur by looking at the `git-log` for `master` and searching for `from NixOS/staging-next` (for the upper purple arrow) or `staging-next into staging` (for the lower arrow).
+ 
+ 
+ ### Master branch {#submitting-changes-master-branch}
