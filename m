@@ -1,39 +1,27 @@
-From: "Alex Chalk" <contact@alexchalk.net>
+From: "sheenobu" <sheenobu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: add libgpod
-Date: Sun, 06 Mar 2022 01:19:46 +0000
-Message-ID: <162952.patch.7b1a86501a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <162952@nixpkgs.nixlore.dev>
-References: <162952@nixpkgs.nixlore.dev>
+Subject: package request: aioboto3
+Date: Sun, 06 Mar 2022 01:27:20 +0000
+Message-ID: <162953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162952/commits/7b1a86501a6cb0dcd92a352bf9914411119a7995
-X-GitHub-Login: AlexChalk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162953
+X-GitHub-Login: sheenobu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add libgpod to the build for working ipod sync.
----
- pkgs/applications/audio/strawberry/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+**Project description**
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index b607e2c9a0f1..4e9b2538130c 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -19,6 +19,7 @@
- , protobuf
- , sqlite
- , taglib
-+, libgpod
- , libpulseaudio
- , libselinux
- , libsepol
-@@ -63,6 +64,7 @@ mkDerivation rec {
-     qtbase
-     qtx11extras
-   ] ++ lib.optionals stdenv.isLinux [
-+    libgpod
-     libpulseaudio
-     libselinux
-     libsepol
+aioboto3 is a wrapper for boto3 using aiobotocore that allows asynchronous python calls for AWS APIs.
+
+we already have its required and optional dependencies: aiobotocore, cryptography, chalice. Don't mind doing this myself just putting in the tracking issue.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/aioboto3/
+* source URL: https://github.com/terrycain/aioboto3
+* license: Apache2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/162953
