@@ -1,15 +1,19 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.trakt: init at 1.0, coqPackages.smtcoq: init at itp22
-Date: Sun, 06 Mar 2022 17:42:54 +0000
-Message-ID: <162265.c1060007674@nixpkgs.nixlore.dev>
-In-Reply-To: <162265@nixpkgs.nixlore.dev>
-References: <162265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cwltool: 3.1.20220221074232 -> 3.1.20220224085855
+Date: Sun, 06 Mar 2022 17:45:42 +0000
+Message-ID: <162300.c1060008106@nixpkgs.nixlore.dev>
+In-Reply-To: <162300@nixpkgs.nixlore.dev>
+References: <162300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162265#issuecomment-1060007674
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162300#issuecomment-1060008106
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay it doesn't work now. But I know why. I shouldn't have recommend the `https://` protocol in this case because that repo is only available via `git://`. I didn't check that. Some I read that he git protocol is unsafe. Now I read up on `git://` some more and the lack of authentication means that by default anyone can write to the repo. Fortunately the owners seem to have disabled that (I can't push to it) so it shouldn't be a problem. Sorry for the mess!
+Result of `nixpkgs-review pr 162300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cwltool
