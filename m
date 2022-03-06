@@ -1,40 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asyncsleepiq: 1.1.0 -> 1.1.2
-Date: Sun, 06 Mar 2022 12:14:24 +0000
-Message-ID: <162997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asyncsleepiq: 1.1.0 -> 1.1.2
+Date: Sun, 06 Mar 2022 12:14:25 +0000
+Message-ID: <162997.patch.deaf910d2cfd@nixpkgs.nixlore.dev>
+In-Reply-To: <162997@nixpkgs.nixlore.dev>
+References: <162997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162997/commits/deaf910d2cfdf8a27d530a551838b47680559ede
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/kbickar/asyncsleepiq/releases/tag/v1.1.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162997
-base-commit: 7429dcdcb688c695bc670bd49fa0ad1fdb67d8c3
+ .../python-modules/asyncsleepiq/default.nix        | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncsleepiq/default.nix b/pkgs/development/python-modules/asyncsleepiq/default.nix
+index 41847e5162d4..53bd099fce50 100644
+--- a/pkgs/development/python-modules/asyncsleepiq/default.nix
++++ b/pkgs/development/python-modules/asyncsleepiq/default.nix
+@@ -1,18 +1,20 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+ , fetchPypi
+-, aiohttp
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "asyncsleepiq";
+-  version = "1.1.0";
+-
++  version = "1.1.2";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "93c944ff84fd23832b188320b10681a3b1caf935dd584cdd4e508a9bcc8fec1b";
++    sha256 = "sha256-ZpxiFV9Ch46vIDxNDYm0BBD5EY8+j8AzOu6lKsQpGrY=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -22,7 +24,9 @@ buildPythonPackage rec {
+   # upstream has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "asyncsleepiq" ];
++  pythonImportsCheck = [
++    "asyncsleepiq"
++  ];
+ 
+   meta = with lib; {
+     description = "Async interface to SleepIQ API";
