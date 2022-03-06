@@ -1,17 +1,17 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotktrix: init at 0.1.1
-Date: Sun, 06 Mar 2022 00:11:53 +0000
-Message-ID: <162571.r901018984@nixpkgs.nixlore.dev>
-In-Reply-To: <162571@nixpkgs.nixlore.dev>
-References: <162571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
+Date: Sun, 06 Mar 2022 00:13:20 +0000
+Message-ID: <162624.c1059857614@nixpkgs.nixlore.dev>
+In-Reply-To: <162624@nixpkgs.nixlore.dev>
+References: <162624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162571#pullrequestreview-901018984
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#issuecomment-1059857614
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> * Redis is still hardcoded
 
-Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
+Tomorrow I will switch over to the new redis.servers-way of configuring redis. Or do you mean something different?
