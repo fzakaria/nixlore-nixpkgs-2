@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mjolnir: 1.3.1 -> 1.3.2, matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.3.1 -> 1.3.2
-Date: Sun, 06 Mar 2022 17:31:00 +0000
-Message-ID: <161503.merged.1646587860@nixpkgs.nixlore.dev>
-In-Reply-To: <161503@nixpkgs.nixlore.dev>
-References: <161503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tubular: init at 2022.2.1
+Date: Sun, 06 Mar 2022 18:29:57 +0000
+Message-ID: <161538.rc820270022@nixpkgs.nixlore.dev>
+In-Reply-To: <161538.rc820155110@nixpkgs.nixlore.dev>
+References: <161538@nixpkgs.nixlore.dev> <161538.rc820155110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161503
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161538#discussion_r820270022
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6229303b30403d7d13caba3b2beed7f038a7b4c.
+> diff --git a/pkgs/tools/networking/tubular/default.nix b/pkgs/tools/networking/tubular/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  vendorSha256 = null;
+> +
+> +  postInstall = ''
+> +    rm -f $out/bin/example
+> +  '';
+> +
+> +  # check fails
+> +  doCheck = false;
+
+They fail in sandboxed environment, and require privileged access.
