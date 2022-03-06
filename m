@@ -1,25 +1,34 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ioztat: 1.1.0 -> 2.0.1
-Date: Sun, 06 Mar 2022 17:18:09 +0000
-Message-ID: <162735.r901100419@nixpkgs.nixlore.dev>
-In-Reply-To: <162735@nixpkgs.nixlore.dev>
-References: <162735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biodiff: init at 1.0.1
+Date: Sun, 06 Mar 2022 17:20:00 +0000
+Message-ID: <162936.r901100602@nixpkgs.nixlore.dev>
+In-Reply-To: <162936@nixpkgs.nixlore.dev>
+References: <162936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162735#pullrequestreview-901100419
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162936#pullrequestreview-901100602
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The installed command is not executable
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/162936#issuecomment-1060002172)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-```session
-$ ls -lh ./results/ioztat/bin/
-total 36K
--r--r--r-- 1 root root 33K janv.  1  1970 ioztat
+```bash
+...ew/pr-162936]$ ./results/biodiff/bin/biodiff
+usage: ./results/biodiff/bin/biodiff [file1] [file2]
 ```
 
-The custom installPhase should probably be reworked.
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
