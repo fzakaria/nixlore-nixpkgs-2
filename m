@@ -1,15 +1,15 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymavlink: 2.4.20 -> 2.4.26
-Date: Sun, 06 Mar 2022 13:26:40 +0000
-Message-ID: <161959.closed.1646573200@nixpkgs.nixlore.dev>
-In-Reply-To: <161959@nixpkgs.nixlore.dev>
-References: <161959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcompris: 2.1 -> 2.2
+Date: Sun, 06 Mar 2022 13:36:27 +0000
+Message-ID: <161973.c1059964215@nixpkgs.nixlore.dev>
+In-Reply-To: <161973@nixpkgs.nixlore.dev>
+References: <161973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161973#issuecomment-1059964215
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Version 2.3 is now available. Please consider #163007.
