@@ -1,31 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc-acro: init at 0.10.1
-Date: Sun, 06 Mar 2022 13:04:38 +0000
-Message-ID: <161512.rc820231736@nixpkgs.nixlore.dev>
-In-Reply-To: <161512.patch.f27d4c8790e1@nixpkgs.nixlore.dev>
-References: <161512@nixpkgs.nixlore.dev> <161512.patch.f27d4c8790e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bind: 9.16.25 -> 9.18.0
+Date: Sun, 06 Mar 2022 14:17:57 +0000
+Message-ID: <161427.rc820240891@nixpkgs.nixlore.dev>
+In-Reply-To: <161427.rc820219500@nixpkgs.nixlore.dev>
+References: <161427@nixpkgs.nixlore.dev> <161427.rc820219500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161512#discussion_r820231736
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161427#discussion_r820240891
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pandoc-acro/default.nix b/pkgs/tools/misc/pandoc-acro/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/servers/dns/bind/dont-keep-configure-flags.patch b/pkgs/servers/dns/bind/dont-keep-configure-flags.patch
+> @@ -2,38 +2,38 @@ diff --git a/bin/named/include/named/globals.h b/bin/named/include/named/globals
 > [...]
-> +  version = "0.10.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-JMfSQXX+BCGdFQYPFB+r08WRnhT3aXfnBNINROxCUA0=";
-> +  };
-> +in
-> +buildPythonApplication rec {
+> + EXTERN const char *named_g_configargs	INIT(PACKAGE_CONFIGARGS);
+>  +#endif
+> - EXTERN const char *named_g_builder	  INIT(BUILDER);
+> - EXTERN in_port_t named_g_port		  INIT(0);
+> - EXTERN isc_dscp_t named_g_dscp		  INIT(-1);
+> + EXTERN const char *named_g_builder	INIT(PACKAGE_BUILDER);
+> + EXTERN in_port_t named_g_port		INIT(0);
+> + EXTERN in_port_t named_g_tlsport	INIT(0);
 
-```suggestion
-buildPythonApplication {
-```
-
-If I'm reading it right, you don't need `rec`, because you're already using an explicit `let`.
+You're right, I did get confused :sweat_smile:
