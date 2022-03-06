@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Sun, 06 Mar 2022 19:27:33 +0000
-Message-ID: <162538.c1060024429@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloat: init at unstable-2022-03-31
+Date: Sun, 06 Mar 2022 19:46:33 +0000
+Message-ID: <162082.rc820278466@nixpkgs.nixlore.dev>
+In-Reply-To: <162082.rc820148661@nixpkgs.nixlore.dev>
+References: <162082@nixpkgs.nixlore.dev> <162082.rc820148661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1060024429
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r820278466
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That last commit looks to be redundant with [`b5f2840` (#162538)](https://github.com/NixOS/nixpkgs/pull/162538/commits/b5f284063f84d8a58e3a8c0b60301684e23b23cd).
+> diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +}:
+> +
+> +buildGoModule {
+> +  pname = "bloat";
+> +  version = "unstable-2022-02-11";
+> +
+> +  src = fetchgit {
+> +    url = "git://git.freesoftwareextremist.com/bloat";
+
+Is writing at least disabled over `git://`? If so I'd go with it.
