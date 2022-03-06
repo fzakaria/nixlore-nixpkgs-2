@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdiff3: 1.9.4 -> 1.9.5
-Date: Sun, 06 Mar 2022 03:15:48 +0000
-Message-ID: <162963.patch.8bf052a60709@nixpkgs.nixlore.dev>
-In-Reply-To: <162963@nixpkgs.nixlore.dev>
-References: <162963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starsector: Pass-through CLI args
+Date: Sun, 06 Mar 2022 03:16:55 +0000
+Message-ID: <162738.c1059886031@nixpkgs.nixlore.dev>
+In-Reply-To: <162738@nixpkgs.nixlore.dev>
+References: <162738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162963/commits/8bf052a607094d8219f621774a571b7ce255aa0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162738#issuecomment-1059886031
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/kdiff3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-index 1362591e24c1..07f82c08591a 100644
---- a/pkgs/tools/text/kdiff3/default.nix
-+++ b/pkgs/tools/text/kdiff3/default.nix
-@@ -14,11 +14,11 @@
- 
- mkDerivation rec {
-   pname = "kdiff3";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   src = fetchurl {
-     url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-oTBxLO7wdN9pFCaQn8SjMrZvTD8UkKVIq1v7RjFsOFo=";
-+    sha256 = "sha256-CDchWW2dQ3O8LxKYOUqN21tVp61NckKTOnzYrmRoPBo=";
-   };
- 
-   buildInputs = [ boost ];
+@bbigras originally, attempting to run the game with sound enabled would crash due to attempting and failing to link against OpenAL.
