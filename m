@@ -1,15 +1,19 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
-Date: Sun, 06 Mar 2022 16:57:07 +0000
-Message-ID: <162947.c1059998413@nixpkgs.nixlore.dev>
-In-Reply-To: <162947@nixpkgs.nixlore.dev>
-References: <162947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lupa: 1.10 -> 1.13
+Date: Sun, 06 Mar 2022 17:04:01 +0000
+Message-ID: <162961.r901099070@nixpkgs.nixlore.dev>
+In-Reply-To: <162961@nixpkgs.nixlore.dev>
+References: <162961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#issuecomment-1059998413
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162961#pullrequestreview-901099070
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback @fgaz, I've updated the commit to mark all but Linux as broken.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
