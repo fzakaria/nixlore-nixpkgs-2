@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.6.1 -> 91.6.2
-Date: Sun, 06 Mar 2022 07:37:41 +0000
-Message-ID: <162972.c1059912035@nixpkgs.nixlore.dev>
-In-Reply-To: <162972@nixpkgs.nixlore.dev>
-References: <162972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: fix download hash
+Date: Sun, 06 Mar 2022 07:38:25 +0000
+Message-ID: <162868.merged.1646552305@nixpkgs.nixlore.dev>
+In-Reply-To: <162868@nixpkgs.nixlore.dev>
+References: <162868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162972#issuecomment-1059912035
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162868
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, better fix the commit messages as well.  They could be confusing.
+Merged into master as b5eb79de70837e0a220ac4817c2c89e249c25e05.
