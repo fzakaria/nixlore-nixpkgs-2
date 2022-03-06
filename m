@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.16.8 -> 5.16.11
-Date: Sun, 06 Mar 2022 18:38:27 +0000
-Message-ID: <161362.merged.1646591907@nixpkgs.nixlore.dev>
-In-Reply-To: <161362@nixpkgs.nixlore.dev>
-References: <161362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unigine-heaven: init at 4.0
+Date: Sun, 06 Mar 2022 19:12:00 +0000
+Message-ID: <161221.rc820274734@nixpkgs.nixlore.dev>
+In-Reply-To: <161221@nixpkgs.nixlore.dev>
+References: <161221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161362
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161221#discussion_r820274734
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 485c8dd8769bbbc84b783cf04fca623e47a16b7d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34619,4 +34619,6 @@ with pkgs;
+>    honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
+>  
+>    honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
+> +
+> +  unigine_heaven = callPackage ../applications/graphics/unigine_heaven { };
+
+Can you move this next to the other unigine package?
