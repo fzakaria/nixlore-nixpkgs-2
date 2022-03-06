@@ -1,21 +1,15 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.7.7 -> 3.7.8
-Date: Sun, 06 Mar 2022 13:02:35 +0000
-Message-ID: <161865.c1059958991@nixpkgs.nixlore.dev>
-In-Reply-To: <161865@nixpkgs.nixlore.dev>
-References: <161865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 2.0c -> 2.0d
+Date: Sun, 06 Mar 2022 13:03:50 +0000
+Message-ID: <161882.c1059959226@nixpkgs.nixlore.dev>
+In-Reply-To: <161882@nixpkgs.nixlore.dev>
+References: <161882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161865#issuecomment-1059958991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161882#issuecomment-1059959226
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 161865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rocketchat-desktop
-
-Working
+According to the webpage of the project, 2.0e is available. Please consider this PR instead #163000.
