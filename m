@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.oci: 2.56.0 -> 2.58.0
-Date: Sun, 06 Mar 2022 14:01:12 +0000
-Message-ID: <162128.closed.1646575272@nixpkgs.nixlore.dev>
-In-Reply-To: <162128@nixpkgs.nixlore.dev>
-References: <162128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior-tui: 0.18.5 -> 0.20.1
+Date: Sun, 06 Mar 2022 14:33:54 +0000
+Message-ID: <162112.merged.1646577234@nixpkgs.nixlore.dev>
+In-Reply-To: <162112@nixpkgs.nixlore.dev>
+References: <162112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162128
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162112
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 21a985f2e7edf2555a9388bf69fd342b2aaf9e46.
