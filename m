@@ -1,39 +1,96 @@
-From: "Net-Mist" <Net-Mist@users.noreply.github.com>
+From: "Sebastien Iooss" <archimist.linux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] austin: init at version 3.3.0
-Date: Sun, 06 Mar 2022 10:37:56 +0000
-Message-ID: <162990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] austin: init at version 3.3.0
+Date: Sun, 06 Mar 2022 10:37:57 +0000
+Message-ID: <162990.patch.028b3d02908f@nixpkgs.nixlore.dev>
+In-Reply-To: <162990@nixpkgs.nixlore.dev>
+References: <162990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162990/commits/028b3d02908f1361206e708f0e85946b5710a63d
 X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162990
-base-commit: ff7196b99e5ef75a22d3732b9c4b71fa46cac93c
+ maintainers/maintainer-list.nix           |  6 ++++
+ pkgs/development/tools/austin/default.nix | 39 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/tools/austin/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d6bc60ea36bf..0e15376b6e28 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9455,6 +9455,12 @@
+     github = "nessdoor";
+     githubId = 25993494;
+   };
++  net-mist = {
++    email = "archimist.linux@gmail.com";
++    github = "Net-Mist";
++    githubId = 13920346;
++    name = "Sébastien Iooss";
++  };
+   netali = {
+     name = "Jennifer Graul";
+     email = "me@netali.de";
+diff --git a/pkgs/development/tools/austin/default.nix b/pkgs/development/tools/austin/default.nix
+new file mode 100644
+index 000000000000..c5baf264bce1
+--- /dev/null
++++ b/pkgs/development/tools/austin/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, python310
++}:
++
++stdenv.mkDerivation rec {
++  pname = "austin";
++  version = "3.3.0";
++
++  src = fetchFromGitHub {
++    owner = "P403n1x87";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-Wfw6xSIlOqvIdgN3WQqvB3A6jWM2Ba6NtDEUeB4eHos=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    python310
++  ];
++  strictDeps = true;
++
++  # test/__init__.py requests support of the pattern matching, valid only in
++  # python 3.10
++  checkInputs = [
++    python310.pkgs.flaky
++    python310.pkgs.pytestCheckHook
++  ];
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Python frame stack sampler for CPython";
++    homepage = "https://github.com/P403n1x87/austin";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ net-mist ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f1733a14dbb4..6cd33a496858 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13014,6 +13014,8 @@ with pkgs;
+ 
+   ats-acc = callPackage ../development/tools/ats-acc { };
+ 
++  austin = callPackage ../development/tools/austin { };
++
+   avra = callPackage ../development/compilers/avra { };
+ 
+   ballerina = callPackage ../development/compilers/ballerina { };
