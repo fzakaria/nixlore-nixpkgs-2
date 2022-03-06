@@ -1,51 +1,76 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/github-runner: systemd service hardening
-Date: Sun, 06 Mar 2022 16:36:34 +0000
-Message-ID: <163030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/github-runner: systemd service hardening
+Date: Sun, 06 Mar 2022 16:36:35 +0000
+Message-ID: <163030.patch.334b30c464d9@nixpkgs.nixlore.dev>
+In-Reply-To: <163030@nixpkgs.nixlore.dev>
+References: <163030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163030/commits/334b30c464d95bcedd473014aa83c7d68ece641f
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I usually add this to my github-runners for additional hardening; it probably makes sense for majority of users.
-
-Relevant systemd docs:
-
-* [`ProtectProc`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectProc=)
-* [`ProcSubset`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProcSubset=)
-* [`SystemCallFilter`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#SystemCallFilter=)
-* [`SystemCallArchitectures`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#SystemCallArchitectures=)
-* [`RestrictAddressFamilies`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RestrictAddressFamilies=)
-
-###### Things done
-
-Tested on `x86_64-linux` and `aarch64-linux`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - N/A x86_64-darwin
-  - N/A aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163030
-base-commit: 1ff556694779570d34c3b614009fe778d7305b23
+ .../manual/from_md/release-notes/rl-2205.section.xml   |  9 +++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md      |  4 ++++
+ .../services/continuous-integration/github-runner.nix  | 10 ++++++++++
+ 3 files changed, 23 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 9535d441740b..c6471101f4ac 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -978,6 +978,15 @@
+           <literal>true</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>services.github-runner</literal> has been hardened.
++          Notably address families and system calls have been
++          restricted, which may adversely affect some kinds of testing,
++          e.g. using <literal>AF_BLUETOOTH</literal> to test bluetooth
++          devices.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The terraform 0.12 compatibility has been removed and the
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 377dd1b5cae1..ad9532adff5c 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -357,6 +357,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The Tor SOCKS proxy is now actually disabled if `services.tor.client.enable` is set to `false` (the default). If you are using this functionality but didn't change the setting or set it to `false`, you now need to set it to `true`.
+ 
++- `services.github-runner` has been hardened.  Notably address families and
++  system calls have been restricted, which may adversely affect some kinds of
++  testing, e.g. using `AF_BLUETOOTH` to test bluetooth devices.
++
+ - The terraform 0.12 compatibility has been removed and the `terraform.withPlugins` and `terraform-providers.mkProvider` implementations simplified. Providers now need to be stored under
+ `$out/libexec/terraform-providers/<registry>/<owner>/<name>/<version>/<os>_<arch>/terraform-provider-<name>_v<version>` (which mkProvider does).
+ 
+diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
+index a7645e1f56e9..30dd919b81a3 100644
+--- a/nixos/modules/services/continuous-integration/github-runner.nix
++++ b/nixos/modules/services/continuous-integration/github-runner.nix
+@@ -299,6 +299,16 @@ in
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
+         UMask = "0066";
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        SystemCallFilter = [
++          "~@debug"
++          "~@mount"
++          "~@privileged"
++          "~@cpu-emulation"
++          "~@obsolete"
++        ];
++        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
+ 
+         # Needs network access
+         PrivateNetwork = false;
