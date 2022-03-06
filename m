@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jc: 1.18.3 -> 1.18.5
-Date: Sun, 06 Mar 2022 08:20:21 +0000
-Message-ID: <162979.patch.80034b3d4f85@nixpkgs.nixlore.dev>
-In-Reply-To: <162979@nixpkgs.nixlore.dev>
-References: <162979@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Cider
+Date: Sun, 06 Mar 2022 08:23:26 +0000
+Message-ID: <162683.c1059917685@nixpkgs.nixlore.dev>
+In-Reply-To: <162683@nixpkgs.nixlore.dev>
+References: <162683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162979/commits/80034b3d4f85cb5b641e8308a9ec1accadaaa1a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162683#issuecomment-1059917685
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+They ship an AppImage which I use in my own config packaged as follows:
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index ba70918cde1f..9722497c75ab 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.18.3";
-+  version = "1.18.5";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-OMFW2xR6X/6H8ouHAe5qX8ltuwkNG9esjdosac+MiNw=";
-+    sha256 = "sha256-rsD8euVGf1nbIHnDyxbyW7LJWtUSsc4Uf3c5OmgYpMY=";
-   };
- 
-   propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
+```nix
+{ appimageTools, lib, fetchurl }:
+
+appimageTools.wrapType2 rec {
+  pname = "cider";
+  version = "unstable-2022-03-06";
+  name = "${pname}-${version}";
+
+  src = fetchurl {
+    url = "https://1084-429851205-gh.circle-artifacts.com/0/%7E/Cider/dist/artifacts/Cider-1.3.1084.AppImage";
+    sha256 = "jeTheWFULW55qd8EwmTXxaEP/MNUlaT99qVLFDxs3PI=";
+  };
+
+  extraInstallCommands = let
+    contents = appimageTools.extract { inherit name src; };
+  in ''
+    mv $out/bin/${name} $out/bin/${pname}
+
+    install -m 444 -D ${contents}/${pname}.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/${pname}.desktop \
+      --replace 'Exec=AppRun' 'Exec=${pname}'
+    cp -r ${contents}/usr/share/icons $out/share
+  '';
+
+  meta = with lib; {
+    description = "A new look into listening and enjoying Apple Music in style and performance.";
+    homepage = "https://github.com/ciderapp/Cider";
+    license = licenses.agpl3;
+    platforms = [ "x86_64-linux" /* ... */ ];
+  };
+}
+```
