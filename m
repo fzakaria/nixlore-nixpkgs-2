@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batsignal: 1.3.4 -> 1.3.5
-Date: Sun, 06 Mar 2022 16:29:19 +0000
-Message-ID: <162873.merged.1646584159@nixpkgs.nixlore.dev>
-In-Reply-To: <162873@nixpkgs.nixlore.dev>
-References: <162873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
+Date: Sun, 06 Mar 2022 16:30:42 +0000
+Message-ID: <162947.rc820256865@nixpkgs.nixlore.dev>
+In-Reply-To: <162947.rc820252566@nixpkgs.nixlore.dev>
+References: <162947@nixpkgs.nixlore.dev> <162947.rc820252566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162873
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#discussion_r820256865
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ff98c59b4318e28c1eb4ae476606de9095bac8f.
+> diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "Build applications using Go + HTML + CSS + JS";
+> +    homepage = "https://wails.io";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ ianmjones ];
+> +    platforms = platforms.linux;
+
+no, broken should be a boolean, so `stdenv.isDarwin`
