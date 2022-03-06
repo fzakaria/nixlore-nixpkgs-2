@@ -1,39 +1,51 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dosfstools: 4.1 -> 4.2
-Date: Sun, 06 Mar 2022 22:25:50 +0000
-Message-ID: <163074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dosfstools: 4.1 -> 4.2
+Date: Sun, 06 Mar 2022 22:25:51 +0000
+Message-ID: <163074.patch.2398ef4481cf@nixpkgs.nixlore.dev>
+In-Reply-To: <163074@nixpkgs.nixlore.dev>
+References: <163074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163074/commits/2398ef4481cfb02e7e43948760cd47365d41db95
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163074
-base-commit: 4c20403d71e0c3330172820c764bdb4e8a0aa245
+ pkgs/tools/filesystems/dosfstools/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/dosfstools/default.nix b/pkgs/tools/filesystems/dosfstools/default.nix
+index 14d054364fd9..e9dd4d4b9e9f 100644
+--- a/pkgs/tools/filesystems/dosfstools/default.nix
++++ b/pkgs/tools/filesystems/dosfstools/default.nix
+@@ -1,19 +1,25 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libiconv }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libiconv, gettext }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dosfstools";
+-  version = "4.1";
++  version = "4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dosfstools";
+     repo = "dosfstools";
+     rev = "v${version}";
+-    sha256 = "1a2zn1655d5f1m6jp9vpn3bp8yfxhcmxx3mx23ai9hmxiydiykr1";
++    sha256 = "sha256-2gxB0lQixiHOHw8uTetHekaM57fvUd9zOzSxWnvUz/c=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ]
+     ++ lib.optional stdenv.isDarwin libiconv;
+ 
++  # configure.ac:75: error: required file './config.rpath' not found
++  # https://github.com/dosfstools/dosfstools/blob/master/autogen.sh
++  postPatch = ''
++    cp ${gettext}/share/gettext/config.rpath config.rpath
++  '';
++
+   configureFlags = [ "--enable-compat-symlinks" ];
+ 
+   meta = {
