@@ -1,46 +1,110 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/switch-to-configuration: Few minor/medium improvements
-Date: Sun, 06 Mar 2022 21:48:04 +0000
-Message-ID: <163069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/switchTest: Also test targets
+Date: Sun, 06 Mar 2022 21:48:05 +0000
+Message-ID: <163069.patch.acb535fb6193@nixpkgs.nixlore.dev>
+In-Reply-To: <163069@nixpkgs.nixlore.dev>
+References: <163069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163069/commits/acb535fb61930c657be9ae5eca221a47391c91e6
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changeset is probably best reviewed by commit. In the order from oldest to newest:
-
-1. Add a test for targets (people seem to like test coverage)
-2. Ignore some keys in the `[Unit]` section of units. Should cut down even more on unnecessary service restarts
-3. Fix a minor bug that I introduced regarding activation script restarts. See the commit message for details
-4. Fixes #116735, so cc @kaldonir (and maybe @tfc?)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → `switchTest`
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163069
-base-commit: cfdda97302f20c64d0f1055c40ebf4e9724fa137
+ nixos/tests/switch-test.nix | 74 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 78eb71f0a28e..4160e4818536 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -350,6 +350,31 @@ in {
+           systemd.timers.test-timer.timerConfig.OnCalendar = lib.mkForce "Fri 2012-11-23 16:00:00";
+         };
+ 
++        hybridSleepModified.configuration = {
++          systemd.targets.hybrid-sleep.unitConfig.X-Test = true;
++        };
++
++        target.configuration = {
++          systemd.targets.test-target.wantedBy = [ "multi-user.target" ];
++          # We use this service to figure out whether the target was modified.
++          # This is the only way because targets are filtered and therefore not
++          # printed when they are started/stopped.
++          systemd.services.test-service = {
++            bindsTo = [ "test-target.target" ];
++            serviceConfig.ExecStart = "${pkgs.coreutils}/bin/sleep infinity";
++          };
++        };
++
++        targetModified.configuration = {
++          imports = [ target.configuration ];
++          systemd.targets.test-target.unitConfig.X-Test = true;
++        };
++
++        targetModifiedStopOnReconfig.configuration = {
++          imports = [ target.configuration ];
++          systemd.targets.test-target.unitConfig.X-StopOnReconfiguration = true;
++        };
++
+         path.configuration = {
+           systemd.paths.test-watch = {
+             wantedBy = [ "paths.target" ];
+@@ -821,6 +846,55 @@ in {
+         out = machine.succeed("systemctl show test-timer.timer")
+         assert_contains(out, "OnCalendar=Fri 2012-11-23 16:00:00")
+ 
++    with subtest("targets"):
++        # Modifying some special targets like hybrid-sleep.target does nothing
++        out = switch_to_specialisation("${machine}", "hybridSleepModified")
++        assert_contains(out, "stopping the following units: test-timer.timer\n")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++
++        # Adding a new target starts it
++        out = switch_to_specialisation("${machine}", "target")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_contains(out, "the following new units were started: test-target.target\n")
++
++        # Changing a target doesn't print anything because the unit is filtered
++        machine.systemctl("start test-service.service")
++        out = switch_to_specialisation("${machine}", "targetModified")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        machine.succeed("systemctl is-active test-service.service")  # target was not restarted
++
++        # With X-StopOnReconfiguration, the target gets stopped and started
++        out = switch_to_specialisation("${machine}", "targetModifiedStopOnReconfig")
++        assert_lacks(out, "stopping the following units:")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_lacks(out, "the following new units were started:")
++        machine.fail("systemctl is-active test-service.servce")  # target was restarted
++
++        # Remove the target by switching to the old specialisation
++        out = switch_to_specialisation("${machine}", "timerModified")
++        assert_contains(out, "stopping the following units: test-target.target\n")
++        assert_lacks(out, "NOT restarting the following changed units:")
++        assert_lacks(out, "reloading the following units:")
++        assert_lacks(out, "\nrestarting the following units:")
++        assert_lacks(out, "\nstarting the following units:")
++        assert_contains(out, "the following new units were started: test-timer.timer\n")
++
+     with subtest("paths"):
+         out = switch_to_specialisation("${machine}", "path")
+         assert_contains(out, "stopping the following units: test-timer.timer\n")
