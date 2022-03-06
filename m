@@ -1,25 +1,16 @@
-From: "vbrandl" <vbrandl@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] psst: init at 0.1.0
-Date: Thu, 03 Mar 2022 15:45:18 +0000
-Message-ID: <151479.rc818787588@nixpkgs.nixlore.dev>
-In-Reply-To: <151479.rc816986412@nixpkgs.nixlore.dev>
-References: <151479@nixpkgs.nixlore.dev> <151479.rc816986412@nixpkgs.nixlore.dev>
+Subject: Re: NixOS install iso: allow to boot system from grub menu
+Date: Sun, 06 Mar 2022 04:00:24 +0000
+Message-ID: <151372.c1059890251@nixpkgs.nixlore.dev>
+In-Reply-To: <151372@nixpkgs.nixlore.dev>
+References: <151372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151479#discussion_r818787588
-X-GitHub-Login: vbrandl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151372#issuecomment-1059890251
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/psst/default.nix b/pkgs/applications/audio/psst/default.nix
-> @@ -0,0 +1,39 @@
-> +{ pkgs, lib, fetchFromGitHub, rustPlatform }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "psst";
-> +  version = "0.1.0";
-
-Done in eaef603fcf50d5d929cb43542e6b5744e0faa413.
-
-Also merged the current master to fix the merge conflict.
+Here's a branch I'm playing with. https://github.com/buckley310/nixpkgs/tree/bootoptions
+Currently adds some extra options to the legacy-BIOS bootloader. Still not sure about EFI mode.
