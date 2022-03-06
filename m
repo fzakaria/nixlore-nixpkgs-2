@@ -1,41 +1,31 @@
-From: "erahhal" <erahhal@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't install python27Packages.virtualenv
-Date: Sun, 06 Mar 2022 01:45:07 +0000
-Message-ID: <162957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitter: 1.5.14 -> 1.5.15
+Date: Sun, 06 Mar 2022 01:56:12 +0000
+Message-ID: <162942.r901023779@nixpkgs.nixlore.dev>
+In-Reply-To: <162942@nixpkgs.nixlore.dev>
+References: <162942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162957
-X-GitHub-Login: erahhal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162942#pullrequestreview-901023779
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Can't install `python27Packages.virtualenv`.  Error is:
+Approved.
 
-`error: pytest-asyncio-0.17.2 not supported for interpreter python2.7`
+Change looks good to me, binary runs.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use unstable or trunk channel
-2. add `python27` and `python27Packages.virtualenv` to your configuration 
-3. run `nixos-rebuild switch`
-4. note failure
+Chore
 
-### Expected behavior
-Should install without failure
-### Metadata
-```console
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/xsgq8c5pg6lpjils5qvg67crrv6sy247-bash-interactive-5.1-p12-dev
-copying path '/nix/store/xsgq8c5pg6lpjils5qvg67crrv6sy247-bash-interactive-5.1-p12-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.24, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.1`
- - nixpkgs: `/nix/store/d9wpzgyjlpw1424kw2lyilah6690fnk3-source`
-```
+    release: v1.5.15
+    bump serde from 1.0.134 to 1.0.136
+    bump anyhow from 1.0.52 to 1.0.53
+    bump which from 4.2.2 to 4.2.4
+    bump serde_json from 1.0.75 to 1.0.78
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/162957
+Features
+
+    cli: tell when using no-verify
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
