@@ -1,34 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] biodiff: init at 1.0.1
-Date: Sun, 06 Mar 2022 17:20:00 +0000
-Message-ID: <162936.r901100602@nixpkgs.nixlore.dev>
+Date: Sun, 06 Mar 2022 17:20:07 +0000
+Message-ID: <162936.merged.1646587207@nixpkgs.nixlore.dev>
 In-Reply-To: <162936@nixpkgs.nixlore.dev>
 References: <162936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162936#pullrequestreview-901100602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162936
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/162936#issuecomment-1060002172)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-162936]$ ./results/biodiff/bin/biodiff
-usage: ./results/biodiff/bin/biodiff [file1] [file2]
-```
-
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 692d556bae088aadb1b25d71abc72e914ba74850.
