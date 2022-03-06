@@ -1,19 +1,22 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubiomes-viewer: 1.12.1 -> 2.0.0
-Date: Sun, 06 Mar 2022 19:19:32 +0000
-Message-ID: <162751.c1060022848@nixpkgs.nixlore.dev>
-In-Reply-To: <162751@nixpkgs.nixlore.dev>
-References: <162751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python39Packages.oci: 2.56.0 -> 2.60.0, oci-cli: 3.5.0 -> 3.6.0, lexicon: 3.9.0 -> 3.9.4
+Date: Sun, 06 Mar 2022 19:20:31 +0000
+Message-ID: <163010.rc820275635@nixpkgs.nixlore.dev>
+In-Reply-To: <163010@nixpkgs.nixlore.dev>
+References: <163010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162751#issuecomment-1060022848
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163010#discussion_r820275635
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3406,7 +3406,7 @@ with pkgs;
+>  
+>    lepton-eda = callPackage ../applications/science/electronics/lepton-eda { };
+>  
+> -  lexicon = callPackage ../tools/admin/lexicon { };
 
-  1 package built:
-
-- cubiomes-viewer
+We try to avoid mixing of package scopes, it should be using the `pkgs.callPackage`
