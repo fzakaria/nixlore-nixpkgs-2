@@ -1,16 +1,15 @@
-From: "frigaut" <frigaut@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlyoffice-bin: Fail to start on Wayland, could not load plugin "wayland-egl"
-Date: Thu, 03 Mar 2022 09:21:21 +0000
-Message-ID: <128485.c1057840405@nixpkgs.nixlore.dev>
-In-Reply-To: <128485@nixpkgs.nixlore.dev>
-References: <128485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
+Date: Sun, 06 Mar 2022 17:23:58 +0000
+Message-ID: <128262.c1060003246@nixpkgs.nixlore.dev>
+In-Reply-To: <128262@nixpkgs.nixlore.dev>
+References: <128262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128485#issuecomment-1057840405
-X-GitHub-Login: frigaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#issuecomment-1060003246
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it works with 
-`QT_QPA_PLATFORM=xcb onlyoffice-desktopeditors`
+I've created a flake for the updated wrapper from https://github.com/samm-git/aws-vpn-client/pull/16 -> [here](https://github.com/ymatsiuk/awsvpnclient)
