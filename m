@@ -1,41 +1,200 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "Elliot" <hack00mind@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lapce: init at 0.0.10
-Date: Sun, 06 Mar 2022 08:42:44 +0000
-Message-ID: <162984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lapce: init at 0.0.10
+Date: Sun, 06 Mar 2022 08:42:45 +0000
+Message-ID: <162984.patch.ceedfe8c21f2@nixpkgs.nixlore.dev>
+In-Reply-To: <162984@nixpkgs.nixlore.dev>
+References: <162984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162984/commits/ceedfe8c21f2bc11dcfbd9daa1e6dcd14ddda684
 X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Update pkgs/applications/editors/lapce/default.nix
 
-Add package lapce #162630
+Co-authored-by: Leix b <abone9999@gmail.com>
 
-###### Things done
+Update pkgs/applications/editors/lapce/default.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: Leix b <abone9999@gmail.com>
 
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Leix b <abone9999@gmail.com>
+
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Leix b <abone9999@gmail.com>
+
+fix: undefined variables
+
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+Update pkgs/applications/editors/lapce/default.nix
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+
+rename patch file
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/162984
-base-commit: e517a35b9e5f309b63e26392de87ff1ebf7dcebc
+ pkgs/applications/editors/lapce/default.nix   | 83 +++++++++++++++++++
+ .../editors/lapce/fix-version.patch           | 31 +++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 116 insertions(+)
+ create mode 100644 pkgs/applications/editors/lapce/default.nix
+ create mode 100644 pkgs/applications/editors/lapce/fix-version.patch
+
+diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+new file mode 100644
+index 000000000000..2653806a14f3
+--- /dev/null
++++ b/pkgs/applications/editors/lapce/default.nix
+@@ -0,0 +1,83 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, cmake
++, pkg-config
++, python3
++, perl
++, freetype
++, fontconfig
++, libxkbcommon
++, xcbutil
++, libX11
++, libXcursor
++, libXrandr
++, libXi
++, vulkan-loader
++, copyDesktopItems
++, makeDesktopItem
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lapce";
++  version = "0.0.10";
++
++  src = fetchFromGitHub {
++    owner = "lapce";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "tOVFm4DFQurFU4DtpPwxXQLbTGCZnrV1FfYKtvkRxRE=";
++  };
++
++  cargoPatches = [ ./fix-version.patch ];
++
++  cargoSha256 = "BwB3KgmI5XnZ5uHv6f+kGKBzpyxPWcoKvF7qw90eorI=";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++    perl
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    freetype
++    fontconfig
++    libxkbcommon
++    xcbutil
++    libX11
++    libXcursor
++    libXrandr
++    libXi
++    vulkan-loader
++  ];
++
++  # Add missing vulkan dependency to rpath
++  preFixup = ''
++    patchelf --add-needed ${vulkan-loader}/lib/libvulkan.so.1 $out/bin/lapce
++  '';
++
++  postInstall = ''
++    install -Dm0644 $src/extra/images/logo.svg $out/share/icons/hicolor/scalable/apps/lapce.svg
++  '';
++
++  desktopItems = [ (makeDesktopItem {
++    name = "lapce";
++    exec = "lapce %F";
++    icon = "lapce";
++    desktopName = "Lapce";
++    comment = meta.description;
++    genericName = "Code Editor";
++    categories = [ "Development" "Utility" "TextEditor" ];
++  }) ];
++
++  meta = with lib; {
++    description = "Lightning-fast and Powerful Code Editor written in Rust";
++    homepage = "https://github.com/lapce/lapce";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ elliot ];
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/applications/editors/lapce/fix-version.patch b/pkgs/applications/editors/lapce/fix-version.patch
+new file mode 100644
+index 000000000000..2a8d96be1696
+--- /dev/null
++++ b/pkgs/applications/editors/lapce/fix-version.patch
+@@ -0,0 +1,31 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index bc9a0f8..45a74ad 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -2165,7 +2165,7 @@ dependencies = [
++ 
++ [[package]]
++ name = "lapce"
++-version = "0.0.9"
+++version = "0.0.10"
++ dependencies = [
++  "lapce-core",
++  "lapce-proxy",
++@@ -2173,7 +2173,7 @@ dependencies = [
++ 
++ [[package]]
++ name = "lapce-core"
++-version = "0.0.9"
+++version = "0.0.10"
++ dependencies = [
++  "Inflector",
++  "alacritty_terminal 0.15.0",
++@@ -2233,7 +2233,7 @@ dependencies = [
++ 
++ [[package]]
++ name = "lapce-proxy"
++-version = "0.0.9"
+++version = "0.0.10"
++ dependencies = [
++  "alacritty_terminal 0.16.0-rc2",
++  "anyhow",
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 575ca2a4c020..c4e8f945427d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3398,6 +3398,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  lapce = callPackage ../applications/editors/lapce { };
++
+   lcdproc = callPackage ../servers/monitoring/lcdproc { };
+ 
+   languagetool = callPackage ../tools/text/languagetool {  };
