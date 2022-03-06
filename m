@@ -1,141 +1,41 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pulumi: init at 3.25.1
+Subject: [PATCH 0/1] python3Packages.imap-tools: 0.51.1 -> 0.52.0
 Date: Sun, 06 Mar 2022 21:02:09 +0000
-Message-ID: <163062.patch.b4c69d74eb4b@nixpkgs.nixlore.dev>
-In-Reply-To: <163062@nixpkgs.nixlore.dev>
-References: <163062@nixpkgs.nixlore.dev>
+Message-ID: <163063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163062/commits/b4c69d74eb4bde1def09f7e4da314b864962ed53
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pulumi/default.nix         | 102 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 104 insertions(+)
- create mode 100644 pkgs/development/python-modules/pulumi/default.nix
 
-diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
-new file mode 100644
-index 000000000000..3f1d5205f2c0
---- /dev/null
-+++ b/pkgs/development/python-modules/pulumi/default.nix
-@@ -0,0 +1,102 @@
-+{ lib
-+, buildPythonPackage
-+, fetchpatch
-+, fetchFromGitHub
-+, protobuf
-+, dill
-+, grpcio
-+, pulumi-bin
-+, isPy27
-+, semver
-+, pyyaml
-+, six
-+
-+# for tests
-+, tox
-+, go
-+, pulumictl
-+, bash
-+, pylint
-+, pytest
-+, pytest-timeout
-+, coverage
-+, black
-+, wheel
-+, pytest-asyncio
-+
-+, mypy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pulumi";
-+  version = pulumi.version;
-+  disabled = isPy27;
-+
-+  src = pulumi.src;
-+
-+  patches = [
-+    # remove in next release
-+    (fetchpatch {
-+      url = "https://github.com/pulumi/pulumi/commit/d4b9d61d70972d22a344419fafc30aace58607f5.patch";
-+      sha256 = "HEF7VWunFO+NCG18fZA7lbE2l8pc6Z3jcD+rSZ1Jsqg=";
-+    }) ];
-+
-+  # src = fetchFromGitHub {
-+  #   owner = "pulumi";
-+  #   repo = "pulumi";
-+  #   rev = "073e94a0b8b4ef0b1b856c63670a8dd88f6b6d02";
-+  #   sha256 = "sha256-oyjQW/Z1NvsHpUwikX+bl1npfF4LESOua/o1qjqAgUs=";
-+  # };
-+
-+  propagatedBuildInputs = [
-+    semver
-+    protobuf
-+    dill
-+    grpcio
-+    pyyaml
-+    six
-+  ];
-+
-+  checkInputs = [
-+    pulumi-bin
-+    pulumictl
-+    mypy
-+    bash
-+    go
-+    tox
-+    # pylint
-+    pytest
-+    pytest-timeout
-+    coverage
-+    pytest-asyncio
-+    wheel
-+    black
-+  ];
-+
-+  pythonImportsCheck = ["pulumi"];
-+
-+  postPatch = ''
-+    cp README.md sdk/python/lib
-+    patchShebangs .
-+    cd sdk/python/lib
-+    substituteInPlace ../Makefile \
-+      --replace '$(shell cd ../../ && pulumictl get version)' '${pulumi-bin.version}' \
-+      --replace '$(shell cd ../../ && pulumictl get version --language python)' '${version}'
-+
-+    substituteInPlace ../requirements.txt \
-+      --replace 'pylint==2.10.2' 'pylint>=2.10.2'
-+
-+    substituteInPlace setup.py \
-+      --replace "{VERSION}" "${version}"
-+  '';
-+
-+  # disabled because tests try to fetch go packages from the net
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Modern Infrastructure as Code. Any cloud, any language";
-+    homepage = "https://github.com/pulumi/pulumi";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ teto ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ed03be8d5e1..39083d2a46e9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1103,6 +1103,8 @@ in {
- 
-   babelgladeextractor = callPackage ../development/python-modules/babelgladeextractor { };
- 
-+  pulumi = callPackage ../development/python-modules/pulumi { };
-+
-   backcall = callPackage ../development/python-modules/backcall { };
- 
-   backoff = callPackage ../development/python-modules/backoff { };
+###### Motivation for this change
+https://github.com/ikvk/imap_tools/releases/tag/v0.52.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163063
+base-commit: 7ffb0b013050de174b39f04419e35869943c42fc
