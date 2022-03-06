@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routinator: 0.10.2 -> 0.11.0
-Date: Sun, 06 Mar 2022 17:33:47 +0000
-Message-ID: <162239.merged.1646588027@nixpkgs.nixlore.dev>
-In-Reply-To: <162239@nixpkgs.nixlore.dev>
-References: <162239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 21.10.2 -> 22.04.1
+Date: Sun, 06 Mar 2022 17:33:52 +0000
+Message-ID: <162249.c1060006320@nixpkgs.nixlore.dev>
+In-Reply-To: <162249@nixpkgs.nixlore.dev>
+References: <162249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162239
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162249#issuecomment-1060006320
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edb92ff4a0038ab1c130aedb9208a1c850446eea.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/450
