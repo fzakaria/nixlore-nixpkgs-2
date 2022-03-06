@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2022.3.1 -> 2022.3.2
-Date: Sun, 06 Mar 2022 23:40:03 +0000
-Message-ID: <163076.merged.1646610003@nixpkgs.nixlore.dev>
-In-Reply-To: <163076@nixpkgs.nixlore.dev>
-References: <163076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] qrcp: 0.8.4 -> 0.8.5
+Date: Sun, 06 Mar 2022 23:49:14 +0000
+Message-ID: <163072.r901139020@nixpkgs.nixlore.dev>
+In-Reply-To: <163072@nixpkgs.nixlore.dev>
+References: <163072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163076
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163072#pullrequestreview-901139020
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619b8fd35b1225bbfa8b9e091346b3e105efe0d5.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
