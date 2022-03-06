@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cftime: 1.5.2 -> 1.6.0
-Date: Sun, 06 Mar 2022 07:39:41 +0000
-Message-ID: <162785.merged.1646552381@nixpkgs.nixlore.dev>
-In-Reply-To: <162785@nixpkgs.nixlore.dev>
-References: <162785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 91.6.1 -> 91.6.2
+Date: Sun, 06 Mar 2022 07:41:09 +0000
+Message-ID: <162972.c1059912422@nixpkgs.nixlore.dev>
+In-Reply-To: <162972@nixpkgs.nixlore.dev>
+References: <162972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162785
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162972#issuecomment-1059912422
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab83137647f18745b802309dac70e35243679f56.
+Fixed the commit messages.
