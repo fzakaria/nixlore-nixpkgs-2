@@ -1,22 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Sun, 06 Mar 2022 22:09:13 +0000
-Message-ID: <163066.c1060048611@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] qrcp: 0.8.4 -> 0.8.5
+Date: Sun, 06 Mar 2022 22:13:30 +0000
+Message-ID: <163072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1060048611
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also experiencing issues with video playback, I am glad i found this issue.
+Bot-based backport to `release-21.11`, triggered by a label in #162638.
 
-```
-services.pipewire.media-session.enable = true;
-services.pipewire.wireplumber.enable = false;
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-```
-seems to have fixed it
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163072
+base-commit: 59ee4cee790d077072dc1392e94fa6ac0099760d
