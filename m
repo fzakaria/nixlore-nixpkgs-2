@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubiomes-viewer: 1.12.1 -> 2.0.0
+Subject: Re: [PATCH 0/1] openboard: fix build
 Date: Sun, 06 Mar 2022 18:20:41 +0000
-Message-ID: <162751.c1060013663@nixpkgs.nixlore.dev>
-In-Reply-To: <162751@nixpkgs.nixlore.dev>
-References: <162751@nixpkgs.nixlore.dev>
+Message-ID: <162816.c1060013660@nixpkgs.nixlore.dev>
+In-Reply-To: <162816@nixpkgs.nixlore.dev>
+References: <162816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162751#issuecomment-1060013663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162816#issuecomment-1060013660
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
