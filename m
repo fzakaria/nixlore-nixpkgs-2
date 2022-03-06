@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboard: fix build
-Date: Sun, 06 Mar 2022 18:20:41 +0000
-Message-ID: <162816.c1060013660@nixpkgs.nixlore.dev>
-In-Reply-To: <162816@nixpkgs.nixlore.dev>
-References: <162816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ioztat: 1.1.0 -> 2.0.1
+Date: Sun, 06 Mar 2022 18:36:38 +0000
+Message-ID: <162735.r901107236@nixpkgs.nixlore.dev>
+In-Reply-To: <162735@nixpkgs.nixlore.dev>
+References: <162735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162816#issuecomment-1060013660
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162735#pullrequestreview-901107236
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/763
+Result of `nixpkgs-review pr 162735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ioztat
+
+Binary now working as expected
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
