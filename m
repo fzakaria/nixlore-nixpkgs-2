@@ -1,27 +1,23 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: honor dbusSupport
-Date: Sun, 06 Mar 2022 03:40:52 +0000
-Message-ID: <160974.rc820175322@nixpkgs.nixlore.dev>
-In-Reply-To: <160974.patch.f9a2402ab00b@nixpkgs.nixlore.dev>
-References: <160974@nixpkgs.nixlore.dev> <160974.patch.f9a2402ab00b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
+Date: Sun, 06 Mar 2022 04:29:05 +0000
+Message-ID: <160972.rc820178656@nixpkgs.nixlore.dev>
+In-Reply-To: <160972.rc820144892@nixpkgs.nixlore.dev>
+References: <160972@nixpkgs.nixlore.dev> <160972.rc820144892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160974#discussion_r820175322
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#discussion_r820178656
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-> @@ -1,13 +1,17 @@
-> -{ lib, stdenv, fetchurl, pkg-config, dbus, nettle, fetchpatch
-> -, libidn, libnetfilter_conntrack, buildPackages }:
-> +{ lib, stdenv, fetchurl, pkg-config, nettle, fetchpatch
-> +, libidn, libnetfilter_conntrack, buildPackages
+> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+> @@ -8,8 +8,18 @@
+>  , isNixOS ? false
+>  
+>  , enableXWayland ? true
+> +, systemdSupport ? stdenv.isLinux
 > +, dbusSupport ? true
 
-To have the exact some behaviour, this should default to `stdenv.isLinux`.
-
-```suggestion
-, dbusSupport ? stdenv.isLinux
-```
+i think the github syntax highlighter does that because the comma color in the nix syntax highlighting is similar to the removed color
