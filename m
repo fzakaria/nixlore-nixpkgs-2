@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable ISO9660_FS module
-Date: Sun, 06 Mar 2022 09:13:45 +0000
-Message-ID: <160539.merged.1646558025@nixpkgs.nixlore.dev>
-In-Reply-To: <160539@nixpkgs.nixlore.dev>
-References: <160539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oci: 2.56.0 -> 2.57.0
+Date: Sun, 06 Mar 2022 14:54:31 +0000
+Message-ID: <160271.c1059976996@nixpkgs.nixlore.dev>
+In-Reply-To: <160271@nixpkgs.nixlore.dev>
+References: <160271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160539
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160271#issuecomment-1059976996
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ef67e135e9d155b06d76074db436a0967c196757.
+@jonringer I updated `lexicon` and `oci-cli` at #163010. The library builds with no broken packages.
