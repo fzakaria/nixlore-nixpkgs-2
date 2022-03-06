@@ -1,39 +1,44 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolt: 0.37.1 -> 0.37.3
-Date: Sun, 06 Mar 2022 17:54:30 +0000
-Message-ID: <163041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolt: 0.37.1 -> 0.37.3
+Date: Sun, 06 Mar 2022 17:54:31 +0000
+Message-ID: <163041.patch.6b665ec37dbd@nixpkgs.nixlore.dev>
+In-Reply-To: <163041@nixpkgs.nixlore.dev>
+References: <163041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163041/commits/6b665ec37dbdcf71417559e2b74895ab5df570da
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163041
-base-commit: b25d5d1748320ae4e8305f5bebc494f4ce76f988
+ pkgs/servers/sql/dolt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/dolt/default.nix b/pkgs/servers/sql/dolt/default.nix
+index 74fddbd49827..731ced2fe7b8 100644
+--- a/pkgs/servers/sql/dolt/default.nix
++++ b/pkgs/servers/sql/dolt/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "dolt";
+-  version = "0.37.1";
++  version = "0.37.3";
+ 
+   src = fetchFromGitHub {
+     owner = "liquidata-inc";
+     repo = "dolt";
+     rev = "v${version}";
+-    sha256 = "sha256-rLnjWJPIf2SzWpaQxt/4zACihKptly/OJ+w0/uJBacY=";
++    sha256 = "sha256-lOwlePAEz2sQaQ4XX+G37MPmfffn4q9++4yANfbZ87I=";
+   };
+ 
+   modRoot = "./go";
+   subPackages = [ "cmd/dolt" "cmd/git-dolt" "cmd/git-dolt-smudge" ];
+-  vendorSha256 = "sha256-YqlOzHsdkRrBdQ/mWGs2JIq5JttdRhFeug9HRbl6qlw=";
++  vendorSha256 = "sha256-gAfrGmGyHsSrDRws2V9myLxWrds+Kt77GCfFxQSJpAs=";
+ 
+   doCheck = false;
+ 
