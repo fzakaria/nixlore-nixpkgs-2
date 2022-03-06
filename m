@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-bird-exporter: 1.4.0 -> 1.4.1
-Date: Sun, 06 Mar 2022 14:24:59 +0000
-Message-ID: <161920.c1059972163@nixpkgs.nixlore.dev>
-In-Reply-To: <161920@nixpkgs.nixlore.dev>
-References: <161920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grails: 4.1.0.M1 -> 5.1.2
+Date: Sun, 06 Mar 2022 14:29:42 +0000
+Message-ID: <161800.merged.1646576982@nixpkgs.nixlore.dev>
+In-Reply-To: <161800@nixpkgs.nixlore.dev>
+References: <161800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161920#issuecomment-1059972163
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161800
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build prometheus-bird-exporter prometheus-bird-exporter.passthru.tests
+Merged into master as afb3e01958af208fb96b19930d48984b29f27008.
