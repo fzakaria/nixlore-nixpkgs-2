@@ -1,43 +1,46 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delta: 0.12.0 -> 0.12.1
-Date: Sun, 06 Mar 2022 21:10:03 +0000
-Message-ID: <163065.patch.9221234f7abd@nixpkgs.nixlore.dev>
-In-Reply-To: <163065@nixpkgs.nixlore.dev>
-References: <163065@nixpkgs.nixlore.dev>
+Subject: Wireplumber completely broke audio and video playback
+Date: Sun, 06 Mar 2022 21:14:17 +0000
+Message-ID: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163065/commits/9221234f7abd384643846326ff75bc0895d806b4
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dandavison/delta/releases/tag/0.12.1
----
- .../version-management/git-and-tools/delta/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+After Wireplumber was enabled by default in #159546, audio and video playback completely broke on my machine (NixOS-unstable, GNOME on X11, x86_64-linux). Preview thumbnails of videos did show, but clicking "play" on audio/video tracks does nothing. I've observed this directly in Firefox, Element Desktop, Freetube, Rhythmbox and Signal.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-index a0dc4a205d61..c1f2c281c7a0 100644
---- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-RlEPC9yyPYj974UVto7w+r24Lc5+Et1Ks49o+QTdrZQ=";
-+    sha256 = "sha256-khW+Ri+MZytMZcd2tRXhc/D6kOOhk+LP6MsS+GijjQM=";
-   };
- 
--  cargoSha256 = "sha256-4tOeYiRBF4qDUiI6yU093y0Ttq7+CdmGaA5eqdMjgow=";
-+  cargoSha256 = "sha256-SD1y+l86wqlJUUaG4ae4PXXSMS+4CPth3F4pLYbXMVc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Reverting #159546 by putting
+```
+services.pipewire.media-session.enable = true;
+services.pipewire.wireplumber.enable = false;
+```
+into my config resolves the issue.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Firefox
+2. Try to play a video
+
+### Notify maintainers
+@K900 since you authored the PR
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.11, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0pre20220221_caf5172`
+ - channels(root): `"nixos"`
+ - channels(alexandra): `""`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163066
