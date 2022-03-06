@@ -1,15 +1,22 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: init at unstable-2022-03-02
-Date: Sun, 06 Mar 2022 00:36:46 +0000
-Message-ID: <160850.r901020031@nixpkgs.nixlore.dev>
-In-Reply-To: <160850@nixpkgs.nixlore.dev>
-References: <160850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sway: respect systemdSupport and dbusSupport
+Date: Sun, 06 Mar 2022 00:44:59 +0000
+Message-ID: <160972.rc820163522@nixpkgs.nixlore.dev>
+In-Reply-To: <160972.rc820145308@nixpkgs.nixlore.dev>
+References: <160972@nixpkgs.nixlore.dev> <160972.rc820145308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160850#pullrequestreview-901020031
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160972#discussion_r820163522
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+> @@ -23,6 +24,7 @@ let
+>         ${extraSessionCommands}
+>         export _SWAY_WRAPPER_ALREADY_EXECUTED=1
+>       fi
+> +   '' + lib.optionalString dbusSupport ''
+
+Yikes, thanks for catching this.  I don't use the wrapper script which is why I didn't notice.  Sorry about that; will push another commit to fix this.
