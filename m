@@ -1,30 +1,25 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module Request - Kopia
-Date: Sun, 06 Mar 2022 15:50:40 +0000
-Message-ID: <163024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.72 -> 1.2.73
+Date: Sun, 06 Mar 2022 15:53:03 +0000
+Message-ID: <162925.r901091811@nixpkgs.nixlore.dev>
+In-Reply-To: <162925@nixpkgs.nixlore.dev>
+References: <162925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162925#pullrequestreview-901091811
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
- Cross-platform backup tool for Windows, macOS & Linux with fast, incremental backups, client-side end-to-end encryption, compression and data deduplication. CLI and GUI included. 
- 
- 
- 
- Existing Nix package - https://search.nixos.org/packages?query=kopia
- 
- Would be nice to have a declarative service around like restic has.
+Approved.
 
-**Metadata**
+Result of `nixpkgs-review pr 162925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* homepage URL: https://kopia.io/
-* source URL: https://github.com/kopia/kopia/
-* license:  Apache-2.0 License 
-* platforms: linux, darwin
+  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163024
+- werf
+
+Runs ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
