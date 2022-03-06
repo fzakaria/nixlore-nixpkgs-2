@@ -1,42 +1,92 @@
-From: "fx-chun" <fx-chun@users.noreply.github.com>
+From: "Andy Chun @noneucat" <andy@lolc.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mmsd-tng: init
-Date: Sun, 06 Mar 2022 22:05:24 +0000
-Message-ID: <163071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mmsd-tng: init at version 1.9
+Date: Sun, 06 Mar 2022 22:05:25 +0000
+Message-ID: <163071.patch.2f443fe9074b@nixpkgs.nixlore.dev>
+In-Reply-To: <163071@nixpkgs.nixlore.dev>
+References: <163071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163071/commits/2f443fe9074bb11439677a91137b62883bae58c7
 X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`mmsd-tng` facilitates the sending and receiving of MMS messages through ModemManager and ofono stacks. It currently works with the `chatty` messaging application through the `org.ofono.mms` DBus service name. This PR adds a package for `mmsd-tng`, as well as a module that adds a DBus service definition and a user service.
-
-Tested with `chatty` on a PinePhone Pro with mobile-nixos.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163071
-base-commit: afc04e8a051873d82acafc1e7c1eead6f563a8e4
+ pkgs/tools/networking/mmsd-tng/default.nix | 53 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/tools/networking/mmsd-tng/default.nix
+
+diff --git a/pkgs/tools/networking/mmsd-tng/default.nix b/pkgs/tools/networking/mmsd-tng/default.nix
+new file mode 100644
+index 000000000000..40a9a690fbc5
+--- /dev/null
++++ b/pkgs/tools/networking/mmsd-tng/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, meson
++, pkg-config
++, ninja
++, dbus
++, glib
++, modemmanager
++, libsoup
++, c-ares
++, protobuf
++, libphonenumber
++, mobile-broadband-provider-info
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mmsd-tng";
++  version = "1.9";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.com";
++    owner = "kop316";
++    repo = "mmsd";
++    rev = version;
++    sha256 = "1l2wy4fg4k9rh4wbsa0m9nzwckfabinqxwzr1bl0478azd9wrb90";
++  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++  ];
++
++  buildInputs = [
++    dbus
++    glib
++    modemmanager
++    libsoup
++    c-ares
++    protobuf
++    libphonenumber
++    mobile-broadband-provider-info
++  ];
++
++  meta = with lib; {
++    description = "Transmits and receives MMMSes through ModemManager";
++    homepage = "https://gitlab.com/kop316/mmsd";
++    license = with licenses; [ gpl2Plus ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ noneucat ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 111f3c81dad7..fd48e211b675 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27435,6 +27435,8 @@ with pkgs;
+ 
+   mmsd = callPackage ../tools/networking/mmsd { };
+ 
++  mmsd-tng = callPackage ../tools/networking/mmsd-tng { };
++
+   mmtc = callPackage ../applications/audio/mmtc { };
+ 
+   mnamer = callPackage ../applications/misc/mnamer { };
