@@ -1,25 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-nest-sdm: 1.7.1 -> 1.8.0
-Date: Sun, 06 Mar 2022 19:22:03 +0000
-Message-ID: <163006.r901111055@nixpkgs.nixlore.dev>
-In-Reply-To: <163006@nixpkgs.nixlore.dev>
-References: <163006@nixpkgs.nixlore.dev>
+Subject: Have IOSurface depend on Libsystem rather than XPC
+Date: Sun, 06 Mar 2022 19:22:30 +0000
+Message-ID: <163052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163006#pullrequestreview-901111055
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163052
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+The IOSurface framework as defined by the apple-source-releases depends on XPC. This causes redefinition errors because other frameworks get these definitions from Libsystem. There was an attempt to fix it in PR #161561, but this causes [build problems due to Libsystem and libc++ being incompatible currently](https://github.com/NixOS/nixpkgs/pull/161561#issuecomment-1056063573), so it was reverted in PR #162681.
 
-LGTM
+### Steps To Reproduce
+The first problem:
+1. Build something that depends on Libsystem and IOSurface, like `mac-notification-sys`.
 
-Result of nixpkgs-review pr 163006 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+The second problem:
+1. Apply the patch having IOSurface depend on Libsystem rather than XPC.
+2. Build something depending on IOSurface and libc++, like `xcbuild`.
 
-- home-assistant-component-tests.nest
-- python310Packages.google-nest-sdm
-- python39Packages.google-nest-sdm
+### Expected behavior
+The incompatibility between Libsystem and libc++ should be fixed so we can have IOSurface properly depend on Libsystem without causing problems.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163052
