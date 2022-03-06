@@ -1,35 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "AlexChalk" <AlexChalk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: update patchShebangs comment
-Date: Sun, 06 Mar 2022 01:05:09 +0000
-Message-ID: <162951.patch.feeb57d5288c@nixpkgs.nixlore.dev>
-In-Reply-To: <162951@nixpkgs.nixlore.dev>
-References: <162951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strawberry: build with libgpod
+Date: Sun, 06 Mar 2022 01:19:45 +0000
+Message-ID: <162952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162951/commits/feeb57d5288c90a2c6293dffa487d57d8df78487
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162952
+X-GitHub-Login: AlexChalk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't remove this yet even though we're on 250.3, because some more
-crept in and weren't fixed in time for the release.
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add libgpod to the build for working ipod sync. 
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index eb92224e30d5..e27140b1f07f 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -335,8 +335,8 @@ stdenv.mkDerivation {
-     fi
-   ''
-   # Finally patch shebangs that might need patching.
--  # Should no longer be necessary with v250.
--  # https://github.com/systemd/systemd/pull/19638
-+  # Should no longer be necessary with v251.
-+  # https://github.com/systemd/systemd/pull/21749
-   + ''
-     patchShebangs .
-   '';
+###### Things done
+Compiled these changes locally and successfully synced tracks to iPod Classic.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/162952
+base-commit: a173e92ee458878651356b9bcfb1e2b5145f76af
