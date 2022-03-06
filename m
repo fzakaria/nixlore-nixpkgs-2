@@ -1,15 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-certgen: 1.0.1 -> 1.1.0
-Date: Sun, 06 Mar 2022 18:07:53 +0000
-Message-ID: <162478.merged.1646590073@nixpkgs.nixlore.dev>
-In-Reply-To: <162478@nixpkgs.nixlore.dev>
-References: <162478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloat: init at unstable-2022-03-31
+Date: Sun, 06 Mar 2022 19:18:48 +0000
+Message-ID: <162082.rc820275468@nixpkgs.nixlore.dev>
+In-Reply-To: <162082.rc820148661@nixpkgs.nixlore.dev>
+References: <162082@nixpkgs.nixlore.dev> <162082.rc820148661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162478
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r820275468
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 279e35be3be75aafa69033e55714a1c09955228d.
+> diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +}:
+> +
+> +buildGoModule {
+> +  pname = "bloat";
+> +  version = "unstable-2022-02-11";
+> +
+> +  src = fetchgit {
+> +    url = "git://git.freesoftwareextremist.com/bloat";
+
+> Why would the whole repo not have to be fetched?
+
+I meant the whole history
+
+> What is your use of --depth here?
+
+unstableGitUpdater only needs HEAD, so it uses `--depth 1`, and I assume that fetchgit does the same
