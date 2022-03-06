@@ -1,23 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Transfer maintainership
-Date: Sun, 06 Mar 2022 19:34:37 +0000
-Message-ID: <163034.rc820277142@nixpkgs.nixlore.dev>
-In-Reply-To: <163034.rc820277056@nixpkgs.nixlore.dev>
-References: <163034@nixpkgs.nixlore.dev> <163034.rc820277056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
+Date: Sun, 06 Mar 2022 19:36:38 +0000
+Message-ID: <162745.rc820277320@nixpkgs.nixlore.dev>
+In-Reply-To: <162745.rc820265258@nixpkgs.nixlore.dev>
+References: <162745@nixpkgs.nixlore.dev> <162745.rc820265258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163034#discussion_r820277142
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#discussion_r820277320
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -147,7 +147,7 @@ in stdenv.mkDerivation rec {
->      homepage    = "https://signal.org/";
->      changelog   = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${version}";
->      license     = lib.licenses.agpl3Only;
-> -    maintainers = with lib.maintainers; [ ixmatus primeos equirosa ];
-> +    maintainers = with lib.maintainers; [ ];
+> diff --git a/pkgs/development/ocaml-modules/owee/default.nix b/pkgs/development/ocaml-modules/owee/default.nix
+> @@ -1,15 +1,17 @@
+> [...]
+>    minimumOCamlVersion = "4.06";
+>    pname = "owee";
+> -  version = "0.3";
+> +  version = "0.4";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+>  
+>    src = fetchFromGitHub {
 
-I signed up to github releases just now. I am actively using signal.
+I don't understand this comment, do you want me to change how the package is fetched?
