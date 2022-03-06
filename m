@@ -1,41 +1,64 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release: remove out-dated attributes
-Date: Sun, 06 Mar 2022 19:32:38 +0000
-Message-ID: <163053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release: remove out-dated attributes
+Date: Sun, 06 Mar 2022 19:32:39 +0000
+Message-ID: <163053.patch.69c5bfde1127@nixpkgs.nixlore.dev>
+In-Reply-To: <163053@nixpkgs.nixlore.dev>
+References: <163053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163053/commits/69c5bfde1127728df6836636ff1bd3497520a728
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Both shevaplugin and fuloong2f are quite old.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163053
-base-commit: 313249641dc39eacb583770b040a7820d5c3c6af
+ nixos/release.nix | 28 ----------------------------
+ 1 file changed, 28 deletions(-)
+
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 6b7564a9b972..c200271c917d 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -297,40 +297,12 @@ in rec {
+     }
+     "mkdir $out; ln -s $toplevel $out/dummy");
+ 
+-
+-  # Provide a tarball that can be unpacked into an SD card, and easily
+-  # boot that system from uboot (like for the sheevaplug).
+-  # The pc variant helps preparing the expression for the system tarball
+-  # in a machine faster than the sheevpalug
+-  /*
+-  system_tarball_pc = forAllSystems (system: makeSystemTarball {
+-    module = ./modules/installer/cd-dvd/system-tarball-pc.nix;
+-    inherit system;
+-  });
+-  */
+-
+   # Provide container tarball for lxc, libvirt-lxc, docker-lxc, ...
+   containerTarball = forAllSystems (system: makeSystemTarball {
+     module = ./modules/virtualisation/lxc-container.nix;
+     inherit system;
+   });
+ 
+-  /*
+-  system_tarball_fuloong2f =
+-    assert builtins.currentSystem == "mips64-linux";
+-    makeSystemTarball {
+-      module = ./modules/installer/cd-dvd/system-tarball-fuloong2f.nix;
+-      system = "mips64-linux";
+-    };
+-
+-  system_tarball_sheevaplug =
+-    assert builtins.currentSystem == "armv5tel-linux";
+-    makeSystemTarball {
+-      module = ./modules/installer/cd-dvd/system-tarball-sheevaplug.nix;
+-      system = "armv5tel-linux";
+-    };
+-  */
+-
+   tests = allTests;
+ 
+   /* Build a bunch of typical closures so that Hydra can keep track of
