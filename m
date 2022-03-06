@@ -1,12 +1,12 @@
 From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Sun, 06 Mar 2022 15:39:28 +0000
-Message-ID: <152733.rc820250859@nixpkgs.nixlore.dev>
+Date: Sun, 06 Mar 2022 15:56:18 +0000
+Message-ID: <152733.rc820252908@nixpkgs.nixlore.dev>
 In-Reply-To: <152733.rc782051045@nixpkgs.nixlore.dev>
 References: <152733@nixpkgs.nixlore.dev> <152733.rc782051045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r820250859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r820252908
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkPhase = ''
 
-Honestly I don't get what's the point of this test:
-```python
-        for path in ('http://example.com/foo', ):
-            uri = filename_to_uri(path)
-            self.assertTrue(uri.startswith('http://'))
-            self.assertTrue(Gio.file_parse_name(path).get_uri() in uri)
-```
-Since as far as I can tell SoundConverter is not intended for converting things from online sources.
+On Ubuntu it works just fine:
 
-Maybe it would make more sense just to disable tests. Or this particular test.
+![image](https://user-images.githubusercontent.com/2212681/156930904-0df5e374-0c29-440e-b474-07c82d5d60f6.png)
+
+Maybe this is an issue with Nix version of Gio is built?
