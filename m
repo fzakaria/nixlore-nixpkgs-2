@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire installs gtk2 via lv2 dependency
-Date: Mon, 07 Mar 2022 15:23:41 +0000
-Message-ID: <163121.closed.1646666621@nixpkgs.nixlore.dev>
-In-Reply-To: <163121@nixpkgs.nixlore.dev>
-References: <163121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [python-updates] python3Packages.tensorflow: 2.7.1 -> 2.8.0
+Date: Mon, 07 Mar 2022 15:23:52 +0000
+Message-ID: <163151.c1060806647@nixpkgs.nixlore.dev>
+In-Reply-To: <163151@nixpkgs.nixlore.dev>
+References: <163151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163121
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163151#issuecomment-1060806647
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Actually tensorflowWithCuda requires nsync, so excluding it only on darwin.
