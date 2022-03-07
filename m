@@ -1,81 +1,39 @@
-From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sway-launcher-desktop: init at 1.5.4
-Date: Mon, 07 Mar 2022 17:26:24 +0000
-Message-ID: <163182.patch.fb4fe342b82b@nixpkgs.nixlore.dev>
-In-Reply-To: <163182@nixpkgs.nixlore.dev>
-References: <163182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scons: 4.1.0 -> 4.3.0
+Date: Mon, 07 Mar 2022 17:27:39 +0000
+Message-ID: <163183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163182/commits/fb4fe342b82be8f0c210d6c923935edc15c695a1
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163183
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/sway-launcher-desktop/default.nix    | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/misc/sway-launcher-desktop/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/sway-launcher-desktop/default.nix b/pkgs/applications/misc/sway-launcher-desktop/default.nix
-new file mode 100644
-index 000000000000..fdae9753edbc
---- /dev/null
-+++ b/pkgs/applications/misc/sway-launcher-desktop/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, lib, pkgs, fzf, gawk, fetchFromGitHub, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sway-launcher-desktop";
-+  version = "1.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "Biont";
-+    repo = "sway-launcher-desktop";
-+    rev = "v${version}";
-+    sha256 = "0i19igj30jyszqb63ibq0b0zxzvjw3z1zikn9pbk44ig1c0v61aa";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs ${pname}.sh
-+  '';
-+
-+  buildInputs = [ fzf gawk ];
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    install -d $out/bin
-+    install ${pname}.sh $out/bin/${pname}
-+    wrapProgram $out/bin/${pname} \
-+      --prefix PATH : ${lib.makeBinPath [ gawk fzf ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "TUI Application launcher with Desktop Entry support.";
-+    longDescription = ''
-+      This is a TUI-based launcher menu made with bash and the amazing fzf.
-+      Despite its name, it does not (read: no longer) depend on the Sway window manager
-+      in any way and can be used with just about any WM.
-+    '';
-+    homepage = "https://github.com/Biont/sway-launcher-desktop";
-+    changelog = "https://github.com/Biont/sway-launcher-desktop/releases/tag/v${version}";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.mrhedgehog ];
-+    mainProgram = "${pname}";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4580a6e9040d..1e48e5e8eefc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28880,6 +28880,8 @@ with pkgs;
- 
-   styx = callPackage ../applications/misc/styx { };
- 
-+  sway-launcher-desktop = callPackage ../applications/misc/sway-launcher-desktop { };
-+
-   tecoc = callPackage ../applications/editors/tecoc { };
- 
-   viber = callPackage ../applications/networking/instant-messengers/viber { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163183
+base-commit: 38639e08a03681159e1cd406b02a75b0bc9bcb15
