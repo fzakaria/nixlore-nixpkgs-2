@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [python-updates] python3Packages.tensorflow: 2.7.1 -> 2.8.0
-Date: Mon, 07 Mar 2022 18:27:47 +0000
-Message-ID: <163151.c1060996226@nixpkgs.nixlore.dev>
-In-Reply-To: <163151@nixpkgs.nixlore.dev>
-References: <163151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: add curl and libsoup as tests
+Date: Mon, 07 Mar 2022 18:30:51 +0000
+Message-ID: <163188.r902092266@nixpkgs.nixlore.dev>
+In-Reply-To: <163188@nixpkgs.nixlore.dev>
+References: <163188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163151#issuecomment-1060996226
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163188#pullrequestreview-902092266
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Obviously this is yet another release with an absurd number of CVEs facepalm
+Approved.
 
-They didn't adhere to C++'s `#1` rule, you just need to write perfect code every time.
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
