@@ -1,19 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] xfce4-screensaver: init at 4.16.0
-Date: Sun, 06 Mar 2022 15:05:49 +0000
-Message-ID: <146665.r901086711@nixpkgs.nixlore.dev>
-In-Reply-To: <146665@nixpkgs.nixlore.dev>
-References: <146665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: fix http3 configuration
+Date: Mon, 07 Mar 2022 12:52:06 +0000
+Message-ID: <146917.rc820674771@nixpkgs.nixlore.dev>
+In-Reply-To: <146917.rc799664179@nixpkgs.nixlore.dev>
+References: <146917@nixpkgs.nixlore.dev> <146917.rc799664179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146665#pullrequestreview-901086711
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146917#discussion_r820674771
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -254,20 +254,20 @@ let
+> [...]
+>          listenString = { addr, port, ssl, extraParameters ? [], ... }:
+> -          "listen ${addr}:${toString port} "
+> -          + optionalString ssl "ssl "
+> +          (if ssl && vhost.http3 then "
+> +          # UDP listener for **QUIC+HTTP/3
+> +          listen ${addr}:${toString port} http3 "
+> +          + optionalString vhost.default "default_server "
+> +          + optionalString vhost.http3Reuseport "reuseport"
 
-I tested this and it works. If you fix ofborg and the merge conflict I'll merge.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Updated PR.
