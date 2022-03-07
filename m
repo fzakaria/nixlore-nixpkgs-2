@@ -1,66 +1,64 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ocamlPackages.speex: init at 0.4.1
-Date: Mon, 07 Mar 2022 23:41:32 +0000
-Message-ID: <163223.patch.73eef5bfc114@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ocamlPackages.theora: init at 0.4.0
+Date: Mon, 07 Mar 2022 23:41:33 +0000
+Message-ID: <163223.patch.813e947bd708@nixpkgs.nixlore.dev>
 In-Reply-To: <163223@nixpkgs.nixlore.dev>
 References: <163223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163223/commits/73eef5bfc11454b863420cd38459bf1b3d3871ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163223/commits/813e947bd7081b4af94bb289e424edf7925cea09
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/speex/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 +++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/speex/default.nix
+ .../ocaml-modules/theora/default.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/theora/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/speex/default.nix b/pkgs/development/ocaml-modules/speex/default.nix
+diff --git a/pkgs/development/ocaml-modules/theora/default.nix b/pkgs/development/ocaml-modules/theora/default.nix
 new file mode 100644
-index 000000000000..1bf5f308ecf2
+index 000000000000..0f7b4aca1c79
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/speex/default.nix
++++ b/pkgs/development/ocaml-modules/theora/default.nix
 @@ -0,0 +1,25 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, ogg, speex }:
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, ogg, libtheora }:
 +
 +buildDunePackage rec {
-+  pname = "speex";
-+  version = "0.4.1";
++  pname = "theora";
++  version = "0.4.0";
 +
 +  useDune2 = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "savonet";
-+    repo = "ocaml-speex";
++    repo = "ocaml-theora";
 +    rev = "v${version}";
-+    sha256 = "0p4ip37kihlz9qy604llak2kzd00g45ix1yiihnrri2nm01scfab";
++    sha256 = "1sggjmlrx4idkih1ddfk98cgpasq60haj4ykyqbfs22cmii5gpal";
 +  };
 +
 +  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ ogg speex.dev ];
++  propagatedBuildInputs = [ ogg libtheora ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-speex";
-+    description = "Bindings to libspeex";
++    homepage = "https://github.com/savonet/ocaml-theora";
++    description = "Bindings to libtheora";
 +    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ dandellion ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8450cd4706bb..d3123e202a65 100644
+index d3123e202a65..066da0b27c14 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1091,6 +1091,10 @@ let
+@@ -1361,6 +1361,8 @@ let
+     tezos-version = callPackage ../development/ocaml-modules/tezos/version.nix { };
+     tezos-workers = callPackage ../development/ocaml-modules/tezos/workers.nix { };
  
-     spacetime_lib = callPackage ../development/ocaml-modules/spacetime_lib { };
- 
-+    speex = callPackage ../development/ocaml-modules/speex {
-+      inherit (pkgs) speex;
-+    };
++    theora = callPackage ../development/ocaml-modules/theora { };
 +
-     tar-unix = callPackage ../development/ocaml-modules/tar/unix.nix { };
+     toml = callPackage ../development/ocaml-modules/toml { };
  
-     tar = callPackage ../development/ocaml-modules/tar { };
+     topkg = callPackage ../development/ocaml-modules/topkg { };
