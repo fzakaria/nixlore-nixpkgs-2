@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/wine: fix gecko check and diskSize type
-Date: Sun, 06 Mar 2022 09:29:08 +0000
-Message-ID: <156200.c1059926937@nixpkgs.nixlore.dev>
-In-Reply-To: <156200@nixpkgs.nixlore.dev>
-References: <156200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] lib.modules: Let module declare options directly in bare submodule
+Date: Mon, 07 Mar 2022 10:24:05 +0000
+Message-ID: <156533.rc820567030@nixpkgs.nixlore.dev>
+In-Reply-To: <156533.rc818931298@nixpkgs.nixlore.dev>
+References: <156533@nixpkgs.nixlore.dev> <156533.rc818931298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156200#issuecomment-1059926937
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156533#discussion_r820567030
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.wine
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -474,26 +488,58 @@ rec {
+> [...]
+> +              # attrset.foo.bar, this could mean:
+> +              #  a. option `bar` is only available in `attrset.foo`
+> +              #  b. option `foo.bar` is available in all `attrset.*`
+> +              #  c. reject and require "<name>" as a reminder that it behaves like (b).
+> +              #  d. magically combine (a) and (c).
+> +              # All of the above are merely syntax sugar though.
+> +              then
+> +                let opt = mergeOptionDecls loc (map optionTreeToOption decls);
+
+Done.
