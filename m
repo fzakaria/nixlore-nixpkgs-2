@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: always bind on localhost by default
-Date: Mon, 07 Mar 2022 17:05:12 +0000
-Message-ID: <162214.c1060915723@nixpkgs.nixlore.dev>
-In-Reply-To: <162214@nixpkgs.nixlore.dev>
-References: <162214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: allow fetching dependencies at compile time
+Date: Mon, 07 Mar 2022 18:24:20 +0000
+Message-ID: <162548.c1060993059@nixpkgs.nixlore.dev>
+In-Reply-To: <162548@nixpkgs.nixlore.dev>
+References: <162548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162214#issuecomment-1060915723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162548#issuecomment-1060993059
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/452
+CI for building the manual fails because it can't access networking, seems unrelated. Is there a way to ask ofborg to only re-eval that job?
