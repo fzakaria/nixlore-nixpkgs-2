@@ -1,102 +1,56 @@
 From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] update.py: fix for kakoune/luarocks
-Date: Mon, 07 Mar 2022 14:52:08 +0000
-Message-ID: <163156.patch.93747fdfd8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luaPackages.luv: 1.42.0 -> 1.43.0
+Date: Mon, 07 Mar 2022 14:52:09 +0000
+Message-ID: <163156.patch.edb4f074374b@nixpkgs.nixlore.dev>
 In-Reply-To: <163156@nixpkgs.nixlore.dev>
 References: <163156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163156/commits/93747fdfd8dc81528eafc836ea97bad1f3343d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163156/commits/edb4f074374b7eda2b36313ba1cd023967b96ab6
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/update-luarocks-packages        | 13 +++++--------
- pkgs/applications/editors/kakoune/plugins/update.py |  4 ++--
- 2 files changed, 7 insertions(+), 10 deletions(-)
+ maintainers/scripts/luarocks-packages.csv           |  2 +-
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
-index c559d5699dff..73a233c5f103 100755
---- a/maintainers/scripts/update-luarocks-packages
-+++ b/maintainers/scripts/update-luarocks-packages
-@@ -25,8 +25,8 @@ from pathlib import Path
- log = logging.getLogger()
- log.addHandler(logging.StreamHandler())
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 23303d22c471..d69546cdf07e 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -68,7 +68,7 @@ luautf8,,,,,,pstn
+ luazip,,,,,,
+ lua-yajl,,,,,,pstn
+ luuid,,,,,,
+-luv,,,,1.42.0-0,,
++luv,,,,1.43.0-0,,
+ lyaml,,,,,,lblasc
+ markdown,,,,,,
+ mediator_lua,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index c4442f1fd795..71d85a776bb2 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2033,14 +2033,14 @@ luv = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
+ }:
+ buildLuarocksPackage {
+   pname = "luv";
+-  version = "1.42.0-0";
++  version = "1.43.0-0";
+   knownRockspec = (fetchurl {
+-    url    = "https://luarocks.org/luv-1.42.0-0.rockspec";
+-    sha256 = "0pr2gjjnm60w0csb0dacrjalan7ifsfw4lki4ykxx1f4m5snam09";
++    url    = "https://raw.githubusercontent.com/rocks-moonscript-org/moonrocks-mirror/master/luv-1.43.0-0.rockspec";
++    sha256 = "0z5a7yp20xbb3f9w73skm9fj89gxxqv72nrxjq3kycsc6c2v3m8f";
+   }).outPath;
+   src = fetchurl {
+-    url    = "https://github.com/luvit/luv/releases/download/1.42.0-0/luv-1.42.0-0.tar.gz";
+-    sha256 = "0dkzjkkm0h516ag6sfz5iji761y9slrcfw325f39zkda1sfql8mm";
++    url    = "https://github.com/luvit/luv/releases/download/1.43.0-0/luv-1.43.0-0.tar.gz";
++    sha256 = "1qlx1r79sfn8r20yx19bhdr0v58ykpwgwzy5vma9p2ngrlynyyjn";
+   };
  
--ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))).parent.parent
--from pluginupdate import Editor, update_plugins, PluginDesc, CleanEnvironment, LOG_LEVELS, Cache
-+ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))).parent.parent # type: ignore
-+from pluginupdate import Editor, update_plugins, FetchConfig, CleanEnvironment
- 
- PKG_LIST="maintainers/scripts/luarocks-packages.csv"
- TMP_FILE="$(mktemp)"
-@@ -118,7 +118,7 @@ class LuaEditor(Editor):
-     def attr_path(self):
-         return "luaPackages"
- 
--    def get_update(self, input_file: str, outfile: str, proc: int):
-+    def get_update(self, input_file: str, outfile: str, config: FetchConfig):
-         _prefetch = generate_pkg_nix
- 
-         def update() -> dict:
-@@ -126,14 +126,14 @@ class LuaEditor(Editor):
-             sorted_plugin_specs = sorted(plugin_specs, key=lambda v: v.name.lower())
- 
-             try:
--                pool = Pool(processes=proc)
-+                pool = Pool(processes=config.proc)
-                 results = pool.map(_prefetch, sorted_plugin_specs)
-             finally:
-                 pass
- 
-             self.generate_nix(results, outfile)
- 
--            redirects = []
-+            redirects = {}
-             return redirects
- 
-         return update
-@@ -181,11 +181,9 @@ def generate_pkg_nix(plug: LuaPlugin):
- 
-             cmd.append(plug.version)
- 
--    #
-     if plug.server != "src" and plug.server:
-         cmd.append(f"--only-server={plug.server}")
- 
--
-     if plug.luaversion:
-         with CleanEnvironment():
-             local_pkgs = str(ROOT.resolve())
-@@ -209,7 +207,6 @@ def main():
- 
-     parser = editor.create_parser()
-     args = parser.parse_args()
--    log.setLevel(LOG_LEVELS[args.debug])
- 
-     update_plugins(editor, args)
- 
-diff --git a/pkgs/applications/editors/kakoune/plugins/update.py b/pkgs/applications/editors/kakoune/plugins/update.py
-index 9f5f64f9e5b3..dd8765db28a4 100755
---- a/pkgs/applications/editors/kakoune/plugins/update.py
-+++ b/pkgs/applications/editors/kakoune/plugins/update.py
-@@ -15,7 +15,7 @@ from typing import List, Tuple
- from pathlib import Path
- 
- # Import plugin update library from maintainers/scripts/pluginupdate.py
--ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe()))))
-+ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))) # type: ignore
- sys.path.insert(
-     0, os.path.join(ROOT.parent.parent.parent.parent.parent, "maintainers", "scripts")
- )
-@@ -42,7 +42,7 @@ HEADER = "# This file has been generated by ./pkgs/applications/editors/kakoune/
- class KakouneEditor(pluginupdate.Editor):
- 
- 
--    def generate_nix(plugins: List[Tuple[str, str, pluginupdate.Plugin]], outfile: str):
-+    def generate_nix(self, plugins: List[Tuple[str, str, pluginupdate.Plugin]], outfile: str):
-         sorted_plugins = sorted(plugins, key=lambda v: v[2].name.lower())
- 
-         with open(outfile, "w+") as f:
+   disabled = with lua; (luaOlder "5.1");
