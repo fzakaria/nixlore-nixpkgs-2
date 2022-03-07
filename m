@@ -1,41 +1,61 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snet: Init at unstable-2021-11-26
-Date: Mon, 07 Mar 2022 15:41:56 +0000
-Message-ID: <163166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snet: Init at unstable-2021-11-26
+Date: Mon, 07 Mar 2022 15:41:57 +0000
+Message-ID: <163166.patch.0b1a9e9f9bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <163166@nixpkgs.nixlore.dev>
+References: <163166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163166/commits/0b1a9e9f9bb29335d4efe1e1f71d54b4fc8d63ed
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add package `snet`: Transparent proxy works on linux desktop, MacOS, router.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163166
-base-commit: 723f479584b7941cb3028e1e8030be7035ae64de
+ pkgs/tools/networking/snet/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/networking/snet/default.nix
+
+diff --git a/pkgs/tools/networking/snet/default.nix b/pkgs/tools/networking/snet/default.nix
+new file mode 100644
+index 000000000000..f458521468cb
+--- /dev/null
++++ b/pkgs/tools/networking/snet/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "snet";
++  version = "unstable-2021-11-26";
++
++  src = fetchFromGitHub {
++    owner = "monsterxx03";
++    repo = "snet";
++    rev = "89089b55277ce3e21e2ed79a9d307f2ecc62c6db";
++    sha256 = "sha256-lTbygQRABv+Dp4i7nDgXYqi4pwU2rtLNfpgtBgsq+7Y=";
++  };
++
++  vendorSha256 = "sha256-dubmCLeD8Fwe1msfLN+5WzdbFkfTRnZDU3F49gjWTS4=";
++
++  meta = with lib; {
++    description = "Transparent proxy works on linux desktop, MacOS, router";
++    homepage = "https://github.com/monsterxx03/snet";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azuwis ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 590582487eb0..926c6a293026 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9905,6 +9905,8 @@ with pkgs;
+ 
+   snapdragon-profiler = callPackage ../tools/graphics/snapdragon-profiler { };
+ 
++  snet = callPackage ../tools/networking/snet { };
++
+   sng = callPackage ../tools/graphics/sng {
+     libpng = libpng12;
+   };
