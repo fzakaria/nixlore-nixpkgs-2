@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.4.5 -> 2.4.6
-Date: Sat, 05 Mar 2022 13:36:08 +0000
-Message-ID: <161090.c1059766270@nixpkgs.nixlore.dev>
-In-Reply-To: <161090@nixpkgs.nixlore.dev>
-References: <161090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Dart: Add support for aarch64-darwin
+Date: Mon, 07 Mar 2022 21:08:06 +0000
+Message-ID: <161093.r902255086@nixpkgs.nixlore.dev>
+In-Reply-To: <161093@nixpkgs.nixlore.dev>
+References: <161093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161090#issuecomment-1059766270
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161093#pullrequestreview-902255086
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/162889
+Approved.
+
+LGTM
+
+Reviewed-by: GRBurst <GRBurst@users.noreply.github.com>
