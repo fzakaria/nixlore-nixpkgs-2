@@ -1,33 +1,43 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-bin requires gtk2
-Date: Mon, 07 Mar 2022 21:52:04 +0000
-Message-ID: <163101.c1061173606@nixpkgs.nixlore.dev>
-In-Reply-To: <163101@nixpkgs.nixlore.dev>
-References: <163101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hydrus: 474 -> 477
+Date: Mon, 07 Mar 2022 22:11:41 +0000
+Message-ID: <163210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163101#issuecomment-1061173606
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163210
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ nix why-depends 'nixpkgs/98bb5b77c8c#firefox-bin' 'nixpkgs/98bb5b77c8c#gtk2'
-/nix/store/6g8za142kb84b1w5q4p95ppaax3pv98s-firefox-bin-97.0
-    └───/nix/store/m3vx51rkxj8n6dpykk8z5nzd2k18ps2a-gtk+-2.24.33
-❯ nix why-depends 'nixpkgs/98bb5b77c8c#firefox-bin' 'nixpkgs/98bb5b77c8c#gtk3'
-/nix/store/6g8za142kb84b1w5q4p95ppaax3pv98s-firefox-bin-97.0
-    └───/nix/store/gm9zbw0aanbx1jq6rwjmzd9d5h62kkrc-gtk+3-3.24.31
-```
-I can reproduce this for your commit, but cannot reproduce with current master, potentially it was fixed, can you confirm?
+###### Description of changes
+Needed to package mkdocs-material for the new docs
 
-```
-❯ nixos-version
-22.05pre352357.98bb5b77c8c (Quokka)
-❯ nix why-depends 'nixpkgs#firefox' 'nixpkgs#gtk2'
-'/nix/store/x8wmlcy4mgr64r9pg0p1n6silixw0m83-firefox-97.0.2' does not depend on '/nix/store/hzf8pp6ddxfqif209s07iyjdy43gkmvw-gtk+-2.24.33'
-❯ nix why-depends 'nixpkgs#firefox' 'nixpkgs#gtk3'
-/nix/store/x8wmlcy4mgr64r9pg0p1n6silixw0m83-firefox-97.0.2
-    └───/nix/store/38s9harni8shwjfl4m4x1z94niz6cqj7-gtk+3-3.24.31
-```
+Weekly update of hydrus,
+Backported due to hydrus not supporting big leaps of upgrades and to maintain api compatability with the Public Tag Repository
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163210
+base-commit: 6b5006b249f007141692a3f294b01b13414c7516
