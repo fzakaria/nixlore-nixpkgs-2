@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: fix cross-compilation from darwin
-Date: Sun, 06 Mar 2022 15:32:25 +0000
-Message-ID: <160408.merged.1646580745@nixpkgs.nixlore.dev>
-In-Reply-To: <160408@nixpkgs.nixlore.dev>
-References: <160408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: remove onlyLicenses check
+Date: Mon, 07 Mar 2022 09:55:00 +0000
+Message-ID: <160467.merged.1646646900@nixpkgs.nixlore.dev>
+In-Reply-To: <160467@nixpkgs.nixlore.dev>
+References: <160467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160408
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160467
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfd24b145086cc27e267dad31b4f27f96ba570c9.
+Merged into master as 556c5bfdbd0db2ee6e740a55b726a974867858be.
