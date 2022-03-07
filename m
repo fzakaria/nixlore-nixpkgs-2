@@ -1,25 +1,40 @@
-From: "jdupak" <jdupak@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] QtRvSim: init at 0.9.1
-Date: Mon, 07 Mar 2022 17:25:54 +0000
-Message-ID: <163128.c1060937476@nixpkgs.nixlore.dev>
-In-Reply-To: <163128@nixpkgs.nixlore.dev>
-References: <163128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway-launcher-desktop: init at 1.5.4
+Date: Mon, 07 Mar 2022 17:26:23 +0000
+Message-ID: <163182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163128#issuecomment-1060937476
-X-GitHub-Login: jdupak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163182
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See the few in-line comments below.
-> 
-> Another minor thing (for the upstream project) is to specify full paths in the `.desktop` file. For the `Exec=` line it would be perhaps something like this:
-> 
-> ```
-> Exec=@CMAKE_INSTALL_PREFIX@/bin/@MAIN_PROJECT_NAME_LOWER@_gui
-> ```
+###### Motivation for this change
+`sway-launcher-desktop` is a TUI application launcher with desktop entry support.
 
-@wentasah Why is that? I just went to `~/nix-profile/share/applications` and `/usr/share/applications and most files use just bare command. (alacritty, libreoffice, calibre, cantata, code, clion, obs, ocular, pavucontrol...).
+###### Things done
 
-Also, the suggested solution is problematic as .desktop file is generated at configure time and the install prefix is usually passed in the install phase. I don't know any reasonable way to do this generation at the install time.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163182
+base-commit: 9548cdc0a529b3df4baba3f34f631e404d0d1b22
