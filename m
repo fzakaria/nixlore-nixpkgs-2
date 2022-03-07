@@ -1,17 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.snowflake: init at 0.25.36
-Date: Mon, 07 Mar 2022 20:27:31 +0000
-Message-ID: <163198.c1061104112@nixpkgs.nixlore.dev>
-In-Reply-To: <163198@nixpkgs.nixlore.dev>
-References: <163198@nixpkgs.nixlore.dev>
+Subject: Firefox - consider enabling Wayland by default
+Date: Mon, 07 Mar 2022 20:28:49 +0000
+Message-ID: <163206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163198#issuecomment-1061104112
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163206
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retrying, failed on darwin.
+### Describe the bug
 
-@ofborg build terraform-providers.snowflake
+ref: https://www.phoronix.com/scan.php?page=news_item&px=Firefox-98.0
+
+It sounds like:
+- other distros are doing it
+- it's about hesitancy around other bits of the user/gpu-space, where we know we're pretty up-to-date
+
+It might also be overkill, we have `firefox-wayland`, but I'm also eager to test out the soon-to-be default path asap - I've been waiting for firefox+wayland for way, way too long.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163206
