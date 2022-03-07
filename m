@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [python-updates] python3Packages.tensorflow: 2.7.1 -> 2.8.0
-Date: Mon, 07 Mar 2022 13:55:50 +0000
-Message-ID: <163151.rc820725780@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 13:57:26 +0000
+Message-ID: <163151.rc820727686@nixpkgs.nixlore.dev>
 In-Reply-To: <163151.rc820723627@nixpkgs.nixlore.dev>
 References: <163151@nixpkgs.nixlore.dev> <163151.rc820723627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163151#discussion_r820725780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163151#discussion_r820727686
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          "sha256-+bwIzp6t7gRJPcI8B5oyuf9z0AjCAyggUR7x+vv5kFs="
 > +          "0000000000000000000000000000000000000000000000000000000000000000"
 
-If that doesn't work I have to fall back to use the bundled version.
+@ofBorg build python3Packages.tensorflow
