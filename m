@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] build-support/writeTextFile: fix for names with spaces
-Date: Mon, 07 Mar 2022 14:25:00 +0000
-Message-ID: <162246.c1060743025@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 14:27:29 +0000
+Message-ID: <162246.c1060745809@nixpkgs.nixlore.dev>
 In-Reply-To: <162246@nixpkgs.nixlore.dev>
 References: <162246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#issuecomment-1060743025
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162246#issuecomment-1060745809
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will happen because the value of `target` doesn't contain the escapes, it contains the actual file name. The escapes are processed at parse time.
+You can read about the various effects of quoting in bash [here](https://mywiki.wooledge.org/Quotes). TLDR, using `"$var"` will *always* pass the contents of `var` to the command as a single unaltered argument. And the `escapeShellArg` function outputs a bash word which, after quote processing, represents the exact nix string that was passed to it.
