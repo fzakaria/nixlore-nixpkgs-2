@@ -1,32 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tuxpaint: enable parallel building
-Date: Mon, 07 Mar 2022 17:12:06 +0000
-Message-ID: <163179.patch.2f3eaf2d7390@nixpkgs.nixlore.dev>
-In-Reply-To: <163179@nixpkgs.nixlore.dev>
-References: <163179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] tor: 0.4.6.9 -> 0.4.6.10; fix updateScript
+Date: Mon, 07 Mar 2022 17:14:52 +0000
+Message-ID: <163161.merged.1646673292@nixpkgs.nixlore.dev>
+In-Reply-To: <163161@nixpkgs.nixlore.dev>
+References: <163161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163179/commits/2f3eaf2d7390e224e71320eb9db1a2203bc01cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163161
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at -j48.
----
- pkgs/games/tuxpaint/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
-index 0860e2b3be25..638fa170f50f 100644
---- a/pkgs/games/tuxpaint/default.nix
-+++ b/pkgs/games/tuxpaint/default.nix
-@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
-     rm -rf $out/share/tuxpaint/stamps/military
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   meta = {
-     description = "Open Source Drawing Software for Children";
-     homepage = "http://www.tuxpaint.org/";
+Merged into release-21.11 as e99e859ba763dae201f53ae0a7f1a4d659491c1a.
