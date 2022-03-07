@@ -1,35 +1,44 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Popura_=E3=83=9D=E3=83=97=E3=83=A9:_alternative_Yggdrasil_netwo?= =?utf-8?q?rk_client?=
-Date: Mon, 07 Mar 2022 23:19:19 +0000
-Message-ID: <163221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.camomile: append version to META file
+Date: Mon, 07 Mar 2022 23:30:19 +0000
+Message-ID: <163222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163221
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163222
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Popura, an alternative Yggdrasil network client
+###### Description of changes
+Splitting up #140777 for easier review
 
-Yggdrasil Network is a peer-to-peer IPv6 network with link-local peer discovery, automatic end-to-end encryption, distributed IP address allocation, and DHT-based routing information exchange.
+liquidsoap requires a version to complete its configuration phase, camomile for some reason doesn't expose that in its META file.
 
-Popura uses the same Yggdrasil core API internally, but adds some useful experimental features which the original client lacks.
+This adds the version information manually, but it's a huge hack and I'd like feedback on how to do it properly
 
-By default, it works just like the original yggdrasil client, all features must be enabled manually. Popura adds new command line flags and config file sections to control those features.
-Features
+###### Things done
 
--   Autopeering over the Internet
-
--  Built-in decentralized DNS system (meshname)
-
-**Metadata**
-
-* homepage URL: https://github.com/popura-network/Popura
-* source URL: https://github.com/popura-network/Popura
-* license: lgpl3
-* platforms: linux
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/163221
+GitHub: https://github.com/NixOS/nixpkgs/pull/163222
+base-commit: 24b5071488cef30db2b006c31333d785ddd28260
