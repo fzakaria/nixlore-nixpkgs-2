@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/maintainers-list.nix: add mvisonneau
-Date: Mon, 07 Mar 2022 10:27:47 +0000
-Message-ID: <163123.merged.1646648867@nixpkgs.nixlore.dev>
-In-Reply-To: <163123@nixpkgs.nixlore.dev>
-References: <163123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delta: 0.12.0 -> 0.12.1
+Date: Mon, 07 Mar 2022 10:46:27 +0000
+Message-ID: <163065.merged.1646649987@nixpkgs.nixlore.dev>
+In-Reply-To: <163065@nixpkgs.nixlore.dev>
+References: <163065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163123
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163065
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83da51a633336abfdbfe538a34d45bd68da82fab.
+Merged into master as 289244e9e4b33bf41b0629dd7b61873ac50b4d7c.
