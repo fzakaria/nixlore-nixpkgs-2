@@ -1,67 +1,65 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ocamlPackages.flac: init at 0.3.0
-Date: Mon, 07 Mar 2022 23:41:30 +0000
-Message-ID: <163223.patch.ed68ae370897@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocamlPackages.opus: init at 0.2.1
+Date: Mon, 07 Mar 2022 23:41:31 +0000
+Message-ID: <163223.patch.e3edbd4d2434@nixpkgs.nixlore.dev>
 In-Reply-To: <163223@nixpkgs.nixlore.dev>
 References: <163223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163223/commits/ed68ae3708977b97b81868b9931b22edeb46d5a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163223/commits/e3edbd4d24340afe82b6c9a583819ee67603e03a
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/flac/default.nix            | 26 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/flac/default.nix
+ .../ocaml-modules/opus/default.nix            | 26 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/opus/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/flac/default.nix b/pkgs/development/ocaml-modules/flac/default.nix
+diff --git a/pkgs/development/ocaml-modules/opus/default.nix b/pkgs/development/ocaml-modules/opus/default.nix
 new file mode 100644
-index 000000000000..e08841ac32fe
+index 000000000000..30e461b9f9a0
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/flac/default.nix
++++ b/pkgs/development/ocaml-modules/opus/default.nix
 @@ -0,0 +1,26 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, pkg-config, ogg, flac }:
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, pkg-config, ogg, libopus }:
 +
 +buildDunePackage rec {
-+  pname = "flac";
-+  version = "0.3.0";
++  pname = "opus";
++  version = "0.2.1";
 +
 +  useDune2 = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "savonet";
-+    repo = "ocaml-flac";
++    repo = "ocaml-opus";
 +    rev = "v${version}";
-+    sha256 = "06gfbrp30sdxigzkix83y1b610ljzik6rrxmbl3ppmpx4dqlwnxa";
++    sha256 = "09mgnprhhs1adqm25c0qjhknswbh6va3jknq06fnp1jszszcjf4s";
 +  };
 +
 +  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ ogg flac.dev ];
++  propagatedBuildInputs = [ ogg libopus.dev ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-flac";
-+    description = "Bindings for flac";
++    homepage = "https://github.com/savonet/ocaml-opus";
++    description = "Bindings to libopus";
 +    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ dandellion ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 2ba39a91f890..844216d5755d 100644
+index 844216d5755d..8450cd4706bb 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -398,6 +398,10 @@ let
+@@ -1005,6 +1005,8 @@ let
  
-     fix = callPackage ../development/ocaml-modules/fix { };
+     optint = callPackage ../development/ocaml-modules/optint { };
  
-+    flac = callPackage ../development/ocaml-modules/flac {
-+      inherit (pkgs) flac;
-+    };
++    opus = callPackage ../development/ocaml-modules/opus { };
 +
-     fmt = callPackage ../development/ocaml-modules/fmt { };
+     otfm = callPackage ../development/ocaml-modules/otfm { };
  
-     fontconfig = callPackage ../development/ocaml-modules/fontconfig {
+     otoml = callPackage ../development/ocaml-modules/otoml { };
