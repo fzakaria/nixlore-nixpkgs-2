@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 8.2.1 -> 8.3.0
-Date: Mon, 07 Mar 2022 10:29:41 +0000
-Message-ID: <162263.merged.1646648981@nixpkgs.nixlore.dev>
-In-Reply-To: <162263@nixpkgs.nixlore.dev>
-References: <162263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pacemaker: init
+Date: Mon, 07 Mar 2022 11:05:04 +0000
+Message-ID: <162535.c1060528557@nixpkgs.nixlore.dev>
+In-Reply-To: <162535@nixpkgs.nixlore.dev>
+References: <162535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162263
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162535#issuecomment-1060528557
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 006216e02250f00aa74bf7a96f5744d3c227affb.
+@mweinelt systemd services
