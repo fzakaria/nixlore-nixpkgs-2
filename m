@@ -1,97 +1,81 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] haskellPackages: drop obsolete attributes
-Date: Mon, 07 Mar 2022 20:16:03 +0000
-Message-ID: <163203.patch.eee13b46f660@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] haskell.packages.ghc8107.weeder: use weeder 2.2.0
+Date: Mon, 07 Mar 2022 20:16:04 +0000
+Message-ID: <163203.patch.d84b322b5fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <163203@nixpkgs.nixlore.dev>
 References: <163203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163203/commits/eee13b46f660fff1baacb6d3fc36b0705fd43406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163203/commits/d84b322b5fdc3089f365db05d7cbc5a337112b1b
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are unused and no longer enforced by any configuration directive.
 ---
- .../haskell-modules/hackage-packages.nix      | 60 -------------------
- 1 file changed, 60 deletions(-)
+ .../configuration-ghc-8.10.x.nix              |  3 +++
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 26 +++++++++++++++++++
+ 3 files changed, 30 insertions(+)
 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 975aeb42acec..466e25270193 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -102,4 +102,7 @@ self: super: {
+ 
+   # ormolu 0.3 requires Cabal == 3.4
+   ormolu = super.ormolu_0_2_0_0;
++
++  # weeder 2.3.0 no longer supports GHC 8.10
++  weeder = doDistribute (doJailbreak self.weeder_2_2_0);
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 6b78a97a9468..e8bce3d41949 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -120,6 +120,7 @@ extra-packages:
+   - ormolu == 0.2.*                     # 2022-02-21: For ghc 8.8 and 8.10
+   - ghc-exactprint == 1.4.*             # 2022-02-07: preserve for now, 1.5.0 has a breaking change without type changes
+   - ShellCheck == 0.7.2                 # 2022-02-20: haskell-ci 0.14 needs this
++  - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
+ 
+ package-maintainers:
+   abbradar:
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 810cfdda3c0c..83790ea161dd 100644
+index 83790ea161dd..a4dfc1c5e550 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -46611,39 +46611,6 @@ self: {
+@@ -288980,6 +288980,32 @@ self: {
         broken = true;
       }) {};
  
--  "brittany_0_13_1_2" = callPackage
--    ({ mkDerivation, aeson, base, butcher, bytestring, cmdargs
--     , containers, czipwith, data-tree-print, deepseq, directory, extra
--     , filepath, ghc, ghc-boot-th, ghc-exactprint, ghc-paths, hspec
--     , monad-memo, mtl, multistate, parsec, pretty, random, safe
--     , semigroups, strict, syb, text, transformers, uniplate, unsafe
--     , yaml
--     }:
--     mkDerivation {
--       pname = "brittany";
--       version = "0.13.1.2";
--       sha256 = "1pa8qgsild3zl56sdmbsllka64k05jk2p16ij3bdla4rbfw96z5g";
--       isLibrary = true;
--       isExecutable = true;
--       libraryHaskellDepends = [
--         aeson base butcher bytestring cmdargs containers czipwith
--         data-tree-print deepseq directory extra filepath ghc ghc-boot-th
--         ghc-exactprint ghc-paths monad-memo mtl multistate pretty random
--         safe semigroups strict syb text transformers uniplate unsafe yaml
--       ];
--       executableHaskellDepends = [ base ];
--       testHaskellDepends = [
--         aeson base butcher bytestring cmdargs containers czipwith
--         data-tree-print deepseq directory extra filepath ghc ghc-boot-th
--         ghc-exactprint ghc-paths hspec monad-memo mtl multistate parsec
--         pretty safe semigroups strict syb text transformers uniplate unsafe
--         yaml
--       ];
--       description = "Haskell source code formatter";
--       license = lib.licenses.agpl3Only;
--       hydraPlatforms = lib.platforms.none;
--     }) {};
--
-   "brittany" = callPackage
-     ({ mkDerivation, aeson, base, butcher, bytestring, cmdargs
-      , containers, czipwith, data-tree-print, deepseq, directory, extra
-@@ -133142,33 +133109,6 @@ self: {
-        license = lib.licenses.mit;
-      }) {inherit (pkgs) libsass;};
- 
--  "hlint_3_2_8" = callPackage
--    ({ mkDerivation, aeson, ansi-terminal, base, bytestring, cmdargs
--     , containers, cpphs, data-default, directory, extra, file-embed
--     , filepath, filepattern, ghc-lib-parser, ghc-lib-parser-ex
--     , hscolour, process, refact, text, transformers, uniplate
--     , unordered-containers, utf8-string, vector, yaml
--     }:
--     mkDerivation {
--       pname = "hlint";
--       version = "3.2.8";
--       sha256 = "14nvq71kn1lhqx02r69f949p33rhxi466fwmxj9g0wd5191jawrs";
--       isLibrary = true;
--       isExecutable = true;
--       enableSeparateDataOutput = true;
--       libraryHaskellDepends = [
--         aeson ansi-terminal base bytestring cmdargs containers cpphs
--         data-default directory extra file-embed filepath filepattern
--         ghc-lib-parser ghc-lib-parser-ex hscolour process refact text
--         transformers uniplate unordered-containers utf8-string vector yaml
--       ];
--       executableHaskellDepends = [ base ];
--       description = "Source code suggestions";
--       license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       maintainers = with lib.maintainers; [ maralorn ];
--     }) {};
--
-   "hlint" = callPackage
-     ({ mkDerivation, aeson, ansi-terminal, base, bytestring, cmdargs
-      , containers, cpphs, data-default, directory, extra, file-embed
++  "weeder_2_2_0" = callPackage
++    ({ mkDerivation, algebraic-graphs, base, bytestring, containers
++     , dhall, directory, filepath, generic-lens, ghc, lens, mtl
++     , optparse-applicative, regex-tdfa, text, transformers
++     }:
++     mkDerivation {
++       pname = "weeder";
++       version = "2.2.0";
++       sha256 = "07ylcq8mza4429snaklhfszpg2c0xcp75hyf0jxhi32mpiz7a5v2";
++       isLibrary = true;
++       isExecutable = true;
++       libraryHaskellDepends = [
++         algebraic-graphs base bytestring containers dhall directory
++         filepath generic-lens ghc lens mtl optparse-applicative regex-tdfa
++         text transformers
++       ];
++       executableHaskellDepends = [
++         base bytestring containers directory filepath ghc
++         optparse-applicative transformers
++       ];
++       description = "Detect dead code";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++       maintainers = with lib.maintainers; [ maralorn ];
++     }) {};
++
+   "weeder" = callPackage
+     ({ mkDerivation, algebraic-graphs, base, bytestring, containers
+      , dhall, directory, filepath, generic-lens, ghc, lens, mtl
