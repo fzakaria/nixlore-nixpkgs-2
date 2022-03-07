@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdfont: 2.29.6 -> 2.30.0
-Date: Mon, 07 Mar 2022 17:53:54 +0000
-Message-ID: <160211.c1060963541@nixpkgs.nixlore.dev>
-In-Reply-To: <160211@nixpkgs.nixlore.dev>
-References: <160211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 0.14.4 -> 0.14.5
+Date: Mon, 07 Mar 2022 19:23:10 +0000
+Message-ID: <160460.c1061047328@nixpkgs.nixlore.dev>
+In-Reply-To: <160460@nixpkgs.nixlore.dev>
+References: <160460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160211#issuecomment-1060963541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160460#issuecomment-1061047328
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Reminder: Please review!**
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/453
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
