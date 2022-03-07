@@ -1,79 +1,41 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skippy-xd: refactor
-Date: Mon, 07 Mar 2022 12:12:11 +0000
-Message-ID: <163138.patch.5acd7bb90bed@nixpkgs.nixlore.dev>
-In-Reply-To: <163138@nixpkgs.nixlore.dev>
-References: <163138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: 5.8 -> 5.8.1
+Date: Mon, 07 Mar 2022 12:13:27 +0000
+Message-ID: <163139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163138/commits/5acd7bb90bed7fb3ab4813cd0fb100940249c6d2
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163139
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/skippy-xd/default.nix | 32 +++++++++++++---------------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/skippy-xd/default.nix b/pkgs/tools/X11/skippy-xd/default.nix
-index 255d4c34e58d..e8a959f6b444 100644
---- a/pkgs/tools/X11/skippy-xd/default.nix
-+++ b/pkgs/tools/X11/skippy-xd/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , stdenv
--, fetchgit
-+, fetchFromGitHub
- , xorgproto
- , libX11
- , libXft
-@@ -12,7 +12,16 @@
- , giflib
- , pkg-config
- }:
--let
-+stdenv.mkDerivation rec {
-+  pname = "skippy-xd";
-+  version = "unstable-2015-03-01";
-+  src = fetchFromGitHub {
-+    owner = "richardgv";
-+    repo = "skippy-xd";
-+    rev = "397216ca67074c71314f5e9a6e3f1710ccabc29e";
-+    sha256 = "sha256-iP6g3iS1aPPkauBLHbgZH/l+TXbWyIJ2TmbrSiNTkn0=";
-+  };
-+  nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     xorgproto
-     libX11
-@@ -23,26 +32,15 @@ let
-     libXinerama
-     libjpeg
-     giflib
--    pkg-config
-   ];
--in
--stdenv.mkDerivation rec {
--  version = "unstable-2015-03-01";
--  pname = "skippy-xd";
--  inherit buildInputs;
--  src = fetchgit {
--    url = "https://github.com/richardgv/skippy-xd/";
--    rev = "397216ca67";
--    sha256 = "0zcjacilmsv69rv85j6nfr6pxy8z36w1sjz0dbjg6s5m4kga1zl8";
--  };
-   makeFlags = [ "PREFIX=$(out)" ];
-   preInstall = ''
-     sed -e "s@/etc/xdg@$out&@" -i Makefile
-   '';
--  meta = {
-+  meta = with lib; {
-     description = "Expose-style compositing-based standalone window switcher";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ lib.maintainers.raskin ];
--    platforms = lib.platforms.linux;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ raskin ];
-+    platforms = platforms.linux;
-   };
- }
+CVE-2021-45444
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163139
+base-commit: e284b8d4d5e5058f324d10eff9711ee6629e11fb
