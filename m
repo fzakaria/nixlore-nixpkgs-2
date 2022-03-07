@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome2: rename name to pname&version
-Date: Mon, 07 Mar 2022 16:50:07 +0000
-Message-ID: <163078.merged.1646671807@nixpkgs.nixlore.dev>
-In-Reply-To: <163078@nixpkgs.nixlore.dev>
-References: <163078@nixpkgs.nixlore.dev>
+Subject: Re: pipewire installs gtk2 via lv2 dependency
+Date: Mon, 07 Mar 2022 16:56:51 +0000
+Message-ID: <163121.c1060907332@nixpkgs.nixlore.dev>
+In-Reply-To: <163121@nixpkgs.nixlore.dev>
+References: <163121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163078
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163121#issuecomment-1060907332
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as da5b455850f1556dcb1163cfe04e383fb4115ef6.
+Looks like the PR is abandoned, so maybe leave the issue open until someone else would willing to fix this?
