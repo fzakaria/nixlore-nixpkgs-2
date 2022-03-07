@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 1.7 -> 1.8
-Date: Mon, 07 Mar 2022 02:43:58 +0000
-Message-ID: <162235.merged.1646621038@nixpkgs.nixlore.dev>
-In-Reply-To: <162235@nixpkgs.nixlore.dev>
-References: <162235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_himalaya:_0.5.5_=E2=86=92_0.5.8?=
+Date: Mon, 07 Mar 2022 04:10:46 +0000
+Message-ID: <162465.c1060169663@nixpkgs.nixlore.dev>
+In-Reply-To: <162465@nixpkgs.nixlore.dev>
+References: <162465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162235
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162465#issuecomment-1060169663
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a585fed21fb0908906f2ebdd7f4056e2a6153200.
+/marvin opt-in
+/status needs_reviewer
