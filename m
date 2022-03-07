@@ -1,37 +1,38 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.packages.ghc921.basement: fix build
-Date: Mon, 07 Mar 2022 20:17:23 +0000
-Message-ID: <163204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.packages.ghc921.basement: fix build
+Date: Mon, 07 Mar 2022 20:17:24 +0000
+Message-ID: <163204.patch.5a8ee94382ec@nixpkgs.nixlore.dev>
+In-Reply-To: <163204@nixpkgs.nixlore.dev>
+References: <163204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163204/commits/5a8ee94382ecf04c53b75376e532977b363d4d22
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See also https://github.com/haskell-foundation/foundation/issues/563.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163204
-base-commit: 27e38e5bce2d7b378fe2449fecaff50c292043eb
+ .../haskell-modules/configuration-ghc-9.2.x.nix           | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index fdf6693b89c6..557ab6181dc3 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -47,14 +47,6 @@ self: super: {
+     doHaddock = !pkgs.stdenv.isAarch64;
+   } super.tf-random;
+ 
+-  basement = overrideCabal (drv: {
+-    # This is inside a conditional block so `doJailbreak` doesn't work
+-    postPatch = "sed -i -e 's,<4.16,<4.17,' basement.cabal";
+-  }) (appendPatch (pkgs.fetchpatch {
+-    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/basement-0.0.12.patch";
+-    sha256 = "0c8n2krz827cv87p3vb1vpl3v0k255aysjx9lq44gz3z1dhxd64z";
+-  }) super.basement);
+-
+   # Tests fail because of typechecking changes
+   conduit = dontCheck super.conduit;
+ 
