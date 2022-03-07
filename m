@@ -1,39 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tio: 1.32 -> 1.35
-Date: Mon, 07 Mar 2022 13:18:30 +0000
-Message-ID: <163149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tio: 1.32 -> 1.35
+Date: Mon, 07 Mar 2022 13:18:31 +0000
+Message-ID: <163149.patch.b3bb035c372d@nixpkgs.nixlore.dev>
+In-Reply-To: <163149@nixpkgs.nixlore.dev>
+References: <163149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163149/commits/b3bb035c372d7a097217cf072379a543d68c02d1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163149
-base-commit: 89a26ebfc3122688c439d600b2b22b8dab40d1f8
+ pkgs/tools/misc/tio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/tio/default.nix b/pkgs/tools/misc/tio/default.nix
+index b49cfa44c18d..36983368d6d8 100644
+--- a/pkgs/tools/misc/tio/default.nix
++++ b/pkgs/tools/misc/tio/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
++{ lib, stdenv, fetchFromGitHub, meson, ninja }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tio";
+-  version = "1.32";
++  version = "1.35";
+ 
+   src = fetchFromGitHub {
+     owner = "tio";
+     repo = "tio";
+     rev = "v${version}";
+-    hash = "sha256-m8GgS7bv1S7KXoP7tYaTaXnjF1lBz4s0ThHqOU5tmFM=";
++    hash = "sha256-JXY6C2gYG7UmTrYIvHjn/8mL70uvXTsXbNoFr09qhcw=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ meson ninja ];
+ 
+   meta = with lib; {
+     description = "Serial console TTY";
