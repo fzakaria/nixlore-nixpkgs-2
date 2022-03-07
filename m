@@ -1,39 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scons: 4.1.0 -> 4.3.0
-Date: Mon, 07 Mar 2022 17:27:39 +0000
-Message-ID: <163183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scons: 4.1.0 -> 4.3.0
+Date: Mon, 07 Mar 2022 17:27:40 +0000
+Message-ID: <163183.patch.7551f89fcdb5@nixpkgs.nixlore.dev>
+In-Reply-To: <163183@nixpkgs.nixlore.dev>
+References: <163183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163183/commits/7551f89fcdb56f87dae9800040d0bbfee629cfe0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163183
-base-commit: 38639e08a03681159e1cd406b02a75b0bc9bcb15
+ pkgs/development/tools/build-managers/scons/common.nix  | 5 ++++-
+ pkgs/development/tools/build-managers/scons/default.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/scons/common.nix b/pkgs/development/tools/build-managers/scons/common.nix
+index da276be7287c..547341f2339a 100644
+--- a/pkgs/development/tools/build-managers/scons/common.nix
++++ b/pkgs/development/tools/build-managers/scons/common.nix
+@@ -7,7 +7,10 @@ python.pkgs.buildPythonApplication rec {
+   inherit version;
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/scons/${pname}-${version}.tar.gz";
++    url = if lib.versionAtLeast version "4.3.0" then
++      "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
++    else
++      "mirror://sourceforge/scons/scons-${version}.tar.gz";
+     inherit sha256;
+   };
+ 
+diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
+index da11bdb28aa1..2099b6408c0f 100644
+--- a/pkgs/development/tools/build-managers/scons/default.nix
++++ b/pkgs/development/tools/build-managers/scons/default.nix
+@@ -14,7 +14,7 @@ in {
+     sha256 = "1yzq2gg9zwz9rvfn42v5jzl3g4qf1khhny6zfbi2hib55zvg60bq";
+   }).override { python = python2; };
+   scons_latest = mkScons {
+-    version = "4.1.0";
+-    sha256 = "11axk03142ziax6i3wwy9qpqp7r3i7h5jg9y2xzph9i15rv8vlkj";
++    version = "4.3.0";
++    sha256 = "1v5x2zqnlxg19i58782279x3zqyz2l3j79k41jf2k4a499sq3z1f";
+   };
+ }
