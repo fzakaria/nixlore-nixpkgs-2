@@ -1,211 +1,91 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "jktjkt" <jktjkt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-output-monitor: 1.0.5.0 -> 1.1.1.0
-Date: Mon, 07 Mar 2022 22:27:20 +0000
-Message-ID: <163211.patch.de687e6c8e18@nixpkgs.nixlore.dev>
-In-Reply-To: <163211@nixpkgs.nixlore.dev>
-References: <163211@nixpkgs.nixlore.dev>
+Subject: howard-hinnant-date: CMake configuration points to `out` instead of `dev` for includes
+Date: Mon, 07 Mar 2022 22:31:19 +0000
+Message-ID: <163212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163211/commits/de687e6c8e18221e43e2316d156014b3d6750b9a
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163212
+X-GitHub-Login: jktjkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-nix.nix     |   5 -
- pkgs/tools/nix/nix-output-monitor/default.nix | 151 +++++++++++++++---
- 2 files changed, 130 insertions(+), 26 deletions(-)
+### Describe the bug
+I'm trying to use `howard-hinnant-date` from a CMake project. Its build fails because the include (`.h`) files are under a prefix which is not referenced from the installed CMake config file. Removing the `outputs = [ "out" "dev" ];` fixes this bug.
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 032b2577c515..c8893a751fd1 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -700,11 +700,6 @@ self: super: builtins.intersectAttrs super {
-     testToolDepends = [ pkgs.git pkgs.mercurial ] ++ drv.testToolDepends or [];
-   }) super.retrie_1_2_0_0;
- 
--  nix-output-monitor = overrideCabal {
--    # Can't ran the golden-tests with nix, because they call nix
--    testTarget = "unit-tests";
--  } super.nix-output-monitor;
--
-   haskell-language-server = overrideCabal (drv: {
-     # starting with 1.6.1.1 haskell-language-server wants to be linked dynamically
-     # by default. Unless we reflect this in the generic builder, GHC is going to
-diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
-index 5c4c64c15490..214a25b36803 100644
---- a/pkgs/tools/nix/nix-output-monitor/default.nix
-+++ b/pkgs/tools/nix/nix-output-monitor/default.nix
-@@ -1,32 +1,145 @@
--{ mkDerivation, ansi-terminal, async, attoparsec, base, containers
--, cassava, directory, HUnit, mtl, nix-derivation, process, relude, lib
--, stm, terminal-size, text, time, unix, wcwidth, fetchFromGitHub
--, lock-file, data-default, expect, runtimeShell
-+# This file has been autogenerate with cabal2nix.
-+# Update via ./update.sh"
-+{
-+  mkDerivation,
-+  ansi-terminal,
-+  async,
-+  attoparsec,
-+  base,
-+  cassava,
-+  containers,
-+  data-default,
-+  directory,
-+  expect,
-+  extra,
-+  fetchzip,
-+  filepath,
-+  generic-optics,
-+  HUnit,
-+  lib,
-+  lock-file,
-+  MemoTrie,
-+  mtl,
-+  nix-derivation,
-+  optics,
-+  process,
-+  random,
-+  relude,
-+  runtimeShell,
-+  safe,
-+  stm,
-+  streamly,
-+  terminal-size,
-+  text,
-+  time,
-+  unix,
-+  vector,
-+  wcwidth,
- }:
--mkDerivation rec {
-+mkDerivation {
-   pname = "nix-output-monitor";
--  version = "1.0.5.0";
--  src = fetchFromGitHub {
--    owner = "maralorn";
--    repo = "nix-output-monitor";
--    hash = "sha256-7vjGE/MfRlFplGQBkhYwqMWjiFfky7J9aI8Tt5FycBo=";
--    rev = "v${version}";
-+  version = "1.1.1.0";
-+  src = fetchzip {
-+    url = "https://github.com/maralorn/nix-output-monitor/archive/refs/tags/v1.1.1.0.tar.gz";
-+    sha256 = "1zw7x1snyycl1bp5w7jh8wwnynqvw3g4glr293bnzi5jyirj5wlg";
-   };
-   isLibrary = true;
-   isExecutable = true;
-   libraryHaskellDepends = [
--    ansi-terminal async attoparsec base cassava containers directory mtl
--    nix-derivation relude stm terminal-size text time unix wcwidth lock-file
-+    ansi-terminal
-+    async
-+    attoparsec
-+    base
-+    cassava
-+    containers
-     data-default
-+    directory
-+    extra
-+    filepath
-+    generic-optics
-+    lock-file
-+    MemoTrie
-+    mtl
-+    nix-derivation
-+    optics
-+    random
-+    relude
-+    safe
-+    stm
-+    streamly
-+    terminal-size
-+    text
-+    time
-+    unix
-+    vector
-+    wcwidth
-   ];
-   executableHaskellDepends = [
--    ansi-terminal async attoparsec base containers directory mtl
--    nix-derivation relude stm text time unix
-+    ansi-terminal
-+    async
-+    attoparsec
-+    base
-+    cassava
-+    containers
-+    data-default
-+    directory
-+    extra
-+    filepath
-+    generic-optics
-+    lock-file
-+    MemoTrie
-+    mtl
-+    nix-derivation
-+    optics
-+    random
-+    relude
-+    safe
-+    stm
-+    streamly
-+    terminal-size
-+    text
-+    time
-+    unix
-+    vector
-+    wcwidth
-   ];
-   testHaskellDepends = [
--    ansi-terminal async attoparsec base containers directory HUnit mtl
--    nix-derivation process relude stm text time unix
-+    ansi-terminal
-+    async
-+    attoparsec
-+    base
-+    cassava
-+    containers
-+    data-default
-+    directory
-+    extra
-+    filepath
-+    generic-optics
-+    HUnit
-+    lock-file
-+    MemoTrie
-+    mtl
-+    nix-derivation
-+    optics
-+    process
-+    random
-+    relude
-+    safe
-+    stm
-+    streamly
-+    terminal-size
-+    text
-+    time
-+    unix
-+    vector
-+    wcwidth
-   ];
-+  homepage = "https://github.com/maralorn/nix-output-monitor";
-+  description = "Parses output of nix-build to show additional information";
-+  license = lib.licenses.agpl3Plus;
-+  maintainers = with lib.maintainers; [maralorn];
-+  passthru.updateScript = ./update.sh;
-+  testTarget = "unit-tests";
-   postInstall = ''
-     cat > $out/bin/nom-build << EOF
-     #!${runtimeShell}
-@@ -34,8 +147,4 @@ mkDerivation rec {
-     EOF
-     chmod a+x $out/bin/nom-build
-   '';
--  homepage = "https://github.com/maralorn/nix-output-monitor";
--  description = "Parses output of nix-build to show additional information";
--  license = lib.licenses.agpl3Plus;
--  maintainers = [ lib.maintainers.maralorn ];
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. download [`CMakeLists.txt`](https://github.com/NixOS/nixpkgs/files/8201196/CMakeLists.txt) and [`yay.cpp` (might need removing the trailing `.txt` on github)](https://github.com/NixOS/nixpkgs/files/8201201/yay.cpp.txt)
+2. store them into, say, `~/temp/nix-howard-date`
+3. get a `nix-shell -p cmake howard-hinnant-date`
+4. try to build via `cmake ~/temp/nix-howard-date`
+
+Here's how it fails on my NixOS:
+```console-session
+$ nix-shell -p cmake howard-hinnant-date
+$ rm -rf xx; mkdir xx; cd xx; cmake ~/temp/nix-howard-date
+-- The CXX compiler identification is GNU 10.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/pja9g36cy32z3d51942jqk91a6l2d5nv-gcc-wrapper-10.3.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- Configuring done
+CMake Error at CMakeLists.txt:5 (add_executable):
+  Cannot find source file:
+
+    /nix/store/wjkxpmp3x7rg7zl6apsl6v4h6pjif3sr-howard-hinnant-date-3.0.1/include/date/date.h
+
+  Tried extensions .c .C .c++ .cc .cpp .cxx .cu .mpp .m .M .mm .ixx .cppm .h
+  .hh .h++ .hm .hpp .hxx .in .txx .f .F .for .f77 .f90 .f95 .f03 .hip .ispc
+
+
+CMake Error in CMakeLists.txt:
+  Imported target "date::date" includes non-existent path
+
+    "/nix/store/wjkxpmp3x7rg7zl6apsl6v4h6pjif3sr-howard-hinnant-date-3.0.1/include"
+
+  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
+
+  * The path was deleted, renamed, or moved to another location.
+
+  * An install or uninstall procedure did not complete successfully.
+
+  * The installation package was faulty and references files it does not
+  provide.
+
+
+
+-- Generating done
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+```
+I *think* that this is similar to, e.g., #97534 and that not splitting the output into several packages will help.
+
+### Notify maintainers
+maintainer: @r-burns
+cc: @jtojnar (is the [upstream package](https://github.com/HowardHinnant/date) using CMake properly?)
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.24, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.1`
+ - channels(root): `"nixos, nixos-21.11-21.11"`
+ - channels(jkt): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163212
