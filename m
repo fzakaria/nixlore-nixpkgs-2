@@ -1,39 +1,48 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: 3.0.16 -> 3.0.17
-Date: Mon, 07 Mar 2022 13:00:11 +0000
-Message-ID: <163146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: 3.0.16 -> 3.0.17
+Date: Mon, 07 Mar 2022 13:00:12 +0000
+Message-ID: <163146.patch.fd1ae92290a7@nixpkgs.nixlore.dev>
+In-Reply-To: <163146@nixpkgs.nixlore.dev>
+References: <163146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163146/commits/fd1ae92290a75941f5095c953c626249149efff6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163146
-base-commit: 4278418ed80b7b10a13b13caa570dc234ffb2e71
+ pkgs/applications/video/vlc/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index a5e65480b2bf..c19b8fa15cd1 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -82,11 +82,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "${optionalString onlyLibVLC "lib"}vlc";
+-  version = "3.0.16";
++  version = "3.0.17";
+ 
+   src = fetchurl {
+     url = "http://get.videolan.org/vlc/${version}/vlc-${version}.tar.xz";
+-    sha256 = "sha256-/641/GT2JcF1Vx0jRrxfYge+mXYlF/FUI+dPGDmUEPY=";
++    sha256 = "sha256-SL2b8zeqEHoVJOulfFLcSpHin1qX+97pL2pNupA4PNA=";
+   };
+ 
+   # VLC uses a *ton* of libraries for various pieces of functionality, many of
+@@ -187,11 +187,6 @@ stdenv.mkDerivation rec {
+   BUILDCC = "${stdenv.cc}/bin/gcc";
+ 
+   patches = [
+-    # Required in order to run newer srt plugin. Remove it when next release arrives
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/4250fe8f28c220d883db454cec2b2c76a07473eb/trunk/vlc-3.0.11.1-srt_1.4.2.patch";
+-      sha256 = "53poWjZfwq/6l316sqiCp0AtcGweyXBntcLDFPSokHQ=";
+-    })
+     # patches to build with recent live555
+     # upstream issue: https://code.videolan.org/videolan/vlc/-/issues/25473
+     (fetchpatch {
