@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 2.0.148 -> 2.0.149
-Date: Mon, 07 Mar 2022 08:55:53 +0000
-Message-ID: <163118.c1060348835@nixpkgs.nixlore.dev>
-In-Reply-To: <163118@nixpkgs.nixlore.dev>
-References: <163118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.20.663 -> 0.20.671
+Date: Mon, 07 Mar 2022 08:56:49 +0000
+Message-ID: <163115.r901395585@nixpkgs.nixlore.dev>
+In-Reply-To: <163115@nixpkgs.nixlore.dev>
+References: <163115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163118#issuecomment-1060348835
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163115#pullrequestreview-901395585
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- kubescape
+Reviewed-by: purcell <purcell@users.noreply.github.com>
