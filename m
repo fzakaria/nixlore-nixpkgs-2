@@ -1,78 +1,42 @@
-From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distrobox: init at 1.2.13
-Date: Mon, 07 Mar 2022 15:47:51 +0000
-Message-ID: <163167.patch.20f7a6e9aca6@nixpkgs.nixlore.dev>
-In-Reply-To: <163167@nixpkgs.nixlore.dev>
-References: <163167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowsocks-rust: Enable optional features
+Date: Mon, 07 Mar 2022 15:49:09 +0000
+Message-ID: <163168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163167/commits/20f7a6e9aca602313a0d510e4856415a5ffc4708
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163168
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2fc98a4aa14fbea8d4318094eafad889a3f86a9)
----
- .../virtualization/distrobox/default.nix      | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/virtualization/distrobox/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
-new file mode 100644
-index 000000000000..8e9ea890a9b6
---- /dev/null
-+++ b/pkgs/applications/virtualization/distrobox/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenvNoCC, lib, fetchFromGitHub }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "distrobox";
-+  version = "1.2.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "89luca89";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "047mrhsfi88mgwylnnyxg6xa7hjjrajn2pf7vfmb6161myqybvfy";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    ./install -p $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Wrapper around podman or docker to create and start containers";
-+    longDescription = ''
-+      Use any linux distribution inside your terminal. Enable both backward and
-+      forward compatibility with software and freedom to use whatever distribution
-+      you’re more comfortable with
-+    '';
-+    homepage = "https://distrobox.privatedns.org/";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ atila ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86b959018dba..3d0e305f2caf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1642,6 +1642,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  distrobox = callPackage ../applications/virtualization/distrobox { };
-+
-   djmount = callPackage ../tools/filesystems/djmount { };
- 
-   dgsh = callPackage ../shells/dgsh { };
+Those features will make it possible to setup transparent proxy on Linux
+and macOS.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163168
+base-commit: 5dd8960d56c66bf969d996e3677c6a6a89eb4730
