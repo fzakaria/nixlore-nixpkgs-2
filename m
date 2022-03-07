@@ -1,38 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxguitar: 1.5.4 -> 1.5.5
-Date: Mon, 07 Mar 2022 15:02:54 +0000
-Message-ID: <163158.patch.ce6c41ac6dee@nixpkgs.nixlore.dev>
-In-Reply-To: <163158@nixpkgs.nixlore.dev>
-References: <163158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-gitlab-ci-pipelines-exporter: 0.4.9 -> 0.5.3
+Date: Mon, 07 Mar 2022 15:05:49 +0000
+Message-ID: <163133.rc820794583@nixpkgs.nixlore.dev>
+In-Reply-To: <163133.patch.699876830ece@nixpkgs.nixlore.dev>
+References: <163133@nixpkgs.nixlore.dev> <163133.patch.699876830ece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163158/commits/ce6c41ac6deecc8e5ae3c2ca8fed8bbf2edd70ea
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163133#discussion_r820794583
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-14940
----
- pkgs/applications/editors/music/tuxguitar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+> @@ -2,23 +2,29 @@
+> [...]
+> +  vendorSha256 = "UszZaxql5sO4DSDVD/UIjeeDojCQEPF+ATL7O9MaTG8=";
+>    doCheck = true;
+>  
+>    meta = with lib; {
+>      description = "Prometheus / OpenMetrics exporter for GitLab CI pipelines insights";
+>      homepage = "https://github.com/mvisonneau/gitlab-ci-pipelines-exporter";
+>      license = licenses.asl20;
+> +    platforms = platforms.unix ++ platforms.darwin;
 
-diff --git a/pkgs/applications/editors/music/tuxguitar/default.nix b/pkgs/applications/editors/music/tuxguitar/default.nix
-index b76e4fa0a7b5..3605f6c6e4e2 100644
---- a/pkgs/applications/editors/music/tuxguitar/default.nix
-+++ b/pkgs/applications/editors/music/tuxguitar/default.nix
-@@ -2,11 +2,11 @@
- 
- let metadata = assert stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux";
-   if stdenv.hostPlatform.system == "i686-linux" then
--    { arch = "x86"; sha256 = "afa4b1116aee18e3ddd93132467809d0bcf03715cf9ad55b895f021a13e1cb8a"; }
-+    { arch = "x86"; sha256 = "sha256-k4FQrt72VNb5FdYMzxskcVhKlvx8MZelUlLCItxDB7c="; }
-   else
--    { arch = "x86_64"; sha256 = "55ab653c601727a2077080e7ea4d76fe7a897379934ed9a5b544e20d490f53f9"; };
-+    { arch = "x86_64"; sha256 = "sha256-mj5wVQlY2xFzdulvMdb5Qb5HGwr7RElzIkpOLjaAfGA="; };
- in stdenv.mkDerivation rec {
--  version = "1.5.4";
-+  version = "1.5.5";
-   pname = "tuxguitar";
- 
-   src = fetchurl {
+For `buildGoModule`, this should only be set if the package doesn't work with the default platforms (`platforms.linux ++ platforms.darwin`).
+
+https://github.com/NixOS/nixpkgs/blob/ebaf33dd1ff8fc67b59629788f74d94b82db5442/pkgs/development/go-modules/generic/default.nix#L264-L267
+
+```suggestion
+```
