@@ -1,19 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.36.2 -> 0.36.3
-Date: Mon, 07 Mar 2022 16:25:57 +0000
-Message-ID: <162807.c1060877649@nixpkgs.nixlore.dev>
-In-Reply-To: <162807@nixpkgs.nixlore.dev>
-References: <162807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbd: add nbd service and test
+Date: Mon, 07 Mar 2022 16:26:11 +0000
+Message-ID: <163009.rc820876526@nixpkgs.nixlore.dev>
+In-Reply-To: <163009.patch.252f20aaa274@nixpkgs.nixlore.dev>
+References: <163009@nixpkgs.nixlore.dev> <163009.patch.252f20aaa274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162807#issuecomment-1060877649
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163009#discussion_r820876526
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/nbd.nix b/nixos/modules/services/networking/nbd.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +in
+> +{
+> +  imports = [ ];
+> +
+> +  options = {
+> +    services.nbd = {
+> +      server = {
+> +        enable = mkEnableOption "the Network Block Device (nbd) server.";
 
-  1 package built:
-
-- terragrunt
+```suggestion
+        enable = mkEnableOption "the Network Block Device (nbd) server";
+```
