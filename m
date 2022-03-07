@@ -1,16 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reicast: remove && flycast: init at 1.2
-Date: Mon, 07 Mar 2022 20:43:27 +0000
-Message-ID: <163209.c1061117794@nixpkgs.nixlore.dev>
-In-Reply-To: <163209@nixpkgs.nixlore.dev>
-References: <163209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.snowflake: init at 0.25.36
+Date: Mon, 07 Mar 2022 20:49:31 +0000
+Message-ID: <163198.r902236275@nixpkgs.nixlore.dev>
+In-Reply-To: <163198@nixpkgs.nixlore.dev>
+References: <163198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163209#issuecomment-1061117794
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163198#pullrequestreview-902236275
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Darwin seems to be an upstream issue, 0.27.0 doesn't have any binaries. Looks to be fixed upstream and they have a PR open for the next release. I'm fine with merging this as is.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
