@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 0.14.4 -> 0.14.5
-Date: Mon, 07 Mar 2022 19:23:10 +0000
-Message-ID: <160460.c1061047328@nixpkgs.nixlore.dev>
-In-Reply-To: <160460@nixpkgs.nixlore.dev>
-References: <160460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes: only build on linux
+Date: Mon, 07 Mar 2022 19:31:07 +0000
+Message-ID: <160241.c1061055049@nixpkgs.nixlore.dev>
+In-Reply-To: <160241@nixpkgs.nixlore.dev>
+References: <160241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160460#issuecomment-1061047328
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160241#issuecomment-1061055049
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+It doesn't seem like the build has completed successfully.
