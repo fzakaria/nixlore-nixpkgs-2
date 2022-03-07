@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Mon, 07 Mar 2022 05:54:31 +0000
-Message-ID: <163066.c1060219510@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.imap-tools: 0.51.1 -> 0.52.0
+Date: Mon, 07 Mar 2022 06:00:43 +0000
+Message-ID: <163105.c1060221852@nixpkgs.nixlore.dev>
+In-Reply-To: <163105@nixpkgs.nixlore.dev>
+References: <163105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1060219510
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163105#issuecomment-1060221852
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is strange. What's the store hash of your wireplumber build after this?
+duplicate of #163063
