@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] QtRvSim: init at 0.9.1
-Date: Mon, 07 Mar 2022 18:06:21 +0000
-Message-ID: <163128.c1060975372@nixpkgs.nixlore.dev>
-In-Reply-To: <163128@nixpkgs.nixlore.dev>
-References: <163128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: remove deleted user volth
+Date: Mon, 07 Mar 2022 18:06:31 +0000
+Message-ID: <163173.merged.1646676391@nixpkgs.nixlore.dev>
+In-Reply-To: <163173@nixpkgs.nixlore.dev>
+References: <163173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163128#issuecomment-1060975372
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163173
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But having an absolute path in .desktop is not required for inclusion into nixpkgs. It's only nice to have for people using multiple versions. And usually, those people can use the command line, so feel free to ignore that suggestion.
+Merged into master as dc875f88953875627c49efcb2ec02340d39ad861.
