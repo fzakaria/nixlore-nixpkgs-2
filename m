@@ -1,51 +1,17 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drone: 2.0.3 -> 2.11.1
-Date: Mon, 07 Mar 2022 02:11:30 +0000
-Message-ID: <163084.patch.006858945611@nixpkgs.nixlore.dev>
-In-Reply-To: <163084@nixpkgs.nixlore.dev>
-References: <163084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: 1.13.0 -> 1.16.0
+Date: Mon, 07 Mar 2022 02:19:02 +0000
+Message-ID: <163081.c1060122347@nixpkgs.nixlore.dev>
+In-Reply-To: <163081@nixpkgs.nixlore.dev>
+References: <163081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163084/commits/006858945611d27ce512b85e8688bf221f536e09
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163081#issuecomment-1060122347
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/drone/default.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Thanks for your contribution.
 
-diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
-index 0f36f8dc0277..7e00f481752f 100644
---- a/pkgs/development/tools/continuous-integration/drone/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone/default.nix
-@@ -3,23 +3,23 @@
- 
- buildGoModule rec {
-   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
--  version = "2.0.3";
-+  version = "2.11.1";
- 
--  vendorSha256 = "sha256-3qTH/p0l6Ke1F9SUcvK2diqZooOMnlXYO1PHLdJJ8PM=";
-+  vendorSha256 = "sha256-oJBGHr4LjrX7e197s4tqkiysWJS3RRW6JWI9ncs/uHw=";
- 
-   doCheck = false;
- 
-   src = fetchFromGitHub {
--    owner = "drone";
-+    owner = "harness";
-     repo = "drone";
-     rev = "v${version}";
--    sha256 = "sha256-MKV5kor+Wm9cuIFFcjSNyCgVKtY+/B9sgBOXMMRvMPI=";
-+    sha256 = "sha256-bbWJo7PnwQaVKRpSnRK5pm0cD9orlkEOUa+y7UnACjg=";
-   };
- 
-   tags = lib.optionals (!enableUnfree) [ "oss" "nolimit" ];
- 
-   meta = with lib; {
--    maintainers = with maintainers; [ elohmeier vdemeester ];
-+    maintainers = with maintainers; [ elohmeier vdemeester techknowlogick ];
-     license = with licenses; if enableUnfree then unfreeRedistributable else asl20;
-     description = "Continuous Integration platform built on container technology";
-   };
+Can you also update the sha256 of the appimage and re-test the update?
