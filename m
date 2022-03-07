@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-21.11] firefox: 97.0.1 -> 97.0.2; firefox-esr: 91.6.0esr -> 91.6.1esr
-Date: Mon, 07 Mar 2022 20:16:22 +0000
-Message-ID: <162861.c1061092613@nixpkgs.nixlore.dev>
-In-Reply-To: <162861@nixpkgs.nixlore.dev>
-References: <162861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 0.17.0 -> 0.17.1
+Date: Mon, 07 Mar 2022 20:22:48 +0000
+Message-ID: <162769.merged.1646684568@nixpkgs.nixlore.dev>
+In-Reply-To: <162769@nixpkgs.nixlore.dev>
+References: <162769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162861#issuecomment-1061092613
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162769
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was stuck for some time.  But it's now on a commit that's 3 days old, so I wouldn't say it's some big delay.
+Merged into master as 031ab3327467c0ba63ff50304489b5d3c31a1d02.
