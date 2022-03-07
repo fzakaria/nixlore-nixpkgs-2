@@ -1,17 +1,27 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 10.1.0 -> 15.0.1
-Date: Mon, 07 Mar 2022 09:19:13 +0000
-Message-ID: <162244.r901420450@nixpkgs.nixlore.dev>
-In-Reply-To: <162244@nixpkgs.nixlore.dev>
-References: <162244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-randr: init at 0.1.1
+Date: Mon, 07 Mar 2022 09:32:20 +0000
+Message-ID: <162468.rc820523681@nixpkgs.nixlore.dev>
+In-Reply-To: <162468.rc819470253@nixpkgs.nixlore.dev>
+References: <162468@nixpkgs.nixlore.dev> <162468.rc819470253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162244#pullrequestreview-901420450
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162468#discussion_r820523681
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/wayland/gnome-randr/default.nix b/pkgs/tools/wayland/gnome-randr/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +rustPlatform.buildRustPackage {
+> +  pname = "gnome-randr";
+> +  version = "0.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "maxwellainatchi";
+> +    repo = "gnome-randr-rust";
+> +    rev = "653e180dcaa7aa622a2c825190e0135ee7922865";
 
-Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
+Refs https://github.com/maxwellainatchi/gnome-randr-rust/issues/15
