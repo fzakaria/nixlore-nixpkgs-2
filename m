@@ -1,40 +1,83 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x2goclient: fix #163122 crash after connection
-Date: Mon, 07 Mar 2022 15:11:14 +0000
-Message-ID: <163160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x2goclient: fix #163122 crash after connection
+Date: Mon, 07 Mar 2022 15:11:15 +0000
+Message-ID: <163160.patch.1b8636ed7c1d@nixpkgs.nixlore.dev>
+In-Reply-To: <163160@nixpkgs.nixlore.dev>
+References: <163160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163160/commits/1b8636ed7c1d4d76e8520d622eb930952ef12c77
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix https://github.com/NixOS/nixpkgs/issues/163122
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163160
-base-commit: e284b8d4d5e5058f324d10eff9711ee6629e11fb
+ .../networking/remote/x2goclient/default.nix  | 42 ++++++++++++++++---
+ 1 file changed, 36 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
+index dfed1f590758..bf9f59444aae 100644
+--- a/pkgs/applications/networking/remote/x2goclient/default.nix
++++ b/pkgs/applications/networking/remote/x2goclient/default.nix
+@@ -1,7 +1,21 @@
+-{ lib, fetchurl, cups, libssh, libXpm, nx-libs, openldap, openssh
+-, mkDerivation, qtbase, qtsvg, qtx11extras, qttools, phonon, pkg-config }:
++{ lib
++, fetchurl
++, cups
++, libssh
++, libXpm
++, nx-libs
++, openldap
++, openssh
++, qt5
++, qtbase
++, qtsvg
++, qtx11extras
++, qttools
++, phonon
++, pkg-config
++}:
+ 
+-mkDerivation rec {
++qt5.mkDerivation rec {
+   pname = "x2goclient";
+   version = "4.1.2.2";
+ 
+@@ -10,8 +24,24 @@ mkDerivation rec {
+     sha256 = "yZUyZ8QPpnEZrZanO6yx8mYZbaIFnwzc0bjVGZQh0So=";
+   };
+ 
+-  buildInputs = [ cups libssh libXpm nx-libs openldap openssh
+-                  qtbase qtsvg qtx11extras qttools phonon pkg-config ];
++  buildInputs = [
++    cups
++    libssh
++    libXpm
++    nx-libs
++    openldap
++    openssh
++    qtbase
++    qtsvg
++    qtx11extras
++    qttools
++    phonon
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    qt5.wrapQtAppsHook
++  ];
+ 
+   postPatch = ''
+      substituteInPlace src/onmainwindow.cpp --replace "/usr/sbin/sshd" "${openssh}/bin/sshd"
+@@ -26,7 +56,7 @@ mkDerivation rec {
+ 
+   installTargets = [ "install_client" "install_man" ];
+ 
+-  qtWrapperArgs = [ "--suffix PATH : ${nx-libs}/bin:${openssh}/libexec" ];
++  qtWrapperArgs = [ "--suffix PATH : ${nx-libs}/bin:${openssh}/libexec" "--set QT_QPA_PLATFORM xcb" ];
+ 
+   meta = with lib; {
+     description = "Graphical NoMachine NX3 remote desktop client";
