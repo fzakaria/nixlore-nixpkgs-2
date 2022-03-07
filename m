@@ -1,35 +1,15 @@
-From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] haskellPackages.io-streams-haproxy: Disable version checks
-Date: Mon, 07 Mar 2022 20:16:44 +0000
-Message-ID: <163203.patch.1566456c1af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Merge master into haskell-updates
+Date: Mon, 07 Mar 2022 20:16:45 +0000
+Message-ID: <163203.patch.a40653e007fc@nixpkgs.nixlore.dev>
 In-Reply-To: <163203@nixpkgs.nixlore.dev>
 References: <163203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163203/commits/1566456c1af28743e4124e38931a54d96072596b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163203/commits/a40653e007fc57c3c872e33931ec08a7086cd69b
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4b11410ecf6c..b4f3a10f4cc0 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -55,6 +55,12 @@ self: super: {
-   # > https://github.com/roelvandijk/numerals
-   numerals = doJailbreak (dontCheck super.numerals);
- 
-+  # Waiting on a release with the following for bumping base and
-+  # attoparsec upper bounds:
-+  # > https://github.com/snapframework/io-streams-haproxy/pull/21
-+  # > https://github.com/snapframework/io-streams-haproxy/pull/24
-+  io-streams-haproxy = doJailbreak super.io-streams-haproxy;
-+
-   # This test keeps being aborted because it runs too quietly for too long
-   Lazy-Pbkdf2 = if pkgs.stdenv.isi686 then dontCheck super.Lazy-Pbkdf2 else super.Lazy-Pbkdf2;
- 
+[nixlore: commit a40653e007fc57c3c872e33931ec08a7086cd69b is a merge and has no patch of its own.]
