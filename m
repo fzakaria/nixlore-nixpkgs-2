@@ -1,22 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "ofek" <ofek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] QtRvSim: init at 0.9.1
-Date: Mon, 07 Mar 2022 14:29:39 +0000
-Message-ID: <163128.rc820757901@nixpkgs.nixlore.dev>
-In-Reply-To: <163128.patch.e295bb33498b@nixpkgs.nixlore.dev>
-References: <163128@nixpkgs.nixlore.dev> <163128.patch.e295bb33498b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add ofek
+Date: Mon, 07 Mar 2022 14:29:54 +0000
+Message-ID: <163088.c1060748447@nixpkgs.nixlore.dev>
+In-Reply-To: <163088@nixpkgs.nixlore.dev>
+References: <163088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163128#discussion_r820757901
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163088#issuecomment-1060748447
+X-GitHub-Login: ofek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14037,4 +14037,10 @@
->      github = "nigelgbanks";
->      githubId = 487373;
->    };
-> +  jdupak = {
+@mweinelt Oh yes please, thanks! If it's alright with you can we use `fetchPypi` instead of `fetchFromGitHub`? The repo houses 2 projects and I don't want a structure change to disrupt anything.
 
-According to the comment at the beginning of the file, this list of maintainers should be sorted alphabetically. I see that there are a few exceptions at the end of the file, but the rest is sorted.
+@Artturin I updated to only add myself to the list of maintainers.
