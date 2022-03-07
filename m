@@ -1,27 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-randr: init at 0.1.1
-Date: Mon, 07 Mar 2022 09:32:20 +0000
-Message-ID: <162468.rc820523681@nixpkgs.nixlore.dev>
-In-Reply-To: <162468.rc819470253@nixpkgs.nixlore.dev>
-References: <162468@nixpkgs.nixlore.dev> <162468.rc819470253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Mon, 07 Mar 2022 10:09:43 +0000
+Message-ID: <162538.rc820555151@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162468#discussion_r820523681
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r820555151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/gnome-randr/default.nix b/pkgs/tools/wayland/gnome-randr/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/tornado/5.nix b/pkgs/development/python-modules/tornado/5.nix
+> @@ -3,12 +3,13 @@
 > [...]
-> +rustPlatform.buildRustPackage {
-> +  pname = "gnome-randr";
-> +  version = "0.1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "maxwellainatchi";
-> +    repo = "gnome-randr-rust";
-> +    rev = "653e180dcaa7aa622a2c825190e0135ee7922865";
+> +, pythonAtLeast
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "tornado";
+>    version = "5.1.1";
+> -  disabled = isPy27;
+> +  disabled = isPy27 || pythonAtLeast "3.10";
 
-Refs https://github.com/maxwellainatchi/gnome-randr-rust/issues/15
+```suggestion
+  disabled = pythonOlder "3.5" || pythonAtLeast "3.10";
+```
