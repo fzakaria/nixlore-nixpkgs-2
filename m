@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "maximsmol" <maximsmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxvk: init at 1.10
-Date: Mon, 07 Mar 2022 20:16:08 +0000
-Message-ID: <161522.c1061092404@nixpkgs.nixlore.dev>
-In-Reply-To: <161522@nixpkgs.nixlore.dev>
-References: <161522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.skellock.just: init at 2.0.0
+Date: Mon, 07 Mar 2022 21:39:15 +0000
+Message-ID: <161294.c1061163448@nixpkgs.nixlore.dev>
+In-Reply-To: <161294@nixpkgs.nixlore.dev>
+References: <161294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161522#issuecomment-1061092404
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161294#issuecomment-1061163448
+X-GitHub-Login: maximsmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the MoltenVK patch to the latest version based on feedback from @Gcenx.
+is this PR good to go? just making sure I'm not holding this back
