@@ -1,31 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox: prune maintainer list
-Date: Mon, 07 Mar 2022 19:03:01 +0000
-Message-ID: <163194.patch.0b59e7976a85@nixpkgs.nixlore.dev>
-In-Reply-To: <163194@nixpkgs.nixlore.dev>
-References: <163194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] nixos/keycloak: fix database provisioning issues
+Date: Mon, 07 Mar 2022 19:18:46 +0000
+Message-ID: <163195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163194/commits/0b59e7976a85bcca3fe1c5a754af001ed1704a41
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163195
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #162095.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index cf53c3e07c63..6dd783d86625 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -16,7 +16,7 @@ rec {
-     meta = {
-       description = "A web browser built from Firefox source tree";
-       homepage = "http://www.mozilla.com/en-US/firefox/";
--      maintainers = with lib.maintainers; [ eelco lovesegfault hexa ];
-+      maintainers = with lib.maintainers; [ lovesegfault hexa ];
-       platforms = lib.platforms.unix;
-       badPlatforms = lib.platforms.darwin;
-       broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163195
+base-commit: 9b1c7ba323732ddc85a51850a7f10ecc5269b8e9
