@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.psysh: remove caugner from maintainers
-Date: Mon, 07 Mar 2022 06:19:22 +0000
-Message-ID: <163039.merged.1646633962@nixpkgs.nixlore.dev>
-In-Reply-To: <163039@nixpkgs.nixlore.dev>
-References: <163039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.39.3 -> 0.40.1
+Date: Mon, 07 Mar 2022 07:37:05 +0000
+Message-ID: <162917.r901322594@nixpkgs.nixlore.dev>
+In-Reply-To: <162917@nixpkgs.nixlore.dev>
+References: <162917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163039
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162917#pullrequestreview-901322594
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35db2e60df598e3d5c88adab65f70b91f6645b45.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
