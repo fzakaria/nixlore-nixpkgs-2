@@ -1,20 +1,19 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Declarative user profile pictures
-Date: Mon, 07 Mar 2022 00:35:00 +0000
-Message-ID: <163080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireplumber: backport a hang fix
+Date: Mon, 07 Mar 2022 01:14:38 +0000
+Message-ID: <163060.r901155763@nixpkgs.nixlore.dev>
+In-Reply-To: <163060@nixpkgs.nixlore.dev>
+References: <163060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163080
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163060#pullrequestreview-901155763
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, user profile pictures as they are used in Gnome cannot be reasonably changed. The interface used for changing user icons in the Gnome system settings is unreliable (seems to only work for the preset icons). The only way to change them at all is to manually put them into `/var/lib/AccountsService/icons`.
+Approved.
 
-My ideas to make declarative user icons possible are:
-* Patch `accountsservice` to point the user icon dir to an immutable location in `/etc`
-* systemd service to place user icons in `/var/lib/AccountsService/icons`
+Fixes audio in `unigine-valley`.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163080
+Reviewed-by: jansol <jansol@users.noreply.github.com>
