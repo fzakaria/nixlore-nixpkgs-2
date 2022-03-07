@@ -1,28 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
-Date: Mon, 07 Mar 2022 20:08:43 +0000
-Message-ID: <162790.rc821062926@nixpkgs.nixlore.dev>
-In-Reply-To: <162790.rc819865171@nixpkgs.nixlore.dev>
-References: <162790@nixpkgs.nixlore.dev> <162790.rc819865171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.11] firefox: 97.0.1 -> 97.0.2; firefox-esr: 91.6.0esr -> 91.6.1esr
+Date: Mon, 07 Mar 2022 20:13:42 +0000
+Message-ID: <162861.c1061090399@nixpkgs.nixlore.dev>
+In-Reply-To: <162861@nixpkgs.nixlore.dev>
+References: <162861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r821062926
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162861#issuecomment-1061090399
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -10,6 +10,10 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
->  
->  ###### Motivation for this change
-
-The original author wrote the commit message:
-
-> I'm seeing a lot of PRs that only include the checklist, when the main thing I care about when I'm reviewing a PR is what the author was thinking when they decided to make the change.
-
-ie thoughts before writing the change, whereas a description is summarizing after the change. That is a significant difference.
-
-> currently it is mismatched with the added instructions.
-
-Isn't this a feature, as we want people to think about what they can write?
+Did hydra stuck? Looks like we didn't get a security update yet on 21.11 :thinking:
