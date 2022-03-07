@@ -1,19 +1,15 @@
-From: "ranfdev" <ranfdev@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onlykey: 5.3.3 -> 5.3.4, onlykey-cli: 1.2.5 -> 1.2.6, onlykey-agent: 1.1.11 -> 1.1.12
-Date: Mon, 07 Mar 2022 10:20:50 +0000
-Message-ID: <163048.r901492635@nixpkgs.nixlore.dev>
-In-Reply-To: <163048@nixpkgs.nixlore.dev>
-References: <163048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.20.4 -> 0.20.6
+Date: Mon, 07 Mar 2022 10:28:13 +0000
+Message-ID: <162812.c1060455667@nixpkgs.nixlore.dev>
+In-Reply-To: <162812@nixpkgs.nixlore.dev>
+References: <162812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163048#pullrequestreview-901492635
-X-GitHub-Login: ranfdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162812#issuecomment-1060455667
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested the GUI (`onlykey`), works
-
-Reviewed-by: ranfdev <ranfdev@users.noreply.github.com>
+Everything green \o/
