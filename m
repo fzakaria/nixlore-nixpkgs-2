@@ -1,39 +1,102 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] update.py: fix for kakoune/luarocks
-Date: Mon, 07 Mar 2022 14:52:07 +0000
-Message-ID: <163156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update.py: fix for kakoune/luarocks
+Date: Mon, 07 Mar 2022 14:52:08 +0000
+Message-ID: <163156.patch.93747fdfd8dc@nixpkgs.nixlore.dev>
+In-Reply-To: <163156@nixpkgs.nixlore.dev>
+References: <163156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163156/commits/93747fdfd8dc81528eafc836ea97bad1f3343d38
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163156
-base-commit: fb02e4411e29d337a85fbc99c848e85f507f2854
+ maintainers/scripts/update-luarocks-packages        | 13 +++++--------
+ pkgs/applications/editors/kakoune/plugins/update.py |  4 ++--
+ 2 files changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+index c559d5699dff..73a233c5f103 100755
+--- a/maintainers/scripts/update-luarocks-packages
++++ b/maintainers/scripts/update-luarocks-packages
+@@ -25,8 +25,8 @@ from pathlib import Path
+ log = logging.getLogger()
+ log.addHandler(logging.StreamHandler())
+ 
+-ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))).parent.parent
+-from pluginupdate import Editor, update_plugins, PluginDesc, CleanEnvironment, LOG_LEVELS, Cache
++ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))).parent.parent # type: ignore
++from pluginupdate import Editor, update_plugins, FetchConfig, CleanEnvironment
+ 
+ PKG_LIST="maintainers/scripts/luarocks-packages.csv"
+ TMP_FILE="$(mktemp)"
+@@ -118,7 +118,7 @@ class LuaEditor(Editor):
+     def attr_path(self):
+         return "luaPackages"
+ 
+-    def get_update(self, input_file: str, outfile: str, proc: int):
++    def get_update(self, input_file: str, outfile: str, config: FetchConfig):
+         _prefetch = generate_pkg_nix
+ 
+         def update() -> dict:
+@@ -126,14 +126,14 @@ class LuaEditor(Editor):
+             sorted_plugin_specs = sorted(plugin_specs, key=lambda v: v.name.lower())
+ 
+             try:
+-                pool = Pool(processes=proc)
++                pool = Pool(processes=config.proc)
+                 results = pool.map(_prefetch, sorted_plugin_specs)
+             finally:
+                 pass
+ 
+             self.generate_nix(results, outfile)
+ 
+-            redirects = []
++            redirects = {}
+             return redirects
+ 
+         return update
+@@ -181,11 +181,9 @@ def generate_pkg_nix(plug: LuaPlugin):
+ 
+             cmd.append(plug.version)
+ 
+-    #
+     if plug.server != "src" and plug.server:
+         cmd.append(f"--only-server={plug.server}")
+ 
+-
+     if plug.luaversion:
+         with CleanEnvironment():
+             local_pkgs = str(ROOT.resolve())
+@@ -209,7 +207,6 @@ def main():
+ 
+     parser = editor.create_parser()
+     args = parser.parse_args()
+-    log.setLevel(LOG_LEVELS[args.debug])
+ 
+     update_plugins(editor, args)
+ 
+diff --git a/pkgs/applications/editors/kakoune/plugins/update.py b/pkgs/applications/editors/kakoune/plugins/update.py
+index 9f5f64f9e5b3..dd8765db28a4 100755
+--- a/pkgs/applications/editors/kakoune/plugins/update.py
++++ b/pkgs/applications/editors/kakoune/plugins/update.py
+@@ -15,7 +15,7 @@ from typing import List, Tuple
+ from pathlib import Path
+ 
+ # Import plugin update library from maintainers/scripts/pluginupdate.py
+-ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe()))))
++ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))) # type: ignore
+ sys.path.insert(
+     0, os.path.join(ROOT.parent.parent.parent.parent.parent, "maintainers", "scripts")
+ )
+@@ -42,7 +42,7 @@ HEADER = "# This file has been generated by ./pkgs/applications/editors/kakoune/
+ class KakouneEditor(pluginupdate.Editor):
+ 
+ 
+-    def generate_nix(plugins: List[Tuple[str, str, pluginupdate.Plugin]], outfile: str):
++    def generate_nix(self, plugins: List[Tuple[str, str, pluginupdate.Plugin]], outfile: str):
+         sorted_plugins = sorted(plugins, key=lambda v: v[2].name.lower())
+ 
+         with open(outfile, "w+") as f:
