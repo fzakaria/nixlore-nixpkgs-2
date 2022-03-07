@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [python-updates] python3Packages.tensorflow: 2.7.1 -> 2.8.0
-Date: Mon, 07 Mar 2022 17:27:48 +0000
-Message-ID: <163151.rc820934119@nixpkgs.nixlore.dev>
-In-Reply-To: <163151.rc820723627@nixpkgs.nixlore.dev>
-References: <163151@nixpkgs.nixlore.dev> <163151.rc820723627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add ofek
+Date: Mon, 07 Mar 2022 17:28:00 +0000
+Message-ID: <163088.r902016712@nixpkgs.nixlore.dev>
+In-Reply-To: <163088@nixpkgs.nixlore.dev>
+References: <163088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163151#discussion_r820934119
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163088#pullrequestreview-902016712
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -361,12 +356,12 @@ let
-> [...]
->        # cudaSupport causes fetch of ncclArchive, resulting in different hashes
->        sha256 = if cudaSupport then
-> -        "sha256-+szc2mRoImwijzbj3nw6HmZp3DeRjjPRU5yC+5AEbkg="
-> +        "sha256-dQEyfueuQPcGvbhuh8Al45np3nRLDw2PCfC2lEqAH50="
->        else
->          if stdenv.isDarwin then
-> -          "sha256-+bwIzp6t7gRJPcI8B5oyuf9z0AjCAyggUR7x+vv5kFs="
-> +          "0000000000000000000000000000000000000000000000000000000000000000"
+Approved.
 
-Thank you!
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
