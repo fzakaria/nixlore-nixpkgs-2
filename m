@@ -1,40 +1,37 @@
 From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roundcubePlugins.persistent_login: 5.2.0 -> 5.3.0
-Date: Mon, 07 Mar 2022 06:55:56 +0000
-Message-ID: <163108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcubePlugins.persistent_login: 5.2.0 -> 5.3.0
+Date: Mon, 07 Mar 2022 06:55:57 +0000
+Message-ID: <163108.patch.a9d32d788952@nixpkgs.nixlore.dev>
+In-Reply-To: <163108@nixpkgs.nixlore.dev>
+References: <163108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163108/commits/a9d32d78895273c80a04e3219a7b82f95f1a8501
 X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor version bump for the persistent_login plugin for roundcube. Tested working on nixos-21.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163108
-base-commit: 35db2e60df598e3d5c88adab65f70b91f6645b45
+ pkgs/servers/roundcube/plugins/persistent_login/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/plugins/persistent_login/default.nix b/pkgs/servers/roundcube/plugins/persistent_login/default.nix
+index e210c1006845..0b97dd8a0502 100644
+--- a/pkgs/servers/roundcube/plugins/persistent_login/default.nix
++++ b/pkgs/servers/roundcube/plugins/persistent_login/default.nix
+@@ -2,12 +2,12 @@
+ 
+ roundcubePlugin rec {
+   pname = "persistent_login";
+-  version = "5.2.0";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mfreiholz";
+     repo = pname;
+     rev = "version-${version}";
+-    sha256 = "0aasc2ns318s1g8vf2hhqwsplchhrhv5cd725rnfldim1y8k0n1i";
++    sha256 = "1qf7q1sypwa800pgxa3bg6ngcpkf4dqgg6jqx8cnd6cb7ikbfldb";
+   };
+ }
