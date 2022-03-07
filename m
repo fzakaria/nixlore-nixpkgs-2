@@ -1,17 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrome/chromium doesn't launch correctly and breaks other running programs
-Date: Mon, 07 Mar 2022 16:10:31 +0000
-Message-ID: <162499.c1060860395@nixpkgs.nixlore.dev>
-In-Reply-To: <162499@nixpkgs.nixlore.dev>
-References: <162499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn: rename name to pname
+Date: Mon, 07 Mar 2022 16:16:50 +0000
+Message-ID: <162352.merged.1646669810@nixpkgs.nixlore.dev>
+In-Reply-To: <162352@nixpkgs.nixlore.dev>
+References: <162352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162499#issuecomment-1060860395
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can launch Chrome when I stop importing `nixos-hardware.nixosModules.common-cpu-intel`.
-
-common-cpu-intel includes `libvdpau-va-gl`. Not sure if it's the cause. I wonder if I could blacklist it. EDIT: I guess not, it's probably a lib, not a driver.
+Merged into master as fb02e4411e29d337a85fbc99c848e85f507f2854.
