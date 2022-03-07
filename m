@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
-Date: Mon, 07 Mar 2022 17:29:21 +0000
-Message-ID: <162790.c1060940887@nixpkgs.nixlore.dev>
-In-Reply-To: <162790@nixpkgs.nixlore.dev>
-References: <162790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.gccForLibs: use recent gcc
+Date: Mon, 07 Mar 2022 17:32:32 +0000
+Message-ID: <163044.c1060943744@nixpkgs.nixlore.dev>
+In-Reply-To: <163044@nixpkgs.nixlore.dev>
+References: <163044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#issuecomment-1060940887
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163044#issuecomment-1060943744
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My point was not about people setting `meta.changelog`, but instead about it being evaluated and annotated in some useful fashion. But that is clearly out of scope for this PR.
+I have tested the PR when cross compiling LLVM from x86-64 to x86. The current version pulls in `gcc 6.5.0` which fails to build, the PR solves the issue.
 
-The wording still needs to be fixed here https://github.com/NixOS/nixpkgs/pull/162790#pullrequestreview-900999435.
+It would also close #146865
