@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dictu: 0.23.0 -> 0.24.0
-Date: Mon, 07 Mar 2022 04:10:21 +0000
-Message-ID: <163098.patch.df751f548885@nixpkgs.nixlore.dev>
-In-Reply-To: <163098@nixpkgs.nixlore.dev>
-References: <163098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add ofek
+Date: Mon, 07 Mar 2022 04:12:21 +0000
+Message-ID: <163088.rc820367665@nixpkgs.nixlore.dev>
+In-Reply-To: <163088.r901215508@nixpkgs.nixlore.dev>
+References: <163088@nixpkgs.nixlore.dev> <163088.r901215508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163098/commits/df751f5488857fa458ac404d9959bc8b193a1a65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163088#discussion_r820367665
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dictu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "942b34e454ce3be5b03139e0a198ba8ebc08a6095d345fe829b1ae92e9326c2c";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    intreehooks
 
-diff --git a/pkgs/development/compilers/dictu/default.nix b/pkgs/development/compilers/dictu/default.nix
-index 8ff6a5120f75..94871fd7d7ca 100644
---- a/pkgs/development/compilers/dictu/default.nix
-+++ b/pkgs/development/compilers/dictu/default.nix
-@@ -13,13 +13,13 @@ assert enableLTO -> stdenv.cc.isGNU;
- 
- stdenv.mkDerivation rec {
-   pname = "dictu";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "dictu-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-K/RbkRK8nCkmaNwWplWe2nWtULhn/GCNPXYStfMeUPg=";
-+    sha256 = "sha256-EYoLEyK8jh4z3/9aMuUBt0pCwks7NIevsK2mOh8x6bQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+https://github.com/takluyver/intreehooks readme says this is obsolete?
