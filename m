@@ -1,23 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "psydvl" <psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: allow tor to read resolv.conf when using resolved
-Date: Mon, 07 Mar 2022 16:51:17 +0000
-Message-ID: <161818.rc820900888@nixpkgs.nixlore.dev>
-In-Reply-To: <161818.patch.3c63da7cf874@nixpkgs.nixlore.dev>
-References: <161818@nixpkgs.nixlore.dev> <161818.patch.3c63da7cf874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] `linux_zen` & `linux_lqx`: unify, add `updateScript` & `linux_lqx` -> 5.18.7
+Date: Mon, 07 Mar 2022 16:51:53 +0000
+Message-ID: <161773.rc820901472@nixpkgs.nixlore.dev>
+In-Reply-To: <161773.rc820121871@nixpkgs.nixlore.dev>
+References: <161773@nixpkgs.nixlore.dev> <161773.rc820121871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161818#discussion_r820900888
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161773#discussion_r820901472
+X-GitHub-Login: psydvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -1008,7 +1008,7 @@ in
->          #InaccessiblePaths = [ "-+${runDir}/root" ];
->          UMask = "0066";
->          BindPaths = [ stateDir ];
-> -        BindReadOnlyPaths = [ storeDir "/etc" ];
-> +        BindReadOnlyPaths = [ storeDir "/etc" ] ++ lib.optional config.services.resolved.enable "/run/systemd/resolve/stub-resolv.conf";
+> diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+> @@ -0,0 +1,40 @@
+> +{ lib, fetchFromGitHub, buildLinux, ... } @ args:
 
-It could also be ``/run/systemd/resolve/resolv.conf``. I think we should fix it once when not using the stub-resolve, too.
+Hmm...
+We can modify `pkgs/top-level/linux-kernels.nix` than, like this
+But isn't better to keep it unified for now, since no changes required...?
+``` nix
+{ #external brackets added for syntax highlight
+    zenKernels = callPackage ../os-specific/linux/kernel/zen-kernels.nix;
+
+    linux_zen = (zenKernels {
+      kernelPatches = [
+        kernelPatches.bridge_stp_helper
+        kernelPatches.request_key_helper
+      ];
+    }).zen;
+
+    linux_lqx = (zenKernels  {
+      kernelPatches = [
+        kernelPatches.bridge_stp_helper
+        kernelPatches.request_key_helper
+      ];
+    }).lqx;
+}
+```
