@@ -1,42 +1,44 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nghttp2: add curl and libsoup as tests
-Date: Mon, 07 Mar 2022 17:47:44 +0000
-Message-ID: <163188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nghttp2: add curl and libsoup as tests
+Date: Mon, 07 Mar 2022 17:47:45 +0000
+Message-ID: <163188.patch.104a7fe84674@nixpkgs.nixlore.dev>
+In-Reply-To: <163188@nixpkgs.nixlore.dev>
+References: <163188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163188/commits/104a7fe846743d1d858c8a32e026aa55620fb20f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-To make updates like #162093 easier to test
-
-cc @c0bw3b
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163188
-base-commit: 7e49720ea18f403ada4f491e1903445ef14a7c9a
+ pkgs/development/libraries/nghttp2/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
+index 86edacc6166b..bd639ec3041a 100644
+--- a/pkgs/development/libraries/nghttp2/default.nix
++++ b/pkgs/development/libraries/nghttp2/default.nix
+@@ -10,6 +10,10 @@
+ , enableJemalloc ? false, jemalloc ? null
+ , enableApp ? with stdenv.hostPlatform; !isWindows && !isStatic
+ , enablePython ? false, python ? null, cython ? null, ncurses ? null, setuptools ? null
++
++# downstream dependencies, for testing
++, curl
++, libsoup
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -73,6 +77,10 @@ stdenv.mkDerivation rec {
+ 
+   #doCheck = true;  # requires CUnit ; currently failing at test_util_localtime_date in util_test.cc
+ 
++  passthru.tests = {
++    inherit curl libsoup;
++  };
++
+   meta = with lib; {
+     homepage = "https://nghttp2.org/";
+     description = "A C implementation of HTTP/2";
