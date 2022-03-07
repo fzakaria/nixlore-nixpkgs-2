@@ -1,37 +1,70 @@
-From: "mvisonneau" <mvisonneau@users.noreply.github.com>
+From: "Maxime VISONNEAU" <maxime.visonneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s5: init at 0.1.12
-Date: Mon, 07 Mar 2022 11:19:30 +0000
-Message-ID: <163136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s5: init at 0.1.12
+Date: Mon, 07 Mar 2022 11:19:31 +0000
+Message-ID: <163136.patch.d06ff9a1e11a@nixpkgs.nixlore.dev>
+In-Reply-To: <163136@nixpkgs.nixlore.dev>
+References: <163136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163136/commits/d06ff9a1e11a8260d197484d235d7bd6ff29c61e
 X-GitHub-Login: mvisonneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maxime VISONNEAU <maxime.visonneau@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163136
-base-commit: 5416f2ecd5308e5a74b6bbcfc83f953a1ef61ca6
+ pkgs/tools/security/s5/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/security/s5/default.nix
+
+diff --git a/pkgs/tools/security/s5/default.nix b/pkgs/tools/security/s5/default.nix
+new file mode 100644
+index 000000000000..e7c2c2ebf59c
+--- /dev/null
++++ b/pkgs/tools/security/s5/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "s5";
++  version = "0.1.12";
++
++  src = fetchFromGitHub {
++    owner = "mvisonneau";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "003l4v7d671rvw7q32fxhxv3qazw6v8v9ch7hmyy9lvwkc7x6dlm";
++  };
++
++  subPackages = [ "cmd/${pname}" ];
++
++  ldflags = [
++    "-X main.version=v${version}"
++  ];
++
++  vendorSha256 = "TrCIUeY0B+BsWNaUkDTEgrEaWfJKnID2mafj3ink+i8=";
++  doCheck = true;
++
++  meta = with lib; {
++    description = "cipher/decipher text within a file";
++    homepage = "https://github.com/mvisonneau/s5";
++    license = licenses.asl20;
++    platforms = platforms.unix ++ platforms.darwin;
++    maintainers = with maintainers; [ mvisonneau ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 967ff3a77101..068a5dcf9067 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9615,6 +9615,8 @@ with pkgs;
+ 
+   s4cmd = callPackage ../tools/networking/s4cmd { };
+ 
++  s5 = callPackage ../tools/security/s5 { };
++
+   s5cmd = callPackage ../tools/networking/s5cmd { };
+ 
+   s3gof3r = callPackage ../tools/networking/s3gof3r { };
