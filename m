@@ -1,61 +1,66 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shine: init at 3.1.1
-Date: Mon, 07 Mar 2022 23:53:22 +0000
-Message-ID: <163225.patch.4e5170416cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.shine: init at 0.2.2
+Date: Mon, 07 Mar 2022 23:53:23 +0000
+Message-ID: <163225.patch.a6d58e04eaab@nixpkgs.nixlore.dev>
 In-Reply-To: <163225@nixpkgs.nixlore.dev>
 References: <163225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163225/commits/4e5170416cfc1366df9641a0048687e722a682e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163225/commits/a6d58e04eaab6f720fde6f6db8770ad52da29864
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/shine/default.nix | 22 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/shine/default.nix
+ .../ocaml-modules/shine/default.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 +++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/shine/default.nix
 
-diff --git a/pkgs/development/libraries/shine/default.nix b/pkgs/development/libraries/shine/default.nix
+diff --git a/pkgs/development/ocaml-modules/shine/default.nix b/pkgs/development/ocaml-modules/shine/default.nix
 new file mode 100644
-index 000000000000..8e5d02e632d2
+index 000000000000..3aa8cce7980c
 --- /dev/null
-+++ b/pkgs/development/libraries/shine/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
++++ b/pkgs/development/ocaml-modules/shine/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, shine }:
 +
-+stdenv.mkDerivation rec {
++buildDunePackage rec {
 +  pname = "shine";
-+  version = "3.1.1";
++  version = "0.2.2";
++
++  useDune2 = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "toots";
-+    repo = "shine";
-+    rev = version;
-+    sha256 = "06nwylqqji0i1isdprm2m5qsdj4qiywcgnp69c5b55pnw43f07qg";
++    owner = "savonet";
++    repo = "ocaml-shine";
++    rev = "2e1de686ea031f1056df389161ea2b721bfdb39e";
++    sha256 = "0v6i4ym5zijki6ffkp2qkp00lk4fysjhmg690xscj23gwz4zx8ir";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ dune-configurator ];
++  propagatedBuildInputs = [ shine ];
 +
 +  meta = with lib; {
-+    description = "Fast fixed-point mp3 encoding library";
-+    homepage = "https://github.com/toots/shine";
-+    license = licenses.lgpl2Only;
++    homepage = "https://github.com/savonet/ocaml-shine";
++    description = "Bindings to the fixed-point mp3 encoding library shine";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ dandellion ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee5f40719d45..6f314b232d6d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20012,6 +20012,8 @@ with pkgs;
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 724d4dad8f2b..68fb88ba38d1 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1104,6 +1104,10 @@ let
  
-   shhopt = callPackage ../development/libraries/shhopt { };
+     seq = callPackage ../development/ocaml-modules/seq { };
  
-+  shine = callPackage ../development/libraries/shine { };
++    shine = callPackage ../development/ocaml-modules/shine {
++      inherit (pkgs) shine;
++    };
 +
-   graphite2 = callPackage ../development/libraries/silgraphite/graphite2.nix {};
+     sosa = callPackage ../development/ocaml-modules/sosa { };
  
-   s2n-tls = callPackage ../development/libraries/s2n-tls { };
+     spacetime_lib = callPackage ../development/ocaml-modules/spacetime_lib { };
