@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Mon, 07 Mar 2022 10:09:43 +0000
-Message-ID: <162538.rc820555151@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 10:11:19 +0000
+Message-ID: <162538.rc820556417@nixpkgs.nixlore.dev>
+In-Reply-To: <162538.rc820555151@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev> <162538.rc820555151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r820555151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r820556417
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  disabled = isPy27;
 > +  disabled = isPy27 || pythonAtLeast "3.10";
 
-```suggestion
-  disabled = pythonOlder "3.5" || pythonAtLeast "3.10";
-```
+<s>I would rather not readd support for python2 that way.</s> Wait, that was silly. What is that information based on? I only added an upper bound, due to build failures.
