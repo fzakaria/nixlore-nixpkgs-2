@@ -1,44 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PULL_REQUEST_TEMPLATE: move call-for-review to the end
-Date: Mon, 07 Mar 2022 18:57:32 +0000
-Message-ID: <163193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PULL_REQUEST_TEMPLATE: move call-for-review to the end
+Date: Mon, 07 Mar 2022 18:57:33 +0000
+Message-ID: <163193.patch.d06e5ddb33e3@nixpkgs.nixlore.dev>
+In-Reply-To: <163193@nixpkgs.nixlore.dev>
+References: <163193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163193/commits/d06e5ddb33e351f5ada900dfce15bbeb38e28a61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 This improves URL previews like the ones on Discourse, where currently
 the boilerplate comment is printed for every PR link instead of parts of
 the motivation.
-
-![image](https://user-images.githubusercontent.com/131599/157099733-f35115eb-b626-4bfa-bc3e-7428a884082b.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163193
-base-commit: 0773ddf78145f8c2e758acdeae7a6a8c5597ba82
+ .github/PULL_REQUEST_TEMPLATE.md | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+index 91d61aef23b2..397e5ff5d175 100644
+--- a/.github/PULL_REQUEST_TEMPLATE.md
++++ b/.github/PULL_REQUEST_TEMPLATE.md
+@@ -1,13 +1,3 @@
+-<!--
+-To help with the large amounts of pull requests, we would appreciate your
+-reviews of other pull requests, especially simple package updates. Just leave a
+-comment describing what you have tested in the relevant package/service.
+-Reviewing helps to reduce the average time-to-merge for everyone.
+-Thanks a lot if you do!
+-List of open PRs: https://github.com/NixOS/nixpkgs/pulls
+-Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-contributions
+--->
+-
+ ###### Description of changes
+ 
+ <!--
+@@ -38,3 +28,14 @@ For new packages please briefly describe the package or provide a link to its ho
+   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+ - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
++
++<!--
++To help with the large amounts of pull requests, we would appreciate your
++reviews of other pull requests, especially simple package updates. Just leave a
++comment describing what you have tested in the relevant package/service.
++Reviewing helps to reduce the average time-to-merge for everyone.
++Thanks a lot if you do!
++
++List of open PRs: https://github.com/NixOS/nixpkgs/pulls
++Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-contributions
++-->
