@@ -1,17 +1,22 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass-git-helper: 1.1.2 -> 1.2.0
-Date: Mon, 07 Mar 2022 14:37:37 +0000
-Message-ID: <163155.r901777127@nixpkgs.nixlore.dev>
-In-Reply-To: <163155@nixpkgs.nixlore.dev>
-References: <163155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] QtRvSim: init at 0.9.1
+Date: Mon, 07 Mar 2022 14:43:41 +0000
+Message-ID: <163128.r901765866@nixpkgs.nixlore.dev>
+In-Reply-To: <163128@nixpkgs.nixlore.dev>
+References: <163128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163155#pullrequestreview-901777127
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163128#pullrequestreview-901765866
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+See the few in-line comments below.
+
+Another minor thing (for the upstream project) is to specify full paths in the `.desktop` file. For the `Exec=` line it would be perhaps something like this:
+```
+Exec=@CMAKE_INSTALL_PREFIX@/bin/@MAIN_PROJECT_NAME_LOWER@_gui
+```
