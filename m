@@ -1,49 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules.nix: Optimize optionSet legacy compat code
-Date: Mon, 07 Mar 2022 10:09:42 +0000
-Message-ID: <163127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules.nix: Optimize optionSet legacy compat code
+Date: Mon, 07 Mar 2022 10:09:43 +0000
+Message-ID: <163127.patch.02de37ca0728@nixpkgs.nixlore.dev>
+In-Reply-To: <163127@nixpkgs.nixlore.dev>
+References: <163127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163127/commits/02de37ca072841559df7063d66a25b91d82f9538
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fewer eval steps in module system hot path.
-
-Found during #156533
-
-Perf report:
-~0.5% less Env allocations
-~0.1% less allocations overall.
-
-Was hoping for more, but it's something.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's still in the hot path.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163127
-base-commit: 94342fb23b22aaf02ca4e88fa673f6063c87cdd8
+ lib/modules.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 79d54e4a5387..4c4d9f994dae 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -761,13 +761,13 @@ rec {
+       options = opt.options or
+         (throw "Option `${showOption loc}' has type optionSet but has no option attribute, in ${showFiles opt.declarations}.");
+       f = tp:
+-        let optionSetIn = type: (tp.name == type) && (tp.functor.wrapped.name == "optionSet");
+-        in
+         if tp.name == "option set" || tp.name == "submodule" then
+           throw "The option ${showOption loc} uses submodules without a wrapping type, in ${showFiles opt.declarations}."
+-        else if optionSetIn "attrsOf" then types.attrsOf (types.submodule options)
+-        else if optionSetIn "listOf"  then types.listOf  (types.submodule options)
+-        else if optionSetIn "nullOr"  then types.nullOr  (types.submodule options)
++        else if (tp.functor.wrapped.name or null) == "optionSet" then
++          if tp.name == "attrsOf" then types.attrsOf (types.submodule options)
++          else if tp.name == "listOf" then types.listOf  (types.submodule options)
++          else if tp.name == "nullOr" then types.nullOr  (types.submodule options)
++          else tp
+         else tp;
+     in
+       if opt.type.getSubModules or null == null
