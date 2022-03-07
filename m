@@ -1,46 +1,37 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] haskellPackages.libyaml-streamly: remove broken flag
-Date: Mon, 07 Mar 2022 20:15:18 +0000
-Message-ID: <163203.patch.104c152fd72b@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] release-haskell.nix: test GHC-specific packages for all package sets
+Date: Mon, 07 Mar 2022 20:15:19 +0000
+Message-ID: <163203.patch.4b20fd57a911@nixpkgs.nixlore.dev>
 In-Reply-To: <163203@nixpkgs.nixlore.dev>
 References: <163203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163203/commits/104c152fd72bafd6a4d2b08c8cfb1dfabc672750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163203/commits/4b20fd57a9116e006919a9821678dec56ce79c1a
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Stackage Nightly libyaml-streamly, a dependency of ghcup, is now
-buildable as is.
+ghc-bignum is the odd-one out as it's a core library for GHC >= 9.0
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/top-level/release-haskell.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 6d217a6d1385..7e1073f4a75f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2887,7 +2887,6 @@ broken-packages:
-   - libxls
-   - libxlsxwriter-hs
-   - libxslt
--  - libyaml-streamly
-   - lie
-   - life-sync
-   - lifted-protolude
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 1d23ce8aba9c..946271267e23 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -167689,8 +167689,6 @@ self: {
-        ];
-        description = "Low-level, streaming YAML interface via streamly";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "libzfs" = callPackage
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 82828a3d611e..ae6db1cb94cb 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -324,6 +324,13 @@ let
+         compilerNames.ghc8107
+         compilerNames.ghc902
+       ];
++      ghc-bignum = [
++        compilerNames.ghc884
++        compilerNames.ghc8107
++      ];
++      ghc-lib = released;
++      ghc-lib-parser = released;
++      ghc-lib-parser-ex = released;
+     })
+     {
+       mergeable = pkgs.releaseTools.aggregate {
