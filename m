@@ -1,54 +1,24 @@
-From: "Maxime VISONNEAU" <maxime.visonneau@gmail.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/maintainers-list.nix: add mvisonneau
-Date: Mon, 07 Mar 2022 09:42:09 +0000
-Message-ID: <163123.patch.3a5dfd3a55fc@nixpkgs.nixlore.dev>
-In-Reply-To: <163123@nixpkgs.nixlore.dev>
-References: <163123@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Mon, 07 Mar 2022 09:43:23 +0000
+Message-ID: <163066.c1060398160@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163123/commits/3a5dfd3a55fc20c779896fdc78099d92db54a1b8
-X-GitHub-Login: mvisonneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1060398160
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Maxime VISONNEAU <maxime.visonneau@gmail.com>
----
- maintainers/maintainer-list.nix                       | 11 +++++++++++
- .../prometheus/gitlab-ci-pipelines-exporter.nix       |  2 +-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+With the nixpkgs revision 3e072546ea98db00c2364b81491b893673267827, I get:
+```
+nix-repl> :b nixosConfigurations.thermidor.config.services.pipewire.wireplumber.package
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e803c5ceb4d3..dd9dd76f127c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8544,6 +8544,17 @@
-     githubId = 25388474;
-     name = "Matej Urbas";
-   };
-+  mvisonneau = {
-+    name = "Maxime VISONNEAU";
-+    email = "maxime@visonneau.fr";
-+    matrix = "@maxime:visonneau.fr";
-+    github = "mvisonneau";
-+    githubId = 1761583;
-+    keys = [{
-+      longkeyid = "rsa4096/0x150D6F0AE9198D24";
-+      fingerprint = "EC63 0CEA E8BC 5EE5 5C58  F2E3 150D 6F0A E919 8D24";
-+    }];
-+  };
-   mvnetbiz = {
-     email = "mvnetbiz@gmail.com";
-     matrix = "@mvtva:matrix.org";
-diff --git a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
-index 38976521c0f7..840234a0307f 100644
---- a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
-@@ -19,6 +19,6 @@ buildGoModule rec {
-     description = "Prometheus / OpenMetrics exporter for GitLab CI pipelines insights";
-     homepage = "https://github.com/mvisonneau/gitlab-ci-pipelines-exporter";
-     license = licenses.asl20;
--    maintainers = [ maintainers.mmahut ];
-+    maintainers = with maintainers; [ mmahut mvisonneau ];
-   };
- }
+This derivation produced the following outputs:
+  dev -> /nix/store/0xqmxnkvdn4p3a9pwfs1ddiyvrbai0qw-wireplumber-0.4.8-dev
+  doc -> /nix/store/5nrq2c9csx8psxhagyvllyqd7vss5ilj-wireplumber-0.4.8-doc
+  out -> /nix/store/8a0bakgzc5wdkvf0yjv0vnvv1bydzvsp-wireplumber-0.4.8
+```
+I haven't applied any overlays that influence wireplumber. (Checked by directly building wireplumber from your Nixpkgs PR branch)
