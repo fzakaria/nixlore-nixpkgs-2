@@ -1,27 +1,33 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugin: 2019.0.0 -> 2021.0.0
-Date: Mon, 07 Mar 2022 12:12:13 +0000
-Message-ID: <162941.rc820646544@nixpkgs.nixlore.dev>
-In-Reply-To: <162941.rc820603180@nixpkgs.nixlore.dev>
-References: <162941@nixpkgs.nixlore.dev> <162941.rc820603180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: init at 1.3.1
+Date: Mon, 07 Mar 2022 12:14:49 +0000
+Message-ID: <162633.rc820648216@nixpkgs.nixlore.dev>
+In-Reply-To: <162633.rc820552213@nixpkgs.nixlore.dev>
+References: <162633@nixpkgs.nixlore.dev> <162633.rc820552213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162941#discussion_r820646544
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162633#discussion_r820648216
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-> @@ -37,21 +37,13 @@
+> diff --git a/pkgs/tools/security/crowdsec/default.nix b/pkgs/tools/security/crowdsec/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
->      url = "mirror://sourceforge/hugin/hugin-${version}.tar.bz2";
-> -    sha256 = "1l925qslp98gg7yzmgps10h6dq0nb60wbfk345anlxsv0g2ifizr";
-> +    sha256 = "sha256-BHrqin+keESzTvJ8GdO2l+hJOdyx/bvrLCBGIbZu6tk=";
->    };
->  
-> -  patches = [
-> -    # Fixes build with exiv2 0.27.1
-> -    (fetchpatch {
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/06kellyjac/crowdsec/commit/07f2b64f63ed339bc7f7664192452060929ccd2b.patch";
+> +      sha256 = "sha256-bTfJt3ZfHUsLRPGF6mHnaEsGNoMCvWS0sA4Ylw/o5ao=";
+> +    })
+> +  ];
 
-I totally forgot, thanks for catching that.
+It's part of this PR:
+
+https://github.com/crowdsecurity/crowdsec/pull/1302
+
+previously I've pulled a patch using https://github.com/crowdsecurity/crowdsec/pull/1302.patch but I was asked to replace it with the commit. I should have put a comment pointing to the PR
+
+I only commit patches locally if they're not going to make it upstream and are nixpkgs specific
