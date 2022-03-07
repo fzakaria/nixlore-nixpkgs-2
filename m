@@ -1,41 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: x2goclient segfaults when trying to connect
-Date: Mon, 07 Mar 2022 09:29:25 +0000
-Message-ID: <163122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kombu: 5.2.3 -> 5.2.4
+Date: Mon, 07 Mar 2022 09:41:30 +0000
+Message-ID: <163120.merged.1646646090@nixpkgs.nixlore.dev>
+In-Reply-To: <163120@nixpkgs.nixlore.dev>
+References: <163120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163122
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-x2goclient segfaults when trying to connect to a client
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open x2goclient
-2. try to open a connection with it
-3. segfaults
-
-### Expected behavior
-A connection is established
-
-### Additional context
-
-[Core dump](https://e1.pcloud.link/publink/show?code=XZSEVHZmDBkGuGXaybAtYUSxcIppkKey5VX)
-
-### Notify maintainers
-@mkg20001
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.8, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.0`
- - nixpkgs: `/nix/store/531v6sf2db04x3xqphfkh7zg2dgw135k-source`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163122
+Merged into master as f2a6c5b82a9f4ee0e3ced28c5eb3deddb7ca93f0.
