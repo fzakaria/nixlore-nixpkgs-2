@@ -1,55 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kombu: 5.2.3 -> 5.2.4
-Date: Mon, 07 Mar 2022 09:27:00 +0000
-Message-ID: <163120.c1060383710@nixpkgs.nixlore.dev>
-In-Reply-To: <163120@nixpkgs.nixlore.dev>
-References: <163120@nixpkgs.nixlore.dev>
+Subject: x2goclient segfaults when trying to connect
+Date: Mon, 07 Mar 2022 09:29:25 +0000
+Message-ID: <163122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163120#issuecomment-1060383710
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163122
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+x2goclient segfaults when trying to connect to a client
 
-  37 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open x2goclient
+2. try to open a connection with it
+3. segfaults
 
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- moodle-dl
-- moz-phab
-- octoprint
-- python310Packages.celery
-- python310Packages.django-raster
-- python310Packages.djmail
-- python310Packages.flower
-- python310Packages.kombu
-- python39Packages.celery
-- python39Packages.django-raster
-- python39Packages.django-rq
-- python39Packages.djmail
-- python39Packages.flower
-- python39Packages.kombu
-- python39Packages.sentry-sdk
-- python39Packages.spacy
-- python39Packages.spacy-loggers
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- python39Packages.wandb
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-- tribler
+### Expected behavior
+A connection is established
+
+### Additional context
+
+[Core dump](https://e1.pcloud.link/publink/show?code=XZSEVHZmDBkGuGXaybAtYUSxcIppkKey5VX)
+
+### Notify maintainers
+@mkg20001
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.8, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0`
+ - nixpkgs: `/nix/store/531v6sf2db04x3xqphfkh7zg2dgw135k-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163122
