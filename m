@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [python-updates] python3Packages.tensorflow: 2.7.1 -> 2.8.0
-Date: Mon, 07 Mar 2022 14:02:21 +0000
-Message-ID: <163151.c1060719469@nixpkgs.nixlore.dev>
-In-Reply-To: <163151@nixpkgs.nixlore.dev>
-References: <163151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tio: 1.32 -> 1.35
+Date: Mon, 07 Mar 2022 14:04:28 +0000
+Message-ID: <163149.merged.1646661868@nixpkgs.nixlore.dev>
+In-Reply-To: <163149@nixpkgs.nixlore.dev>
+References: <163149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163151#issuecomment-1060719469
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163149
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.tensorflow
+Merged into master as 10ebbd63e923e52f09236de2674b5ebfaf795168.
