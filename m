@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Mon, 07 Mar 2022 11:18:16 +0000
-Message-ID: <162538.rc820609308@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 11:19:28 +0000
+Message-ID: <162538.rc820610199@nixpkgs.nixlore.dev>
 In-Reply-To: <162538.rc820555151@nixpkgs.nixlore.dev>
 References: <162538@nixpkgs.nixlore.dev> <162538.rc820555151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r820609308
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r820610199
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  disabled = isPy27;
 > +  disabled = isPy27 || pythonAtLeast "3.10";
 
-Check again, this is tornado 5.x. https://pypi.org/project/tornado/5.1.1/
+Oh, you're right.
