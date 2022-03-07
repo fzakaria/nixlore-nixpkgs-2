@@ -1,41 +1,54 @@
-From: "mvisonneau" <mvisonneau@users.noreply.github.com>
+From: "Maxime VISONNEAU" <maxime.visonneau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/maintainers-list.nix: add mvisonneau
-Date: Mon, 07 Mar 2022 09:42:08 +0000
-Message-ID: <163123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/maintainers-list.nix: add mvisonneau
+Date: Mon, 07 Mar 2022 09:42:09 +0000
+Message-ID: <163123.patch.3a5dfd3a55fc@nixpkgs.nixlore.dev>
+In-Reply-To: <163123@nixpkgs.nixlore.dev>
+References: <163123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163123/commits/3a5dfd3a55fc20c779896fdc78099d92db54a1b8
 X-GitHub-Login: mvisonneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding myself as part of the maintainers list
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Maxime VISONNEAU <maxime.visonneau@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163123
-base-commit: 94342fb23b22aaf02ca4e88fa673f6063c87cdd8
+ maintainers/maintainer-list.nix                       | 11 +++++++++++
+ .../prometheus/gitlab-ci-pipelines-exporter.nix       |  2 +-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e803c5ceb4d3..dd9dd76f127c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8544,6 +8544,17 @@
+     githubId = 25388474;
+     name = "Matej Urbas";
+   };
++  mvisonneau = {
++    name = "Maxime VISONNEAU";
++    email = "maxime@visonneau.fr";
++    matrix = "@maxime:visonneau.fr";
++    github = "mvisonneau";
++    githubId = 1761583;
++    keys = [{
++      longkeyid = "rsa4096/0x150D6F0AE9198D24";
++      fingerprint = "EC63 0CEA E8BC 5EE5 5C58  F2E3 150D 6F0A E919 8D24";
++    }];
++  };
+   mvnetbiz = {
+     email = "mvnetbiz@gmail.com";
+     matrix = "@mvtva:matrix.org";
+diff --git a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+index 38976521c0f7..840234a0307f 100644
+--- a/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/gitlab-ci-pipelines-exporter.nix
+@@ -19,6 +19,6 @@ buildGoModule rec {
+     description = "Prometheus / OpenMetrics exporter for GitLab CI pipelines insights";
+     homepage = "https://github.com/mvisonneau/gitlab-ci-pipelines-exporter";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.mmahut ];
++    maintainers = with maintainers; [ mmahut mvisonneau ];
+   };
+ }
