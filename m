@@ -1,18 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.43.0 -> 1.47.0
-Date: Mon, 07 Mar 2022 19:34:31 +0000
-Message-ID: <162093.c1061058299@nixpkgs.nixlore.dev>
-In-Reply-To: <162093@nixpkgs.nixlore.dev>
-References: <162093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haste-server: init at 3dcc43578b99dbafac35dece9d774ff2af39e8d0
+Date: Mon, 07 Mar 2022 19:45:28 +0000
+Message-ID: <162509.rc821046135@nixpkgs.nixlore.dev>
+In-Reply-To: <162509.rc821019052@nixpkgs.nixlore.dev>
+References: <162509@nixpkgs.nixlore.dev> <162509.rc821019052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162093#issuecomment-1061058299
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162509#discussion_r821046135
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I will ask you to **not** edit my messages please.
-There is no valid reason for your edits here.
+> diff --git a/nixos/modules/services/editors/haste.nix b/nixos/modules/services/editors/haste.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +        rateLimits = {
+> +          categories = {
+> +            normal = {
+> +              totalRequests = 500;
+> +              every = 60000;
+> +            };
+> +          };
+> +        };
 
-If you want to launch `ofborg` commands you do that by posting a new comment under your own username.
+You probably want something similar to this:
+
+https://github.com/NixOS/nixpkgs/blob/47cd6702934434dd02bc53a67dbce3e5493e33a2/nixos/modules/services/mail/davmail.nix#L61-L81
