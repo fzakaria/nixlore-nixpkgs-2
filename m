@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Mon, 07 Mar 2022 13:39:01 +0000
-Message-ID: <119942.rc820710941@nixpkgs.nixlore.dev>
-In-Reply-To: <119942.patch.0e00acafe9dc@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev> <119942.patch.0e00acafe9dc@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 15:09:31 +0000
+Message-ID: <119942.rc820798258@nixpkgs.nixlore.dev>
+In-Reply-To: <119942.rc820710941@nixpkgs.nixlore.dev>
+References: <119942@nixpkgs.nixlore.dev> <119942.rc820710941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r820710941
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r820798258
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          <literal>finalAttrs.public</literal> containing the final
 > +          package, including attributes such as the output paths and
 
-Reading this now, I agree with @lilyball  that `package` or `finalPackage` would be a better name for this attribute.
+(would also help in functions like `testVersion`)
