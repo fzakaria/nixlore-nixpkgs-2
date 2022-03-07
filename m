@@ -1,13 +1,13 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE.md: Request PRs describe themselves
-Date: Mon, 07 Mar 2022 17:55:02 +0000
-Message-ID: <162790.rc820958274@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 18:09:38 +0000
+Message-ID: <162790.rc820971553@nixpkgs.nixlore.dev>
 In-Reply-To: <162790.rc820952748@nixpkgs.nixlore.dev>
 References: <162790@nixpkgs.nixlore.dev> <162790.rc820952748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r820958274
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162790#discussion_r820971553
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -###### Motivation for this change
 > +###### Description of this change
 
-Have a look at the thread in my review. Really both options are so similar that it might as well be decided by a PRNG.
+> Don't the commit messages already describe the change?
+
+Yes, but many PRs have multiple commits and therefore a description that summarizes them all is nice to have. Also, most people automatically state why they are doing things when asked about describing, provided that they have a motivation worth stating.
