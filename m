@@ -1,29 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haste-server: init at 3dcc43578b99dbafac35dece9d774ff2af39e8d0
-Date: Mon, 07 Mar 2022 13:55:53 +0000
-Message-ID: <162509.rc820725833@nixpkgs.nixlore.dev>
-In-Reply-To: <162509.rc820644786@nixpkgs.nixlore.dev>
-References: <162509@nixpkgs.nixlore.dev> <162509.rc820644786@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_himalaya:_0.5.5_=E2=86=92_0.5.8?=
+Date: Mon, 07 Mar 2022 14:00:11 +0000
+Message-ID: <162465.c1060717286@nixpkgs.nixlore.dev>
+In-Reply-To: <162465@nixpkgs.nixlore.dev>
+References: <162465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162509#discussion_r820725833
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162465#issuecomment-1060717286
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/haste-server/default.nix b/pkgs/servers/haste-server/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +, makeWrapper
-> +, nodejs
-> +, pkgs
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "haste-server";
-> +  version = "3dcc43578b99dbafac35dece9d774ff2af39e8d0";
-
-See https://github.com/NixOS/nixpkgs/pull/162509#issuecomment-1057166504
-
-If you figure out how to make update script be able to convert date into ref and back, go for it, but I for one think that's lunacy.
+Caught something a second too late: It would be nice if the reasoning for the `--lib` was documented in a comment. You don't necessarily need to change that now, but it's something to keep in mind for the next time. It's always good to document these things. In this case it may be useful for future contributors that may want to enable integration tests.
