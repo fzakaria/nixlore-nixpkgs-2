@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.samsungtvws: 2.1.0 -> 2.2.0
-Date: Mon, 07 Mar 2022 15:26:50 +0000
-Message-ID: <163163.patch.31ba0b89f981@nixpkgs.nixlore.dev>
-In-Reply-To: <163163@nixpkgs.nixlore.dev>
-References: <163163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 21.3.5 -> 22.0.0
+Date: Mon, 07 Mar 2022 15:28:02 +0000
+Message-ID: <163097.c1060811375@nixpkgs.nixlore.dev>
+In-Reply-To: <163097@nixpkgs.nixlore.dev>
+References: <163097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163163/commits/31ba0b89f981f3160c8344899f46842c3e098530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163097#issuecomment-1060811375
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/samsungtvws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/samsungtvws/default.nix b/pkgs/development/python-modules/samsungtvws/default.nix
-index 06631fe6c55d..0d25885e537b 100644
---- a/pkgs/development/python-modules/samsungtvws/default.nix
-+++ b/pkgs/development/python-modules/samsungtvws/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "samsungtvws";
--  version = "2.1.0";
-+  version = "2.2.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-b6nlOJgrlUDgsjYzr2nOntPTRWIjh4JUWP+UzsdiqgU=";
-+    sha256 = "sha256-yTRRcY3PTmhNku7kfrG2ff1i4hEow6JaiBvq0Ic19uI=";
-   };
- 
-   propagatedBuildInputs = [
+vendor hash didn't change, works, tested locally
