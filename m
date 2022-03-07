@@ -1,13 +1,13 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soundconverter: init at 4.0.3
-Date: Mon, 07 Mar 2022 08:49:13 +0000
-Message-ID: <152733.rc820489067@nixpkgs.nixlore.dev>
-In-Reply-To: <152733.rc820280385@nixpkgs.nixlore.dev>
-References: <152733@nixpkgs.nixlore.dev> <152733.rc820280385@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 09:19:29 +0000
+Message-ID: <152733.rc820512816@nixpkgs.nixlore.dev>
+In-Reply-To: <152733.rc820280024@nixpkgs.nixlore.dev>
+References: <152733@nixpkgs.nixlore.dev> <152733.rc820280024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r820489067
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152733#discussion_r820512816
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
 > @@ -0,0 +1,89 @@
 > [...]
-> +  '';
-> +
-> +  preCheck = let
-> +    self = { outPath = "$out"; name = "${pname}-${version}"; };
-> +    xdgPaths = lib.concatMapStringsSep ":" glib.getSchemaDataDirPath;
-> +  in ''
-> +    export HOME=$TMPDIR
-> +    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${xdgPaths [gtk3 gsettings-desktop-schemas self]}
+> +    gtk3
+> +    fdk-aac-encoder
+> +    gobject-introspection
+> +    gst_all_1.gst-libav
+> +    gst_all_1.gst-plugins-base
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-ugly
+> +    (gst_all_1.gst-plugins-bad.override { inherit faacSupport; })
 
-I have to pass both `outPath` and `name` to `getSchemaDataDirPath` to get the path, so I think this solution is fine.
+> > Please move this to top-level.
+>
+> Top level of what? I'm not sure what you mean.
 
-I already had a whole discussion about it [here](https://github.com/NixOS/nixpkgs/pull/152733#r777246637), and now you're suggesting the opposite of what the other guy did.
+I think this is OK as it is here.
