@@ -1,41 +1,53 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: 5.8 -> 5.8.1
-Date: Mon, 07 Mar 2022 12:13:27 +0000
-Message-ID: <163139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: 5.8 -> 5.8.1
+Date: Mon, 07 Mar 2022 12:13:28 +0000
+Message-ID: <163139.patch.f7b247b1d1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <163139@nixpkgs.nixlore.dev>
+References: <163139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163139/commits/f7b247b1d1e67c4b429d47a19bfaa3d0dba2b6a6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CVE-2021-45444
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2021-45444
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163139
-base-commit: e284b8d4d5e5058f324d10eff9711ee6629e11fb
+ pkgs/shells/zsh/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 71f95472bb44..5a2c0d050ce0 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -13,7 +13,7 @@
+ , buildPackages }:
+ 
+ let
+-  version = "5.8";
++  version = "5.8.1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -22,19 +22,12 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/zsh/zsh-${version}.tar.xz";
+-    sha256 = "09yyaadq738zlrnlh1hd3ycj1mv3q5hh4xl1ank70mjnqm6bbi6w";
++    sha256 = "sha256-tpc1ILrOYAtHeSACabHl155fUFrElSBYwRrVu/DdmRk=";
+   };
+ 
+   patches = [
+     # fix location of timezone data for TZ= completion
+     ./tz_completion.patch
+-    # This commit will be released with the next version of zsh
+-    (fetchpatch {
+-      name = "fix-git-stash-drop-completions.patch";
+-      url = "https://github.com/zsh-users/zsh/commit/754658aff38e1bdf487c58bec6174cbecd019d11.patch";
+-      sha256 = "sha256-ud/rLD+SqvyTzT6vwOr+MWH+LY5o5KACrU1TpmL15Lo=";
+-      excludes = [ "ChangeLog" ];
+-    })
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook perl groff texinfo ]
