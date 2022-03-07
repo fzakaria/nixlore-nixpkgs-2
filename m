@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haste-server: init at 3dcc43578b99dbafac35dece9d774ff2af39e8d0
-Date: Mon, 07 Mar 2022 19:06:55 +0000
-Message-ID: <162509.rc821017488@nixpkgs.nixlore.dev>
-In-Reply-To: <162509.rc820645234@nixpkgs.nixlore.dev>
-References: <162509@nixpkgs.nixlore.dev> <162509.rc820645234@nixpkgs.nixlore.dev>
+Date: Mon, 07 Mar 2022 19:09:18 +0000
+Message-ID: <162509.rc821019052@nixpkgs.nixlore.dev>
+In-Reply-To: <162509.patch.a1cbf8cfffc0@nixpkgs.nixlore.dev>
+References: <162509@nixpkgs.nixlore.dev> <162509.patch.a1cbf8cfffc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162509#discussion_r821017488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162509#discussion_r821019052
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/haste-server/default.nix b/pkgs/servers/haste-server/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/nixos/modules/services/editors/haste.nix b/nixos/modules/services/editors/haste.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +      }));
-> +    in
-> +    ''
-> +      runHook postInstall
-> +
-> +      mkdir -p $out/share
-> +      cp -ra . $out/share/haste-server
-> +      cp -ra ${nodeDependencies}/lib/node_modules $out/share/haste-server/node_modules
+> +        rateLimits = {
+> +          categories = {
+> +            normal = {
+> +              totalRequests = 500;
+> +              every = 60000;
+> +            };
+> +          };
+> +        };
 
-node_modules can be quiet big and doing ln will be way faster even if we need to pull two derivations.
+Will something like this merge how you want them to if the user provides other key-values here?
