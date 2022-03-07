@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylru: add pythonImportsCheck
-Date: Mon, 07 Mar 2022 08:28:09 +0000
-Message-ID: <163112.c1060322819@nixpkgs.nixlore.dev>
-In-Reply-To: <163112@nixpkgs.nixlore.dev>
-References: <163112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: rename name to pname
+Date: Mon, 07 Mar 2022 08:39:58 +0000
+Message-ID: <163068.r901377961@nixpkgs.nixlore.dev>
+In-Reply-To: <163068@nixpkgs.nixlore.dev>
+References: <163068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163112#issuecomment-1060322819
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163068#pullrequestreview-901377961
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163112` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+LGTM
 
-- octoprint
-- python310Packages.pylru
-- python39Packages.pylru
+Reviewed-by: drupol <drupol@users.noreply.github.com>
