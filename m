@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-kms: 2.11.0 -> 2.11.1
-Date: Tue, 08 Mar 2022 14:13:19 +0000
-Message-ID: <163326.merged.1646748799@nixpkgs.nixlore.dev>
-In-Reply-To: <163326@nixpkgs.nixlore.dev>
-References: <163326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamesdsp: add PulseAudio support
+Date: Tue, 08 Mar 2022 14:13:37 +0000
+Message-ID: <163170.rc821701830@nixpkgs.nixlore.dev>
+In-Reply-To: <163170.rc821590974@nixpkgs.nixlore.dev>
+References: <163170@nixpkgs.nixlore.dev> <163170.rc821590974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163326
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163170#discussion_r821701830
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 637cb11571d6c1d014aa52cc4818444ebf4a14a5.
+> diff --git a/pkgs/applications/audio/jamesdsp/default.nix b/pkgs/applications/audio/jamesdsp/default.nix
+> @@ -2,18 +2,27 @@
+> [...]
+> +, copyDesktopItems
+> +, wrapGAppsHook
+> +, usePipewire ? false
+> +, usePulseaudio ? false
+>  }:
+>  
+> -mkDerivation rec{
+> +mkDerivation rec {
+
+looks good, already added
