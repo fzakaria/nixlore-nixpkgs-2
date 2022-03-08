@@ -1,26 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goflow: init at 3.4.3
-Date: Tue, 08 Mar 2022 17:44:35 +0000
-Message-ID: <162746.rc821915092@nixpkgs.nixlore.dev>
-In-Reply-To: <162746.rc821893641@nixpkgs.nixlore.dev>
-References: <162746@nixpkgs.nixlore.dev> <162746.rc821893641@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_4.12.0_?= =?utf-8?q?=E2=86=92_4.12.1?=
+Date: Tue, 08 Mar 2022 17:55:09 +0000
+Message-ID: <162857.c1062048649@nixpkgs.nixlore.dev>
+In-Reply-To: <162857@nixpkgs.nixlore.dev>
+References: <162857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162746#discussion_r821915092
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162857#issuecomment-1062048649
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/goflow/default.nix b/pkgs/tools/networking/goflow/default.nix
-> @@ -0,0 +1,26 @@
-> +{ buildGoModule
-> +, fetchFromGitHub
-> +, lib
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "goflow";
-> +  version = "3.4.2";
+##### Reviewed points
 
-Squash the changes and we're good to go.
+- [ ] package name fits guidelines
+- [ ] package version fits guidelines
+- [X] package build on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] all depending packages build
+
+##### Comments
+
+It's `ocaml-ng.ocamlPackages_4_12.ocaml` and not `ocaml-ng.ocamlPackages_4_12_1.ocaml` because this is only a patch, right? So it's safe to disguise 4.12.1 as 4.12.
