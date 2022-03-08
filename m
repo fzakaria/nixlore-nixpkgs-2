@@ -1,44 +1,64 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/captive-browser: add to menu bar
-Date: Tue, 08 Mar 2022 03:59:04 +0000
-Message-ID: <163252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/captive-browser: add to menu bar
+Date: Tue, 08 Mar 2022 03:59:05 +0000
+Message-ID: <163252.patch.7cf02a128283@nixpkgs.nixlore.dev>
+In-Reply-To: <163252@nixpkgs.nixlore.dev>
+References: <163252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163252/commits/7cf02a128283782c39fd8dc0611053c1ab091391
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The captive browser is a GUI application and yet doesn't create an entry in the
-launcher menu, so fix that.
-
-If anybody has any better ideas for the icon, I'm all ears.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163252
-base-commit: 1e6453bb4475a3699ff18ce55c5d9822d93c8b96
+ nixos/modules/programs/captive-browser.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+index dc054504ea48..aad554c2bd66 100644
+--- a/nixos/modules/programs/captive-browser.nix
++++ b/nixos/modules/programs/captive-browser.nix
+@@ -1,8 +1,12 @@
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+ let
+   cfg = config.programs.captive-browser;
++
++  inherit (lib)
++    concatStringsSep escapeShellArgs optionalString
++    literalExpression mkEnableOption mkIf mkOption mkOptionDefault types;
++
+   browserDefault = chromium: concatStringsSep " " [
+     ''env XDG_CONFIG_HOME="$PREV_CONFIG_HOME"''
+     ''${chromium}/bin/chromium''
+@@ -15,6 +19,15 @@ let
+     ''-no-default-browser-check''
+     ''http://cache.nixos.org/''
+   ];
++
++  desktopItem = pkgs.makeDesktopItem {
++    name = "captive-browser";
++    desktopName = "Captive Portal Browser";
++    exec = "/run/wrappers/bin/captive-browser";
++    icon = "nix-snowflake";
++    categories = [ "Network" ];
++  };
++
+ in
+ {
+   ###### interface
+@@ -84,6 +97,11 @@ in
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
++    environment.systemPackages = [
++      (pkgs.runCommandNoCC "captive-browser-desktop-item" { } ''
++        install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*.desktop
++      '')
++    ];
+ 
+     programs.captive-browser.dhcp-dns =
+       let
