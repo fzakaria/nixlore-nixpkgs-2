@@ -1,23 +1,17 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Steam native remove
-Date: Tue, 08 Mar 2022 07:54:10 +0000
-Message-ID: <161997.rc821404185@nixpkgs.nixlore.dev>
-In-Reply-To: <161997.patch.9bb15c8ca53c@nixpkgs.nixlore.dev>
-References: <161997@nixpkgs.nixlore.dev> <161997.patch.9bb15c8ca53c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-autosuggestions: ZSH_AUTOSUGGEST_STRATEGY array
+Date: Tue, 08 Mar 2022 09:58:50 +0000
+Message-ID: <161701.c1061601255@nixpkgs.nixlore.dev>
+In-Reply-To: <161701@nixpkgs.nixlore.dev>
+References: <161701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161997#discussion_r821404185
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161701#issuecomment-1061601255
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/steam.section.md b/doc/builders/packages/steam.section.md
-> @@ -56,7 +56,7 @@ Use `programs.steam.enable = true;` if you want to add steam to systemPackages a
->  
->  ## steam-run {#sec-steam-run}
->  
-> -The FHS-compatible chroot used for Steam can also be used to run other Linux games that expect a FHS environment. To use it, install the `steam-run-native` package and run the game with
-> +The FHS-compatible chroot used for Steam can also be used to run other Linux games that expect a FHS environment. To use it, install the `steam-run` package and run the game with
-
-Since the non-native is non-free, is there any alternative for programs expecting an FHS environment?
+the line is now 
+`export ZSH_AUTOSUGGEST_STRATEGY=(history match_prev_cmd)`
+so its correct now https://github.com/zsh-users/zsh-autosuggestions#suggestion-strategy
