@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "ryanswrt" <ryanswrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-parser: fix build on armv7l-linux
-Date: Mon, 07 Mar 2022 21:17:56 +0000
-Message-ID: <158419.c1061145866@nixpkgs.nixlore.dev>
-In-Reply-To: <158419@nixpkgs.nixlore.dev>
-References: <158419@nixpkgs.nixlore.dev>
+Subject: Re: nim: `nimsuggest` can't open standard library
+Date: Tue, 08 Mar 2022 07:14:23 +0000
+Message-ID: <158456.c1061477519@nixpkgs.nixlore.dev>
+In-Reply-To: <158456@nixpkgs.nixlore.dev>
+References: <158456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158419#issuecomment-1061145866
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158456#issuecomment-1061477519
+X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr just checking back in on this. are any other changes needed for merge?
+I have a quick and dirty fix here - https://github.com/TheAncientGoat/nixpkgs/commit/6a627f415d6361be0d292f9e3691687c129bf639 ; probably better to fix the root cause as to why nimsuggest expects the stdlibrary to be at that particular path though
