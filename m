@@ -1,30 +1,44 @@
 From: "bastomiadi" <bastomiadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: can't install mysql-workbench because dependency used older python
-Date: Tue, 08 Mar 2022 05:00:50 +0000
-Message-ID: <163258@nixpkgs.nixlore.dev>
+Subject: Cant install vscode 1.65
+Date: Tue, 08 Mar 2022 05:04:05 +0000
+Message-ID: <163259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163259
 X-GitHub-Login: bastomiadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Error when building mysql-workbench
+A clear and concise description of what the bug is.
+Error when install vscode
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. add mysql-workbench in : sudo nano /etc/nixos/configuration.nix 
-2. then sudo nixos-rebuild switch
-3. pynacl-1.4.0 must be using 3.7 python version or newer (3.9) not 2.x, check here : https://python.on-nix.com/
+1. add vscode in : /etc/nixos/configuration.nix
+2. then run : sudo nixos-rebuild switch
 
 ### Expected behavior
-Can Install mysql-workbench in nix-system,
-Update this package for suitable using installed phyton in machine
+Can install vscode 1.65
 
 ### Screenshots
-![Screenshot_20220306_043906](https://user-images.githubusercontent.com/13336571/157168936-b209a111-8e5b-486c-a7ab-b1aca41b3389.png)
+building '/nix/store/6nhb2566lbk9fbh0wyp2cdy5x4wpxn7b-VSCode_1.65.0_linux-x64.tar.gz.drv'...
+
+trying https://update.code.visualstudio.com/1.65.0/linux-x64/stable
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   134  100   134    0     0    396      0 --:--:-- --:--:-- --:--:--   397
+  2  104M    2 2240k    0     0   9902      0  3:04:25  0:03:51  3:00:34     0
+curl: (56) OpenSSL SSL_read: Connection reset by peer, errno 104
+error: cannot download VSCode_1.65.0_linux-x64.tar.gz from any mirror
+builder for '/nix/store/6nhb2566lbk9fbh0wyp2cdy5x4wpxn7b-VSCode_1.65.0_linux-x64.tar.gz.drv' failed with exit code 1
+cannot build derivation '/nix/store/07np3wvn9fxscri4mzrfd50hvwaalmbf-vscode-1.65.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/kcjbzc483bva0q1isbh7gakxipwd396s-system-path.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ba15f8929m2ciypnc7rjnvmqa7f208bq-nixos-system-nugrohoeku-21.11.336340.2ebb6c1e5ae.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ba15f8929m2ciypnc7rjnvmqa7f208bq-nixos-system-nugrohoeku-21.11.336340.2ebb6c1e5ae.drv' failed
+
+### Notify maintainers
 
 ### Metadata
 bastomi@nugrohoeku:~/ > nix-shell -p nix-info --run "nix-info -m"
@@ -38,4 +52,4 @@ bastomi@nugrohoeku:~/ > nix-shell -p nix-info --run "nix-info -m"
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/163258
+GitHub: https://github.com/NixOS/nixpkgs/issues/163259
