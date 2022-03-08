@@ -1,31 +1,19 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraria-server: ofborg test 2
-Date: Tue, 08 Mar 2022 10:05:17 +0000
-Message-ID: <163297.patch.84bd445f18df@nixpkgs.nixlore.dev>
-In-Reply-To: <163297@nixpkgs.nixlore.dev>
-References: <163297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-speech: 2.13.0 -> 2.13.1
+Date: Tue, 08 Mar 2022 10:05:27 +0000
+Message-ID: <163231.r902801830@nixpkgs.nixlore.dev>
+In-Reply-To: <163231@nixpkgs.nixlore.dev>
+References: <163231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163297/commits/84bd445f18dfe9b59e487b33c578f84dc9105c65
-X-GitHub-Login: KrokodileGlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163231#pullrequestreview-902801830
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/terraria-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
-index e66210eab8e3..8831957be0d3 100644
---- a/pkgs/games/terraria-server/default.nix
-+++ b/pkgs/games/terraria-server/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     runHook preInstall
--    # 1
-+    # 2
-     mkdir -p $out/bin
-     cp -r Linux $out/
-     chmod +x "$out/Linux/TerrariaServer.bin.x86_64"
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
