@@ -1,23 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitkraken: 8.3.0 -> 8.3.3
-Date: Tue, 08 Mar 2022 15:58:45 +0000
-Message-ID: <162753.c1061933949@nixpkgs.nixlore.dev>
-In-Reply-To: <162753@nixpkgs.nixlore.dev>
-References: <162753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
+Date: Tue, 08 Mar 2022 16:26:24 +0000
+Message-ID: <162947.c1061962319@nixpkgs.nixlore.dev>
+In-Reply-To: <162947@nixpkgs.nixlore.dev>
+References: <162947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162753#issuecomment-1061933949
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#issuecomment-1061962319
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gitkraken
-
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] all depending packages build
+Has anybody successfully built this yet? My machine crashed midway through because it was choking on memory. 16 GB + 12 GiB swap weren't enough. I was using the computer too tho.
