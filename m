@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i2pd: fix dataDir placement, add log & logFile options
-Date: Tue, 08 Mar 2022 10:35:06 +0000
-Message-ID: <147063.c1061634697@nixpkgs.nixlore.dev>
-In-Reply-To: <147063@nixpkgs.nixlore.dev>
-References: <147063@nixpkgs.nixlore.dev>
+Subject: Re: Printer is not recognized when SANE is enabled
+Date: Tue, 08 Mar 2022 21:02:39 +0000
+Message-ID: <147217.c1062205713@nixpkgs.nixlore.dev>
+In-Reply-To: <147217@nixpkgs.nixlore.dev>
+References: <147217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147063#issuecomment-1061634697
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147217#issuecomment-1062205713
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a use-case for changing the log destination? I think probably everyone will want to log to systemd on NixOS.
+Looks like https://github.com/OpenPrinting/cups/issues/314#issuecomment-1014325640 is the proper solution. @jeeger would you mind giving it a try? It's hard to test without affected hardware...
