@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.imap-tools: 0.51.1 -> 0.52.0
-Date: Tue, 08 Mar 2022 07:44:25 +0000
-Message-ID: <163277.patch.7cf418c1352c@nixpkgs.nixlore.dev>
-In-Reply-To: <163277@nixpkgs.nixlore.dev>
-References: <163277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.50.0 -> 1.51.1
+Date: Tue, 08 Mar 2022 07:45:22 +0000
+Message-ID: <163266.r902650018@nixpkgs.nixlore.dev>
+In-Reply-To: <163266@nixpkgs.nixlore.dev>
+References: <163266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163277/commits/7cf418c1352c63527ac9f9ee9e7bfe95b505a7d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163266#pullrequestreview-902650018
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index 866721b09f5b..ecd8cb15bf1e 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "0.51.1";
-+  version = "0.52.0";
- 
-   disabled = isPy27;
- 
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "ikvk";
-     repo = "imap_tools";
-     rev = "v${version}";
--    hash = "sha256-ppxQtFK7U006z7qonm3B5gN99CHB9mEX3l0XjrhZQo8=";
-+    hash = "sha256-la2+cpTnHZQn/FXtySp+3zDCBTONiLC16Tm+hDiIERc=";
-   };
- 
-   checkInputs = [
+builds and runs fine
+
+Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
