@@ -1,41 +1,105 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irpf: init at 2022-1.0
-Date: Tue, 08 Mar 2022 16:58:39 +0000
-Message-ID: <163352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irpf: init at 2022-1.0
+Date: Tue, 08 Mar 2022 16:58:40 +0000
+Message-ID: <163352.patch.899f1131d406@nixpkgs.nixlore.dev>
+In-Reply-To: <163352@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352/commits/899f1131d406ee4881b8e3962b14f06e2219cb87
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I wrote this derivation to be able to use the software to write and submit  income tax reports officially in my country, Brazil. I hope it can help my nix maniacs compatriots.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163352
-base-commit: aee602ac0ee907c7b7d0a15c815b29d098a0bbd7
+ pkgs/applications/finance/irpf/default.nix | 66 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/applications/finance/irpf/default.nix
+
+diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
+new file mode 100644
+index 000000000000..e7ac78da18ef
+--- /dev/null
++++ b/pkgs/applications/finance/irpf/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenvNoCC
++, fetchzip
++, copyDesktopItems
++, jdk11
++, makeDesktopItem
++, makeWrapper
++, unzip
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "irpf";
++  version = "2022-1.0";
++
++  src = let
++    year = lib.head (lib.splitVersion version);
++  in fetchzip {
++    url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${version}.zip";
++    sha256 = "0h8f51ilvg7m6hlx0y5mpxhac90p32ksbrffw0hxdqbilgjz1s68";
++  };
++
++  nativeBuildInputs = [ unzip makeWrapper copyDesktopItems ];
++
++  desktopItems = [
++    (makeDesktopItem rec {
++      name = pname;
++      exec = pname;
++      icon = "rfb64";
++      desktopName = "Imposto de Renda Pessoa Física";
++      comment = "Programa Oficial da Receita para elaboração do IRPF";
++      categories = [ "Office" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    BASEDIR="$out/share/${pname}"
++    mkdir -p "$BASEDIR"
++
++    cp -r help lib lib-modulos "$BASEDIR"
++
++    install -Dm755 irpf.jar "$BASEDIR/${pname}.jar"
++    install -Dm644 Leia-me.htm offline.png online.png pgd-updater.jar "$BASEDIR"
++
++    makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
++      --add-flags "-Dawt.useSystemAAFontSettings=on" \
++      --add-flags "-Dswing.aatext=true" \
++      --add-flags "-jar $BASEDIR/${pname}.jar" \
++      --set _JAVA_AWT_WM_NONREPARENTING 1 \
++      --set AWT_TOOLKIT MToolkit
++
++    mkdir -p $out/share/pixmaps
++    unzip -j lib/ppgd-icones-4.0.jar icones/rfb64.png -d $out/share/pixmaps
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Programa Oficial da Receita para elaboração do IRPF";
++    homepage = "https://www.gov.br/receitafederal/pt-br";
++    license = licenses.unfree;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ atila ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f0204a518d3..02cfb038a50c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3373,6 +3373,8 @@ with pkgs;
+ 
+   iotools = callPackage ../tools/misc/iotools { };
+ 
++  irpf = callPackage ../applications/finance/irpf { };
++
+   jellycli = callPackage ../applications/audio/jellycli { };
+ 
+   jellyfin = callPackage ../servers/jellyfin { };
