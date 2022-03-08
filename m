@@ -1,16 +1,32 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/gear: 21.12.2 -> 21.12.3
-Date: Tue, 08 Mar 2022 19:04:19 +0000
-Message-ID: <163079.c1062106300@nixpkgs.nixlore.dev>
-In-Reply-To: <163079@nixpkgs.nixlore.dev>
-References: <163079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Tue, 08 Mar 2022 19:05:03 +0000
+Message-ID: <163352.rc821979893@nixpkgs.nixlore.dev>
+In-Reply-To: <163352.patch.899f1131d406@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev> <163352.patch.899f1131d406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163079#issuecomment-1062106300
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r821979893
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "irpf";
+> +  version = "2.22.1.0";
+> +
+> +  src = fetchzip rec {
+> +    url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${year}-1.0.zip";
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+```suggestion
+  src = let
+      year = lib.head (lib.splitVersion version);
+  in fetchzip {
+    url = "https://downloadirpf.receita.fazenda.gov.br/irpf/${year}/irpf/arquivos/IRPF${version}.zip";
+```
