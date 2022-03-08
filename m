@@ -1,38 +1,29 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] zchunk: 1.1.16 -> 1.2.0
-Date: Tue, 08 Mar 2022 01:32:40 +0000
-Message-ID: <163232.patch.054ad3e47e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] zchunk: broken on Darwin
+Date: Tue, 08 Mar 2022 01:32:41 +0000
+Message-ID: <163232.patch.c8021081cf7f@nixpkgs.nixlore.dev>
 In-Reply-To: <163232@nixpkgs.nixlore.dev>
 References: <163232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163232/commits/054ad3e47e8fd9c433975b4f1924e5e18fa95d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163232/commits/c8021081cf7fc2b125de751342b1580ff3a342d8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zchunk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/zchunk/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/zchunk/default.nix b/pkgs/development/libraries/zchunk/default.nix
-index c2ddda7a6c5f..99fbb84ed28b 100644
+index 99fbb84ed28b..c639eb7b30e9 100644
 --- a/pkgs/development/libraries/zchunk/default.nix
 +++ b/pkgs/development/libraries/zchunk/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zchunk";
--  version = "1.1.16";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "zchunk";
-     repo = pname;
-     rev = version;
--    hash = "sha256-+8FkivLTZXdu0+1wu+7T98y6rQzIHbG9l15Abrbln1o=";
-+    hash = "sha256-7H1WF5VkpA65xCdEa0Sw4r4jj+kGhDVCMr5AeE+3Ii4=";
+@@ -47,5 +47,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin; # does not find argp-standalone
    };
- 
-   nativeBuildInputs = [
+ }
