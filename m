@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook_xml_dtd,docbook_xml_ebnf_dtd,xhtml1: replace name with pname&version
-Date: Tue, 08 Mar 2022 15:03:02 +0000
-Message-ID: <163137.c1061872673@nixpkgs.nixlore.dev>
-In-Reply-To: <163137@nixpkgs.nixlore.dev>
-References: <163137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.persistent: 4.7.0 -> 4.8.0
+Date: Tue, 08 Mar 2022 15:09:11 +0000
+Message-ID: <163302.r903150955@nixpkgs.nixlore.dev>
+In-Reply-To: <163302@nixpkgs.nixlore.dev>
+References: <163302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163137#issuecomment-1061872673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163302#pullrequestreview-903150955
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was just an idea. We can also do that later.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
