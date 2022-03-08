@@ -1,15 +1,19 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Tue, 08 Mar 2022 19:46:16 +0000
-Message-ID: <163066.c1062140058@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-language: 2.4.0 -> 2.4.1
+Date: Tue, 08 Mar 2022 19:50:44 +0000
+Message-ID: <163349.r903505562@nixpkgs.nixlore.dev>
+In-Reply-To: <163349@nixpkgs.nixlore.dev>
+References: <163349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1062140058
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163349#pullrequestreview-903505562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also wanted to note that I've reported the issue upstream now (https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/214), maybe a few more log dumps from other people with this issue will help the developers over there
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
