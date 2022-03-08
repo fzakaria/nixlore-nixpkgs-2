@@ -1,41 +1,63 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edk2: 202108 -> 202202
-Date: Tue, 08 Mar 2022 12:51:44 +0000
-Message-ID: <163317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: 202108 -> 202202
+Date: Tue, 08 Mar 2022 12:51:45 +0000
+Message-ID: <163317.patch.eb74129b8ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <163317@nixpkgs.nixlore.dev>
+References: <163317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163317/commits/eb74129b8ec39c3ec3627603f2dbc23dfe91103d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested booting a VM with OVMF.fd.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163317
-base-commit: 14543803139758bf9f0d1eb6ce3c78bddd7b8a06
+ pkgs/development/compilers/edk2/default.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index e60d647f6d38..47ea90482b6d 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -33,7 +33,7 @@ buildType = if stdenv.isDarwin then
+ 
+ edk2 = buildStdenv.mkDerivation {
+   pname = "edk2";
+-  version = "202108";
++  version = "202202";
+ 
+   # submodules
+   src = fetchFromGitHub {
+@@ -41,21 +41,9 @@ edk2 = buildStdenv.mkDerivation {
+     repo = "edk2";
+     rev = "edk2-stable${edk2.version}";
+     fetchSubmodules = true;
+-    sha256 = "1ps244f7y43afxxw6z95xscy24f9mpp8g0mfn90rd4229f193ba2";
++    sha256 = "0srmhi6c27n5vyl01nhh0fq8k4vngbwn79siyjvcacjbj2ivhh8d";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for gcc-11 build.
+-    (fetchpatch {
+-      name = "gcc-11-vla.patch";
+-      url = "https://github.com/google/brotli/commit/0a3944c8c99b8d10cc4325f721b7c273d2b41f7b.patch";
+-      sha256 = "10c6ibnxh4f8lrh9i498nywgva32jxy2c1zzvr9mcqgblf9d19pj";
+-      # Apply submodule patch to subdirectory: "a/" -> "BaseTools/Source/C/BrotliCompress/brotli/"
+-      stripLen = 1;
+-      extraPrefix = "BaseTools/Source/C/BrotliCompress/brotli/";
+-    })
+-  ];
+-
+   buildInputs = [ libuuid pythonEnv ];
+ 
+   makeFlags = [ "-C BaseTools" ]
+@@ -75,7 +63,7 @@ edk2 = buildStdenv.mkDerivation {
+ 
+   meta = with lib; {
+     description = "Intel EFI development kit";
+-    homepage = "https://sourceforge.net/projects/edk2/";
++    homepage = "https://github.com/tianocore/tianocore.github.io/wiki/EDK-II/";
+     license = licenses.bsd2;
+     platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" ];
+   };
