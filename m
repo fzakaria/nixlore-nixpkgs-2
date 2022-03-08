@@ -1,15 +1,30 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut-bin: 3.33.1 -> 3.43.0
-Date: Tue, 08 Mar 2022 11:21:05 +0000
-Message-ID: <161035.merged.1646738465@nixpkgs.nixlore.dev>
-In-Reply-To: <161035@nixpkgs.nixlore.dev>
-References: <161035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weylus: build from source and fix desktop shortcut
+Date: Tue, 08 Mar 2022 11:35:32 +0000
+Message-ID: <161052.rc821578828@nixpkgs.nixlore.dev>
+In-Reply-To: <161052.patch.72902b24f43c@nixpkgs.nixlore.dev>
+References: <161052@nixpkgs.nixlore.dev> <161052.patch.72902b24f43c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161035
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161052#discussion_r821578828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37615f690e22acb0e124bc4e78e2bda35571eadd.
+> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
+> @@ -1,71 +1,84 @@
+> [...]
+> +, pango
+> +, cmake
+> +, autoconf
+> +, libtool
+> +, nodePackages
+> +, ApplicationServices
+> +, Carbon
+> +, Cocoa
+
+```suggestion
+, Cocoa
+, VideoToolbox
+```
