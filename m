@@ -1,19 +1,21 @@
-From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nwg-shell nixos option
-Date: Tue, 08 Mar 2022 15:45:14 +0000
-Message-ID: <163345@nixpkgs.nixlore.dev>
+Subject: Re: grub splashImage w/o filename ext could fail nicer
+Date: Tue, 08 Mar 2022 15:50:53 +0000
+Message-ID: <163187.c1061925764@nixpkgs.nixlore.dev>
+In-Reply-To: <163187@nixpkgs.nixlore.dev>
+References: <163187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163345
-X-GitHub-Login: nova-nowiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163187#issuecomment-1061925764
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to have a simple way to install the [nwg-shell](https://github.com/nwg-piotr/nwg-shell) environment on nixos.
-It is from what I see so far the most advanced sway 'Desktop Environment'.
-It looks straightforward, stable and consistant.
-Some parts are already packaged in nixpkgs which should hopefully help in creating the nixos option.
+I can confirm your observations and agree with the issue.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163345
+Instead of failing with a Perl runtime issue, it should be detected that the image has no extension, and report something like:
+
+> The splashImage filename must contain an extension.
+
+Or better yet, *don't* require an extension, and detect the actual module needed in any other way, e.g. `file` to sniff out the image type.
