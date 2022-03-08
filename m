@@ -1,23 +1,23 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Tue, 08 Mar 2022 19:14:58 +0000
-Message-ID: <163066.c1062115073@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 0.37.1 -> 0.37.4
+Date: Tue, 08 Mar 2022 19:15:28 +0000
+Message-ID: <163260.r903468330@nixpkgs.nixlore.dev>
+In-Reply-To: <163260@nixpkgs.nixlore.dev>
+References: <163260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1062115073
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163260#pullrequestreview-903468330
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been having this issue, too, on unstable. What I've noticed is that, on reboot or logout/login, playing a video works just fine the first time. But on the second and subsequent times, video won't play. A stil image from the video is displayed, but the video doesn't play at all. 
+Approved.
 
-Here's what I see with `systemctl --user status wireplumber`: 
+Result of `nixpkgs-review pr 163260` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-Mar 08 13:53:56 jon-laptop wireplumber[7089]: Failed to set scheduler settings: Operation not permitted
-```
+  1 package built:
 
-For me, running `systemctl --user stop wireplumber.service` fixes this problem immediately. That is, videos suddenly start playing.
+- dolt
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
