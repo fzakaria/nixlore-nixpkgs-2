@@ -1,15 +1,17 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "lelongg" <lelongg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Tue, 08 Mar 2022 00:37:54 +0000
-Message-ID: <160733.c1061286066@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
+Date: Tue, 08 Mar 2022 10:47:23 +0000
+Message-ID: <160782.c1061644986@nixpkgs.nixlore.dev>
+In-Reply-To: <160782@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1061286066
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#issuecomment-1061644986
+X-GitHub-Login: lelongg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dhall-lsp-server` will replace the dependency on `haskell-lsp` with `lsp` as soon as https://github.com/dhall-lang/dhall-haskell/pull/2397 is merged and released
+> @IvarWithoutBones `nixpkgs-review` should work now. Hopefully this also fixes @lelongg's build.
+
+Tested again with `nix-shell --pure -p nixFlakes cacert --run 'NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:NixOS/nixpkgs/1026afe#rustdesk'` and the error is still the same. It does not bother me since your flake works great for me but that's very intriguing considering nix reproducibility promises, but with "--impure" anything is possible...
