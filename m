@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
-Date: Tue, 08 Mar 2022 17:04:42 +0000
-Message-ID: <161298.rc821878643@nixpkgs.nixlore.dev>
+Date: Tue, 08 Mar 2022 17:06:24 +0000
+Message-ID: <161298.rc821880158@nixpkgs.nixlore.dev>
 In-Reply-To: <161298.rc821829131@nixpkgs.nixlore.dev>
 References: <161298@nixpkgs.nixlore.dev> <161298.rc821829131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#discussion_r821878643
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#discussion_r821880158
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -        nativeBuildInputs = [ makeWrapper ];
 > +        nativeBuildInputs = [ makeBinaryWrapper ];
 
-> By branching here on platform, if someone using Linux adds a `--run`-flag (or another flag which is supported by makeWrapper but not makeBinaryWrapper), they could break the wrappers on macOS without noticing and without breaking them on Linux.
+> Good point but that also means that we can't use the wrapper for everything yet.
 
-Good point but that also means that we can't use the wrapper for everything yet.
+Yeah, but nobody is saying that we are going to switch everything to use this wrapper right now.
 
-----
+> Also this PR rebuilds more things than cewl.
 
-Also this PR rebuilds more things than cewl.
+The PR title is incorrectly but the commit message is correct(-ish).
