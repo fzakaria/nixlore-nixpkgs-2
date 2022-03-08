@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 0.14.2 -> 0.14.3
-Date: Tue, 08 Mar 2022 10:18:09 +0000
-Message-ID: <162800.rc821520453@nixpkgs.nixlore.dev>
-In-Reply-To: <162800.rc819907823@nixpkgs.nixlore.dev>
-References: <162800@nixpkgs.nixlore.dev> <162800.rc819907823@nixpkgs.nixlore.dev>
+Subject: Re: Frequent `Killed: 9` with rust on M1 Mac
+Date: Tue, 08 Mar 2022 11:09:07 +0000
+Message-ID: <162795.c1061663003@nixpkgs.nixlore.dev>
+In-Reply-To: <162795@nixpkgs.nixlore.dev>
+References: <162795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162800#discussion_r821520453
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162795#issuecomment-1061663003
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-> @@ -1,11 +1,11 @@
-> [...]
-> -  vendorSha256 = "sha256-cd2iNMxWmkSWqqkPLYocUG+fCUXoeUXEuGQxjUWQnXk=";
-> -  pkgsVersion = "0.9.0-4-gc875fbe";
-> -  extrasVersion = "0.7.0-2-gb4c9d21";
-> +  version = "0.14.3";
-> +  sha256 = "sha256-toEbWUZxnJkUe9jkZRdJrcPXu+CIh62fUKyX38OkXxU=";
-> +  vendorSha256 = "sha256-Pj1918TIOGfhkRiFEKkURL4xMFgWroiNsNU6yWzT8yk=";
-> +  pkgsVersion = "v0.9.0-6-gbfcc795";
-> +  extrasVersion = "v0.7.0-2-gb4c9d21";
-
-I would add myself as maintainer but you just rejected my review feedback?
+Ok. Is this not be a bug of the library/program rather than rustc/cargo? It does not look like it was cargo that was killed, but the program. You could try to attach lldb and report the backtrace to the crate author.
