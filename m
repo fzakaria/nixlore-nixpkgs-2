@@ -1,32 +1,20 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
-Date: Tue, 08 Mar 2022 22:00:32 +0000
-Message-ID: <163352.rc822109500@nixpkgs.nixlore.dev>
-In-Reply-To: <163352.patch.899f1131d406@nixpkgs.nixlore.dev>
-References: <163352@nixpkgs.nixlore.dev> <163352.patch.899f1131d406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-21.11] Linux kernels 2022-03-08
+Date: Tue, 08 Mar 2022 22:03:28 +0000
+Message-ID: <163382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r822109500
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163382
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/share/icons/hicolor/128x128/apps"
-> +    mkdir -p "$out/share/applications"
-> +    mkdir -p "$out/share/licenses/${pname}"
-> +    mkdir -p "$out/share/${pname}"
-> +    mkdir "$out/bin"
-> +    BASEDIR="$out/share/${pname}"
+Bot-based backport to `release-21.11`, triggered by a label in #163367.
 
-```suggestion
-    BASEDIR="$out/share/${pname}"
-    mkdir -p "$BASEDIR"
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-I think placing the mkdirs where needed is neater (also `install -D` makes directories when target directory is specified)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163382
+base-commit: f53c984ce9b469a729fa08df1f5d3c5b4f8eb5e3
