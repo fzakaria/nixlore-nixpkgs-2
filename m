@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Tue, 08 Mar 2022 18:01:52 +0000
-Message-ID: <105153.c1062055491@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] symcc: init at 1.0
+Date: Tue, 08 Mar 2022 19:32:35 +0000
+Message-ID: <105357.c1062129537@nixpkgs.nixlore.dev>
+In-Reply-To: <105357@nixpkgs.nixlore.dev>
+References: <105357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1062055491
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105357#issuecomment-1062129537
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/1953017688).~ 43aa75b3138
+Result of `nixpkgs-review pr 105357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
