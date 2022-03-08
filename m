@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-container: 2.10.5 -> 2.10.6
-Date: Tue, 08 Mar 2022 15:44:26 +0000
-Message-ID: <163339.r903203257@nixpkgs.nixlore.dev>
-In-Reply-To: <163339@nixpkgs.nixlore.dev>
-References: <163339@nixpkgs.nixlore.dev>
+Subject: nwg-shell nixos option
+Date: Tue, 08 Mar 2022 15:45:14 +0000
+Message-ID: <163345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163339#pullrequestreview-903203257
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163345
+X-GitHub-Login: nova-nowiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It would be nice to have a simple way to install the [nwg-shell](https://github.com/nwg-piotr/nwg-shell) environment on nixos.
+It is from what I see so far the most advanced sway 'Desktop Environment'.
+It looks straightforward, stable and consistant.
+Some parts are already packaged in nixpkgs which should hopefully help in creating the nixos option.
 
-LGTM
-
-Result of nixpkgs-review pr 163339 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.google-cloud-container
-- python39Packages.google-cloud-container
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163345
