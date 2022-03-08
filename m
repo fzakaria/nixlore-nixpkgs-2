@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bastomiadi" <bastomiadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coeurl: 0.1.1 -> 0.2.0
-Date: Tue, 08 Mar 2022 10:12:16 +0000
-Message-ID: <163253.c1061613595@nixpkgs.nixlore.dev>
-In-Reply-To: <163253@nixpkgs.nixlore.dev>
-References: <163253@nixpkgs.nixlore.dev>
+Subject: Xtreme Download Manager
+Date: Tue, 08 Mar 2022 10:16:45 +0000
+Message-ID: <163299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163253#issuecomment-1061613595
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163299
+X-GitHub-Login: bastomiadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nheko
+**Project description**
+Request Xtreme Download Manager 2020 Version 7.2.11
+
+**Metadata**
+
+* homepage URL: https://xtremedownloadmanager.com/
+* source URL: https://github.com/subhra74/xdm/releases/download/7.2.11/xdm-setup-7.2.11.tar.xz
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163299
