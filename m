@@ -1,25 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.persistent: 4.7.0 -> 4.8.0
-Date: Tue, 08 Mar 2022 15:20:31 +0000
-Message-ID: <163302.c1061891570@nixpkgs.nixlore.dev>
-In-Reply-To: <163302@nixpkgs.nixlore.dev>
-References: <163302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add libraries for codecs of the ogg family to ocamlPackages
+Date: Tue, 08 Mar 2022 15:25:37 +0000
+Message-ID: <163223.rc821775912@nixpkgs.nixlore.dev>
+In-Reply-To: <163223.patch.5dbf73299b51@nixpkgs.nixlore.dev>
+References: <163223@nixpkgs.nixlore.dev> <163223.patch.5dbf73299b51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163302#issuecomment-1061891570
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163223#discussion_r821775912
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/ogg/default.nix b/pkgs/development/ocaml-modules/ogg/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  buildInputs = [ dune-configurator ];
+> +  propagatedBuildInputs = [ libogg ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/savonet/ocaml-ogg";
+> +    description = "Bindings to libogg";
+> +    license = licenses.gpl2Only;
 
-  7 packages built:
-
-- python310Packages.BTrees
-- python310Packages.persistent
-- python310Packages.zodb
-- python39Packages.BTrees
-- python39Packages.persistent
-- python39Packages.zodb
-- vulnix
+The license is LGPL 2.1 (https://github.com/savonet/ocaml-ogg/blob/v0.7.0/COPYING). BTW, 0.7.1 is out.
