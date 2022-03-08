@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-datacatalog: 3.7.0 -> 3.7.1
-Date: Tue, 08 Mar 2022 11:34:30 +0000
-Message-ID: <163306.patch.db9a49b85774@nixpkgs.nixlore.dev>
-In-Reply-To: <163306@nixpkgs.nixlore.dev>
-References: <163306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.16.3 -> 0.17.0
+Date: Tue, 08 Mar 2022 11:36:24 +0000
+Message-ID: <163305.c1061686193@nixpkgs.nixlore.dev>
+In-Reply-To: <163305@nixpkgs.nixlore.dev>
+References: <163305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163306/commits/db9a49b857749df1b97c3bd5466962bee69eed1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163305#issuecomment-1061686193
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datacatalog/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-index a095b9a04f19..c3e748810ee3 100644
---- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datacatalog";
--  version = "3.7.0";
-+  version = "3.7.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5ehghcpPZTlw8dOJ74pkB4k0g79wHLh+zj3fLCOR4Rc=";
-+    hash = "sha256-99hJvY195iUjXOZEOwFQftDkfgtD5V8hSg5ZLWKyWZU=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg eval
