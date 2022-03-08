@@ -1,19 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "maximsmol" <maximsmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
-Date: Tue, 08 Mar 2022 17:57:51 +0000
-Message-ID: <161298.r903384067@nixpkgs.nixlore.dev>
-In-Reply-To: <161298@nixpkgs.nixlore.dev>
-References: <161298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.skellock.just: init at 2.0.0
+Date: Tue, 08 Mar 2022 18:52:55 +0000
+Message-ID: <161294.c1062097434@nixpkgs.nixlore.dev>
+In-Reply-To: <161294@nixpkgs.nixlore.dev>
+References: <161294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#pullrequestreview-903384067
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161294#issuecomment-1062097434
+X-GitHub-Login: maximsmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+great, thanks for the feedback!
 
-I understand the desire for stability and consistency, but the need for binary wrappers is a fact. If, worst case, we encounter a surprise, we'll learn something :tada:.  +1 on this change.
-
-On the topic of surprises, could you add a test? Even a basic test can rule out most packaging mistakes.
+just for anyone stumbling upon this in the future:
+- I know the extension is unmaintained, it is nevertheless functional as of today
+- I looked for active forks, none seem to be maintained either. I might make a fork of my own soon-ish
