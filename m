@@ -1,17 +1,23 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbd: add nbd service and test
-Date: Tue, 08 Mar 2022 00:51:49 +0000
-Message-ID: <163009.c1061294286@nixpkgs.nixlore.dev>
-In-Reply-To: <163009@nixpkgs.nixlore.dev>
-References: <163009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.9.1 -> 2.9.2
+Date: Tue, 08 Mar 2022 00:53:59 +0000
+Message-ID: <162829.r902427604@nixpkgs.nixlore.dev>
+In-Reply-To: <162829@nixpkgs.nixlore.dev>
+References: <162829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163009#issuecomment-1061294286
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162829#pullrequestreview-902427604
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we were making changes to the options, I also added `services.nbd.server.extraOptions` and `services.nbd.server.exports.<name>.extraOptions` to allow configuring other options.  The default values are what I thought was reasonable (i.e. don't allow listing of exports, and support flushing the disks).
+Approved.
 
-Still todo: hardening the systemd service.
+LGTM
+
+Result of nixpkgs-review pr 162829 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- spicetify-cli
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
