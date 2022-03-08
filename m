@@ -1,19 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pacemaker: init
-Date: Tue, 08 Mar 2022 20:43:17 +0000
-Message-ID: <162535.c1062190404@nixpkgs.nixlore.dev>
+Date: Tue, 08 Mar 2022 21:06:47 +0000
+Message-ID: <162535.r903584362@nixpkgs.nixlore.dev>
 In-Reply-To: <162535@nixpkgs.nixlore.dev>
 References: <162535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162535#issuecomment-1062190404
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162535#pullrequestreview-903584362
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, thanks for bearing with me.
+Approved.
 
-One last nit is that we require a release notes entry for module additions.
+@mweinelt I have never actually used Pacemaker, I was just trying to build it to use in something, but abandoned it before I started using it. 
 
-Also I wonder if @ryantm would be up for a final review, since he probably knows pacemaker better than I do.
+I skimmed over this some and I think it is a good start. Thanks for adding a test @astro!
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
