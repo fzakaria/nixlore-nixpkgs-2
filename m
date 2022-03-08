@@ -1,36 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-bigquery-datatransfer: 3.6.0 -> 3.6.1
-Date: Tue, 08 Mar 2022 08:39:10 +0000
-Message-ID: <163285.patch.481439de5581@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-bigquery-datatransfer: disable on older Python releases
+Date: Tue, 08 Mar 2022 08:39:11 +0000
+Message-ID: <163285.patch.1935481cd363@nixpkgs.nixlore.dev>
 In-Reply-To: <163285@nixpkgs.nixlore.dev>
 References: <163285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163285/commits/481439de5581bab20576cf6f61899d8f8ba301fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163285/commits/1935481cd363baad4a25eb41fc777d26fd33499b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-bigquery-datatransfer/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../default.nix                               | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index 35c082e05632..c15ac1424a35 100644
+index c15ac1424a35..2717af605ef3 100644
 --- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -12,11 +12,11 @@
+@@ -8,19 +8,33 @@
+ , pytest-asyncio
+ , pytz
+ , mock
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "google-cloud-bigquery-datatransfer";
--  version = "3.6.0";
-+  version = "3.6.1";
+   version = "3.6.1";
++  format = "setuptools";
  
++  disabled = pythonOlder "3.6";
++ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-1syubhGCY8sYgV2mdneAV/8YOdplf5YZNEeZ0RAJC6E=";
-+    sha256 = "sha256-hR5qHucBpq1LS9pIZeovcPMiVbw3dhSeeJxkYH8xuMk=";
+-    sha256 = "sha256-hR5qHucBpq1LS9pIZeovcPMiVbw3dhSeeJxkYH8xuMk=";
++    hash = "sha256-hR5qHucBpq1LS9pIZeovcPMiVbw3dhSeeJxkYH8xuMk=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
+-  propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
+-  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
++  propagatedBuildInputs = [
++    google-api-core
++    libcst
++    proto-plus
++    pytz
++  ];
++
++  checkInputs = [
++    mock
++    pytestCheckHook
++    pytest-asyncio
++  ];
+ 
+   pythonImportsCheck = [
+     "google.cloud.bigquery_datatransfer"
