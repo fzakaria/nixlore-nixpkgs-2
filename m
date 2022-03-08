@@ -1,41 +1,67 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treepl: init at 1.0
-Date: Tue, 08 Mar 2022 14:35:57 +0000
-Message-ID: <163336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treepl: init at 1.0
+Date: Tue, 08 Mar 2022 14:35:58 +0000
+Message-ID: <163336.patch.eb44c1b42070@nixpkgs.nixlore.dev>
+In-Reply-To: <163336@nixpkgs.nixlore.dev>
+References: <163336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163336/commits/eb44c1b42070f6492b5441f67995f8bb4f9a162f
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Used in my HPC center. Depends on "adolc": https://github.com/NixOS/nixpkgs/pull/163327
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163336
-base-commit: 01b21a4418943f3bbe606143034f3870ac2725a8
+ .../science/biology/treepl/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/treepl/default.nix
+
+diff --git a/pkgs/applications/science/biology/treepl/default.nix b/pkgs/applications/science/biology/treepl/default.nix
+new file mode 100644
+index 000000000000..eb6ab8d1cf72
+--- /dev/null
++++ b/pkgs/applications/science/biology/treepl/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchFromGitHub, nlopt, adolc }:
++
++stdenv.mkDerivation rec {
++  pname = "treepl";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "blackrim";
++    repo = "treePL";
++    sha256 = "0pcqg6y2dqrkflmpsrggaaf6xf0x6qa5d4rrzjkk1vp42d7k2s4y";
++    rev = "${version}";
++  };
++
++  buildInputs = [ nlopt adolc ];
++
++  makeFlags = [ "prefix=$(out)/bin/" ];
++
++  sourceRoot = "source/src";
++
++  preInstall = "mkdir -p $out/bin";
++
++  meta = with lib; {
++    description = "Phylogenetic penalized likelihood program";
++    homepage = "https://github.com/blackrim/treePL/wiki";
++    maintainers = [ maintainers.bzizou ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57793651b10d..d3bedda4b960 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32136,6 +32136,8 @@ with pkgs;
+ 
+   tebreak = callPackage ../applications/science/biology/tebreak { };
+ 
++  treepl = callPackage ../applications/science/biology/treepl { };
++
+   trimal = callPackage ../applications/science/biology/trimal { };
+ 
+   truvari = callPackage ../applications/science/biology/truvari { };
