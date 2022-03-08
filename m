@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-bigquery: 2.34.1 -> 2.34.2
-Date: Tue, 08 Mar 2022 15:30:46 +0000
-Message-ID: <163342.patch.6e00d5f9c7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <163342@nixpkgs.nixlore.dev>
-References: <163342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] element-{desktop,}: 1.10.4 -> 1.10.6
+Date: Tue, 08 Mar 2022 15:33:13 +0000
+Message-ID: <163343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163342/commits/6e00d5f9c7bfbfa60572d7ca05f1f7058c23aabf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163343
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #162907.
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index 21fcf88e8fd5..a7ee6a72913b 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -18,12 +18,12 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "2.34.1";
-+  version = "2.34.2";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-gzWuWmcSYeuBcFQpVUNwsLVGSF2+h4JulN4bIkUBWaM=";
-+    sha256 = "sha256-DriC3zCgD1oe89M5ojpnAjCACyqySUWVkafmharWcU8=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163343
+base-commit: 9a923886e4bb98257f0aa747a4b0859302a4c53e
