@@ -1,13 +1,13 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] nixos/luksroot: Add `askForPin` option
-Date: Tue, 08 Mar 2022 07:07:24 +0000
-Message-ID: <149241.rc821377218@nixpkgs.nixlore.dev>
+Date: Tue, 08 Mar 2022 15:08:11 +0000
+Message-ID: <149241.rc821757592@nixpkgs.nixlore.dev>
 In-Reply-To: <149241.rc820619880@nixpkgs.nixlore.dev>
 References: <149241@nixpkgs.nixlore.dev> <149241.rc820619880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241#discussion_r821377218
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241#discussion_r821757592
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -                       '' else ''
 > -                         # Don't save it to ramfs. We are very paranoid
 
-I'm sure there are many other reasons I am not familiar with, but I do know that the `/crypt-ramfs/passphrase` path is used for reuse of a key to decrypt multiple drives (configured via `boot.initrd.luks.reusePassphrases`.
+Oh, so not writing to it even when reuse not being enabled could break behavior, you say?
