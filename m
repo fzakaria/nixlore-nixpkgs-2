@@ -1,21 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxvk: init at 1.10
-Date: Tue, 08 Mar 2022 15:56:49 +0000
-Message-ID: <161522.rc821809849@nixpkgs.nixlore.dev>
-In-Reply-To: <161522.rc821671079@nixpkgs.nixlore.dev>
-References: <161522@nixpkgs.nixlore.dev> <161522.rc821671079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
+Date: Tue, 08 Mar 2022 15:59:22 +0000
+Message-ID: <161298.c1061934652@nixpkgs.nixlore.dev>
+In-Reply-To: <161298@nixpkgs.nixlore.dev>
+References: <161298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161522#discussion_r821809849
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#issuecomment-1061934652
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/dxvk/darwin-dxvk-compat.patch b/pkgs/misc/dxvk/darwin-dxvk-compat.patch
-> @@ -0,0 +1,35 @@
-> +Source: https://github.com/marzent/dxvk/commit/65247afe2de5dd6b555b8fdd46dddcdc6325e1d6
+@thiagokokada Yes, I would like to change this for most interpreter wrappers in the future, including Python - so that the experience on macOS is significantly improved.
 
-The patch isn’t used on Linux. Linux users wouldn’t be affected if someone bumped DXVK and Darwin didn’t build.
-
-I’d also rather not use a different repo for Darwin if possible since the patch is pretty small.
+I was considering doing multiple interpreters in this PR initially, but decided to instead do this one at a time, since each such change will affect a lot of packages.
