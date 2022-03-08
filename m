@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-automl: 2.7.1 -> 2.7.2
-Date: Tue, 08 Mar 2022 08:49:53 +0000
-Message-ID: <163289.patch.cb8fa2cc3420@nixpkgs.nixlore.dev>
-In-Reply-To: <163289@nixpkgs.nixlore.dev>
-References: <163289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkov: 2.0.918 -> 2.0.921
+Date: Tue, 08 Mar 2022 08:49:57 +0000
+Message-ID: <163171.merged.1646729397@nixpkgs.nixlore.dev>
+In-Reply-To: <163171@nixpkgs.nixlore.dev>
+References: <163171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163289/commits/cb8fa2cc3420ecfbc2ee9770246e27644b19e272
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163171
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-automl/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index 03022877a244..be13251d2f4b 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-automl";
--  version = "2.7.1";
-+  version = "2.7.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NHjHzZm20jDdIg91Zr0ytM0V2sHAmZUF0hlD1C9DeSM=";
-+    hash = "sha256-CUsLMX0zRONChgzejZnBztth5ORMZyb6rj6mok2pMMU=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as c31ceebf1bf0d1a718139ed7460919404e41fb89.
