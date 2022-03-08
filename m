@@ -1,57 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-dataproc: disable on older Python releases
-Date: Tue, 08 Mar 2022 16:55:15 +0000
-Message-ID: <163351.patch.89a13efc7d50@nixpkgs.nixlore.dev>
-In-Reply-To: <163351@nixpkgs.nixlore.dev>
-References: <163351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Tue, 08 Mar 2022 16:58:39 +0000
+Message-ID: <163352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163351/commits/89a13efc7d50a36273ec5d446e85c4704c7be6af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-dataproc/default.nix            | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-index 9b97c14b6218..d8451ec097cc 100644
---- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-@@ -7,20 +7,32 @@
- , proto-plus
- , pytestCheckHook
- , pytest-asyncio
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
-   version = "4.0.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-IAnsz7UxMf3GqaPYPltis0WWPM+IIWwpK1iTSV7Kl5c=";
-   };
- 
--  propagatedBuildInputs = [ google-api-core libcst proto-plus ];
-+  propagatedBuildInputs = [
-+    google-api-core
-+    libcst
-+    proto-plus
-+  ];
- 
--  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
- 
-   disabledTests = [
-     # requires credentials
+I wrote this derivation to be able to use the software to write and submit  income tax reports officially in my country, Brazil. I hope it can help my nix maniacs compatriots.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163352
+base-commit: aee602ac0ee907c7b7d0a15c815b29d098a0bbd7
