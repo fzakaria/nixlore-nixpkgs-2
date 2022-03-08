@@ -1,19 +1,15 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: improve description of imageFile
-Date: Tue, 08 Mar 2022 21:27:59 +0000
-Message-ID: <163282.r903604512@nixpkgs.nixlore.dev>
-In-Reply-To: <163282@nixpkgs.nixlore.dev>
-References: <163282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: 0.9.2 -> 0.9.3
+Date: Tue, 08 Mar 2022 21:31:15 +0000
+Message-ID: <163340.c1062232385@nixpkgs.nixlore.dev>
+In-Reply-To: <163340@nixpkgs.nixlore.dev>
+References: <163340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163282#pullrequestreview-903604512
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163340#issuecomment-1062232385
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yep
-
-Reviewed-by: mkaito <mkaito@users.noreply.github.com>
+@figsoda the binary works!
