@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Tue, 08 Mar 2022 11:14:38 +0000
-Message-ID: <160733.c1061667978@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustdesk: init at 1.1.8
+Date: Tue, 08 Mar 2022 11:17:45 +0000
+Message-ID: <160782.c1061670624@nixpkgs.nixlore.dev>
+In-Reply-To: <160782@nixpkgs.nixlore.dev>
+References: <160782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1061667978
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160782#issuecomment-1061670624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cabal2nix on aarch64-darwin + validation-selective
- - #163303
+IIRC `NIXPKGS_ALLOW_UNFREE` requires impure.
