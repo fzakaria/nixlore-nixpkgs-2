@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] waybar: 0.9.9 -> 0.9.10
-Date: Tue, 08 Mar 2022 19:12:58 +0000
-Message-ID: <163358.r903465651@nixpkgs.nixlore.dev>
-In-Reply-To: <163358@nixpkgs.nixlore.dev>
-References: <163358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coeurl: 0.1.1 -> 0.2.0
+Date: Tue, 08 Mar 2022 19:13:22 +0000
+Message-ID: <163253.merged.1646766802@nixpkgs.nixlore.dev>
+In-Reply-To: <163253@nixpkgs.nixlore.dev>
+References: <163253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163358#pullrequestreview-903465651
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163253
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 163358 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- waybar
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 7864610118b921b233ce3f376fe363274ae2df03.
