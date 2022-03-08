@@ -1,59 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-bigquery-datatransfer: disable on older Python releases
-Date: Tue, 08 Mar 2022 08:39:11 +0000
-Message-ID: <163285.patch.1935481cd363@nixpkgs.nixlore.dev>
-In-Reply-To: <163285@nixpkgs.nixlore.dev>
-References: <163285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: 22.2.9 -> 22.3.1
+Date: Tue, 08 Mar 2022 08:47:56 +0000
+Message-ID: <163286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163285/commits/1935481cd363baad4a25eb41fc777d26fd33499b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163286
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-index c15ac1424a35..2717af605ef3 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
-@@ -8,19 +8,33 @@
- , pytest-asyncio
- , pytz
- , mock
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery-datatransfer";
-   version = "3.6.1";
-+  format = "setuptools";
- 
-+  disabled = pythonOlder "3.6";
-+ 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-hR5qHucBpq1LS9pIZeovcPMiVbw3dhSeeJxkYH8xuMk=";
-+    hash = "sha256-hR5qHucBpq1LS9pIZeovcPMiVbw3dhSeeJxkYH8xuMk=";
-   };
- 
--  propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
--  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
-+  propagatedBuildInputs = [
-+    google-api-core
-+    libcst
-+    proto-plus
-+    pytz
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
- 
-   pythonImportsCheck = [
-     "google.cloud.bigquery_datatransfer"
+Update QOwnNotes to version 22.3.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163286
+base-commit: 3c54f634f0eec10efc4ac657185d244596b4893c
