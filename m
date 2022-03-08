@@ -1,41 +1,67 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] puddletag: 2.0.1 -> 2.1.1
-Date: Tue, 08 Mar 2022 14:19:11 +0000
-Message-ID: <163331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.chromaprint: init at 0.5
+Date: Tue, 08 Mar 2022 14:19:12 +0000
+Message-ID: <163331.patch.5fdbd4f30ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <163331@nixpkgs.nixlore.dev>
+References: <163331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163331/commits/5fdbd4f30ab437899a28782b5f4d1f36f5e7d20a
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Puddletag has changed the versioning procedure. Exact dependencies are in the requirements.txt but those are not provided by Nixpkgs. I jailbrake those exact dependency requirements (Puddletag runs fine here, but of course: Is there a better/preferrable way to work around this?).
-
-###### Things done
-- Add `chromaprint` to Python packages (new dependency).
-- Update `puddletag`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163331
-base-commit: 01b21a4418943f3bbe606143034f3870ac2725a8
+ .../python-modules/chromaprint/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chromaprint/default.nix
+
+diff --git a/pkgs/development/python-modules/chromaprint/default.nix b/pkgs/development/python-modules/chromaprint/default.nix
+new file mode 100644
+index 000000000000..92a1bdf736ad
+--- /dev/null
++++ b/pkgs/development/python-modules/chromaprint/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++let
++  pname = "chromaprint";
++  version = "0.5";
++in
++python3.pkgs.buildPythonPackage rec {
++  inherit pname;
++  inherit version;
++
++  src = python3.pkgs.fetchPypi {
++    inherit pname;
++    inherit version;
++    hash = "sha256-d4M+ieNQpIXcnEH1WyIWnTYZe3P+Y58W0uz1uYPwLQE=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [ m2r ];
++
++  meta = with lib; {
++    description = "Facilitate effortless color terminal output";
++    homepage = "https://pypi.org/project/${pname}/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dschrempf ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1802cbb5691c..b93d5b9cf317 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1607,6 +1607,8 @@ in {
+ 
+   chispa = callPackage ../development/python-modules/chispa { };
+ 
++  chromaprint = callPackage ../development/python-modules/chromaprint { };
++
+   ci-info = callPackage ../development/python-modules/ci-info { };
+ 
+   ci-py = callPackage ../development/python-modules/ci-py { };
