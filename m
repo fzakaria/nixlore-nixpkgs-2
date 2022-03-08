@@ -1,17 +1,15 @@
-From: "umeat" <umeat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth headset audio becomes choppy after entering Teams meeting
-Date: Mon, 28 Feb 2022 22:07:57 +0000
-Message-ID: <120807.c1054710000@nixpkgs.nixlore.dev>
-In-Reply-To: <120807@nixpkgs.nixlore.dev>
-References: <120807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: require big-parallel on large, slow builds
+Date: Tue, 08 Mar 2022 12:23:26 +0000
+Message-ID: <120679.c1061722434@nixpkgs.nixlore.dev>
+In-Reply-To: <120679@nixpkgs.nixlore.dev>
+References: <120679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120807#issuecomment-1054710000
-X-GitHub-Login: umeat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120679#issuecomment-1061722434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the reason is because teams was automatically switching the profile of my bluetooth headset to a dual channel mode where the quality of both the output and input are quite poor (as opposed to "sync" mode where the output is good, but there can be no input at all).
-
-I understand that this is a bluetooth driver issue to do with proprietary software.
+Can we revert this change for aws-sdk-cpp? I just build aws-sdk-cpp on a 4-core machine with 32GB RAM which was already under 50% load in 2 minutes. I don't think that justifies as big-parallel when chrome takes 30+ minutes on a 64 core machine with 64GB.
