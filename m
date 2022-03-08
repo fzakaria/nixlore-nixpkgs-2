@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tts: 0.5.0 -> 0.6.1
-Date: Tue, 08 Mar 2022 14:44:32 +0000
-Message-ID: <163321.merged.1646750672@nixpkgs.nixlore.dev>
-In-Reply-To: <163321@nixpkgs.nixlore.dev>
-References: <163321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s5: init at 0.1.12
+Date: Tue, 08 Mar 2022 14:45:04 +0000
+Message-ID: <163136.rc821732946@nixpkgs.nixlore.dev>
+In-Reply-To: <163136.patch.d06ff9a1e11a@nixpkgs.nixlore.dev>
+References: <163136@nixpkgs.nixlore.dev> <163136.patch.d06ff9a1e11a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163321
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163136#discussion_r821732946
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c7880fd50fdd5cfb05014ecac94fa7dca73e570.
+> diff --git a/pkgs/tools/security/s5/default.nix b/pkgs/tools/security/s5/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  subPackages = [ "cmd/${pname}" ];
+> +
+> +  ldflags = [
+> +    "-X main.version=v${version}"
+> +  ];
+> +
+> +  vendorSha256 = "TrCIUeY0B+BsWNaUkDTEgrEaWfJKnID2mafj3ink+i8=";
+> +  doCheck = true;
+
+A comment would help in the future to identify the issue with the checks.
