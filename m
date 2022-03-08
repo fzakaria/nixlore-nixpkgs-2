@@ -1,25 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declarative user profile pictures
-Date: Tue, 08 Mar 2022 10:21:51 +0000
-Message-ID: <163080.c1061622465@nixpkgs.nixlore.dev>
-In-Reply-To: <163080@nixpkgs.nixlore.dev>
-References: <163080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.google-cloud-bigquery-datatransfer: 3.6.0 -> 3.6.1
+Date: Tue, 08 Mar 2022 10:22:18 +0000
+Message-ID: <163285.merged.1646734938@nixpkgs.nixlore.dev>
+In-Reply-To: <163285@nixpkgs.nixlore.dev>
+References: <163285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163080#issuecomment-1061622465
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would also be great to work with Pantheon since we don't have the users settings. (cc @NixOS/pantheon)
-
-We could use something like `users.users.<name>.avatar`. Is there a standard how this is called?
-
-We can specify an image there that we have in our configuration directory and every DE can use it, which might need DE specific code.
-
-Related issues:
-
-- https://github.com/NixOS/nixpkgs/issues/73976
-- LightDM: https://wiki.archlinux.org/title/LightDM#Changing_your_avatar
-- GDM: https://superuser.com/a/1640007
+Merged into master as 91d3c328f7973c454c47fbbd3d60fb0eea900920.
