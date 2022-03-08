@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.persistent: 4.7.0 -> 4.8.0
-Date: Tue, 08 Mar 2022 10:40:48 +0000
-Message-ID: <163302.patch.7927689fd7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.persistent: add pythonImportsCheck
+Date: Tue, 08 Mar 2022 10:40:49 +0000
+Message-ID: <163302.patch.2ef1b9ddcc1f@nixpkgs.nixlore.dev>
 In-Reply-To: <163302@nixpkgs.nixlore.dev>
 References: <163302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163302/commits/7927689fd7c3865d51be37e68ccd43be2b86405a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163302/commits/2ef1b9ddcc1f5f805f9b79b4be7cbe8298c6095f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/persistent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/persistent/default.nix     | 34 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/persistent/default.nix b/pkgs/development/python-modules/persistent/default.nix
-index f8ba8d3cf240..2749a40eb92f 100644
+index 2749a40eb92f..d70fa2826d64 100644
 --- a/pkgs/development/python-modules/persistent/default.nix
 +++ b/pkgs/development/python-modules/persistent/default.nix
-@@ -7,14 +7,14 @@
+@@ -1,25 +1,43 @@
+ { lib
+ , buildPythonPackage
++, cffi
+ , fetchPypi
+-, zope_interface, cffi
+-, sphinx, manuel
++, zope_interface
++, sphinx
++, manuel
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "persistent";
--  version = "4.7.0";
-+  version = "4.8.0";
+   version = "4.8.0";
++  format = "setuptools";
  
-   nativeBuildInputs = [ sphinx manuel ];
-   propagatedBuildInputs = [ zope_interface cffi ];
+-  nativeBuildInputs = [ sphinx manuel ];
+-  propagatedBuildInputs = [ zope_interface cffi ];
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0ef7c05a6dca0104dc224fe7ff31feb30a63d970421c9462104a4752148ac333";
-+    sha256 = "sha256-nRd+rT+jwfXWKjbUUmdUs3bgUEx9S3XLmqUvt3HexrI=";
+-    sha256 = "sha256-nRd+rT+jwfXWKjbUUmdUs3bgUEx9S3XLmqUvt3HexrI=";
++    hash = "sha256-nRd+rT+jwfXWKjbUUmdUs3bgUEx9S3XLmqUvt3HexrI=";
    };
  
-   meta = {
+-  meta = {
++  nativeBuildInputs = [
++    sphinx
++    manuel
++  ];
++
++  propagatedBuildInputs = [
++    zope_interface
++    cffi
++  ];
++
++  pythonImportsCheck = [
++    "persistent"
++  ];
++
++  meta = with lib; {
+     description = "Automatic persistence for Python objects";
+-    homepage = "http://www.zodb.org/";
+-    license = lib.licenses.zpl21;
++    homepage = "https://github.com/zopefoundation/persistent/";
++    license = licenses.zpl21;
++    maintainers = with maintainers; [ ];
+   };
+ }
