@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchmail: 6.4.27 -> 6.4.28
-Date: Tue, 08 Mar 2022 10:03:51 +0000
-Message-ID: <163296.patch.e888469fd396@nixpkgs.nixlore.dev>
-In-Reply-To: <163296@nixpkgs.nixlore.dev>
-References: <163296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arping: 2.22 -> 2.23
+Date: Tue, 08 Mar 2022 10:04:58 +0000
+Message-ID: <163239.r902801288@nixpkgs.nixlore.dev>
+In-Reply-To: <163239@nixpkgs.nixlore.dev>
+References: <163239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163296/commits/e888469fd396bfe2654e7a13ad5f3fb4ce8737ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163239#pullrequestreview-902801288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fetchmail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
-index 1f67c40561f5..546fc29dfbbd 100644
---- a/pkgs/applications/misc/fetchmail/default.nix
-+++ b/pkgs/applications/misc/fetchmail/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fetchmail";
--  version = "6.4.27";
-+  version = "6.4.28";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
--    sha256 = "sha256-nmT55x95jPH+Ini4Ti9YgLgGUnwMAgaSXAhszReRE9w=";
-+    sha256 = "sha256-oAP5rIi/CDojLJRR718/iEc/rSx/KCLT90VabTK8Opc=";
-   };
- 
-   buildInputs = [ openssl ];
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/163239#issuecomment-1061604765)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-163239]$ sudo ./results/arping/bin/arping 192.168.2.1
+arping: lookup dev: No matching interface found using getifaddrs().
+arping: Unable to automatically find interface to use. Is it on the local LAN?
+arping: Use -i to manually specify interface. Guessing interface ens3.
+ARPING 192.168.2.1
+[...]
+^C
+--- 192.168.2.1 statistics ---
+6 packets transmitted, 0 packets received, 100% unanswered (0 extra)
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
