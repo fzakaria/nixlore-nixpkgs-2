@@ -1,25 +1,31 @@
 From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_4.12.0_?= =?utf-8?q?=E2=86=92_4.12.1?=
-Date: Tue, 08 Mar 2022 17:55:09 +0000
-Message-ID: <162857.c1062048649@nixpkgs.nixlore.dev>
-In-Reply-To: <162857@nixpkgs.nixlore.dev>
-References: <162857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafdrop: init at 3.29.0
+Date: Tue, 08 Mar 2022 18:01:48 +0000
+Message-ID: <162742.rc821930054@nixpkgs.nixlore.dev>
+In-Reply-To: <162742.patch.d65b49ba7c1d@nixpkgs.nixlore.dev>
+References: <162742@nixpkgs.nixlore.dev> <162742.patch.d65b49ba7c1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162857#issuecomment-1062048649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162742#discussion_r821930054
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
+> diff --git a/pkgs/development/tools/misc/kafdrop/default.nix b/pkgs/development/tools/misc/kafdrop/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  '';
+> +  installPhase =''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/share/java
+> +    mv target/${pname}-${version}.jar $out/share/java/
+> +    makeWrapper ${jre}/bin/java $out/bin/${pname} \
+> +        --add-flags "-jar $out/share/java/${pname}-${version}.jar"
+> +                '';
 
-- [ ] package name fits guidelines
-- [ ] package version fits guidelines
-- [X] package build on x86_64-linux
-- [X] executables tested on x86_64-linux
-- [X] all depending packages build
-
-##### Comments
-
-It's `ocaml-ng.ocamlPackages_4_12.ocaml` and not `ocaml-ng.ocamlPackages_4_12_1.ocaml` because this is only a patch, right? So it's safe to disguise 4.12.1 as 4.12.
+```suggestion
+      --add-flags "-jar $out/share/java/${pname}-${version}.jar"
+    '';
+```
+We use 2 space indentation.
