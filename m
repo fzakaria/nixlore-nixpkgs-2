@@ -1,17 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Tue, 08 Mar 2022 20:10:43 +0000
-Message-ID: <141883.c1062165347@nixpkgs.nixlore.dev>
+Date: Tue, 08 Mar 2022 20:35:06 +0000
+Message-ID: <141883.c1062184145@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1062165347
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-1062184145
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please try 9cda63094a0d6b2918aebbf73148bac3543d33c4. [pyside6](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.2.2-src/) has only `CMakeLists.txt` but no `build.ninja`
+@milahu i have rebased this branch on 'master', there were some conflicts in all-packages.nix because you had accidentally commited some unrelated edits but i fixed them properly by rebase editing and amending the fixes
 
-meanwhile there is qt 6.2.3 ...
+would you like for me to do a force push to keep this branch in a maintainable state?
