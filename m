@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] matrix-synapse: 1.53.0 -> 1.54.0
-Date: Tue, 08 Mar 2022 19:12:05 +0000
-Message-ID: <163350.c1062112688@nixpkgs.nixlore.dev>
-In-Reply-To: <163350@nixpkgs.nixlore.dev>
-References: <163350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] waybar: 0.9.9 -> 0.9.10
+Date: Tue, 08 Mar 2022 19:12:58 +0000
+Message-ID: <163358.r903465651@nixpkgs.nixlore.dev>
+In-Reply-To: <163358@nixpkgs.nixlore.dev>
+References: <163358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163350#issuecomment-1062112688
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163358#pullrequestreview-903465651
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests were broken since 1.53.0 (https://github.com/NixOS/nixpkgs/pull/161567) when the webclient was removed. @ajs124 @jonringer 
+Approved.
 
-Preparing a module change that removes `webclient` from the default listener now.
+LGTM
+
+Result of nixpkgs-review pr 163358 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- waybar
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
