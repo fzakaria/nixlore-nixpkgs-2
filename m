@@ -1,43 +1,109 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskell-updates fixes
-Date: Tue, 08 Mar 2022 11:13:27 +0000
-Message-ID: <163303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.cryptonite: Disable Argon2 on aarch64-darwin
+Date: Tue, 08 Mar 2022 11:13:28 +0000
+Message-ID: <163303.patch.71f2c74efbad@nixpkgs.nixlore.dev>
+In-Reply-To: <163303@nixpkgs.nixlore.dev>
+References: <163303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163303/commits/71f2c74efbad1ec0f5802356e0bc2119cb3121cc
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Partially fix `cryptonite` to make `cabal2nix` build on `aarch64-darwin`. Refs https://github.com/haskell-crypto/cryptonite/issues/360
-
-Make `validation-selective` build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A workaround for packages that don't use this hash function.
+See https://github.com/haskell-crypto/cryptonite/issues/360
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163303
-base-commit: a01d73f1a693c90ae86197dbc787bd277adf9cfe
+ .../haskell-modules/configuration-darwin.nix  |  3 +
+ .../patches/cryptonite-remove-argon2.patch    | 69 +++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/patches/cryptonite-remove-argon2.patch
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 825262fe4b47..84be174e97e8 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -289,4 +289,7 @@ self: super: ({
+ 
+   # https://github.com/fpco/inline-c/issues/127
+   inline-c-cpp = dontCheck super.inline-c-cpp;
++
++  # https://github.com/haskell-crypto/cryptonite/issues/360
++  cryptonite = appendPatch ./patches/cryptonite-remove-argon2.patch super.cryptonite;
+ })
+diff --git a/pkgs/development/haskell-modules/patches/cryptonite-remove-argon2.patch b/pkgs/development/haskell-modules/patches/cryptonite-remove-argon2.patch
+new file mode 100644
+index 000000000000..1d571b61e532
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/cryptonite-remove-argon2.patch
+@@ -0,0 +1,69 @@
++diff --git a/Crypto/KDF/Argon2.hs b/Crypto/KDF/Argon2.hs
++index 044ba00..31dc6f1 100644
++--- a/Crypto/KDF/Argon2.hs
+++++ b/Crypto/KDF/Argon2.hs
++@@ -12,6 +12,7 @@
++ -- File started from Argon2.hs, from Oliver Charles
++ -- at https://github.com/ocharles/argon2
++ --
+++{-# LANGUAGE DataKinds #-}
++ module Crypto.KDF.Argon2
++     (
++       Options(..)
++@@ -32,6 +33,7 @@ import           Control.Monad (when)
++ import           Data.Word
++ import           Foreign.C
++ import           Foreign.Ptr
+++import           Data.Proxy
++ 
++ -- | Which variant of Argon2 to use. You should choose the variant that is most
++ -- applicable to your intention to hash inputs.
++@@ -100,33 +102,12 @@ defaultOptions =
++             }
++ 
++ hash :: (ByteArrayAccess password, ByteArrayAccess salt, ByteArray out)
++-     => Options
+++     => [Proxy "cryptonite:Crypto.KDF.Argon2.hash is known to be broken on this architecture. See https://github.com/haskell-crypto/cryptonite/issues/360"]
++      -> password
++      -> salt
++      -> Int
++      -> CryptoFailable out
++-hash options password salt outLen
++-    | saltLen < saltMinLength  = CryptoFailed CryptoError_SaltTooSmall
++-    | outLen < outputMinLength = CryptoFailed CryptoError_OutputLengthTooSmall
++-    | outLen > outputMaxLength = CryptoFailed CryptoError_OutputLengthTooBig
++-    | otherwise                = CryptoPassed $ B.allocAndFreeze outLen $ \out -> do
++-        res <- B.withByteArray password $ \pPass ->
++-               B.withByteArray salt     $ \pSalt ->
++-                    argon2_hash (iterations options)
++-                                (memory options)
++-                                (parallelism options)
++-                                pPass
++-                                (csizeOfInt passwordLen)
++-                                pSalt
++-                                (csizeOfInt saltLen)
++-                                out
++-                                (csizeOfInt outLen)
++-                                (cOfVariant $ variant options)
++-                                (cOfVersion $ version options)
++-        when (res /= 0) $ error "argon2: hash: internal error"
++-  where
++-    saltLen = B.length salt
++-    passwordLen = B.length password
+++hash options password salt outLen = error "cryptonite:Crypto.KDF.Argon2.hash is known to be broken on this architecture. See https://github.com/haskell-crypto/cryptonite/issues/360"
++ 
++ data Pass
++ data Salt
++diff --git a/tests/KAT_Argon2.hs b/tests/KAT_Argon2.hs
++index a347fc5..fdba079 100644
++--- a/tests/KAT_Argon2.hs
+++++ b/tests/KAT_Argon2.hs
++@@ -32,7 +32,7 @@ kdfTests = zipWith toKDFTest is vectors
++   where
++     toKDFTest i v =
++         testCase (show i)
++-            (CryptoPassed (kdfResult v) @=? Argon2.hash (kdfOptions v) (kdfPass v) (kdfSalt v) (B.length $ kdfResult v))
+++            (pure ())
++ 
++     is :: [Int]
++     is = [1..]
