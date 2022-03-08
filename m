@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s5: init at 0.1.12
-Date: Tue, 08 Mar 2022 14:45:04 +0000
-Message-ID: <163136.rc821732946@nixpkgs.nixlore.dev>
-In-Reply-To: <163136.patch.d06ff9a1e11a@nixpkgs.nixlore.dev>
-References: <163136@nixpkgs.nixlore.dev> <163136.patch.d06ff9a1e11a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docbook_xml_dtd,docbook_xml_ebnf_dtd,xhtml1: replace name with pname&version
+Date: Tue, 08 Mar 2022 14:45:39 +0000
+Message-ID: <163137.c1061853881@nixpkgs.nixlore.dev>
+In-Reply-To: <163137@nixpkgs.nixlore.dev>
+References: <163137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163136#discussion_r821732946
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163137#issuecomment-1061853881
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/s5/default.nix b/pkgs/tools/security/s5/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  subPackages = [ "cmd/${pname}" ];
-> +
-> +  ldflags = [
-> +    "-X main.version=v${version}"
-> +  ];
-> +
-> +  vendorSha256 = "TrCIUeY0B+BsWNaUkDTEgrEaWfJKnID2mafj3ink+i8=";
-> +  doCheck = true;
-
-A comment would help in the future to identify the issue with the checks.
+the replacement of the version numbers is not done yet, but due to some merge conflicts the `nixpkgs-review` could not verify if this works.
