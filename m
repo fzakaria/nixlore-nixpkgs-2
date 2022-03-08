@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-appengine-logging: disable on older Python releases
-Date: Tue, 08 Mar 2022 08:02:05 +0000
-Message-ID: <163278.patch.02ef43aa1069@nixpkgs.nixlore.dev>
-In-Reply-To: <163278@nixpkgs.nixlore.dev>
-References: <163278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.stable: 2.6.1 -> 2.7.0
+Date: Tue, 08 Mar 2022 08:07:58 +0000
+Message-ID: <163255.r902669818@nixpkgs.nixlore.dev>
+In-Reply-To: <163255@nixpkgs.nixlore.dev>
+References: <163255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163278/commits/02ef43aa1069639970feab64a0b1ecdc890d2ed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163255#pullrequestreview-902669818
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-appengine-logging/default.nix              | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index ff37c96bcda1..c6f17c8d8b00 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -7,15 +7,19 @@
- , proto-plus
- , pytest-asyncio
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
-   version = "1.1.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NhRQ7X17/Y79DvJT4haArrb23zzwV+XoJT9YUfjLvKc=";
-+    hash = "sha256-NhRQ7X17/Y79DvJT4haArrb23zzwV+XoJT9YUfjLvKc=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
