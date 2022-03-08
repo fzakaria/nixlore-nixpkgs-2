@@ -1,20 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: build with libgpod
-Date: Tue, 08 Mar 2022 05:49:36 +0000
-Message-ID: <162952.c1061429726@nixpkgs.nixlore.dev>
-In-Reply-To: <162952@nixpkgs.nixlore.dev>
-References: <162952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] berry: 0.1.9 -> 0.1.10
+Date: Tue, 08 Mar 2022 06:00:18 +0000
+Message-ID: <162928.c1061434433@nixpkgs.nixlore.dev>
+In-Reply-To: <162928@nixpkgs.nixlore.dev>
+References: <162928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162952#issuecomment-1061429726
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162928#issuecomment-1061434433
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Looks like the maintainer did the update on their own (#163145), so I am closing this.
 
-There might be transitive dependencies.
-
-The proper way is to run this before and after and compare the numbers:
-
-nix path-info -S ./result
+Again thanks for the contribution!
