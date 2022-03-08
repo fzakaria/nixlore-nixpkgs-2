@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
-Date: Tue, 08 Mar 2022 11:58:21 +0000
-Message-ID: <162374.c1061702226@nixpkgs.nixlore.dev>
-In-Reply-To: <162374@nixpkgs.nixlore.dev>
-References: <162374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/os-release: generate from attrset
+Date: Tue, 08 Mar 2022 12:16:38 +0000
+Message-ID: <162168.c1061716742@nixpkgs.nixlore.dev>
+In-Reply-To: <162168@nixpkgs.nixlore.dev>
+References: <162168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#issuecomment-1061702226
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162168#issuecomment-1061716742
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably, I'll try to have a final look soon. A small request: Could you use `haskellPackages.mkDerivation` over `haskell-generic-builder` in the commit message? I'd like to have correspondence to an attribute where possible. Rebasing on haskell-updates would be useful anyways, so CI wouldn't be broken by an unrelated problem.
+I have `/etc/NIXOS` as a symlink (currently to `/dev/null`, tmpfs root, since this may be just be an empty file), and it seems that the check for `"This is not a NixOS installation!"` in `switch-to-configuration` checks that either `/etc/NIXOS` is an actual file (couldn't it just check that the path exists?) or that `os-release` has exactly the string `ID=nixos`, which broke with this PR, since this now renders to `ID="nixos"`
