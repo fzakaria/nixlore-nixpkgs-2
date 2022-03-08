@@ -1,17 +1,28 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
-Date: Tue, 08 Mar 2022 16:47:40 +0000
-Message-ID: <162947.c1061984155@nixpkgs.nixlore.dev>
-In-Reply-To: <162947@nixpkgs.nixlore.dev>
-References: <162947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goflow: init at 3.4.3
+Date: Tue, 08 Mar 2022 16:56:20 +0000
+Message-ID: <162746.rc821870570@nixpkgs.nixlore.dev>
+In-Reply-To: <162746.rc820147752@nixpkgs.nixlore.dev>
+References: <162746@nixpkgs.nixlore.dev> <162746.rc820147752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#issuecomment-1061984155
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162746#discussion_r821870570
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @diogox or @papojari, if you're happy that this is ready to merge, would you mind posting a link to this PR in https://discourse.nixos.org/t/prs-already-reviewed/2617 so that a committer can take a quick look and merge if they're also happy with it?
+> diff --git a/pkgs/tools/networking/goflow/default.nix b/pkgs/tools/networking/goflow/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "cloudflare";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Upxeik2Db7XjPCooCjvBINiAw6Nq+i7oMo9nbG8ecDs=";
+> +  };
+> +
+> +  doCheck = false;
 
-[here you go](https://discourse.nixos.org/t/prs-already-reviewed/2617/454?u=papojari)
+I forgot to enable them :/
+I just apply the suggestions. Thanks and sorry for the delay :D
