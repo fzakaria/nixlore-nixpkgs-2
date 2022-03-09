@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.emoji: 1.6.3 -> 1.7.0
-Date: Wed, 09 Mar 2022 16:23:27 +0000
-Message-ID: <163470.patch.991e6164617a@nixpkgs.nixlore.dev>
-In-Reply-To: <163470@nixpkgs.nixlore.dev>
-References: <163470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdlookup: init at unstable-2022-03-10
+Date: Wed, 09 Mar 2022 16:33:38 +0000
+Message-ID: <163466.c1063117195@nixpkgs.nixlore.dev>
+In-Reply-To: <163466@nixpkgs.nixlore.dev>
+References: <163466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163470/commits/991e6164617adc3f129150220d31f98e40638add
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163466#issuecomment-1063117195
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/emoji/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 163466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/emoji/default.nix b/pkgs/development/python-modules/emoji/default.nix
-index 76579e4dd89f..84a709ac5392 100644
---- a/pkgs/development/python-modules/emoji/default.nix
-+++ b/pkgs/development/python-modules/emoji/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "emoji";
--  version = "1.6.3";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "carpedm20";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0QOtsHGhqbjaEDpSbUXdE8+u6xzWbrTexx+BAeYwKa8=";
-+    sha256 = "sha256-vKQ51RP7uy57vP3dOnHZRSp/Wz+YDzeLUR8JnIELE/I=";
-   };
- 
-   checkInputs = [
+  1 package built:
+
+- sdlookup
