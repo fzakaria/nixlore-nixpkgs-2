@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] A bunch of small updates
-Date: Wed, 09 Mar 2022 17:46:53 +0000
-Message-ID: <163232.c1063193178@nixpkgs.nixlore.dev>
-In-Reply-To: <163232@nixpkgs.nixlore.dev>
-References: <163232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Wed, 09 Mar 2022 17:47:22 +0000
+Message-ID: <163352.rc822921452@nixpkgs.nixlore.dev>
+In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163232#issuecomment-1063193178
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r822921452
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@EllipticCrab
+> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
+> @@ -0,0 +1,52 @@
+> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
+> +
+> +let
+> +  pkgbuild = fetchgit {
+
+I sincerely don't, but I can take a look into it.
