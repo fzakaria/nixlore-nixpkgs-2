@@ -1,45 +1,19 @@
-From: "Jason Miller" <aidenn0@geocities.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch-bower: Add runtime dependencies
-Date: Wed, 09 Mar 2022 03:10:15 +0000
-Message-ID: <163404.patch.b8060bf715f6@nixpkgs.nixlore.dev>
-In-Reply-To: <163404@nixpkgs.nixlore.dev>
-References: <163404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-release: 0.20.2 -> 0.20.3
+Date: Wed, 09 Mar 2022 03:12:28 +0000
+Message-ID: <163240.c1062511440@nixpkgs.nixlore.dev>
+In-Reply-To: <163240@nixpkgs.nixlore.dev>
+References: <163240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163404/commits/b8060bf715f6e2505d10d48b96c231fc94fb08dc
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163240#issuecomment-1062511440
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bower shells out to several programs, but only two that I could find are
-not runtime configurable; "file" for determining mime types and base64
-for base64 encoding.
+Result of `nixpkgs-review pr 163240` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This replaces the shell invocations with the Nix versions of these
-programs respectively
----
- .../networking/mailreaders/notmuch-bower/default.nix        | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
-index 235991396f57..79b553a5dc92 100644
---- a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, mercury, pandoc, ncurses, gpgme }:
-+{ lib, stdenv, fetchFromGitHub, mercury, pandoc, ncurses, gpgme, coreutils, file }:
- 
- stdenv.mkDerivation rec {
-   pname = "notmuch-bower";
-@@ -12,6 +12,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ mercury pandoc ];
-+  postPatch = ''
-+    substituteInPlace src/compose.m --replace 'shell_quoted("base64' 'shell_quoted("${coreutils}/bin/base64'
-+    substituteInPlace src/detect_mime_type.m --replace 'shell_quoted("file' 'shell_quoted("${file}/bin/file'
-+  '';
- 
-   buildInputs = [ ncurses gpgme ];
- 
+- cargo-release
