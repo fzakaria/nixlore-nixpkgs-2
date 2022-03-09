@@ -1,43 +1,67 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pango: 1.50.4 -> 1.50.5
-Date: Wed, 09 Mar 2022 23:30:20 +0000
-Message-ID: <163517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pango: 1.50.4 -> 1.50.5
+Date: Wed, 09 Mar 2022 23:30:21 +0000
+Message-ID: <163517.patch.0418a6f423f1@nixpkgs.nixlore.dev>
+In-Reply-To: <163517@nixpkgs.nixlore.dev>
+References: <163517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163517/commits/0418a6f423f1b9688fefe801d431dd01d70bc56b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Upstream seems to have fixed the problem with the docs we were working
+around[1].
 
-Upstream [seems to have fixed](https://gitlab.gnome.org/GNOME/pango/-/commit/677fb7a4313d836de270a0bf7e9dc2b3ede99e58) the problem with the docs we were working around, but I'd appreciate confirmation from somebody with more context.
-
-[Changelog](https://gitlab.gnome.org/GNOME/pango/-/blob/1.50.5/NEWS)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://gitlab.gnome.org/GNOME/pango/-/commit/677fb7a4313d836de270a0bf7e9dc2b3ede99e58
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163517
-base-commit: b4fed0cbba7563457db749ffb8ffd0ac3969c331
+ pkgs/development/libraries/pango/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 3033b7df4e3d..a2c9271e7d74 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -24,14 +24,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pango";
+-  version = "1.50.4";
++  version = "1.50.5";
+ 
+   outputs = [ "bin" "out" "dev" ]
+     ++ lib.optionals withDocs [ "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "9K1j6H3CsUUwBUKk+wBNB6n5GzQVL64N2+UOzdhRwWI=";
++    sha256 = "bRNoctpiB/6Ixc0slcNryvTtKUArhUZjqGzX7+mbDPU=";
+   };
+ 
+   strictDeps = !withIntrospection;
+@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+     "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+   ] ++ lib.optionals (!x11Support) [
+     "-Dxft=disabled" # only works with x11
++  ] ++ lib.optionals withDocs [
++    "-Ddatadir=${placeholder "devdoc"}"
+   ];
+ 
+   # Fontconfig error: Cannot load default config file
+@@ -84,14 +86,6 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # test-font: FAIL
+ 
+-  postInstall = lib.optionalString withDocs ''
+-    # So that devhelp can find this.
+-    # https://gitlab.gnome.org/GNOME/pango/merge_requests/293/diffs#note_1058448
+-    mkdir -p "$devdoc/share/devhelp"
+-    mv "$out/share/doc/pango/reference" "$devdoc/share/devhelp/books"
+-    rmdir -p --ignore-fail-on-non-empty "$out/share/doc/pango"
+-  '';
+-
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
