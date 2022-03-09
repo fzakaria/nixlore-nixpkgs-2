@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "rileyinman" <rileyinman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Wed, 09 Mar 2022 00:59:01 +0000
-Message-ID: <163066.c1062443724@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: 1.11.0 -> 2.0.0
+Date: Wed, 09 Mar 2022 00:59:39 +0000
+Message-ID: <163184.c1062444035@nixpkgs.nixlore.dev>
+In-Reply-To: <163184@nixpkgs.nixlore.dev>
+References: <163184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1062443724
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163184#issuecomment-1062444035
+X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that part of the problem is that `pipewire-media-session` had those extra knobs for turning various emulation layers on and off (such as `alsa.enable` and `pulse.enable`), but those are no longer respected when using WirePlumber. This might lead to some weird conflicts for PulseAudio users (for example, if WirePlumber decides to start pipewire-pulse).
+I've learned my lesson, I'm leaving this one open so the bot won't make a new one. Please merge #162250 instead.
