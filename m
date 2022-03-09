@@ -1,19 +1,17 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-remote-desktop incompletely enables PipeWire, breaks audio and video playback
-Date: Wed, 09 Mar 2022 00:42:54 +0000
-Message-ID: <163399@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Wed, 09 Mar 2022 00:47:29 +0000
+Message-ID: <163066.c1062438070@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163399
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1062438070
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The option `services.gnome-remote-desktop.enable = true` (enabled by default on GNOME) causes PipeWire to be enabled incompletely (https://github.com/NixOS/nixpkgs/blob/062a0c5437b68f950b081bbfc8a699d57a4ee026/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix#L28), i.e. without enabling ALSA/PulseAudio/Jack support. Since the switch to WirePlumber, this breaks all audio and video playback on some systems (see #163066).
+This is really useful debugging information! Take my next paragraph with a grain of salt, since I am not a PipeWire expert.
 
-As far as I can tell, the best option would be to disable gnome-remote-desktop by default, remove the `services.pipewire.enable = true` declaration from it, and add an assertion to let the user know that PipeWire must be enabled for gnome-remote-desktop to work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163399
+Some parts of PipeWire relate to screensharing (which is probably why `gnome-remote-desktop` enables it) and supposedly should work even without the ALSA/PulseAudio/Jack emulation, but sometimes there are bugs in the session managers; for example, https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/768 was a bug in the old session manager with a similar outcome. I *think* that screensharing use cases are meant to work even for PulseAudio users (that is, without enabling PipeWire's PulseAudio "emulation" layer).
