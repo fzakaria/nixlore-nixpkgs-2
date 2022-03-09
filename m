@@ -1,58 +1,29 @@
-From: "Guanpeng Xu" <herberteuler@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: 3.37.2 -> 3.38.0
-Date: Wed, 09 Mar 2022 12:32:57 +0000
-Message-ID: <163442.patch.0dca71e833d8@nixpkgs.nixlore.dev>
-In-Reply-To: <163442@nixpkgs.nixlore.dev>
-References: <163442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.types.package: only call toDerivation when necessary
+Date: Wed, 09 Mar 2022 12:34:13 +0000
+Message-ID: <163443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163442/commits/0dca71e833d8dbe487bc674fac4b2af3b078980b
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163443
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/default.nix | 4 ++--
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+I was trying to add flake inputs to `system.extraDependencies` to work around https://github.com/NixOS/nix/issues/3995:
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 5fdf6c11d77b..604e3a31dde2 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -11,13 +11,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite${optionalString interactive "-interactive"}";
--  version = "3.37.2";
-+  version = "3.38.0";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2022/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "sha256-QImo2bRnU3s/JG8he4TNduALHRqXH+WsoeMOIw5Gstg=";
-+    sha256 = "sha256-HHbiXcY9nzk14PQGrsUgoz7nfPVOpRR9/+H66Dae/2g=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index d8d3735fe3d8..1a5d709016d6 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,12 +4,12 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.37.2";
-+    version = "3.38.0";
- 
-     # nixpkgs-update: no auto update
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2022/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "sha256-SGdwtNX4i1uw26VA3W7hdjBn11Od/uGKfGb+m7A9Ftk=";
-+      sha256 = "sha256-d8U9SBLK14VvXxoeB9KiwqNETSapZSdCefjdn6pv9IA=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+```nix
+{ inputs, ... }: {
+  system.extraDependencies = [ inputs.foo ];
+}
+```
+
+but got `error: 'builtins.storePath' is not allowed in pure evaluation mode`.
+
+This is because the current logic for `types.package` assumes that everything that isn't a derivation is a store path and calls `toDerivation` on it, which uses `storePath`. In this case `inputs.foo` is neither a derivation nor a store path, and `toDerivation` is not needed.
+
+Additional question: wouldn't `toDerivation = builtins.storePath` be enough? Why do we need a fake derivation?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163443
+base-commit: 8a56a49cc7022f522ae31cbd6a7191aa6f396a8a
