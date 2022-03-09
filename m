@@ -1,16 +1,18 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: sort output not the input
-Date: Wed, 09 Mar 2022 14:37:41 +0000
-Message-ID: <162187.c1062987510@nixpkgs.nixlore.dev>
-In-Reply-To: <162187@nixpkgs.nixlore.dev>
-References: <162187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Wed, 09 Mar 2022 14:38:21 +0000
+Message-ID: <162538.c1062988204@nixpkgs.nixlore.dev>
+In-Reply-To: <162538@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162187#issuecomment-1062987510
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#issuecomment-1062988204
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idea sounds good but I'm not familiar with nuget2nix.sh
-cc @IvarWithoutBones are you?
+> @SuperSandro2000 build regressions are what we are really concerned about, if you have small fixes, feel free to just push them directory to this branch
+
+Yeah, I would love to make sure that the openstack stuff still works but I currently don't have that much time. :(
+I can try to build it and see if there are little issues. If I find anything major I probably need to pass it onto you two.
