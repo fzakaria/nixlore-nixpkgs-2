@@ -1,15 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.34.0 -> 1.36.2
-Date: Wed, 09 Mar 2022 17:04:39 +0000
-Message-ID: <163457.merged.1646845479@nixpkgs.nixlore.dev>
-In-Reply-To: <163457@nixpkgs.nixlore.dev>
-References: <163457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.emoji: 1.6.3 -> 1.7.0
+Date: Wed, 09 Mar 2022 17:05:17 +0000
+Message-ID: <163470.r904697293@nixpkgs.nixlore.dev>
+In-Reply-To: <163470@nixpkgs.nixlore.dev>
+References: <163470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163457
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163470#pullrequestreview-904697293
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80b32bfad839e434cd626927bb8ee4ef3ab89bb9.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 163470 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
+
+- ioccheck
+- ntfy
+- octoprint
+- opsdroid
+- python310Packages.emoji
+- python310Packages.locationsharinglib
+- python39Packages.emoji
+- python39Packages.locationsharinglib
+- python39Packages.stanza
+- terraform-compliance
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
