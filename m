@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire_0_2: add -fcommon workaround
-Date: Wed, 09 Mar 2022 08:39:51 +0000
-Message-ID: <161185.c1062680226@nixpkgs.nixlore.dev>
-In-Reply-To: <161185@nixpkgs.nixlore.dev>
-References: <161185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dxvk: init at 1.10
+Date: Wed, 09 Mar 2022 09:01:22 +0000
+Message-ID: <161522.rc822424432@nixpkgs.nixlore.dev>
+In-Reply-To: <161522.rc821671079@nixpkgs.nixlore.dev>
+References: <161522@nixpkgs.nixlore.dev> <161522.rc821671079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161185#issuecomment-1062680226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161522#discussion_r822424432
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/misc/dxvk/darwin-dxvk-compat.patch b/pkgs/misc/dxvk/darwin-dxvk-compat.patch
+> @@ -0,0 +1,35 @@
+> +Source: https://github.com/marzent/dxvk/commit/65247afe2de5dd6b555b8fdd46dddcdc6325e1d6
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/767
+The problem is that if someone tried to bump DXVK on Linux, they wouldn't know what to do with the patch.
+
+If we had two separate sources, each platform could be updated independently.
