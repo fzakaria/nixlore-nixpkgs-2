@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: update rl-2111 w.r.t. iptables-nft migration
-Date: Wed, 09 Mar 2022 14:32:51 +0000
-Message-ID: <163454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: update rl-2111 w.r.t. iptables-nft migration
+Date: Wed, 09 Mar 2022 14:32:52 +0000
+Message-ID: <163454.patch.788abdba4b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <163454@nixpkgs.nixlore.dev>
+References: <163454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163454/commits/788abdba4b1d0444be0c7131004d74edcaff8d71
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,49 @@ Follow-up on https://github.com/NixOS/nixpkgs/pull/161426.
 
 Explain why having legacy iptables rules installed can lead to confusing
 firewall behaviour, and provide some guidance on how to fix this.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163454
-base-commit: 15598910e4c7e299a5ff94261e9b165ea19c546c
+ .../manual/from_md/release-notes/rl-2111.section.xml | 12 +++++++++++-
+ nixos/doc/manual/release-notes/rl-2111.section.md    |  7 +++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index a11baa91dea6..b61a0268dee2 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -35,7 +35,17 @@
+           This means, <literal>ip[6]tables</literal>,
+           <literal>arptables</literal> and <literal>ebtables</literal>
+           commands will actually show rules from some specific tables in
+-          the <literal>nf_tables</literal> kernel subsystem.
++          the <literal>nf_tables</literal> kernel subsystem. In case
++          you’re migrating from an older release without rebooting,
++          there might be cases where you end up with iptable rules
++          configured both in the legacy <literal>iptables</literal>
++          kernel backend, as well as in the <literal>nf_tables</literal>
++          backend. This can lead to confusing firewall behaviour. An
++          <literal>iptables-save</literal> after switching will complain
++          about <quote>iptables-legacy tables present</quote>. It’s
++          probably best to reboot after the upgrade, or manually
++          removing all legacy iptables rules (via the
++          <literal>iptables-legacy</literal> package).
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index f3644c32832b..310d32cfdd72 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -13,6 +13,13 @@ In addition to numerous new and upgraded packages, this release has the followin
+   [Fedora](https://fedoraproject.org/wiki/Changes/iptables-nft-default).
+   This means, `ip[6]tables`, `arptables` and `ebtables` commands  will actually
+   show rules from some specific tables in the `nf_tables` kernel subsystem.
++  In case you're migrating from an older release without rebooting, there might
++  be cases where you end up with iptable rules configured both in the legacy
++  `iptables` kernel backend, as well as in the `nf_tables` backend.
++  This can lead to confusing firewall behaviour. An `iptables-save` after
++  switching will complain about "iptables-legacy tables present".
++  It's probably best to reboot after the upgrade, or manually removing all
++  legacy iptables rules (via the `iptables-legacy` package).
+ 
+ - systemd got an `nftables` backend, and configures (networkd) rules in their
+   own `io.systemd.*` tables. Check `nft list ruleset` to see these rules, not
