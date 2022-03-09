@@ -1,15 +1,23 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.0.6 -> 11.0.7
-Date: Wed, 09 Mar 2022 18:23:15 +0000
-Message-ID: <163430.c1063225531@nixpkgs.nixlore.dev>
-In-Reply-To: <163430@nixpkgs.nixlore.dev>
-References: <163430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Wed, 09 Mar 2022 19:31:00 +0000
+Message-ID: <163352.rc823009133@nixpkgs.nixlore.dev>
+In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163430#issuecomment-1063225531
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r823009133
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @offlinehacker (maintainer) @lourkeur (reviewer during last update 11.0.4 -> 11.0.6)
+> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
+> @@ -0,0 +1,52 @@
+> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
+> +
+> +let
+> +  pkgbuild = fetchgit {
+
+[Here](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/download/pgd/dirpf). It is embedded in the website, any idea of how to get it?
+![image](https://user-images.githubusercontent.com/29521461/157517358-1baff0cb-faea-460a-bc82-42bd7bb20f3c.png)
