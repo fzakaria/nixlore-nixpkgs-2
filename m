@@ -1,15 +1,17 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sanctity: init at 1.2.1
-Date: Tue, 08 Mar 2022 21:42:14 +0000
-Message-ID: <162007.c1062240793@nixpkgs.nixlore.dev>
-In-Reply-To: <162007@nixpkgs.nixlore.dev>
-References: <162007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapcache: 1.10.0 -> 1.12.0
+Date: Wed, 09 Mar 2022 01:27:39 +0000
+Message-ID: <162030.r903770834@nixpkgs.nixlore.dev>
+In-Reply-To: <162030@nixpkgs.nixlore.dev>
+References: <162030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007#issuecomment-1062240793
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162030#pullrequestreview-903770834
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [X] executables tested on x86_64-linux
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
