@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: more `makeDesktopItem` cleanups
-Date: Wed, 09 Mar 2022 17:55:58 +0000
-Message-ID: <163468.c1063201375@nixpkgs.nixlore.dev>
+Date: Wed, 09 Mar 2022 17:58:26 +0000
+Message-ID: <163468.c1063203612@nixpkgs.nixlore.dev>
 In-Reply-To: <163468@nixpkgs.nixlore.dev>
 References: <163468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163468#issuecomment-1063201375
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163468#issuecomment-1063203612
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I always thought an absolute path was preferred, did that change? I assume this just gets the binary from `PATH` which sounds a bit hackier, as I can't find any logic for it in `makeDesktopItem`. Not sure how we set up the environment for desktop files, just curious
+Having the absolute path does weird things to some desktop environments that track things by path (notably Plasma), and even if you really want the full path, you need to use `placeholder "out"`, not `$out`,  as the latter gets passed through as-is.
