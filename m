@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsLLVM.mc: explicitly set PERL= variable
-Date: Wed, 09 Mar 2022 08:39:50 +0000
-Message-ID: <160298.c1062680215@nixpkgs.nixlore.dev>
+Date: Wed, 09 Mar 2022 15:13:28 +0000
+Message-ID: <160298.c1063024145@nixpkgs.nixlore.dev>
 In-Reply-To: <160298@nixpkgs.nixlore.dev>
 References: <160298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160298#issuecomment-1062680215
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160298#issuecomment-1063024145
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/767
+Could we now remove perl from buildInputs?
