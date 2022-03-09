@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Wed, 09 Mar 2022 11:26:38 +0000
-Message-ID: <163431.r904222162@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2022.1 -> 1.2022.2
+Date: Wed, 09 Mar 2022 11:26:48 +0000
+Message-ID: <163416.r904222350@nixpkgs.nixlore.dev>
+In-Reply-To: <163416@nixpkgs.nixlore.dev>
+References: <163416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#pullrequestreview-904222162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163416#pullrequestreview-904222350
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
