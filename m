@@ -1,31 +1,29 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
-Date: Wed, 09 Mar 2022 18:27:03 +0000
-Message-ID: <163477.rc822956058@nixpkgs.nixlore.dev>
-In-Reply-To: <163477.patch.e2917e019bd8@nixpkgs.nixlore.dev>
-References: <163477@nixpkgs.nixlore.dev> <163477.patch.e2917e019bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-nextest: init at 0.9.10
+Date: Wed, 09 Mar 2022 18:32:37 +0000
+Message-ID: <163483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#discussion_r822956058
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163483
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/tracee/default.nix b/pkgs/tools/security/tracee/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +    $out/bin/tracee-rules --help
-> +
-> +    runHook postInstallCheck
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://aquasecurity.github.io/tracee";
+### nixpkgs-check report
 
-That site doesn't exist.
-```suggestion
-    homepage = "https://aquasecurity.github.io/tracee/latest";
-```
-This one does.
+**version:** `nixpkgs-check v0.1.0` on NixOS 21.11, sandbox = "true"
+**packages declared changed:** {"cargo-nextest"}
+**manual tests declared performed:**
+ * ✔ built on NixOS
+ * 😢 not built on MacOS
+ * 😢 not built on Other Linux distributions
+ * used cargo nextest to run test for one rust workspace
+
+**complies with contributing.md:** ✔ yes
+**package cargo-nextest:** 💚 started building again
+**tests of cargo-nextest:** 😢 there are no tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163483
+base-commit: c8d828371739203bb661cc34f8b2f47d2aa2e5ad
