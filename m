@@ -1,58 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mokutil: format
-Date: Wed, 09 Mar 2022 11:33:55 +0000
-Message-ID: <163434.patch.086e227ab990@nixpkgs.nixlore.dev>
-In-Reply-To: <163434@nixpkgs.nixlore.dev>
-References: <163434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] firefox: 97.0.2 -> 98.0
+Date: Wed, 09 Mar 2022 11:43:45 +0000
+Message-ID: <163381.merged.1646826225@nixpkgs.nixlore.dev>
+In-Reply-To: <163381@nixpkgs.nixlore.dev>
+References: <163381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163434/commits/086e227ab99037f7318f7df5c2daf41e16e38d48
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163381
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/mokutil/default.nix | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/security/mokutil/default.nix b/pkgs/tools/security/mokutil/default.nix
-index e2728e20a731..a84763a242ff 100644
---- a/pkgs/tools/security/mokutil/default.nix
-+++ b/pkgs/tools/security/mokutil/default.nix
-@@ -1,4 +1,12 @@
--{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkg-config, openssl, efivar, keyutils }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, autoreconfHook
-+, pkg-config
-+, openssl
-+, efivar
-+, keyutils
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "mokutil";
-@@ -11,10 +19,18 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-dt41TCr6RkmE9H+NN8LWv3ogGsK38JtLjVN/b2mbGJs=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ openssl efivar keyutils ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
- 
--  meta = with lib;{
-+  buildInputs = [
-+    openssl
-+    efivar
-+    keyutils
-+  ];
-+
-+  meta = with lib; {
-     homepage = "https://github.com/lcp/mokutil";
-     description = "Utility to manipulate machines owner keys";
-     license = licenses.gpl3Plus;
+Merged into release-21.11 as b99542dff8373721834d4c3458398ca8e1319953.
