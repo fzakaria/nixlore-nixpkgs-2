@@ -1,42 +1,44 @@
-From: "ReplayCoding" <ReplayCoding@users.noreply.github.com>
+From: "ReplayCoding" <replaycoding@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iwd: move documentation to seperate output
-Date: Wed, 09 Mar 2022 22:18:59 +0000
-Message-ID: <163513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iwd: move documentation to seperate output
+Date: Wed, 09 Mar 2022 22:19:00 +0000
+Message-ID: <163513.patch.12d29578c810@nixpkgs.nixlore.dev>
+In-Reply-To: <163513@nixpkgs.nixlore.dev>
+References: <163513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163513/commits/12d29578c810dba32a39552de11b6b6eb0ce5622
 X-GitHub-Login: ReplayCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The files have also been moved from share/doc to share/doc/iwd to avoid
-polluting share/doc. This is also happens to be how automake does it:
-https://www.gnu.org/software/automake/manual/html_node/Standard-Directory-Variables.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163513
-base-commit: 7460096bb3011ae7af37ed2ec2420bf5e25f3aa5
+ pkgs/os-specific/linux/iwd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index 3f725e3e5b26..72ecaffe5f50 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-GcqmMqrZSgvSrsY8FJbPynNWTzSi5A6kmyq+xJ+2i3Y=";
+   };
+ 
+-  outputs = [ "out" "man" ]
++  outputs = [ "out" "man" "doc" ]
+     ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform) "test";
+ 
+   nativeBuildInputs = [
+@@ -65,9 +65,9 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   postInstall = ''
+-    mkdir -p $out/share
+-    cp -a doc $out/share/
+-    cp -a README AUTHORS TODO $out/share/doc/
++    mkdir -p $doc/share/doc
++    cp -a doc $doc/share/doc/iwd
++    cp -a README AUTHORS TODO $doc/share/doc/iwd
+   '' + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+     mkdir -p $test/bin
+     cp -a test/* $test/bin/
