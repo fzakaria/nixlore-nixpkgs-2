@@ -1,113 +1,89 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ffmpeg_3: drop
-Date: Wed, 09 Mar 2022 21:46:19 +0000
-Message-ID: <163509.patch.8f390037ebaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ffmpeg-sixel: drop
+Date: Wed, 09 Mar 2022 21:46:20 +0000
+Message-ID: <163509.patch.f0cac4d2ba5b@nixpkgs.nixlore.dev>
 In-Reply-To: <163509@nixpkgs.nixlore.dev>
 References: <163509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163509/commits/8f390037ebaf91499e3860e0a1623448a4ed1154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163509/commits/f0cac4d2ba5b8c1f27b781d85af5f3645d1aa078
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/natron/default.nix |  5 +++--
- pkgs/development/libraries/ffmpeg/3.4.nix  | 15 ---------------
- pkgs/top-level/aliases.nix                 |  2 +-
- pkgs/top-level/all-packages.nix            |  4 ----
- 4 files changed, 4 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/development/libraries/ffmpeg/3.4.nix
+ .../libraries/ffmpeg-sixel/default.nix        | 37 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/libraries/ffmpeg-sixel/default.nix
 
-diff --git a/pkgs/applications/video/natron/default.nix b/pkgs/applications/video/natron/default.nix
-index ea8a801d1954..82eaa30bba3e 100644
---- a/pkgs/applications/video/natron/default.nix
-+++ b/pkgs/applications/video/natron/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, qt4, pkg-config, boost, expat, cairo, python2Packages,
-   cmake, flex, bison, pango, librsvg, librevenge, libxml2, libcdr, libzip,
--  poppler, imagemagick, openexr, ffmpeg_3, opencolorio_1, openimageio,
-+  poppler, imagemagick, openexr, ffmpeg, opencolorio_1, openimageio,
-   qmake4Hook, libpng, libGL, lndir, libraw, openjpeg, libwebp, fetchFromGitHub }:
- 
- let
-@@ -74,7 +74,7 @@ let
-       sha256 = "OQg6a5wNy9TFFySjmgd1subvXRxY/ZnSOCkaoUo+ZaA=";
-       nativeBuildInputs = [ pkg-config ];
-       buildInputs = [
--        libpng ffmpeg_3 openexr opencolorio_1 openimageio boost libGL
-+        libpng ffmpeg openexr opencolorio_1 openimageio boost libGL
-         seexpr libraw openjpeg libwebp
-       ];
-     })
-@@ -135,5 +135,6 @@ stdenv.mkDerivation {
-     license = lib.licenses.gpl2;
-     maintainers = [ maintainers.puffnfresh ];
-     platforms = platforms.linux;
-+    broken = true; # Last evaluated on Hydra on 2021-05-18
-   };
- }
-diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
+diff --git a/pkgs/development/libraries/ffmpeg-sixel/default.nix b/pkgs/development/libraries/ffmpeg-sixel/default.nix
 deleted file mode 100644
-index 25c0a12f731a..000000000000
---- a/pkgs/development/libraries/ffmpeg/3.4.nix
+index daa03d0293a0..000000000000
+--- a/pkgs/development/libraries/ffmpeg-sixel/default.nix
 +++ /dev/null
-@@ -1,15 +0,0 @@
--{ callPackage
--# Darwin frameworks
--, Cocoa, CoreMedia
--, ...
--}@args:
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, libsixel, yasm
+-}:
 -
--callPackage ./generic.nix (rec {
--  version = branch;
--  branch = "3.4.8";
--  sha256 = "1d0r4yja2dkkyhdwx1migq46gsrcbajiv66263a5sq5bfr9dqkch";
--  darwinFrameworks = [ Cocoa CoreMedia ];
--  knownVulnerabilities = [
--    "CVE-2021-30123"
+-stdenv.mkDerivation {
+-
+-  pname = "ffmpeg-sixel";
+-  version = "nightly-2.3.x";
+-
+-  src = fetchFromGitHub {
+-    owner = "saitoha";
+-    repo = "FFmpeg-SIXEL";
+-    rev = "8566fdb8b7516b54aed58f329dc216e06fc10052";
+-    sha256 = "00s2lggfdj2ibpngpyqqg7360p7yb69ys1ppg59yvv0m0mxk5x3k";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    libsixel
+-    yasm
 -  ];
--} // args)
+-
+-  configurePhase = ''
+-    ./configure --enable-libsixel --prefix=$out
+-  '';
+-
+-  postInstall = ''
+-    mv $out/bin/ffmpeg $out/bin/ffmpeg-sixel
+-  '';
+-
+-  meta = with lib; {
+-    description = "A complete, cross-platform solution to record, convert and stream audio and video, extended to support console graphics";
+-    homepage = "http://www.ffmpeg.org/";
+-    license = licenses.lgpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ vrthra ];
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2731c0bd3fc7..b6d4c35d6845 100644
+index b6d4c35d6845..65aa5c9319f8 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
 @@ -323,6 +323,7 @@ mapAliases ({
    fedora-coreos-config-transpiler = throw "fedora-coreos-config-transpiler has been renamed to 'butane'"; # Added 2021-04-13
    fetchFromGithub = throw "You meant fetchFromGitHub, with a capital H";
    ffadoFull = throw "'ffadoFull' has been renamed to/replaced by 'ffado'"; # Converted to throw 2022-02-22
-+  ffmpeg_3 = throw "ffmpeg_3 was removed from nixpkgs, because it was an outdated and insecure release"; # added 2022-01-17
++  ffmpeg-sixel = throw "ffmpeg-sixel has been removed, because it was an outdated/unmaintained fork of ffmpeg"; # Added 2022-03-23";
+   ffmpeg_3 = throw "ffmpeg_3 was removed from nixpkgs, because it was an outdated and insecure release"; # added 2022-01-17
    finger_bsd = bsd-finger;
    fingerd_bsd = bsd-fingerd;
-   firefox-esr-68 = throw "Firefox 68 ESR was removed because it reached end of life with its final release 68.12esr on 2020-08-25";
-@@ -344,7 +345,6 @@ mapAliases ({
-   fme = throw "fme was removed, because it is old and uses Glade, a discontinued library"; # Added 2022-01-26
-   foldingathome = fahclient; # Added 2020-09-03
-   font-awesome-ttf = throw "'font-awesome-ttf' has been renamed to/replaced by 'font-awesome'"; # Converted to throw 2022-02-22
--
-   fontconfig-ultimate = throw ''
-     fontconfig-ultimate has been removed. The repository has been archived upstream and activity has ceased for several years.
-     https://github.com/bohoomil/fontconfig-ultimate/issues/171.
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 705900fdbd0e..ce492c1f2fa2 100644
+index ce492c1f2fa2..2c430fffed6b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16730,9 +16730,6 @@ with pkgs;
+@@ -16762,8 +16762,6 @@ with pkgs;
  
-   linbox = callPackage ../development/libraries/linbox { };
+   ffmpegthumbnailer = callPackage ../development/libraries/ffmpegthumbnailer { };
  
--  ffmpeg_3_4 = callPackage ../development/libraries/ffmpeg/3.4.nix {
--    inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia;
--  };
-   ffmpeg_4 = callPackage ../development/libraries/ffmpeg/4.nix {
-     inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia VideoToolbox;
-   };
-@@ -16741,7 +16738,6 @@ with pkgs;
-   };
+-  ffmpeg-sixel = callPackage ../development/libraries/ffmpeg-sixel { };
+-
+   ffmpeg-normalize = python3Packages.callPackage ../applications/video/ffmpeg-normalize { };
  
-   # Aliases
--  ffmpeg_3 = ffmpeg_3_4;
-   # Please make sure this is updated to the latest version on the next major
-   # update to ffmpeg
-   # Packages which use ffmpeg as a library, should pin to the relevant major
+   ffms = callPackage ../development/libraries/ffms { };
