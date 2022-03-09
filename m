@@ -1,42 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: enable RLBox sandboxing
-Date: Wed, 09 Mar 2022 18:43:02 +0000
-Message-ID: <163484.c1063242158@nixpkgs.nixlore.dev>
-In-Reply-To: <163484@nixpkgs.nixlore.dev>
-References: <163484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warzone2100: 4.2.6 -> 4.2.7
+Date: Wed, 09 Mar 2022 18:45:40 +0000
+Message-ID: <163485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163484#issuecomment-1063242158
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163485
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to link wasm32 binaries.
+###### Description of changes
 
-```
-CMake Error at /nix/store/sgsvy949kd2sr2vsxcffz5jkv855rmib-cmake-3.22.2/share/cmake-3.22/Modules/CMakeTestCCompiler.cmake:69 (message):
-  The C compiler
+###### Things done
 
-    "/nix/store/lmnvxwbzh8nbxls0i8604bjk6pv5fygg-wasm32-unknown-wasi-clang-wrapper-8.0.1/bin/wasm32-unknown-wasi-clang"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  is not able to compile a simple test program.
-
-  It fails with the following output:
-
-    Change Dir: /build/libcxxabi-8.0.1.src/build/CMakeFiles/CMakeTmp
-    
-    Run Build Command(s):/nix/store/is8wg3j77z9ndpsvkm85sfbrlvvqd66l-gnumake-4.3/bin/make -f Makefile cmTC_387d9/fast && /nix/store/is8wg3j77z9ndpsvkm85sfbrlvvqd66l-gnumake-4.3/bin/make  -f CMakeFiles/cmTC_387d9.dir/build.make CMakeFiles/cmTC_387d9.dir/build
-    make[1]: Entering directory '/build/libcxxabi-8.0.1.src/build/CMakeFiles/CMakeTmp'
-    Building C object CMakeFiles/cmTC_387d9.dir/testCCompiler.c.obj
-    /nix/store/lmnvxwbzh8nbxls0i8604bjk6pv5fygg-wasm32-unknown-wasi-clang-wrapper-8.0.1/bin/wasm32-unknown-wasi-clang    -MD -MT CMakeFiles/cmTC_387d9.dir/testCCompiler.c.obj -MF CMakeFiles/cmTC_387d9.dir/testCCompiler.c.obj.d -o CMakeFiles/cmTC_387d9.dir/testCCompiler.c.obj -c /build/libcxxabi-8.0.1.src/build/CMakeFiles/CMakeTmp/testCCompiler.c
-    clang-8: warning: argument unused during compilation: '-rtlib=compiler-rt' [-Wunused-command-line-argument]
-    Linking C executable cmTC_387d9
-    /nix/store/sgsvy949kd2sr2vsxcffz5jkv855rmib-cmake-3.22.2/bin/cmake -E cmake_link_script CMakeFiles/cmTC_387d9.dir/link.txt --verbose=1
-    /nix/store/lmnvxwbzh8nbxls0i8604bjk6pv5fygg-wasm32-unknown-wasi-clang-wrapper-8.0.1/bin/wasm32-unknown-wasi-clang CMakeFiles/cmTC_387d9.dir/testCCompiler.c.obj -o cmTC_387d9 
-    wasm32-unknown-wasi-wasm-ld: error: /nix/store/fi3903r6zj9psp8c9ry6llq0lw0j9fv2-wasilibc-static-wasm32-unknown-wasi-unstable-2021-09-23/lib/libc.a(dlmalloc.o): Bad section type
-    clang-8: error: lld command failed with exit code 1 (use -v to see invocation)
-    make[1]: *** [CMakeFiles/cmTC_387d9.dir/build.make:100: cmTC_387d9] Error 1
-    make[1]: Leaving directory '/build/libcxxabi-8.0.1.src/build/CMakeFiles/CMakeTmp'
-    make: *** [Makefile:127: cmTC_387d9/fast] Error 2
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163485
+base-commit: 155c02837b2f52ec0e3a9a4d4f7ef6b06d5a3be8
