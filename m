@@ -1,25 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bcachefs: unstable-2022-01-12 -> unstable-2022-03-09
-Date: Wed, 09 Mar 2022 16:45:31 +0000
-Message-ID: <163433.r904667675@nixpkgs.nixlore.dev>
-In-Reply-To: <163433@nixpkgs.nixlore.dev>
-References: <163433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gnome: be pipewire by default
+Date: Wed, 09 Mar 2022 17:13:15 +0000
+Message-ID: <163075.c1063161035@nixpkgs.nixlore.dev>
+In-Reply-To: <163075@nixpkgs.nixlore.dev>
+References: <163075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163433#pullrequestreview-904667675
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163075#issuecomment-1063161035
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think it's still important to let users know about the change. Both so they're generally aware and also if they know there's an issue they'll face they can force pipewire off and pulse back on.
 
-Changes look good
-
-I don't fully understand the need for keyctl. @Chiiruno can you have a look?
-
-Not tested. Waiting for ofborg build and test.
-
-@JJJollyjim thanks for the contribution!
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+I can't see adding the note being a negative
