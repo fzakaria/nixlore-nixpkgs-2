@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.54 -> 1.1.64
-Date: Wed, 09 Mar 2022 12:00:11 +0000
-Message-ID: <163214.r904256855@nixpkgs.nixlore.dev>
-In-Reply-To: <163214@nixpkgs.nixlore.dev>
-References: <163214@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Wed, 09 Mar 2022 12:26:42 +0000
+Message-ID: <163066.c1062869885@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163214#pullrequestreview-904256855
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1062869885
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Those knobs are for Pipewire itself, not pipewire-media-session. Wireplumber should still be functional in a mixed PW/Pulse setup, so it's probably worth reopening the upstream issue.
 
-LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Ideally yes, but there are two places in the NixOS module that look at `cfg.pulse.enable`: `pipewire.nix` uses it to decide if the systemd service should be installed, and `pipewire-media-session.nix` looks at it to create the `with-pulseaudio` file. Therefore, `pipewire-media-session` is given a hint that pipewire-pulse shouldn't be started, while upstream WirePlumber does not seem to have such an option. If I had to bet, I'd say WirePlumber does not currently support this use case.
