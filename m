@@ -1,46 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdlookup: init at unstable-2022-03-10
-Date: Wed, 09 Mar 2022 15:43:22 +0000
-Message-ID: <163466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdlookup: init at unstable-2022-03-10
+Date: Wed, 09 Mar 2022 15:43:23 +0000
+Message-ID: <163466.patch.a5c7dcdf969f@nixpkgs.nixlore.dev>
+In-Reply-To: <163466@nixpkgs.nixlore.dev>
+References: <163466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163466/commits/a5c7dcdf969fd40819754652c97ef17beb93b009
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-IP lookups for open ports and vulnerabilities from internetdb.shodan.io
-
-https://github.com/j3ssie/sdlookup
-
-Package is currently `unfree` as upstream's [license statement](https://github.com/j3ssie/sdlookup/issues/1) is missing.
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163466
-base-commit: 67a706a70a75054d895c5cefffaf3a4fe9c6d6b6
+ pkgs/tools/security/sdlookup/default.nix | 25 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/security/sdlookup/default.nix
+
+diff --git a/pkgs/tools/security/sdlookup/default.nix b/pkgs/tools/security/sdlookup/default.nix
+new file mode 100644
+index 000000000000..80b6d3ba6881
+--- /dev/null
++++ b/pkgs/tools/security/sdlookup/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "sdlookup";
++  version = "unstable-2022-03-10";
++
++  src = fetchFromGitHub {
++    owner = "j3ssie";
++    repo = pname;
++    rev = "8554bfa27284c4764401dbd8da23800d4ae968a2";
++    hash = "sha256-c6xAgOxle51waiFsSWvwO9eyt1KXuM0dEeepVsRQHkk=";
++  };
++
++  vendorSha256 = "sha256-j0UzucZ6kDwM+6U0ZyIW9u8XG/Bn+VUCO2vV1BbnQo0=";
++
++  meta = with lib; {
++    description = "IP lookups for open ports and vulnerabilities from internetdb.shodan.io";
++    homepage = "https://github.com/j3ssie/sdlookup";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 575ca2a4c020..01a242e4539f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1087,6 +1087,8 @@ with pkgs;
+ 
+   redfang = callPackage ../tools/networking/redfang { };
+ 
++  sdlookup = callPackage ../tools/security/sdlookup { };
++
+   sx-go = callPackage ../tools/security/sx-go { };
+ 
+   tauon = callPackage ../applications/audio/tauon { };
