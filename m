@@ -1,43 +1,50 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: =?utf-8?q?Tomek_Ma=C5=84ko?= <tomek.manko@railgun-solutions.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: add a patch to fix Docker buildkit when using ZFS graph driver.
-Date: Wed, 09 Mar 2022 17:10:49 +0000
-Message-ID: <163475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: add a patch to fix Docker buildkit when using ZFS graph driver.
+Date: Wed, 09 Mar 2022 17:10:50 +0000
+Message-ID: <163475.patch.3d25f046b391@nixpkgs.nixlore.dev>
+In-Reply-To: <163475@nixpkgs.nixlore.dev>
+References: <163475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163475/commits/3d25f046b39158959e64444da2483ea2b30aad3b
 X-GitHub-Login: jaen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Buildkit had problems building Docker images when using the ZFS graph driver. A fix suggestion was made basing on a similar issue with the BTRFS driver and it worked. The patch incorporates changes merged into the upstream in this PR:
+The patch incorporates changes merged into the upstream in this PR:
 https://github.com/moby/moby/pull/43136
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (NOTE: via qemu binfmt wrapper)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  NOTE: I have been using Docker with this patch for a while and it worked well, but technically it wasn't from this commit, but via an override (that shouldn't matter thought, right?)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163475
-base-commit: 07200c01bac52b36caa0987e7b011d79fa31b491
+ pkgs/applications/virtualization/docker/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index c479542f7715..87bb16ab8339 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -10,7 +10,7 @@ rec {
+       , containerdRev, containerdSha256
+       , tiniRev, tiniSha256, buildxSupport ? true, composeSupport ? true
+       # package dependencies
+-      , stdenv, fetchFromGitHub, buildGoPackage
++      , stdenv, fetchFromGitHub, fetchpatch, buildGoPackage
+       , makeWrapper, installShellFiles, pkg-config, glibc
+       , go-md2man, go, containerd, runc, docker-proxy, tini, libtool
+       , sqlite, iproute2, lvm2, systemd, docker-buildx, docker-compose_2
+@@ -79,6 +79,16 @@ rec {
+ 
+       extraUserPath = optionals (stdenv.isLinux && !clientOnly) (makeBinPath [ rootlesskit slirp4netns fuse-overlayfs ]);
+ 
++      patches = [
++        # This patch incorporates code from a PR fixing using buildkit with the ZFS graph driver.
++        # It could be removed when a version incorporating this patch is released.
++        (fetchpatch {
++          name = "buildkit-zfs.patch";
++          url = "https://github.com/moby/moby/pull/43136.patch";
++          sha256 = "1WZfpVnnqFwLMYqaHLploOodls0gHF8OCp7MrM26iX8=";
++        })
++      ];
++
+       postPatch = ''
+         patchShebangs hack/make.sh hack/make/
+       '';
