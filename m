@@ -1,34 +1,29 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: backport 9p-darwin to v6.2.0
-Date: Wed, 09 Mar 2022 22:35:06 +0000
-Message-ID: <162243.c1063443542@nixpkgs.nixlore.dev>
-In-Reply-To: <162243@nixpkgs.nixlore.dev>
-References: <162243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python updates 2022-03-02
+Date: Wed, 09 Mar 2022 23:54:58 +0000
+Message-ID: <162538.rc823203639@nixpkgs.nixlore.dev>
+In-Reply-To: <162538.patch.d2ce22d91d5a@nixpkgs.nixlore.dev>
+References: <162538@nixpkgs.nixlore.dev> <162538.patch.d2ce22d91d5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162243#issuecomment-1063443542
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r823203639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 162243` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/stone/default.nix b/pkgs/development/python-modules/stone/default.nix
+> @@ -11,24 +12,23 @@ buildPythonPackage rec {
+> [...]
+> -      --replace "pytest-runner == 5.2.0" "pytest-runner" \
+> -      --replace "pytest < 5" "pytest"
+> -    substituteInPlace test/requirements.txt \
+> -      --replace "coverage==5.3" "coverage"
+> +    sed -i '/pytest-runner/d' setup.py
+>    '';
+> 
+>    nativeBuildInputs = [ pytest-runner ];
 
-  1 package marked as broken and skipped:
+That could also be dropped if we remove the requirement.
 
-- alpine-make-vm-image
-
-  1 package failed to build:
-
-- python310Packages.cot
-
-  8 packages built:
-
-- colima
-- cot (python39Packages.cot)
-- lima
-- out-of-tree
-- qemu
-- qemu-utils
-- qemu_kvm
-- qemu_test
+If I wouldn't still be building the branch I could try myself but staging is taking a bit...
