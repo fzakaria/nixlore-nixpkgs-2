@@ -1,47 +1,45 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] rl-2205.section.xml: Regenerate
-Date: Wed, 09 Mar 2022 14:04:53 +0000
-Message-ID: <163451.patch.ca8fa3bb6e2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] lib.mkRenamedOptionModuleWith: Remove warnWhenRead
+Date: Wed, 09 Mar 2022 14:04:54 +0000
+Message-ID: <163451.patch.1eb627c4cf62@nixpkgs.nixlore.dev>
 In-Reply-To: <163451@nixpkgs.nixlore.dev>
 References: <163451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163451/commits/ca8fa3bb6e2c924ffcf18843268df37c7871308d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163451/commits/1eb627c4cf62f50b647d2bf287d1ea97e326539f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Let's keep things simple and not poke holes in the
+improved migration process.
 ---
- .../manual/from_md/release-notes/rl-2205.section.xml  | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ lib/modules.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index 0c10451add4c..44eb00f3ffd4 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -62,6 +62,14 @@
-           notes</link> for details.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          Module authors can use
-+          <literal>mkRenamedOptionModuleWith</literal> to automate the
-+          deprecation cycle without annoying out-of-tree module authors
-+          and their users.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.05-new-services">
-@@ -1050,7 +1058,8 @@
-               Legacy options have been mapped to the corresponding
-               options under under
-               <link xlink:href="options.html#opt-nix.settings">nix.settings</link>
--              but may be deprecated in the future.
-+              and will be deprecated when NixOS 21.11 reaches end of
-+              life.
-             </para>
-           </listitem>
-           <listitem>
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 0c9c88d2b613..093a901ff3d6 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -916,19 +916,11 @@ rec {
+     */
+     sinceRelease,
+ 
+-    /*
+-      Options intended for reading by user modules/configuration should set this
+-      to false.
+-
+-      Usually the user modules don't read the option and we want to hold nixpkgs
+-      itself to a high standard immediately.
+-      */
+-    warnWhenRead ? true
+   }: doRename {
+     inherit from to;
+     visible = false;
+     warn = lib.isInOldestRelease sinceRelease;
+-    use = lib.warnIf (warnWhenRead || lib.isInOldestRelease sinceRelease)
++    use = lib.warnIf (lib.isInOldestRelease sinceRelease)
+       "Obsolete option `${showOption from}' is used. It was renamed to `${showOption to}'.";
+   };
+ 
