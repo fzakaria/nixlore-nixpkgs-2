@@ -1,19 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
-Date: Wed, 09 Mar 2022 13:32:43 +0000
-Message-ID: <161298.c1062925470@nixpkgs.nixlore.dev>
-In-Reply-To: <161298@nixpkgs.nixlore.dev>
-References: <161298@nixpkgs.nixlore.dev>
+Date: Wed, 09 Mar 2022 14:30:22 +0000
+Message-ID: <161298.rc822707644@nixpkgs.nixlore.dev>
+In-Reply-To: <161298.rc821829131@nixpkgs.nixlore.dev>
+References: <161298@nixpkgs.nixlore.dev> <161298.rc821829131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#issuecomment-1062925470
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#discussion_r822707644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I understand the desire for stability and consistency, but the need for binary wrappers is a fact. If, worst case, we encounter a surprise, we'll learn something 🎉. +1 on this change.
-> 
-> On the topic of surprises, could you add a test? Even a basic test can rule out most packaging mistakes.
+> diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+> @@ -118,7 +118,7 @@ let
+>  
+>        wrappedRuby = stdenv.mkDerivation {
+>          name = "wrapped-ruby-${pname'}";
+> -        nativeBuildInputs = [ makeWrapper ];
+> +        nativeBuildInputs = [ makeBinaryWrapper ];
 
-`makeBinaryWrapper` has its own tests though. Do you want a test to be added to Ruby wrapped binary itself 🤔 ?
+I think vim has word wrap on by default, so you only see it after executing ``set wrap!``
+
+![image](https://user-images.githubusercontent.com/7258858/157460691-caaf9991-7460-45b3-9b37-bbe7c4e5eb19.png)
