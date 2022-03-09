@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-remote-hg: 1.0.2.1 -> 1.0.3.2
-Date: Wed, 09 Mar 2022 21:52:33 +0000
-Message-ID: <163051.merged.1646862753@nixpkgs.nixlore.dev>
-In-Reply-To: <163051@nixpkgs.nixlore.dev>
-References: <163051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
+Date: Wed, 09 Mar 2022 22:01:26 +0000
+Message-ID: <162947.c1063416712@nixpkgs.nixlore.dev>
+In-Reply-To: <162947@nixpkgs.nixlore.dev>
+References: <162947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163051
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#issuecomment-1063416712
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7460096bb3011ae7af37ed2ec2420bf5e25f3aa5.
+Thanks for the review @SuperSandro2000, I think I've addressed all your feedback now.
