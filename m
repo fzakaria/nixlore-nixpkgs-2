@@ -1,28 +1,35 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "bonds" <bonds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
-Date: Wed, 09 Mar 2022 01:53:36 +0000
-Message-ID: <163352.rc822223284@nixpkgs.nixlore.dev>
-In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
-References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
+Subject: Re: error: file 'REPEAT' was not found in the Nix search path
+Date: Wed, 09 Mar 2022 02:05:57 +0000
+Message-ID: <163374.c1062480297@nixpkgs.nixlore.dev>
+In-Reply-To: <163374@nixpkgs.nixlore.dev>
+References: <163374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r822223284
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163374#issuecomment-1062480297
+X-GitHub-Login: bonds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
-> +
-> +let
-> +  pkgbuild = fetchgit {
+The full error for me:
+````
+scott@Scotts-MacBook-Air ~ % nix-env --install wget
+installing 'wget-1.21.2'
+error: file 'REPEAT' was not found in the Nix search path (add it using $NIX_PATH or -I)
 
-Perhaps we can extract the icon from the application itself. For example the one on the splash screen
+       at /nix/store/b8d7603nslma9qfn00qh8gmjhgjpyxd7-env-manifest.nix:1:1936:
+````
 
-![Screenshot from 2022-03-08 21-49-42](https://user-images.githubusercontent.com/53281855/157356523-a777dc9c-0985-465a-bb1d-ccb663ce546d.png)
+and that file says:
+````
+scott@Scotts-MacBook-Air ~ % cat /nix/store/b8d7603nslma9qfn00qh8gmjhgjpyxd7-env-manifest.nix
+[ { meta = { available = true; broken = false; description = "The Glasgow Haskell Compiler"; homepage = "http://haskell.org/ghc"; insecure = false; license = { deprecated = false; free = true; fullName = "BSD 3-clause \"New\" or \"Revised\" License"; redistributable = true; shortName = "bsd3"; spdxId = "BSD-3-Clause"; url = "https://spdx.org/licenses/BSD-3-Clause.html"; }; maintainers = [ { email = "guillaum.bouchard@gmail.com"; github = "guibou"; githubId = 9705357; name = "Guillaume Bouchard"; } { email = "cdep.illabout@gmail.com"; github = "cdepillabout"; githubId = 64804; matrix = "@cdepillabout:matrix.org"; name = "Dennis Gosnell"; } { email = "nix@monoid.al"; github = "expipiplus1"; githubId = 857308; keys = [ { fingerprint = "FC1D 3E4F CBCA 80DF E870  6397 C811 6E3A 0C1C A76A"; longkeyid = "rsa4096/0xC8116E3A0C1CA76A"; } ]; matrix = "@ellie:monoid.al"; name = "Ellie Hermaszewska"; } { email = "malte.brandy@maralorn.de"; github = "maralorn"; githubId = 1651325; matrix = "@maralorn:maralorn.de"; name = "Malte Brandy"; } { email = "sternenseemann@systemli.org"; github = "sternenseemann"; githubId = 3154475; name = "Lukas Epple"; } ]; name = "ghc-8.10.7"; outputsToInstall = [ "out" ]; platforms = [ "aarch64-darwin" "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-darwin" "x86_64-linux" ]; position = "/nix/store/ccg2bflff3j9kcghnbfw168r4v6h5ci1-nixpkgs/nixpkgs/pkgs/development/compilers/ghc/8.10.7.nix:375"; timeout = 86400; unfree = false; unsupported = false; }; name = "ghc-8.10.7"; out = { outPath = "/nix/store/crfkr9bbd4qa79r40nph08ligdyl33ns-ghc-8.10.7"; }; outPath = "/nix/store/crfkr9bbd4qa79r40nph08ligdyl33ns-ghc-8.10.7"; outputs = [ "out" ]; system = "aarch64-darwin"; type = "derivation"; } { meta = { available = true; broken = false; description = "The command-line interface for Cabal and Hackage"; homepage = "https://hackage.haskell.org/package/cabal-install"; insecure = false; license = <REPEAT>; maintainers = [ { email = "simons@cryp.to"; github = "peti"; githubId = 28323; name = "Peter Simons"; } ]; name = "cabal-install-3.6.2.0"; outputsToInstall = [ "out" ]; platforms = [ "i686-cygwin" "x86_64-cygwin" "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" "i686-freebsd" "x86_64-freebsd" "aarch64-genode" "i686-genode" "x86_64-genode" "x86_64-solaris" "js-ghcjs" "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "m68k-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" "mmix-mmixware" "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" "aarch64_be-none" "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none" "msp430-none" "or1k-none" "m68k-none" "powerpc-none" "powerpcle-none" "riscv32-none" "riscv64-none" "s390-none" "s390x-none" "vc4-none" "x86_64-none" "i686-openbsd" "x86_64-openbsd" "x86_64-redox" "wasm64-wasi" "wasm32-wasi" "x86_64-windows" "i686-windows" ]; position = "/nix/store/ccg2bflff3j9kcghnbfw168r4v6h5ci1-nixpkgs/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:50293"; unfree = false; unsupported = false; }; name = "cabal-install-3.6.2.0"; out = { outPath = "/nix/store/69vidhq89j1vz0l08v4x3zaqsdrqiq5k-cabal-install-3.6.2.0"; }; outPath = "/nix/store/69vidhq89j1vz0l08v4x3zaqsdrqiq5k-cabal-install-3.6.2.0"; outputs = [ "out" ]; system = "aarch64-darwin"; type = "derivation"; } { meta = { available = true; broken = false; description = "A network diagnostics tool"; homepage = "https://www.bitwizard.nl/mtr/"; insecure = false; license = { deprecated = true; free = true; fullName = "GNU General Public License v2.0"; redistributable = true; shortName = "gpl2"; spdxId = "GPL-2.0"; url = "https://spdx.org/licenses/GPL-2.0.html"; }; maintainers = [ { email = "koral@mailoo.org"; github = "k0ral"; githubId = 524268; name = "Koral"; } { email = "orivej@gmx.fr"; github = "orivej"; githubId = 101514; name = "Orivej Desh"; } { email = "7c6f434c@mail.ru"; github = "7c6f434c"; githubId = 1891350; name = "Michael Raskin"; } { email = "mail@glob.in"; github = "globin"; githubId = 1447245; name = "Robin Gloster"; } ]; name = "mtr-0.95"; outputsToInstall = [ "out" ]; platforms = [ "i686-cygwin" "x86_64-cygwin" "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" "i686-freebsd" "x86_64-freebsd" "x86_64-solaris" "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "m68k-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" "i686-openbsd" "x86_64-openbsd" "x86_64-redox" ]; position = "/nix/store/ccg2bflff3j9kcghnbfw168r4v6h5ci1-nixpkgs/nixpkgs/pkgs/tools/networking/mtr/default.nix:47"; unfree = false; unsupported = false; }; name = "mtr-0.95"; out = { outPath = "/nix/store/f9iya5c9i8fdljsxjnxp2907f89fvxsp-mtr-0.95"; }; outPath = "/nix/store/f9iya5c9i8fdljsxjnxp2907f89fvxsp-mtr-0.95"; outputs = [ "out" ]; system = "aarch64-darwin"; type = "derivation"; } { meta = { available = true; broken = false; changelog = "https://github.com/htop-dev/htop/blob/3.1.2/ChangeLog"; description = "An interactive process viewer for Linux"; homepage = "https://htop.dev"; insecure = false; license = { deprecated = false; free = true; fullName = "GNU General Public License v2.0 only"; redistributable = true; shortName = "gpl2Only"; spdxId = "GPL-2.0-only"; url = "https://spdx.org/licenses/GPL-2.0-only.html"; }; maintainers = [ { email = "rob.vermaas@gmail.com"; github = "rbvermaa"; githubId = 353885; name = "Rob Vermaas"; } { email = "ricky@elrod.me"; github = "relrod"; githubId = 43930; name = "Ricky Elrod"; } ]; name = "htop-3.1.2"; outputsToInstall = [ "out" ]; platforms = [ "i686-cygwin" "x86_64-cygwin" "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" "i686-freebsd" "x86_64-freebsd" "aarch64-genode" "i686-genode" "x86_64-genode" "x86_64-solaris" "js-ghcjs" "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "m68k-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" "mmix-mmixware" "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" "aarch64_be-none" "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none" "msp430-none" "or1k-none" "m68k-none" "powerpc-none" "powerpcle-none" "riscv32-none" "riscv64-none" "s390-none" "s390x-none" "vc4-none" "x86_64-none" "i686-openbsd" "x86_64-openbsd" "x86_64-redox" "wasm64-wasi" "wasm32-wasi" "x86_64-windows" "i686-windows" ]; position = "/nix/store/ccg2bflff3j9kcghnbfw168r4v6h5ci1-nixpkgs/nixpkgs/pkgs/tools/system/htop/default.nix:45"; unfree = false; unsupported = false; }; name = "htop-3.1.2"; out = { outPath = "/nix/store/pyrk5rkdx5aqf06ghv5bz2mp66q1ja8x-htop-3.1.2"; }; outPath = "/nix/store/pyrk5rkdx5aqf06ghv5bz2mp66q1ja8x-htop-3.1.2"; outputs = [ "out" ]; system = "aarch64-darwin"; type = "derivation"; } ]%
+````
 
-I've tried looking around in the main jar file, however I can only find low quality 
+I note that REPEAT shows up only once:
+````
+license = <REPEAT>
+````
 
-![logo_srf](https://user-images.githubusercontent.com/53281855/157356908-8275ad80-d61d-4166-a28e-0f77bf0682a6.gif)
+And if I replace ````<REPEAT>```` with ````"REPEAT"```` in that file it fixes the problem and nix-env --install works again.
