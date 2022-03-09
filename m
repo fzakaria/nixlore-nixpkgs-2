@@ -1,35 +1,39 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Wed, 09 Mar 2022 11:32:20 +0000
-Message-ID: <163431.c1062827542@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mokutil: init at 0.5.0
+Date: Wed, 09 Mar 2022 11:33:53 +0000
+Message-ID: <163434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#issuecomment-1062827542
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163434
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some weird error on my local build that seems to be looped indefinitely: (i've rerun my local build with `-L`)
-```
-plantuml-server> [INFO] --- maven-compiler-plugin:3.8.1:compile (default-compile) @ plantumlservlet ---
-plantuml-server> [INFO] Changes detected - recompiling the module!
-plantuml-server> [INFO] Compiling 18 source files to /build/source/target/classes
-plantuml-server> [INFO] ------------------------------------------------------------------------
-plantuml-server> [INFO] BUILD FAILURE
-plantuml-server> [INFO] ------------------------------------------------------------------------
-plantuml-server> [INFO] Total time:  1.490 s
-plantuml-server> [INFO] Finished at: 2022-03-09T11:30:36Z
-plantuml-server> [INFO] ------------------------------------------------------------------------
-plantuml-server> [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project plantumlservlet: Fatal error compiling: invalid target release: 11 -> [Help 1]
-plantuml-server> [ERROR]
-plantuml-server> [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-plantuml-server> [ERROR] Re-run Maven using the -X switch to enable full debug logging.
-plantuml-server> [ERROR]
-plantuml-server> [ERROR] For more information about the errors and possible solutions, please read the following articles:
-plantuml-server> [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
-plantuml-server> timeout, restart maven to continue downloading
+###### Description of changes
 
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163434
+base-commit: bcab564e83aeffbe321127b060beb7482a8e44bc
