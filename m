@@ -1,23 +1,19 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sanctity: init at 1.2.1
-Date: Wed, 09 Mar 2022 14:33:53 +0000
-Message-ID: <162007.rc822711203@nixpkgs.nixlore.dev>
-In-Reply-To: <162007.patch.53e39c44a709@nixpkgs.nixlore.dev>
-References: <162007@nixpkgs.nixlore.dev> <162007.patch.53e39c44a709@nixpkgs.nixlore.dev>
+Date: Wed, 09 Mar 2022 14:35:27 +0000
+Message-ID: <162007.r904445545@nixpkgs.nixlore.dev>
+In-Reply-To: <162007@nixpkgs.nixlore.dev>
+References: <162007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007#discussion_r822711203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007#pullrequestreview-904445545
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sanctity/default.nix b/pkgs/tools/misc/sanctity/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, stdenv, rustPlatform, fetchFromGitea }:
+Changes requested.
 
-```suggestion
-{ lib, rustPlatform, fetchFromGitea }:
-```
+Hello and welcome. It's nice to see a dev maintaining their own packages in nixpkgs :)
 
-`stdenv` not used in this derivation
+Below are a couple requested changes
