@@ -1,22 +1,15 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
-Date: Wed, 09 Mar 2022 20:19:01 +0000
-Message-ID: <163352.rc823051755@nixpkgs.nixlore.dev>
-In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
-References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: move call-for-review to the end
+Date: Wed, 09 Mar 2022 20:21:08 +0000
+Message-ID: <163193.merged.1646857268@nixpkgs.nixlore.dev>
+In-Reply-To: <163193@nixpkgs.nixlore.dev>
+References: <163193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r823051755
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163193
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
-> +
-> +let
-> +  pkgbuild = fetchgit {
-
-U are being of such help that I cannot thank you enough. This small text is the same thing. I just thought that including thing would be necessary as far as licensing goes, but I guess that specifying that it is unfree might be enough, maybe I should just remove it.
+Merged into master as d26d5d86827500826b0dbb713d26749a791f7be5.
