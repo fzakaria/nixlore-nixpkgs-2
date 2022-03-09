@@ -1,48 +1,31 @@
-From: "underscore-j" <underscore-j@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KeePassXC 2.6.6 crashes when opening file chooser (no GSettings schemas)
-Date: Wed, 09 Mar 2022 18:16:45 +0000
-Message-ID: <163482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
+Date: Wed, 09 Mar 2022 18:27:03 +0000
+Message-ID: <163477.rc822956058@nixpkgs.nixlore.dev>
+In-Reply-To: <163477.patch.e2917e019bd8@nixpkgs.nixlore.dev>
+References: <163477@nixpkgs.nixlore.dev> <163477.patch.e2917e019bd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163482
-X-GitHub-Login: underscore-j
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#discussion_r822956058
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Any action that would normally open a file chooser (like attaching a file, or selecting an ssh key) instead results in a crash.
-If launched from a terminal, the error message
+> diff --git a/pkgs/tools/security/tracee/default.nix b/pkgs/tools/security/tracee/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +    $out/bin/tracee-rules --help
+> +
+> +    runHook postInstallCheck
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://aquasecurity.github.io/tracee";
+
+That site doesn't exist.
+```suggestion
+    homepage = "https://aquasecurity.github.io/tracee/latest";
 ```
-(keepassxc:55464): GLib-GIO-ERROR **: 19:01:58.207: No GSettings schemas are installed on the system
-```
-is shown.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add a new entry in KeePassXC
-2. Go to Advanced, Attachments and click 'add'
-3. KeePassXC crashes
-
-### Expected behavior
-A file chooser should open, no crash.
-
-### Notify maintainers
-
-@jonafato @turion
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.26, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"home-manager-21.11, nixos-21.11.336340.2ebb6c1e5ae, nixos-master, nixos-stable-21.11.336340.2ebb6c1e5ae, nixos-unstable-22.05pre358986.062a0c5437b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163482
+This one does.
