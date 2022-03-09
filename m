@@ -1,117 +1,203 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tracee: init at 0.7.0
-Date: Wed, 09 Mar 2022 17:18:22 +0000
-Message-ID: <163477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tracee: init at 0.7.0
+Date: Wed, 09 Mar 2022 17:18:23 +0000
+Message-ID: <163477.patch.e2917e019bd8@nixpkgs.nixlore.dev>
+In-Reply-To: <163477@nixpkgs.nixlore.dev>
+References: <163477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477/commits/e2917e019bd88d87581e381516fe9e6cb67bac91
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package tracee at ~`0.6.5`~ `0.7.0` for nixpkgs
-
-~I tried building from source but had some issues :upside_down_face:~
-~I got it to play ball by using `clang` wrapped until I can't, then using `clang-unwrapped`, then back to `clang` wrapped~
-I use use normal wrapped clang, then a slightly modified wrapped clang called clang-bpf, then normal wrapped clang
-
-to test `tracee-ebpf`:
-```
-$ sudo ./result/bin/tracee-ebpf \
-	-o option:parse-arguments \
-	--trace comm=bash \
-	--trace follow \
-	--trace event!='sched*'
-```
-to test that + `tracee-rules`:
-```
-$ sudo ./result/bin/tracee-ebpf \
-	-o format:json \
-	-o option:parse-arguments \
-	--trace comm=bash \
-	--trace follow \
-	--trace event!='sched*' | \
-	./result/bin/tracee-rules \
-	--input-tracee file:stdin \
-	--input-tracee format:json \
-	--rules-dir ./result/share/tracee/rules
-
-# you should expect
-
-Loaded 14 signature(s): [TRC-1 TRC-13 TRC-2 TRC-14 TRC-3 TRC-11 TRC-9 TRC-4 TRC-5 TRC-12 TRC-8 TRC-6 TRC-10 TRC-7]
-
-# then run within a bash shell: sudo strace ls
-# you should expect
-
-*** Detection ***
-Time: 2022-03-29T20:57:42Z
-Signature ID: TRC-2
-Signature: Anti-Debugging
-Data: map[]
-Command: strace
-Hostname: YOURHOSTNAME
-```
-You should also have `/sys/kernel/btf/vmlinux` (`ls /sys/kernel/btf/vmlinux` to check)
-
-<https://aquasecurity.github.io/tracee/v0.7.0/install/prerequisites/>
-
-**Note: I've put rules in `usr/share/tracee/rules` but tracee-rules can automatically use rules directly next to the binary. We could move them but I guess they're best opt in?**
-```
-result
-├── bin
-│   ├── tracee-ebpf
-│   └── tracee-rules
-└── share
-    └── tracee
-        ├── rules
-        │   ├── anti_debugging_ptraceme.rego
-        │   ├── builtin.so
-        │   ├── cgroup_release_agent_modification.rego
-        │   ├── code_injection.rego
-        │   ├── disk_mount.rego
-        │   ├── dropped_executable.rego
-        │   ├── dynamic_code_loading.rego
-        │   ├── fileless_execution.rego
-        │   ├── helpers.rego
-        │   ├── illegitimate_shell.rego
-        │   ├── k8s_service_account_token.rego
-        │   ├── kernel_module_loading.rego
-        │   ├── kubernetes_certificate_theft_attempt.rego
-        │   └── ld_preload.rego
-        └── templates
-            ├── csv.tmpl
-            ├── falcosidekick.tmpl
-            ├── rawjson.tmpl
-            ├── simple.tmpl
-            ├── sprig.tmpl
-            └── xml.tmpl
-
-```
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163477
-base-commit: dfd01d846502dd5f33b6fa5aab44429e445f4866
+ .../security/tracee/bpf-core-clang-bpf.patch  |  13 ++
+ pkgs/tools/security/tracee/default.nix        | 113 ++++++++++++++++++
+ .../tracee/disable-go-symbol-table.patch      |  22 ++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 4 files changed, 150 insertions(+)
+ create mode 100644 pkgs/tools/security/tracee/bpf-core-clang-bpf.patch
+ create mode 100644 pkgs/tools/security/tracee/default.nix
+ create mode 100644 pkgs/tools/security/tracee/disable-go-symbol-table.patch
+
+diff --git a/pkgs/tools/security/tracee/bpf-core-clang-bpf.patch b/pkgs/tools/security/tracee/bpf-core-clang-bpf.patch
+new file mode 100644
+index 000000000000..f73e52841d3e
+--- /dev/null
++++ b/pkgs/tools/security/tracee/bpf-core-clang-bpf.patch
+@@ -0,0 +1,13 @@
++diff --git a/Makefile b/Makefile
++index d5cd754..db1c1d3 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -411,7 +411,7 @@ $(OUTPUT_DIR)/tracee.bpf.core.o: \
++ 	$(TRACEE_EBPF_OBJ_CORE_HEADERS)
++ #
++ 	$(MAKE) $(OUTPUT_DIR)/tracee.bpf
++-	$(CMD_CLANG) \
+++	$(CMD_CLANG_BPF) \
++ 		-D__TARGET_ARCH_$(LINUX_ARCH) \
++ 		-D__BPF_TRACING__ \
++ 		-DCORE \
+diff --git a/pkgs/tools/security/tracee/default.nix b/pkgs/tools/security/tracee/default.nix
+new file mode 100644
+index 000000000000..48d102e619d4
+--- /dev/null
++++ b/pkgs/tools/security/tracee/default.nix
+@@ -0,0 +1,113 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++
++, llvmPackages_13
++, pkg-config
++
++, zlib
++, libelf
++}:
++
++let
++  inherit (llvmPackages_13) clang;
++  clang-with-bpf =
++    (clang.overrideAttrs (o: { pname = o.pname + "-with-bpf"; })).override (o: {
++      extraBuildCommands = o.extraBuildCommands + ''
++        # make a separate wrapped clang we can target at bpf
++        cp $out/bin/clang $out/bin/clang-bpf
++        # extra flags to append after the cc-cflags
++        echo '-target bpf -fno-stack-protector' > $out/nix-support/cc-cflags-bpf
++        # use sed to attach the cc-cflags-bpf after cc-cflags
++        sed -i -E "s@^(extraAfter=\(\\$\NIX_CFLAGS_COMPILE_.*)(\))\$@\1 $(cat $out/nix-support/cc-cflags-bpf)\2@" $out/bin/clang-bpf
++      '';
++    });
++in
++buildGoModule rec {
++  pname = "tracee";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "aquasecurity";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-Y++FWxADnj1W5S3VrAlJAnotFYb6biCPJ6dpQ0Nin8o=";
++    # Once libbpf hits 1.0 we will migrate to the nixpkgs libbpf rather than the
++    # pinned copy in submodules
++    fetchSubmodules = true;
++  };
++  vendorSha256 = "sha256-C2RExp67qax8+zJIgyMJ18sBtn/xEYj4tAvGCCpBssQ=";
++
++  patches = [
++    # bpf-core can't be compiled with wrapped clang since it forces the target
++    # we need to be able to replace it with another wrapped clang that has
++    # it's target as bpf
++    ./bpf-core-clang-bpf.patch
++    # add -s to ldflags for smaller binaries
++    ./disable-go-symbol-table.patch
++  ];
++
++
++  enableParallelBuilding = true;
++
++  strictDeps = true;
++  nativeBuildInputs = [ pkg-config clang-with-bpf ];
++  buildInputs = [ zlib libelf ];
++
++  makeFlags = [
++    "VERSION=v${version}"
++    "CMD_CLANG_BPF=clang-bpf"
++    # don't actually need git but the Makefile checks for it
++    "CMD_GIT=echo"
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    make $makeFlags ''${enableParallelBuilding:+-j$NIX_BUILD_CORES -l$NIX_BUILD_CORES}
++    runHook postBuild
++  '';
++
++  doCheck = false;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/tracee}
++
++    cp ./dist/tracee-ebpf $out/bin
++    cp ./dist/tracee-rules $out/bin
++
++    cp -r ./dist/rules $out/share/tracee/
++    cp -r ./cmd/tracee-rules/templates $out/share/tracee/
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    $out/bin/tracee-ebpf --help
++    $out/bin/tracee-ebpf --version | grep "v${version}"
++
++    $out/bin/tracee-rules --help
++
++    runHook postInstallCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://aquasecurity.github.io/tracee/latest/";
++    changelog = "https://github.com/aquasecurity/tracee/releases/tag/v${version}";
++    description = "Linux Runtime Security and Forensics using eBPF";
++    longDescription = ''
++      Tracee is a Runtime Security and forensics tool for Linux. It is using
++      Linux eBPF technology to trace your system and applications at runtime,
++      and analyze collected events to detect suspicious behavioral patterns. It
++      is delivered as a Docker image that monitors the OS and detects suspicious
++      behavior based on a pre-defined set of behavioral patterns.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/tools/security/tracee/disable-go-symbol-table.patch b/pkgs/tools/security/tracee/disable-go-symbol-table.patch
+new file mode 100644
+index 000000000000..2aba5f5c338f
+--- /dev/null
++++ b/pkgs/tools/security/tracee/disable-go-symbol-table.patch
+@@ -0,0 +1,22 @@
++diff --git a/Makefile b/Makefile
++index d5cd754..0b74a79 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -471,7 +471,7 @@ ifeq ($(BTFHUB), 1)
++ endif
++ 	$(GO_ENV_EBPF) $(CMD_GO) build \
++ 		-tags $(GO_TAGS_EBPF) \
++-		-ldflags="-w \
+++		-ldflags="-s -w \
++ 			-extldflags \"$(CGO_EXT_LDFLAGS_EBPF)\" \
++ 			-X main.version=\"$(VERSION)\" \
++ 			" \
++@@ -552,7 +552,7 @@ $(OUTPUT_DIR)/tracee-rules: \
++ #
++ 	$(GO_ENV_RULES) $(CMD_GO) build \
++ 		-tags $(GO_TAGS_RULES) \
++-		-ldflags="-w \
+++		-ldflags="-s -w \
++ 			-extldflags \"$(CGO_EXT_LDFLAGS_RULES)\" \
++ 			" \
++ 		-v -o $@ \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fdd0865d0e8..6ea48247cffb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11033,6 +11033,8 @@ with pkgs;
+ 
+   tracebox = callPackage ../tools/networking/tracebox { };
+ 
++  tracee = callPackage ../tools/security/tracee { };
++
+   tracefilegen = callPackage ../development/tools/analysis/garcosim/tracefilegen { };
+ 
+   tracefilesim = callPackage ../development/tools/analysis/garcosim/tracefilesim { };
