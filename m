@@ -1,102 +1,37 @@
 From: "mwdomino" <mdominey@equinix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] init keep-presence at 1.0.5
-Date: Wed, 09 Mar 2022 16:16:04 +0000
-Message-ID: <163469.patch.7cda07f6305e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update repo to original author
+Date: Wed, 09 Mar 2022 16:16:05 +0000
+Message-ID: <163469.patch.f8599664f0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <163469@nixpkgs.nixlore.dev>
 References: <163469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163469/commits/7cda07f6305e53a25e332abec23f698cc948fdb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163469/commits/f8599664f0d981e050f18e7ef92f0cc588e8bb76
 X-GitHub-Login: mwdomino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix           |  6 +++
- pkgs/tools/misc/keep-presence/default.nix | 47 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 3 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/misc/keep-presence/default.nix
+ pkgs/tools/misc/keep-presence/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dd9dd76f127c..eb76e9d1bc6d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8568,6 +8568,12 @@
-     githubId = 772914;
-     name = "Mikael Voss";
-   };
-+  mwdomino = {
-+    email = "matt@dominey.io";
-+    github = "mwdomino";
-+    githubId = 46284538;
-+    name = "Matt Dominey";
-+  };
-   maxwilson = {
-     email = "nixpkgs@maxwilson.dev";
-     github = "mwilsoncoding";
 diff --git a/pkgs/tools/misc/keep-presence/default.nix b/pkgs/tools/misc/keep-presence/default.nix
-new file mode 100644
-index 000000000000..4a7167a083e8
---- /dev/null
+index 4a7167a083e8..4bbef378fe53 100644
+--- a/pkgs/tools/misc/keep-presence/default.nix
 +++ b/pkgs/tools/misc/keep-presence/default.nix
-@@ -0,0 +1,47 @@
-+{ nixpkgs ? import <nixpkgs> {}, pythonPkgs ? nixpkgs.pkgs.python3Packages }:
-+
-+let
-+  inherit (nixpkgs) pkgs lib fetchFromGitHub;
-+  inherit pythonPkgs;
-+
-+  f = { buildPythonPackage, setuptools, pynput }:
-+    buildPythonPackage rec {
-+      name = "keep-presence";
-+      version = "1.0.5";
-+
-+      meta = with lib; {
-+        description = ''
-+          This program moves the mouse or press a key when it detects that you are away.
-+          It won't do anything if you are using your computer.
-+          Useful to trick your machine to think you are still working with it.
-+        '';
-+        homepage = https://github.com/carrot69/keep-presence;
-+        license = licenses.cc0;
-+        platforms = platforms.unix;
-+      };
-+
-+      # Using a fork with proper shebangs and setup.py added, will open PR
-+      # to carrot69's (original author) repo to see if they would like
-+      # to merge.
-+      src = fetchFromGitHub {
-+        owner = "mwdomino";
-+        repo = "keep-presence-1";
-+        rev = "1c65b84525c290c2633992028073ade45081361e";
-+        sha256 = "0hha6z2ljh4ggks2d31wksxzk908wwqrm39y5j900kbg5x3aabz6";
-+      } + /src;
-+
-+      propagatedBuildInputs = with pythonPkgs; [ setuptools pynput ];
-+
-+      doCheck = false;
-+
-+      postInstall = ''
-+        mv -v $out/bin/keep-presence.py $out/bin/keep-presence
-+        patchShebangs $out/bin/keep-presence
-+        chmod +x $out/bin/keep-presence
-+      '';
-+    };
-+
-+  drv = pythonPkgs.callPackage f {};
-+
-+in
-+if pkgs.lib.inNixShell then drv.env else drv
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24785322b0d3..2c56480fae6d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34734,4 +34734,6 @@ with pkgs;
-   honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
+@@ -24,10 +24,10 @@ let
+       # to carrot69's (original author) repo to see if they would like
+       # to merge.
+       src = fetchFromGitHub {
+-        owner = "mwdomino";
+-        repo = "keep-presence-1";
+-        rev = "1c65b84525c290c2633992028073ade45081361e";
+-        sha256 = "0hha6z2ljh4ggks2d31wksxzk908wwqrm39y5j900kbg5x3aabz6";
++        owner = "carrot69";
++        repo = "keep-presence";
++        rev = "f55ba91bf78681e4e99e39ed63be4810c81e28c6";
++        sha256 = "1a4r35pbdmd73767x3g41c3chjxjwqf3y4n3dhmh31s1lx7cahmv";
+       } + /src;
  
-   honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
-+
-+  keep-presence = callPackage ../tools/misc/keep-presence { };
- }
+       propagatedBuildInputs = with pythonPkgs; [ setuptools pynput ];
