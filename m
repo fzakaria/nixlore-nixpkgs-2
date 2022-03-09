@@ -1,45 +1,45 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "Jason Miller" <aidenn0@geocities.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch-bower: Add runtime dependencies
-Date: Wed, 09 Mar 2022 03:10:14 +0000
-Message-ID: <163404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch-bower: Add runtime dependencies
+Date: Wed, 09 Mar 2022 03:10:15 +0000
+Message-ID: <163404.patch.b8060bf715f6@nixpkgs.nixlore.dev>
+In-Reply-To: <163404@nixpkgs.nixlore.dev>
+References: <163404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163404/commits/b8060bf715f6e2505d10d48b96c231fc94fb08dc
 X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Bower shells out to several programs, but only two that I could find are
-not configurable; "file" for determining mime types and base64 for
-base64 encoding.
+not runtime configurable; "file" for determining mime types and base64
+for base64 encoding.
 
-This replaces the shell invocations with the ${file} and ${coreutils}
-versions of these programs respectively
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This replaces the shell invocations with the Nix versions of these
+programs respectively
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163404
-base-commit: 4820e2da740d45f8a434dd8c172685e18273bfc8
+ .../networking/mailreaders/notmuch-bower/default.nix        | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
+index 235991396f57..79b553a5dc92 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, mercury, pandoc, ncurses, gpgme }:
++{ lib, stdenv, fetchFromGitHub, mercury, pandoc, ncurses, gpgme, coreutils, file }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "notmuch-bower";
+@@ -12,6 +12,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ mercury pandoc ];
++  postPatch = ''
++    substituteInPlace src/compose.m --replace 'shell_quoted("base64' 'shell_quoted("${coreutils}/bin/base64'
++    substituteInPlace src/detect_mime_type.m --replace 'shell_quoted("file' 'shell_quoted("${file}/bin/file'
++  '';
+ 
+   buildInputs = [ ncurses gpgme ];
+ 
