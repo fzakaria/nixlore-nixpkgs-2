@@ -1,17 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-music-kontrollers: init
-Date: Wed, 09 Mar 2022 18:30:08 +0000
-Message-ID: <106822.c1063231706@nixpkgs.nixlore.dev>
-In-Reply-To: <106822@nixpkgs.nixlore.dev>
-References: <106822@nixpkgs.nixlore.dev>
+Date: Wed, 09 Mar 2022 18:50:43 +0000
+Message-ID: <106822.rc822976080@nixpkgs.nixlore.dev>
+In-Reply-To: <106822.patch.3de1c0516f8b@nixpkgs.nixlore.dev>
+References: <106822@nixpkgs.nixlore.dev> <106822.patch.3de1c0516f8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#issuecomment-1063231706
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r822976080
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure why some tests fail.
+> diff --git a/pkgs/applications/audio/lv2lint/default.nix b/pkgs/applications/audio/lv2lint/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config meson ninja ];
+> +  buildInputs = [ lv2 lilv curl libelf ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://open-music-kontrollers.ch/lv2/${pname}:";
+> +    license = licenses.artistic2;
 
-IDK either.
+Should there be a description here?
