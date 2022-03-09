@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow: add some reverse dependencies to passthru.tests
-Date: Mon, 07 Mar 2022 18:30:07 +0000
-Message-ID: <159637.c1060998508@nixpkgs.nixlore.dev>
-In-Reply-To: <159637@nixpkgs.nixlore.dev>
-References: <159637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile_3_0: 3.0.7 -> 3.0.8
+Date: Wed, 09 Mar 2022 08:39:48 +0000
+Message-ID: <160051.c1062680199@nixpkgs.nixlore.dev>
+In-Reply-To: <160051@nixpkgs.nixlore.dev>
+References: <160051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159637#issuecomment-1060998508
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160051#issuecomment-1062680199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` has a slightly irritating quirk in that it can't handle attrsets of derivations specified in its `-p` parameters. I tend to `cd nixpkgs` from the resulting shell and `nix-build` the `tests` attribute from there.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/767
