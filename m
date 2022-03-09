@@ -1,29 +1,23 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mips64el support
-Date: Wed, 09 Mar 2022 02:08:29 +0000
-Message-ID: <161158.rc822228859@nixpkgs.nixlore.dev>
-In-Reply-To: <161158.rc820285613@nixpkgs.nixlore.dev>
-References: <161158@nixpkgs.nixlore.dev> <161158.rc820285613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platforms.nix: use {} on failed detection instead of silently assuming pc
+Date: Wed, 09 Mar 2022 02:16:35 +0000
+Message-ID: <161156.rc822231651@nixpkgs.nixlore.dev>
+In-Reply-To: <161156.rc820286987@nixpkgs.nixlore.dev>
+References: <161156@nixpkgs.nixlore.dev> <161156.rc820286987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#discussion_r822228859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161156#discussion_r822231651
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -182,6 +182,14 @@ stdenv.mkDerivation ({
-> [...]
-> +  # Glibc's configuration machinery cannot parse *-muslabi64, and
-> +  # fails with a very cryptic error message.  This goes in
-> +  # extraConfigureFlags so it comes after the --host= added by stdenv,
-> +  # thereby overriding it.
-> +  extraConfigureFlags = lib.optionals (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isMips64n64 && stdenv.hostPlatform.isLittleEndian) [
-> +      "--host=mips64el-linux-musl"
-> +  ];
-> +
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -521,5 +521,7 @@ rec {
+>  
+>      else if platform.parsed.cpu == lib.systems.parse.cpuTypes.powerpc64le then powernv
+>  
+> -    else pc;
+> +    else if platform.isAvr then pc   # not sure this is right, but preserves existing behavior
 
-Done; PR for this change is now #163401.
-
-I have also changed the base to master as you suggested.  Let me know if I should change it back.
+Done.
