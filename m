@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmena: 0.2.1 -> 0.2.2
-Date: Wed, 09 Mar 2022 02:09:54 +0000
-Message-ID: <163371.merged.1646791794@nixpkgs.nixlore.dev>
-In-Reply-To: <163371@nixpkgs.nixlore.dev>
-References: <163371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Wed, 09 Mar 2022 02:13:35 +0000
+Message-ID: <163352.rc822230591@nixpkgs.nixlore.dev>
+In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163371
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r822230591
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7a8399710b31526e7eee087896f69f01e699477.
+> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
+> @@ -0,0 +1,52 @@
+> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
+> +
+> +let
+> +  pkgbuild = fetchgit {
+
+It could be it, how did u get it?
