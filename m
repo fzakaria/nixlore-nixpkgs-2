@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sanctity: init at 1.2.1
-Date: Wed, 09 Mar 2022 16:59:01 +0000
-Message-ID: <162007.merged.1646845141@nixpkgs.nixlore.dev>
-In-Reply-To: <162007@nixpkgs.nixlore.dev>
-References: <162007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby: specify RUBY_REVISION
+Date: Wed, 09 Mar 2022 17:05:51 +0000
+Message-ID: <161801.rc822883301@nixpkgs.nixlore.dev>
+In-Reply-To: <161801.patch.6e859afe3487@nixpkgs.nixlore.dev>
+References: <161801@nixpkgs.nixlore.dev> <161801.patch.6e859afe3487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162007
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161801#discussion_r822883301
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9afbac6b6d81266dc8b8216d41216e6b744a9e8.
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -17,7 +17,7 @@ let
+>    # Contains the ruby version heuristics
+>    rubyVersion = import ./ruby-version.nix { inherit lib; };
+>  
+> -  generic = { version, sha256 }: let
+> +  generic = { version, revision, sha256 }: let
+
+Could we fallback to the older behavior if `revision` is not set 🤔 ?
