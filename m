@@ -1,171 +1,45 @@
-From: "yuu" <yuuyin@protonmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmtoo: init at unstable-2021-11-09
-Date: Wed, 09 Mar 2022 16:46:33 +0000
-Message-ID: <163473.patch.aa78616ea56d@nixpkgs.nixlore.dev>
-In-Reply-To: <163473@nixpkgs.nixlore.dev>
-References: <163473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dxvk: refactor based on post-merge feedback and bump to 1.10.1
+Date: Wed, 09 Mar 2022 16:47:34 +0000
+Message-ID: <163474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163473/commits/aa78616ea56dc245b1e0b4fc1b1bff81890ea31e
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163474
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/engineering/rmtoo/default.nix     | 132 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 2 files changed, 134 insertions(+)
- create mode 100644 pkgs/applications/science/engineering/rmtoo/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/science/engineering/rmtoo/default.nix b/pkgs/applications/science/engineering/rmtoo/default.nix
-new file mode 100644
-index 000000000000..35accfb07ed1
---- /dev/null
-+++ b/pkgs/applications/science/engineering/rmtoo/default.nix
-@@ -0,0 +1,132 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, substituteAll
-+, git
-+, graphviz
-+, texlive
-+, gnuplot
-+}:
-+
-+let
-+  python3Override = python3.override {
-+    packageOverrides = self: super: {
-+      gitdb = super.gitdb.overridePythonAttrs (oldAttrs: rec {
-+        inherit (oldAttrs) pname;
-+        version = "0.6.4";
-+        disabled = "";
-+        src = python3.pkgs.fetchPypi {
-+          inherit pname version;
-+          sha256 = "sha256-o+u8J74DWi6HTtkE31FuNfSimneKdkOF3gneng8Tllg=";
-+        };
-+        postPatch = '''';
-+      });
-+
-+      GitPython102 = super.GitPython.overridePythonAttrs (oldAttrs: rec {
-+        inherit (oldAttrs) pname;
-+        version = "1.0.2";
-+        disabled = "";
-+        src = fetchFromGitHub {
-+          owner = "gitpython-developers";
-+          repo = pname;
-+          rev = version;
-+          sha256 = "sha256-5IdI6yy3AtsrUkZWohcca7bJIWhMGpi/Go5EoK/4l54=";
-+        };
-+        patches = [ ];
-+        postPatch = ''
-+          substituteInPlace ./git/cmd.py --replace "\"git\""  "${git}/bin/git"
-+          grep git ./git/cmd.py
-+        '';
-+      });
-+
-+      GitPython306 = super.GitPython.overridePythonAttrs (oldAttrs: rec {
-+        inherit (oldAttrs) pname;
-+        version = "3.0.6";
-+        src = fetchFromGitHub {
-+          owner = "gitpython-developers";
-+          repo = pname;
-+          rev = version;
-+          sha256 = "sha256-tb+7UT3mxVzPxJpbIgylylUs4bpEeme55YDfzlUz4QY=";
-+        };
-+      });
-+
-+      odfpy134 = super.odfpy.overridePythonAttrs (oldAttrs: rec {
-+        inherit (oldAttrs) pname;
-+        version = "1.3.4";
-+        src = python3.pkgs.fetchPypi {
-+          inherit pname version;
-+          sha256 = "sha256-E+bXrs60nj29idoA1wD84+PwcXzQ2xu2+xbFTlebUfg=";
-+        };
-+        doCheck = false;
-+        checkInputs = [ ];
-+        checkPhase = ''
-+          pushd tests
-+          rm runtests
-+          for file in test*.py; do
-+            python  $file
-+          done
-+        '';
-+      });
-+    };
-+  };
-+in python3.pkgs.buildPythonApplication rec {
-+  pname = "rmtoo";
-+  version = "unstable-2021-11-09";
-+  pythonVersion = "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "florath";
-+    repo = pname;
-+    rev = "6ffe08703451358dca24b232ee4380b1da23bcad";
-+    sha256 = "sha256-0VpnfU/0gmEXnNVEUuZgj915glFX8OzPQ/4bW1G81go=";
-+  };
-+
-+  buildInputs = [
-+    graphviz
-+    texlive.combined.scheme-basic
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3
-+  ] ++ (with python3.pkgs; [
-+    GitPython
-+    flake8
-+    future
-+    gitdb
-+    jinja2
-+    numpy
-+    odfpy
-+    pylint
-+    pyyaml
-+    scipy
-+    six
-+    stevedore
-+  ]);
-+
-+  postPatch = ''
-+    substituteInPlace ./requirements.txt \
-+      --replace "==" ">=" \
-+      --replace "~" ">="
-+    substituteInPlace ./setup.py --replace "==" ">="
-+  '';
-+
-+  doCheck = true;
-+
-+  checkInputs = with python3.pkgs; [
-+    pytestCheckHook
-+    tox
-+  ];
-+
-+  pythonImportsCheck = [ "rmtoo" ];
-+
-+  pytestFlagsArray = [ "rmtoo/tests/" ];
-+
-+  meta = with lib; {
-+    description = "Requirements management tool";
-+    homepage = "https://github.com/florath/rmtoo";
-+    changelog = "https://github.com/florath/rmtoo/releases";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ yuu ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f36274a9ddb1..b1620040c72d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32847,6 +32847,8 @@ with pkgs;
- 
-   brmodelo = callPackage ../applications/science/engineering/brmodelo { };
- 
-+  rmtoo = callPackage ../applications/science/engineering/rmtoo { };
-+
-   ### SCIENCE / ELECTRONICS
- 
-   adms = callPackage ../applications/science/electronics/adms { };
+I received some post-merge feedback on #161522 raising concerns that Darwin could block updates on Linux. I’ve refactored the derivation to address those concerns without cluttering up the derivation too much or requiring separate upstream sources for Darwin and Linux.
+
+I also moved the DXVK compatibility patch to a passthru attribute on `darwin.moltenvk`. Per @Gcenx, I do not want to provide a package for a patched MoltenVK because it should _never_ be used except with DXVK. Both derivations have several comments emphasizing this. The patch was moved in case different versions of MoltenVK require their own patches.
+
+@Atemu pinging you to see if this addresses your concerns
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163474
+base-commit: f02a438ae4eda778a14ea7b0c8fbc1fa89c05474
