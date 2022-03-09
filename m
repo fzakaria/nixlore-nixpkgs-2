@@ -1,17 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] retroarch: 1.10.0 -> 1.10.2; libretro: unstable-2022-01-21 -> unstable-2022-03-30
-Date: Wed, 09 Mar 2022 20:17:03 +0000
-Message-ID: <163497.c1063326250@nixpkgs.nixlore.dev>
-In-Reply-To: <163497@nixpkgs.nixlore.dev>
-References: <163497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.PDFAPI2: fix source url
+Date: Wed, 09 Mar 2022 20:29:50 +0000
+Message-ID: <163445.rc823059794@nixpkgs.nixlore.dev>
+In-Reply-To: <163445.patch.158ddc689b89@nixpkgs.nixlore.dev>
+References: <163445@nixpkgs.nixlore.dev> <163445.patch.158ddc689b89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163497#issuecomment-1063326250
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163445#discussion_r823059794
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't test the emulators yet because I have no access to a Linux machine right now (except for a very slow VM) and the macOS derivation, while building, it is not exactly working yet because of the wrapper issue.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -17611,8 +17611,8 @@ let
+>      pname = "PDF-API2";
+>      version = "2.042";
+>      src = fetchurl {
+> -      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.038.tar.gz";
+> -      sha256 = "dEfEdJsCp4T1JdPH7OmdNLChBHXbZQlvYxZ0jdL5vQk=";
+> +      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.042.tar.gz";
 
-So I would be grateful if someone can test at least some emulators here. Otherwise I can test it once I get access to a Linux machine.
+Thanks for noticing this. We might want to switch to using `${version}` here, to make issues like this obvious.
