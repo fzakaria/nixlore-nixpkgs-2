@@ -1,17 +1,24 @@
-From: "nbr" <nbr@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wkhtmltopdf-bin: init at 0.12.6-1
-Date: Wed, 09 Mar 2022 18:00:57 +0000
-Message-ID: <144539.c1063205937@nixpkgs.nixlore.dev>
-In-Reply-To: <144539@nixpkgs.nixlore.dev>
-References: <144539@nixpkgs.nixlore.dev>
+Date: Wed, 09 Mar 2022 20:01:29 +0000
+Message-ID: <144539.rc823039044@nixpkgs.nixlore.dev>
+In-Reply-To: <144539.patch.bd2f419d31a8@nixpkgs.nixlore.dev>
+References: <144539@nixpkgs.nixlore.dev> <144539.patch.bd2f419d31a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539#issuecomment-1063205937
-X-GitHub-Login: nbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539#discussion_r823039044
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This works for me, anything else needs to be done before we can merge this ?
+> diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+> @@ -0,0 +1,51 @@
+> +{ stdenv, lib, fetchurl, wkhtmltopdf, xar, cpio }:
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +  pname = "wkhtmltopdf-bin";
+> +  version = "0.12.6-1";
 
-@kirillrdy I removed the draft label. We also might want to check this before merging: `For non-Linux: Is sandbox = true set in nix.conf?` (feel free to do that if it's convenient for you).
+0.12.6-2 is out
