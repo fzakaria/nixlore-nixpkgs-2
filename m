@@ -1,34 +1,27 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.PDFAPI2: fix source url
-Date: Wed, 09 Mar 2022 13:13:29 +0000
-Message-ID: <163445.patch.158ddc689b89@nixpkgs.nixlore.dev>
-In-Reply-To: <163445@nixpkgs.nixlore.dev>
-References: <163445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge: 20201107 -> 20220308
+Date: Wed, 09 Mar 2022 13:17:34 +0000
+Message-ID: <163439.rc822637651@nixpkgs.nixlore.dev>
+In-Reply-To: <163439.rc822629300@nixpkgs.nixlore.dev>
+References: <163439@nixpkgs.nixlore.dev> <163439.rc822629300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163445/commits/158ddc689b8919ccdffb69f34c261ad308006882
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163439#discussion_r822637651
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes b5dcad8
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/fontforge/default.nix b/pkgs/tools/misc/fontforge/default.nix
+> @@ -14,28 +14,20 @@ assert withGTK -> withGUI;
+> [...]
+> -    # This is merged and should be present in the next release.
+> -    (fetchpatch {
+> -      url = "https://github.com/fontforge/fontforge/commit/69e263b2aff29ad22f97f13935cfa97a1eabf207.patch";
+> -      sha256 = "06yyf90605aq6ppfiz83mqkdmnaq5418axp9jgsjyjq78b00xb29";
+> -    })
+> +    # Based on https://salsa.debian.org/fonts-team/fontforge/-/blob/master/debian/patches/0001-add-extra-cmake-install-rules.patch
+> +    # and adjusted to apply to 20220308
+> +    ./add_extra_install_rules.diff
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d6745c559e15..943ad79cc286 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17611,8 +17611,8 @@ let
-     pname = "PDF-API2";
-     version = "2.042";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.038.tar.gz";
--      sha256 = "dEfEdJsCp4T1JdPH7OmdNLChBHXbZQlvYxZ0jdL5vQk=";
-+      url = "mirror://cpan/authors/id/S/SS/SSIMMS/PDF-API2-2.042.tar.gz";
-+      sha256 = "0p9wsnn60mcxr4032ahai0d56x8gw76ydym2l4qxq086a10jk6db";
-     };
-     buildInputs = [ TestException TestMemoryCycle ];
-     propagatedBuildInputs = [ FontTTF ];
+nice, thanks
