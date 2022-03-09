@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbd: add nbd service and test
-Date: Wed, 09 Mar 2022 14:55:15 +0000
-Message-ID: <163009.rc822735326@nixpkgs.nixlore.dev>
-In-Reply-To: <163009.rc822043892@nixpkgs.nixlore.dev>
-References: <163009@nixpkgs.nixlore.dev> <163009.rc822043892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: init at 2.0.0-beta.33
+Date: Wed, 09 Mar 2022 14:58:51 +0000
+Message-ID: <162947.rc822739356@nixpkgs.nixlore.dev>
+In-Reply-To: <162947.rc822203688@nixpkgs.nixlore.dev>
+References: <162947@nixpkgs.nixlore.dev> <162947.rc822203688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163009#discussion_r822735326
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162947#discussion_r822739356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nbd.nix b/nixos/modules/services/networking/nbd.nix
-> @@ -0,0 +1,152 @@
+> diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +          description = "Port to listen on. The port is NOT automatically opened in the firewall.";
-> +        };
 > +
-> +        extraOptions = mkOption {
-> +          type = iniFields;
-> +          default = {
-> +            allowlist = false;
-> +          };
+> +  src = fetchFromGitHub
+> +    {
+> +      owner = "wailsapp";
+> +      repo = pname;
+> +      rev = "v${version}";
+> +      sha256 = "efxOL/FllToum0P4JyAJt0fbrznTFYh7czTWpZu3uk0=";
+> +    } + "/v2";
 
-okay. just making sure this quirk doesn't erase default that were supposed to be kept :)
+`nixpkgs-fmt` only does this if the syntax is wonky. Otherwise I think this is a bug and shouldn't happen.
