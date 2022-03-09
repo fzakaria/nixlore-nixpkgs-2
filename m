@@ -1,31 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 0.14.2 -> 0.14.3
-Date: Wed, 09 Mar 2022 11:26:44 +0000
-Message-ID: <162800.rc822550450@nixpkgs.nixlore.dev>
-In-Reply-To: <162800.rc819907823@nixpkgs.nixlore.dev>
-References: <162800@nixpkgs.nixlore.dev> <162800.rc819907823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbd: add nbd service and test
+Date: Wed, 09 Mar 2022 11:38:32 +0000
+Message-ID: <163009.rc822559253@nixpkgs.nixlore.dev>
+In-Reply-To: <163009.rc822037718@nixpkgs.nixlore.dev>
+References: <163009@nixpkgs.nixlore.dev> <163009.rc822037718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162800#discussion_r822550450
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163009#discussion_r822559253
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-> @@ -1,11 +1,11 @@
+> diff --git a/nixos/modules/services/networking/nbd.nix b/nixos/modules/services/networking/nbd.nix
+> @@ -0,0 +1,152 @@
 > [...]
-> -  vendorSha256 = "sha256-cd2iNMxWmkSWqqkPLYocUG+fCUXoeUXEuGQxjUWQnXk=";
-> -  pkgsVersion = "0.9.0-4-gc875fbe";
-> -  extrasVersion = "0.7.0-2-gb4c9d21";
-> +  version = "0.14.3";
-> +  sha256 = "sha256-toEbWUZxnJkUe9jkZRdJrcPXu+CIh62fUKyX38OkXxU=";
-> +  vendorSha256 = "sha256-Pj1918TIOGfhkRiFEKkURL4xMFgWroiNsNU6yWzT8yk=";
-> +  pkgsVersion = "v0.9.0-6-gbfcc795";
-> +  extrasVersion = "v0.7.0-2-gb4c9d21";
+> +      (mapAttrsToList
+> +        (_: { path, ... }: if hasPrefix "/dev/" path then [ "${path} rw" ] else [ ])
+> +        cfg.server.exports);
+> +in
+> +{
+> +  options = {
+> +    services.nbd = {
+> +      server = {
 
-> I welcome a possible future maintainer to change this
-
-> just didn't want to do it in this PR
-
-This is very confusing. The change was made in this PR. I was asking that it not be changed?
+I was thinking we'll probably also want `services.nbd.client`, but that would be a separate PR.  I think it would look cleaner with `services.nbd.*` instead of `services.nbd-server` and `server.nbd-client`.
