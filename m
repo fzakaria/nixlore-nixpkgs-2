@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-setuptools: 57.4.9 -> 57.4.10
-Date: Wed, 09 Mar 2022 07:35:58 +0000
-Message-ID: <163378.merged.1646811358@nixpkgs.nixlore.dev>
-In-Reply-To: <163378@nixpkgs.nixlore.dev>
-References: <163378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: admit newlines in secret key
+Date: Wed, 09 Mar 2022 07:39:56 +0000
+Message-ID: <163383.rc822362062@nixpkgs.nixlore.dev>
+In-Reply-To: <163383.patch.236a731da065@nixpkgs.nixlore.dev>
+References: <163383@nixpkgs.nixlore.dev> <163383.patch.236a731da065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163378
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163383#discussion_r822362062
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f52cabc3cf7e22015f6ef940d3fb31ef1f0d40.
+> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+> @@ -962,8 +965,8 @@ in
+>                '') onion.authorizedClients ++
+>                optional (onion.secretKey != null) ''
+>                  install -d -o tor -g tor -m 0700 ${escapeShellArg onion.path}
+> -                key="$(cut -f1 -d: ${escapeShellArg onion.secretKey})"
+
+Since the newline can only appear after the `== ed25519v1-secret` header, I think it's enough to just add `| head -1` after this `cut`.
