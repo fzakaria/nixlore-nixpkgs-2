@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 0.19.0 -> 0.20.0
-Date: Wed, 09 Mar 2022 03:31:44 +0000
-Message-ID: <161637.closed.1646796704@nixpkgs.nixlore.dev>
-In-Reply-To: <161637@nixpkgs.nixlore.dev>
-References: <161637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] `linux_zen` & `linux_lqx`: unify, add `updateScript` & `linux_lqx` -> 5.18.7
+Date: Wed, 09 Mar 2022 08:51:38 +0000
+Message-ID: <161773.r904038710@nixpkgs.nixlore.dev>
+In-Reply-To: <161773@nixpkgs.nixlore.dev>
+References: <161773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161637
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161773#pullrequestreview-904038710
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
