@@ -1,17 +1,30 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: move call-for-review to the end
-Date: Wed, 09 Mar 2022 20:11:29 +0000
-Message-ID: <163193.r904924136@nixpkgs.nixlore.dev>
-In-Reply-To: <163193@nixpkgs.nixlore.dev>
-References: <163193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mokutil: init at 0.5.0
+Date: Wed, 09 Mar 2022 20:12:46 +0000
+Message-ID: <163434.rc823047221@nixpkgs.nixlore.dev>
+In-Reply-To: <163434.patch.086e227ab990@nixpkgs.nixlore.dev>
+References: <163434@nixpkgs.nixlore.dev> <163434.patch.086e227ab990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163193#pullrequestreview-904924136
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163434#discussion_r823047221
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/mokutil/default.nix b/pkgs/tools/security/mokutil/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
+> +  buildInputs = [ openssl efivar keyutils ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/lcp/mokutil";
+> +    description = "The utility to manipulate machines owner keys which managed in shim";
+> +    license = lib.licenses.gpl3Only;
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
+The source code says GPL v3 or any later version. https://github.com/lcp/mokutil/blob/master/src/keyring.c
