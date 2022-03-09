@@ -1,43 +1,32 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "Giulio De Pasquale" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/jellyfin: Fix NVENC, NVDEC acceleration
-Date: Wed, 09 Mar 2022 19:45:02 +0000
-Message-ID: <163491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Jellyfin: Fix NVENC, NVDEC usage by allowing AF_UNIX
+Date: Wed, 09 Mar 2022 19:45:03 +0000
+Message-ID: <163491.patch.3b944f4c0cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <163491@nixpkgs.nixlore.dev>
+References: <163491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163491/commits/3b944f4c0cc6bfe1777909aa692028a9df8311ed
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix NVENC, NVDEC usage when transcoding with hardware capabilities
-
-Fixes https://github.com/NixOS/nixpkgs/issues/152008
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163491
-base-commit: 47ebcd1bbe44e439e511e6389f468e9d679968f9
+ nixos/modules/services/misc/jellyfin.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index b9d54f27edc2..cc8d6f027b6c 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -84,7 +84,7 @@ in
+ 
+         RestrictNamespaces = true;
+         # AF_NETLINK needed because Jellyfin monitors the network connection
+-        RestrictAddressFamilies = [ "AF_NETLINK" "AF_INET" "AF_INET6" ];
++        RestrictAddressFamilies = [ "AF_NETLINK" "AF_INET" "AF_INET6" "AF_UNIX" ];
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
+ 
