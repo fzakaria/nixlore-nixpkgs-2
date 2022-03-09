@@ -1,47 +1,135 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "yuu" <yuuyin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] osrmt: init at 1.8, 1.8 -> unstable-04-24
-Date: Wed, 09 Mar 2022 01:44:28 +0000
-Message-ID: <163400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] osrmt: init at 1.8
+Date: Wed, 09 Mar 2022 01:44:29 +0000
+Message-ID: <163400.patch.a9742ee2f673@nixpkgs.nixlore.dev>
+In-Reply-To: <163400@nixpkgs.nixlore.dev>
+References: <163400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163400/commits/a9742ee2f6735ad6d0c3b5e26caaa082b208d0be
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add tool for specifying and managing software requirements https://github.com/osrmt/osrmt
-
-Part of https://github.com/NixOS/nixpkgs/issues/164019
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Notes
-
-it is trying to write to `/nix/store/<hash-name>/out` (current working directory) during runtime
-
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163400
-base-commit: 5dc982e2722cf055d6270e787c9d7f8dc300a931
+ .../science/engineering/osrmt/default.nix     | 95 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/applications/science/engineering/osrmt/default.nix
+
+diff --git a/pkgs/applications/science/engineering/osrmt/default.nix b/pkgs/applications/science/engineering/osrmt/default.nix
+new file mode 100644
+index 000000000000..6e15535a8b6f
+--- /dev/null
++++ b/pkgs/applications/science/engineering/osrmt/default.nix
+@@ -0,0 +1,95 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, ant
++, openjdk8
++, postgresqlSupport ? false
++, postgresql
++, libarchive
++, makeWrapper
++, makeDesktopItem
++, copyDesktopItems
++}:
++
++stdenv.mkDerivation rec {
++  pname = "osrmt";
++  version = "1.8";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-A+QkXH/XZEqQs+8jT1RA5rO6iKxRAsxRtQ7EPpbRtfo=";
++  };
++
++  nativeBuildInputs = [
++    ant
++    libarchive
++    makeWrapper
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    openjdk8
++  ] ++ lib.optional postgresqlSupport postgresql;
++
++  patches = [
++    (fetchpatch {
++      name = "add-shebang.patch";
++      url = "https://github.com/yuuyins/osrmt/commit/6ef27fa22428873ce0890e469c33cb5167e2f832.patch";
++      sha256 = "sha256-psS1nUVKARsn0SDNAYczUDHEAz7obKXVz79arExODG8=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace ./build-resources/appclient/resources/run.sh --replace "java" "${openjdk8}/bin/java"
++    substituteInPlace ./build-resources/appclient/resources/run3tier.sh --replace "java " "${openjdk8}/bin/java "
++    substituteInPlace ./build-resources/db-init/app-client/upgrade.sh --replace "java" "${openjdk8}/bin/java"
++  '';
++
++  buildPhase = ''
++    # Desktop application build.
++    # After build finishes assembling the application,
++    # OSRMT will be available in the 'dist' folder.
++    ant app.client.assemble
++  '';
++
++  installPhase = ''
++    install -d $out/bin $out/opt
++
++    bsdtar --extract --file $NIX_BUILD_TOP/${src.name}/dist/osrmt.desktop.zip --directory $out/opt
++    chmod +x $out/opt/run.sh $out/opt/run3tier.sh $out/opt/upgrade.sh
++    # ln -s $out/opt/run.sh $out/bin/osrmt
++
++    for jar in $out/opt/*.jar; do
++      classpath="''${classpath-}''${classpath:+:}''${jar}"
++    done
++
++    makeWrapper ${openjdk8}/bin/java $out/bin/osrmt \
++      --chdir $out/opt \
++      --prefix _JAVA_OPTIONS : "-Dawt.useSystemAAFontSettings=on" \
++      --add-flags "-Duser.dir=$out/opt -classpath \"$classpath\" com.osrmt.appclient.reqmanager.RequirementManagerController"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "osrmt";
++      desktopName = "OSRMT";
++      genericName = "Open source requirements management tool";
++      exec = "osrmt";
++      icon = "osrmt";
++      comment = meta.description;
++      categories = [ "Development" "Education" "ComputerScience" "Engineering" "Java" ];
++    })
++  ];
++
++  meta = with lib; {
++    description = "Requirements specification and management tool";
++    homepage = "https://github.com/osrmt/osrmt";
++    changelog = "https://github.com/osrmt/osrmt/releases";
++    license = licenses.gpl2;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ yuu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47d3dd1d701c..b4471b2a96e6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33329,6 +33329,8 @@ with pkgs;
+ 
+   brmodelo = callPackage ../applications/science/engineering/brmodelo { };
+ 
++  osrmt = callPackage ../applications/science/engineering/osrmt { };
++
+   ### SCIENCE / ELECTRONICS
+ 
+   adms = callPackage ../applications/science/electronics/adms { };
