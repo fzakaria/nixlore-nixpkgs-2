@@ -1,38 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] checkov: 2.0.928 -> 2.0.931
-Date: Wed, 09 Mar 2022 08:42:30 +0000
-Message-ID: <163419.patch.02180f3f8f46@nixpkgs.nixlore.dev>
-In-Reply-To: <163419@nixpkgs.nixlore.dev>
-References: <163419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/amuled: fix package reference in service definition
+Date: Wed, 09 Mar 2022 08:44:02 +0000
+Message-ID: <163304.c1062683540@nixpkgs.nixlore.dev>
+In-Reply-To: <163304@nixpkgs.nixlore.dev>
+References: <163304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163419/commits/02180f3f8f46ca62c81a2cfab8dd90f8975babb5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163304#issuecomment-1062683540
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index fafe3cc0455b..f7618cee56c1 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -32,13 +32,13 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.0.928";
-+  version = "2.0.931";
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-pm0PR43S7TdkaPG6faLVxOMHY5EtTCDyEFznUvVRLSk=";
-+    hash = "sha256-y38oyQVHEi/bXcntxDU0AsOog6Sq/TPvF/NfJjybXiE=";
-   };
- 
-   nativeBuildInputs = with py.pkgs; [
+https://discourse.nixos.org/t/how-to-install-a-specific-version-of-a-package-from-my-configuration-nix/18057/20
