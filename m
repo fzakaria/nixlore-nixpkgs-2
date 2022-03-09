@@ -1,26 +1,27 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
-Date: Wed, 09 Mar 2022 19:50:52 +0000
-Message-ID: <163352.rc823024407@nixpkgs.nixlore.dev>
-In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
-References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init shine, and ocamlPackages.shine
+Date: Wed, 09 Mar 2022 19:51:24 +0000
+Message-ID: <163225.rc823024754@nixpkgs.nixlore.dev>
+In-Reply-To: <163225.patch.4e5170416cfc@nixpkgs.nixlore.dev>
+References: <163225@nixpkgs.nixlore.dev> <163225.patch.4e5170416cfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r823024407
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163225#discussion_r823024754
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
+> diff --git a/pkgs/development/libraries/shine/default.nix b/pkgs/development/libraries/shine/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "toots";
+> +    repo = "shine";
+> +    rev = version;
+> +    sha256 = "06nwylqqji0i1isdprm2m5qsdj4qiywcgnp69c5b55pnw43f07qg";
+> +  };
 > +
-> +let
-> +  pkgbuild = fetchgit {
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +
 
-If you prefer to use a hard-coded one, its cool and how you have it already works well.
-
-Also, the idea is get everything from one source (as far as possible), so reading an excerpt from a website (which is bad enough) is a no go.
-
-Im also questioning if the copyright file is needed as its embedded in their jar file also ... what purpose does it serve?
+If you get the sources from the released tarball at <https://github.com/toots/shine/releases/download/3.1.1/shine-3.1.1.tar.gz>, you won’t need the `autoreconfHook`.
