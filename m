@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.mc: explicitly set PERL= variable
-Date: Wed, 09 Mar 2022 15:13:28 +0000
-Message-ID: <160298.c1063024145@nixpkgs.nixlore.dev>
-In-Reply-To: <160298@nixpkgs.nixlore.dev>
-References: <160298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys: 0.12+54 -> 0.15
+Date: Wed, 09 Mar 2022 20:07:36 +0000
+Message-ID: <160342.c1063319009@nixpkgs.nixlore.dev>
+In-Reply-To: <160342@nixpkgs.nixlore.dev>
+References: <160342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160298#issuecomment-1063024145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160342#issuecomment-1063319009
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we now remove perl from buildInputs?
+Hmm, acl2 builds fine for me. `nixpkgs-review pr 160342` also shows no failure for me. Maybe it's a flaky test or something?
