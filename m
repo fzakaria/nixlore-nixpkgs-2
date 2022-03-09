@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.11] matrix-synapse: 1.53.0 -> 1.54.0
-Date: Wed, 09 Mar 2022 16:40:11 +0000
-Message-ID: <163350.merged.1646844011@nixpkgs.nixlore.dev>
-In-Reply-To: <163350@nixpkgs.nixlore.dev>
-References: <163350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.54 -> 1.1.64
+Date: Wed, 09 Mar 2022 16:43:44 +0000
+Message-ID: <163214.c1063127673@nixpkgs.nixlore.dev>
+In-Reply-To: <163214@nixpkgs.nixlore.dev>
+References: <163214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163350
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163214#issuecomment-1063127673
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as d59edd3833597be12763f1f017c7ad666cf1b810.
+Thanks for all the reviews, i appreciate it :blush:
+
+I noticed they started shipping an svg for the icon, a desktop file and a mime type a few days ago, so we're now using those. I'll merge this after you take another look :)
