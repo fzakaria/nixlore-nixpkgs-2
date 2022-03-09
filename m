@@ -1,15 +1,129 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-updates fixes
-Date: Wed, 09 Mar 2022 09:31:05 +0000
-Message-ID: <163303.merged.1646818265@nixpkgs.nixlore.dev>
-In-Reply-To: <163303@nixpkgs.nixlore.dev>
-References: <163303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editorconfig-core-c: switch to fetchFromGitHub
+Date: Wed, 09 Mar 2022 09:34:32 +0000
+Message-ID: <163423.c1062728044@nixpkgs.nixlore.dev>
+In-Reply-To: <163423@nixpkgs.nixlore.dev>
+References: <163423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163303
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163423#issuecomment-1062728044
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 7745ce6275867852f397cd9b858c24dd46ee51b8.
+Result of `nixpkgs-review pr 163423` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  65 packages marked as broken and skipped:
+
+- kexi
+- libsForQt512.akregator
+- libsForQt512.bismuth
+- libsForQt512.dolphin
+- libsForQt512.dolphin-plugins
+- libsForQt512.dragon
+- libsForQt512.kate
+- libsForQt512.kde-cli-tools
+- libsForQt512.kdepim-addons
+- libsForQt512.kdeplasma-addons
+- libsForQt512.khotkeys
+- libsForQt512.kig
+- libsForQt512.kinfocenter
+- libsForQt512.kmail
+- libsForQt512.kmail-account-wizard
+- libsForQt512.kmenuedit
+- libsForQt512.kompare
+- libsForQt512.krohnkite
+- libsForQt512.ktexteditor
+- libsForQt512.ktouch
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.parachute
+- libsForQt512.pim-data-exporter
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-phone-components
+- libsForQt512.plasma-sdk
+- libsForQt512.plasma-workspace
+- libsForQt512.powerdevil
+- libsForQt512.rocs
+- libsForQt512.systemsettings
+- libsForQt514.akregator
+- libsForQt514.bismuth
+- libsForQt514.dolphin
+- libsForQt514.dolphin-plugins
+- libsForQt514.dragon
+- libsForQt514.kate
+- libsForQt514.kde-cli-tools
+- libsForQt514.kdepim-addons
+- libsForQt514.kdeplasma-addons
+- libsForQt514.khotkeys
+- libsForQt514.kig
+- libsForQt514.kinfocenter
+- libsForQt514.kmail
+- libsForQt514.kmail-account-wizard
+- libsForQt514.kmenuedit
+- libsForQt514.kompare
+- libsForQt514.krohnkite
+- libsForQt514.ktexteditor
+- libsForQt514.ktouch
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.parachute
+- libsForQt514.pim-data-exporter
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-phone-components
+- libsForQt514.plasma-sdk
+- libsForQt514.plasma-workspace
+- libsForQt514.powerdevil
+- libsForQt514.rocs
+- libsForQt514.systemsettings
+
+  43 packages built:
+
+- amarok
+- editorconfig-core-c
+- kbibtex
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- kile
+- libsForQt5.akregator
+- libsForQt5.bismuth
+- libsForQt5.dolphin
+- libsForQt5.dolphin-plugins
+- libsForQt5.dragon
+- libsForQt5.kate
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdepim-addons
+- libsForQt5.kdeplasma-addons
+- libsForQt5.khotkeys
+- libsForQt5.kig
+- libsForQt5.kinfocenter
+- libsForQt5.kmail
+- libsForQt5.kmail-account-wizard
+- libsForQt5.kmenuedit
+- libsForQt5.kompare
+- libsForQt5.krohnkite
+- libsForQt5.ktexteditor
+- libsForQt5.ktouch
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.parachute
+- libsForQt5.pim-data-exporter
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-phone-components
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-workspace
+- libsForQt5.powerdevil
+- libsForQt5.rocs
+- libsForQt5.systemsettings
+- lightly-qt
+- pantheon.elementary-code
+- wacomtablet
