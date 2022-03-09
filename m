@@ -1,37 +1,41 @@
-From: "Stephane Raux" <stephaneyfx@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka-bin: Fix meta attributes
-Date: Wed, 09 Mar 2022 06:02:18 +0000
-Message-ID: <163409.patch.5eae25416199@nixpkgs.nixlore.dev>
-In-Reply-To: <163409@nixpkgs.nixlore.dev>
-References: <163409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] retro-gtk: mark as broken on darwin
+Date: Wed, 09 Mar 2022 06:10:56 +0000
+Message-ID: <163410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163409/commits/5eae2541619909c0910086966eeb4bad9fe198d4
-X-GitHub-Login: stephaneyfx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163410
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Joining the entire `iosevka.meta` set seemed to cause some attributes to
-not be set as expected. For example `iosevka-bin.meta.name` was
-`iosevka-14.0.1` instead of `iosevka-bin-10.1.0`, and
-`iosevka-bin.meta.position` also pointed to `iosevka/default.nix`
-instead of `iosevka/bin.nix`.
----
- pkgs/data/fonts/iosevka/bin.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation
 
-diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
-index 3ebaf49abebc..0d8f0a2eb6e7 100644
---- a/pkgs/data/fonts/iosevka/bin.nix
-+++ b/pkgs/data/fonts/iosevka/bin.nix
-@@ -30,7 +30,8 @@ in stdenv.mkDerivation rec {
-     unzip -d $out/share/fonts/truetype $src
-   '';
- 
--  meta = iosevka.meta // {
-+  meta = {
-+    inherit (iosevka.meta) homepage downloadPage description license platforms;
-     maintainers = with lib.maintainers; [
-       cstrahan
-     ];
+Never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/retro-gtk.x86_64-darwin
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163410
+base-commit: aee2b97688757216b64462b4470fb8992c067573
