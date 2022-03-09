@@ -1,43 +1,85 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] layan-kde: init at 2022-02-13
-Date: Wed, 09 Mar 2022 13:06:03 +0000
-Message-ID: <163444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] layan-kde: init at 2022-02-13
+Date: Wed, 09 Mar 2022 13:06:04 +0000
+Message-ID: <163444.patch.568cd1bf7b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <163444@nixpkgs.nixlore.dev>
+References: <163444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163444/commits/568cd1bf7b3e5b51cdee6d6dbc926404b751d7a8
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [layan-kde](https://github.com/vinceliuice/Layan-kde).
-
-Fixes https://github.com/NixOS/nixpkgs/issues/163262
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163444
-base-commit: 9548cdc0a529b3df4baba3f34f631e404d0d1b22
+ pkgs/data/themes/layan-kde/default.nix | 46 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/data/themes/layan-kde/default.nix
+
+diff --git a/pkgs/data/themes/layan-kde/default.nix b/pkgs/data/themes/layan-kde/default.nix
+new file mode 100644
+index 000000000000..40cd6c055bf1
+--- /dev/null
++++ b/pkgs/data/themes/layan-kde/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, gitUpdater
++}:
++
++stdenv.mkDerivation rec {
++  pname = "layan-kde";
++  version = "2022-02-13";
++
++  src = fetchFromGitHub {
++    owner = "vinceliuice";
++    repo = pname;
++    rev = version;
++    sha256 = "09z90g13l26v23nwr8n5bapwldp3hhdrdikynvm4vvb7qsvb4vrp";
++  };
++
++  postPatch = ''
++    patchShebangs install.sh
++
++    substituteInPlace install.sh \
++      --replace '$HOME/.local' $out \
++      --replace '$HOME/.config' $out/share
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    name= ./install.sh --dest $out/share/themes
++
++    mkdir -p $out/share/sddm/themes
++    cp -a sddm/Layan* $out/share/sddm/themes/
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = gitUpdater {inherit pname version; };
++
++  meta = with lib; {
++    description = "A flat Design theme for KDE Plasma desktop";
++    homepage = "https://github.com/vinceliuice/Layan-kde";
++    license = licenses.gpl3Only;
++    platforms = platforms.all;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee5f40719d45..235052ba6bfc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23843,6 +23843,8 @@ with pkgs;
+ 
+   layan-gtk-theme = callPackage ../data/themes/layan-gtk-theme { };
+ 
++  layan-kde = callPackage ../data/themes/layan-kde { };
++
+   lato = callPackage ../data/fonts/lato {};
+ 
+   league-of-moveable-type = callPackage ../data/fonts/league-of-moveable-type {};
