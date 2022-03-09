@@ -1,21 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxvk: init at 1.10
-Date: Wed, 09 Mar 2022 09:01:22 +0000
-Message-ID: <161522.rc822424432@nixpkgs.nixlore.dev>
-In-Reply-To: <161522.rc821671079@nixpkgs.nixlore.dev>
-References: <161522@nixpkgs.nixlore.dev> <161522.rc821671079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
+Date: Wed, 09 Mar 2022 13:31:21 +0000
+Message-ID: <161298.rc822649948@nixpkgs.nixlore.dev>
+In-Reply-To: <161298.rc821829131@nixpkgs.nixlore.dev>
+References: <161298@nixpkgs.nixlore.dev> <161298.rc821829131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161522#discussion_r822424432
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#discussion_r822649948
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/dxvk/darwin-dxvk-compat.patch b/pkgs/misc/dxvk/darwin-dxvk-compat.patch
-> @@ -0,0 +1,35 @@
-> +Source: https://github.com/marzent/dxvk/commit/65247afe2de5dd6b555b8fdd46dddcdc6325e1d6
+> diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+> @@ -118,7 +118,7 @@ let
+>  
+>        wrappedRuby = stdenv.mkDerivation {
+>          name = "wrapped-ruby-${pname'}";
+> -        nativeBuildInputs = [ makeWrapper ];
+> +        nativeBuildInputs = [ makeBinaryWrapper ];
 
-The problem is that if someone tried to bump DXVK on Linux, they wouldn't know what to do with the patch.
+> The performance improvement would be around ~3ms.
 
-If we had two separate sources, each platform could be updated independently.
+Someone in a group that I participate confirmed those numbers on NixOS. A quick calculation here:
+
+- 3ms * 1000 = 3s
+- 3ms * 10000 = 30s
+- 3ms * 100000 = 300s
+
+I can definitively see some script calling a program multiple times in a loop hitting this number of calls, and eventually this becomes a very large overhead.
+
+Yeah, maybe you could argue that a script calling a program this number of times is broken, and it should be converted to a program or etc, however I would argue that we should improve this if possible.
