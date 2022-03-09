@@ -1,22 +1,18 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
-Date: Wed, 09 Mar 2022 01:23:49 +0000
-Message-ID: <163352.rc822212067@nixpkgs.nixlore.dev>
-In-Reply-To: <163352.rc822188104@nixpkgs.nixlore.dev>
-References: <163352@nixpkgs.nixlore.dev> <163352.rc822188104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] puddletag: 2.0.1 -> 2.1.1
+Date: Wed, 09 Mar 2022 01:38:27 +0000
+Message-ID: <163331.c1062466339@nixpkgs.nixlore.dev>
+In-Reply-To: <163331@nixpkgs.nixlore.dev>
+References: <163331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#discussion_r822212067
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163331#issuecomment-1062466339
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/irpf/default.nix b/pkgs/applications/finance/irpf/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib, stdenvNoCC, jdk11, makeWrapper, hicolor-icon-theme, fetchzip, fetchgit }:
-> +
-> +let
-> +  pkgbuild = fetchgit {
 
-I wish they just shipped the icon together with the program, but no.
+I have a patch locally that I haven't pushed with a different approach.
+
+Instead of using the locked dependencies, we copy out requirements.in (which only has a few hard requirements) to requirements.txt and otherwise pass it the versions we have in nixpkgs. It's been working fine here.
