@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfstream: init at 6.3.5
-Date: Wed, 09 Mar 2022 16:44:10 +0000
-Message-ID: <162743.rc822860302@nixpkgs.nixlore.dev>
-In-Reply-To: <162743.rc819472613@nixpkgs.nixlore.dev>
-References: <162743@nixpkgs.nixlore.dev> <162743.rc819472613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.libnetfilter_conntrack: fix build
+Date: Wed, 09 Mar 2022 17:05:26 +0000
+Message-ID: <162948.c1063153074@nixpkgs.nixlore.dev>
+In-Reply-To: <162948@nixpkgs.nixlore.dev>
+References: <162948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162743#discussion_r822860302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162948#issuecomment-1063153074
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nfstream/default.nix b/pkgs/development/python-modules/nfstream/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "nfstream";
-> +  version = "6.3.5";
-> +  format = "wheel";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    format = "wheel";
-
-Also please drop pytest-runner and put pytest into checkInputs. strictDeps should also not be turned off. libjson is most likely also a buildInput.
+@ofborg build pkgsMusl.libnetfilter_conntrack libnetfilter_conntrack
