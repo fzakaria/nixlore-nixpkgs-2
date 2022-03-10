@@ -1,24 +1,23 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.14.2 -> 0.14.3
-Date: Thu, 10 Mar 2022 16:19:55 +0000
-Message-ID: <163531.rc823901497@nixpkgs.nixlore.dev>
-In-Reply-To: <163531.rc823611827@nixpkgs.nixlore.dev>
-References: <163531@nixpkgs.nixlore.dev> <163531.rc823611827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pango: 1.50.4 -> 1.50.5
+Date: Thu, 10 Mar 2022 16:24:34 +0000
+Message-ID: <163517.rc823910256@nixpkgs.nixlore.dev>
+In-Reply-To: <163517.patch.b9d521ebe520@nixpkgs.nixlore.dev>
+References: <163517@nixpkgs.nixlore.dev> <163517.patch.b9d521ebe520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163531#discussion_r823901497
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163517#discussion_r823910256
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
-> @@ -10,14 +10,14 @@ in
->  buildGoModule rec {
->    pname = "faas-cli";
->    # When updating version change rev.
-> -  version = "0.14.2";
-> +  version = "0.14.3";
->    rev = "b1c09c0243f69990b6c81a17d7337f0fd23e7542";
+> diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+> @@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
+>      "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+>    ] ++ lib.optionals (!x11Support) [
+>      "-Dxft=disabled" # only works with x11
+> +  ] ++ lib.optionals withDocs [
+> +    "-Ddatadir=${placeholder "devdoc"}"
 
-thanks for suggestion :) I've just updated it
+I do not really like changing the whole `datadir`, since it can potentially contain other stuff in the future.
