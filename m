@@ -1,25 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pip-audit: init at 2.0.0
-Date: Thu, 10 Mar 2022 18:50:17 +0000
-Message-ID: <163588.rc824044785@nixpkgs.nixlore.dev>
-In-Reply-To: <163588.rc824031524@nixpkgs.nixlore.dev>
-References: <163588@nixpkgs.nixlore.dev> <163588.rc824031524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alejandra: 1.0.0 -> 1.1.0
+Date: Thu, 10 Mar 2022 18:55:37 +0000
+Message-ID: <163591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163588#discussion_r824044785
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163591
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/resolvelib/default.nix b/pkgs/development/python-modules/resolvelib/default.nix
-> @@ -12,13 +13,16 @@ buildPythonPackage rec {
->    # is compatible with Ansible
->    # https://github.com/NixOS/nixpkgs/pull/128636
->    # https://github.com/ansible/ansible/blob/devel/requirements.txt
-> -  version = "0.5.5";
-> +  version = "0.8.1";
+###### Description of changes
 
-https://github.com/NixOS/nixpkgs/pull/133064#issuecomment-894791931
+###### Things done
 
-I'm not sure how to tackle that. I might as well drop maintainership for ansible, because I'm using it from pip these days.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163591
+base-commit: b1df2f4796702eb34130b251c45b196cd1c1dd66
