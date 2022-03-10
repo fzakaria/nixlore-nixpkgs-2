@@ -1,38 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minidlna: add passthrough test
-Date: Thu, 10 Mar 2022 21:39:17 +0000
-Message-ID: <163615.patch.91065b288432@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.minidlna: fix by performing requests by IP
+Date: Thu, 10 Mar 2022 21:39:18 +0000
+Message-ID: <163615.patch.e790118788af@nixpkgs.nixlore.dev>
 In-Reply-To: <163615@nixpkgs.nixlore.dev>
 References: <163615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163615/commits/91065b288432abf87e7b96be55ef6e6e2c345b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163615/commits/e790118788af32eb0dad6fb750739f0478cfb037
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5633c504fc1e96bfbae4d500e6fe86cc192fa15)
----
- pkgs/tools/networking/minidlna/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+a little ugly, but minidlna now checks requests Host: header and
+only accepts requests using an IPv4 address to avoid DNS-rebinding
+attacks.
 
-diff --git a/pkgs/tools/networking/minidlna/default.nix b/pkgs/tools/networking/minidlna/default.nix
-index ac4b70184e92..00cd85a42738 100644
---- a/pkgs/tools/networking/minidlna/default.nix
-+++ b/pkgs/tools/networking/minidlna/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, autoreconfHook, ffmpeg, flac, libvorbis, libogg, libid3tag, libexif, libjpeg, sqlite, gettext }:
-+{ lib, stdenv, fetchgit, autoreconfHook, ffmpeg, flac, libvorbis, libogg, libid3tag, libexif, libjpeg, sqlite, gettext, nixosTests }:
- 
- let
-   pname = "minidlna";
-@@ -28,6 +28,8 @@ stdenv.mkDerivation {
-     cp minidlnad.8 $out/share/man/man8
+(cherry picked from commit 97572a798ce24879341bc38ddb8fb5f70509902e)
+---
+ nixos/tests/minidlna.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/minidlna.nix b/nixos/tests/minidlna.nix
+index d852c7f60bc4..104b79078fd5 100644
+--- a/nixos/tests/minidlna.nix
++++ b/nixos/tests/minidlna.nix
+@@ -33,7 +33,9 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     server.succeed("mkdir -p /tmp/stuff && chown minidlna: /tmp/stuff")
+     server.wait_for_unit("minidlna")
+     server.wait_for_open_port("8200")
+-    server.succeed("curl --fail http://localhost:8200/")
+-    client.succeed("curl --fail http://server:8200/")
++    # requests must be made *by IP* to avoid triggering minidlna's
++    # DNS-rebinding protection
++    server.succeed("curl --fail http://$(getent ahostsv4 localhost | head -n1 | cut -f 1 -d ' '):8200/")
++    client.succeed("curl --fail http://$(getent ahostsv4 server | head -n1 | cut -f 1 -d ' '):8200/")
    '';
- 
-+  passthru.tests = { inherit (nixosTests) minidlna; };
-+
-   meta = with lib; {
-     description = "Media server software";
-     longDescription = ''
+ })
