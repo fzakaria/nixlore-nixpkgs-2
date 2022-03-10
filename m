@@ -1,53 +1,41 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nheko: 0.9.1 -> 0.9.2
-Date: Thu, 10 Mar 2022 19:25:44 +0000
-Message-ID: <163596.patch.a8927248984f@nixpkgs.nixlore.dev>
-In-Reply-To: <163596@nixpkgs.nixlore.dev>
-References: <163596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.types.optionType: Only merge when necessary
+Date: Thu, 10 Mar 2022 19:29:51 +0000
+Message-ID: <163597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163596/commits/a8927248984fd57a9540ebb673a851c54f9033e3
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163597
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/nheko/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index bee1f7cf2891..080ceda94b4a 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , fetchpatch
- , cmake
-+, asciidoc
- , cmark
- , lmdb
- , lmdbxx
-@@ -32,19 +33,20 @@
- 
- mkDerivation rec {
-   pname = "nheko";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "sha256-KnWZ1DSTg8vtNSlpG5LGUG8YDHt25s9pMLpLuj0WLnM=";
-+    sha256 = "sha256-roC1OIq0Vmj5rABNtH4IOMHX9aSlOMFC7ZHueuj/PmE=";
-   };
- 
-   nativeBuildInputs = [
-     lmdbxx
-     cmake
-     pkg-config
-+    asciidoc
-   ];
- 
-   buildInputs = [
+Modifying types with `//` is fragile because the modifications get lost in type merging, but I'd expect it to work when the type doesn't need merging.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163597
+base-commit: fcd48a5a0693f016a5c370460d0c2a8243b882dc
