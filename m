@@ -1,42 +1,45 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/41] Literate: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:37 +0000
-Message-ID: <163582.patch.b4e01326d7b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/41] jd: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:38 +0000
+Message-ID: <163582.patch.ae6e3ae0e250@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/b4e01326d7b81ee3a4e9b7339848743b4458e99e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/ae6e3ae0e2508df7812a2a2e2c79a7f75bf2cb64
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/literate-programming/Literate/default.nix    | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/tools/jd/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
-index 88b2f63fd5a5..1582ca874026 100644
---- a/pkgs/development/tools/literate-programming/Literate/default.nix
-+++ b/pkgs/development/tools/literate-programming/Literate/default.nix
-@@ -1,13 +1,15 @@
--{ lib, stdenv, fetchgit, ldc, dub }:
-+{ lib, stdenv, fetchFromGitHub, ldc, dub }:
+diff --git a/pkgs/development/tools/jd/default.nix b/pkgs/development/tools/jd/default.nix
+index 96d2807b9ab9..f6ed3f59ac0d 100644
+--- a/pkgs/development/tools/jd/default.nix
++++ b/pkgs/development/tools/jd/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, buildGoPackage, fetchgit }:
++{ lib, buildGoPackage, fetchFromGitHub }:
  
- stdenv.mkDerivation {
-   pname = "Literate";
-   version = "unstable-2021-01-22";
+ buildGoPackage rec {
+   pname = "jd";
+   version = "0.3.1";
+-  rev = "2729b5af166cfd72bd953ef8959b456c4db940fc";
+ 
+   goPackagePath = "github.com/tidwall/jd";
  
 -  src = fetchgit {
--    url = "https://github.com/zyedidia/Literate.git";
+-    inherit rev;
+-    url = "https://github.com/tidwall/jd";
+-    sha256 = "0dj4k38pf80dl77jns29vx2dj265s4ksg2q2s9n240b7b8z8mn5h";
 +  src = fetchFromGitHub {
-+    owner = "zyedidia";
-+    repo = "Literate";
-     rev = "7004dffec0cff3068828514eca72172274fd3f7d";
--    sha256 = "0x4xgrdskybaa7ssv81grmwyc1k167v3nwj320jvp5l59xxlbcvs";
-+    sha256 = "sha256-erNFe0+FlrslEENyO/YxYQbmec0voK31UWr5qVt+nXQ=";
-+    fetchSubmodules = true;
++    owner = "tidwall";
++    repo = "jd";
++    rev = "2729b5af166cfd72bd953ef8959b456c4db940fc";
++    sha256 = "sha256-sNiKPlpnASJs0gKLpyfRxQjZRN9JaCvPoQ0gd9GYRDY=";
    };
  
-   buildInputs = [ ldc dub ];
+   meta = with lib; {
