@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "mcatanzaro" <mcatanzaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC 2.6.6 crashes when opening file chooser (no GSettings schemas)
-Date: Thu, 10 Mar 2022 14:12:30 +0000
-Message-ID: <163482.c1064106070@nixpkgs.nixlore.dev>
-In-Reply-To: <163482@nixpkgs.nixlore.dev>
-References: <163482@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk: Segfault when visiting specific page (possibly related to GStreamer)
+Date: Thu, 10 Mar 2022 14:15:51 +0000
+Message-ID: <163530.c1064109318@nixpkgs.nixlore.dev>
+In-Reply-To: <163530@nixpkgs.nixlore.dev>
+References: <163530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163482#issuecomment-1064106070
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163530#issuecomment-1064109318
+X-GitHub-Login: mcatanzaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like similar issues have been resolved by adding `wrapGAppsHook` https://github.com/NixOS/nixpkgs/pull/159331/files
+> Thanks to the friendly people over in #webkitgtk, this could be related to GStreamer ticket [233230](https://bugs.webkit.org/show_bug.cgi?id=233230). If so, the issue should disappear once a more recent version of GStreamer is included with WebKitGTK upstream.
+
+To clarify: that is a WebKit bug, not a GStreamer bug. And WebKitGTK does not bundle GStreamer.
+
+That bug will be fixed in WebKitGTK 2.36.0, which should be released in 1-2 weeks. In the meantime, just install gst-plugins-bad.
