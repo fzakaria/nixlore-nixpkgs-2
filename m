@@ -1,77 +1,41 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pianotrans: init at 1.0
-Date: Thu, 10 Mar 2022 14:35:51 +0000
-Message-ID: <163568.patch.e2fa5eea4540@nixpkgs.nixlore.dev>
-In-Reply-To: <163568@nixpkgs.nixlore.dev>
-References: <163568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swtpm: fix build on darwin
+Date: Thu, 10 Mar 2022 14:38:26 +0000
+Message-ID: <163569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568/commits/e2fa5eea4540e49880d91790ba239fdff5701847
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163569
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/audio/pianotrans/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/audio/pianotrans/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/pianotrans/default.nix b/pkgs/applications/audio/pianotrans/default.nix
-new file mode 100644
-index 000000000000..89e0716a0adc
---- /dev/null
-+++ b/pkgs/applications/audio/pianotrans/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, ffmpeg
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "pianotrans";
-+  version = "1.0";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "azuwis";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-6Otup1Yat1dBZdSoR4lDfpytUQ2RbDXC6ieo835Nw+U=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    piano-transcription-inference
-+    torch
-+    tkinter
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  makeWrapperArgs = [
-+    ''--prefix PATH : "${lib.makeBinPath [ ffmpeg ]}"''
-+  ];
-+
-+  meta = with lib; {
-+    description = "Simple GUI for ByteDance's Piano Transcription with Pedals";
-+    homepage = "https://github.com/azuwis/pianotrans";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ azuwis ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e15d2571837..7a888082d764 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31606,6 +31606,8 @@ with pkgs;
- 
-   pianoteq = callPackage ../applications/audio/pianoteq { };
- 
-+  pianotrans = callPackage ../applications/audio/pianotrans { };
-+
-   picard = callPackage ../applications/audio/picard { };
- 
-   picocom = callPackage ../tools/misc/picocom {
+Fix build on darwin. Note that because netstat still uses `openssl-1.0.2u` on darwin, building this requires `NIXPKGS_ALLOW_INSECURE=1`. See #101229 and #150880.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163569
+base-commit: fc548149b6c863ae85fbf241a3dddc8066bfabca
