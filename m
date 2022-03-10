@@ -1,56 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/41] go-upower-notify: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:12 +0000
-Message-ID: <163582.patch.96aad972429b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/41] sdl-jstest: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:13 +0000
+Message-ID: <163582.patch.a92360c7a613@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/96aad972429b88065aee364c78425677571fa2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/a92360c7a613a5f1e2b4c3ef362320efc3bf0362
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/upower-notify/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/sdl-jstest/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/upower-notify/default.nix b/pkgs/tools/misc/upower-notify/default.nix
-index 79460f3a5b79..c46ad10a40af 100644
---- a/pkgs/tools/misc/upower-notify/default.nix
-+++ b/pkgs/tools/misc/upower-notify/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoPackage, fetchgit }:
-+{ lib, buildGoPackage, fetchFromGitHub }:
+diff --git a/pkgs/tools/misc/sdl-jstest/default.nix b/pkgs/tools/misc/sdl-jstest/default.nix
+index c299a140b079..d6c336990cf0 100644
+--- a/pkgs/tools/misc/sdl-jstest/default.nix
++++ b/pkgs/tools/misc/sdl-jstest/default.nix
+@@ -1,14 +1,15 @@
+-{ lib, stdenv, fetchgit, cmake, pkg-config, SDL, SDL2, ncurses, docbook_xsl, git }:
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, SDL, SDL2, ncurses, docbook_xsl, git }:
  
- # To use upower-notify, the maintainer suggests adding something like this to your configuration.nix:
- #
-@@ -8,16 +8,22 @@
- # '';
- buildGoPackage rec {
-   pname = "upower-notify";
--  version = "20160310-${lib.strings.substring 0 7 rev}";
--  rev = "14c581e683a7e90ec9fa6d409413c16599a5323c";
-+  version = "unstable-2016-03-10";
+ stdenv.mkDerivation {
+   pname = "sdl-jstest";
+   version = "2018-06-15";
  
-   goPackagePath = "github.com/omeid/upower-notify";
- 
+-  # Submodules
 -  src = fetchgit {
--    inherit rev;
--    url = "https://github.com/omeid/upower-notify";
+-    url = "https://github.com/Grumbel/sdl-jstest";
 +  src = fetchFromGitHub {
-+    owner = "omeid";
-+    repo = "upower-notify";
-+    rev = "14c581e683a7e90ec9fa6d409413c16599a5323c";
-     sha256 = "16zlvn53p9m10ph8n9gps51fkkvl6sf4afdzni6azk05j0ng49jw";
++    owner = "Grumbel";
++    repo = "sdl-jstest";
+     rev = "aafbdb1ed3e687583037ba55ae88b1210d6ce98b";
+-    sha256 = "0p4cjzcq0bbkzad19jwdklylqhq2q390q7dpg8bfzl2rwls883rk";
++    sha256 = "sha256-Mw+ENOVZ0O8WercdDNLAAkNMPZ2NyxSa+nMtgNmXjFw=";
++    fetchSubmodules = true;
    };
  
-   goDeps = ./deps.nix;
-+
-+  meta = with lib; {
-+    description = "simple tool to give you Desktop Notifications about your battery";
-+    homepage = "https://github.com/omeid/upower-notify";
-+    maintainers = with maintainers; [ kamilchm ];
-+  };
- }
+   buildInputs = [ SDL SDL2 ncurses ];
