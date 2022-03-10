@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.volvooncall: 0.9.2 -> 0.10.0
-Date: Thu, 10 Mar 2022 16:10:52 +0000
-Message-ID: <163562.closed.1646928652@nixpkgs.nixlore.dev>
-In-Reply-To: <163562@nixpkgs.nixlore.dev>
-References: <163562@nixpkgs.nixlore.dev>
+Subject: Re: LXD is not using nftables
+Date: Thu, 10 Mar 2022 16:14:36 +0000
+Message-ID: <163565.c1064233375@nixpkgs.nixlore.dev>
+In-Reply-To: <163565@nixpkgs.nixlore.dev>
+References: <163565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163562
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163565#issuecomment-1064233375
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll take a look - we already have `lxd-nftables.nix` test that should've caught this (but it didn't, since it's too simple probably).
