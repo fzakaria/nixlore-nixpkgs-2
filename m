@@ -1,23 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gnome: be pipewire by default
-Date: Thu, 10 Mar 2022 15:39:41 +0000
-Message-ID: <163075.rc823855686@nixpkgs.nixlore.dev>
-In-Reply-To: <163075.rc823681406@nixpkgs.nixlore.dev>
-References: <163075@nixpkgs.nixlore.dev> <163075.rc823681406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mokutil: init at 0.5.0
+Date: Thu, 10 Mar 2022 15:49:18 +0000
+Message-ID: <163434.rc823866026@nixpkgs.nixlore.dev>
+In-Reply-To: <163434.patch.086e227ab990@nixpkgs.nixlore.dev>
+References: <163434@nixpkgs.nixlore.dev> <163434.patch.086e227ab990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163075#discussion_r823855686
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163434#discussion_r823866026
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -166,7 +166,7 @@ in
->          # Enable CUPS to print documents.
->          # services.printing.enable = true;
->  
-> -        # Enable sound.
-> +        # Enable sound (may be already enabled by a desktop manager like gnome).
+> diff --git a/pkgs/tools/security/mokutil/default.nix b/pkgs/tools/security/mokutil/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, lib, fetchFromGitHub, autoreconfHook, pkg-config, openssl, efivar, keyutils }:
+> +stdenv.mkDerivation rec {
 
-It is https://github.com/NixOS/nixpkgs/blob/e67dd381d33681ce876030db03bc1e58b6ad075d/nixos/modules/services/desktops/pipewire/pipewire.nix#L152-L153
+```suggestion
+
+stdenv.mkDerivation rec {
+```
