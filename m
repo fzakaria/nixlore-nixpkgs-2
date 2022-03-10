@@ -1,15 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Thu, 10 Mar 2022 10:43:33 +0000
-Message-ID: <163431.c1063913238@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init shine, and ocamlPackages.shine
+Date: Thu, 10 Mar 2022 10:45:28 +0000
+Message-ID: <163225.merged.1646909128@nixpkgs.nixlore.dev>
+In-Reply-To: <163225@nixpkgs.nixlore.dev>
+References: <163225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#issuecomment-1063913238
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163225
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there is `reproducible-build-maven-plugin`, but i have no clue whether it's possible or how to apply it to this use case https://zlika.github.io/reproducible-build-maven-plugin/
+Merged into master as db40016cf64a1e39a4fc45cb41bd01752e92471c.
