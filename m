@@ -1,41 +1,70 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm-spank-stunnel: init at 0.2.2
-Date: Thu, 10 Mar 2022 15:20:14 +0000
-Message-ID: <163574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm-spank-stunnel: init at 0.2.2
+Date: Thu, 10 Mar 2022 15:20:15 +0000
+Message-ID: <163574.patch.d68782e06146@nixpkgs.nixlore.dev>
+In-Reply-To: <163574@nixpkgs.nixlore.dev>
+References: <163574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163574/commits/d68782e061465758105940b93e503d5c55d05173
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add a Slurm plugin, which allows for setting up ssh port forwarding with `srun` or `sbatch`.
-
-###### Things done
-Tested on a live system.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163574
-base-commit: 496414758a1d9726c2d496a1614fa05d28de0420
+ .../computing/slurm-spank-stunnel/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/computing/slurm-spank-stunnel/default.nix
+
+diff --git a/pkgs/servers/computing/slurm-spank-stunnel/default.nix b/pkgs/servers/computing/slurm-spank-stunnel/default.nix
+new file mode 100644
+index 000000000000..9fdd5625f78f
+--- /dev/null
++++ b/pkgs/servers/computing/slurm-spank-stunnel/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromGitHub, slurm } :
++
++stdenv.mkDerivation rec {
++  pname = "slurm-spank-stunnel";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "stanford-rc";
++    repo = "slurm-spank-stunnel";
++    rev = version;
++    sha256 = "15cpd49ccvzsmmr3gk8svm2nz461rvs4ybczckyf4yla0xzp06gj";
++  };
++
++  buildPhase = ''
++    gcc -I${slurm.dev}/include -shared -fPIC -o stunnel.so slurm-spank-stunnel.c
++  '';
++
++  installPhase = ''
++    mkdir -p $out/lib $out/etc/slurm/plugstack.conf.d
++    install -m 755 stunnel.so $out/lib
++    install -m 644 plugstack.conf $out/etc/slurm/plugstack.conf.d/stunnel.conf.example
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/stanford-rc/slurm-spank-stunnel";
++    description = "Plugin for SLURM for SSH tunneling and port forwarding support";
++    platforms = platforms.linux;
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ markuskowa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62a3006dd704..5b3b98a6c3e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22098,6 +22098,8 @@ with pkgs;
+ 
+   slurm = callPackage ../servers/computing/slurm { gtk2 = null; };
+ 
++  slurm-spank-stunnel = callPackage ../servers/computing/slurm-spank-stunnel { };
++
+   slurm-spank-x11 = callPackage ../servers/computing/slurm-spank-x11 { };
+ 
+   systemd-journal2gelf = callPackage ../tools/system/systemd-journal2gelf { };
