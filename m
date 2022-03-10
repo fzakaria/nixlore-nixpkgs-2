@@ -1,19 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libinput:_1.19.3_=E2=86=92_1.20.0?=
-Date: Thu, 10 Mar 2022 12:24:22 +0000
-Message-ID: <163554.r905754589@nixpkgs.nixlore.dev>
-In-Reply-To: <163554@nixpkgs.nixlore.dev>
-References: <163554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.14.2 -> 0.14.3
+Date: Thu, 10 Mar 2022 12:33:49 +0000
+Message-ID: <163531.rc823670915@nixpkgs.nixlore.dev>
+In-Reply-To: <163531.rc823611827@nixpkgs.nixlore.dev>
+References: <163531@nixpkgs.nixlore.dev> <163531.rc823611827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163554#pullrequestreview-905754589
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163531#discussion_r823670915
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+> @@ -10,14 +10,14 @@ in
+>  buildGoModule rec {
+>    pname = "faas-cli";
+>    # When updating version change rev.
+> -  version = "0.14.2";
+> +  version = "0.14.3";
+>    rev = "b1c09c0243f69990b6c81a17d7337f0fd23e7542";
 
-Changelog and changes look reasonable.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+or we just drop that part. It is informational anyway.
