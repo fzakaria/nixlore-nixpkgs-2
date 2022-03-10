@@ -1,41 +1,88 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flintlock: init at 0.1.0-alpha.9
-Date: Thu, 10 Mar 2022 22:15:37 +0000
-Message-ID: <163625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flintlock: init at 0.1.0-alpha.9
+Date: Thu, 10 Mar 2022 22:15:38 +0000
+Message-ID: <163625.patch.0081f06fa68e@nixpkgs.nixlore.dev>
+In-Reply-To: <163625@nixpkgs.nixlore.dev>
+References: <163625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163625/commits/0081f06fa68e048bc52900d8803d19149adf0fc4
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/weaveworks/flintlock/releases/tag/v0.1.0-alpha.9
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163625
-base-commit: e9545762b032559c27d8ec9141ed63ceca1aa1ac
+ .../virtualization/flintlock/default.nix      | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/flintlock/default.nix
+
+diff --git a/pkgs/applications/virtualization/flintlock/default.nix b/pkgs/applications/virtualization/flintlock/default.nix
+new file mode 100644
+index 000000000000..9324f0a4ee98
+--- /dev/null
++++ b/pkgs/applications/virtualization/flintlock/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, cni-plugins
++, buildGoModule
++, firecracker
++, containerd
++, runc
++, makeWrapper
++, fetchFromGitHub
++}:
++
++buildGoModule rec{
++  pname = "flintlock";
++  version = "0.1.0-alpha.9";
++
++  src = fetchFromGitHub {
++    owner = "weaveworks";
++    repo = "flintlock";
++    rev = "v${version}";
++    sha256 = "sha256-Xw3g2wh0fPUknSuAKoJL3jxVZS50wSPZ9Wz05zkTVXM=";
++  };
++
++  vendorSha256 = "sha256-EjVlM6AD+O/z6+R5TRBmmRWbrP4C+qyvsnEjwOkDkUE=";
++
++  subPackages = ["cmd/flintlock-metrics" "cmd/flintlockd"];
++
++  ldflags = [ "-s" "-w" "-X github.com/weaveworks/flintlock/internal/version.Version=v${version}" ];
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildInputs = [
++    firecracker
++  ];
++
++  postInstall = ''
++    for prog in flintlockd flintlock-metrics; do
++        wrapProgram "$out/bin/$prog" --prefix PATH : ${lib.makeBinPath [ cni-plugins firecracker containerd runc ]}
++    done
++  '';
++
++  meta = with lib; {
++    description = "Create and manage the lifecycle of MicroVMs backed by containerd";
++    homepage = "https://github.com/weaveworks/flintlock";
++    license = licenses.mpl20;
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    maintainers = with maintainers; [ techknowlogick ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91c541ced72f..8644f0f11e77 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5533,6 +5533,8 @@ with pkgs;
+ 
+   flawfinder = callPackage ../development/tools/flawfinder { };
+ 
++  flintlock = callPackage ../applications/virtualization/flintlock { };
++
+   flip-link = callPackage ../development/tools/flip-link { };
+ 
+   flips = callPackage ../tools/compression/flips { };
