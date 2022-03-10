@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nvidia: add vaapi support
-Date: Thu, 10 Mar 2022 00:26:04 +0000
-Message-ID: <162660.c1063518232@nixpkgs.nixlore.dev>
-In-Reply-To: <162660@nixpkgs.nixlore.dev>
-References: <162660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.pvr-hdhomerun: 19.0.2 -> 19.1.0
+Date: Thu, 10 Mar 2022 00:58:51 +0000
+Message-ID: <162965.merged.1646873931@nixpkgs.nixlore.dev>
+In-Reply-To: <162965@nixpkgs.nixlore.dev>
+References: <162965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162660#issuecomment-1063518232
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162965
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-use-nvidia-v100-a100-gpus/17754/4
+Merged into master as 0a6fa5ec69dbe8eff77cf3dc6311f3de065be724.
