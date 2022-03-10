@@ -1,18 +1,23 @@
-From: "Pascal-Vtx" <Pascal-Vtx@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LXD is not using nftables
-Date: Thu, 10 Mar 2022 17:03:11 +0000
-Message-ID: <163565.c1064291845@nixpkgs.nixlore.dev>
-In-Reply-To: <163565@nixpkgs.nixlore.dev>
-References: <163565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swtpm: fix build on darwin
+Date: Thu, 10 Mar 2022 17:04:51 +0000
+Message-ID: <163569.rc823951883@nixpkgs.nixlore.dev>
+In-Reply-To: <163569.rc823944143@nixpkgs.nixlore.dev>
+References: <163569@nixpkgs.nixlore.dev> <163569.rc823944143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163565#issuecomment-1064291845
-X-GitHub-Login: Pascal-Vtx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163569#discussion_r823951883
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok, I think the issue is more complex than I though .
+> diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+> @@ -61,7 +66,7 @@ stdenv.mkDerivation rec {
+>          '# define CERTTOOL_NAME "${gnutls}/bin/certtool"'
+>    '';
+>  
+> -  doCheck = true;
+> +  doCheck = stdenv.isLinux;
 
-I am not using the `networking.nftables.enable` option ; that should explain why LXD is not using nftables in that case.
-Also, I have new issues since I added `nftables` to LXD  wrapper ;  like DHCP not working for new containers.
+I'll try to fix the tests.
