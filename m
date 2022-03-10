@@ -1,43 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/41] vobsub2srt: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:20 +0000
-Message-ID: <163582.patch.27db42fb3e06@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/41] gvolicon: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:21 +0000
+Message-ID: <163582.patch.1441aa2f6ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/27db42fb3e06004f16f30d92dd3b70dd2ddda631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/1441aa2f6ab94a3d32947b7975d5efb621b43543
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/cd-dvd/vobsub2srt/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/audio/gvolicon/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/cd-dvd/vobsub2srt/default.nix b/pkgs/tools/cd-dvd/vobsub2srt/default.nix
-index 624bcc08b41f..2d764d2f7da0 100644
---- a/pkgs/tools/cd-dvd/vobsub2srt/default.nix
-+++ b/pkgs/tools/cd-dvd/vobsub2srt/default.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchgit, cmake, libtiff, pkg-config, tesseract }:
-+{ lib, stdenv, fetchFromGitHub, cmake, libtiff, pkg-config, tesseract }:
+diff --git a/pkgs/tools/audio/gvolicon/default.nix b/pkgs/tools/audio/gvolicon/default.nix
+index 852f538d6e31..7df594d88ece 100644
+--- a/pkgs/tools/audio/gvolicon/default.nix
++++ b/pkgs/tools/audio/gvolicon/default.nix
+@@ -1,13 +1,14 @@
+-{ lib, stdenv, makeWrapper, alsa-lib, pkg-config, fetchgit, gtk3, gnome, gdk-pixbuf, librsvg, wrapGAppsHook }:
++{ lib, stdenv, makeWrapper, alsa-lib, pkg-config, fetchFromGitHub, gtk3, gnome, gdk-pixbuf, librsvg, wrapGAppsHook }:
  
- stdenv.mkDerivation rec {
-   pname = "vobsub2srt";
-   version = "unstable-2014-08-17";
--  rev = "a6abbd61127a6392d420bbbebdf7612608c943c2";
+ stdenv.mkDerivation {
+   pname = "gvolicon";
+   version = "unstable-2014-04-28";
  
 -  src = fetchgit {
--    inherit rev;
--    url = "https://github.com/ruediger/VobSub2SRT.git";
--    sha256 = "1rpanrv8bgdh95v2320qbd44xskncvq6y84cbbfc86gw0qxpd9cb";
+-    url = "https://github.com/Unia/gvolicon";
 +  src = fetchFromGitHub {
-+    owner = "ruediger";
-+    repo = "VobSub2SRT";
-+    rev = "a6abbd61127a6392d420bbbebdf7612608c943c2";
-+    sha256 = "sha256-i6V2Owb8GcTcWowgb/BmdupOSFsYiCF2SbC9hXa26uY=";
++    owner = "Unia";
++    repo = "gvolicon";
+     rev = "0d65a396ba11f519d5785c37fec3e9a816217a07";
+-    sha256 = "1sr9wyy7w898vq63yd003yp3k66hd4vm8b0qsm9zvmwmpiz4wvln";
++    sha256 = "sha256-lm5OfryV1/1T1RgsVDdp0Jg5rh8AND8M3ighfrznKes=";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
+   nativeBuildInputs = [ pkg-config ];
