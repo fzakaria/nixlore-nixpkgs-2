@@ -1,38 +1,38 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] libsForQt5.fcitx5-qt: 5.0.10 -> 5.0.11
-Date: Thu, 10 Mar 2022 02:21:02 +0000
-Message-ID: <163526.patch.b788104fb74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] fcitx5-rime: 5.0.11 -> 5.0.12
+Date: Thu, 10 Mar 2022 02:21:03 +0000
+Message-ID: <163526.patch.6daf180ee389@nixpkgs.nixlore.dev>
 In-Reply-To: <163526@nixpkgs.nixlore.dev>
 References: <163526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163526/commits/b788104fb74a21d16ef15d49f0fc29bea83a7e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163526/commits/6daf180ee3890e671fcdc7e544b4f059b0b866c2
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-index 24e06028a45a..a300892e5df4 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
+index ecbe4d5c67b4..3743d6cb9fc8 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
+@@ -10,13 +10,13 @@
  
- mkDerivation rec {
-   pname = "fcitx5-qt";
--  version = "5.0.10";
-+  version = "5.0.11";
+ stdenv.mkDerivation rec {
+   pname = "fcitx5-rime";
+-  version = "5.0.11";
++  version = "5.0.12";
  
    src = fetchFromGitHub {
      owner = "fcitx";
      repo = pname;
      rev = version;
--    sha256 = "sha256-KSnbwXMyAnya0Os/xrmjzK/wD6/dpM48rs1nS9SL5hs=";
-+    sha256 = "sha256-T3gGErvB1DtEdHSC1oKzmttTLBBn3jXcvZFWnpoPz4E=";
+-    sha256 = "sha256-kEqooOSLMp2LF911M1q67GYRGx421V6iExXOQk1pcl0=";
++    sha256 = "sha256-8ETSRBTznd4AKzYbSW/zIMZXV+yuHXLhfTJV3DJ2ahc=";
    };
  
-   preConfigure = ''
+   cmakeFlags = [
