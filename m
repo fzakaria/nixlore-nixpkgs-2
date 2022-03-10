@@ -1,39 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shadowsocks-rust: fix build
-Date: Thu, 10 Mar 2022 11:05:02 +0000
-Message-ID: <163552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadowsocks-rust: fix build
+Date: Thu, 10 Mar 2022 11:05:03 +0000
+Message-ID: <163552.patch.032bfdd954ae@nixpkgs.nixlore.dev>
+In-Reply-To: <163552@nixpkgs.nixlore.dev>
+References: <163552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163552/commits/032bfdd954ae8cddc006b352f817086611d0a30e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163552
-base-commit: 83580a2e4f57872c25393bdf7e8c14bb402ddca8
+ pkgs/tools/networking/shadowsocks-rust/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
+index 7d06c4ac51c9..91bc8dab78ab 100644
+--- a/pkgs/tools/networking/shadowsocks-rust/default.nix
++++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, libiconv }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, CoreServices, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "shadowsocks-rust";
+@@ -15,7 +15,10 @@ rustPlatform.buildRustPackage rec {
+ 
+   RUSTC_BOOTSTRAP = 1;
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices libiconv ];
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ]
++    ++lib.optionals stdenv.isDarwin [ CoreServices libiconv ];
+ 
+   cargoBuildFlags = [
+     "--features=aead-cipher-extra,local-dns,local-http-native-tls,local-redir,local-tun"
