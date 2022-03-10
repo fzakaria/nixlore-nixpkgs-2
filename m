@@ -1,24 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
-Date: Thu, 10 Mar 2022 21:40:32 +0000
-Message-ID: <163522.rc824183129@nixpkgs.nixlore.dev>
-In-Reply-To: <163522.rc824168317@nixpkgs.nixlore.dev>
-References: <163522@nixpkgs.nixlore.dev> <163522.rc824168317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
+Date: Thu, 10 Mar 2022 21:45:45 +0000
+Message-ID: <163477.c1064533097@nixpkgs.nixlore.dev>
+In-Reply-To: <163477@nixpkgs.nixlore.dev>
+References: <163477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r824183129
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#issuecomment-1064533097
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-> @@ -28,13 +28,15 @@ buildGoModule rec {
->        "-s" "-w"
->        "-X ${package_url}.version=${version}"
->        "-X ${package_url}.buildDate=unknown"
-> -      "-X ${package_url}.gitCommit=${commit}"
-> -      "-X ${package_url}.gitTag=${tag}"
-> +      "-X ${package_url}.gitCommit=unknown"
+It didn't build on my aarch64 box. I'm not going to delve any deeper into this while there are comments like this:
 
-https://github.com/argoproj/argo-cd/blob/b37eee1054e42c873699460dd5e2447c2f9fe5a6/common/version.go#L10
+https://github.com/aquasecurity/tracee/blob/bc05bc0f9caf3e7d32ea8021c28fb6256ee3a799/pkg/ebpf/c/tracee.bpf.c#L3180
+
+![image](https://user-images.githubusercontent.com/9866621/157759573-ba1deb6e-dfcc-4243-a5ff-391f579115be.png)
