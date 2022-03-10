@@ -1,28 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mokutil: init at 0.5.0
-Date: Thu, 10 Mar 2022 17:14:33 +0000
-Message-ID: <163434.c1064302641@nixpkgs.nixlore.dev>
-In-Reply-To: <163434@nixpkgs.nixlore.dev>
-References: <163434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.11] nixos/keycloak: fix database provisioning issues
+Date: Thu, 10 Mar 2022 17:27:18 +0000
+Message-ID: <163195.merged.1646933238@nixpkgs.nixlore.dev>
+In-Reply-To: <163195@nixpkgs.nixlore.dev>
+References: <163195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163434#issuecomment-1064302641
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163195
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Reviewed points
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] phases are respected
+Merged into release-21.11 as bacbfd713b4781a4a82c1f390f8fe21ae3b8b95b.
