@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.hydro: init at d487506
-Date: Thu, 10 Mar 2022 13:13:39 +0000
-Message-ID: <163325.merged.1646918019@nixpkgs.nixlore.dev>
-In-Reply-To: <163325@nixpkgs.nixlore.dev>
-References: <163325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tela-circle-icon-theme: 2022-02-08 -> 2022-03-07
+Date: Thu, 10 Mar 2022 14:01:06 +0000
+Message-ID: <163368.rc823748143@nixpkgs.nixlore.dev>
+In-Reply-To: <163368.patch.522cdaaf0602@nixpkgs.nixlore.dev>
+References: <163368@nixpkgs.nixlore.dev> <163368.patch.522cdaaf0602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163368#discussion_r823748143
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a0e1481346aeb374777aab0ea1f3fa50b934f3e.
+> diff --git a/pkgs/data/icons/tela-circle-icon-theme/default.nix b/pkgs/data/icons/tela-circle-icon-theme/default.nix
+> @@ -16,13 +17,13 @@ lib.checkListOfEnum "${pname}: color variants" [ "standard" "black" "blue" "brow
+> [...]
+> +  version = "2022-03-07";
+>  
+>    src = fetchFromGitHub {
+>      owner = "vinceliuice";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "08a1jhirvn2x9hhjr0lqqqayhsf446cddapprxpsnsn9q6x2j2gp";
+> +    sha256 = "vQeWGZmurvT/UQJ1dx6t+ZeKdJ1Oq9TdHBADw64x18g=";
+
+Why does darwin want ``03zj00jfdysqlyi1kajjlqvasas16325sxxd1ffpqnhdg0fwxyiq``?
