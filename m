@@ -1,22 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrap-gapps-hook: don't add data directories of icon dependencies into XDG_DATA_DIRS
-Date: Thu, 10 Mar 2022 23:43:43 +0000
-Message-ID: <163623.rc824271741@nixpkgs.nixlore.dev>
-In-Reply-To: <163623.patch.802c818d3f3a@nixpkgs.nixlore.dev>
-References: <163623@nixpkgs.nixlore.dev> <163623.patch.802c818d3f3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara: 4.2.0-rc1 -> 4.2.0
+Date: Thu, 10 Mar 2022 23:46:39 +0000
+Message-ID: <163620.c1064629065@nixpkgs.nixlore.dev>
+In-Reply-To: <163620@nixpkgs.nixlore.dev>
+References: <163620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#discussion_r824271741
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163620#issuecomment-1064629065
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
-> @@ -40,12 +40,6 @@ Unlike other libraries mentioned in this section, GdkPixbuf only supports a sing
->  
->  `gdk-pixbuf` contains [a setup hook](#ssec-gnome-hooks-gdk-pixbuf) that sets `GDK_PIXBUF_MODULE_FILE` from dependencies but as mentioned in further section, it is pretty limited. Loaders should propagate this setup hook.
->  
-> -### Icons {#ssec-gnome-icons}
+Result of `nixpkgs-review pr 163620` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-We definitely want to retain this section, since it explains how icon themes work. We will want to change `pass it to our wrapper` to something like ``add their datadirs to `XDG_ICON_DIRS` environment variable (this is Nixpgks specific, not actually a XDG standard variable)``.
+  8 packages failed to build:
+
+- python310Packages.karton-autoit-ripper
+- python310Packages.karton-config-extractor
+- python310Packages.malduck
+- python39Packages.karton-autoit-ripper
+- python39Packages.karton-config-extractor
+- python39Packages.malduck
+- stacs
+- volatility3
+
+  12 packages built:
+
+- apkid
+- bash-preexec
+- bats
+- pdf2odt
+- python310Packages.karton-yaramatcher
+- python310Packages.yara-python
+- python39Packages.karton-yaramatcher
+- python39Packages.yara-python
+- shunit2
+- spyre
+- yadm
+- yara
