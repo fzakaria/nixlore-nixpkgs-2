@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copyDesktopItems: Use bin output
-Date: Thu, 10 Mar 2022 14:02:29 +0000
-Message-ID: <163516.rc823749471@nixpkgs.nixlore.dev>
-In-Reply-To: <163516.rc823688696@nixpkgs.nixlore.dev>
-References: <163516@nixpkgs.nixlore.dev> <163516.rc823688696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] layan-kde: init at 2022-02-13
+Date: Thu, 10 Mar 2022 14:03:07 +0000
+Message-ID: <163444.rc823750019@nixpkgs.nixlore.dev>
+In-Reply-To: <163444.rc823742561@nixpkgs.nixlore.dev>
+References: <163444@nixpkgs.nixlore.dev> <163444.rc823742561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163516#discussion_r823749471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163444#discussion_r823750019
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/copy-desktop-items.sh b/pkgs/build-support/setup-hooks/copy-desktop-items.sh
-> @@ -22,21 +22,21 @@
->  postInstallHooks+=(copyDesktopItems)
->  
->  copyDesktopItems() {
-> -    if [ "${dontCopyDesktopItems-}" = 1 ]; then return; fi
-> +  if [ "${dontCopyDesktopItems-}" = 1 ]; then return; fi
+> diff --git a/pkgs/data/themes/layan-kde/default.nix b/pkgs/data/themes/layan-kde/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    patchShebangs install.sh
+> +
+> +    substituteInPlace install.sh \
+> +      --replace '$HOME/.local' $out \
+> +      --replace '$HOME/.config' $out/share
 
-I don't think we have a line limit other than not-way-to-long.
+Done.
