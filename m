@@ -1,21 +1,21 @@
-From: "habere-et-dispertire" <habere-et-dispertire@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mat2: 0.12.2 -> 0.12.3
-Date: Mon, 07 Mar 2022 22:40:07 +0000
-Message-ID: <155170.c1061213501@nixpkgs.nixlore.dev>
-In-Reply-To: <155170@nixpkgs.nixlore.dev>
-References: <155170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-drawer: 0.1.11 -> 0.2.8
+Date: Thu, 10 Mar 2022 13:12:49 +0000
+Message-ID: <155123.c1064043581@nixpkgs.nixlore.dev>
+In-Reply-To: <155123@nixpkgs.nixlore.dev>
+References: <155123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155170#issuecomment-1061213501
-X-GitHub-Login: habere-et-dispertire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155123#issuecomment-1064043581
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mat2` fails to install on macOS with a `libcap` dependency.
+@c0bw3b 
+> But some icons were broken for some reason.
 
-the author of `mat2` does not understand this dependency:
+Sorry I could reproduce this in the older version of nwg-drawer.
+And it worked after restarting sway session. I don't still know why. But it's no need to fix it in this PR, I think.
 
-https://0xacab.org/jvoisin/mat2/-/issues/161
-
-Happy to investigate/help out, but new to nix. :)
+Could you review again?
