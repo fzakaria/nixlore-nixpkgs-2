@@ -1,34 +1,24 @@
-From: "D4Delta" <D4Delta@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellyfin: Fix NVENC, NVDEC acceleration
-Date: Thu, 10 Mar 2022 22:01:04 +0000
-Message-ID: <163491.c1064544800@nixpkgs.nixlore.dev>
-In-Reply-To: <163491@nixpkgs.nixlore.dev>
-References: <163491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
+Date: Thu, 10 Mar 2022 22:12:52 +0000
+Message-ID: <163522.rc824218469@nixpkgs.nixlore.dev>
+In-Reply-To: <163522.rc824168317@nixpkgs.nixlore.dev>
+References: <163522@nixpkgs.nixlore.dev> <163522.rc824168317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163491#issuecomment-1064544800
-X-GitHub-Login: D4Delta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r824218469
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your feedback @D4Delta!
-> 
-> Strangely, this PR works fine for me. I would proceed with removing `PrivateDevices` so in this way we'll not have to whitelist devices as we go.
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -28,13 +28,15 @@ buildGoModule rec {
+>        "-s" "-w"
+>        "-X ${package_url}.version=${version}"
+>        "-X ${package_url}.buildDate=unknown"
+> -      "-X ${package_url}.gitCommit=${commit}"
+> -      "-X ${package_url}.gitTag=${tag}"
+> +      "-X ${package_url}.gitCommit=unknown"
 
-Weird, how are you testing it? I personally have set NVENC the following way
-
-- [X] H264 
-- [X] HEVC
-- [X] MPEG2
-- [X] MPEG4
-- [ ] VP8
-- [X] VP9
-- [X] Enable 10-bit hardware decoding for HEVC
-- [ ] Enable 10-bit hardware decoding for VP9
-- [X] Enable enhanced NVDEC decoder
-- [X] Enable hardware encoding
-- [ ] Enable HEVC encoding
-- [ ] Enable Tone mapping
-
-And then I try to open a random video, and when it doesn't work I get a "Playback Error" in jellyfin
+Then I think it is better that you keep the commit to be specified like before (and add maybe a comment remembering people that they need to update the commit if they update the version).
