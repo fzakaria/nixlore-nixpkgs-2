@@ -1,22 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ruby: specify RUBY_REVISION
-Date: Thu, 10 Mar 2022 10:58:25 +0000
-Message-ID: <161801.rc823598278@nixpkgs.nixlore.dev>
-In-Reply-To: <161801.patch.6e859afe3487@nixpkgs.nixlore.dev>
-References: <161801@nixpkgs.nixlore.dev> <161801.patch.6e859afe3487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] soundfile: Fix build on aarch64-darwin
+Date: Thu, 10 Mar 2022 12:08:19 +0000
+Message-ID: <161668.rc823650904@nixpkgs.nixlore.dev>
+In-Reply-To: <161668.rc818039606@nixpkgs.nixlore.dev>
+References: <161668@nixpkgs.nixlore.dev> <161668.rc818039606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161801#discussion_r823598278
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668#discussion_r823650904
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-> @@ -253,6 +260,7 @@ let
->  in {
->    ruby_2_7 = generic {
->      version = rubyVersion "2" "7" "5" "";
-> +    revision = "f69aeb83146be640995753667fdd6c6f157527f5";
+> diff --git a/pkgs/development/python-modules/soundfile/aarch64-darwin.patch b/pkgs/development/python-modules/soundfile/aarch64-darwin.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index b275081..517ef2a 100644
+> +--- a/setup.py
+> ++++ b/setup.py
+> +@@ -16,6 +16,7 @@ MACOSX_VERSIONS = '.'.join([
+> +     'macosx_10_6_intel',
+> +     'macosx_10_9_intel',
+> +     'macosx_10_9_x86_64',
+> ++    'macosx_11_0_arm64',
 
-Can you add a comment remembering people to also update this hash when they update the version? Otherwise I can see people forgetting to do this.
+> this isn't nix-specific, do you mind creating an upstream patch?
+> 
+> best would to then use `fetchpatch` to pull from the PR
+
+Done, please review the new changes.
