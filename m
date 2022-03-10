@@ -1,15 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.65.0 -> 1.65.1
-Date: Thu, 10 Mar 2022 09:14:30 +0000
-Message-ID: <163438.c1063832662@nixpkgs.nixlore.dev>
-In-Reply-To: <163438@nixpkgs.nixlore.dev>
-References: <163438@nixpkgs.nixlore.dev>
+Subject: Re: KeePassXC 2.6.6 crashes when opening file chooser (no GSettings schemas)
+Date: Thu, 10 Mar 2022 09:43:45 +0000
+Message-ID: <163482.c1063858661@nixpkgs.nixlore.dev>
+In-Reply-To: <163482@nixpkgs.nixlore.dev>
+References: <163482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163438#issuecomment-1063832662
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163482#issuecomment-1063858661
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #163544 for `release-21.11`.
+I can't reproduce. On the console I get only this output:
+
+```
+$ keepassxc 
+QXcbIntegration: Cannot create platform OpenGL context, neither GLX nor EGL are enabled
+Qt: Session management error: networkIdsList argument is NULL
+qt.qpa.xcb: QXcbConnection: XCB error: 3 (BadWindow), sequence: 2608, resource id: 16779914, major code: 40 (TranslateCoords), minor code: 0
+```
+
+What desktop environment & display manager are you using? I'm on KDE.
