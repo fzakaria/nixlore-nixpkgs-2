@@ -1,41 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/41] das_watchdog: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:06 +0000
-Message-ID: <163582.patch.87530053481b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/41] tpm-luks: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:07 +0000
+Message-ID: <163582.patch.646f5c7302be@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/87530053481bc6634926d0a3a695abdb9d0b3bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/646f5c7302be74328be85f50c5d94ce0d5fa1bf8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/das_watchdog/default.nix | 9 +++++----
+ pkgs/tools/security/tpm-luks/default.nix | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/das_watchdog/default.nix b/pkgs/tools/system/das_watchdog/default.nix
-index 65be63bffe12..ec7eb2b173d0 100644
---- a/pkgs/tools/system/das_watchdog/default.nix
-+++ b/pkgs/tools/system/das_watchdog/default.nix
+diff --git a/pkgs/tools/security/tpm-luks/default.nix b/pkgs/tools/security/tpm-luks/default.nix
+index 4aab72cb5dfc..6063cdecc67a 100644
+--- a/pkgs/tools/security/tpm-luks/default.nix
++++ b/pkgs/tools/security/tpm-luks/default.nix
 @@ -1,13 +1,14 @@
--{ lib, stdenv, fetchgit, libgtop, xmessage, which, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, libgtop, xmessage, which, pkg-config }:
+-{ lib, stdenv, fetchgit, autoreconfHook, gawk, trousers, cryptsetup, openssl }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, gawk, trousers, cryptsetup, openssl }:
  
  stdenv.mkDerivation {
-   pname = "das_watchdog";
-   version = "unstable-2015-09-12";
+   pname = "tpm-luks";
+   version = "unstable-2015-07-11";
  
 -  src = fetchgit {
--    url = "https://github.com/kmatheussen/das_watchdog.git";
+-    url = "https://github.com/momiji/tpm-luks";
 +  src = fetchFromGitHub {
-+    owner = "kmatheussen";
-+    repo = "das_watchdog";
-     rev = "5ac0db0b98e5b4e690aca0aa7fb6ec60ceddcb06";
--    sha256 = "02y1vfb3wh4908xjj1kpyf8kgxk29x8dw7yl3pnl220qz2gi99vr";
-+    sha256 = "sha256-eacUn/gYCEHtHdQf3lBPYvY3kfN3Bik7AolAPpbbwQs=";
++    owner = "momiji";
++    repo = "tpm-luks";
+     rev = "c9c5b7fdddbcdac1cd4d2ea6baddd0617cc88ffa";
+-    sha256 = "1ms2v57f13r9km6mvf9rha5ndmlmjvrz3mcikai6nzhpj0nrjz0w";
++    sha256 = "sha256-HHyZLZAXfmuimpHV8fOWldZmi4I5uV1NnSmP4E7ZQtc=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   patches = [
