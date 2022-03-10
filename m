@@ -1,23 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions: add cachix, hci to passthru.tests
-Date: Thu, 10 Mar 2022 14:43:25 +0000
-Message-ID: <163572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions: add cachix, hci to passthru.tests
+Date: Thu, 10 Mar 2022 14:43:26 +0000
+Message-ID: <163572.patch.4098f7dd8b53@nixpkgs.nixlore.dev>
+In-Reply-To: <163572@nixpkgs.nixlore.dev>
+References: <163572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163572/commits/4098f7dd8b53d222decefb5714e8b46e39388356
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-This will make ofborg build `cachix`, `hci` and `hercules-ci-agent` when Nix is updated or changed, especially for patch updates.
-
-Nix minor releases will progress independently, as they currently do.
-
-#### Implementation notes
+This will make ofborg build these reverse dependencies when Nix
+is updated or changed.
 
 A simpler solution wasn't possible because of the requirements
  - use a separate pin (as the bindings often need a new release)
@@ -27,30 +23,84 @@ A simpler solution wasn't possible because of the requirements
 ... and the technical requirement that a dynamic attribute can not
 redefine an attribute.
 An overlay gives us a `super` attrset, which is perfect for the task.
-The separation of concerns is also neat, imo.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The separation of concerns is also neat.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163572
-base-commit: 31672695feb2ef52416ef81f9d0ce24e381ac5b1
+ .../haskell-modules/configuration-nix.nix     |  8 ++---
+ .../haskell-modules/nix-versions-overlay.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 3 files changed, 35 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/nix-versions-overlay.nix
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index c8893a751fd1..4aba79b5d9e0 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -864,11 +864,11 @@ self: super: builtins.intersectAttrs super {
+ 
+   rel8 = addTestToolDepend pkgs.postgresql super.rel8;
+ 
+-  cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nixVersions.nix_2_4; });
++  cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nixVersions.hercules-ci; });
+ 
+-  hercules-ci-agent = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-agent.override { nix = pkgs.nixVersions.nix_2_4; });
+-  hercules-ci-cnix-expr = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-expr.override { nix = pkgs.nixVersions.nix_2_4; });
+-  hercules-ci-cnix-store = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-store.override { nix = pkgs.nixVersions.nix_2_4; });
++  hercules-ci-agent = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-agent.override { nix = pkgs.nixVersions.hercules-ci; });
++  hercules-ci-cnix-expr = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-expr.override { nix = pkgs.nixVersions.hercules-ci; });
++  hercules-ci-cnix-store = appendConfigureFlag "-fnix-2_4" (super.hercules-ci-cnix-store.override { nix = pkgs.nixVersions.hercules-ci; });
+ 
+   # Enable extra optimisations which increase build time, but also
+   # later compiler performance, so we should do this for user's benefit.
+diff --git a/pkgs/development/haskell-modules/nix-versions-overlay.nix b/pkgs/development/haskell-modules/nix-versions-overlay.nix
+new file mode 100644
+index 000000000000..f471536453a4
+--- /dev/null
++++ b/pkgs/development/haskell-modules/nix-versions-overlay.nix
+@@ -0,0 +1,29 @@
++# Wire up the alias and passthru.tests for the hercules-ci-cnix-* bindings
++{
++  # Latest nix version supported by haskellPackages.hercules-cnix-* bindings,
++  # used in hercules-ci-agent and cachix.
++  # Aliasing this separately unblocks updates that require a release of the
++  # bindings.
++  hercules-ci-cnix-nix-version ? "nix_2_4"
++
++  # passthru.tests
++, cachix
++, hercules-ci-agent
++, hci
++, lib
++}:
++
++self: super:
++lib.throwIfNot (lib.hasAttr hercules-ci-cnix-nix-version super)
++  "Please restore nixVersions.${hercules-ci-cnix-nix-version} or update the version in ${toString ./nix-versions-overlay.nix}"
++{
++  hercules-ci = self.${hercules-ci-cnix-nix-version};
++  # Add passthru.tests to the original def, so ofborg can always find them.
++  ${hercules-ci-cnix-nix-version} = super.${hercules-ci-cnix-nix-version}.overrideAttrs (o: {
++    passthru = o.passthru or { } // {
++      tests = o.passthru.tests or { } // {
++        inherit cachix hercules-ci-agent hci;
++      };
++    };
++  });
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4580a6e9040d..04e6cd9ad8c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33389,11 +33389,11 @@ with pkgs;
+ 
+   neo = callPackage ../applications/misc/neo { };
+ 
+-  nixVersions = recurseIntoAttrs (callPackage ../tools/package-management/nix {
++  nixVersions = recurseIntoAttrs ((callPackage ../tools/package-management/nix {
+     storeDir = config.nix.storeDir or "/nix/store";
+     stateDir = config.nix.stateDir or "/nix/var";
+     inherit (darwin.apple_sdk.frameworks) Security;
+-  });
++  }).extend (callPackage ../development/haskell-modules/nix-versions-overlay.nix {}));
+ 
+   nix = nixVersions.stable;
+ 
