@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nbr" <nbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wkhtmltopdf-bin: init at 0.12.6-1
-Date: Thu, 10 Mar 2022 16:49:47 +0000
-Message-ID: <144539.rc823936371@nixpkgs.nixlore.dev>
-In-Reply-To: <144539.patch.bd2f419d31a8@nixpkgs.nixlore.dev>
-References: <144539@nixpkgs.nixlore.dev> <144539.patch.bd2f419d31a8@nixpkgs.nixlore.dev>
+Date: Thu, 10 Mar 2022 18:32:33 +0000
+Message-ID: <144539.rc824030534@nixpkgs.nixlore.dev>
+In-Reply-To: <144539.rc823936371@nixpkgs.nixlore.dev>
+References: <144539@nixpkgs.nixlore.dev> <144539.rc823936371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539#discussion_r823936371
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539#discussion_r824030534
+X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    email = "nbr@users.noreply.github.com";
 > +    name = "Nick Braga";
 
-need a github name and ID
+@jonringer Thanks for taking a look, I fixed this.
