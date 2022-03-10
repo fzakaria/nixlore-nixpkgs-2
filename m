@@ -1,54 +1,86 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/41] i3cat: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:14 +0000
-Message-ID: <163582.patch.6128e1515cbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/41] trustedGrub: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:15 +0000
+Message-ID: <163582.patch.c0e4a932cdf7@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/6128e1515cbefe80e0c836c83ae299f1c66bd1bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/c0e4a932cdf7a9f8d346c8fbb5ab309ead239beb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/i3cat/default.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/grub/trusted.nix | 46 +++++++++++++++++++++-----------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/misc/i3cat/default.nix b/pkgs/tools/misc/i3cat/default.nix
-index e91b17856ed7..79e93847932f 100644
---- a/pkgs/tools/misc/i3cat/default.nix
-+++ b/pkgs/tools/misc/i3cat/default.nix
-@@ -1,17 +1,24 @@
--{ lib, buildGoPackage, fetchgit }:
-+{ lib, buildGoPackage, fetchFromGitHub }:
+diff --git a/pkgs/tools/misc/grub/trusted.nix b/pkgs/tools/misc/grub/trusted.nix
+index 13f3c42faa46..4947949ac5bb 100644
+--- a/pkgs/tools/misc/grub/trusted.nix
++++ b/pkgs/tools/misc/grub/trusted.nix
+@@ -1,5 +1,20 @@
+-{ lib, stdenv, fetchurl, fetchgit, fetchpatch, autogen, flex, bison, python2, autoconf, automake
+-, gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2
++{ lib
++, stdenv
++, fetchurl
++, fetchFromGitHub
++, fetchpatch
++, autogen
++, flex
++, bison
++, python2
++, autoconf
++, automake
++, gettext
++, ncurses
++, libusb-compat-0_1
++, freetype
++, qemu
++, lvm2
+ , for_HP_laptop ? false
+ }:
  
- buildGoPackage rec {
-   pname = "i3cat";
--  version = "20150321-${lib.strings.substring 0 7 rev}";
--  rev = "b9ba886a7c769994ccd8d4627978ef4b51fcf576";
-+  version = "1.0";
+@@ -32,17 +47,15 @@ stdenv.mkDerivation rec {
+   pname = "trustedGRUB2";
+   inherit version;
  
-   goPackagePath = "github.com/vincent-petithory/i3cat";
- 
--  src = fetchgit {
--    inherit rev;
--    url = "https://github.com/vincent-petithory/i3cat";
--    sha256 = "1xlm5c9ajdb71985nq7hcsaraq2z06przbl6r4ykvzi8w2lwgv72";
+-  src = if for_HP_laptop
+-        then fetchgit {
+-          url = "https://github.com/Sirrix-AG/TrustedGRUB2";
+-          rev = "ab483d389bda3115ca0ae4202fd71f2e4a31ad41";
+-          sha256 = "1760d9hsnqkdvlag9nn8f613mqhnsxmidgvdkpmb37b0yi7p6lhz";
+-        }
+-        else fetchgit {
+-          url = "https://github.com/Sirrix-AG/TrustedGRUB2";
+-          rev = "1ff54a5fbe02ea01df5a7de59b1e0201e08d4f76";
+-          sha256 = "0yrfwx67gpg9gij5raq0cfbx3jj769lkg3diqgb7i9n86hgcdh4k";
+-        };
 +  src = fetchFromGitHub {
-+    owner = "vincent-petithory";
-+    repo = "i3cat";
-+    rev = "v${version}";
-+    sha256 = "sha256-BxiiYzSjvXAMUQSUTKviLvrmGjkCLW6QPrgBBHvvF+Q=";
-   };
- 
-   goDeps = ./deps.nix;
-+
-+  meta = with lib; {
-+    description = "combine multiple i3bar JSON inputs into one to forward to i3bar";
-+    homepage = "https://vincent-petithory.github.io/i3cat/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
++    owner = "Sirrix-AG";
++    repo = "TrustedGRUB2";
++    rev = version;
++    sha256 =
++      if for_HP_laptop
++      then "sha256-H1JzT/RgnbHqnW2/FmvXFuI6gnHI2vQU3W1iq2FqwJw="
++      else "sha256-k8DGHjTIpnjWw7GNN2kyR8rRl2MAq1xkfOndd0znLns=";
 +  };
- }
+ 
+   nativeBuildInputs = [ autogen flex bison python2 autoconf automake ];
+   buildInputs = [ ncurses libusb-compat-0_1 freetype gettext lvm2 ]
+@@ -91,9 +104,10 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # save target that grub is compiled for
+-  grubTarget = if inPCSystems
+-               then "${pcSystems.${stdenv.hostPlatform.system}.target}-pc"
+-               else "";
++  grubTarget =
++    if inPCSystems
++    then "${pcSystems.${stdenv.hostPlatform.system}.target}-pc"
++    else "";
+ 
+   doCheck = false;
+   # On -j16 races with early header creation:
