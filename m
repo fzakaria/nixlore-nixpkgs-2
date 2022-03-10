@@ -1,15 +1,17 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "maksar" <maksar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Thu, 10 Mar 2022 10:55:18 +0000
-Message-ID: <163431.c1063924133@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: Re: error: file 'REPEAT' was not found in the Nix search path
+Date: Thu, 10 Mar 2022 11:08:46 +0000
+Message-ID: <163374.c1063937263@nixpkgs.nixlore.dev>
+In-Reply-To: <163374@nixpkgs.nixlore.dev>
+References: <163374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#issuecomment-1063924133
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163374#issuecomment-1063937263
+X-GitHub-Login: maksar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: `-Dproject.build.outputTimestamp=0` to `mvn package` was enough to trigger reproducible builds as per https://maven.apache.org/guides/mini/guide-reproducible-builds.html#how-to-test-my-maven-build-reproducibility
+Might be related to this piece of code https://github.com/NixOS/nix/commit/e9c04c3351b4b3acae2d154b9aba808c3600054f
+
+That is the only thing I found with "<REPEAT>" keywords in it.
