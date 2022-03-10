@@ -1,15 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marktext: 0.16.3 -> 0.17.1
-Date: Thu, 10 Mar 2022 21:12:01 +0000
-Message-ID: <162929.c1064508891@nixpkgs.nixlore.dev>
-In-Reply-To: <162929@nixpkgs.nixlore.dev>
-References: <162929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vivaldi: 5.1.2567.49-1 -> 5.1.2567.66-1
+Date: Thu, 10 Mar 2022 21:17:06 +0000
+Message-ID: <162895.r906470267@nixpkgs.nixlore.dev>
+In-Reply-To: <162895@nixpkgs.nixlore.dev>
+References: <162895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162929#issuecomment-1064508891
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162895#pullrequestreview-906470267
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #163609 for `release-21.11`.
+Approved.
+
+Result of `nixpkgs-review pr 162895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- exodus
+- vivaldi
+- vivaldi-ffmpeg-codecs
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
