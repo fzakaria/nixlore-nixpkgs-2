@@ -1,48 +1,59 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/41] rippled: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:27 +0000
-Message-ID: <163582.patch.fb8a6c02bcb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/41] brickd: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:28 +0000
+Message-ID: <163582.patch.cfc95ec96f34@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/fb8a6c02bcb202c1558896d116e0d0dfa73acebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/cfc95ec96f3453605cc7d9fa616d75c5256dd2c0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/rippled/data-api.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/servers/brickd/default.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/servers/rippled/data-api.nix b/pkgs/servers/rippled/data-api.nix
-index a2de1d8fad3a..b0d63905ff96 100644
---- a/pkgs/servers/rippled/data-api.nix
-+++ b/pkgs/servers/rippled/data-api.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchgit, nodePackages }:
-+{ lib, fetchFromGitHub, nodePackages }:
+diff --git a/pkgs/servers/brickd/default.nix b/pkgs/servers/brickd/default.nix
+index b29f9ca9e8e0..3977521a6f52 100644
+--- a/pkgs/servers/brickd/default.nix
++++ b/pkgs/servers/brickd/default.nix
+@@ -1,24 +1,24 @@
+-{ lib, stdenv, fetchgit, libusb1, pkg-config, pmutils, udev} :
++{ lib, stdenv, fetchFromGitHub, libusb1, pkg-config, pmutils, udev} :
  
- with lib;
+ let
+-
+-version = "2.1.1";
+-daemonlib = fetchgit {
+-    url = "https://github.com/Tinkerforge/daemonlib.git";
+-    rev = "refs/tags/brickd-${version}";
+-    sha256 = "097kaz7d0rzg0ijvcna3y620k3m5fgxpqsac5gbhah8pd7vlj1a4";
++  version = "2.1.1";
++  daemonlib = fetchFromGitHub {
++    owner = "Tinkerforge";
++    repo = "daemonlib";
++    rev = "brickd-${version}";
++    sha256 = "sha256-0HhuC4r1S4NJa2FSJa7+fNCfcoRTBckikYbGSE+2FbE=";
+   };
+-
+ in
  
-@@ -6,13 +6,13 @@ let
-   np = nodePackages.override { generated = ./package.nix; self = np; };
- in nodePackages.buildNodePackage rec {
-   pname = "ripple-data-api";
--  version = lib.strings.substring 0 7 rev;
--  rev = "c56b860105f36c1c44ae011189d495272648c589";
-+  version = "unstable-2015-03-26";
+ stdenv.mkDerivation {
+   pname = "brickd";
+   inherit version;
  
 -  src = fetchgit {
--    url = "https://github.com/ripple/ripple-data-api.git";
--    inherit rev;
--    sha256 = "1iygp26ilradxj268g1l2y93cgrpchqwn71qdag67lv273dbq48m";
+-    url = "git://github.com/Tinkerforge/brickd.git";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "0m2q01sbgf8z4559jpr6k3jivb8x98vxv1fhgx8nfcjbwz1q83gb";
 +  src = fetchFromGitHub {
-+    owner = "ripple";
-+    repo = "ripple-data-api";
-+    rev = "c56b860105f36c1c44ae011189d495272648c589";
-+    sha256 = "sha256-QEBdYdW55sAz6jshIAr2dSfXuqE/vqA2/kBeoxf75a8=";
++    owner = "Tinkerforge";
++    repo = "brickd";
++    rev = "v${version}";
++    sha256 = "sha256-6w2Ew+dLMmdRf9CF3TdKHa0d5ZgmX5lKIR+5t3QAWFQ=";
    };
  
-   deps = (filter (v: nixType v == "derivation") (attrValues np));
+   nativeBuildInputs = [ pkg-config ];
