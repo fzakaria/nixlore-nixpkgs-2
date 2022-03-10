@@ -1,29 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/github-runner: Improve description of `url`
-Date: Thu, 10 Mar 2022 10:23:36 +0000
-Message-ID: <163547.r905619553@nixpkgs.nixlore.dev>
-In-Reply-To: <163547@nixpkgs.nixlore.dev>
-References: <163547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellyfin: Fix NVENC, NVDEC acceleration
+Date: Thu, 10 Mar 2022 10:31:56 +0000
+Message-ID: <163491.r905630249@nixpkgs.nixlore.dev>
+In-Reply-To: <163491@nixpkgs.nixlore.dev>
+References: <163491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163547#pullrequestreview-905619553
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163491#pullrequestreview-905630249
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fine with me. Best advice is IMHO to use the URL GitHub displays on the page to add a new runner in the "Configure" section (see the `--url` parameter):
-
-https://user-images.githubusercontent.com/15069839/157641511-49b5a7f0-2540-4529-a369-171331fbb8fe.png
-
-> Btw, I think the implementation of our module is pretty brittle,
-especially the part about diffing tokens to check whether they
-changed. We should rather just request a new builder registration
-every time, it’s not that much overhead, and always set replace so
-it is idempotent.
-
-I agree that the module is too complex and, hence, hard to follow. You cannot, however, do a registration on each start as the `token` is rather short-lived (~ 1 hour). To use this approach, we'd need support for PATs. It still wouldn't work for the registration tokens though.
-
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+I don't have a GPU in my jellyfin server to verify/test but the value of `RestrictAddressFamilies` and the [removal](https://github.com/jellyfin/jellyfin/commit/92448ffabd3236b6637492f0937d252d9d35d0ad) of `ProtectClock = true;` now match the [upstream service file](https://github.com/jellyfin/jellyfin/blob/1e80ba0462845a6ee5f7deb048b89d55ab90649c/debian/jellyfin.service).
