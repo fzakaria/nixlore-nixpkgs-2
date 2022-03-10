@@ -1,21 +1,24 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontforge: 20201107 -> 20220308
-Date: Thu, 10 Mar 2022 16:08:46 +0000
-Message-ID: <163439.c1064227001@nixpkgs.nixlore.dev>
-In-Reply-To: <163439@nixpkgs.nixlore.dev>
-References: <163439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.14.2 -> 0.14.3
+Date: Thu, 10 Mar 2022 16:19:55 +0000
+Message-ID: <163531.rc823901497@nixpkgs.nixlore.dev>
+In-Reply-To: <163531.rc823611827@nixpkgs.nixlore.dev>
+References: <163531@nixpkgs.nixlore.dev> <163531.rc823611827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163439#issuecomment-1064227001
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163531#discussion_r823901497
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As python plugins were only introduced in this version, I guess it doesn't make anything worse
+> diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+> @@ -10,14 +10,14 @@ in
+>  buildGoModule rec {
+>    pname = "faas-cli";
+>    # When updating version change rev.
+> -  version = "0.14.2";
+> +  version = "0.14.3";
+>    rev = "b1c09c0243f69990b6c81a17d7337f0fd23e7542";
 
-my guess also :)
-
-> Interested in adding yourself to maintainers of the package?
-
-if i end up using it more, i just did this because i bumped it to the latest master a while ago because the packaged version occasionally crashed while giving it a go
+thanks for suggestion :) I've just updated it
