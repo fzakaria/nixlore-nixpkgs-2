@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 0.36.2 -> 0.36.3
-Date: Thu, 10 Mar 2022 10:19:16 +0000
-Message-ID: <163548.patch.7f4cead67378@nixpkgs.nixlore.dev>
-In-Reply-To: <163548@nixpkgs.nixlore.dev>
-References: <163548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/github-runner: Improve description of `url`
+Date: Thu, 10 Mar 2022 10:23:36 +0000
+Message-ID: <163547.r905619553@nixpkgs.nixlore.dev>
+In-Reply-To: <163547@nixpkgs.nixlore.dev>
+References: <163547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163548/commits/7f4cead673782a889169832d81f96606942a663f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163547#pullrequestreview-905619553
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index c9a398db26af..515d6ed8d950 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "0.36.2";
-+  version = "0.36.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-nGM0EY/KcRAl9jwZCNzcSapH7TJSkpJuKF2IfHXUO7M=";
-+    sha256 = "sha256-S5KWyW7aeR2qdBzXQ4ka2nuxGPt69LHyq2CUdRPG9ig=";
-   };
- 
-   propagatedBuildInputs = [
+Fine with me. Best advice is IMHO to use the URL GitHub displays on the page to add a new runner in the "Configure" section (see the `--url` parameter):
+
+https://user-images.githubusercontent.com/15069839/157641511-49b5a7f0-2540-4529-a369-171331fbb8fe.png
+
+> Btw, I think the implementation of our module is pretty brittle,
+especially the part about diffing tokens to check whether they
+changed. We should rather just request a new builder registration
+every time, it’s not that much overhead, and always set replace so
+it is idempotent.
+
+I agree that the module is too complex and, hence, hard to follow. You cannot, however, do a registration on each start as the `token` is rather short-lived (~ 1 hour). To use this approach, we'd need support for PATs. It still wouldn't work for the registration tokens though.
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
