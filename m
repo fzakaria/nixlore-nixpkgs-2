@@ -1,95 +1,41 @@
-From: "marius david" <marius@mariusdavid.fr>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] funkin: execute nixfmt
-Date: Thu, 10 Mar 2022 17:34:30 +0000
-Message-ID: <163583.patch.3146487a4222@nixpkgs.nixlore.dev>
-In-Reply-To: <163583@nixpkgs.nixlore.dev>
-References: <163583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.opensfm: refactor after upstreaming cmake patch
+Date: Thu, 10 Mar 2022 17:37:49 +0000
+Message-ID: <163584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583/commits/3146487a4222ee14c358bfc5374e7fdb862688a4
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163584
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/funkin/package.nix | 59 ++++++++++++++++--------------
- 1 file changed, 31 insertions(+), 28 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/by-name/fu/funkin/package.nix b/pkgs/by-name/fu/funkin/package.nix
-index 26f64eaeb071..1ebfa972212a 100644
---- a/pkgs/by-name/fu/funkin/package.nix
-+++ b/pkgs/by-name/fu/funkin/package.nix
-@@ -18,7 +18,7 @@
-   libXinerama,
-   libXrandr,
-   makeDesktopItem,
--  overrideHaxeLibFromHMM
-+  overrideHaxeLibFromHMM,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -76,33 +76,36 @@ stdenv.mkDerivation rec {
-     ++ (overrideHaxeLibFromHMM {
-       hmm = lib.importJSON ./hmm.json;
-       hashes = lib.importJSON ./hashes.json;
--      packages = (with haxePackages; [
--        # Here, in the same order as in the Project.xml file
--        hxcpp
--
--        lime
--        openfl
--        flixel
--
--        flixel-addons
--        hscript
--        flixel-ui
--        haxeui-core
--        haxeui-flixel
--        flixel-text-input
--        polymod
--        flxanimate
--        hxcodec
--        funkin.vis
--        grig.audio
--
--        format
--        hxp
--        FlxPartialSound
--        thx_core
--        thx_semver
--        json2object
--      ]);
-+      packages = (
-+        with haxePackages;
-+        [
-+          # Here, in the same order as in the Project.xml file
-+          hxcpp
-+
-+          lime
-+          openfl
-+          flixel
-+
-+          flixel-addons
-+          hscript
-+          flixel-ui
-+          haxeui-core
-+          haxeui-flixel
-+          flixel-text-input
-+          polymod
-+          flxanimate
-+          hxcodec
-+          funkin.vis
-+          grig.audio
-+
-+          format
-+          hxp
-+          FlxPartialSound
-+          thx_core
-+          thx_semver
-+          json2object
-+        ]
-+      );
-     });
- 
-   buildInputs = [
+- The patch that fixes eigen/ceres discovery in CMake has been [merged upstream](https://github.com/mapillary/OpenSfM/pull/872). Neither the previous nor the new revision have been released yet, so I'm just updating to the latest one and removing the redundant patch
+- Added changelog URL
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163584
+base-commit: 29d32d480c50ebcf95ed5117c881ca2717f633b4
