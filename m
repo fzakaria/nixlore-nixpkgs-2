@@ -1,41 +1,85 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.keepassxc: Add regression test for #163482
-Date: Thu, 10 Mar 2022 21:09:28 +0000
-Message-ID: <163608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.keepassxc: Add regression test for #163482
+Date: Thu, 10 Mar 2022 21:09:29 +0000
+Message-ID: <163608.patch.2ac527530e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <163608@nixpkgs.nixlore.dev>
+References: <163608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163608/commits/2ac527530e3d3b9e335d511a6fe2736ceffe90c1
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tries to add a regression test for #163482
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163608
-base-commit: e8bfc4d4a85b0432c44e91dd5cb5c49a60aa0870
+ nixos/tests/keepassxc.nix | 50 ++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/tests/keepassxc.nix b/nixos/tests/keepassxc.nix
+index 685a200b3187..924c137a9032 100644
+--- a/nixos/tests/keepassxc.nix
++++ b/nixos/tests/keepassxc.nix
+@@ -15,20 +15,54 @@ import ./make-test-python.nix ({ pkgs, ...} :
+     ];
+ 
+     services.xserver.enable = true;
++
++    # Regression test for https://github.com/NixOS/nixpkgs/issues/163482
++    qt5 = {
++      enable = true;
++      platformTheme = "gnome";
++      style = "adwaita-dark";
++    };
++
+     test-support.displayManager.auto.user = "alice";
+-    environment.systemPackages = [ pkgs.keepassxc ];
++    environment.systemPackages = with pkgs; [
++      keepassxc
++      xdotool
++    ];
+   };
+ 
+   enableOCR = true;
+ 
+-  testScript = { nodes, ... }: ''
+-    start_all()
+-    machine.wait_for_x()
++  testScript = { nodes, ... }: let
++    aliceDo = cmd: ''machine.succeed("su - alice -c '${cmd}' >&2 &");'';
++    in ''
++    with subtest("Ensure X starts"):
++        start_all()
++        machine.wait_for_x()
++
++    with subtest("Can create database and entry with CLI"):
++        ${aliceDo "keepassxc-cli db-create -k foo.keyfile foo.kdbx"}
++        ${aliceDo "keepassxc-cli add --no-password -k foo.keyfile foo.kdbx bar"}
++
++    with subtest("Ensure KeePassXC starts"):
++        # start KeePassXC window
++        ${aliceDo "keepassxc >&2 &"}
+ 
+-    # start KeePassXC window
+-    machine.execute("su - alice -c keepassxc >&2 &")
++        machine.wait_for_text("KeePassXC ${pkgs.keepassxc.version}")
++        machine.screenshot("KeePassXC")
+ 
+-    machine.wait_for_text("KeePassXC ${pkgs.keepassxc.version}")
+-    machine.screenshot("KeePassXC")
++    with subtest("Can open existing database"):
++        machine.send_key("ctrl-o")
++        machine.sleep(5)
++        # Regression #163482: keepassxc did not crash
++        machine.succeed("ps -e | grep keepassxc")
++        machine.wait_for_text("foo.kdbx")
++        machine.send_key("ret")
++        machine.sleep(1)
++        # Click on "Browse" button to select keyfile
++        machine.send_key("tab")
++        machine.send_chars("/home/alice/foo.keyfile")
++        machine.send_key("ret")
++        # Passwords folder is displayed
++        machine.wait_for_text("Passwords")
+   '';
+ })
