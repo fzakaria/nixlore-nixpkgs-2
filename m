@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.14.2 -> 0.14.3
-Date: Thu, 10 Mar 2022 12:33:49 +0000
-Message-ID: <163531.rc823670915@nixpkgs.nixlore.dev>
-In-Reply-To: <163531.rc823611827@nixpkgs.nixlore.dev>
-References: <163531@nixpkgs.nixlore.dev> <163531.rc823611827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxQuic: 6f8253673669 -> 55b38514729b
+Date: Thu, 10 Mar 2022 12:34:03 +0000
+Message-ID: <163553.merged.1646915643@nixpkgs.nixlore.dev>
+In-Reply-To: <163553@nixpkgs.nixlore.dev>
+References: <163553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163531#discussion_r823670915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163553
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
-> @@ -10,14 +10,14 @@ in
->  buildGoModule rec {
->    pname = "faas-cli";
->    # When updating version change rev.
-> -  version = "0.14.2";
-> +  version = "0.14.3";
->    rev = "b1c09c0243f69990b6c81a17d7337f0fd23e7542";
-
-or we just drop that part. It is informational anyway.
+Merged into master as 83333c3e7717b25e97ad81aec2edfd5f26e39fd6.
