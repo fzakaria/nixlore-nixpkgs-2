@@ -1,15 +1,24 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC 2.6.6 crashes when opening file chooser (no GSettings schemas)
-Date: Thu, 10 Mar 2022 21:13:34 +0000
-Message-ID: <163482.c1064510006@nixpkgs.nixlore.dev>
-In-Reply-To: <163482@nixpkgs.nixlore.dev>
-References: <163482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
+Date: Thu, 10 Mar 2022 21:22:41 +0000
+Message-ID: <163522.rc824168317@nixpkgs.nixlore.dev>
+In-Reply-To: <163522.patch.5e06fb887974@nixpkgs.nixlore.dev>
+References: <163522@nixpkgs.nixlore.dev> <163522.patch.5e06fb887974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163482#issuecomment-1064510006
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r824168317
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe i3 is essential to your problem, or some other part of your config?
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -28,13 +28,15 @@ buildGoModule rec {
+>        "-s" "-w"
+>        "-X ${package_url}.version=${version}"
+>        "-X ${package_url}.buildDate=unknown"
+> -      "-X ${package_url}.gitCommit=${commit}"
+> -      "-X ${package_url}.gitTag=${tag}"
+> +      "-X ${package_url}.gitCommit=unknown"
+
+Is this recommend upstream? Otherwise I would prefer that you kept the old way.
