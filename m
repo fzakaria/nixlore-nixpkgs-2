@@ -1,31 +1,20 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages: make extensible
-Date: Thu, 10 Mar 2022 21:37:56 +0000
-Message-ID: <163614.patch.7f36f5da9b96@nixpkgs.nixlore.dev>
-In-Reply-To: <163614@nixpkgs.nixlore.dev>
-References: <163614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.11] minidlna: 1.3.0 -> 1.3.1
+Date: Thu, 10 Mar 2022 21:39:15 +0000
+Message-ID: <163615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163614/commits/7f36f5da9b962a0eac7f9a1b79be50a1eda052d6
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163615
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/linux-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.11`, triggered by a label in #162992.
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 9e254ee64a10..dedb8f015fc4 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -324,7 +324,7 @@ in {
- 
-     nvidiabl = callPackage ../os-specific/linux/nvidiabl { };
- 
--    nvidiaPackages = dontRecurseIntoAttrs (callPackage ../os-specific/linux/nvidia-x11 { });
-+    nvidiaPackages = dontRecurseIntoAttrs (lib.makeExtensible (_: callPackage ../os-specific/linux/nvidia-x11 { }));
- 
-     nvidia_x11_legacy340   = nvidiaPackages.legacy_340;
-     nvidia_x11_legacy390   = nvidiaPackages.legacy_390;
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163615
+base-commit: bacbfd713b4781a4a82c1f390f8fe21ae3b8b95b
