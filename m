@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys: 0.12+54 -> 0.15
-Date: Wed, 09 Mar 2022 20:07:36 +0000
-Message-ID: <160342.c1063319009@nixpkgs.nixlore.dev>
-In-Reply-To: <160342@nixpkgs.nixlore.dev>
-References: <160342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.psygnal: 0.3.0 -> 0.3.3
+Date: Thu, 10 Mar 2022 01:17:04 +0000
+Message-ID: <160105.r905196877@nixpkgs.nixlore.dev>
+In-Reply-To: <160105@nixpkgs.nixlore.dev>
+References: <160105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160342#issuecomment-1063319009
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160105#pullrequestreview-905196877
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, acl2 builds fine for me. `nixpkgs-review pr 160342` also shows no failure for me. Maybe it's a flaky test or something?
+Approved.
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
