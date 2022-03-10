@@ -1,37 +1,43 @@
-From: "toonn" <toonn@toonn.io>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] make-darwin-bundle: Prefer long lines to splitting
-Date: Thu, 10 Mar 2022 12:31:13 +0000
-Message-ID: <163558.patch.57a9d4a360eb@nixpkgs.nixlore.dev>
-In-Reply-To: <163558@nixpkgs.nixlore.dev>
-References: <163558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2022-03-08 -> 2022-03-10
+Date: Thu, 10 Mar 2022 12:50:04 +0000
+Message-ID: <163559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558/commits/57a9d4a360eb899a530880371011c84af1e91e7d
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163559
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/make-darwin-bundle/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Description of changes
+update to 2022-03-10
+https://github.com/offensive-security/exploitdb/commit/280b8f430acea43cad61a931c3c664f7ae9dc7c4
 
-diff --git a/pkgs/build-support/make-darwin-bundle/default.nix b/pkgs/build-support/make-darwin-bundle/default.nix
-index 92eee48300b9..52dd54b0b2c4 100644
---- a/pkgs/build-support/make-darwin-bundle/default.nix
-+++ b/pkgs/build-support/make-darwin-bundle/default.nix
-@@ -16,12 +16,10 @@ writeShellScript "make-darwin-bundle-${name}" (''
-     mkdir -p "''${!outputBin}/Applications/${name}.app/Contents/Resources"
- 
-     if [ -n "${icon}" ]; then
--      ln -s "${icon}" \
--        "''${!outputBin}/Applications/${name}.app/Contents/Resources"
-+      ln -s "${icon}" "''${!outputBin}/Applications/${name}.app/Contents/Resources"
-     fi
- 
--    ${writeDarwinBundle}/bin/write-darwin-bundle "''${!outputBin}" "${name}" \
--      "${exec}"
-+    ${writeDarwinBundle}/bin/write-darwin-bundle "''${!outputBin}" "${name}" "${exec}"
-   }
- 
-   preDistPhases+=" makeDarwinBundlePhase"
+Supersede #163453
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163559
+base-commit: d885b8136a4e75e9df399fce81d6ae372f98dea9
