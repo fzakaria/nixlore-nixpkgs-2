@@ -1,41 +1,88 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swtpm: fix build on darwin
-Date: Thu, 10 Mar 2022 14:38:26 +0000
-Message-ID: <163569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swtpm: fix build on darwin
+Date: Thu, 10 Mar 2022 14:38:27 +0000
+Message-ID: <163569.patch.36891364410b@nixpkgs.nixlore.dev>
+In-Reply-To: <163569@nixpkgs.nixlore.dev>
+References: <163569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163569/commits/36891364410b13cf44e2aca64a03e7f33a234896
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix build on darwin. Note that because netstat still uses `openssl-1.0.2u` on darwin, building this requires `NIXPKGS_ALLOW_INSECURE=1`. See #101229 and #150880.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163569
-base-commit: fc548149b6c863ae85fbf241a3dddc8066bfabca
+ pkgs/tools/security/swtpm/default.nix | 37 +++++++++++++++++++++++----
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+index 648165d8262e..426c43b03cac 100644
+--- a/pkgs/tools/security/swtpm/default.nix
++++ b/pkgs/tools/security/swtpm/default.nix
+@@ -28,23 +28,28 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config unixtools.netstat expect socat
+     perl # for pod2man
++    python3
+     autoreconfHook
+   ];
+ 
+   checkInputs = [
+-    python3 which
++    which
+   ];
+ 
+   buildInputs = [
+     libtpms
+-    openssl libtasn1 libseccomp
+-    fuse glib json-glib
++    openssl libtasn1
++    glib json-glib
+     gnutls
++  ] ++ lib.optionals stdenv.isLinux [
++    fuse
++    libseccomp
+   ];
+ 
+   configureFlags = [
+-    "--with-cuse"
+     "--localstatedir=/var"
++  ] ++ lib.optionals stdenv.isLinux [
++    "--with-cuse"
+   ];
+ 
+   postPatch = ''
+@@ -56,9 +61,31 @@ stdenv.mkDerivation rec {
+ 
+     # Use the correct path to the certtool binary
+     # instead of relying on it being in the environment
+-    substituteInPlace src/swtpm_localca/swtpm_localca.c --replace \
++    substituteInPlace src/swtpm_localca/swtpm_localca.c \
++      --replace \
++        '# define CERTTOOL_NAME "gnutls-certtool"' \
++        '# define CERTTOOL_NAME "${gnutls}/bin/certtool"' \
++      --replace \
+         '# define CERTTOOL_NAME "certtool"' \
+         '# define CERTTOOL_NAME "${gnutls}/bin/certtool"'
++
++    substituteInPlace tests/common --replace \
++        'CERTTOOL=gnutls-certtool;;' \
++        'CERTTOOL=certtool;;'
++
++    # Fix error on macOS:
++    # stat: invalid option -- '%'
++    # This is caused by the stat program not being the BSD version,
++    # as is expected by the test
++    substituteInPlace tests/common --replace \
++        'if [[ "$(uname -s)" =~ (Linux|CYGWIN_NT-) ]]; then' \
++        'if [[ "$(uname -s)" =~ (Linux|Darwin|CYGWIN_NT-) ]]; then'
++
++    # Otherwise certtool seems to pick up the system language on macOS,
++    # which might cause a test to fail
++    substituteInPlace tests/test_swtpm_setup_create_cert --replace \
++        '$CERTTOOL' \
++        'LC_ALL=C.UTF-8 $CERTTOOL'
+   '';
+ 
+   doCheck = true;
