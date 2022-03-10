@@ -1,37 +1,20 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] disnixos: 0.9.1 -> 0.9.2
-Date: Thu, 10 Mar 2022 20:56:20 +0000
-Message-ID: <163606.patch.edbf04d5b269@nixpkgs.nixlore.dev>
-In-Reply-To: <163606@nixpkgs.nixlore.dev>
-References: <163606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] tor-browser-bundle-bin: 11.0.6 -> 11.0.7
+Date: Thu, 10 Mar 2022 21:09:13 +0000
+Message-ID: <163607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163606/commits/edbf04d5b2693c3114fc927b86634014b498a781
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163607
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/disnix/disnixos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #163430.
 
-diff --git a/pkgs/tools/package-management/disnix/disnixos/default.nix b/pkgs/tools/package-management/disnix/disnixos/default.nix
-index 639d19782106..35541fa36ac5 100644
---- a/pkgs/tools/package-management/disnix/disnixos/default.nix
-+++ b/pkgs/tools/package-management/disnix/disnixos/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "disnixos";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchurl {
--    url = "https://github.com/svanderburg/disnixos/releases/download/disnixos-${version}/disnixos-${version}.tar.gz";
--    sha256 = "1n2psq1b8bg340i2i0yf5xy2rf78fwqd3wj342wcmq09cv2v8d1b";
-+    url = "https://github.com/svanderburg/disnixos/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
-+    sha256 = "0zcghb9nm911bfwpzcgj4ga2cndxbzp5pmrxff711qydrwgy7sg7";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163607
+base-commit: bacbfd713b4781a4a82c1f390f8fe21ae3b8b95b
