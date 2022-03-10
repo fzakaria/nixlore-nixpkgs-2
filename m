@@ -1,12 +1,12 @@
 From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
-Date: Thu, 10 Mar 2022 21:39:01 +0000
-Message-ID: <163522.rc824181280@nixpkgs.nixlore.dev>
+Date: Thu, 10 Mar 2022 21:39:36 +0000
+Message-ID: <163522.rc824181973@nixpkgs.nixlore.dev>
 In-Reply-To: <163522.rc824168317@nixpkgs.nixlore.dev>
 References: <163522@nixpkgs.nixlore.dev> <163522.rc824168317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r824181280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r824181973
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -      "-X ${package_url}.gitTag=${tag}"
 > +      "-X ${package_url}.gitCommit=unknown"
 
-Nope, you either remove it/do not set value or set the correct value, I manually set this value to prevent any weird issue.
+https://github.com/argoproj/argo-cd/blob/master/Makefile#L133
