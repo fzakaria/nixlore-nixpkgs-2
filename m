@@ -1,41 +1,72 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jless: 0.7.2 -> 0.8.0
-Date: Thu, 10 Mar 2022 10:54:04 +0000
-Message-ID: <163550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jless: 0.7.2 -> 0.8.0
+Date: Thu, 10 Mar 2022 10:54:05 +0000
+Message-ID: <163550.patch.24ed50d115b1@nixpkgs.nixlore.dev>
+In-Reply-To: <163550@nixpkgs.nixlore.dev>
+References: <163550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163550/commits/24ed50d115b121a4052583f46bca760620068570
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/PaulJuliusMartinez/jless/releases/tag/v0.8.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163550
-base-commit: 83580a2e4f57872c25393bdf7e8c14bb402ddca8
+ pkgs/development/tools/jless/default.nix | 16 +++++++++++-----
+ pkgs/top-level/all-packages.nix          |  4 +++-
+ 2 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/jless/default.nix b/pkgs/development/tools/jless/default.nix
+index f18f3f556c58..558c9e019e19 100644
+--- a/pkgs/development/tools/jless/default.nix
++++ b/pkgs/development/tools/jless/default.nix
+@@ -1,21 +1,27 @@
+-{ lib, fetchFromGitHub, rustPlatform }:
++{ lib, fetchFromGitHub, rustPlatform, stdenv, python3, AppKit, libxcb }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jless";
+-  version = "0.7.2";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "PaulJuliusMartinez";
+     repo = "jless";
+     rev = "v${version}";
+-    sha256 = "sha256-IK+EllkctdhIYuzj7eLjadxKoutICPeSXAjLMFiRjmo=";
++    sha256 = "sha256-NB/s29M46mVhTsJWFYnBgJjSjUVbfdmuz69VdpVuR7c=";
+   };
+ 
+-  cargoSha256 = "sha256-CAyKWwtMq5UOODVRrpVHrhlep2wqG434dMGeYV2FSZY=";
++  cargoSha256 = "sha256-cPj9cTRhWK/YU8Cae63p4Vm5ohB1IfGL5fu7yyFGSXA=";
++
++  nativeBuildInputs = lib.optionals stdenv.isLinux [ python3 ];
++
++  buildInputs = [ ]
++    ++ lib.optionals stdenv.isDarwin [ AppKit ]
++    ++ lib.optionals stdenv.isLinux [ libxcb ];
+ 
+   meta = with lib; {
+     description = "A command-line pager for JSON data";
+-    homepage = "https://github.com/PaulJuliusMartinez/jless";
++    homepage = "https://jless.io";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jfchevrette zowoq ];
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e7e68d78db87..b911ab18953c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6881,7 +6881,9 @@ with pkgs;
+ 
+   jl = haskellPackages.callPackage ../development/tools/jl { };
+ 
+-  jless = callPackage ../development/tools/jless { };
++  jless = callPackage ../development/tools/jless {
++    inherit (darwin.apple_sdk.frameworks) AppKit;
++  };
+ 
+   jmespath = callPackage ../development/tools/jmespath { };
+ 
