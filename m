@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "haizaar" <haizaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.pylama: 8.3.6 -> 8.3.7
-Date: Wed, 09 Mar 2022 18:14:36 +0000
-Message-ID: <158837.rc822945214@nixpkgs.nixlore.dev>
-In-Reply-To: <158837.rc822588351@nixpkgs.nixlore.dev>
-References: <158837@nixpkgs.nixlore.dev> <158837.rc822588351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
+Date: Thu, 10 Mar 2022 13:15:25 +0000
+Message-ID: <158716.c1064046400@nixpkgs.nixlore.dev>
+In-Reply-To: <158716@nixpkgs.nixlore.dev>
+References: <158716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158837#discussion_r822945214
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1064046400
+X-GitHub-Login: haizaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
-> @@ -45,14 +47,22 @@ buildPythonPackage rec {
-> [...]
->  
->    checkInputs = [
-> +    # avoid infinite recursion pylint -> isort -> pylama
-> +    (pylint.override {
-> +      isort = isort.overridePythonAttrs (old: {
-> +        doCheck = false;
-> +      });
-> +    })
+Can anyone please update what are the plans to bring the latest 5.24.x to the master branch?
 
-The disadvantage of passthru.tests is that ofborg doesn't run them for Python packages, so I prefer this.
+Thank you again for your great work!
