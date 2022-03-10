@@ -1,22 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-nextest: init at 0.9.9
-Date: Thu, 10 Mar 2022 23:03:19 +0000
-Message-ID: <163126.rc824248166@nixpkgs.nixlore.dev>
-In-Reply-To: <163126.patch.32e0b1b47fd9@nixpkgs.nixlore.dev>
-References: <163126@nixpkgs.nixlore.dev> <163126.patch.32e0b1b47fd9@nixpkgs.nixlore.dev>
+Date: Thu, 10 Mar 2022 23:03:30 +0000
+Message-ID: <163126.rc824248275@nixpkgs.nixlore.dev>
+In-Reply-To: <163126.patch.ee0a3c0f32bf@nixpkgs.nixlore.dev>
+References: <163126@nixpkgs.nixlore.dev> <163126.patch.ee0a3c0f32bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163126#discussion_r824248166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163126#discussion_r824248275
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4057,6 +4057,12 @@
->      githubId = 40620903;
->      name = "figsoda";
->    };
-> +  fintohaps = {
+> diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  buildInputs = [
+> +    openssl
+> +    libiconv
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    Security
+> +  ];
+> +
+> +  doCheck = true;
 
-Can you introduce this change as a separate commit (still as part of this PR) please?
+The tests should be enabled by default.
+
+```suggestion
+```
