@@ -1,19 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mate-utils pulls inkscape to the system
-Date: Thu, 10 Mar 2022 20:45:52 +0000
-Message-ID: <163590.c1064487713@nixpkgs.nixlore.dev>
-In-Reply-To: <163590@nixpkgs.nixlore.dev>
-References: <163590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alejandra: 1.0.0 -> 1.1.0
+Date: Thu, 10 Mar 2022 20:51:27 +0000
+Message-ID: <163591.c1064492039@nixpkgs.nixlore.dev>
+In-Reply-To: <163591@nixpkgs.nixlore.dev>
+References: <163591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163590#issuecomment-1064487713
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163591#issuecomment-1064492039
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I would suggest just removing this code:
+Result of `nixpkgs-review pr 163591` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/b3b026509758cebbaa4e3173c1f1531102b28b64/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh#L18
+  2 packages built:
 
-It can cause unintended fallout in cases where it picks up stuff like Vala vapi files but I would expect it to be pretty minor – `share/icons` exists mostly just in app packages, not libraries.
+- alejandra
+- vscode-extensions.kamadorueda.alejandra
