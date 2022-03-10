@@ -1,68 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] treewide: fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:38:11 +0000
-Message-ID: <163582.c1064323905@nixpkgs.nixlore.dev>
-In-Reply-To: <163582@nixpkgs.nixlore.dev>
-References: <163582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] funkin: init at 0.4.1
+Date: Thu, 10 Mar 2022 17:39:31 +0000
+Message-ID: <163583.c1064325038@nixpkgs.nixlore.dev>
+In-Reply-To: <163583@nixpkgs.nixlore.dev>
+References: <163583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582#issuecomment-1064323905
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163583#issuecomment-1064325038
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  50 packages built:
-
-- Literate
-- adb-sync
-- alock
-- azure-vhd-utils
-- bash-my-aws
-- brickd
-- bud
-- codesearch
-- das_watchdog
-- dconf2nix
-- diffoscope
-- diffoscopeMinimal
-- gawp
-- go-mtpfs
-- go-repo-root
-- go-upower-notify
-- gosu
-- gotags
-- gvolicon
-- i3cat
-- jd
-- lightdm-enso-os-greeter
-- lightum
-- morty
-- ps3netsrv
-- python310Packages.editorconfig
-- python310Packages.jsbeautifier
-- python310Packages.mutag
-- python310Packages.samplerate
-- python39Packages.editorconfig
-- python39Packages.jsbeautifier
-- python39Packages.mutag
-- python39Packages.samplerate
-- rt5677-firmware
-- rtags
-- s3gof3r
-- sdl-jstest
-- svg2tikz
-- tpm-luks
-- trustedGrub
-- trustedGrub-for-HP
-- ua
-- usermount
-- vimPlugins.YouCompleteMe
-- vimPlugins.vim-go
-- vobsub2srt
-- waitron
-- ws
-- xtrlock-pam
-- ycmd
+ping @OPNA2608 if still interesed, and @MarcWeber plus @locallycompact , maintainer of haxe (I also have another branch where I update the version of haxe from 4.2.1 to 4.2.4, but I'll make a PR later, for the source mod Psych.)
