@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: 1.11.0 -> 2.0.0
-Date: Thu, 10 Mar 2022 05:56:46 +0000
-Message-ID: <163184.c1063692294@nixpkgs.nixlore.dev>
-In-Reply-To: <163184@nixpkgs.nixlore.dev>
-References: <163184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowsocks-rust: Enable optional features
+Date: Thu, 10 Mar 2022 06:49:35 +0000
+Message-ID: <163168.rc823395700@nixpkgs.nixlore.dev>
+In-Reply-To: <163168.rc822748379@nixpkgs.nixlore.dev>
+References: <163168@nixpkgs.nixlore.dev> <163168.rc822748379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163184#issuecomment-1063692294
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163168#discussion_r823395700
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged https://github.com/NixOS/nixpkgs/pull/162250. I think maybe you will need an updateScript for r-ryantm to handle this package correctly.
+> diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
+> @@ -17,6 +17,10 @@ rustPlatform.buildRustPackage rec {
+>  
+>    buildInputs = lib.optionals stdenv.isDarwin [ CoreServices libiconv ];
+>  
+> +  cargoBuildFlags = [
+> +    "--features=aead-cipher-extra,local-dns,local-http-native-tls,local-redir,local-tun,stream-cipher"
+
+Done
