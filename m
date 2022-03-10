@@ -1,44 +1,59 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "Jan Schmitt" <git@smittie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sngrep: 1.4.9 -> 1.4.10
-Date: Thu, 10 Mar 2022 21:20:41 +0000
-Message-ID: <163610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sngrep: 1.4.9 -> 1.4.10
+Date: Thu, 10 Mar 2022 21:20:42 +0000
+Message-ID: <163610.patch.3abf98e46ca5@nixpkgs.nixlore.dev>
+In-Reply-To: <163610@nixpkgs.nixlore.dev>
+References: <163610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163610/commits/3abf98e46ca54da890eaf0b3059b9ff15a6f35b8
 X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version bump
-
-The deleted patch has been merged into sngreps master and is part of 1.4.10
-https://github.com/irontec/sngrep/pull/382
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* the deleted patch is part of 1.4.10
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163610
-base-commit: d31e17cfeb1b08fe9de79339634c6c715343dfd3
+ .../networking/sniffers/sngrep/default.nix        | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
+index 5bcbac74ca7c..401d6dfa32cd 100644
+--- a/pkgs/applications/networking/sniffers/sngrep/default.nix
++++ b/pkgs/applications/networking/sniffers/sngrep/default.nix
+@@ -3,7 +3,6 @@
+ , autoconf
+ , automake
+ , fetchFromGitHub
+-, fetchpatch
+ , libpcap
+ , ncurses
+ , openssl
+@@ -12,25 +11,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sngrep";
+-  version = "1.4.9";
++  version = "1.4.10";
+ 
+   src = fetchFromGitHub {
+     owner = "irontec";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-92wPRDFSoIOYFv3XKdsuYH8j3D8kXyg++q6VpIIMGDg=";
++    sha256 = "sha256-P618QLk85W0oPisAGiRfpCgHCddKutUkGjwdfgsV4Es=";
+   };
+ 
+-  patches = [
+-    # Pull fix pending upstream inclusion for ncurses-6.3 support:
+-    #  https://github.com/irontec/sngrep/pull/382
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://github.com/irontec/sngrep/commit/d09e1c323dbd7fc899e8985899baec568f045601.patch";
+-      sha256 = "sha256-nY5i3WQh/oKboEAh4wvxF5Imf2BHYEKdFj+WF1M3SSA=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoconf
+     automake
