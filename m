@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.traitsui: 7.2.1 -> 7.3.0
-Date: Thu, 10 Mar 2022 23:10:34 +0000
-Message-ID: <163447.c1064600643@nixpkgs.nixlore.dev>
-In-Reply-To: <163447@nixpkgs.nixlore.dev>
-References: <163447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.neo: 0.10.1 -> 0.10.2
+Date: Thu, 10 Mar 2022 23:23:27 +0000
+Message-ID: <163435.c1064615729@nixpkgs.nixlore.dev>
+In-Reply-To: <163435@nixpkgs.nixlore.dev>
+References: <163435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163447#issuecomment-1064600643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163435#issuecomment-1064615729
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 163435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.neo
+- python39Packages.neo
