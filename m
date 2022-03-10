@@ -1,41 +1,70 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types.optionType: Only merge when necessary
-Date: Thu, 10 Mar 2022 19:29:51 +0000
-Message-ID: <163597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types.optionType: Only merge when necessary
+Date: Thu, 10 Mar 2022 19:29:52 +0000
+Message-ID: <163597.patch.55ee7ab4a6b5@nixpkgs.nixlore.dev>
+In-Reply-To: <163597@nixpkgs.nixlore.dev>
+References: <163597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163597/commits/55ee7ab4a6b5281cf1c352bc714b07c59c4546ee
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Modifying types with `//` is fragile because the modifications get lost in type merging, but I'd expect it to work when the type doesn't need merging.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163597
-base-commit: fcd48a5a0693f016a5c370460d0c2a8243b882dc
+ lib/tests/modules.sh                               |  3 +++
+ .../adhoc-freeformType-survives-type-merge.nix     | 14 ++++++++++++++
+ lib/types.nix                                      |  4 +++-
+ 3 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/modules/adhoc-freeformType-survives-type-merge.nix
+
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index e4bb7ad21900..350fe85e7487 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -311,6 +311,9 @@ checkConfigOutput '^"hello"$' config.theOption.str ./optionTypeMerging.nix
+ # Test that types.optionType correctly annotates option locations
+ checkConfigError 'The option .theOption.nested. in .other.nix. is already declared in .optionTypeFile.nix.' config.theOption.nested ./optionTypeFile.nix
+ 
++# Test that types.optionType leaves types untouched as long as they don't need to be merged
++checkConfigOutput 'ok' config.freeformItems.foo.bar ./adhoc-freeformType-survives-type-merge.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/adhoc-freeformType-survives-type-merge.nix b/lib/tests/modules/adhoc-freeformType-survives-type-merge.nix
+new file mode 100644
+index 000000000000..3cefb543c256
+--- /dev/null
++++ b/lib/tests/modules/adhoc-freeformType-survives-type-merge.nix
+@@ -0,0 +1,14 @@
++{ lib, ... }: {
++  options.dummy = lib.mkOption { type = lib.types.anything; default = {}; };
++  freeformType =
++    let
++      a = lib.types.attrsOf (lib.types.submodule { options.bar = lib.mkOption { }; });
++    in
++    # modifying types like this breaks type merging.
++    # This test makes sure that type merging is not performed when only a single declaration exists.
++    # Don't modify types in practice!
++    a // {
++      merge = loc: defs: { freeformItems = a.merge loc defs; };
++    };
++  config.foo.bar = "ok";
++}
+diff --git a/lib/types.nix b/lib/types.nix
+index 3fcac9c31b31..2e7261f7553c 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -535,7 +535,9 @@ rec {
+       description = "optionType";
+       check = value: value._type or null == "option-type";
+       merge = loc: defs:
+-        let
++        if length defs == 1
++        then (head defs).value
++        else let
+           # Prepares the type definitions for mergeOptionDecls, which
+           # annotates submodules types with file locations
+           optionModules = map ({ value, file }:
