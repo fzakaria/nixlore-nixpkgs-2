@@ -1,31 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zoxide-vim: init at 2021-12-10; telescope-zoxide: init at 2021-10-21
-Date: Thu, 10 Mar 2022 12:39:30 +0000
-Message-ID: <163534.rc823675405@nixpkgs.nixlore.dev>
-In-Reply-To: <163534.patch.3ae12468e748@nixpkgs.nixlore.dev>
-References: <163534@nixpkgs.nixlore.dev> <163534.patch.3ae12468e748@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.index:_1.5.0_=E2=86=92_1.6.0?=
+Date: Thu, 10 Mar 2022 12:41:34 +0000
+Message-ID: <163538.merged.1646916094@nixpkgs.nixlore.dev>
+In-Reply-To: <163538@nixpkgs.nixlore.dev>
+References: <163538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163534#discussion_r823675405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163538
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1076,6 +1089,16 @@ self: super: {
-> [...]
->  
-> +  zoxide-vim = super.zoxide-vim.overrideAttrs (old: {
-> +    buildInputs = [ zoxide ];
-> +
-> +    patchPhase = ''
-> +      substituteInPlace autoload/zoxide.vim \
-> +                      --replace "'zoxide_executable', 'zoxide'" \
-> +                                "'zoxide_executable', ${zoxide}/bin/zoxide"
-
-```suggestion
-    postPatch = ''
-      substituteInPlace autoload/zoxide.vim \
-        --replace "'zoxide_executable', 'zoxide'" "'zoxide_executable', ${zoxide}/bin/zoxide"
-```
+Merged into master as 3445a81db43eb1214848174b6fd32f16a19a4ca0.
