@@ -1,85 +1,56 @@
-From: "Pascal-Vtx" <Pascal-Vtx@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: graylog : the system group graylog is not created by the nixos module
-Date: Thu, 10 Mar 2022 14:40:04 +0000
-Message-ID: <163571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions: add cachix, hci to passthru.tests
+Date: Thu, 10 Mar 2022 14:43:25 +0000
+Message-ID: <163572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163571
-X-GitHub-Login: Pascal-Vtx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163572
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-The graylog NixOS module creates a system user 'graylog' with a group of the same name but the group is never created.
+###### Description of changes
 
-The following expression does nothing :
-https://github.com/NixOS/nixpkgs/blob/9548cdc0a529b3df4baba3f34f631e404d0d1b22/nixos/modules/services/logging/graylog.nix#L135
+This will make ofborg build `cachix`, `hci` and `hercules-ci-agent` when Nix is updated or changed, especially for patch updates.
 
-It should be either :
-```nix
-{
- users.groups = mkIf (cfg.user == "graylog") {  graylog = {}; }; 
-}
-```
-or
-```nix
-{
- users.groups.graylog = mkIf (cfg.user == "graylog") {}; 
-}
-```
+Nix minor releases will progress independently, as they currently do.
 
-### Steps To Reproduce
+#### Implementation notes
 
-1. enable the  nixos services.graylog  module
-2. a warning about unknown 'graylog' group should appear when switching to the new nixos configuration
-```console
-[root@system:~]# nixos-rebuild switch
-building Nix...
-building the system configuration...
-these derivations will be built:
-...
-building '/nix/store/34pmkz6cj135pccrd306c5jzqdj3j5q0-nixos-system-nixos-21.11.336340.2ebb6c1e5ae.drv'...
-updating GRUB 2 menu...
-activating the configuration...
-warning: user ‘graylog’ has unknown group ‘graylog’
-setting up /etc...
-reloading user units for root...
-setting up tmpfiles
-reloading the following units: dbus.service
-the following new units were started: graylog.service
-...
-```
-3. we can see that as a fallback the nogroup is used instead
-```console
-[root@system:~]# groups graylog
-graylog : nogroup
-```
+A simpler solution wasn't possible because of the requirements
+ - use a separate pin (as the bindings often need a new release)
+ - add the passthru.tests to the correct version
+ - specify the version only once (prone to bitrot otherwise)
 
-### Expected behavior
+... and the technical requirement that a dynamic attribute can not
+redefine an attribute.
+An overlay gives us a `super` attrset, which is perfect for the task.
+The separation of concerns is also neat, imo.
 
-```console
-[root@system:~]# groups graylog
-graylog : graylog
-```
+###### Things done
 
-### Notify maintainers
-@symphorien
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.102, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.336340.2ebb6c1e5ae"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/163571
+GitHub: https://github.com/NixOS/nixpkgs/pull/163572
+base-commit: 31672695feb2ef52416ef81f9d0ce24e381ac5b1
