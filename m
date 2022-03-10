@@ -1,46 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/41] go-repo-root: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:41 +0000
-Message-ID: <163582.patch.ba61695222b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/41] svg2tikz: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:42 +0000
+Message-ID: <163582.patch.79a4f02481e9@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/ba61695222b5170245cdecdc922f296c636a881e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/79a4f02481e94ddc3c659ee6d6ed9564400a8e46
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-repo-root/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/svg2tikz/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/go-repo-root/default.nix b/pkgs/development/tools/go-repo-root/default.nix
-index b7653aa144e4..d17b2d0c5388 100644
---- a/pkgs/development/tools/go-repo-root/default.nix
-+++ b/pkgs/development/tools/go-repo-root/default.nix
-@@ -1,16 +1,16 @@
--{ lib, buildGoPackage, fetchgit }:
-+{ lib, buildGoPackage, fetchFromGitHub }:
+diff --git a/pkgs/development/python-modules/svg2tikz/default.nix b/pkgs/development/python-modules/svg2tikz/default.nix
+index 38516ab73c3e..c15e88ebeb24 100644
+--- a/pkgs/development/python-modules/svg2tikz/default.nix
++++ b/pkgs/development/python-modules/svg2tikz/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchgit
++, fetchFromGitHub
+ , lxml
+ , isPy27
+ }:
+@@ -12,10 +12,12 @@ buildPythonPackage {
  
- buildGoPackage rec {
-   pname = "go-repo-root";
--  version = "20140911-${lib.strings.substring 0 7 rev}";
--  rev = "90041e5c7dc634651549f96814a452f4e0e680f9";
-+  version = "unstable-2014-09-11";
- 
-   goPackagePath = "github.com/cstrahan/go-repo-root";
+   propagatedBuildInputs = [ lxml ];
  
 -  src = fetchgit {
--    inherit rev;
--    url = "https://github.com/cstrahan/go-repo-root";
--    sha256 = "1rlzp8kjv0a3dnfhyqcggny0ad648j5csr2x0siq5prahlp48mg4";
+-    url = "https://github.com/kjellmf/svg2tikz";
+-    sha256 = "429428ec435e53672b85cdfbb89bb8af0ff9f8238f5d05970729e5177d252d5f";
 +  src = fetchFromGitHub {
-+    owner = "cstrahan";
-+    repo = "go-repo-root";
-+    rev = "90041e5c7dc634651549f96814a452f4e0e680f9";
-+    sha256 = "sha256-5FVELoUq34KjBl1kzYpExDQFvH2PYQ+dbUOBLSe6n+Y=";
++    owner = "kjellmf";
++    repo = "svg2tikz";
+     rev = "ad36f2c3818da13c4136d70a0fd8153acf8daef4";
++    sha256 = "sha256-QpQo7ENeU2crhc37uJu4rw/5+COPXQWXBynlF30lLV8=";
++    fetchSubmodules = true;
    };
  
-   goDeps = ./deps.nix;
+   meta = with lib; {
