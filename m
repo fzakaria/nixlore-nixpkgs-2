@@ -1,17 +1,15 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.8.0 -> 3.8.1
-Date: Thu, 10 Mar 2022 04:06:36 +0000
-Message-ID: <163525.r905293289@nixpkgs.nixlore.dev>
-In-Reply-To: <163525@nixpkgs.nixlore.dev>
-References: <163525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packagekit: Fix compilation
+Date: Thu, 10 Mar 2022 04:17:17 +0000
+Message-ID: <163500.c1063648165@nixpkgs.nixlore.dev>
+In-Reply-To: <163500@nixpkgs.nixlore.dev>
+References: <163500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163525#pullrequestreview-905293289
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163500#issuecomment-1063648165
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+lgtm, any upstream fix available?
