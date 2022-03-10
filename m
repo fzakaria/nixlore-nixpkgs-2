@@ -1,52 +1,45 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/41] morty: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:23 +0000
-Message-ID: <163582.patch.2ef96d712bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/41] scylladb: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:24 +0000
+Message-ID: <163582.patch.85f87b2c7e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/2ef96d712bfa76ca4d03d9027cffe703b910da14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/85f87b2c7e8e188cb42a964431d266012cc96527
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/morty/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/servers/scylladb/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/morty/default.nix b/pkgs/servers/web-apps/morty/default.nix
-index 04f1e14d5ccf..85731d14d63f 100644
---- a/pkgs/servers/web-apps/morty/default.nix
-+++ b/pkgs/servers/web-apps/morty/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoPackage, fetchgit }:
-+{ lib, buildGoPackage, fetchFromGitHub }:
- 
- buildGoPackage rec {
-   pname = "morty";
-@@ -6,10 +6,11 @@ buildGoPackage rec {
- 
-   goPackagePath = "github.com/asciimoo/morty";
+diff --git a/pkgs/servers/scylladb/default.nix b/pkgs/servers/scylladb/default.nix
+index 2ae3d9f486fb..d44885360f9a 100644
+--- a/pkgs/servers/scylladb/default.nix
++++ b/pkgs/servers/scylladb/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  fetchgit,
++  fetchFromGitHub,
+   python3Packages,
+   pkg-config,
+   gcc8Stdenv,
+@@ -34,10 +34,11 @@ gcc8Stdenv.mkDerivation {
+   pname = "scylladb";
+   version = "3.0.5";
  
 -  src = fetchgit {
+-    url = "https://github.com/scylladb/scylla.git";
 +  src = fetchFromGitHub {
-+    owner = "asciimoo";
-+    repo = "morty";
-     rev = "v${version}";
--    url = "https://github.com/asciimoo/morty";
--    sha256 = "1wvrdlwbpzizfg7wrcfyf1x6qllp3aw425n88z516wc9jalfqrrm";
-+    sha256 = "sha256-NWfsqJKJcRPKR8gWQbgal1JsenDesczPcz/+uzhtefM=";
++    owner = "scylladb";
++    repo = "scylla";
+     rev = "403f66ecad6bc773712c69c4a80ebd172eb48b13";
+-    sha256 = "14mg0kzpkrxvwqyiy19ndy4rsc7s5gnv2gwd3xdwm1lx1ln8ywsi";
++    sha256 = "sha256-UXOPLA2dhspbH40/se0r+jCdiW82BR895rvnef8Er5I=";
+     fetchSubmodules = true;
    };
  
-   goDeps = ./deps.nix;
-@@ -37,6 +38,6 @@ buildGoPackage rec {
-       * No Caching/Etag
-       * Supports GET/POST forms and IFrames
-       * Optional HMAC URL verifier key to prevent service abuse
--'';
--   };
-+    '';
-+  };
- }
