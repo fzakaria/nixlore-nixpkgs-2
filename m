@@ -1,52 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/41] go-mtpfs: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:19 +0000
-Message-ID: <163582.patch.6ffdc42cd06e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/41] vobsub2srt: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:20 +0000
+Message-ID: <163582.patch.27db42fb3e06@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/6ffdc42cd06ea0165ed6c9634ea04dbee18e30a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/27db42fb3e06004f16f30d92dd3b70dd2ddda631
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/go-mtpfs/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/tools/cd-dvd/vobsub2srt/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/go-mtpfs/default.nix b/pkgs/tools/filesystems/go-mtpfs/default.nix
-index bd6e0fe67fc2..6a05d71d0218 100644
---- a/pkgs/tools/filesystems/go-mtpfs/default.nix
-+++ b/pkgs/tools/filesystems/go-mtpfs/default.nix
-@@ -1,20 +1,20 @@
--{ pkg-config, libusb1, buildGoPackage, fetchgit }:
-+{ pkg-config, libusb1, buildGoPackage, fetchFromGitHub }:
+diff --git a/pkgs/tools/cd-dvd/vobsub2srt/default.nix b/pkgs/tools/cd-dvd/vobsub2srt/default.nix
+index 624bcc08b41f..2d764d2f7da0 100644
+--- a/pkgs/tools/cd-dvd/vobsub2srt/default.nix
++++ b/pkgs/tools/cd-dvd/vobsub2srt/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, stdenv, fetchgit, cmake, libtiff, pkg-config, tesseract }:
++{ lib, stdenv, fetchFromGitHub, cmake, libtiff, pkg-config, tesseract }:
  
- buildGoPackage rec {
-   pname = "go-mtpfs";
--  version = "2018-02-09";
--  rev = "d6f8f3c05ce0ed31435057ec342268a0735863bb";
-+  version = "unstable-2018-02-09";
- 
-   goPackagePath = "github.com/hanwen/go-mtpfs";
- 
-+  src = fetchFromGitHub {
-+    owner = "hanwen";
-+    repo = "go-mtpfs";
-+    rev = "d6f8f3c05ce0ed31435057ec342268a0735863bb";
-+    sha256 = "sha256-sz+ikhZGwSIAI2YBSQKURF3WXB8dHgQ/C/dbkXwrDSg=";
-+  };
-+
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libusb1 ];
+ stdenv.mkDerivation rec {
+   pname = "vobsub2srt";
+   version = "unstable-2014-08-17";
+-  rev = "a6abbd61127a6392d420bbbebdf7612608c943c2";
  
 -  src = fetchgit {
 -    inherit rev;
--    url = "https://github.com/hanwen/go-mtpfs";
--    sha256 = "0a0d5dy92nzp1czh87hx3xfdcpa4jh14j0b64c025ha62s9a4gxk";
--  };
--
-   goDeps = ./deps.nix;
- }
+-    url = "https://github.com/ruediger/VobSub2SRT.git";
+-    sha256 = "1rpanrv8bgdh95v2320qbd44xskncvq6y84cbbfc86gw0qxpd9cb";
++  src = fetchFromGitHub {
++    owner = "ruediger";
++    repo = "VobSub2SRT";
++    rev = "a6abbd61127a6392d420bbbebdf7612608c943c2";
++    sha256 = "sha256-i6V2Owb8GcTcWowgb/BmdupOSFsYiCF2SbC9hXa26uY=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
