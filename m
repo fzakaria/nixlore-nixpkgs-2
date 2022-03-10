@@ -1,15 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.ebuild-mode: 1.53 -> 1.55
-Date: Thu, 10 Mar 2022 21:47:12 +0000
-Message-ID: <163064.merged.1646948832@nixpkgs.nixlore.dev>
-In-Reply-To: <163064@nixpkgs.nixlore.dev>
-References: <163064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-nextest: init at 0.9.9
+Date: Thu, 10 Mar 2022 23:03:19 +0000
+Message-ID: <163126.rc824248166@nixpkgs.nixlore.dev>
+In-Reply-To: <163126.patch.32e0b1b47fd9@nixpkgs.nixlore.dev>
+References: <163126@nixpkgs.nixlore.dev> <163126.patch.32e0b1b47fd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163064
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163126#discussion_r824248166
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81b567d82649dbbca402d5c33bd068518c702492.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4057,6 +4057,12 @@
+>      githubId = 40620903;
+>      name = "figsoda";
+>    };
+> +  fintohaps = {
+
+Can you introduce this change as a separate commit (still as part of this PR) please?
