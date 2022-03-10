@@ -1,27 +1,18 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Pascal-Vtx" <Pascal-Vtx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swtpm: fix build on darwin
-Date: Thu, 10 Mar 2022 16:59:54 +0000
-Message-ID: <163569.rc823946951@nixpkgs.nixlore.dev>
-In-Reply-To: <163569.rc823936294@nixpkgs.nixlore.dev>
-References: <163569@nixpkgs.nixlore.dev> <163569.rc823936294@nixpkgs.nixlore.dev>
+Subject: Re: LXD is not using nftables
+Date: Thu, 10 Mar 2022 17:03:11 +0000
+Message-ID: <163565.c1064291845@nixpkgs.nixlore.dev>
+In-Reply-To: <163565@nixpkgs.nixlore.dev>
+References: <163565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163569#discussion_r823946951
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163565#issuecomment-1064291845
+X-GitHub-Login: Pascal-Vtx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
-> @@ -37,14 +37,19 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [
->      libtpms
-> -    openssl libtasn1 libseccomp
-> -    fuse glib json-glib
-> +    openssl libtasn1
-> +    glib json-glib
->      gnutls
-> +    python3
+ok, I think the issue is more complex than I though .
 
-anyway, that makes sense (since autoconf requires it) to move it in inputs (although it'd be better in `nativeBuildInputs`), but could we remove it from `checkInputs` then?
+I am not using the `networking.nftables.enable` option ; that should explain why LXD is not using nftables in that case.
+Also, I have new issues since I added `nftables` to LXD  wrapper ;  like DHCP not working for new containers.
