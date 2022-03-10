@@ -1,72 +1,96 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lib.types: Add deferredModuleWith
-Date: Thu, 10 Mar 2022 21:49:24 +0000
-Message-ID: <163617.patch.19a069ab8b17@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] lib.deferredModule: Make it properly singular
+Date: Thu, 10 Mar 2022 21:49:25 +0000
+Message-ID: <163617.patch.dfd98a5da26c@nixpkgs.nixlore.dev>
 In-Reply-To: <163617@nixpkgs.nixlore.dev>
 References: <163617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163617/commits/19a069ab8b17834da249b5ecb507c2eabe76a3e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163617/commits/dfd98a5da26c341cf3b7e6fe7e2dbbaeb0af519c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix |  4 +++-
- lib/types.nix   | 24 ++++++++++++++++++++++--
- 2 files changed, 25 insertions(+), 3 deletions(-)
+ lib/tests/modules/deferred-module.nix         |  2 +-
+ lib/types.nix                                 |  4 +++-
+ .../development/option-types.section.md       |  5 +++--
+ .../development/option-types.section.xml      | 20 +++++++++++--------
+ 4 files changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index d8ae497fb2d8..1e8ba3471dd0 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -467,7 +467,9 @@ rec {
-         disabledModules = m.disabledModules or [];
-         imports = m.require or [] ++ m.imports or [];
-         options = {};
--        config = addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
-+        config =
-+          lib.throwIfNot (isAttrs m) "module ${file} (${key}) does not look like a module."
-+          addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
+diff --git a/lib/tests/modules/deferred-module.nix b/lib/tests/modules/deferred-module.nix
+index e963c5a845c1..d03c60b029bf 100644
+--- a/lib/tests/modules/deferred-module.nix
++++ b/lib/tests/modules/deferred-module.nix
+@@ -12,7 +12,7 @@ in
+     ({ config, ... }: {
+       _file = "generic.nix";
+       options.nodes = mkOption {
+-        type = lazyAttrsOf (submodule { imports = config.default; });
++        type = lazyAttrsOf (submodule { imports = [ config.default ]; });
+         default = {};
        };
- 
-   applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
+       options.default = mkOption {
 diff --git a/lib/types.nix b/lib/types.nix
-index f5d13ea10d28..68dfa5843dee 100644
+index 68dfa5843dee..354714b28733 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -540,11 +540,31 @@ rec {
-     };
- 
-     # A module to be imported in some other part of the configuration.
--    deferredModule = mkOptionType {
-+    deferredModule = deferredModuleWith { };
-+
-+    # A module to be imported in some other part of the configuration.
-+    # `staticModules`' options will be added to the documentation, unlike
-+    # options declared via `config`.
-+    deferredModuleWith = attrs@{ staticModules ? [] }: mkOptionType {
+@@ -549,7 +549,9 @@ rec {
        name = "deferredModule";
        description = "module";
        check = x: isAttrs x || isFunction x || path.check x;
--      merge = loc: defs: map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
-+      merge = loc: defs: staticModules ++ map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
-+      inherit (submoduleWith { modules = staticModules; })
-+        getSubOptions
-+        getSubModules;
-+      substSubModules = m: deferredModuleWith (attrs // {
-+        staticModules = m;
-+      });
-+      functor = defaultFunctor "deferredModuleWith" // {
-+        type = types.deferredModuleWith;
-+        payload = {
-+          inherit staticModules;
-+        };
-+        binOp = lhs: rhs: {
-+          staticModules = lhs.staticModules ++ rhs.staticModules;
-+        };
+-      merge = loc: defs: staticModules ++ map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
++      merge = loc: defs: {
++        imports = staticModules ++ map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
 +      };
-     };
+       inherit (submoduleWith { modules = staticModules; })
+         getSubOptions
+         getSubModules;
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+index 0241aae1dc89..e4e6cfec957f 100644
+--- a/nixos/doc/manual/development/option-types.section.md
++++ b/nixos/doc/manual/development/option-types.section.md
+@@ -227,8 +227,9 @@ Value types are types that take a value parameter.
  
-     # The type of a type!
+     It can be set multiple times.
+ 
+-    Module authors can use its value, which is always a list of module values,
+-    in `imports` or in `submoduleWith`'s `modules` parameter.
++    Module authors can use its value in `imports`, in `submoduleWith`'s `modules`
++    or in `evalModules`' `modules` parameter, among other places.
++
+     Note that `imports` must be evaluated before the module fixpoint. Because
+     of this, deferred modules can only be imported into "other" fixpoints, such
+     as submodules.
+diff --git a/nixos/doc/manual/from_md/development/option-types.section.xml b/nixos/doc/manual/from_md/development/option-types.section.xml
+index 820646be671f..e3d161e4d351 100644
+--- a/nixos/doc/manual/from_md/development/option-types.section.xml
++++ b/nixos/doc/manual/from_md/development/option-types.section.xml
+@@ -441,14 +441,18 @@
+             It can be set multiple times.
+           </para>
+           <para>
+-            Module authors can use its value, which is always a list of
+-            module values, in <literal>imports</literal> or in
+-            <literal>submoduleWith</literal>’s
+-            <literal>modules</literal> parameter. Note that
+-            <literal>imports</literal> must be evaluated before the
+-            module fixpoint. Because of this, deferred modules can only
+-            be imported into <quote>other</quote> fixpoints, such as
+-            submodules.
++            Module authors can use its value in
++            <literal>imports</literal>, in
++            <literal>submoduleWith</literal><quote>s
++            <literal>modules</literal> or in
++            <literal>evalModules</literal></quote>
++            <literal>modules</literal> parameter, among other places.
++          </para>
++          <para>
++            Note that <literal>imports</literal> must be evaluated
++            before the module fixpoint. Because of this, deferred
++            modules can only be imported into <quote>other</quote>
++            fixpoints, such as submodules.
+           </para>
+           <para>
+             One use case for this type is the type of a
