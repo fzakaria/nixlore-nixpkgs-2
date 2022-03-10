@@ -1,96 +1,84 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] lib.deferredModule: Make it properly singular
-Date: Thu, 10 Mar 2022 21:49:25 +0000
-Message-ID: <163617.patch.dfd98a5da26c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] lib/modules: Throw earlier when module function does not return attrs
+Date: Thu, 10 Mar 2022 21:49:26 +0000
+Message-ID: <163617.patch.3c4a49f50657@nixpkgs.nixlore.dev>
 In-Reply-To: <163617@nixpkgs.nixlore.dev>
 References: <163617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163617/commits/dfd98a5da26c341cf3b7e6fe7e2dbbaeb0af519c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163617/commits/3c4a49f506575306f8b355e86d2b19cf02c84688
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`m` must always be an attrset at this point. It is basically always
+evaluated. This will make it throw when any of the attrs is accessed,
+rather than just `config`. We assume that this will improve the error
+message in more scenarios.
 ---
- lib/tests/modules/deferred-module.nix         |  2 +-
- lib/types.nix                                 |  4 +++-
- .../development/option-types.section.md       |  5 +++--
- .../development/option-types.section.xml      | 20 +++++++++++--------
- 4 files changed, 19 insertions(+), 12 deletions(-)
+ lib/modules.nix                             |  5 ++---
+ lib/tests/modules.sh                        |  1 +
+ lib/tests/modules/deferred-module-error.nix | 20 ++++++++++++++++++++
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 lib/tests/modules/deferred-module-error.nix
 
-diff --git a/lib/tests/modules/deferred-module.nix b/lib/tests/modules/deferred-module.nix
-index e963c5a845c1..d03c60b029bf 100644
---- a/lib/tests/modules/deferred-module.nix
-+++ b/lib/tests/modules/deferred-module.nix
-@@ -12,7 +12,7 @@ in
-     ({ config, ... }: {
-       _file = "generic.nix";
-       options.nodes = mkOption {
--        type = lazyAttrsOf (submodule { imports = config.default; });
-+        type = lazyAttrsOf (submodule { imports = [ config.default ]; });
-         default = {};
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 1e8ba3471dd0..1e48f5440798 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -462,14 +462,13 @@ rec {
+           config = addFreeformType (addMeta (m.config or {}));
+         }
+     else
++      lib.throwIfNot (isAttrs m) "module ${file} (${key}) does not look like a module."
+       { _file = toString m._file or file;
+         key = toString m.key or key;
+         disabledModules = m.disabledModules or [];
+         imports = m.require or [] ++ m.imports or [];
+         options = {};
+-        config =
+-          lib.throwIfNot (isAttrs m) "module ${file} (${key}) does not look like a module."
+-          addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
++        config = addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
        };
-       options.default = mkOption {
-diff --git a/lib/types.nix b/lib/types.nix
-index 68dfa5843dee..354714b28733 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -549,7 +549,9 @@ rec {
-       name = "deferredModule";
-       description = "module";
-       check = x: isAttrs x || isFunction x || path.check x;
--      merge = loc: defs: staticModules ++ map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
-+      merge = loc: defs: {
-+        imports = staticModules ++ map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
-+      };
-       inherit (submoduleWith { modules = staticModules; })
-         getSubOptions
-         getSubModules;
-diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-index 0241aae1dc89..e4e6cfec957f 100644
---- a/nixos/doc/manual/development/option-types.section.md
-+++ b/nixos/doc/manual/development/option-types.section.md
-@@ -227,8 +227,9 @@ Value types are types that take a value parameter.
  
-     It can be set multiple times.
+   applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 29f6272ea50a..c92cc62023b5 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -199,6 +199,7 @@ checkConfigOutput '^true$' config.submodule.enable ./declare-submoduleWith-path.
+ checkConfigOutput '"beta"' config.nodes.foo.settingsDict.c ./deferred-module.nix
+ # errors from the default module are reported with accurate location
+ checkConfigError 'In `the-file-that-contains-the-bad-config.nix, via option default'\'': "bogus"' config.nodes.foo.bottom ./deferred-module.nix
++checkConfigError '.*lib/tests/modules/deferred-module-error.nix, via option deferred [(]:anon-1:anon-1:anon-1[)] does not look like a module.' config.result ./deferred-module-error.nix
  
--    Module authors can use its value, which is always a list of module values,
--    in `imports` or in `submoduleWith`'s `modules` parameter.
-+    Module authors can use its value in `imports`, in `submoduleWith`'s `modules`
-+    or in `evalModules`' `modules` parameter, among other places.
-+
-     Note that `imports` must be evaluated before the module fixpoint. Because
-     of this, deferred modules can only be imported into "other" fixpoints, such
-     as submodules.
-diff --git a/nixos/doc/manual/from_md/development/option-types.section.xml b/nixos/doc/manual/from_md/development/option-types.section.xml
-index 820646be671f..e3d161e4d351 100644
---- a/nixos/doc/manual/from_md/development/option-types.section.xml
-+++ b/nixos/doc/manual/from_md/development/option-types.section.xml
-@@ -441,14 +441,18 @@
-             It can be set multiple times.
-           </para>
-           <para>
--            Module authors can use its value, which is always a list of
--            module values, in <literal>imports</literal> or in
--            <literal>submoduleWith</literal>’s
--            <literal>modules</literal> parameter. Note that
--            <literal>imports</literal> must be evaluated before the
--            module fixpoint. Because of this, deferred modules can only
--            be imported into <quote>other</quote> fixpoints, such as
--            submodules.
-+            Module authors can use its value in
-+            <literal>imports</literal>, in
-+            <literal>submoduleWith</literal><quote>s
-+            <literal>modules</literal> or in
-+            <literal>evalModules</literal></quote>
-+            <literal>modules</literal> parameter, among other places.
-+          </para>
-+          <para>
-+            Note that <literal>imports</literal> must be evaluated
-+            before the module fixpoint. Because of this, deferred
-+            modules can only be imported into <quote>other</quote>
-+            fixpoints, such as submodules.
-           </para>
-           <para>
-             One use case for this type is the type of a
+ # Check the file location information is propagated into submodules
+ checkConfigOutput the-file.nix config.submodule.internalFiles.0 ./submoduleFiles.nix
+diff --git a/lib/tests/modules/deferred-module-error.nix b/lib/tests/modules/deferred-module-error.nix
+new file mode 100644
+index 000000000000..d48ae092e8fe
+--- /dev/null
++++ b/lib/tests/modules/deferred-module-error.nix
+@@ -0,0 +1,20 @@
++{ config, lib, ... }:
++let
++  inherit (lib) types mkOption setDefaultModuleLocation evalModules;
++  inherit (types) deferredModule lazyAttrsOf submodule str raw enum;
++in
++{
++  options = {
++    deferred = mkOption {
++      type = deferredModule;
++    };
++    result = mkOption {
++      default = (evalModules { modules = [ config.deferred ]; }).config.result;
++    };
++  };
++  config = {
++    deferred = { ... }:
++      # this should be an attrset, so this fails
++      true;
++  };
++}
