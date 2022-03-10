@@ -1,38 +1,23 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mate-utils pulls inkscape to the system
-Date: Thu, 10 Mar 2022 18:33:32 +0000
-Message-ID: <163590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pip-audit: init at 2.0.0
+Date: Thu, 10 Mar 2022 18:33:49 +0000
+Message-ID: <163588.rc824031524@nixpkgs.nixlore.dev>
+In-Reply-To: <163588@nixpkgs.nixlore.dev>
+References: <163588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163590
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163588#discussion_r824031524
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-It seems, inkscape is a build-only dependency of mate-utils, but wrapGAppHook makes it a runtime dependency
+> diff --git a/pkgs/development/python-modules/resolvelib/default.nix b/pkgs/development/python-modules/resolvelib/default.nix
+> @@ -12,13 +13,16 @@ buildPythonPackage rec {
+>    # is compatible with Ansible
+>    # https://github.com/NixOS/nixpkgs/pull/128636
+>    # https://github.com/ansible/ansible/blob/devel/requirements.txt
+> -  version = "0.5.5";
+> +  version = "0.8.1";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install mate-utils
-
-### Expected behavior
-mate-utils doesn't pull inkscape
-
-### Notify maintainers
-@johannesloetzsch @romildo
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.16.8-zen1, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.7.0pre20220221_caf5172`
- - channels(root): `"nixos-22.05pre338578.a2e281f5770"`
- - nixpkgs: `/etc/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163590
+Did you read the comment above?
