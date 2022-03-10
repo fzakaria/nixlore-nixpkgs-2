@@ -1,31 +1,25 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] soundfile: Fix build on aarch64-darwin
-Date: Thu, 10 Mar 2022 12:08:19 +0000
-Message-ID: <161668.rc823650904@nixpkgs.nixlore.dev>
-In-Reply-To: <161668.rc818039606@nixpkgs.nixlore.dev>
-References: <161668@nixpkgs.nixlore.dev> <161668.rc818039606@nixpkgs.nixlore.dev>
+Date: Thu, 10 Mar 2022 12:26:54 +0000
+Message-ID: <161668.rc823665061@nixpkgs.nixlore.dev>
+In-Reply-To: <161668.patch.cc7fe816c31d@nixpkgs.nixlore.dev>
+References: <161668@nixpkgs.nixlore.dev> <161668.patch.cc7fe816c31d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668#discussion_r823650904
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161668#discussion_r823665061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/soundfile/aarch64-darwin.patch b/pkgs/development/python-modules/soundfile/aarch64-darwin.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index b275081..517ef2a 100644
-> +--- a/setup.py
-> ++++ b/setup.py
-> +@@ -16,6 +16,7 @@ MACOSX_VERSIONS = '.'.join([
-> +     'macosx_10_6_intel',
-> +     'macosx_10_9_intel',
-> +     'macosx_10_9_x86_64',
-> ++    'macosx_11_0_arm64',
+> diff --git a/pkgs/development/python-modules/soundfile/default.nix b/pkgs/development/python-modules/soundfile/default.nix
+> @@ -12,29 +13,38 @@
+>  buildPythonPackage rec {
+>    pname = "soundfile";
+>    version = "0.10.3.post1";
+> +  # https://github.com/bastibe/PySoundFile/issues/157
+> +  disabled = isPyPy ||  stdenv.isi686;
 
-> this isn't nix-specific, do you mind creating an upstream patch?
-> 
-> best would to then use `fetchpatch` to pull from the PR
-
-Done, please review the new changes.
+```suggestion
+  disabled = isPyPy || stdenv.isi686;
+```
