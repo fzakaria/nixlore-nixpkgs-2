@@ -1,37 +1,19 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 91.6.2 -> 91.7.0
-Date: Thu, 10 Mar 2022 06:51:46 +0000
-Message-ID: <163539.patch.5364044fd7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <163539@nixpkgs.nixlore.dev>
-References: <163539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 1.1.0 -> 1.1.1
+Date: Thu, 10 Mar 2022 06:54:07 +0000
+Message-ID: <163507.r905385796@nixpkgs.nixlore.dev>
+In-Reply-To: <163507@nixpkgs.nixlore.dev>
+References: <163507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163539/commits/5364044fd7bfd55aea4212b87bd662b429f72ffb
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163507#pullrequestreview-905385796
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 40685e7b19b4..3ab0c58ecc5e 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -10,12 +10,12 @@ in
- rec {
-   thunderbird = common rec {
-     pname = "thunderbird";
--    version = "91.6.2";
-+    version = "91.7.0";
-     application = "comm/mail";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "eb1cb06390694872e37830991e16d1e0bd3259cd1fedfed86fd24901f190bc9c274fc1a85cfbba01a0c9cac0d422b62a9b1062d8ba1770fd25bf99528f6df9e0";
-+      sha512 = "2afaee16f155edcb0bdb46ebe282a733cf041ec6f562aebd06f8b675e46917f6f500fcc532fc54d74f3f4b0b489a88934a2c6c304f849873de4bc2690b9056a0";
-     };
-     patches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
