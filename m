@@ -1,38 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yq-go: 4.21.1 -> 4.22.1
-Date: Thu, 10 Mar 2022 11:51:17 +0000
-Message-ID: <163555.patch.139b28e27429@nixpkgs.nixlore.dev>
-In-Reply-To: <163555@nixpkgs.nixlore.dev>
-References: <163555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jless: 0.7.2 -> 0.8.0
+Date: Thu, 10 Mar 2022 11:53:30 +0000
+Message-ID: <163550.rc823639595@nixpkgs.nixlore.dev>
+In-Reply-To: <163550.patch.24ed50d115b1@nixpkgs.nixlore.dev>
+References: <163550@nixpkgs.nixlore.dev> <163550.patch.24ed50d115b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163555/commits/139b28e27429b3b93faefbd8875313574ec27004
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163550#discussion_r823639595
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yq-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/jless/default.nix b/pkgs/development/tools/jless/default.nix
+> @@ -1,21 +1,27 @@
+> [...]
+> -    sha256 = "sha256-IK+EllkctdhIYuzj7eLjadxKoutICPeSXAjLMFiRjmo=";
+> +    sha256 = "sha256-NB/s29M46mVhTsJWFYnBgJjSjUVbfdmuz69VdpVuR7c=";
+>    };
+>  
+> -  cargoSha256 = "sha256-CAyKWwtMq5UOODVRrpVHrhlep2wqG434dMGeYV2FSZY=";
+> +  cargoSha256 = "sha256-cPj9cTRhWK/YU8Cae63p4Vm5ohB1IfGL5fu7yyFGSXA=";
+> +
+> +  nativeBuildInputs = lib.optionals stdenv.isLinux [ python3 ];
 
-diff --git a/pkgs/development/tools/yq-go/default.nix b/pkgs/development/tools/yq-go/default.nix
-index bfe18fc4758c..e8cd2a134fd4 100644
---- a/pkgs/development/tools/yq-go/default.nix
-+++ b/pkgs/development/tools/yq-go/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "yq-go";
--  version = "4.21.1";
-+  version = "4.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "mikefarah";
-     repo = "yq";
-     rev = "v${version}";
--    sha256 = "sha256-283xe7FVHYSsRl4cZD7WDzIW1gqNAFsNrWYJkthZheU=";
-+    sha256 = "sha256-+yVf9pSK2cH/d5fdaGSBrjce8vVqE9XMpZSI8s4xoJI=";
-   };
- 
-   vendorSha256 = "sha256-F11FnDYJ59aKrdRXDPpKlhX52yQXdaN1sblSkVI2j9w=";
+I don't see why python3 would be needed at build time for jless? Can you explain why you needed to add this?
