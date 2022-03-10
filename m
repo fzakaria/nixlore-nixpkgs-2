@@ -1,41 +1,57 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snes9x-gtk: 1.60 -> 1.61
-Date: Thu, 10 Mar 2022 21:27:27 +0000
-Message-ID: <163613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snes9x-gtk: 1.60 -> 1.61
+Date: Thu, 10 Mar 2022 21:27:28 +0000
+Message-ID: <163613.patch.2eb1352684d5@nixpkgs.nixlore.dev>
+In-Reply-To: <163613@nixpkgs.nixlore.dev>
+References: <163613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163613/commits/2eb1352684d51fca6aa2b73fdb1511ebfa90fd17
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/snes9xgit/snes9x/releases/tag/1.61
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163613
-base-commit: f6b9f8ee107d9bcf09babc95112d59166071e19e
+ pkgs/applications/emulators/snes9x-gtk/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/emulators/snes9x-gtk/default.nix b/pkgs/applications/emulators/snes9x-gtk/default.nix
+index 27f3400cc0b1..ff7df4b09440 100644
+--- a/pkgs/applications/emulators/snes9x-gtk/default.nix
++++ b/pkgs/applications/emulators/snes9x-gtk/default.nix
+@@ -1,19 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, wrapGAppsHook
+-, SDL2, zlib, gtk3, libxml2, libXv, libepoxy, minizip, pulseaudio, portaudio }:
++{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, wrapGAppsHook, alsa-lib
++, SDL2, zlib, gtkmm3, libXv, libepoxy, minizip, pulseaudio, portaudio }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "snes9x-gtk";
+-  version = "1.60";
++  version = "1.61";
+ 
+   src = fetchFromGitHub {
+     owner = "snes9xgit";
+     repo = "snes9x";
+     rev = version;
+-    sha256 = "12hpn7zcdvp30ldpw2zf115yjqv55n1ldjbids7vx0lvbpr06dm1";
++    fetchSubmodules = true;
++    sha256 = "1kay7aj30x0vn8rkylspdycydrzsc0aidjbs0dd238hr5hid723b";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wrapGAppsHook ];
+-  buildInputs = [ SDL2 zlib gtk3 libxml2 libXv libepoxy minizip pulseaudio portaudio ];
++  buildInputs = [ alsa-lib SDL2 zlib gtkmm3 libXv libepoxy minizip pulseaudio portaudio ];
+ 
+   preConfigure = "cd gtk";
+ 
+@@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+     # see https://github.com/snes9xgit/snes9x/blob/master/LICENSE for exact details
+     license = licenses.unfreeRedistributable;
+-    maintainers = with maintainers; [ qknight ];
++    maintainers = with maintainers; [ qknight xfix ];
+     platforms = platforms.linux;
+   };
+ }
