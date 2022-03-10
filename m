@@ -1,86 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/41] trustedGrub: switch to fetchFromGitHub
-Date: Thu, 10 Mar 2022 17:15:15 +0000
-Message-ID: <163582.patch.c0e4a932cdf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/41] gosu: switch to fetchFromGitHub
+Date: Thu, 10 Mar 2022 17:15:16 +0000
+Message-ID: <163582.patch.2653975e7174@nixpkgs.nixlore.dev>
 In-Reply-To: <163582@nixpkgs.nixlore.dev>
 References: <163582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/c0e4a932cdf7a9f8d346c8fbb5ab309ead239beb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582/commits/2653975e7174c7e9191446d6383e030f1394db6e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/grub/trusted.nix | 46 +++++++++++++++++++++-----------
- 1 file changed, 30 insertions(+), 16 deletions(-)
+ pkgs/tools/misc/gosu/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/grub/trusted.nix b/pkgs/tools/misc/grub/trusted.nix
-index 13f3c42faa46..4947949ac5bb 100644
---- a/pkgs/tools/misc/grub/trusted.nix
-+++ b/pkgs/tools/misc/grub/trusted.nix
-@@ -1,5 +1,20 @@
--{ lib, stdenv, fetchurl, fetchgit, fetchpatch, autogen, flex, bison, python2, autoconf, automake
--, gettext, ncurses, libusb-compat-0_1, freetype, qemu, lvm2
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchFromGitHub
-+, fetchpatch
-+, autogen
-+, flex
-+, bison
-+, python2
-+, autoconf
-+, automake
-+, gettext
-+, ncurses
-+, libusb-compat-0_1
-+, freetype
-+, qemu
-+, lvm2
- , for_HP_laptop ? false
- }:
+diff --git a/pkgs/tools/misc/gosu/default.nix b/pkgs/tools/misc/gosu/default.nix
+index 033883ab1c8c..d4c233007d26 100644
+--- a/pkgs/tools/misc/gosu/default.nix
++++ b/pkgs/tools/misc/gosu/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, buildGoPackage, fetchgit }:
++{ lib, buildGoPackage, fetchFromGitHub }:
  
-@@ -32,17 +47,15 @@ stdenv.mkDerivation rec {
-   pname = "trustedGRUB2";
-   inherit version;
+ buildGoPackage rec {
+   pname = "gosu";
+-  version = "2017-05-09";
+-  rev = "e87cf95808a7b16208515c49012aa3410bc5bba8";
++  version = "unstable-2017-05-09";
  
--  src = if for_HP_laptop
--        then fetchgit {
--          url = "https://github.com/Sirrix-AG/TrustedGRUB2";
--          rev = "ab483d389bda3115ca0ae4202fd71f2e4a31ad41";
--          sha256 = "1760d9hsnqkdvlag9nn8f613mqhnsxmidgvdkpmb37b0yi7p6lhz";
--        }
--        else fetchgit {
--          url = "https://github.com/Sirrix-AG/TrustedGRUB2";
--          rev = "1ff54a5fbe02ea01df5a7de59b1e0201e08d4f76";
--          sha256 = "0yrfwx67gpg9gij5raq0cfbx3jj769lkg3diqgb7i9n86hgcdh4k";
--        };
+   goPackagePath = "github.com/tianon/gosu";
+ 
+-  src = fetchgit {
+-    inherit rev;
+-    url = "https://github.com/tianon/gosu";
+-    sha256 = "1qp1cfx0hrr4qlnh7rhjb4xlxv9697flmgzzl6jcdkrpk1f0bz8m";
 +  src = fetchFromGitHub {
-+    owner = "Sirrix-AG";
-+    repo = "TrustedGRUB2";
-+    rev = version;
-+    sha256 =
-+      if for_HP_laptop
-+      then "sha256-H1JzT/RgnbHqnW2/FmvXFuI6gnHI2vQU3W1iq2FqwJw="
-+      else "sha256-k8DGHjTIpnjWw7GNN2kyR8rRl2MAq1xkfOndd0znLns=";
-+  };
++    owner = "tianon";
++    repo = "gosu";
++    rev = "e87cf95808a7b16208515c49012aa3410bc5bba8";
++    sha256 = "sha256-Ff0FXJg3z8akof+/St1JJu1OO1kS5gMtxSRnCLpj4eI=";
+   };
  
-   nativeBuildInputs = [ autogen flex bison python2 autoconf automake ];
-   buildInputs = [ ncurses libusb-compat-0_1 freetype gettext lvm2 ]
-@@ -91,9 +104,10 @@ stdenv.mkDerivation rec {
-   ];
- 
-   # save target that grub is compiled for
--  grubTarget = if inPCSystems
--               then "${pcSystems.${stdenv.hostPlatform.system}.target}-pc"
--               else "";
-+  grubTarget =
-+    if inPCSystems
-+    then "${pcSystems.${stdenv.hostPlatform.system}.target}-pc"
-+    else "";
- 
-   doCheck = false;
-   # On -j16 races with early header creation:
+   goDeps = ./deps.nix;
