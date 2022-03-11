@@ -1,33 +1,57 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] vscode-extensions.pkief.material-icon-theme: 4.12.1 -> 4.14.1
-Date: Fri, 11 Mar 2022 00:04:32 +0000
-Message-ID: <163634.patch.0d53894a8f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <163634@nixpkgs.nixlore.dev>
-References: <163634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Export all nixos/modules/profiles from nixpkgs flake
+Date: Fri, 11 Mar 2022 00:08:20 +0000
+Message-ID: <163635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163634/commits/0d53894a8f2ce68a2556ef3316cb2498109d016a
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163635
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index aeb358a44c05..e9054f944e76 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1659,8 +1659,8 @@ let
-         mktplcRef = {
-           name = "material-icon-theme";
-           publisher = "PKief";
--          version = "4.12.1";
--          sha256 = "sha256-pmWnnZrdk6zb8YFG5ESgK4k875hgeseWyzkA9YUjg7A=";
-+          version = "4.14.1";
-+          sha256 = "sha256-OHXi0EfeyKMeFiMU5yg0aDoWds4ED0lb+l6T12XZ3LQ=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Exports profiles [described in the manual](https://nixos.org/manual/nixos/stable/index.html#ch-profiles) from the nixpkgs flake as `nixosModules`.
+
+It cleans up the current somewhat inconvenient source code reference of profiles
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-21.11";
+  };
+  outputs = { self, nixpkgs }: {
+    nixosConfigurations.my-desktop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        "${nixpkgs}/nixos/modules/profiles/hardened"  # <-
+        ./configuration.nix
+      ];
+    };
+  };
+}
+```
+Into a more cleanly referenced nixos module:
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-21.11";
+  };
+  outputs = { self, nixpkgs }: {
+    nixosConfigurations.my-desktop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        nixpkgs.nixosModules.hardened  # <-
+        ./configuration.nix
+      ];
+    };
+  };
+}
+```
+It also provides a bit more guidance to people who previously relied on `<nixpkgs/nixos/modules/profiles/hardened.nix>` via `NIX_PATH` and are transitioning to flakes.
+
+This was also suggested in the PR where `nixpkgs.nixosModules.notDetected` was exported https://github.com/NixOS/nixpkgs/pull/68897/commits/26e4d09c9cd847a0453d3edb730b9dfe3b1add57#r336158169.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163635
+base-commit: 767b5c1730fb13d7dc52b7eafefa29fdb3c1b36a
