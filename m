@@ -1,18 +1,19 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchbay: init at 8.1.0
-Date: Fri, 11 Mar 2022 22:20:11 +0000
-Message-ID: <163692.c1065583671@nixpkgs.nixlore.dev>
-In-Reply-To: <163692@nixpkgs.nixlore.dev>
-References: <163692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add cigrainger
+Date: Fri, 11 Mar 2022 22:23:01 +0000
+Message-ID: <163706.r907836746@nixpkgs.nixlore.dev>
+In-Reply-To: <163706@nixpkgs.nixlore.dev>
+References: <163706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163692#issuecomment-1065583671
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163706#pullrequestreview-907836746
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya ! Nice one :) 
-seems to be building and launching for me, on nixos on amd64 :)
+Approved.
 
-As for the package definition - would it be worth trying to compile from source ?
+Thanks ❤️
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
