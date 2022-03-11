@@ -1,19 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: add cigrainger
-Date: Fri, 11 Mar 2022 22:23:01 +0000
-Message-ID: <163706.r907836746@nixpkgs.nixlore.dev>
+Date: Fri, 11 Mar 2022 22:35:48 +0000
+Message-ID: <163706.r907852114@nixpkgs.nixlore.dev>
 In-Reply-To: <163706@nixpkgs.nixlore.dev>
 References: <163706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163706#pullrequestreview-907836746
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163706#pullrequestreview-907852114
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks ❤️
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Reviewed-by: samuela <samuela@users.noreply.github.com>
