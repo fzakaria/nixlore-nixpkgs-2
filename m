@@ -1,23 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: allow tor to read resolv.conf when using resolved
-Date: Thu, 10 Mar 2022 19:04:25 +0000
-Message-ID: <161818.rc824061729@nixpkgs.nixlore.dev>
-In-Reply-To: <161818.rc820900888@nixpkgs.nixlore.dev>
-References: <161818@nixpkgs.nixlore.dev> <161818.rc820900888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby: specify RUBY_REVISION
+Date: Fri, 11 Mar 2022 03:07:39 +0000
+Message-ID: <161801.c1064727080@nixpkgs.nixlore.dev>
+In-Reply-To: <161801@nixpkgs.nixlore.dev>
+References: <161801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161818#discussion_r824061729
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161801#issuecomment-1064727080
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -1008,7 +1008,7 @@ in
->          #InaccessiblePaths = [ "-+${runDir}/root" ];
->          UMask = "0066";
->          BindPaths = [ stateDir ];
-> -        BindReadOnlyPaths = [ storeDir "/etc" ];
-> +        BindReadOnlyPaths = [ storeDir "/etc" ] ++ lib.optional config.services.resolved.enable "/run/systemd/resolve/stub-resolv.conf";
+My initial change was the make the smallest possible change to fix the value of `RUBY_REVISION`. Now that I've had more time to look at this, I think I prefer always building from the tarball which includes a pre-generated value. I don't see any value to building from git, but if I'm missing something important please let me know.
 
-Under which circumstances could the symlink link to `/run/systemd/resolve/resolv.conf`? I didn't find anything in Nixpkgs.
+The build failures from the tarball are all related to installing the bundled gems. The current nixpkgs build does not include the bundled gems (they're not included in the git repo). "Bundled" gems are not guaranteed to be present in a ruby install (unlike "Default" gems). If we always build from the tarball and skip the bundled gems, we can simplify the build and get a correct `RUBY_REVISION` from upstream.
