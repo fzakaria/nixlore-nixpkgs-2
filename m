@@ -1,27 +1,40 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "micahcc" <micahcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blender: 2.93.5 -> 3.0.0, keep old as blender_2_93, refactor, support wayland
-Date: Thu, 10 Mar 2022 10:15:31 +0000
-Message-ID: <148550.rc823560069@nixpkgs.nixlore.dev>
-In-Reply-To: <148550.patch.26f71bc30665@nixpkgs.nixlore.dev>
-References: <148550@nixpkgs.nixlore.dev> <148550.patch.26f71bc30665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging] gfortran: default to same gcc version as stdenv
+Date: Fri, 11 Mar 2022 18:54:12 +0000
+Message-ID: <148539.c1065397607@nixpkgs.nixlore.dev>
+In-Reply-To: <148539@nixpkgs.nixlore.dev>
+References: <148539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148550#discussion_r823560069
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148539#issuecomment-1065397607
+X-GitHub-Login: micahcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -1,170 +1,159 @@
-> [...]
-> +
-> +, colladaSupport ? true
-> +, opencollada
-> +
-> +, spaceNavSupport ? stdenv.isLinux
-> +, libspnav
-> +
-> +, waylandSupport ? false
+This is a pretty big deal, this should be merged immediately. Example of an issue that can arise from this:
 
-Is wayland support mutually exclusive with X11 support? if not, I'd rather default this to `stdenv.isLinux`
+```
+python
+>>> import scipy.spatial
+>>> import torch
+```
+```
+$ pgrep -f -a python
+15935 /nix/store/afi0ysqw20yiiw2gr2d28dx40bc4ddf8-python3-3.9.10/bin/python
+python  15935 micahc  mem    REG  254,0   1952240 35015494 /nix/store/v4i14fk4ddy86jcw0k4s1n2d91p2m3dk-gfortran-9.3.0-lib/lib/libstdc++.so.6.0.28
+$ lsof -p 15935 | grep libstd
+```
+
+```
+python
+>>> import torch
+```
+
+```
+$ pgrep -f -a python
+16636 /nix/store/afi0ysqw20yiiw2gr2d28dx40bc4ddf8-python3-3.9.10/bin/python
+python  16636 micahc  mem    REG  254,0   1903088 34770303 /nix/store/ndnqiz3nnifj1blhg9q626xlmkqq1nmh-gcc-10.3.0-lib/lib/libstdc++.so.6.0.28
+```
+
+This means that torch when imported after scipy.spatial will get a difference libstdc++ than it was compiled with. I haven't tested everything in torch, but I can guarantee you there are bugs when this occurs. I suspect this probably happens in many places with code that is compiled with both stdenv and gfortran.
