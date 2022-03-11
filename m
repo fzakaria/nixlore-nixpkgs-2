@@ -1,83 +1,31 @@
-From: "Jeremy Kolb" <jkolb@ara.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] open-vm-tools: 11.3.5 -> 12.0.0
-Date: Fri, 11 Mar 2022 16:47:20 +0000
-Message-ID: <163685.patch.ff614973c588@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/applications/virtualization/open-vm-tools/default.nix
+Date: Fri, 11 Mar 2022 16:47:21 +0000
+Message-ID: <163685.patch.435a197faa52@nixpkgs.nixlore.dev>
 In-Reply-To: <163685@nixpkgs.nixlore.dev>
 References: <163685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163685/commits/ff614973c5889f4308e92d39a8c2f70626d0ec5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163685/commits/435a197faa52844b1d101c12f1be6214ac8a729f
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switches to fuse3 and applies a patch for array out of bounds
-
-See https://github.com/vmware/open-vm-tools/blob/master/ReleaseNotes.md
 ---
- .../virtualization/open-vm-tools/default.nix  | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ pkgs/applications/virtualization/open-vm-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index c3721bbe36e5..8fe161ed4b37 100644
+index 8fe161ed4b37..6018608a3f16 100644
 --- a/pkgs/applications/virtualization/open-vm-tools/default.nix
 +++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook
--, bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, makeWrapper, autoreconfHook
-+, bash, fuse3, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
- , libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
- , pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
- , libdrm, udev
-@@ -8,13 +8,13 @@
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     # Will be fixed in the release after 12.0.0
+     (fetchpatch {
+       url = "https://github.com/vmware/open-vm-tools/commit/de6d129476724668b8903e2a87654f50ba21b1b2.patch";
+-      sha256 = "1xn76idqqilabmcr53h3skff3zb683kw3863im72aj04s6mzp40l";
++      sha256 = "1cqhm868g40kcp8qzzwq10zd4bah9ypaw1qawnli5d240mlkpfhh";
+     })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "open-vm-tools";
--  version = "11.3.5";
-+  version = "12.0.0";
- 
-   src = fetchFromGitHub {
-     owner  = "vmware";
-     repo   = "open-vm-tools";
-     rev    = "stable-${version}";
--    sha256 = "03fahljrijq4ij8a4v8d7806mpf22ppkgr61n5s974g3xfdvpl13";
-+    sha256 = "sha256-agWTGf8x6bxZ7S5bU2scHt8IdLLe/hZdaEMfHIK9d8U=";
-   };
- 
-   sourceRoot = "${src.name}/open-vm-tools";
-@@ -22,10 +22,24 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
--  buildInputs = [ fuse glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
-+  buildInputs = [ fuse3 glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
-       ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
- 
-+  patches = [
-+    # glibc 2.35 and GCC 11 & 12 reporting possible array bounds overflow
-+    # Will be fixed in the release after 12.0.0
-+    (fetchpatch {
-+      url = "https://github.com/vmware/open-vm-tools/commit/de6d129476724668b8903e2a87654f50ba21b1b2.patch";
-+      sha256 = "1xn76idqqilabmcr53h3skff3zb683kw3863im72aj04s6mzp40l";
-+    })
-+  ];
-+
-+  prePatch = ''
-+    cd ..
-+  '';
-+
-   postPatch = ''
-+     cd open-vm-tools
-      sed -i 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' Makefile.am
-      sed -i 's,^confdir = ,confdir = ''${prefix},' scripts/Makefile.am
-      sed -i 's,usr/bin,''${prefix}/usr/bin,' scripts/Makefile.am
-@@ -43,6 +57,7 @@ stdenv.mkDerivation rec {
-     "--without-kernel-modules"
-     "--without-xmlsecurity"
-     "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
-+    "--with-fuse=fuse3"
-   ] ++ lib.optional (!withX) "--without-x";
- 
-   enableParallelBuilding = true;
