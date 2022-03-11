@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cburstedde" <cburstedde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.package: only call toDerivation when necessary
-Date: Fri, 11 Mar 2022 10:56:45 +0000
-Message-ID: <163443.merged.1646996205@nixpkgs.nixlore.dev>
-In-Reply-To: <163443@nixpkgs.nixlore.dev>
-References: <163443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.16.4 -> 3.16.5
+Date: Fri, 11 Mar 2022 11:49:42 +0000
+Message-ID: <163461.r907118249@nixpkgs.nixlore.dev>
+In-Reply-To: <163461@nixpkgs.nixlore.dev>
+References: <163461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163443
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163461#pullrequestreview-907118249
+X-GitHub-Login: cburstedde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a15fbdb88f38800c8e554772a12de8031815802a.
+Approved.
+
+Seems standard procedure.
+
+Reviewed-by: cburstedde <cburstedde@users.noreply.github.com>
