@@ -1,17 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.19.3
-Date: Fri, 11 Mar 2022 16:15:08 +0000
-Message-ID: <163670.r907433992@nixpkgs.nixlore.dev>
-In-Reply-To: <163670@nixpkgs.nixlore.dev>
-References: <163670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: fix eval
+Date: Fri, 11 Mar 2022 16:15:50 +0000
+Message-ID: <163672.c1065264256@nixpkgs.nixlore.dev>
+In-Reply-To: <163672@nixpkgs.nixlore.dev>
+References: <163672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163670#pullrequestreview-907433992
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163672#issuecomment-1065264256
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: milahu <milahu@users.noreply.github.com>
+When evaluating with `pkgs/top-level/packages-config.nix`, see https://github.com/NixOS/nixpkgs/pull/156870
