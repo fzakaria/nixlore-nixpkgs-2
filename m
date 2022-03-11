@@ -1,15 +1,20 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/stunnel: Make free-form
-Date: Fri, 11 Mar 2022 22:45:04 +0000
-Message-ID: <152065.c1065610551@nixpkgs.nixlore.dev>
-In-Reply-To: <152065@nixpkgs.nixlore.dev>
-References: <152065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] funkwhale: init at 1.2.1
+Date: Fri, 11 Mar 2022 22:47:54 +0000
+Message-ID: <152160.rc825175101@nixpkgs.nixlore.dev>
+In-Reply-To: <152160.rc825159736@nixpkgs.nixlore.dev>
+References: <152160@nixpkgs.nixlore.dev> <152160.rc825159736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152065#issuecomment-1065610551
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152160#discussion_r825175101
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@martinetd, @chkno -- Eh, actually it's not so bad.  Now updated to use `generators.toINI`.  Thanks!
+> diff --git a/pkgs/servers/web-apps/funkwhale/update.sh b/pkgs/servers/web-apps/funkwhale/update.sh
+> @@ -0,0 +1,36 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i oil -p jq sd nix-prefetch-git ripgrep moreutils oil nixUnstable prefetch-yarn-deps
+
+No, thanks for noticing.
