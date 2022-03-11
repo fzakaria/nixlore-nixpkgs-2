@@ -1,22 +1,26 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python39Packages.oci: 2.56.0 -> 2.60.0, oci-cli: 3.5.0 -> 3.6.0, lexicon: 3.9.0 -> 3.9.4
-Date: Fri, 11 Mar 2022 23:13:07 +0000
-Message-ID: <163010.c1065624959@nixpkgs.nixlore.dev>
-In-Reply-To: <163010@nixpkgs.nixlore.dev>
-References: <163010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk8: 8u272-b10 -> 8u322-ga
+Date: Fri, 11 Mar 2022 23:48:20 +0000
+Message-ID: <162902.r907894612@nixpkgs.nixlore.dev>
+In-Reply-To: <162902@nixpkgs.nixlore.dev>
+References: <162902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163010#issuecomment-1065624959
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162902#pullrequestreview-907894612
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM.
 
-- lexicon
-- oci-cli
-- python310Packages.oci
-- python39Packages.oci
+Tested:
+
+- Simple Swing application.
+- Simple AWT application.
+- Nashhorn REPL.
+- Comparison of directory contents between 8u272-b10 and 8u322-ga.
+
+Reviewed-by: taku0 <taku0@users.noreply.github.com>
