@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates 2022-03-02
-Date: Fri, 11 Mar 2022 15:33:17 +0000
-Message-ID: <162538.rc824828261@nixpkgs.nixlore.dev>
-In-Reply-To: <162538@nixpkgs.nixlore.dev>
-References: <162538@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_libsecret:_0.20.4_=E2=86=92_0.20.5?=
+Date: Fri, 11 Mar 2022 17:10:12 +0000
+Message-ID: <162221.merged.1647018612@nixpkgs.nixlore.dev>
+In-Reply-To: <162221@nixpkgs.nixlore.dev>
+References: <162221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162538#discussion_r824828261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162221
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
-> @@ -45,14 +47,22 @@ buildPythonPackage rec {
-> [...]
->  
->    checkInputs = [
-> +    # avoid infinite recursion pylint -> isort -> pylama
-> +    (pylint.override {
-> +      isort = isort.overridePythonAttrs (old: {
-> +        doCheck = false;
-> +      });
-> +    })
-
-Normally we put this kind of stuff into pythonPackages.
+Merged into staging as 7e02dcb5bc3e70fedc62f0acd85b5c52dea842d6.
