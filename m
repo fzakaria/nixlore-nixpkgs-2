@@ -1,12 +1,12 @@
 From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.32 -> 2.33.2
-Date: Fri, 11 Mar 2022 01:01:44 +0000
-Message-ID: <163196.c1064667298@nixpkgs.nixlore.dev>
-In-Reply-To: <163196@nixpkgs.nixlore.dev>
-References: <163196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reicast: remove && flycast: init at 1.2
+Date: Fri, 11 Mar 2022 01:01:45 +0000
+Message-ID: <163209.c1064667306@nixpkgs.nixlore.dev>
+In-Reply-To: <163209@nixpkgs.nixlore.dev>
+References: <163209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163196#issuecomment-1064667298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163209#issuecomment-1064667306
 X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
