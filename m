@@ -1,57 +1,56 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/pomerium: avoid blocking when renewing ACME certificates
-Date: Fri, 11 Mar 2022 14:09:51 +0000
-Message-ID: <163673.patch.3004e58f6a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pomerium: note changes in packaging in 22.05 release notes
+Date: Fri, 11 Mar 2022 14:09:52 +0000
+Message-ID: <163673.patch.c19e76b29f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <163673@nixpkgs.nixlore.dev>
 References: <163673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163673/commits/3004e58f6a0817080f40db34dc96fdf4d5da6c18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163673/commits/c19e76b29f7bd0d225ab89feb0a3726676f915c8
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/pomerium.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../manual/from_md/release-notes/rl-2205.section.xml   | 10 ++++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md      |  5 +++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/pomerium.nix b/nixos/modules/services/web-servers/pomerium.nix
-index 2bc7d01c7c28..0b460755f50e 100644
---- a/nixos/modules/services/web-servers/pomerium.nix
-+++ b/nixos/modules/services/web-servers/pomerium.nix
-@@ -69,11 +69,16 @@ in
-         CERTIFICATE_KEY_FILE = "key.pem";
-       };
-       startLimitIntervalSec = 60;
-+      script = ''
-+        if [[ -v CREDENTIALS_DIRECTORY ]]; then
-+          cd "$CREDENTIALS_DIRECTORY"
-+        fi
-+        exec "${pkgs.pomerium}/bin/pomerium" -config "${cfgFile}"
-+      '';
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 9cf27e56827a..333994c0957d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1322,6 +1322,16 @@
+           warning.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>pomerium-cli</literal> command has been moved out
++          of the <literal>pomerium</literal> package into the
++          <literal>pomerium-cli</literal> package, following upstream’s
++          repository split. If you are using the
++          <literal>pomerium-cli</literal> command, you should now
++          install the <literal>pomerium-cli</literal> package.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The option
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 58a1b23d17bf..222c101a2842 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -479,6 +479,11 @@ In addition to numerous new and upgraded packages, this release has the followin
+   Reason is that the old name has been deprecated upstream.
+   Using the old option name will still work, but produce a warning.
  
-       serviceConfig = {
-         DynamicUser = true;
-         StateDirectory = [ "pomerium" ];
--        ExecStart = "${pkgs.pomerium}/bin/pomerium -config ${cfgFile}";
- 
-         PrivateUsers = false;  # breaks CAP_NET_BIND_SERVICE
-         MemoryDenyWriteExecute = false;  # breaks LuaJIT
-@@ -99,7 +104,6 @@ in
-         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
- 
--        WorkingDirectory = mkIf (cfg.useACMEHost != null) "$CREDENTIALS_DIRECTORY";
-         LoadCredential = optionals (cfg.useACMEHost != null) [
-           "fullchain.pem:/var/lib/acme/${cfg.useACMEHost}/fullchain.pem"
-           "key.pem:/var/lib/acme/${cfg.useACMEHost}/key.pem"
-@@ -124,7 +128,7 @@ in
-         Type = "oneshot";
-         TimeoutSec = 60;
-         ExecCondition = "/run/current-system/systemd/bin/systemctl -q is-active pomerium.service";
--        ExecStart = "/run/current-system/systemd/bin/systemctl restart pomerium.service";
-+        ExecStart = "/run/current-system/systemd/bin/systemctl --no-block restart pomerium.service";
-       };
-     };
-   });
++- The `pomerium-cli` command has been moved out of the `pomerium` package into
++  the `pomerium-cli` package, following upstream's repository split. If you are
++  using the `pomerium-cli` command, you should now install the `pomerium-cli`
++  package.
++
+ - The option
+   [services.networking.networkmanager.enableFccUnlock](#opt-networking.networkmanager.enableFccUnlock)
+   was added to support FCC unlock procedures. Since release 1.18.4, the ModemManager
