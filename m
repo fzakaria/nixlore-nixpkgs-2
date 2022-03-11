@@ -1,17 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mvisonneau" <mvisonneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] QtRvSim: init at 0.9.1
-Date: Fri, 11 Mar 2022 13:51:33 +0000
-Message-ID: <163128.c1065132665@nixpkgs.nixlore.dev>
-In-Reply-To: <163128@nixpkgs.nixlore.dev>
-References: <163128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s5: init at 0.1.12
+Date: Fri, 11 Mar 2022 15:26:21 +0000
+Message-ID: <163136.rc824822023@nixpkgs.nixlore.dev>
+In-Reply-To: <163136.rc821732946@nixpkgs.nixlore.dev>
+References: <163136@nixpkgs.nixlore.dev> <163136.rc821732946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163128#issuecomment-1065132665
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163136#discussion_r824822023
+X-GitHub-Login: mvisonneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But having an absolute path in .desktop is not required for inclusion into nixpkgs. It's only nice to have for people using multiple versions. And usually, those people can use the command line, so feel free to ignore that suggestion.
+> diff --git a/pkgs/tools/security/s5/default.nix b/pkgs/tools/security/s5/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  subPackages = [ "cmd/${pname}" ];
+> +
+> +  ldflags = [
+> +    "-X main.version=v${version}"
+> +  ];
+> +
+> +  vendorSha256 = "TrCIUeY0B+BsWNaUkDTEgrEaWfJKnID2mafj3ink+i8=";
+> +  doCheck = true;
 
-I learned recently that absolute paths actually break some stuff on Plasma, see https://github.com/NixOS/nixpkgs/pull/163468#event-6211981066. It does seem like a better solution to me if multiple versions are commonly used though as you said.
+I don't believe there is an issue, I was simply willing to ensure they were being executed. I believe it is the default though so happy to remove it if this is better. What do you think?
