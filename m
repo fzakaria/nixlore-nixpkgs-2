@@ -1,20 +1,25 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bumping package version to 1.23.0
-Date: Fri, 11 Mar 2022 19:08:50 +0000
-Message-ID: <163689.c1065410614@nixpkgs.nixlore.dev>
-In-Reply-To: <163689@nixpkgs.nixlore.dev>
-References: <163689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: mark insecure
+Date: Fri, 11 Mar 2022 19:08:55 +0000
+Message-ID: <163674.c1065410656@nixpkgs.nixlore.dev>
+In-Reply-To: <163674@nixpkgs.nixlore.dev>
+References: <163674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163689#issuecomment-1065410614
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163674#issuecomment-1065410656
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem.
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-The local build uses the old version sources (if already fetched and checksums match).
-`ldflags` are overwriting the version and this might be confusing.
-
-You can also use `lib.fakeSha256` in `sha256` and ` vendorSha256` invocations or nix-prefetch tooling to get to new checksums. Or use tooling for updating like `nix-update`.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-163674-to-release-21.11 origin/release-21.11
+cd .worktree/backport-163674-to-release-21.11
+git checkout -b backport-163674-to-release-21.11
+ancref=$(git merge-base 5416f2ecd5308e5a74b6bbcfc83f953a1ef61ca6 dde9e8d0706159a58f6cb985b3140f5bec33cf01)
+git cherry-pick -x $ancref..dde9e8d0706159a58f6cb985b3140f5bec33cf01
+```
