@@ -1,19 +1,21 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: add a patch to fix Docker buildkit when using ZFS graph driver.
-Date: Fri, 11 Mar 2022 10:25:01 +0000
-Message-ID: <163475.r907031549@nixpkgs.nixlore.dev>
-In-Reply-To: <163475@nixpkgs.nixlore.dev>
-References: <163475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.package: only call toDerivation when necessary
+Date: Fri, 11 Mar 2022 10:56:06 +0000
+Message-ID: <163443.c1065002027@nixpkgs.nixlore.dev>
+In-Reply-To: <163443@nixpkgs.nixlore.dev>
+References: <163443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163475#pullrequestreview-907031549
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163443#issuecomment-1065002027
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I wanted to remove `isDerivation` from the `check` as it's a special case of `isStorePath`, but this causes errors when evaluating the manual because of the `scrubDerivations` logic
 
-LGTM 🐯
+So not quite a subtype then.
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+> Anyway, this is probably not for this PR.
+
+I agree. It would seem nice, but it doesn't seem to solve a real world problem anyway. I'd just leave it be.
