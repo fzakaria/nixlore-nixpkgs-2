@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.16.4 -> 3.16.5
-Date: Fri, 11 Mar 2022 13:57:58 +0000
-Message-ID: <163461.merged.1647007078@nixpkgs.nixlore.dev>
-In-Reply-To: <163461@nixpkgs.nixlore.dev>
-References: <163461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
+Date: Fri, 11 Mar 2022 14:08:40 +0000
+Message-ID: <163522.rc824744504@nixpkgs.nixlore.dev>
+In-Reply-To: <163522.patch.5e06fb887974@nixpkgs.nixlore.dev>
+References: <163522@nixpkgs.nixlore.dev> <163522.patch.5e06fb887974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163461
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r824744504
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97b55c18d339352a981da013410b999241a81878.
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -2,18 +2,18 @@
+>  
+>  buildGoModule rec {
+>    pname = "argocd";
+> -  version = "2.2.5";
+> -  commit = "8f981ccfcf942a9eb00bc466649f8499ba0455f5";
+> -  tag = "v${version}";
+> +  version = "2.3.0";
+
+```suggestion
+  version = "2.3.1";
+```
