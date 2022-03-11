@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadowsocks-rust: fix build
-Date: Fri, 11 Mar 2022 16:06:32 +0000
-Message-ID: <163552.merged.1647014792@nixpkgs.nixlore.dev>
-In-Reply-To: <163552@nixpkgs.nixlore.dev>
-References: <163552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treesheets: adjust output directories
+Date: Fri, 11 Mar 2022 17:07:01 +0000
+Message-ID: <163492.c1065309906@nixpkgs.nixlore.dev>
+In-Reply-To: <163492@nixpkgs.nixlore.dev>
+References: <163492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163492#issuecomment-1065309906
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e3ca94dc35263024a5e56ba710e986d7cada2f5.
+I am tackling this upstream in https://github.com/aardappel/treesheets/pull/201
