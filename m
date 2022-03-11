@@ -1,41 +1,52 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pomerium: 0.15.7 -> 0.17.0
-Date: Fri, 11 Mar 2022 14:09:48 +0000
-Message-ID: <163673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pomerium: 0.15.7 -> 0.17.0
+Date: Fri, 11 Mar 2022 14:09:49 +0000
+Message-ID: <163673.patch.860cc90fec86@nixpkgs.nixlore.dev>
+In-Reply-To: <163673@nixpkgs.nixlore.dev>
+References: <163673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163673/commits/860cc90fec86ea49d1f73ac5f5920f11afaba28d
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumped Pomerium from 0.15.7 to 0.17.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163673
-base-commit: 0931341e558104fb6411fe44b729b0cb5ee6e90a
+ pkgs/servers/http/pomerium/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
+index cbf2fe194354..4a8381bccc99 100644
+--- a/pkgs/servers/http/pomerium/default.nix
++++ b/pkgs/servers/http/pomerium/default.nix
+@@ -11,18 +11,17 @@ let
+ in
+ buildGoModule rec {
+   pname = "pomerium";
+-  version = "0.15.7";
++  version = "0.17.0";
+   src = fetchFromGitHub {
+     owner = "pomerium";
+     repo = "pomerium";
+     rev = "v${version}";
+-    hash = "sha256:0adlk4ylny1z43x1dw3ny0s1932vhb61hpf5wdz4r65y8k9qyfgr";
++    hash = "sha256:1hv76i6k9f0kp527nxlxqhklsvkh2cmfnqlszmlk2hxij31qnf8q";
+   };
+ 
+-  vendorSha256 = "sha256:1fszfbra84pcs8v1h2kf7iy603vf9v2ysg6il76aqmqrxmb1p7nv";
++  vendorSha256 = "sha256:1cq4m5a7z64yg3v1c68d15ilw78il6p53vaqzxgn338zjggr3kig";
+   subPackages = [
+     "cmd/pomerium"
+-    "cmd/pomerium-cli"
+   ];
+ 
+   ldflags = let
+@@ -74,7 +73,6 @@ buildGoModule rec {
+ 
+   installPhase = ''
+     install -Dm0755 $GOPATH/bin/pomerium $out/bin/pomerium
+-    install -Dm0755 $GOPATH/bin/pomerium-cli $out/bin/pomerium-cli
+   '';
+ 
+   passthru.tests = {
