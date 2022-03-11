@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kodi: 19.3 -> 19.4
-Date: Fri, 11 Mar 2022 01:34:44 +0000
-Message-ID: <163524.rc824317046@nixpkgs.nixlore.dev>
+Date: Fri, 11 Mar 2022 01:35:41 +0000
+Message-ID: <163524.rc824317465@nixpkgs.nixlore.dev>
 In-Reply-To: <163524.rc823258758@nixpkgs.nixlore.dev>
 References: <163524@nixpkgs.nixlore.dev> <163524.rc823258758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163524#discussion_r824317046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163524#discussion_r824317465
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      rev     = "${version}-${rel}-${kodiVersion}";
 > +      rev     = "${version}-${rel}-19.2";
 
-Because pname, version and hash stayed the same, so the cached version of the sources was used.
+If version had said `version = "4.3.2-${kodiVersion}";` it would have failed when trying to fetch.
