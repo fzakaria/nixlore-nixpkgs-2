@@ -1,116 +1,76 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/earlyoom: bring the module up to date
-Date: Fri, 11 Mar 2022 11:17:24 +0000
-Message-ID: <163663.patch.c2ea59a5131a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/earlyoom: add nixos test
+Date: Fri, 11 Mar 2022 11:17:25 +0000
+Message-ID: <163663.patch.19d02bc4ee4b@nixpkgs.nixlore.dev>
 In-Reply-To: <163663@nixpkgs.nixlore.dev>
 References: <163663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163663/commits/c2ea59a5131adaa28677f41ee8e71d0b95f8e0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163663/commits/19d02bc4ee4bba107dd532a9481381357c477734
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes deprecated option `ignoreOOMScoreAdjust`, introduces `killHook`
-as a replacement for `notificationsCommand`, and adds an `extraArgs`
-option for things not covered by the module.
 ---
- nixos/modules/services/system/earlyoom.nix | 50 +++++++++++++++-------
- 1 file changed, 35 insertions(+), 15 deletions(-)
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/earlyoom.nix                    | 16 ++++++++++++++++
+ pkgs/os-specific/linux/earlyoom/default.nix |  6 +++++-
+ 3 files changed, 22 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/earlyoom.nix
 
-diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-index ddd5bcebcdd5..d281b9c3e5d0 100644
---- a/nixos/modules/services/system/earlyoom.nix
-+++ b/nixos/modules/services/system/earlyoom.nix
-@@ -5,8 +5,8 @@ let
- 
-   inherit (lib)
-     mkDefault mkEnableOption mkIf mkOption types
--    mkRemovedOptionModule
--    concatStringsSep optional;
-+    mkRemovedOptionModule literalExpression
-+    escapeShellArg concatStringsSep optional;
- 
- in
- {
-@@ -35,15 +35,6 @@ in
-       '';
-     };
- 
--    # TODO: remove or warn after 1.7 (https://github.com/rfjakob/earlyoom/commit/7ebc4554)
--    ignoreOOMScoreAdjust = mkOption {
--      type = types.bool;
--      default = false;
--      description = ''
--        Ignore oom_score_adjust values of processes.
--      '';
--    };
--
-     enableDebugInfo = mkOption {
-       type = types.bool;
-       default = false;
-@@ -63,12 +54,36 @@ in
-         local user to DoS your session by spamming notifications.
- 
-         To actually see the notifications in your GUI session, you need to have
--        <literal>systembus-notify</literal> running as your user which this
--        option handles.
-+        <literal>systembus-notify</literal> running as your user, which this
-+        option handles by enabling <option>services.systembus-notify</option>.
- 
-         See <link xlink:href="https://github.com/rfjakob/earlyoom#notifications">README</link> for details.
-       '';
-     };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b2b35119ce35..e9b479911eef 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -132,6 +132,7 @@ in
+   domination = handleTest ./domination.nix {};
+   dovecot = handleTest ./dovecot.nix {};
+   drbd = handleTest ./drbd.nix {};
++  earlyoom = handleTestOn ["x86_64-linux"] ./earlyoom.nix {};
+   ec2-config = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-config or {};
+   ec2-nixops = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-nixops or {};
+   ecryptfs = handleTest ./ecryptfs.nix {};
+diff --git a/nixos/tests/earlyoom.nix b/nixos/tests/earlyoom.nix
+new file mode 100644
+index 000000000000..75bdf56899b3
+--- /dev/null
++++ b/nixos/tests/earlyoom.nix
+@@ -0,0 +1,16 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "earlyoom";
++  meta = {
++    maintainers = with lib.maintainers; [ ncfavier ];
++  };
 +
-+    killHook = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = literalExpression ''
-+        pkgs.writeShellScript "earlyoom-kill-hook" '''
-+          echo "Process $EARLYOOM_NAME ($EARLYOOM_PID) was killed" >> /path/to/log
-+        '''
-+      '';
-+      description = ''
-+        An absolute path to an executable to be run for each process killed.
-+        Some environment variables are available, see
-+        <link xlink:href="https://github.com/rfjakob/earlyoom#notifications">README</link> and
-+        <link xlink:href="https://github.com/rfjakob/earlyoom/blob/master/MANPAGE.md#-n-pathtoscript">the man page</link>
-+        for details.
-+      '';
++  machine = {
++    services.earlyoom = {
++      enable = true;
 +    };
++  };
 +
-+    extraArgs = mkOption {
-+      type = types.listOf types.str;
-+      default = [];
-+      example = [ "-r 60" "-g" "--prefer '(^|/)(java|chromium)$'" ];
-+      description = "Extra command-line arguments to be passed to earlyoom.";
-+    };
-   };
++  testScript = ''
++    machine.wait_for_unit("earlyoom.service")
++  '';
++})
+diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
+index 46e83609722a..ad7468bac0f5 100644
+--- a/pkgs/os-specific/linux/earlyoom/default.nix
++++ b/pkgs/os-specific/linux/earlyoom/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pandoc, installShellFiles, withManpage ? false }:
++{ lib, stdenv, fetchFromGitHub, pandoc, installShellFiles, withManpage ? false, nixosTests }:
  
-   imports = [
-@@ -76,7 +91,11 @@ in
-       This option is deprecated and ignored by earlyoom since 1.2.
-     '')
-     (mkRemovedOptionModule [ "services" "earlyoom" "notificationsCommand" ] ''
--      This option is deprecated and ignored by earlyoom since 1.6.
-+      This option was removed in earlyoom 1.6, but was reimplemented in 1.7
-+      and is available as the new option `services.earlyoom.killHook`.
-+    '')
-+    (mkRemovedOptionModule [ "services" "earlyoom" "ignoreOOMScoreAdjust" ] ''
-+      This option is deprecated and ignored by earlyoom since 1.7.
-     '')
-   ];
+ stdenv.mkDerivation rec {
+   pname = "earlyoom";
+@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
+     installManPage earlyoom.1
+   '';
  
-@@ -94,9 +113,10 @@ in
-           "-m ${toString cfg.freeMemThreshold}"
-           "-s ${toString cfg.freeSwapThreshold}"
-         ]
--        ++ optional cfg.ignoreOOMScoreAdjust "-i"
-         ++ optional cfg.enableDebugInfo "-d"
-         ++ optional cfg.enableNotifications "-n"
-+        ++ optional (cfg.killHook != null) "-N ${escapeShellArg cfg.killHook}"
-+        ++ cfg.extraArgs
-         );
-       };
-     };
++  passthru.tests = {
++    inherit (nixosTests) earlyoom;
++  };
++
+   meta = with lib; {
+     description = "Early OOM Daemon for Linux";
+     homepage = "https://github.com/rfjakob/earlyoom";
