@@ -1,47 +1,54 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Fri, 11 Mar 2022 19:10:10 +0000
-Message-ID: <163695.patch.1351b6fbffe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] proxysql: use vendored prometheus-cpp
+Date: Fri, 11 Mar 2022 19:10:11 +0000
+Message-ID: <163695.patch.c281c1e4e96a@nixpkgs.nixlore.dev>
 In-Reply-To: <163695@nixpkgs.nixlore.dev>
 References: <163695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695/commits/1351b6fbffe63f5cb9ed09dc0a1111edc5839f57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695/commits/c281c1e4e96ae08052cc3de7a8448c048b3726b3
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to use the Exposer::GetListeningPorts function, but it was just
-released in 1.0.0.
+They specifically want v0.9.0 and already have it vendored. However,
+we continue to use the civetweb from Nixpkgs. It may be necessary at
+some point in the future to just allow them to use their vendored
+sources for this altogether, but it works fine for now.
 ---
- pkgs/development/libraries/prometheus-cpp/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/proxysql/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/prometheus-cpp/default.nix b/pkgs/development/libraries/prometheus-cpp/default.nix
-index 173ee6d2e09d..a046f255a6a3 100644
---- a/pkgs/development/libraries/prometheus-cpp/default.nix
-+++ b/pkgs/development/libraries/prometheus-cpp/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , cmake
- , gbenchmark
-@@ -10,13 +11,13 @@
+diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
+index ab8f7f9a6993..be1739f2b8af 100644
+--- a/pkgs/servers/sql/proxysql/default.nix
++++ b/pkgs/servers/sql/proxysql/default.nix
+@@ -24,7 +24,6 @@
+ , openssl
+ , pcre
+ , perl
+-, prometheus-cpp
+ , python2
+ , re2
+ , zlib
+@@ -109,7 +108,6 @@ stdenv.mkDerivation rec {
+         { f = "libssl"; p = openssl; }
+         { f = "lz4"; p = lz4; }
+         { f = "pcre"; p = pcre; }
+-        { f = "prometheus-cpp"; p = prometheus-cpp; }
+         { f = "re2"; p = re2; }
+     ]}
  
- stdenv.mkDerivation rec {
-   pname = "prometheus-cpp";
--  version = "0.9.0";
-+  version = "1.0.0";
+@@ -123,8 +121,9 @@ stdenv.mkDerivation rec {
+     ln -s ${nlohmann_json.src}/single_include/nlohmann/json.hpp .
+     popd
  
-   src = fetchFromGitHub {
-     owner = "jupp0r";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pjz29ywzfg3blhg2v8fn7gjvq46k3bqn7y0xvmn468ixxhv21fi";
-+    sha256 = "L6CXRup3kU1lY5UnwPbaOwEtCeAySNmFCPmHwsk6cRE=";
-   };
+-    pushd prometheus-cpp/prometheus-cpp/3rdparty
+-    replace_dep . "${civetweb.src}" civetweb
++    pushd prometheus-cpp
++    tar xf v0.9.0.tar.gz
++    replace_dep prometheus-cpp/3rdparty "${civetweb.src}" civetweb
+     popd
  
-   nativeBuildInputs = [ cmake ];
+     sed -i s_/usr/bin/env_${coreutils}/bin/env_g libssl/openssl/config
