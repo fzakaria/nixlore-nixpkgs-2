@@ -1,32 +1,27 @@
-From: "Andreas Mosti" <andreas.mosti@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bumping package version to 1.23.0
-Date: Fri, 11 Mar 2022 17:41:58 +0000
-Message-ID: <163689.patch.04d57593db9e@nixpkgs.nixlore.dev>
-In-Reply-To: <163689@nixpkgs.nixlore.dev>
-References: <163689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.opensfm: refactor after upstreaming cmake patch
+Date: Fri, 11 Mar 2022 17:41:59 +0000
+Message-ID: <163584.rc824936308@nixpkgs.nixlore.dev>
+In-Reply-To: <163584.rc824903917@nixpkgs.nixlore.dev>
+References: <163584@nixpkgs.nixlore.dev> <163584.rc824903917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163689/commits/04d57593db9e53aa991c97326f6f304e96926da4
-X-GitHub-Login: andmos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163584#discussion_r824936308
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally.
----
- pkgs/applications/misc/dasel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -44,19 +44,15 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "mapillary";
+>      repo = pname;
+> -    rev = "79aa4bdd8bd08dc0cd9e3086d170cedb29ac9760";
+> -    sha256 = "sha256-dHBrkYwLA1OUxUSoe7DysyeEm9Yy70tIJvAsXivdjrM=";
+> +    rev = "536b6e1414c8a93f0815dbae85d03749daaa5432";
+> +    sha256 = "sha256-Nfl20dFF2PKOkIvHbRxu1naU+qhz4whLXJvX5c5Wnwo=";
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index 1741e9086695..0e8d62da24a7 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,7 +5,7 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.22.1";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
+Is this the preferred way? I've been putting it like this because this is how nix prints it, and because it's what seemed to be prevalent in the derivations I saw. I'm OK switching if there's a reference I can send the next reviewer to as a justification :)
