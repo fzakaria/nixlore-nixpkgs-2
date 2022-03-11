@@ -1,29 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.opensfm: refactor after upstreaming cmake patch
-Date: Fri, 11 Mar 2022 18:02:40 +0000
-Message-ID: <163584.rc824951276@nixpkgs.nixlore.dev>
-In-Reply-To: <163584.rc824903917@nixpkgs.nixlore.dev>
-References: <163584@nixpkgs.nixlore.dev> <163584.rc824903917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-run: 0.3.1 -> 0.3.2
+Date: Fri, 11 Mar 2022 18:05:11 +0000
+Message-ID: <163642.r907556920@nixpkgs.nixlore.dev>
+In-Reply-To: <163642@nixpkgs.nixlore.dev>
+References: <163642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163584#discussion_r824951276
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163642#pullrequestreview-907556920
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-> @@ -44,19 +44,15 @@ let
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "mapillary";
->      repo = pname;
-> -    rev = "79aa4bdd8bd08dc0cd9e3086d170cedb29ac9760";
-> -    sha256 = "sha256-dHBrkYwLA1OUxUSoe7DysyeEm9Yy70tIJvAsXivdjrM=";
-> +    rev = "536b6e1414c8a93f0815dbae85d03749daaa5432";
-> +    sha256 = "sha256-Nfl20dFF2PKOkIvHbRxu1naU+qhz4whLXJvX5c5Wnwo=";
+Approved.
 
-7 bytes shorter = 7 good reasons
-
-the sha256- prefix is needed for `hash = "...."`
+Reviewed-by: Hoverbear <Hoverbear@users.noreply.github.com>
