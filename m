@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avahi: patch segfault on resolving .local addresses
-Date: Fri, 11 Mar 2022 13:31:39 +0000
-Message-ID: <163549.c1065116003@nixpkgs.nixlore.dev>
-In-Reply-To: <163549@nixpkgs.nixlore.dev>
-References: <163549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.16.4 -> 3.16.5
+Date: Fri, 11 Mar 2022 13:57:58 +0000
+Message-ID: <163461.merged.1647007078@nixpkgs.nixlore.dev>
+In-Reply-To: <163461@nixpkgs.nixlore.dev>
+References: <163461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163549#issuecomment-1065116003
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163461
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are supposed to check that the changes work to avoid preventable stalling of the branch, which you did. But yeah, stabilization in the `staging-next` is what we strive for. Though, the [process](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-commit-policy) obviously cannot reveal any bugs not covered by a hydra job.
-
-So it should be good to merge. Usually, we would also wait for CI to finish but that probably will not work here, with the stdenv rebuild.
+Merged into master as 97b55c18d339352a981da013410b999241a81878.
