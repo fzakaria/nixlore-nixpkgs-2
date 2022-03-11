@@ -1,27 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 19.3 -> 19.4
-Date: Fri, 11 Mar 2022 01:35:41 +0000
-Message-ID: <163524.rc824317465@nixpkgs.nixlore.dev>
-In-Reply-To: <163524.rc823258758@nixpkgs.nixlore.dev>
-References: <163524@nixpkgs.nixlore.dev> <163524.rc823258758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.package: only call toDerivation when necessary
+Date: Fri, 11 Mar 2022 01:36:53 +0000
+Message-ID: <163443.c1064685105@nixpkgs.nixlore.dev>
+In-Reply-To: <163443@nixpkgs.nixlore.dev>
+References: <163443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163524#discussion_r824317465
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163443#issuecomment-1064685105
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-> @@ -38,24 +38,24 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
-> [...]
->      pname = "kodi-ffmpeg";
-> -    version = "4.3.2";
-> +    version = "4.3.2"; # see https://github.com/xbmc/xbmc/blob/${kodiVersion}-${rel}/tools/depends/target/ffmpeg/FFMPEG-VERSION
->      src = fetchFromGitHub {
->        owner   = "xbmc";
->        repo    = "FFmpeg";
-> -      rev     = "${version}-${rel}-${kodiVersion}";
-> +      rev     = "${version}-${rel}-19.2";
+I wanted to remove `isDerivation` from the `check` as it's a special case of `isStorePath`, but this causes errors when evaluating the manual because of the `scrubDerivations` logic that replaces derivations' `outPath` with a placeholder that's not a store path. This is unfortunate, and I wonder if we should replace the placeholder with something like `"/nix/store/<hash>-${drv.name}"` which passes `isStorePath`. Or if we even really need to scrub, as this seems to be a hacky workaround for options that don't use `literalExpression` properly.
 
-If version had said `version = "4.3.2-${kodiVersion}";` it would have failed when trying to fetch.
+EDIT: the next error after that is for `system.build.toplevel`, which evaluates to a placeholder like `/0q4mdnmqvglk0yj4d9dmgk4gq5kyjz2p7b7389yj88y42kr1g6cm` (probably because it's the thing we're currently building, is this because I'm using `ca-derivations`?)
+
+Anyway, this is probably not for this PR.
