@@ -1,13 +1,13 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] make-darwin-bundle: Use actual bin output
-Date: Fri, 11 Mar 2022 17:57:48 +0000
-Message-ID: <163558.rc824947843@nixpkgs.nixlore.dev>
+Date: Fri, 11 Mar 2022 17:59:29 +0000
+Message-ID: <163558.rc824949051@nixpkgs.nixlore.dev>
 In-Reply-To: <163558.rc824938025@nixpkgs.nixlore.dev>
 References: <163558@nixpkgs.nixlore.dev> <163558.rc824938025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558#discussion_r824947843
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558#discussion_r824949051
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -    local -r exec=$(getDesktopParam "${file}" "Exec")
 > +    local -r exec=$(getDesktopParam "${file}" "Exec" | sed -e 's/ %[fFuU]$//')
 
-i guess exec can have arbitrary arguments like `sometool --open %u` or wrapped binaries like `torsocks wget`
-
-maybe add a log message when exec was modified and/or allow overriding the exec value
+Yeah, that may be a good idea.
+Slightly tangent to the work here though, which is about getting it to actually work when first : )
