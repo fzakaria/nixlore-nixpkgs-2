@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.mc: explicitly set PERL= variable
-Date: Fri, 11 Mar 2022 15:18:50 +0000
-Message-ID: <160298.merged.1647011930@nixpkgs.nixlore.dev>
-In-Reply-To: <160298@nixpkgs.nixlore.dev>
-References: <160298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys: 0.12+54 -> 0.15
+Date: Fri, 11 Mar 2022 17:15:43 +0000
+Message-ID: <160342.r907505746@nixpkgs.nixlore.dev>
+In-Reply-To: <160342@nixpkgs.nixlore.dev>
+References: <160342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160342#pullrequestreview-907505746
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0b1370d5979b7f480c3fd41530e3146ab6e4ca1.
+Approved.
+
+I reproduced my failure again but it's probably because I ran the build in a VM _or_ because there's unfree components.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
