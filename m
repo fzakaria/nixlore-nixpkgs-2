@@ -1,17 +1,17 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Fri, 11 Mar 2022 21:02:26 +0000
-Message-ID: <163066.c1065520949@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
+Date: Fri, 11 Mar 2022 21:50:47 +0000
+Message-ID: <163431.r907811268@nixpkgs.nixlore.dev>
+In-Reply-To: <163431@nixpkgs.nixlore.dev>
+References: <163431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1065520949
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#pullrequestreview-907811268
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you try if it works with pipewire-media-session if you disable all the audio stuff?
+Approved.
 
-That works flawlessly, as mentioned in my initial message in this thread.
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
