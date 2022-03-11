@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.BTrees: 4.9.2 -> 4.10.0
-Date: Fri, 11 Mar 2022 07:47:01 +0000
-Message-ID: <163605.merged.1646984821@nixpkgs.nixlore.dev>
-In-Reply-To: <163605@nixpkgs.nixlore.dev>
-References: <163605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mill:_0.10.0_=E2=86=92_0.10.1?=
+Date: Fri, 11 Mar 2022 08:05:48 +0000
+Message-ID: <163579.c1064869996@nixpkgs.nixlore.dev>
+In-Reply-To: <163579@nixpkgs.nixlore.dev>
+References: <163579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163579#issuecomment-1064869996
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 667041a35cdf109eaa6031805517d4089eed80c2.
+Thank you @fabianhjr and @kevincox, I have tested it locally with my builds, seems to work perfectly. Should be safe to merge this.
