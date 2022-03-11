@@ -1,40 +1,82 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noto-fonts-emoji: fix cross compilation
-Date: Fri, 11 Mar 2022 15:34:29 +0000
-Message-ID: <163677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noto-fonts-emoji: fix cross compilation
+Date: Fri, 11 Mar 2022 15:34:30 +0000
+Message-ID: <163677.patch.f9b866302994@nixpkgs.nixlore.dev>
+In-Reply-To: <163677@nixpkgs.nixlore.dev>
+References: <163677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163677/commits/f9b8663029949ae6c9338e1802a9776ccf6cc761
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163677
-base-commit: 0975400071e33a293d5bdfcb9b429d77370879db
+ pkgs/data/fonts/noto-fonts/default.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+index 9c9996db39e0..248d076b997a 100644
+--- a/pkgs/data/fonts/noto-fonts/default.nix
++++ b/pkgs/data/fonts/noto-fonts/default.nix
+@@ -5,12 +5,12 @@
+ , fetchurl
+ , cairo
+ , nixosTests
+-, python3
+ , pkg-config
+ , pngquant
+ , which
+ , imagemagick
+ , zopfli
++, buildPackages
+ }:
+ 
+ let
+@@ -130,8 +130,8 @@ in
+   noto-fonts-emoji = let
+     version = "2.034";
+     emojiPythonEnv =
+-      python3.withPackages (p: with p; [ fonttools nototools ]);
+-  in stdenv.mkDerivation {
++      buildPackages.python3.withPackages (p: with p; [ fonttools nototools ]);
++  in stdenvNoCC.mkDerivation {
+     pname = "noto-fonts-emoji";
+     inherit version;
+ 
+@@ -142,13 +142,17 @@ in
+       sha256 = "1d6zzk0ii43iqfnjbldwp8sasyx99lbjp1nfgqjla7ixld6yp98l";
+     };
+ 
+-    nativeBuildInputs = [
++    depsBuildBuild = [
++      buildPackages.stdenv.cc
++      pkg-config
+       cairo
++    ];
++
++    nativeBuildInputs = [
+       imagemagick
+       zopfli
+       pngquant
+       which
+-      pkg-config
+       emojiPythonEnv
+     ];
+ 
+@@ -159,14 +163,6 @@ in
+       # python requirements using python.withPackages
+       sed -i '/ifndef VIRTUAL_ENV/,+2d' Makefile
+ 
+-      # Remove check for missing zopfli, it doesn't
+-      # work and we guarantee its presence already.
+-      sed -i '/ifdef MISSING_ZOPFLI/,+2d' Makefile
+-      sed -i '/ifeq (,$(shell which $(ZOPFLIPNG)))/,+4d' Makefile
+-
+-      sed -i '/ZOPFLIPNG = zopflipng/d' Makefile
+-      echo "ZOPFLIPNG = ${zopfli}/bin/zopflipng" >> Makefile
+-
+       # Make the build verbose so it won't get culled by Hydra thinking that
+       # it somehow got stuck doing nothing.
+       sed -i 's;\t@;\t;' Makefile
