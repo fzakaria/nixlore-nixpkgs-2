@@ -1,55 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos manual: missing warning about firmware
-Date: Fri, 11 Mar 2022 15:28:39 +0000
-Message-ID: <163586.c1065218688@nixpkgs.nixlore.dev>
-In-Reply-To: <163586@nixpkgs.nixlore.dev>
-References: <163586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
+Date: Fri, 11 Mar 2022 15:30:35 +0000
+Message-ID: <163568.rc824825896@nixpkgs.nixlore.dev>
+In-Reply-To: <163568.rc824708266@nixpkgs.nixlore.dev>
+References: <163568@nixpkgs.nixlore.dev> <163568.rc824708266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163586#issuecomment-1065218688
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r824825896
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-weird, the `not-detected.nix`(which enables nonfree firmware) should be added to imports when not in a virtual machine
-snippet from `nixos-generate-config.pl`
-```perl
-# Provide firmware for devices that are not detected by this script,
-# unless we're in a VM/container.
-push @imports, "(modulesPath + \"/installer/scan/not-detected.nix\")"
-    if $virt eq "none";
-```
-and none of the other virtualization options have been added
-```perl
-my $virt = `@detectvirt@`;
-chomp $virt;
+> diff --git a/pkgs/development/python-modules/piano-transcription-inference/default.nix b/pkgs/development/python-modules/piano-transcription-inference/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mkdir "$out/share"
+> +    cp "${checkpoint}" "$out/share/checkpoint.pth"
+> +  '';
+> +
+> +  # Project has no tests
+> +  doCheck = false;
 
+If you can't import the module the package is incomplete and this is an error which needs to be fixed.
 
-# Check if we're a VirtualBox guest.  If so, enable the guest
-# additions.
-if ($virt eq "oracle") {
-    push @attrs, "virtualisation.virtualbox.guest.enable = true;"
-}
+> which is not always available on all platform by default
 
-
-# Likewise for QEMU.
-if ($virt eq "qemu" || $virt eq "kvm" || $virt eq "bochs") {
-    push @imports, "(modulesPath + \"/profiles/qemu-guest.nix\")";
-}
-
-# Also for Hyper-V.
-if ($virt eq "microsoft") {
-    push @attrs, "virtualisation.hypervGuest.enable = true;"
-}
-
-
-# Pull in NixOS configuration for containers.
-if ($virt eq "systemd-nspawn") {
-    push @attrs, "boot.isContainer = true;";
-```
-
-the command used to detect virtualization is `systemd-detect-virt`
-
-
-please send the output of `nixos-generate-config  --show-hardware-config`
+Then the package is restricted to the working platforms. Not like you could use it on the other platforms anyway. Or we just use pytorch-bin on all platforms.
