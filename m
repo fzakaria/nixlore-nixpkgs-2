@@ -1,42 +1,52 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellharden: 4.1.3 -> 4.2.0
-Date: Fri, 11 Mar 2022 19:58:12 +0000
-Message-ID: <163697.patch.97981156f131@nixpkgs.nixlore.dev>
-In-Reply-To: <163697@nixpkgs.nixlore.dev>
-References: <163697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_rocm.llvm: don't build shared libs
+Date: Fri, 11 Mar 2022 20:14:30 +0000
+Message-ID: <163698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163697/commits/97981156f131bf3de99db144a9d1f9d83e1384c1
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163698
+X-GitHub-Login: InternetUnexplorer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/shellharden/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/shellharden/default.nix b/pkgs/development/tools/shellharden/default.nix
-index d444a3685c5c..ee56e58f6ca9 100644
---- a/pkgs/development/tools/shellharden/default.nix
-+++ b/pkgs/development/tools/shellharden/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shellharden";
--  version = "4.1.3";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "anordal";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04pgmkaqjb1lmlwjjipcrqh9qcyjjkr39vi3h5fl9sr71c8g7dnd";
-+    sha256 = "081b51h88hhyzn9vb9pcszz1wfdj73xwsyfn2ygz708kabzqpvdl";
-   };
- 
--  cargoSha256 = "0bjqgw49msl288yfa7bl31bfa9kdy4zh1q3j0lyw4vvkv2r14pf5";
-+  cargoSha256 = "1gwlmds417szwvywvm19wv60a83inp52sf46sd05x5vahb8gv8hg";
- 
-   postPatch = "patchShebangs moduletests/run";
- 
+###### Description of changes
+
+This seems to fix the notorious "CommandLine Error: Option 'xxxxx' registered more than once!" error in applications that use both Mesa and ROCm.
+
+Since Mesa is built with `llvmPackages_latest` and ROCm stuff is built with `llvmPackages_rocm`, applications that use both (such as Blender) end up with two different `libLLVM*.so`s loaded, which breaks things.
+
+This seems like a straightforward way to fix the problem, and since the ROCm stack seems to be the only thing in Nixpkgs that uses `llvmPackages_rocm` this hopefully shouldn't break anything.
+
+While there might be another way to fix this problem that doesn't require disabling the shared libraries, I haven't been able to find it yet, and since this issue seems to affect a lot of people I think it might make sense to merge this fix for now and revisit it later if a better solution is found.
+
+This also removes a small patch to rocm-comgr since there are no longer LLVM shared libraries for it to link against.
+
+Closes #97401, closes #157457.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163698
+base-commit: fcc7311dc7567993a6ef84d61a2fbd4532bbabda
