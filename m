@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Fri, 11 Mar 2022 11:20:21 +0000
-Message-ID: <163628.merged.1646997621@nixpkgs.nixlore.dev>
-In-Reply-To: <163628@nixpkgs.nixlore.dev>
-References: <163628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/earlyoom: bring the module up to date
+Date: Fri, 11 Mar 2022 11:21:44 +0000
+Message-ID: <163663.c1065022118@nixpkgs.nixlore.dev>
+In-Reply-To: <163663@nixpkgs.nixlore.dev>
+References: <163663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163628
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163663#issuecomment-1065022118
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94eeeaa1550c1b77db24b3865522215589d99a79.
+cc @deliciouslytyped as I can't add you to reviewers for some reason
