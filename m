@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mokutil: init at 0.5.0
-Date: Fri, 11 Mar 2022 09:03:02 +0000
-Message-ID: <163434.c1064910964@nixpkgs.nixlore.dev>
-In-Reply-To: <163434@nixpkgs.nixlore.dev>
-References: <163434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli: 4.5.0.2216 -> 4.7.0.2747
+Date: Fri, 11 Mar 2022 09:14:05 +0000
+Message-ID: <163361.r906949477@nixpkgs.nixlore.dev>
+In-Reply-To: <163361@nixpkgs.nixlore.dev>
+References: <163361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163434#issuecomment-1064910964
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163361#pullrequestreview-906949477
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mokutil
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
