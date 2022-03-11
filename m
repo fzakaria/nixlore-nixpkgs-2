@@ -1,15 +1,30 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.iodata: init at 0.1.7
-Date: Fri, 11 Mar 2022 16:54:40 +0000
-Message-ID: <163679.merged.1647017680@nixpkgs.nixlore.dev>
-In-Reply-To: <163679@nixpkgs.nixlore.dev>
-References: <163679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.opensfm: refactor after upstreaming cmake patch
+Date: Fri, 11 Mar 2022 16:59:01 +0000
+Message-ID: <163584.rc824903917@nixpkgs.nixlore.dev>
+In-Reply-To: <163584.patch.69496fd071f9@nixpkgs.nixlore.dev>
+References: <163584@nixpkgs.nixlore.dev> <163584.patch.69496fd071f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163679
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163584#discussion_r824903917
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e61ec61a2dad71ed1081eb93877e49df2dd3f4.
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -44,19 +44,15 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "mapillary";
+>      repo = pname;
+> -    rev = "79aa4bdd8bd08dc0cd9e3086d170cedb29ac9760";
+> -    sha256 = "sha256-dHBrkYwLA1OUxUSoe7DysyeEm9Yy70tIJvAsXivdjrM=";
+> +    rev = "536b6e1414c8a93f0815dbae85d03749daaa5432";
+> +    sha256 = "sha256-Nfl20dFF2PKOkIvHbRxu1naU+qhz4whLXJvX5c5Wnwo=";
+
+```diff
+-    sha256 = "sha256-Nfl20dFF2PKOkIvHbRxu1naU+qhz4whLXJvX5c5Wnwo=";
++    sha256 = "Nfl20dFF2PKOkIvHbRxu1naU+qhz4whLXJvX5c5Wnwo=";
+```
