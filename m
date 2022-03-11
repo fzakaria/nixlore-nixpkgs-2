@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: add functions and documentation for escaping systemd Exec* directives
-Date: Fri, 11 Mar 2022 23:21:57 +0000
-Message-ID: <154113.rc825188766@nixpkgs.nixlore.dev>
-In-Reply-To: <154113.patch.40a35299fa30@nixpkgs.nixlore.dev>
-References: <154113@nixpkgs.nixlore.dev> <154113.patch.40a35299fa30@nixpkgs.nixlore.dev>
+Date: Fri, 11 Mar 2022 23:46:32 +0000
+Message-ID: <154113.rc825196355@nixpkgs.nixlore.dev>
+In-Reply-To: <154113.rc825188766@nixpkgs.nixlore.dev>
+References: <154113@nixpkgs.nixlore.dev> <154113.rc825188766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154113#discussion_r825188766
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154113#discussion_r825196355
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    machine.succeed("systemctl start echo.service")
 > +    logs = machine.succeed("journalctl -u echo.service -o cat")
 
-Should we maybe have `.splitlines()` here, to ensure it does not match e.g. semicolon in the middle of a line?
+that sounds sensible. there's a slight catch that `toString` for floats produces six fractional digits where one might expect less, but that's easy enough to work around.
