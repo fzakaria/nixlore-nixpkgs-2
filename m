@@ -1,106 +1,53 @@
-From: "Elliot" <hack00mind@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepmenu: init at 1.2.2
-Date: Fri, 11 Mar 2022 12:17:02 +0000
-Message-ID: <163667.patch.0c5624ceb1f3@nixpkgs.nixlore.dev>
-In-Reply-To: <163667@nixpkgs.nixlore.dev>
-References: <163667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sox: update hash
+Date: Fri, 11 Mar 2022 12:18:28 +0000
+Message-ID: <163668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163667/commits/0c5624ceb1f39d113ccf01d2b5c397078d9059a1
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/applications/misc/keepmenu/default.nix
+###### Description of changes
+The URL seems Ok but still there is/was a 404. Updated the hash anyways.
+```bash
+$ nix-build -A sox
+these 2 derivations will be built:
+  /nix/store/wshwyl2d0yz645afqbh1magl3s3md3h1-source.drv
+  /nix/store/iy65p66sa48d9qml0q7kzg2g90kahmp2-sox-unstable-2021-05-09.drv
+building '/nix/store/wshwyl2d0yz645afqbh1magl3s3md3h1-source.drv'...
 
-Co-authored-by: Bruno Bigras <bigras.bruno@gmail.com>
+trying https://sourceforge.net/code-snapshots/git/s/so/sox/code.git/sox-code-42b3557e13e0fe01a83465b672d89faddbe65f49.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download source from any mirror
+```
+###### Things done
 
-Update pkgs/applications/misc/keepmenu/default.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Update pkgs/applications/misc/keepmenu/default.nix
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-add python imports check
-
-Update pkgs/applications/misc/keepmenu/default.nix
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Update pkgs/applications/misc/keepmenu/default.nix
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Update pkgs/applications/misc/keepmenu/default.nix
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Update pkgs/applications/misc/keepmenu/default.nix
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-test
 ---
- pkgs/applications/misc/keepmenu/default.nix | 36 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/keepmenu/default.nix
-
-diff --git a/pkgs/applications/misc/keepmenu/default.nix b/pkgs/applications/misc/keepmenu/default.nix
-new file mode 100644
-index 000000000000..d169e19a19a5
---- /dev/null
-+++ b/pkgs/applications/misc/keepmenu/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, python3Packages, python3, xvfb-run }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "keepmenu";
-+  version = "1.2.2";
-+
-+  src = python3Packages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "SeVNtONH1bn2hb2pBOVM3Oafrb+jARgfvRe7vUu6Gto=";
-+  };
-+
-+  preConfigure = ''
-+    export HOME=$TMPDIR
-+    mkdir -p $HOME/.config/keepmenu
-+    cp config.ini.example $HOME/.config/keepmenu/config.ini
-+  '';
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pykeepass
-+    pynput
-+  ];
-+
-+  checkInputs = [ xvfb-run ];
-+  checkPhase = ''
-+    xvfb-run python setup.py test
-+  '';
-+
-+  pythonImportsCheck = [ "keepmenu" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/firecat53/keepmenu";
-+    description = "Dmenu/Rofi frontend for Keepass databases";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ elliot ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed143bc5cfd2..bba8647ccfd1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7885,6 +7885,8 @@ with pkgs;
- 
-   keepkey_agent = with python3Packages; toPythonApplication keepkey_agent;
- 
-+  keepmenu = callPackage ../applications/misc/keepmenu { };
-+
-   kent = callPackage ../applications/science/biology/kent { };
- 
-   keybase = callPackage ../tools/security/keybase {
+GitHub: https://github.com/NixOS/nixpkgs/pull/163668
+base-commit: f7f0f81cf615d4b087b9974675b93d5d18236616
