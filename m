@@ -1,27 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
-Date: Fri, 11 Mar 2022 13:26:27 +0000
-Message-ID: <163477.rc824710594@nixpkgs.nixlore.dev>
-In-Reply-To: <163477.rc824707415@nixpkgs.nixlore.dev>
-References: <163477@nixpkgs.nixlore.dev> <163477.rc824707415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: patch segfault on resolving .local addresses
+Date: Fri, 11 Mar 2022 13:31:39 +0000
+Message-ID: <163549.c1065116003@nixpkgs.nixlore.dev>
+In-Reply-To: <163549@nixpkgs.nixlore.dev>
+References: <163549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#discussion_r824710594
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163549#issuecomment-1065116003
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/tracee/default.nix b/pkgs/tools/security/tracee/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +      and analyze collected events to detect suspicious behavioral patterns. It
-> +      is delivered as a Docker image that monitors the OS and detects suspicious
-> +      behavior based on a pre-defined set of behavioral patterns.
-> +    '';
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ jk ];
-> +    platforms = platforms.linux;
-> +    # platforms = [ "x86_64-linux" ];
+You are supposed to check that the changes work to avoid preventable stalling of the branch, which you did. But yeah, stabilization in the `staging-next` is what we strive for. Though, the [process](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-commit-policy) obviously cannot reveal any bugs not covered by a hydra job.
 
-I'll be swapping it to just x86_64 linux as I had no luck with aarch64
+So it should be good to merge. Usually, we would also wait for CI to finish but that probably will not work here, with the stdenv rebuild.
