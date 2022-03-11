@@ -1,44 +1,39 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
-Date: Fri, 11 Mar 2022 17:09:41 +0000
-Message-ID: <163568.rc824911876@nixpkgs.nixlore.dev>
-In-Reply-To: <163568.rc824708266@nixpkgs.nixlore.dev>
-References: <163568@nixpkgs.nixlore.dev> <163568.rc824708266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-media-driver: 22.1.1 -> 22.2.2
+Date: Fri, 11 Mar 2022 17:09:56 +0000
+Message-ID: <163686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r824911876
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/piano-transcription-inference/default.nix b/pkgs/development/python-modules/piano-transcription-inference/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    mkdir "$out/share"
-> +    cp "${checkpoint}" "$out/share/checkpoint.pth"
-> +  '';
-> +
-> +  # Project has no tests
-> +  doCheck = false;
+###### Description of changes
 
-All these packages `torchlibrosa` `piano-transcription-inference` `pianotrans` work on all 4 platforms, tested using VMs.
+###### Things done
 
-The problem is `pytorch`(build from sources) and `pytorch-bin`(build from binaries) on nixpkgs are both incomplete.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`pytorch-bin` on nixpkgs lacks aarch64-linux, but pytorch upsteam does support aarch64-linux, see https://download.pytorch.org/whl/torch_stable.html
-
-`pytorch` on nixpkgs marked as broken on darwin, I've tried to fix it, https://github.com/azuwis/nixpkgs/commit/17915c9feb0b46fd2cf44f11987d1d4a485932e6 tested on aarch64-darwin, built fine, but running program against it is much slower compared to `pytorch-bin`.
-
-`pytorch` and `pytorch-bin` are interchangeable, how about we choose the right one for end user, in `pkgs/top-level/python-packages.nix`:
-```
-  pytorch-src = callPackage ../development/python-modules/pytorch {
-    cudaSupport = pkgs.config.cudaSupport or false;
-  };
-
-  pytorch-bin = callPackage ../development/python-modules/pytorch/bin.nix { };
-
-  pytorch = if stdenv.isDarwin then pytorch-bin else pytorch-src;
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163686
+base-commit: 80c891c5404b138348f060f656385fb1e77b9e8c
