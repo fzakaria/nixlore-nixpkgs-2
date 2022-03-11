@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracker-miners: 3.2.1 -> 3.2.2
-Date: Fri, 11 Mar 2022 03:44:31 +0000
-Message-ID: <163644.patch.1c0c0aeed8ed@nixpkgs.nixlore.dev>
-In-Reply-To: <163644@nixpkgs.nixlore.dev>
-References: <163644@nixpkgs.nixlore.dev>
+Subject: G'Mic missing from Krita
+Date: Fri, 11 Mar 2022 04:00:10 +0000
+Message-ID: <163645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163644/commits/1c0c0aeed8eda1a36dfb4285233b04d6f3c9edb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163645
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Krita 5 complains that it cannot find the G'Mic plugin.
 
-diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
-index 10307c35f0c5..4df448d08f46 100644
---- a/pkgs/development/libraries/tracker-miners/default.nix
-+++ b/pkgs/development/libraries/tracker-miners/default.nix
-@@ -47,11 +47,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tracker-miners";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "RDafU+Lt70FDdAbb7s1Hepf4qa/dkTSDLqRdG6KqLEc=";
-+    sha256 = "/YTHHmIbwrgcrLX5CJMkNiRtG4pPw6Y1PiuNuuvAI2w=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Krita and the G'Mic plugin by adding `krita` and `gmic-qt-krita` to `environment.systemPackages` in `/etc/nixos/configuration.nix`
+2. Launch Krita
+3. Create a new image
+4. Select the menu item Filter→Start G'MIC-Qt
+5. Krita will complain, via a modal dialog, that it cannot load the plugin.
+6. Select the menu item Settings→Configure Krita…
+7. There should be a "G’Mic plugin" section in the left-hand sidebar, but there is not.
+
+### Expected behavior
+For there to be a Krita setting to specify the path to the G'Mic plugin.
+
+### Additional context
+The [Krita manual](https://docs.krita.org/en/reference_manual/preferences/g_mic_settings.html) explains the correct behaviour.
+
+### Notify maintainers
+@abbradar
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.25, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4`
+ - channels(aidan): `"nixpkgs-22.05pre355202.b66b39216b1"`
+ - channels(root): `"nixos-21.11.336340.2ebb6c1e5ae, home-manager-21.11.tar.gz"`
+ - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163645
