@@ -1,16 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions: add cachix, hci to passthru.tests
-Date: Fri, 11 Mar 2022 10:48:48 +0000
-Message-ID: <163572.c1064996528@nixpkgs.nixlore.dev>
-In-Reply-To: <163572@nixpkgs.nixlore.dev>
-References: <163572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubemq: init kubemq-community at 2.2.12 and kubemqctl at 3.5.1
+Date: Fri, 11 Mar 2022 11:02:20 +0000
+Message-ID: <163657.rc824610258@nixpkgs.nixlore.dev>
+In-Reply-To: <163657.patch.423913035a30@nixpkgs.nixlore.dev>
+References: <163657@nixpkgs.nixlore.dev> <163657.patch.423913035a30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163572#issuecomment-1064996528
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163657#discussion_r824610258
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann but then how would you set `passthru.tests` on the correct `nix` package? If you don't do it mechanically, it has to be done manually; more process, more nuisance.
-I think we could get rid of the `nixVersions.hercules-ci` alias by moving the version string in `nix-versions-overlay.nix` to yet another file, but that would spread out the solution across even more files.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14112,4 +14112,10 @@
+>      github = "nigelgbanks";
+>      githubId = 487373;
+>    };
+> +  brianmcgee = {
+
+This should be a separate commit: `maintainers: add brianmcgee`
+
+https://github.com/NixOS/nixpkgs/blob/a15fbdb88f38800c8e554772a12de8031815802a/maintainers/maintainer-list.nix#L49
+
+Please sort the new entry alphabetically.
