@@ -1,41 +1,75 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_reason:_3.7.0_=E2=86=92_3.8.0?=
-Date: Fri, 11 Mar 2022 09:45:13 +0000
-Message-ID: <163656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_reason:_3.7.0_=E2=86=92_3.8.0?=
+Date: Fri, 11 Mar 2022 09:45:14 +0000
+Message-ID: <163656.patch.bebc236daf29@nixpkgs.nixlore.dev>
+In-Reply-To: <163656@nixpkgs.nixlore.dev>
+References: <163656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163656/commits/bebc236daf292c42380b29dc75ddfaeb086c86b6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Compatibility with recent versions of OCaml: https://github.com/reasonml/reason/blob/3.8.0/HISTORY.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163656
-base-commit: bd413acc1b7fa43f553dd9aa04b7eb8cf838f8e4
+ pkgs/development/compilers/reason/default.nix | 17 +++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index 4404a5108286..cc99aa078f9a 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -1,19 +1,14 @@
+-{ lib, callPackage, stdenv, makeWrapper, fetchFromGitHub, ocaml, findlib, dune_2
++{ lib, callPackage, stdenv, makeWrapper, fetchurl, ocaml, findlib, dune_2
+ , fix, menhir, menhirLib, menhirSdk, merlin-extend, ppxlib, utop, cppo, ppx_derivers
+ }:
+ 
+-lib.throwIfNot (lib.versionOlder ocaml.version "4.13")
+-  "reason is not available for OCaml ${ocaml.version}"
+-
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-reason";
+-  version = "3.7.0";
++  version = "3.8.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "facebook";
+-    repo = "reason";
+-    rev = "daa11255cb4716ce1c370925251021bd6e3bd974";
+-    sha256 = "0m6ldrci1a4j0qv1cbwh770zni3al8qxsphl353rv19f6rblplhs";
++  src = fetchurl {
++    url = "https://github.com/reasonml/reason/releases/download/${version}/reason-${version}.tbz";
++    sha256 = "sha256:0yc94m3ddk599crg33yxvkphxpy54kmdsl599c320wvn055p4y4l";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,11 +37,13 @@ stdenv.mkDerivation rec {
+   buildFlags = [ "build" ]; # do not "make tests" before reason lib is installed
+ 
+   installPhase = ''
++    runHook preInstall
+     dune install --prefix=$out --libdir=$OCAMLFIND_DESTDIR
+     wrapProgram $out/bin/rtop \
+       --prefix PATH : "${utop}/bin" \
+       --prefix CAML_LD_LIBRARY_PATH : "$CAML_LD_LIBRARY_PATH" \
+       --prefix OCAMLPATH : "$OCAMLPATH:$OCAMLFIND_DESTDIR"
++    runHook postInstall
+   '';
+ 
+   passthru.tests = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0e470e437d49..8f93552f8356 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14080,7 +14080,7 @@ with pkgs;
+ 
+   regina = callPackage ../development/interpreters/regina { };
+ 
+-  inherit (ocaml-ng.ocamlPackages_4_12) reason;
++  inherit (ocamlPackages) reason;
+ 
+   pixie = callPackage ../development/interpreters/pixie { };
+   dust = callPackage ../development/interpreters/pixie/dust.nix { };
