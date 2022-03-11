@@ -1,48 +1,136 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Fri, 11 Mar 2022 19:10:08 +0000
-Message-ID: <163695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] civetweb: use cmake
+Date: Fri, 11 Mar 2022 19:10:09 +0000
+Message-ID: <163695.patch.af7cb945a67b@nixpkgs.nixlore.dev>
+In-Reply-To: <163695@nixpkgs.nixlore.dev>
+References: <163695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695/commits/af7cb945a67bb255ca3cc4f0e1f658b1386cd4f0
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+prometheus-cpp 1.0.0 depends on civetweb's cmake files being available:
+    CMake Error at pull/CMakeLists.txt:11 (find_package):
+      Could not find a package configuration file provided by "civetweb" with any
+      of the following names:
 
-I want to use the Exposer::GetListeningPorts function, but it was just
-released in 1.0.0.
+        civetwebConfig.cmake
+        civetweb-config.cmake
 
-This required essentially redoing the civetweb package to use cmake instead of make (see the commit message for information on the exact error).
+      Add the installation prefix of "civetweb" to CMAKE_PREFIX_PATH or set
+      "civetweb_DIR" to a directory containing one of the above files.  If
+      "civetweb" provides a separate development package or SDK, be sure it has
+      been installed.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cmake also properly handles setting the prefix, libdir, and includedir
+paths, so that patch was dropped.
 ---
+ ...0001-allow-setting-paths-in-makefile.patch | 33 ----------------
+ .../libraries/civetweb/default.nix            | 39 +++++++++----------
+ 2 files changed, 18 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/libraries/civetweb/0001-allow-setting-paths-in-makefile.patch
 
-~~This breaks `proxysql` because it wants and patches 0.9.0 :')~~ We use their vendored prometheus-cpp (for) now.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/163695
-base-commit: 70fa29d9c33e3ce41049e94b91755736697f9ba2
+diff --git a/pkgs/development/libraries/civetweb/0001-allow-setting-paths-in-makefile.patch b/pkgs/development/libraries/civetweb/0001-allow-setting-paths-in-makefile.patch
+deleted file mode 100644
+index 8a14fb3a5fab..000000000000
+--- a/pkgs/development/libraries/civetweb/0001-allow-setting-paths-in-makefile.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-diff -u a/Makefile b/Makefile
+---- a/Makefile	2020-12-27 18:48:53.934098765 +0100
+-+++ b/Makefile	2020-12-27 18:50:44.022674117 +0100
+-@@ -19,13 +19,13 @@
+- # http://www.gnu.org/prep/standards/html_node/Directory-Variables.html
+- PREFIX ?= /usr/local
+- EXEC_PREFIX = $(PREFIX)
+--BINDIR = $(EXEC_PREFIX)/bin
+-+BINDIR ?= $(EXEC_PREFIX)/bin
+- DATAROOTDIR = $(PREFIX)/share
+- DOCDIR = $(DATAROOTDIR)/doc/$(CPROG)
+- SYSCONFDIR ?= $(PREFIX)/etc
+- HTMLDIR = $(DOCDIR)
+--INCLUDEDIR = $(DESTDIR)$(PREFIX)/include
+--LIBDIR = $(DESTDIR)$(EXEC_PREFIX)/lib
+-+INCLUDEDIR ?= $(DESTDIR)$(PREFIX)/include
+-+LIBDIR ?= $(DESTDIR)$(EXEC_PREFIX)/lib
+- PID_FILE ?= /var/run/$(CPROG).pid
+- 
+- # build tools
+-@@ -337,10 +337,10 @@
+- 	install -m 755 $(CPROG) "$(BINDIR)/"
+- 
+- install-headers:
+--	install -m 644 $(HEADERS) "$(INCLUDEDIR)"
+-+	install -m 644 $(HEADERS) "$(INCLUDEDIR)/"
+- 
+- install-lib: lib$(CPROG).a
+--	install -m 644 $< "$(LIBDIR)"
+-+	install -m 644 $< "$(LIBDIR)/"
+- 
+- install-slib: lib$(CPROG).so
+- 	$(eval version=$(shell grep -w "define CIVETWEB_VERSION" include/civetweb.h | sed 's|.*VERSION "\(.*\)"|\1|g'))
+diff --git a/pkgs/development/libraries/civetweb/default.nix b/pkgs/development/libraries/civetweb/default.nix
+index 93ac618bcacf..bf737972612b 100644
+--- a/pkgs/development/libraries/civetweb/default.nix
++++ b/pkgs/development/libraries/civetweb/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
++, cmake
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,33 +15,28 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
+   };
+ 
+-  makeFlags = [
+-    "WITH_CPP=1"
+-    "PREFIX=${placeholder "out"}"
+-    "LIBDIR=${placeholder "out"}/lib"
+-    "INCLUDEDIR=${placeholder "dev"}/include"
+-  ];
+-
+-  patches = [
+-    ./0001-allow-setting-paths-in-makefile.patch
+-  ];
++  outputs = [ "out" "dev" ];
+ 
+   strictDeps = true;
+ 
+-  outputs = [ "out" "dev" ];
+-
+-  installTargets = [
+-    "install-headers"
+-    "install-lib"
+-    "install-slib"
+-    "install"
++  nativeBuildInputs = [
++    cmake
+   ];
+ 
+-  preInstall = ''
+-    mkdir -p $dev/include
+-    mkdir -p $out/lib
++  # The existence of the "build" script causes `mkdir -p build` to fail:
++  #   mkdir: cannot create directory 'build': File exists
++  preConfigure = ''
++    rm build
+   '';
+ 
++  cmakeFlags = [
++    "-DCIVETWEB_ENABLE_CXX=ON"
++    "-DBUILD_SHARED_LIBS=ON"
++
++    # The civetweb unit tests rely on downloading their fork of libcheck.
++    "-DCIVETWEB_BUILD_TESTING=OFF"
++  ];
++
+   meta = {
+     description = "Embedded C/C++ web server";
+     homepage = "https://github.com/civetweb/civetweb";
