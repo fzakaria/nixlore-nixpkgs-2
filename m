@@ -1,17 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Fri, 11 Mar 2022 21:50:47 +0000
-Message-ID: <163431.r907811268@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wl-gammactl: init at unstable-2021-09-13
+Date: Fri, 11 Mar 2022 22:24:37 +0000
+Message-ID: <163388.c1065593273@nixpkgs.nixlore.dev>
+In-Reply-To: <163388@nixpkgs.nixlore.dev>
+References: <163388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#pullrequestreview-907811268
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163388#issuecomment-1065593273
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+@lovesegfault Sure, done.
