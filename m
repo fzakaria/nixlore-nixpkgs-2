@@ -1,39 +1,28 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2022-03-10 -> 2022-03-11
-Date: Fri, 11 Mar 2022 16:06:05 +0000
-Message-ID: <163681.patch.61bc4884aea0@nixpkgs.nixlore.dev>
-In-Reply-To: <163681@nixpkgs.nixlore.dev>
-References: <163681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] treewide: fetchFromGitHub
+Date: Fri, 11 Mar 2022 16:06:21 +0000
+Message-ID: <163582.rc824858080@nixpkgs.nixlore.dev>
+In-Reply-To: <163582.patch.fca3e2ac9368@nixpkgs.nixlore.dev>
+References: <163582@nixpkgs.nixlore.dev> <163582.patch.fca3e2ac9368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163681/commits/61bc4884aea017d3a41e9ad45ea45b4621552019
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582#discussion_r824858080
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/editorconfig/default.nix b/pkgs/development/python-modules/editorconfig/default.nix
+> @@ -1,20 +1,22 @@
+> [...]
+> +    repo = "editorconfig-core-py";
+>      rev = "1a8fb62b9941fded9e4fb83a3d0599427f5484cb"; # Not tagged
+> -    sha256 = "0vx8rl7kii72965jsi01mdsz9rfi1q9bwy13x47iaqm6rmcwc1rb";
+> +    sha256 = "sha256-KwfGWc2mYhUP6SN4vhIO0eX0dasBRC2LSeLEOA/NqG8=";
+> +    fetchSubmodules = true; # to ensure test submodule is available
+>    };
+>  
+> +
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 14b7d7efab26..a50588fc1f81 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2022-03-10";
-+  version = "2022-03-11";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-zKFkPRmA2Hl/NksJTf76RcPr1nvaLdZu2fyBp5PcZ0Y=";
-+    sha256 = "sha256-dW4cLm//4wROsizRQ59sqEGPRZ26yIU5I7mdPEYC3YU=";
-+
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```suggestion
+```
