@@ -1,26 +1,29 @@
 From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] make-darwin-bundle: Use actual bin output
-Date: Fri, 11 Mar 2022 18:00:49 +0000
-Message-ID: <163558.rc824950010@nixpkgs.nixlore.dev>
-In-Reply-To: <163558.patch.57a9d4a360eb@nixpkgs.nixlore.dev>
-References: <163558@nixpkgs.nixlore.dev> <163558.patch.57a9d4a360eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.opensfm: refactor after upstreaming cmake patch
+Date: Fri, 11 Mar 2022 18:02:40 +0000
+Message-ID: <163584.rc824951276@nixpkgs.nixlore.dev>
+In-Reply-To: <163584.rc824903917@nixpkgs.nixlore.dev>
+References: <163584@nixpkgs.nixlore.dev> <163584.rc824903917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558#discussion_r824950010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163584#discussion_r824951276
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/make-darwin-bundle/default.nix b/pkgs/build-support/make-darwin-bundle/default.nix
-> @@ -12,14 +12,14 @@
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -44,19 +44,15 @@ let
+> [...]
 >  
->  writeShellScript "make-darwin-bundle-${name}" (''
->    function makeDarwinBundlePhase() {
-> -    mkdir -p "$out/Applications/${name}.app/Contents/MacOS"
-> -    mkdir -p "$out/Applications/${name}.app/Contents/Resources"
-> +    mkdir -p "${!outputBin}/Applications/${name}.app/Contents/MacOS"
+>    src = fetchFromGitHub {
+>      owner = "mapillary";
+>      repo = pname;
+> -    rev = "79aa4bdd8bd08dc0cd9e3086d170cedb29ac9760";
+> -    sha256 = "sha256-dHBrkYwLA1OUxUSoe7DysyeEm9Yy70tIJvAsXivdjrM=";
+> +    rev = "536b6e1414c8a93f0815dbae85d03749daaa5432";
+> +    sha256 = "sha256-Nfl20dFF2PKOkIvHbRxu1naU+qhz4whLXJvX5c5Wnwo=";
 
-you must escape outputBin
+7 bytes shorter = 7 good reasons
 
-see https://grep.app/search?q=outputBin&filter[repo][0]=NixOS/nixpkgs&filter[lang][0]=Nix&filter[path][0]=pkgs/
+the sha256- prefix is needed for `hash = "...."`
