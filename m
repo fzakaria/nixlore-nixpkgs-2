@@ -1,15 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm-spank-stunnel: init at 0.2.2
-Date: Fri, 11 Mar 2022 18:09:37 +0000
-Message-ID: <163574.merged.1647022177@nixpkgs.nixlore.dev>
-In-Reply-To: <163574@nixpkgs.nixlore.dev>
-References: <163574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] make-darwin-bundle: Use actual bin output
+Date: Fri, 11 Mar 2022 18:16:14 +0000
+Message-ID: <163558.rc824960772@nixpkgs.nixlore.dev>
+In-Reply-To: <163558.rc824950010@nixpkgs.nixlore.dev>
+References: <163558@nixpkgs.nixlore.dev> <163558.rc824950010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163574
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558#discussion_r824960772
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d997de165a255342e2b469f35c1b1cbb02ab526.
+> diff --git a/pkgs/build-support/make-darwin-bundle/default.nix b/pkgs/build-support/make-darwin-bundle/default.nix
+> @@ -12,14 +12,14 @@
+>  
+>  writeShellScript "make-darwin-bundle-${name}" (''
+>    function makeDarwinBundlePhase() {
+> -    mkdir -p "$out/Applications/${name}.app/Contents/MacOS"
+> -    mkdir -p "$out/Applications/${name}.app/Contents/Resources"
+> +    mkdir -p "${!outputBin}/Applications/${name}.app/Contents/MacOS"
+
+Ah, right. Thanks! 🤦
