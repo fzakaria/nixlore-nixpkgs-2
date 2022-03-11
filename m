@@ -1,35 +1,25 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] make-darwin-bundle: Use actual bin output
-Date: Fri, 11 Mar 2022 19:07:54 +0000
-Message-ID: <163558.rc824998095@nixpkgs.nixlore.dev>
-In-Reply-To: <163558.rc824938025@nixpkgs.nixlore.dev>
-References: <163558@nixpkgs.nixlore.dev> <163558.rc824938025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: mark insecure
+Date: Fri, 11 Mar 2022 19:08:30 +0000
+Message-ID: <163674.c1065410393@nixpkgs.nixlore.dev>
+In-Reply-To: <163674@nixpkgs.nixlore.dev>
+References: <163674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558#discussion_r824998095
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163674#issuecomment-1065410393
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-> @@ -150,16 +150,16 @@ convertDesktopFile() {
->      local -r file=$1
->      local -r sharePath=$(dirname "$(dirname "$file")")
->      local -r name=$(getDesktopParam "${file}" "^Name")
-> -    local -r exec=$(getDesktopParam "${file}" "Exec")
-> +    local -r exec=$(getDesktopParam "${file}" "Exec" | sed -e 's/ %[fFuU]$//')
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-echo : )
-
-something like
-
-```
-    ${if customExec != null then ''
-      local -r exec=${lib.escapeShellArg customExec}
-    '' else ''
-      local -r execRaw=$(getDesktopParam "${file}" "Exec")
-      local -r exec=$(echo "$execRaw" | sed -e 's/ %[fFuU]$//')
-      [[ "$exec" != "$execRaw" ]] && echo "makeDarwinBundle: patching exec from '$execRaw' to '$exec'. maybe override with customExec"
-    ''}
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-163674-to-release-21.11 origin/release-21.11
+cd .worktree/backport-163674-to-release-21.11
+git checkout -b backport-163674-to-release-21.11
+ancref=$(git merge-base 5416f2ecd5308e5a74b6bbcfc83f953a1ef61ca6 dde9e8d0706159a58f6cb985b3140f5bec33cf01)
+git cherry-pick -x $ancref..dde9e8d0706159a58f6cb985b3140f5bec33cf01
 ```
