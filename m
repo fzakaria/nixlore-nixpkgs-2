@@ -1,27 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] make-darwin-bundle: Use actual bin output
-Date: Fri, 11 Mar 2022 21:37:28 +0000
-Message-ID: <163558.rc825124955@nixpkgs.nixlore.dev>
-In-Reply-To: <163558.patch.57a9d4a360eb@nixpkgs.nixlore.dev>
-References: <163558@nixpkgs.nixlore.dev> <163558.patch.57a9d4a360eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: fix eval
+Date: Fri, 11 Mar 2022 21:40:03 +0000
+Message-ID: <163672.merged.1647034803@nixpkgs.nixlore.dev>
+In-Reply-To: <163672@nixpkgs.nixlore.dev>
+References: <163672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163558#discussion_r825124955
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/make-darwin-bundle/default.nix b/pkgs/build-support/make-darwin-bundle/default.nix
-> @@ -12,14 +12,16 @@
-> [...]
-> -      ln -s "${icon}" "$out/Applications/${name}.app/Contents/Resources"
-> +      ln -s "${icon}" \
-> +        "''${!outputBin}/Applications/${name}.app/Contents/Resources"
->      fi
->  
-> -    ${writeDarwinBundle}/bin/write-darwin-bundle "$out" "${name}" "${exec}"
-> +    ${writeDarwinBundle}/bin/write-darwin-bundle "''${!outputBin}" "${name}" \
-> +      "${exec}"
-
-pls dont wrap line
+Merged into master as ec0bbd4dd791d784fae9446b4cbdeac30b780a7f.
