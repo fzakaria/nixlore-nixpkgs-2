@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.simber: 0.2.3 -> 0.2.4
-Date: Fri, 11 Mar 2022 11:51:21 +0000
-Message-ID: <163665.patch.580936b1366a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.simber: disable on older Python releases
+Date: Fri, 11 Mar 2022 11:51:22 +0000
+Message-ID: <163665.patch.bc3db17488a4@nixpkgs.nixlore.dev>
 In-Reply-To: <163665@nixpkgs.nixlore.dev>
 References: <163665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163665/commits/580936b1366a4e77fee8b34de4a0ba188681aaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163665/commits/bc3db17488a429a0b033da5a07cde770e7eda13c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/simber/default.nix         | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/simber/default.nix b/pkgs/development/python-modules/simber/default.nix
-index 331f84252cee..0a2c9f025c5a 100644
+index 0a2c9f025c5a..68e9638c350a 100644
 --- a/pkgs/development/python-modules/simber/default.nix
 +++ b/pkgs/development/python-modules/simber/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,20 +1,36 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, colorama, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, colorama
++, pytestCheckHook
++, pythonOlder
++}:
  
  buildPythonPackage rec {
    pname = "simber";
--  version = "0.2.3";
-+  version = "0.2.4";
+   version = "0.2.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "deepjyoti30";
      repo = pname;
      rev = version;
--    sha256 = "04dp9b4s7zb166vlacsaypc6iw1p75azqas1wf0flp570qqf3rkx";
-+    sha256 = "sha256-P4bhxu9Di4E2Zkd0vIkyDi1S6Y0V/EQSMF4ftWoiXKE=";
+-    sha256 = "sha256-P4bhxu9Di4E2Zkd0vIkyDi1S6Y0V/EQSMF4ftWoiXKE=";
++    hash = "sha256-P4bhxu9Di4E2Zkd0vIkyDi1S6Y0V/EQSMF4ftWoiXKE=";
    };
  
-   propagatedBuildInputs = [ colorama ];
+-  propagatedBuildInputs = [ colorama ];
++  propagatedBuildInputs = [
++    colorama
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
+-  pythonImportsCheck = [ "simber" ];
++  pythonImportsCheck = [
++    "simber"
++  ];
+ 
+   meta = with lib; {
+     description = "Simple, minimal and powerful logger for Python";
