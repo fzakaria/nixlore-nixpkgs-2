@@ -1,35 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrap-gapps-hook: don't add data directories of icon dependencies into XDG_DATA_DIRS
-Date: Fri, 11 Mar 2022 13:42:37 +0000
-Message-ID: <163623.rc824723028@nixpkgs.nixlore.dev>
-In-Reply-To: <163623.rc824271741@nixpkgs.nixlore.dev>
-References: <163623@nixpkgs.nixlore.dev> <163623.rc824271741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
+Date: Fri, 11 Mar 2022 13:42:42 +0000
+Message-ID: <163568.rc824723085@nixpkgs.nixlore.dev>
+In-Reply-To: <163568.rc824708266@nixpkgs.nixlore.dev>
+References: <163568@nixpkgs.nixlore.dev> <163568.rc824708266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#discussion_r824723028
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r824723085
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
-> @@ -40,12 +40,6 @@ Unlike other libraries mentioned in this section, GdkPixbuf only supports a sing
->  
->  `gdk-pixbuf` contains [a setup hook](#ssec-gnome-hooks-gdk-pixbuf) that sets `GDK_PIXBUF_MODULE_FILE` from dependencies but as mentioned in further section, it is pretty limited. Loaders should propagate this setup hook.
->  
-> -### Icons {#ssec-gnome-icons}
+> diff --git a/pkgs/development/python-modules/piano-transcription-inference/default.nix b/pkgs/development/python-modules/piano-transcription-inference/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mkdir "$out/share"
+> +    cp "${checkpoint}" "$out/share/checkpoint.pth"
+> +  '';
+> +
+> +  # Project has no tests
+> +  doCheck = false;
 
-I wonder if we should include a paragrapn like:
+It's a bit tricky, `torchlibrosa` `piano-transcription-inference` `pianotrans` all depend on `pytorch`, which is not always available on all platform by default, simply use pythonImportsCheck to test will give error: `ModuleNotFoundError: No module named 'torch'`
 
-````
-In the rare case you need to use icons from dependencies (e.g. when an app forces an icon theme), you can use the following to pick them up:
-
-```nix
-  buildInputs = [
-    pantheon.elementary-icon-theme
-  ];
-  preFixup = ''
-    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS")
-  '';
-```
-````
+My solution to make the final `pianotrans` command work is to choose `pytorch` or `pytorch-bin` based on host platforms, but I don't think it's good idea to put this logic to the package definitions.
