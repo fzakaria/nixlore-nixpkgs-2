@@ -1,101 +1,22 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/earlyoom: add free{Mem,Swap}KillThreshold
-Date: Fri, 11 Mar 2022 11:17:27 +0000
-Message-ID: <163663.patch.d2119fbea264@nixpkgs.nixlore.dev>
-In-Reply-To: <163663@nixpkgs.nixlore.dev>
-References: <163663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
+Date: Fri, 11 Mar 2022 11:18:13 +0000
+Message-ID: <163612.c1065019467@nixpkgs.nixlore.dev>
+In-Reply-To: <163612@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163663/commits/d2119fbea264d94b48daf2d45c627b0c97f69568
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#issuecomment-1065019467
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/83504
----
- nixos/modules/services/system/earlyoom.nix | 50 +++++++++++++++++-----
- 1 file changed, 39 insertions(+), 11 deletions(-)
+> To be frank: If you had linked the release notes you might have spotted a breaking change in this release, that you should have also noticed while building this package on aarch64-darwin as you claimed.
+> 
+> https://github.com/SIPp/sipp/releases/tag/v3.6.1
 
-diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-index ad247c4242b1..629358559890 100644
---- a/nixos/modules/services/system/earlyoom.nix
-+++ b/nixos/modules/services/system/earlyoom.nix
-@@ -6,7 +6,7 @@ let
-   inherit (lib)
-     mkDefault mkEnableOption mkIf mkOption types
-     mkRemovedOptionModule literalExpression
--    escapeShellArg concatStringsSep optional;
-+    escapeShellArg concatStringsSep optional optionalString;
- 
- in
- {
-@@ -17,10 +17,26 @@ in
-       type = types.ints.between 1 100;
-       default = 10;
-       description = ''
--        Minimum of availabe memory (in percent).
--        If the free memory falls below this threshold and the analog is true for
--        <option>services.earlyoom.freeSwapThreshold</option>
--        the killing begins.
-+        Minimum available memory (in percent).
-+
-+        If the available memory falls below this threshold (and the analog is true for
-+        <option>freeSwapThreshold</option>) the killing begins.
-+        SIGTERM is sent first to the process that uses the most memory; then, if the available
-+        memory falls below <option>freeMemKillThreshold</option> (and the analog is true for
-+        <option>freeSwapKillThreshold</option>), SIGKILL is sent.
-+
-+        See <link xlink:href="https://github.com/rfjakob/earlyoom#command-line-options">README</link> for details.
-+      '';
-+    };
-+
-+    freeMemKillThreshold = mkOption {
-+      type = types.nullOr (types.ints.between 1 100);
-+      default = null;
-+      description = ''
-+        Minimum available memory (in percent) before sending SIGKILL.
-+        If unset, this defaults to half of <option>freeMemThreshold</option>.
-+
-+        See the description of <xref linkend="opt-services.earlyoom.freeMemThreshold"/>.
-       '';
-     };
- 
-@@ -28,10 +44,20 @@ in
-       type = types.ints.between 1 100;
-       default = 10;
-       description = ''
--        Minimum of availabe swap space (in percent).
--        If the available swap space falls below this threshold and the analog
--        is true for <option>services.earlyoom.freeMemThreshold</option>
--        the killing begins.
-+        Minimum free swap space (in percent) before sending SIGTERM.
-+
-+        See the description of <xref linkend="opt-services.earlyoom.freeMemThreshold"/>.
-+      '';
-+    };
-+
-+    freeSwapKillThreshold = mkOption {
-+      type = types.nullOr (types.ints.between 1 100);
-+      default = null;
-+      description = ''
-+        Minimum free swap space (in percent) before sending SIGKILL.
-+        If unset, this defaults to half of <option>freeSwapThreshold</option>.
-+
-+        See the description of <xref linkend="opt-services.earlyoom.freeMemThreshold"/>.
-       '';
-     };
- 
-@@ -117,8 +143,10 @@ in
-         StandardError = "journal";
-         ExecStart = concatStringsSep " " ([
-           "${pkgs.earlyoom}/bin/earlyoom"
--          "-m ${toString cfg.freeMemThreshold}"
--          "-s ${toString cfg.freeSwapThreshold}"
-+          ("-m ${toString cfg.freeMemThreshold}"
-+            + optionalString (cfg.freeMemKillThreshold != null) ",${toString cfg.freeMemKillThreshold}")
-+          ("-s ${toString cfg.freeSwapThreshold}"
-+            + optionalString (cfg.freeSwapKillThreshold != null) ",${toString cfg.freeSwapKillThreshold}")
-           "-r ${toString cfg.reportInterval}"
-         ]
-         ++ optional cfg.enableDebugInfo "-d"
+Oh, shoot! I actually didn't read the release notes but naively used nix-update to update the pkg. Looking at it again I now see that it fails on aarch64-darwin too and that I misinterpreted the output of nix-update.
+
+Thank you for taking the time to look into it and obviously for pointing that out.
+I'll try to fix it and update the PR then or if you prefer closing it I'll open another one once I reach a working state.
