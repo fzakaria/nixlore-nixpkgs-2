@@ -1,40 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Pascal-Vtx" <Pascal-Vtx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gql: 3.0.0 -> 3.1.0
-Date: Fri, 11 Mar 2022 14:36:20 +0000
-Message-ID: <163675.patch.e8743711f9e9@nixpkgs.nixlore.dev>
-In-Reply-To: <163675@nixpkgs.nixlore.dev>
-References: <163675@nixpkgs.nixlore.dev>
+Subject: Re: LXD is not using nftables
+Date: Fri, 11 Mar 2022 14:38:47 +0000
+Message-ID: <163565.c1065173100@nixpkgs.nixlore.dev>
+In-Reply-To: <163565@nixpkgs.nixlore.dev>
+References: <163565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163675/commits/e8743711f9e9dcb13b4a372793fa1f9daa96d224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163565#issuecomment-1065173100
+X-GitHub-Login: Pascal-Vtx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+About the DHCP issue, there is a conflict between the INPUT chain in the filter table and the lxd table created by LXD.
+When `networking.firewall.enable` is true, packets are dropped by the nixos-fw chain. So all the input accept rules on the bridges set by LXD are useless.
 
-diff --git a/pkgs/development/python-modules/gql/default.nix b/pkgs/development/python-modules/gql/default.nix
-index 3df5f4c8458d..679d0fbdb7cb 100644
---- a/pkgs/development/python-modules/gql/default.nix
-+++ b/pkgs/development/python-modules/gql/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "gql";
--  version = "3.0.0";
-+  version = "3.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "graphql-python";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-c2OVBOIwQlwyqET8Q22O65VtWduVzQjYOhkE8GpD6LQ=";
-+    hash = "sha256-ZtrT+zeoP9KXdaCDKOUrjEwe7dN0+IwA20FDe5ja7l8=";
+> https://gist.github.com/Patryk27/32c1a210a98f6f873ff9d1a25fa41043 (`nix-build nixos/tests/lxd-network.nix` gets stuck on the DHCP)
+
+In your test `networking.firewall.enable` is disabled in the LXD container but not in the test system so there is still the nixos-fw dropping the DHCP requests.
+It should works if you add :
+```diff
+--- a/nixos/tests/lxd-network.nix
++++ b/nixos/tests/lxd-network.nix
+@@ -57,6 +57,11 @@ in {
+       diskSize = 2048;
+       lxd.enable = true;
+     };
++
++    networking = {
++      firewall.enable = false;
++      nftables.enable = true;
++    };
    };
  
-   propagatedBuildInputs = [
+   testScript = ''
+```
+
+So, fixing the ntfables issue in will break LXD for anyone using `networking.firwall.enable` :-| . The bridges interfaces must be manually added to `networking.firewall.trustedInterfaces` .
+
+There is an interesting discussion here about the same DHCP issue with ufw  : https://discuss.linuxcontainers.org/t/lxd-bridge-doesnt-work-with-ipv4-and-ufw-with-nftables/10034
