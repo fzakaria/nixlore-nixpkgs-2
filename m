@@ -1,10 +1,12 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <jkolb@ara.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-vm-tools: 11.3.5 -> 12.0.0
-Date: Fri, 11 Mar 2022 16:47:19 +0000
-Message-ID: <163685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-vm-tools: 11.3.5 -> 12.0.0
+Date: Fri, 11 Mar 2022 16:47:20 +0000
+Message-ID: <163685.patch.ff614973c588@nixpkgs.nixlore.dev>
+In-Reply-To: <163685@nixpkgs.nixlore.dev>
+References: <163685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163685/commits/ff614973c5889f4308e92d39a8c2f70626d0ec5a
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,69 @@ Content-Transfer-Encoding: 8bit
 Switches to fuse3 and applies a patch for array out of bounds
 
 See https://github.com/vmware/open-vm-tools/blob/master/ReleaseNotes.md
-
-Replaces #162891
-
-###### Description of changes
-
-See https://github.com/vmware/open-vm-tools/blob/master/ReleaseNotes.md
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@joamaki
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163685
-base-commit: 679ec68d574427606697be14bfc6a69db7bc28b9
+ .../virtualization/open-vm-tools/default.nix  | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index c3721bbe36e5..8fe161ed4b37 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook
+-, bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
++{ stdenv, lib, fetchFromGitHub, fetchpatch, makeWrapper, autoreconfHook
++, bash, fuse3, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
+ , libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
+ , pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
+ , libdrm, udev
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "open-vm-tools";
+-  version = "11.3.5";
++  version = "12.0.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "vmware";
+     repo   = "open-vm-tools";
+     rev    = "stable-${version}";
+-    sha256 = "03fahljrijq4ij8a4v8d7806mpf22ppkgr61n5s974g3xfdvpl13";
++    sha256 = "sha256-agWTGf8x6bxZ7S5bU2scHt8IdLLe/hZdaEMfHIK9d8U=";
+   };
+ 
+   sourceRoot = "${src.name}/open-vm-tools";
+@@ -22,10 +22,24 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
+-  buildInputs = [ fuse glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
++  buildInputs = [ fuse3 glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
+       ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
+ 
++  patches = [
++    # glibc 2.35 and GCC 11 & 12 reporting possible array bounds overflow
++    # Will be fixed in the release after 12.0.0
++    (fetchpatch {
++      url = "https://github.com/vmware/open-vm-tools/commit/de6d129476724668b8903e2a87654f50ba21b1b2.patch";
++      sha256 = "1xn76idqqilabmcr53h3skff3zb683kw3863im72aj04s6mzp40l";
++    })
++  ];
++
++  prePatch = ''
++    cd ..
++  '';
++
+   postPatch = ''
++     cd open-vm-tools
+      sed -i 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' Makefile.am
+      sed -i 's,^confdir = ,confdir = ''${prefix},' scripts/Makefile.am
+      sed -i 's,usr/bin,''${prefix}/usr/bin,' scripts/Makefile.am
+@@ -43,6 +57,7 @@ stdenv.mkDerivation rec {
+     "--without-kernel-modules"
+     "--without-xmlsecurity"
+     "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
++    "--with-fuse=fuse3"
+   ] ++ lib.optional (!withX) "--without-x";
+ 
+   enableParallelBuilding = true;
