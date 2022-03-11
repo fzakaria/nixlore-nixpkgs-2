@@ -1,54 +1,39 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] proxysql: use vendored prometheus-cpp
-Date: Fri, 11 Mar 2022 19:10:11 +0000
-Message-ID: <163695.patch.c281c1e4e96a@nixpkgs.nixlore.dev>
-In-Reply-To: <163695@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swaybg: 1.1 -> 1.1.1
+Date: Fri, 11 Mar 2022 19:47:43 +0000
+Message-ID: <163696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695/commits/c281c1e4e96ae08052cc3de7a8448c048b3726b3
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163696
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They specifically want v0.9.0 and already have it vendored. However,
-we continue to use the civetweb from Nixpkgs. It may be necessary at
-some point in the future to just allow them to use their vendored
-sources for this altogether, but it works fine for now.
----
- pkgs/servers/sql/proxysql/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-index ab8f7f9a6993..be1739f2b8af 100644
---- a/pkgs/servers/sql/proxysql/default.nix
-+++ b/pkgs/servers/sql/proxysql/default.nix
-@@ -24,7 +24,6 @@
- , openssl
- , pcre
- , perl
--, prometheus-cpp
- , python2
- , re2
- , zlib
-@@ -109,7 +108,6 @@ stdenv.mkDerivation rec {
-         { f = "libssl"; p = openssl; }
-         { f = "lz4"; p = lz4; }
-         { f = "pcre"; p = pcre; }
--        { f = "prometheus-cpp"; p = prometheus-cpp; }
-         { f = "re2"; p = re2; }
-     ]}
- 
-@@ -123,8 +121,9 @@ stdenv.mkDerivation rec {
-     ln -s ${nlohmann_json.src}/single_include/nlohmann/json.hpp .
-     popd
- 
--    pushd prometheus-cpp/prometheus-cpp/3rdparty
--    replace_dep . "${civetweb.src}" civetweb
-+    pushd prometheus-cpp
-+    tar xf v0.9.0.tar.gz
-+    replace_dep prometheus-cpp/3rdparty "${civetweb.src}" civetweb
-     popd
- 
-     sed -i s_/usr/bin/env_${coreutils}/bin/env_g libssl/openssl/config
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163696
+base-commit: fcc7311dc7567993a6ef84d61a2fbd4532bbabda
