@@ -1,77 +1,156 @@
 From: "Joseph Heyburn" <jdheyburn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] adguard-exporter: init at rev 23838bf07e3b116f267677e3eb891e5425f99af8
-Date: Fri, 11 Mar 2022 15:25:32 +0000
-Message-ID: <163676.patch.d59f9399f18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/adguard-exporter: init adguard-exporter service
+Date: Fri, 11 Mar 2022 15:25:33 +0000
+Message-ID: <163676.patch.44642f2568a3@nixpkgs.nixlore.dev>
 In-Reply-To: <163676@nixpkgs.nixlore.dev>
 References: <163676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163676/commits/d59f9399f18df5a2ce11dff126961047560429e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163676/commits/44642f2568a34ae2e5a6e2fc623bec820d46caba
 X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 +++++
- .../monitoring/adguard-exporter/default.nix   | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/servers/monitoring/adguard-exporter/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/monitoring/adguard-exporter.nix  | 118 ++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/adguard-exporter.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 077381e8d30b..9f84b8155758 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5613,6 +5613,12 @@
-     githubId = 117874;
-     name = "Jeroen de Haas";
-   };
-+  jdheyburn = {
-+    email = "jdheyburn@gmail.com";
-+    github = "jdheyburn";
-+    githubId = 34041368;
-+    name = "Joe Heyburn";
-+  };
-   jdreaver = {
-     email = "johndreaver@gmail.com";
-     github = "jdreaver";
-diff --git a/pkgs/servers/monitoring/adguard-exporter/default.nix b/pkgs/servers/monitoring/adguard-exporter/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ff95d6500b9c..618d68ac1d43 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -631,6 +631,7 @@
+   ./services/misc/xmrig.nix
+   ./services/misc/zoneminder.nix
+   ./services/misc/zookeeper.nix
++  ./services/monitoring/adguard-exporter.nix
+   ./services/monitoring/alerta.nix
+   ./services/monitoring/apcupsd.nix
+   ./services/monitoring/arbtt.nix
+diff --git a/nixos/modules/services/monitoring/adguard-exporter.nix b/nixos/modules/services/monitoring/adguard-exporter.nix
 new file mode 100644
-index 000000000000..8682744d2fca
+index 000000000000..5449663b99d0
 --- /dev/null
-+++ b/pkgs/servers/monitoring/adguard-exporter/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
++++ b/nixos/modules/services/monitoring/adguard-exporter.nix
+@@ -0,0 +1,118 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoModule rec {
-+  pname = "adguard-exporter";
-+  rev = "23838bf07e3b116f267677e3eb891e5425f99af8";
++with lib;
++let cfg = config.services.adguard-exporter;
++in {
++  options.services.adguard-exporter = {
++    enable = mkEnableOption "adguard-exporter";
 +
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "ebrianne";
-+    repo = "adguard-exporter";
-+    sha256 = "sha256:1ld5kwasa90rmczsmh5zdssar5jryvs9iifhxmbdd67j0qav4bl0";
++    interval = mkOption {
++      type = types.str;
++      default = "10s";
++      description = ''
++        Interval of time the exporter will fetch data from Adguard
++      '';
++    };
++
++    protocol = mkOption {
++      type = types.str;
++      default = "http";
++      description = ''
++        Protocol to use to query Adguard (i.e. the http scheme, either http or https)
++      '';
++    };
++
++    hostname = mkOption {
++      type = types.str;
++      default = "127.0.0.1";
++      description = ''
++        Hostname of where Adguard is installed
++      '';
++    };
++
++    username = mkOption {
++      type = types.str;
++      default = "";
++      description = ''
++        Username to login to Adguard Home
++      '';
++    };
++
++    passwordFile = mkOption {
++      type = types.str;
++      default = "";
++      description = ''
++        File containing the password for the Adguard user
++      '';
++    };
++
++    port = mkOption {
++      type = types.int;
++      default = 3000;
++      description = ''
++        Port to use to communicate with Adguard API
++      '';
++    };
++
++    logLimit = mkOption {
++      type = types.int;
++      default = 1000;
++      description = ''
++        Limit for the return log data
++      '';
++    };
++
++    exporterPort = mkOption {
++      type = types.int;
++      default = 9617;
++      description = ''
++        Port to be used for the exporter
++      '';
++    };
++
++    extraArgs = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      description = ''
++        Extra arguments passed to adguard-exporter
++      '';
++    };
 +  };
 +
-+  vendorSha256 = "sha256:15bkw31lna648ynq3h0wvd4w60jaci33kr0mp4919rk42ybyb8pw";
++  config = mkIf cfg.enable {
++    users.groups.adguard-exporter = { };
++    users.users.adguard-exporter = {
++      description = "adguard-exporter Service User";
++      group = "adguard-exporter";
++      isSystemUser = true;
++    };
 +
-+  meta = with lib; {
-+    description = "Adguard exporter based on eko/pihole-exporter ";
-+    homepage = "https://github.com/ebrianne/adguard-exporter";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jdheyburn ];
++    systemd.services.adguard-exporter = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      serviceConfig = let
++        args = lib.concatStringsSep " " ([
++          "-interval ${cfg.interval}"
++          "-adguard_protocol ${cfg.protocol}"
++          "-adguard_hostname ${cfg.hostname}"
++          "-adguard_username ${cfg.username}"
++          "-adguard_password ${cfg.passwordFile}"
++          "-password_from_file=true"
++          "-adguard_port ${toString cfg.port}"
++          "-log_limit ${toString cfg.logLimit}"
++          "-server_port ${toString cfg.exporterPort}"
++        ] ++ cfg.extraArgs);
++      in {
++        ExecStart = "${pkgs.adguard-exporter}/bin/adguard-exporter ${args}";
++        Restart = "always";
++        PrivateTmp = true;
++        ProtectHome = true;
++        ProtectSystem = "full";
++        DevicePolicy = "closed";
++        NoNewPrivileges = true;
++        User = "adguard-exporter";
++        WorkingDirectory = "/tmp";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a332494221e8..d4bb6299f28c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34787,4 +34787,6 @@ with pkgs;
-   honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
- 
-   honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
-+
-+  adguard-exporter = callPackage ../servers/monitoring/adguard-exporter { };
- }
