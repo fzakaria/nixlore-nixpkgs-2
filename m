@@ -1,19 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: remove 9p O_NOATIME patch
-Date: Fri, 11 Mar 2022 11:09:58 +0000
-Message-ID: <163632.r907078503@nixpkgs.nixlore.dev>
-In-Reply-To: <163632@nixpkgs.nixlore.dev>
-References: <163632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/earlyoom: bring the module up to date
+Date: Fri, 11 Mar 2022 11:17:23 +0000
+Message-ID: <163663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163632#pullrequestreview-907078503
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163663
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Removes deprecated option `ignoreOOMScoreAdjust`, introduces `killHook` as a replacement for `notificationsCommand`, and adds an `extraArgs` option for things not covered by the module.
 
-Seems like this could double the number of `open` calls, but I don't carry the burden of the patch, so :+1:
+Fixes #132783
+Fixes #83504
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Untested.
+
+My example `killHook` script sucks, suggestions welcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163663
+base-commit: b4c2ffaffa600ffce2121e21f65641ec92955781
