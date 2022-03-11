@@ -1,19 +1,15 @@
-From: "koozz" <koozz@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlfix: 0.8.0 -> 0.8.2
-Date: Fri, 11 Mar 2022 10:38:46 +0000
-Message-ID: <163659.r907046523@nixpkgs.nixlore.dev>
-In-Reply-To: <163659@nixpkgs.nixlore.dev>
-References: <163659@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mill:_0.10.0_=E2=86=92_0.10.1?=
+Date: Fri, 11 Mar 2022 10:47:56 +0000
+Message-ID: <163579.merged.1646995676@nixpkgs.nixlore.dev>
+In-Reply-To: <163579@nixpkgs.nixlore.dev>
+References: <163579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163659#pullrequestreview-907046523
-X-GitHub-Login: koozz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163579
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: koozz <koozz@users.noreply.github.com>
+Merged into master as aff5c571a02d3815d456006c692e76aa2a1c5c24.
