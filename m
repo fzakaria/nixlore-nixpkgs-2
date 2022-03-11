@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] treewide: fetchFromGitHub
-Date: Fri, 11 Mar 2022 16:02:14 +0000
-Message-ID: <163582.rc824854698@nixpkgs.nixlore.dev>
-In-Reply-To: <163582.patch.6128e1515cbe@nixpkgs.nixlore.dev>
-References: <163582@nixpkgs.nixlore.dev> <163582.patch.6128e1515cbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: mark insecure
+Date: Fri, 11 Mar 2022 16:03:10 +0000
+Message-ID: <163674.rc824855472@nixpkgs.nixlore.dev>
+In-Reply-To: <163674.rc824854256@nixpkgs.nixlore.dev>
+References: <163674@nixpkgs.nixlore.dev> <163674.rc824854256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582#discussion_r824854698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163674#discussion_r824855472
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/i3cat/default.nix b/pkgs/tools/misc/i3cat/default.nix
-> @@ -1,17 +1,21 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-BxiiYzSjvXAMUQSUTKviLvrmGjkCLW6QPrgBBHvvF+Q=";
->    };
->  
->    goDeps = ./deps.nix;
+> diff --git a/pkgs/applications/networking/browsers/yandex-browser/default.nix b/pkgs/applications/networking/browsers/yandex-browser/default.nix
+> @@ -132,5 +132,12 @@ stdenv.mkDerivation rec {
+>      license = licenses.unfree;
+>      maintainers = with maintainers; [ dan4ik605743 ];
+>      platforms = [ "x86_64-linux" ];
 > +
-> +  meta = with lib; {
-> +    homepage = "https://vincent-petithory.github.io/i3cat/";
+> +    knownVulnerabilities = [
+> +      ''
+> +      Trusts a Russian government issued CA certificate for some websites.
+> +      See https://habr.com/en/company/yandex/blog/655185/ (Russian) for details.
 
-We should also set the other meta things.
+Wayback Machine is blocked in Russia by default, so probably not a good idea to link to it directly, but I'll get it to save the page in a sec.
