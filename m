@@ -1,64 +1,43 @@
-From: "Brian McGee" <brian@41north.dev>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kubemqctl: init at 3.5.1
-Date: Fri, 11 Mar 2022 09:47:53 +0000
-Message-ID: <163657.patch.e65da5e795e6@nixpkgs.nixlore.dev>
-In-Reply-To: <163657@nixpkgs.nixlore.dev>
-References: <163657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kea: Allow specifying custom config file
+Date: Fri, 11 Mar 2022 10:01:04 +0000
+Message-ID: <163658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163657/commits/e65da5e795e6fe3425c6211e05c4901478b9b789
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163658
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubemqctl/default.nix  | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubemqctl/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/kubemqctl/default.nix b/pkgs/applications/networking/cluster/kubemqctl/default.nix
-new file mode 100644
-index 000000000000..a5ad1ea0a773
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubemqctl/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "kubemqctl";
-+  version = "3.5.1";
-+  src = fetchFromGitHub {
-+    owner = "kubemq-io";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0daqvd1y6b87xvnpdl2k0sa91zdmp48r0pgp6dvnb2l44ml8a4z0";
-+  };
-+
-+  ldflags = [ "-w" "-s" "-X main.version=${version}" ];
-+
-+  doCheck = false; # TODO tests are failing
-+
-+  vendorSha256 = "1agn6i7cnsb5igvvbjzlaa5fgssr5h7h25y440q44bk16jxk6s74";
-+
-+  meta = {
-+    homepage = "https://github.com/kubemq-io/kubemqctl";
-+    description = "Kubemqctl is a command line interface (CLI) for Kubemq Kubernetes Message Broker.";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ brianmcgee ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 150a05c64a26..0a13af03b9cf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26987,6 +26987,8 @@ with pkgs;
-   kubernetes = callPackage ../applications/networking/cluster/kubernetes { };
-   kubectl = callPackage ../applications/networking/cluster/kubernetes/kubectl.nix { };
- 
-+  kubemqctl = callPackage ../applications/networking/cluster/kubemqctl { };
-+
-   kubeseal = callPackage ../applications/networking/cluster/kubeseal { };
- 
-   kubernix = callPackage ../applications/networking/cluster/kubernix { };
+Allow specifying custom config files for kea. This is primarily useful so one can use the JSON extensions that KEA supports like `<? include ?>` macros.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC @mweinelt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163658
+base-commit: f9fe536c8f60d7bb98c728c72b3d47a0691ba76c
