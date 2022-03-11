@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: init at 0.9.10
-Date: Fri, 11 Mar 2022 15:58:14 +0000
-Message-ID: <163483.rc824850998@nixpkgs.nixlore.dev>
-In-Reply-To: <163483.rc823698624@nixpkgs.nixlore.dev>
-References: <163483@nixpkgs.nixlore.dev> <163483.rc823698624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadowsocks-rust: fix build
+Date: Fri, 11 Mar 2022 16:06:32 +0000
+Message-ID: <163552.merged.1647014792@nixpkgs.nixlore.dev>
+In-Reply-To: <163552@nixpkgs.nixlore.dev>
+References: <163552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163483#discussion_r824850998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163552
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  cargoSha256 = "0c0i274dkz3jx9dzcxl9hyf3imiga8vb6m6jc5z1f1wdq3vknh9r";
-> +
-> +  cargoTestFlags = [ # TODO: investigate some more why these tests fail in nix
-> +    "--"
-> +    "--skip" "tests_integration::test_relocated_run"
-> +    "--skip" "tests_integration::test_run"
-> +    "--skip" "tests_integration::test_run_after_build"
-> +  ];
-
-My bad, it should be `--skip=test_name`.
+Merged into master as 5e3ca94dc35263024a5e56ba710e986d7cada2f5.
