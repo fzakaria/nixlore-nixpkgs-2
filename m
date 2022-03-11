@@ -1,43 +1,173 @@
-From: "dminuoso" <dminuoso@users.noreply.github.com>
+From: "Victor Nawothnig" <dminuoso+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kea: Allow specifying custom config file
-Date: Fri, 11 Mar 2022 10:01:04 +0000
-Message-ID: <163658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kea: Allow specifying custom config file
+Date: Fri, 11 Mar 2022 10:01:05 +0000
+Message-ID: <163658.patch.799bda94db01@nixpkgs.nixlore.dev>
+In-Reply-To: <163658@nixpkgs.nixlore.dev>
+References: <163658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163658/commits/799bda94db01d575f8f143c968d1186d891f2982
 X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Allow specifying custom config files for kea. This is primarily useful so one can use the JSON extensions that KEA supports like `<? include ?>` macros.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @mweinelt
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163658
-base-commit: f9fe536c8f60d7bb98c728c72b3d47a0691ba76c
+ nixos/modules/services/networking/kea.nix | 82 ++++++++++++++++++++---
+ 1 file changed, 74 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/networking/kea.nix b/nixos/modules/services/networking/kea.nix
+index 17b4eb2e283b..994c511bdc2d 100644
+--- a/nixos/modules/services/networking/kea.nix
++++ b/nixos/modules/services/networking/kea.nix
+@@ -9,20 +9,26 @@ with lib;
+ let
+   cfg = config.services.kea;
+ 
++  xor = x: y: (!x && y) || (x && !y);
+   format = pkgs.formats.json {};
+ 
+-  ctrlAgentConfig = format.generate "kea-ctrl-agent.conf" {
++  chooseNotNull = x: y: if x != null then x else y;
++
++  ctrlAgentConfig = chooseNotNull cfg.ctrl-agent.configFile (format.generate "kea-ctrl-agent.conf" {
+     Control-agent = cfg.ctrl-agent.settings;
+-  };
+-  dhcp4Config = format.generate "kea-dhcp4.conf" {
++  });
++
++  dhcp4Config = chooseNotNull cfg.dhcp4.configFile (format.generate "kea-dhcp4.conf" {
+     Dhcp4 = cfg.dhcp4.settings;
+-  };
+-  dhcp6Config = format.generate "kea-dhcp6.conf" {
++  });
++
++  dhcp6Config = chooseNotNull cfg.dhcp6.configFile (format.generate "kea-dhcp6.conf" {
+     Dhcp6 = cfg.dhcp6.settings;
+-  };
+-  dhcpDdnsConfig = format.generate "kea-dhcp-ddns.conf" {
++  });
++
++  dhcpDdnsConfig = chooseNotNull cfg.dhcp-ddns.configFile (format.generate "kea-dhcp-ddns.conf" {
+     DhcpDdns = cfg.dhcp-ddns.settings;
+-  };
++  });
+ 
+   package = pkgs.kea;
+ in
+@@ -45,6 +51,17 @@ in
+             '';
+           };
+ 
++          configFile = mkOption {
++            type = nullOr path;
++            default = null;
++            description = ''
++              Kea Control Agent configuration as a path, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/agent.html"/>.
++
++              Takes preference over <link linkend="opt-services.kea.ctrl-agent.settings">settings</link>.
++              Most users should prefer using <link linkend="opt-services.kea.ctrl-agent.settings">settings</link> instead.
++            '';
++          };
++
+           settings = mkOption {
+             type = format.type;
+             default = null;
+@@ -73,6 +90,17 @@ in
+             '';
+           };
+ 
++          configFile = mkOption {
++            type = nullOr path;
++            default = null;
++            description = ''
++              Kea DHCP4 configuration as a path, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/dhcp4-srv.html"/>.
++
++              Takes preference over <link linkend="opt-services.kea.dhcp4.settings">settings</link>.
++              Most users should prefer using <link linkend="opt-services.kea.dhcp4.settings">settings</link> instead.
++            '';
++          };
++
+           settings = mkOption {
+             type = format.type;
+             default = null;
+@@ -122,6 +150,17 @@ in
+             '';
+           };
+ 
++          configFile = mkOption {
++            type = nullOr path;
++            default = null;
++            description = ''
++              Kea DHCP6 configuration as a path, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/dhcp6-srv.html"/>.
++
++              Takes preference over <link linkend="opt-services.kea.dhcp6.settings">settings</link>.
++              Most users should prefer using <link linkend="opt-services.kea.dhcp6.settings">settings</link> instead.
++            '';
++          };
++
+           settings = mkOption {
+             type = format.type;
+             default = null;
+@@ -172,6 +211,17 @@ in
+             '';
+           };
+ 
++          configFile = mkOption {
++            type = nullOr path;
++            default = null;
++            description = ''
++              Kea DHCP-DDNS configuration as a path, see <link xlink:href="https://kea.readthedocs.io/en/kea-${package.version}/arm/ddns.html"/>.
++
++              Takes preference over <link linkend="opt-services.kea.dhcp-ddns.settings">settings</link>.
++              Most users should prefer using <link linkend="opt-services.kea.dhcp-ddns.settings">settings</link> instead.
++            '';
++          };
++
+           settings = mkOption {
+             type = format.type;
+             default = null;
+@@ -214,6 +264,10 @@ in
+   }
+ 
+   (mkIf cfg.ctrl-agent.enable {
++    assertions = [{
++        assertion = xor (cfg.ctrl-agent.settings == null) (cfg.ctrl-agent.configFile == null);
++        message = "Either services.kea.ctrl-agent.settings or services.kea.ctrl-agent.configFile must be set to a non-null value.";
++    }];
+ 
+     environment.etc."kea/ctrl-agent.conf".source = ctrlAgentConfig;
+ 
+@@ -252,6 +306,10 @@ in
+   })
+ 
+   (mkIf cfg.dhcp4.enable {
++    assertions = [{
++        assertion = xor (cfg.dhcp4.settings == null) (cfg.dhcp4.configFile == null);
++        message = "Either services.kea.dhcp4.settings or services.kea.dhcp4.configFile must be set to a non-null value.";
++    }];
+ 
+     environment.etc."kea/dhcp4-server.conf".source = dhcp4Config;
+ 
+@@ -295,6 +353,10 @@ in
+   })
+ 
+   (mkIf cfg.dhcp6.enable {
++    assertions = [{
++        assertion = xor (cfg.dhcp6.settings == null) (cfg.dhcp6.configFile == null);
++        message = "Either services.kea.dhcp6.settings or services.kea.dhcp6.configFile must be set to a non-null value.";
++    }];
+ 
+     environment.etc."kea/dhcp6-server.conf".source = dhcp6Config;
+ 
+@@ -336,6 +398,10 @@ in
+   })
+ 
+   (mkIf cfg.dhcp-ddns.enable {
++    assertions = [{
++        assertion = xor (cfg.dhcp-ddns.settings == null) (cfg.dhcp-ddns.configFile == null);
++        message = "Either services.kea.dhcp-ddns.settings or services.kea.dhcp-ddns.configFile must be set to a non-null value.";
++    }];
+ 
+     environment.etc."kea/dhcp-ddns.conf".source = dhcpDdnsConfig;
+ 
