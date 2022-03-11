@@ -1,15 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkterm: init at 1.1.1
-Date: Fri, 11 Mar 2022 13:42:57 +0000
-Message-ID: <163581.merged.1647006177@nixpkgs.nixlore.dev>
-In-Reply-To: <163581@nixpkgs.nixlore.dev>
-References: <163581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
+Date: Fri, 11 Mar 2022 13:52:01 +0000
+Message-ID: <163568.rc824730766@nixpkgs.nixlore.dev>
+In-Reply-To: <163568.rc824708669@nixpkgs.nixlore.dev>
+References: <163568@nixpkgs.nixlore.dev> <163568.rc824708669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163581
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r824730766
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ccbad7672ec50d81228ff4b2b5cd172ce385a6d.
+> diff --git a/pkgs/development/python-modules/pianotrans/default.nix b/pkgs/development/python-modules/pianotrans/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  # Project has no tests
+> +  doCheck = false;
+> +
+> +  makeWrapperArgs =
+> +    let
+> +      packagesToBinPath = [ ffmpeg ];
+> +    in
+> +    [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
+
+Done.
