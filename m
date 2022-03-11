@@ -1,21 +1,29 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python39Packages.oci: 2.56.0 -> 2.60.0, oci-cli: 3.5.0 -> 3.6.0, lexicon: 3.9.0 -> 3.9.4
-Date: Fri, 11 Mar 2022 22:52:09 +0000
-Message-ID: <163010.rc825176665@nixpkgs.nixlore.dev>
-In-Reply-To: <163010.rc824255993@nixpkgs.nixlore.dev>
-References: <163010@nixpkgs.nixlore.dev> <163010.rc824255993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
+Date: Fri, 11 Mar 2022 22:56:31 +0000
+Message-ID: <162624.rc825178191@nixpkgs.nixlore.dev>
+In-Reply-To: <162624.patch.313b1dc9d02e@nixpkgs.nixlore.dev>
+References: <162624@nixpkgs.nixlore.dev> <162624.patch.313b1dc9d02e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163010#discussion_r825176665
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#discussion_r825178191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
-> @@ -1,44 +1,38 @@
->  { lib
-> -, python3
-> +, buildPythonApplication
+> diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +      tests = {
+> +        inherit (nixosTests) netbox;
+> +      };
+> +    };
+> +
+> +    meta = with lib; {
+> +      homepage = "https://github.com/netbox-community/netbox";
+> +      description = "IP address management (IPAM) and data center infrastructure management (DCIM) tool.";
 
-Done
+```suggestion
+      description = "IP address management (IPAM) and data center infrastructure management (DCIM) tool";
+```
