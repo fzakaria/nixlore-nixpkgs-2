@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/virtualization/open-vm-tools/default.nix
-Date: Fri, 11 Mar 2022 16:47:21 +0000
-Message-ID: <163685.patch.435a197faa52@nixpkgs.nixlore.dev>
-In-Reply-To: <163685@nixpkgs.nixlore.dev>
-References: <163685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mate: allow remove any added package
+Date: Fri, 11 Mar 2022 16:48:07 +0000
+Message-ID: <163622.r907473084@nixpkgs.nixlore.dev>
+In-Reply-To: <163622@nixpkgs.nixlore.dev>
+References: <163622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163685/commits/435a197faa52844b1d101c12f1be6214ac8a729f
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163622#pullrequestreview-907473084
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/open-vm-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index 8fe161ed4b37..6018608a3f16 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     # Will be fixed in the release after 12.0.0
-     (fetchpatch {
-       url = "https://github.com/vmware/open-vm-tools/commit/de6d129476724668b8903e2a87654f50ba21b1b2.patch";
--      sha256 = "1xn76idqqilabmcr53h3skff3zb683kw3863im72aj04s6mzp40l";
-+      sha256 = "1cqhm868g40kcp8qzzwq10zd4bah9ypaw1qawnli5d240mlkpfhh";
-     })
-   ];
- 
+Reviewed-by: romildo <romildo@users.noreply.github.com>
