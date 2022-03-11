@@ -1,15 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/github-runner: Improve description of `url`
-Date: Fri, 11 Mar 2022 09:26:39 +0000
-Message-ID: <163547.merged.1646990799@nixpkgs.nixlore.dev>
-In-Reply-To: <163547@nixpkgs.nixlore.dev>
-References: <163547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: add a patch to fix Docker buildkit when using ZFS graph driver.
+Date: Fri, 11 Mar 2022 10:25:01 +0000
+Message-ID: <163475.r907031549@nixpkgs.nixlore.dev>
+In-Reply-To: <163475@nixpkgs.nixlore.dev>
+References: <163475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163547
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163475#pullrequestreview-907031549
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75b08e3624e51b11247c1482bf5378d5d8be7b5f.
+Approved.
+
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
