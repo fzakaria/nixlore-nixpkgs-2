@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc 9.2 overrides
-Date: Fri, 11 Mar 2022 11:06:57 +0000
-Message-ID: <163560.c1065010478@nixpkgs.nixlore.dev>
-In-Reply-To: <163560@nixpkgs.nixlore.dev>
-References: <163560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubemq: init kubemq-community at 2.2.12 and kubemqctl at 3.5.1
+Date: Fri, 11 Mar 2022 11:07:12 +0000
+Message-ID: <163657.r907071182@nixpkgs.nixlore.dev>
+In-Reply-To: <163657@nixpkgs.nixlore.dev>
+References: <163657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163560#issuecomment-1065010478
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163657#pullrequestreview-907071182
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'll trust github with my patch then.
+Please squash this down to three commits, one for the new maintainer and one commit per package.
