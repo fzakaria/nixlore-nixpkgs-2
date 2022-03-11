@@ -1,29 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ruby: specify RUBY_REVISION
-Date: Fri, 11 Mar 2022 08:34:32 +0000
-Message-ID: <161801.rc824493645@nixpkgs.nixlore.dev>
+Date: Fri, 11 Mar 2022 08:35:47 +0000
+Message-ID: <161801.rc824494483@nixpkgs.nixlore.dev>
 In-Reply-To: <161801@nixpkgs.nixlore.dev>
 References: <161801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161801#discussion_r824493645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161801#discussion_r824494483
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-> @@ -1,15 +1,21 @@
+> diff --git a/pkgs/development/interpreters/ruby/skip-installing-bundled-gems-2.7.patch b/pkgs/development/interpreters/ruby/skip-installing-bundled-gems-2.7.patch
+> @@ -0,0 +1,25 @@
 > [...]
-> +  "3.0.3" =
-> +    [ ./skip-installing-bundled-gems-2.7.patch ]
-> +    ++ ops useRailsExpress [
-> +      "${patchSet}/patches/ruby/3.0/head/railsexpress/01-improve-gc-stats.patch"
-> +      "${patchSet}/patches/ruby/3.0/head/railsexpress/02-malloc-trim.patch"
-> +    ];
-> +  "3.1.0" =
-> +    [ ./skip-installing-bundled-gems-3.1.patch ]
+> +diff --git a/tool/rbinstall.rb b/tool/rbinstall.rb
+> +index 060390626f..bce2466597 100755
+> +--- a/tool/rbinstall.rb
+> ++++ b/tool/rbinstall.rb
+> +@@ -863,6 +863,8 @@ def install_default_gem(dir, srcdir)
+> + end
+> +
+> + install?(:ext, :comm, :gem, :'bundled-gems') do
 
-Shouldn't we ship those bundled gems? I mean, we generally should provide an experience as closer as upstream wants, unless we have a better justification.
-
-But maybe this discussion should be made in another issue/PR. I am fine in keeping this here for now.
+Could we set some flag to skip the installation of bundled gems instead of doing this patch? I am thinking in terms of long term maintenance, since each patch we add means that there is a possibility that in the future the patch will fail to apply and someone will have to go there and update the patches.
