@@ -1,35 +1,23 @@
-From: "Christopher Grainger" <chris@amplified.ai>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add cigrainger to maintainers list
-Date: Fri, 11 Mar 2022 21:56:40 +0000
-Message-ID: <163706.patch.2b6904e08220@nixpkgs.nixlore.dev>
-In-Reply-To: <163706@nixpkgs.nixlore.dev>
-References: <163706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.httplib2: disable failing test
+Date: Fri, 11 Mar 2022 21:57:36 +0000
+Message-ID: <163703.c1065571046@nixpkgs.nixlore.dev>
+In-Reply-To: <163703@nixpkgs.nixlore.dev>
+References: <163703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163706/commits/2b6904e08220fd2920cf34d8c19d6d5a3fcd3117
-X-GitHub-Login: cigrainger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163703#issuecomment-1065571046
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+I'm pretty sure I addressed `python3Packages.httplib2`'s build failure due to failing tests on `darwin` in #162257, and it wasn't the `test_get_301_no_redirect` that was the issue but, `test_connection_close`.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 077381e8d30b..25a959650a61 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2181,6 +2181,12 @@
-     githubId = 42220376;
-     name = "Charlotte Van Petegem";
-   };
-+  cigrainger = {
-+    name = "Christopher Grainger";
-+    email = "chris@amplified.ai";
-+    github = "cigrainger";
-+    githubId = 3984794;
-+  };
-   ciil = {
-     email = "simon@lackerbauer.com";
-     github = "ciil";
+```
+XFAIL tests/test_http.py::test_get_301_no_redirect
+  FIXME: 301 cache works only with follow_redirects, should work regardless
+XPASS tests/test_other.py::test_timeout_global FIXME: for unknown reason global timeout test fails in Python3 with response 200
+FAILED tests/test_other.py::test_connection_close - ConnectionResetError: [Er...
+= 1 failed, 478 passed, 8 skipped, 2 deselected, 1 xfailed, 1 xpassed in 9.32s =
+```
