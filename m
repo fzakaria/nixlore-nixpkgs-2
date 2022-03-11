@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zeyple: init at cc125b7
-Date: Fri, 11 Mar 2022 01:22:51 +0000
-Message-ID: <163082.r906669770@nixpkgs.nixlore.dev>
-In-Reply-To: <163082@nixpkgs.nixlore.dev>
-References: <163082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Fri, 11 Mar 2022 01:35:01 +0000
+Message-ID: <163352.c1064684219@nixpkgs.nixlore.dev>
+In-Reply-To: <163352@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163082#pullrequestreview-906669770
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#issuecomment-1064684219
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome :rocket: The module is good to go.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I don't normally review packages... You need to replace `{ pkgs, ` in your package with `{ python3, `, though.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/459
