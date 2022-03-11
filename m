@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
-Date: Fri, 11 Mar 2022 13:24:09 +0000
-Message-ID: <163568.rc824708817@nixpkgs.nixlore.dev>
-In-Reply-To: <163568.patch.1b460f28fcf0@nixpkgs.nixlore.dev>
-References: <163568@nixpkgs.nixlore.dev> <163568.patch.1b460f28fcf0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tachyon: 0.99b6 -> 0.99.3
+Date: Fri, 11 Mar 2022 13:24:43 +0000
+Message-ID: <163641.merged.1647005083@nixpkgs.nixlore.dev>
+In-Reply-To: <163641@nixpkgs.nixlore.dev>
+References: <163641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r824708817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163641
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchlibrosa/default.nix b/pkgs/development/python-modules/torchlibrosa/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/qiuqiangkong/torchlibrosa/commit/eec7e7559a47d0ef0017322aee29a31dad0572d5.patch";
-> +      sha256 = "sha256-c1x3MA14Plm7+lVuqiuLWgSY6FW615qnKbcWAfbrcas=";
-> +    })
-> +  ];
-> +
-> +  # Project has no tests
-> +  doCheck = false;
-
-Missing pythonImportsCheck.
+Merged into master as 89b0ec80eb0d5081472b929e4e53c5724a101355.
