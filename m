@@ -1,39 +1,77 @@
-From: "jdheyburn" <jdheyburn@users.noreply.github.com>
+From: "Joseph Heyburn" <jdheyburn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] adguard-exporter: add service
-Date: Fri, 11 Mar 2022 15:25:31 +0000
-Message-ID: <163676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] adguard-exporter: init at rev 23838bf07e3b116f267677e3eb891e5425f99af8
+Date: Fri, 11 Mar 2022 15:25:32 +0000
+Message-ID: <163676.patch.d59f9399f18d@nixpkgs.nixlore.dev>
+In-Reply-To: <163676@nixpkgs.nixlore.dev>
+References: <163676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163676/commits/d59f9399f18df5a2ce11dff126961047560429e4
 X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163676
-base-commit: 68c6f3a1b4f4add92fdae3e77dbbc51345b7900f
+ maintainers/maintainer-list.nix               |  6 +++++
+ .../monitoring/adguard-exporter/default.nix   | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/adguard-exporter/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 077381e8d30b..9f84b8155758 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5613,6 +5613,12 @@
+     githubId = 117874;
+     name = "Jeroen de Haas";
+   };
++  jdheyburn = {
++    email = "jdheyburn@gmail.com";
++    github = "jdheyburn";
++    githubId = 34041368;
++    name = "Joe Heyburn";
++  };
+   jdreaver = {
+     email = "johndreaver@gmail.com";
+     github = "jdreaver";
+diff --git a/pkgs/servers/monitoring/adguard-exporter/default.nix b/pkgs/servers/monitoring/adguard-exporter/default.nix
+new file mode 100644
+index 000000000000..8682744d2fca
+--- /dev/null
++++ b/pkgs/servers/monitoring/adguard-exporter/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "adguard-exporter";
++  rev = "23838bf07e3b116f267677e3eb891e5425f99af8";
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "ebrianne";
++    repo = "adguard-exporter";
++    sha256 = "sha256:1ld5kwasa90rmczsmh5zdssar5jryvs9iifhxmbdd67j0qav4bl0";
++  };
++
++  vendorSha256 = "sha256:15bkw31lna648ynq3h0wvd4w60jaci33kr0mp4919rk42ybyb8pw";
++
++  meta = with lib; {
++    description = "Adguard exporter based on eko/pihole-exporter ";
++    homepage = "https://github.com/ebrianne/adguard-exporter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jdheyburn ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a332494221e8..d4bb6299f28c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34787,4 +34787,6 @@ with pkgs;
+   honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
+ 
+   honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
++
++  adguard-exporter = callPackage ../servers/monitoring/adguard-exporter { };
+ }
