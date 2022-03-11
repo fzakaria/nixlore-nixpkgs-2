@@ -1,44 +1,49 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zellij: add manpage
-Date: Fri, 11 Mar 2022 17:26:31 +0000
-Message-ID: <163688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zellij: add manpage
+Date: Fri, 11 Mar 2022 17:26:32 +0000
+Message-ID: <163688.patch.06fb934bf78c@nixpkgs.nixlore.dev>
+In-Reply-To: <163688@nixpkgs.nixlore.dev>
+References: <163688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163688/commits/06fb934bf78cbb1af62c9eb478fdf4d8c106f6e4
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add manpage to the `zellij` package.
-
-###### Description of changes
-
-Add  `mandown` package to convert the given `Manpage.md` into a proper format.
-Then installs the manpage.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163688
-base-commit: 28721c55c5469e5372f521cfe81f9b1e3468d028
+ pkgs/tools/misc/zellij/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
+index 20d338989cfd..69cf8e93413d 100644
+--- a/pkgs/tools/misc/zellij/default.nix
++++ b/pkgs/tools/misc/zellij/default.nix
+@@ -8,6 +8,7 @@
+ , openssl
+ , DiskArbitration
+ , Foundation
++, mandown
+ , zellij
+ , testVersion
+ }:
+@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-2QEDrxTz7I9hF+WfVKkGLXHWZjQ5by/zuO16NGOJSKk=";
+ 
+   nativeBuildInputs = [
++    mandown
+     installShellFiles
+     pkg-config
+   ];
+@@ -43,6 +45,9 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   postInstall = ''
++    mandown $src/docs/MANPAGE.md > ./zellij.1
++    installManPage ./zellij.1
++
+     installShellCompletion --cmd $pname \
+       --bash <($out/bin/zellij setup --generate-completion bash) \
+       --fish <($out/bin/zellij setup --generate-completion fish) \
