@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] AWS C/C++ library bumps
-Date: Fri, 11 Mar 2022 00:05:29 +0000
-Message-ID: <160281.c1064638617@nixpkgs.nixlore.dev>
-In-Reply-To: <160281@nixpkgs.nixlore.dev>
-References: <160281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs-cluster: 0.14.4 -> 0.14.5
+Date: Fri, 11 Mar 2022 01:01:43 +0000
+Message-ID: <160460.c1064667288@nixpkgs.nixlore.dev>
+In-Reply-To: <160460@nixpkgs.nixlore.dev>
+References: <160460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160281#issuecomment-1064638617
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160460#issuecomment-1064667288
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It succeeded on Hydra, after some more issues with the farm.  So I'll assume that this PR wasn't at fault.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
