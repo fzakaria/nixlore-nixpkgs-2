@@ -1,41 +1,61 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: autoPatchelfHook / fixDarwinDylibNames only on Linux / Darwin
-Date: Sat, 12 Mar 2022 23:45:37 +0000
-Message-ID: <163924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] autoPatchelfHook: Make Linux-exclusive
+Date: Sat, 12 Mar 2022 23:45:38 +0000
+Message-ID: <163924.patch.48034046bf62@nixpkgs.nixlore.dev>
+In-Reply-To: <163924@nixpkgs.nixlore.dev>
+References: <163924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163924/commits/48034046bf6271d44f7dea4c1ba97196b3b105a7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#149731 rewrote `autoPatchelfHook` in a way where it won't silently skip over non-ELF binaries anymore. I assume that wasn't an intended change, but it's prolly better to fix some packages so they don't even pull in this hook when it's not needed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+After being rewritten in https://github.com/NixOS/nixpkgs/pull/149731, this hook
+can fail on Mach-O binaries. Since patching ELF files on Darwin doesn't make
+much sense anyway, we'll mark this as Linux-exclusive.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163924
-base-commit: 85d57ae168b29969ed793b68bb4a278229174af3
+ pkgs/build-support/trivial-builders.nix | 10 +++++++---
+ pkgs/top-level/all-packages.nix         |  1 +
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 68f0f1bc4ddc..b1237180ed39 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -516,15 +516,19 @@ rec {
+    * # setup hook that depends on the hello package and runs ./myscript.sh
+    * myhellohook = makeSetupHook { deps = [ hello ]; } ./myscript.sh;
+    *
+-   * # wrotes a setup hook where @bash@ myscript.sh is substituted for the
++   * # writes a Linux-exclusive setup hook where @bash@ myscript.sh is substituted for the
+    * # bash interpreter.
+    * myhellohookSub = makeSetupHook {
+    *                 deps = [ hello ];
+    *                 substitutions = { bash = "${pkgs.bash}/bin/bash"; };
++   *                 meta.platforms = lib.platforms.linux;
+    *               } ./myscript.sh;
+    */
+-  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {} }: script:
+-    runCommand name substitutions
++  makeSetupHook = { name ? "hook", deps ? [], substitutions ? {}, meta ? {} }: script:
++    runCommand name
++      (substitutions // {
++        inherit meta;
++      })
+       (''
+         mkdir -p $out/nix-support
+         cp ${script} $out/nix-support/setup-hook
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b87117176b9..b706080cc087 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -154,6 +154,7 @@ with pkgs;
+       pythonInterpreter = "${python3.withPackages (ps: [ ps.pyelftools ])}/bin/python";
+       autoPatchelfScript = ../build-support/setup-hooks/auto-patchelf.py;
+     };
++    meta.platforms = lib.platforms.linux;
+   } ../build-support/setup-hooks/auto-patchelf.sh;
+ 
+   appflowy = callPackage ../applications/office/appflowy { };
