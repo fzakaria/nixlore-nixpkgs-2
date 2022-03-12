@@ -1,151 +1,101 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages_14.mlir: init
-Date: Sat, 12 Mar 2022 18:08:14 +0000
-Message-ID: <163878.patch.2cfb66453be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages_14.flang: init
+Date: Sat, 12 Mar 2022 18:08:15 +0000
+Message-ID: <163878.patch.84c7d131d96b@nixpkgs.nixlore.dev>
 In-Reply-To: <163878@nixpkgs.nixlore.dev>
 References: <163878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163878/commits/2cfb66453be25ba03efbf72216fb28a5f1b7dff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163878/commits/84c7d131d96bfe5dea8d284c5a2423bf6ada6a4d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/llvm/14/default.nix |  4 +
- .../compilers/llvm/14/mlir/default.nix        | 88 +++++++++++++++++++
- .../llvm/14/mlir/gnu-install-dirs.patch       | 14 +++
- 3 files changed, 106 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/14/mlir/default.nix
- create mode 100644 pkgs/development/compilers/llvm/14/mlir/gnu-install-dirs.patch
+ .../development/compilers/llvm/14/default.nix |  4 ++
+ .../compilers/llvm/14/flang/default.nix       | 60 +++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/compilers/llvm/14/flang/default.nix
 
 diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index 3a1ba402ef67..e97a8b9229e7 100644
+index e97a8b9229e7..fe0f2d381f14 100644
 --- a/pkgs/development/compilers/llvm/14/default.nix
 +++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -130,6 +130,10 @@ let
-       inherit (darwin.apple_sdk.frameworks) Foundation Carbon Cocoa;
+@@ -134,6 +134,10 @@ let
+       inherit llvm_meta;
      };
  
-+    mlir = callPackage ./mlir {
++    flang = callPackage ./flang {
 +      inherit llvm_meta;
 +    };
 +
      # Below, is the LLVM bootstrapping logic. It handles building a
      # fully LLVM toolchain from scratch. No GCC toolchain should be
      # pulled in. As a consequence, it is very quick to build different
-diff --git a/pkgs/development/compilers/llvm/14/mlir/default.nix b/pkgs/development/compilers/llvm/14/mlir/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/flang/default.nix b/pkgs/development/compilers/llvm/14/flang/default.nix
 new file mode 100644
-index 000000000000..819e7fc8a4c3
+index 000000000000..c1a56d5f6dea
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/14/mlir/default.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/development/compilers/llvm/14/flang/default.nix
+@@ -0,0 +1,60 @@
 +{ lib, stdenv, llvm_meta
++, buildLlvmTools
++, symlinkJoin
 +, monorepoSrc, runCommand
 +, cmake
++, libclang
 +, libllvm
++, libxml2
++, lit
++, mlir
 +, version
-+
-+# TODO: python bindings
-+# TODO: ROCm, CUDA ?
-+# TODO: Tests (unit+lit), not integration
-+, enableRunners ? stdenv.hostPlatform == stdenv.buildPlatform
-+, enableVulkan ? enableRunners
-+, vulkan-headers
-+, vulkan-loader
 +}:
 +
-+let
-+  # List of runners to build, native-only
-+  runners = lib.optionals enableRunners ([
-+    "cpu-runner" "spirv-cpu-runner"
-+  ] ++ lib.optional enableVulkan "vulkan-runner");
-+  # List of binaries to build + install
-+  # LLVM_{BUILD,INSTALL}_UTILS=ON doesn't seem to work
-+  bins = map (n: "mlir-" + n) (runners ++ [
-+    "linalg-ods-yaml-gen" "tblgen" # needed for cross
-+    "lsp-server" "opt" "pdll" "reduce" "translate" # misc utilities
-+  ]);
-+in
 +stdenv.mkDerivation rec {
-+  pname = "mlir";
++  pname = "flang";
 +  inherit version;
 +
 +  src = runCommand "${pname}-src-${version}" {} ''
 +    mkdir -p "$out"
 +    cp -r ${monorepoSrc}/cmake "$out"
 +    cp -r ${monorepoSrc}/${pname} "$out"
++    mkdir -p "$out/llvm/utils"
++    cp -r ${monorepoSrc}/llvm/utils/unittest -t "$out/llvm/utils"
 +  '';
 +
 +  sourceRoot = "${src.name}/${pname}";
 +
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  outputs = [ "out" "lib" "dev" ];
++  outputs = [ "out" "dev" ];
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ libllvm ]
-+    ++ lib.optionals enableVulkan [ vulkan-headers vulkan-loader ];
++  buildInputs = [ libclang libllvm libxml2 mlir ];
 +
 +  cmakeFlags = [
-+    # Documentation suggests packagers may wish to disable, do so until needed
-+    "-DMLIR_INSTALL_AGGREGATE_OBJECTS=OFF"
-+  ] ++ lib.optionals enableRunners ([
-+    "-DMLIR_ENABLE_SPIRV_CPU_RUNNER=ON"
-+  ] ++ lib.optional enableVulkan "-DMLIR_ENABLE_VULKAN_RUNNER=ON");
++    "-DCLANG_DIR=${libclang.dev}/lib/cmake/clang"
++    "-DMLIR_DIR=${mlir.dev}/lib/cmake/mlir"
++    "-DMLIR_TABLEGEN_EXE=${buildLlvmTools.mlir}/bin/mlir-tblgen"
++    "-DLLVM_EXTERNAL_LIT=${lit}/bin/lit"
++    "-DLLVM_LIT_ARGS=-v"
++    "-DLLVM_BUILD_MAIN_SRC_DIR=${src}/llvm"
++  ];
 +
-+  # Patch around check for being built native (maybe because not built w/LLVM?)
-+  postPatch = lib.optionalString enableRunners ''
-+    for x in **/CMakeLists.txt; do
-+      substituteInPlace "$x" --replace 'if(TARGET ''${LLVM_NATIVE_ARCH})' 'if (1)'
++  doCheck = true;
++
++  checkTarget = "check-all";
++
++  # Point tests to new 'tools dir' that contains all tools + llvm-config (from .dev output)
++  # Only need it for /bin but symlinkJoin links over other directories too
++  postPatch =
++    let llvmToolsDir = symlinkJoin { name = "llvm-tools"; paths = [ libllvm libllvm.dev ]; };
++    in ''
++    for x in test/lit.site.cfg.py.in test/Unit/lit.site.cfg.py.in test/NonGtestUnit/lit.site.cfg.py.in; do
++      substituteInPlace "$x" --replace "@LLVM_TOOLS_DIR@" "${llvmToolsDir}/bin"
 +    done
 +  '';
 +
-+  postBuild = ''
-+    make ${lib.concatStringsSep " " bins} -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES
-+  '';
-+
-+  postInstall = ''
-+    install -Dm755 -t $out/bin ${lib.concatMapStringsSep " " (x: "bin/${x}") bins}
-+
-+    mkdir -p $out/share/vim-plugins/
-+    cp -r ../utils/vim $out/share/vim-plugins/mlir
-+    install -Dt $out/share/emacs/site-lisp ../utils/emacs/mlir-mode.el
-+  '';
-+
 +  meta = llvm_meta // {
-+    homepage = "https://mlir.llvm.org";
-+    description = "Multi-Level Intermediate Representation";
-+    longDescription = ''
-+      The MLIR project is a novel approach to building reusable and extensible
-+      compiler infrastructure.
-+      MLIR aims to address software fragmentation, improve compilation for
-+      heterogeneous hardware, significantly reduce the cost of building domain
-+      specific compilers, and aid in connecting existing compilers together.
-+    '';
++    homepage = "https://flang.llvm.org";
++    description = "LLVM Fortran Compiler";
 +  };
 +}
-+
-diff --git a/pkgs/development/compilers/llvm/14/mlir/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/14/mlir/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..a6892ddfc62f
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/14/mlir/gnu-install-dirs.patch
-@@ -0,0 +1,14 @@
-+diff --git a/cmake/modules/AddMLIR.cmake b/cmake/modules/AddMLIR.cmake
-+--- a/cmake/modules/AddMLIR.cmake
-++++ b/cmake/modules/AddMLIR.cmake
-+@@ -363,8 +363,8 @@ function(add_mlir_library_install name)
-+   install(TARGETS ${name}
-+     COMPONENT ${name}
-+     ${export_to_mlirtargets}
-+-    LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX}
-+-    ARCHIVE DESTINATION lib${LLVM_LIBDIR_SUFFIX}
-++    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
-++    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
-+     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-+     # Note that CMake will create a directory like:
-+     #   objects-${CMAKE_BUILD_TYPE}/obj.LibName
