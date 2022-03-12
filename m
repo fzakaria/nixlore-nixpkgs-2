@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 3.3.1 -> 3.4.0
-Date: Sat, 12 Mar 2022 21:05:16 +0000
-Message-ID: <163886.merged.1647119116@nixpkgs.nixlore.dev>
-In-Reply-To: <163886@nixpkgs.nixlore.dev>
-References: <163886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gasp: init at 0.6.1
+Date: Sat, 12 Mar 2022 21:05:26 +0000
+Message-ID: <163633.rc825350903@nixpkgs.nixlore.dev>
+In-Reply-To: <163633.rc824488224@nixpkgs.nixlore.dev>
+References: <163633@nixpkgs.nixlore.dev> <163633.rc824488224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163886
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163633#discussion_r825350903
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd597407441e2f78fbd25599128fea25dc803e49.
+> diff --git a/pkgs/development/python-modules/gasp/default.nix b/pkgs/development/python-modules/gasp/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-3h90H+E0pvDtpT/eQUsLjnnFholbxxk7K66exB6W3vo=";
+> +  };
+> +
+> +  format = "pyproject";
+> +
+> +  doCheck = false;
+
+Can we fake it with xvfb-run?
