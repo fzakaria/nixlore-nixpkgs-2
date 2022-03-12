@@ -1,41 +1,48 @@
-From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
+From: "SaltyKitkat" <954537646@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] logseq: 0.6.1 -> 0.6.3
-Date: Sat, 12 Mar 2022 05:16:54 +0000
-Message-ID: <163754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] logseq: 0.6.1 -> 0.6.2
+Date: Sat, 12 Mar 2022 05:16:55 +0000
+Message-ID: <163754.patch.0157ba38c0e4@nixpkgs.nixlore.dev>
+In-Reply-To: <163754@nixpkgs.nixlore.dev>
+References: <163754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163754/commits/0157ba38c0e4a1ce32cc601c2c8e5295c290025e
 X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update logseq to the latest version, and try to fix https://github.com/logseq/logseq/issues/3131
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163754
-base-commit: db0756bf8743268fb3cb86864bda803b70d83b2c
+ pkgs/applications/misc/logseq/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+index f4e43a79a8f7..7d320f28b684 100644
+--- a/pkgs/applications/misc/logseq/default.nix
++++ b/pkgs/applications/misc/logseq/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron }:
++{ lib, stdenv, fetchurl, appimageTools, makeWrapper, autoPatchelfHook, electron, curl, expat, gcc, openssl, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "logseq";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
+-    sha256 = "ccLqOKH10hmROnxlnNxuD5/AqAcFIILIoW/9yZLEep0=";
++    sha256 = "TJDzHdGi2BSPVzMqkZSK6ZMrxCVVPHDkdIJw3KLDTo8=";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
+@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
+   dontConfigure = true;
+   dontBuild = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
++  buildInputs = [ stdenv.cc.cc curl expat openssl zlib ];
+ 
+   installPhase = ''
+     runHook preInstall
