@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.936 -> 2.0.938
-Date: Sat, 12 Mar 2022 11:46:11 +0000
-Message-ID: <163821.c1065868466@nixpkgs.nixlore.dev>
-In-Reply-To: <163821@nixpkgs.nixlore.dev>
-References: <163821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
+Date: Sat, 12 Mar 2022 11:47:40 +0000
+Message-ID: <163612.rc825289606@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163821#issuecomment-1065868466
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825289606
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
+> @@ -1,29 +1,30 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "3.6.0";
+> +  version = "3.6.1";
+>  
+>    pname = "sipp";
+>  
+>    src = fetchurl {
 
-  1 package built:
-
-- checkov
+Use `fetchFromGitHub` instead, it will do the right thing.
