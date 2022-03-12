@@ -1,27 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] remote-ssh: fix Node not patching automatically
-Date: Sat, 12 Mar 2022 15:35:47 +0000
-Message-ID: <163797.rc825315693@nixpkgs.nixlore.dev>
-In-Reply-To: <163797.patch.aec10f0ecad7@nixpkgs.nixlore.dev>
-References: <163797@nixpkgs.nixlore.dev> <163797.patch.aec10f0ecad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: fix release notes and doc for #158605 changes
+Date: Sat, 12 Mar 2022 15:38:25 +0000
+Message-ID: <163860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163797#discussion_r825315693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163860
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix b/pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix
-> @@ -9,29 +9,61 @@
-> [...]
-> -        ln -s ''$localNodePath ''$f
-> +    echo "VS Code Node: $f"
-> +
-> +    # Check if VS Code Server has a non-working Node or the wrong version of Node
-> +    if ! nodeVersion=$($f -v) || [ "\''${nodeVersion:1:2}" != "14" ]; then
-> +      echo "VS Code Node Version: $nodeVersion"
-> +
-> +      nodePath=$(nix-build "<nixpkgs>" -A nodejs-14_x --no-out-link)/bin/node
+###### Description of changes
 
-Won't that be garbage collected?
+Some documentation was not properly updated for #158605, and the `bind_address` → `bind_addresses` change is not mentioned at all in the release notes (+ the migration example is wrong!).
+
+cc @mweinelt
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163860
+base-commit: e167cb80f673c40acc6a674073fcfe036ebb3ad4
