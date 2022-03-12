@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 11:23:40 +0000
-Message-ID: <163612.rc825287182@nixpkgs.nixlore.dev>
-In-Reply-To: <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
-References: <163612@nixpkgs.nixlore.dev> <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sigma-cli: init at 0.3.0
+Date: Sat, 12 Mar 2022 11:27:46 +0000
+Message-ID: <163819.c1065866074@nixpkgs.nixlore.dev>
+In-Reply-To: <163819@nixpkgs.nixlore.dev>
+References: <163819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825287182
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163819#issuecomment-1065866074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
-> @@ -1,29 +1,30 @@
-> [...]
-> -    cp pcap/* $out/share/pcap
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv sipp $out/bin
->    '';
->  
-> -  buildInputs = [ncurses libpcap];
-> +  buildInputs = [ ncurses libpcap cmake openssl git ];
+Result of `nixpkgs-review pr 163819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We don't need cmake at runtime, so it goes into nativeBuildInputs instead. Same goes probably for git?
+  9 packages built:
+
+- python310Packages.pysigma
+- python310Packages.pysigma-backend-splunk
+- python310Packages.pysigma-pipeline-crowdstrike
+- python310Packages.pysigma-pipeline-sysmon
+- python39Packages.pysigma
+- python39Packages.pysigma-backend-splunk
+- python39Packages.pysigma-pipeline-crowdstrike
+- python39Packages.pysigma-pipeline-sysmon
+- sigma-cli
