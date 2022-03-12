@@ -1,27 +1,19 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sngrep: 1.4.9 -> 1.4.10
-Date: Sat, 12 Mar 2022 21:25:48 +0000
-Message-ID: <163610.rc825352616@nixpkgs.nixlore.dev>
-In-Reply-To: <163610.rc825351992@nixpkgs.nixlore.dev>
-References: <163610@nixpkgs.nixlore.dev> <163610.rc825351992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.3.1 -> 3.4.0
+Date: Sat, 12 Mar 2022 21:28:49 +0000
+Message-ID: <163886.c1065965721@nixpkgs.nixlore.dev>
+In-Reply-To: <163886@nixpkgs.nixlore.dev>
+References: <163886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163610#discussion_r825352616
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163886#issuecomment-1065965721
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
-> @@ -12,25 +12,15 @@
-> [...]
-> -    sha256 = "sha256-92wPRDFSoIOYFv3XKdsuYH8j3D8kXyg++q6VpIIMGDg=";
-> +    sha256 = "sha256-P618QLk85W0oPisAGiRfpCgHCddKutUkGjwdfgsV4Es=";
->    };
->  
-> -  patches = [
-> -    # Pull fix pending upstream inclusion for ncurses-6.3 support:
-> -    #  https://github.com/irontec/sngrep/pull/382
-> -    (fetchpatch {
+Once this makes it into unstable, anybody who uses fish on aarch64-linux will be unable to update their system.
 
-Good catch. Thanks. Updated now.
+I'm going to revert (https://github.com/NixOS/nixpkgs/pull/163904) and we should see if upstream has any ideas why these tests might be failing (and why there are different tests failing, too).
+
+I'd also appreciate if you would wait a little longer for maintainer approvals, if possible. As the sole maintainer of this package, I was looking into the problem, but also left a comment stating that something was broken.
