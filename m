@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.stable: 2.6.1 -> 2.7.0
-Date: Sat, 12 Mar 2022 15:27:40 +0000
-Message-ID: <163255.c1065902309@nixpkgs.nixlore.dev>
-In-Reply-To: <163255@nixpkgs.nixlore.dev>
-References: <163255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 0.51.1 -> 0.52.0
+Date: Sat, 12 Mar 2022 19:06:00 +0000
+Message-ID: <163063.merged.1647111960@nixpkgs.nixlore.dev>
+In-Reply-To: <163063@nixpkgs.nixlore.dev>
+References: <163063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163255#issuecomment-1065902309
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder: we have `nix_2_3` ... `nix_2_6` but no `nix_2_7` top-level alias (without `nixVersions.` prefix).  Is that intentional?  I assume they're meant to be _deprecated_ aliases so we don't add new ones?
+Merged into master as b3a757a21a738a3700069ca53c6acc3c564bf1dc.
