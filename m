@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next 2022-02-22
-Date: Sat, 12 Mar 2022 20:45:07 +0000
-Message-ID: <161366.c1065959741@nixpkgs.nixlore.dev>
-In-Reply-To: <161366@nixpkgs.nixlore.dev>
-References: <161366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell: init at 8.0.28
+Date: Sat, 12 Mar 2022 21:07:36 +0000
+Message-ID: <161342.rc825351037@nixpkgs.nixlore.dev>
+In-Reply-To: <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
+References: <161342@nixpkgs.nixlore.dev> <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366#issuecomment-1065959741
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161342#discussion_r825351037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[rustc.x86_64-darwin](https://hydra.nixos.org/build/167966706): success, after short manual juggling with restarts and abortions until scheduled on the non-M1 machine.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -575,6 +575,16 @@ with pkgs;
+> [...]
+> +  mysql-shell = callPackage ../development/tools/mysql-shell {
+> +    inherit (darwin) cctools developer_cmds DarwinTools;
+> +    inherit (darwin.apple_sdk.frameworks) CoreServices;
+> +    boost = boost173; # Configure checks for specific version.
+> +    protobuf = protobuf3_11;
+> +    icu =  icu67;
+> +    v8 = v8_8_x;
+> +    python = python39;
 
-I don't have credentials to change the farm itself; no longer-term solution so far.  I hope there won't be many other packages suffering from this.
+```suggestion
+```
