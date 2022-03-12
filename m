@@ -1,47 +1,89 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Luke Gorrie" <luke@nuddy.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openswitcher: init at 0.5.0 (packaging not working yet, help requested)
-Date: Sat, 12 Mar 2022 08:03:36 +0000
-Message-ID: <163789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openswitcher: init at 0.5.0
+Date: Sat, 12 Mar 2022 08:03:37 +0000
+Message-ID: <163789.patch.334496f9cd81@nixpkgs.nixlore.dev>
+In-Reply-To: <163789@nixpkgs.nixlore.dev>
+References: <163789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163789/commits/334496f9cd81e17d52ef185e75f07db7244b989e
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added `openswitcher`, an open source controller for Black Magic video mixer hardware devices. https://openswitcher.org/
-
-**NOT WORKING YET!**
-
-This packaging doesn't work yet. The build succeeds but the installed scripts can't find the application's Python code, which exists in the same source repository.
-
-I have made various attempts to package this but it hasn't gone well. Maybe someone who knows Nix/Python tooling could help me get it working?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163789
-base-commit: 963a524d9313f84d640bf59868e8df3fb8141481
+ .../video/openswitcher/default.nix            | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/applications/video/openswitcher/default.nix
+
+diff --git a/pkgs/applications/video/openswitcher/default.nix b/pkgs/applications/video/openswitcher/default.nix
+new file mode 100644
+index 000000000000..a6e8e52114a1
+--- /dev/null
++++ b/pkgs/applications/video/openswitcher/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, fetchgit
++, gtk3
++, glib
++, gobject-introspection
++, meson
++, pkg-config
++, python3
++, stdenv
++, libhandy
++, ninja
++}:
++
++stdenv.mkDerivation rec {
++  name = "openswitcher-${version}";
++  version="0.5.0";
++
++  src = fetchgit {
++    url = "https://git.sr.ht/~martijnbraam/pyatem";
++    rev = "${version}";
++    sha256 = "a7XdoPpFARx4wKt6osTb4WZpFsG4o+/R1+x83dDB3AQ=";
++  };
++
++  buildInputs = [
++    gtk3
++    libhandy
++  ];
++
++  postPatch = ''
++    # FIXME: Is the postinstall script important? it doesn't work.
++    #patchShebangs build-aux/meson/postinstall.py
++    sed -i -e '/build-aux\/meson\/postinstall\.py/d' meson.build
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++    glib
++    gobject-introspection
++    python3.pkgs.pygobject3
++  ];
++
++  meta = with lib; {
++    description = "Open Switcher (for Blackmagic ATEM video mixers)";
++    homepage = "https://openswitcher.org/";
++    license = licenses.lgpl3;
++    broken = true;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2880d70e645..8c0eaed9e827 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8480,6 +8480,8 @@ with pkgs;
+ 
+   opensnitch-ui = libsForQt5.callPackage ../tools/networking/opensnitch/ui.nix { };
+ 
++  openswitcher = callPackage ../applications/video/openswitcher { };
++
+   obexfs = callPackage ../tools/bluetooth/obexfs { };
+ 
+   obexftp = callPackage ../tools/bluetooth/obexftp { };
