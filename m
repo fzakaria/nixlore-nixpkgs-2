@@ -1,52 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.pysigma: init at 0.3.2
-Date: Sat, 12 Mar 2022 11:20:35 +0000
-Message-ID: <163819.patch.058813373b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pysigma-backend-splunk: init at 0.1.1
+Date: Sat, 12 Mar 2022 11:20:36 +0000
+Message-ID: <163819.patch.403a124f4d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <163819@nixpkgs.nixlore.dev>
 References: <163819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163819/commits/058813373b3a19c4e9b719135eeaed0f49e8739a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163819/commits/403a124f4d2a6e18e245bfb576d3c31ddb776ecf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma/default.nix        | 66 +++++++++++++++++++
+ .../pysigma-backend-splunk/default.nix        | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysigma/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysigma-backend-splunk/default.nix
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
+diff --git a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
 new file mode 100644
-index 000000000000..39ab5c9918b5
+index 000000000000..f3b122b4ecac
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchpatch
 +, poetry-core
-+, pyparsing
++, pysigma
 +, pytestCheckHook
 +, pythonOlder
-+, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysigma";
-+  version = "0.3.2";
++  pname = "pysigma-backend-splunk";
++  version = "0.1.1";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "SigmaHQ";
-+    repo = "pySigma";
++    repo = "pySigma-backend-splunk";
 +    rev = "v${version}";
-+    hash = "sha256-V/E2rZqVrk0kIvk+hPhNcAifhMM/rN3mk3pB+CGd43w=";
++    hash = "sha256-AGT+7BKtINe2ukmomYyoUa5PHYAH1N0tUTtbyjMD+kw=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -54,51 +52,33 @@ index 000000000000..39ab5c9918b5
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pyparsing
-+    pyyaml
++    pysigma
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  patches = [
-+    # Switch to poetry-core, https://github.com/SigmaHQ/pySigma/pull/31
-+    (fetchpatch {
-+      name = "switch-to-poetry-core.patch";
-+      url = "https://github.com/SigmaHQ/pySigma/commit/b7a852d18852007da90c2ec35bff347c97b36f07.patch";
-+      sha256 = "sha256-zgg8Bsc37W2uuQluFpIZT4jHCQaitY2ZgS93Wk6Hxt0=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # https://github.com/SigmaHQ/pySigma/issues/32
-+    # https://github.com/SigmaHQ/pySigma/issues/33
-+    substituteInPlace pyproject.toml \
-+      --replace 'pyparsing = "^2.4.7"' 'pyparsing = "*"' \
-+      --replace 'pyyaml = "^5.3.1"' 'pyyaml = "*"'
-+  '';
-+
 +  pythonImportsCheck = [
-+    "sigma"
++    "sigma.backends.splunk"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library to parse and convert Sigma rules into queries";
-+    homepage = "https://github.com/SigmaHQ/pySigma";
++    description = "Library to support Splunk for pySigma";
++    homepage = "https://github.com/SigmaHQ/pySigma-backend-splunk";
 +    license = with licenses; [ lgpl21Only ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e9fb29a35f5..5ea8b9430c86 100644
+index 5ea8b9430c86..685096a59471 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7647,6 +7647,8 @@ in {
+@@ -7649,6 +7649,8 @@ in {
  
-   pysideTools = callPackage ../development/python-modules/pyside/tools.nix { };
+   pysigma = callPackage ../development/python-modules/pysigma { };
  
-+  pysigma = callPackage ../development/python-modules/pysigma { };
++  pysigma-backend-splunk = callPackage ../development/python-modules/pysigma-backend-splunk { };
 +
    pysignalclirestapi = callPackage ../development/python-modules/pysignalclirestapi { };
  
