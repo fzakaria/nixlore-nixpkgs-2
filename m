@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gasp: init at 0.6.1
-Date: Sat, 12 Mar 2022 21:05:26 +0000
-Message-ID: <163633.rc825350903@nixpkgs.nixlore.dev>
-In-Reply-To: <163633.rc824488224@nixpkgs.nixlore.dev>
-References: <163633@nixpkgs.nixlore.dev> <163633.rc824488224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2022-01-18 -> 2022-03-10
+Date: Sat, 12 Mar 2022 21:05:38 +0000
+Message-ID: <163804.merged.1647119138@nixpkgs.nixlore.dev>
+In-Reply-To: <163804@nixpkgs.nixlore.dev>
+References: <163804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163633#discussion_r825350903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163804
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gasp/default.nix b/pkgs/development/python-modules/gasp/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-3h90H+E0pvDtpT/eQUsLjnnFholbxxk7K66exB6W3vo=";
-> +  };
-> +
-> +  format = "pyproject";
-> +
-> +  doCheck = false;
-
-Can we fake it with xvfb-run?
+Merged into master as d6ba9f1004ef94e811587baaed8086f92592bb9f.
