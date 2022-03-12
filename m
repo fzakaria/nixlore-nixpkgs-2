@@ -1,59 +1,39 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tomcat: add basic test case using the example app
-Date: Sat, 12 Mar 2022 00:00:26 +0000
-Message-ID: <163716.patch.86fafe5f5026@nixpkgs.nixlore.dev>
-In-Reply-To: <163716@nixpkgs.nixlore.dev>
-References: <163716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virt-manager: 3.2.0 -> 4.0.0
+Date: Sat, 12 Mar 2022 00:15:44 +0000
+Message-ID: <163717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163716/commits/86fafe5f5026651ae5139f4880f177b350c8ec83
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163717
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/tomcat.nix    | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 nixos/tests/tomcat.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 043d8a56d0c6..23116a6253d3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -524,6 +524,7 @@ in
-   tinc = handleTest ./tinc {};
-   tinydns = handleTest ./tinydns.nix {};
-   tinywl = handleTest ./tinywl.nix {};
-+  tomcat = handleTest ./tomcat.nix {};
-   tor = handleTest ./tor.nix {};
-   # traefik test relies on docker-containers
-   traefik = handleTestOn ["x86_64-linux"] ./traefik.nix {};
-diff --git a/nixos/tests/tomcat.nix b/nixos/tests/tomcat.nix
-new file mode 100644
-index 000000000000..e383f224e3d1
---- /dev/null
-+++ b/nixos/tests/tomcat.nix
-@@ -0,0 +1,21 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+
-+{
-+  name = "tomcat";
-+
-+  machine = { pkgs, ... }: {
-+    services.tomcat.enable = true;
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("tomcat.service")
-+    machine.wait_for_open_port(8080)
-+    machine.wait_for_file("/var/tomcat/webapps/examples");
-+    machine.succeed(
-+        "curl --fail http://localhost:8080/examples/servlets/servlet/HelloWorldExample | grep 'Hello World!'"
-+    )
-+    machine.succeed(
-+        "curl --fail http://localhost:8080/examples/jsp/jsp2/simpletag/hello.jsp | grep 'Hello, world!'"
-+    )
-+  '';
-+})
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163717
+base-commit: 14260bb7ba68fd8c7cc088b71d9ae947bdba4c10
