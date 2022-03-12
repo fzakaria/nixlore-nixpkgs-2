@@ -1,13 +1,13 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 11:52:21 +0000
-Message-ID: <163612.rc825290682@nixpkgs.nixlore.dev>
-In-Reply-To: <163612.rc825289606@nixpkgs.nixlore.dev>
-References: <163612@nixpkgs.nixlore.dev> <163612.rc825289606@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 11:52:33 +0000
+Message-ID: <163612.rc825290819@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825290682
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825290819
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,29 +1,30 @@
 > [...]
 >  
->  stdenv.mkDerivation rec {
-> -  version = "3.6.0";
-> +  version = "3.6.1";
->  
->    pname = "sipp";
->  
->    src = fetchurl {
+> -  postInstall = ''
+> -    mkdir -pv $out/share/pcap
+> -    cp pcap/* $out/share/pcap
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv sipp $out/bin
+>    '';
 
-I'm not sure as the release notes state that some necessary files aren't present within the github source:
->NOTE: Please download sipp-3.6.1.tar.gz from link below instead of Source code (tar.gz). They are both source code, but the latter one is a snapshot of the git v3.6.1 tag and lacks version.h and sipp.1.
+I'm having doubts about the install phase being required as well.
