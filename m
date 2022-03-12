@@ -1,259 +1,31 @@
 From: "Heph" <srht@mrkeebs.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/pounce: init module
-Date: Sat, 12 Mar 2022 16:11:17 +0000
-Message-ID: <163862.patch.ca0d76b47d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Removed trailing whitespaces
+Date: Sat, 12 Mar 2022 16:11:18 +0000
+Message-ID: <163862.patch.7ae305bd174e@nixpkgs.nixlore.dev>
 In-Reply-To: <163862@nixpkgs.nixlore.dev>
 References: <163862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163862/commits/ca0d76b47d4f0225c290ab60a040ea79aa98ddb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163862/commits/7ae305bd174e5080b3ec2dd8368dcb2e57f4e97f
 X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/networking/pounce.nix | 221 +++++++++++++++++++
- 2 files changed, 222 insertions(+)
- create mode 100644 nixos/modules/services/networking/pounce.nix
+ nixos/modules/services/networking/pounce.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ff95d6500b9c..4dd5f56173d4 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -851,6 +851,7 @@
-   ./services/networking/pixiecore.nix
-   ./services/networking/pleroma.nix
-   ./services/networking/polipo.nix
-+  ./services/networking/pounce.nix
-   ./services/networking/powerdns.nix
-   ./services/networking/pdns-recursor.nix
-   ./services/networking/pppd.nix
 diff --git a/nixos/modules/services/networking/pounce.nix b/nixos/modules/services/networking/pounce.nix
-new file mode 100644
-index 000000000000..68056d63e3ef
---- /dev/null
+index 68056d63e3ef..6049cb184e86 100644
+--- a/nixos/modules/services/networking/pounce.nix
 +++ b/nixos/modules/services/networking/pounce.nix
-@@ -0,0 +1,221 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.pounce;
-+  defaultUser = "pounce";
-+  configFile = pkgs.writeText "pounce" ''
-+    ${optionalString (cfg.sslCa != null) "local-ca = "+cfg.sslCa}
-+    local-host = ${cfg.hostAddress}
-+    local-port = ${toString cfg.hostPort}
-+    local-priv = ${cfg.sslKey}
-+    local-cert = ${cfg.sslCert}
-+    join = ${concatStringsSep "," cfg.joinChannels}
-+    ${optionalString (cfg.hashedPass != "") "local-pass = "+cfg.hashedPass}
-+    host = ${cfg.ircHost}
-+    port = ${toString cfg.ircHostPort}
-+    user = ${cfg.ircUser}
-+    nick = ${cfg.ircNick}
-+    ${optionalString (cfg.certFP != null) "client-cert = "+cfg.certFP+"\nsasl-external"} 
-+    ${optionalString (cfg.ircPass != "") "pass = "+cfg.ircPass}
-+    ${cfg.extraConfig}
-+  '';
-+in
-+{
-+  options = {
-+    services.pounce = {
-+
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+        Whether to enable Pounce
-+        '';
-+      };
-+
-+      user = mkOption {
-+        default = defaultUser;
-+        example = "john";
-+        type = types.str;
-+        description = ''
-+          The name of an existing user account to use to own the Pounce server
-+          process. If not specified, a default user will be created.
-+        '';
-+      };
-+
-+      group = mkOption {
-+        default = defaultUser;
-+        example = "users";
-+        type = types.str;
-+        description = ''
-+          Group to own the Pounce process.
-+        '';
-+      };
-+
-+      dataDir = mkOption {
-+        type = types.path;
-+        default = "/var/lib/pounce";
-+        description = ''
-+          The data directory for pounce.
-+        '';
-+      };
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.pounce;
-+        defaultText = "pkgs.pounce";
-+      };
-+
-+      hostAddress = mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        description = ''
-+         Where pounce should listen for incoming connections
-+        '';
-+      };
-+
-+      hostPort = mkOption {
-+        type = types.int;
-+        default = 6697;
-+        description = ''
-+        '';
-+      };
-+
-+      sslCa = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        example = "~/.config/pounce/pouncecert.pem";
-+        description = ''
-+          Path for TLS Certificate for CertFP. Needed
-+          for logging to Pounce password-less.
-+        '';
-+      };
-+
-+      sslKey = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        example = "/etc/letsencrypt/cert/private.key";
-+        description = ''
-+          Path to server TLS certificate key.
-+        '';
-+      };
-+
-+      sslCert = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        example = "/etc/letsencrypt/cert/cert.crt";
-+        description = ''
-+           Path to server TLS certificate.
-+        '';
-+      };
-+
-+      certFP = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        example = "/etc/pounce/libera-user.pem";
-+        description = ''
-+           Path to certFP certificate for login to IRC server
-+        '';
-+      };
-+
-+      # If you want to use password, you need to generate it with pounce -x
-+      hashedPass = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = ''
-+        '';
-+      };
-+
-+      ircHost = mkOption {
-+        type = types.str;
-+        example = "irc.libera.chat";
-+        default = "";
-+        description = ''
-+          IRC channel
-+        '';
-+      };
-+
-+      ircHostPort = mkOption {
-+        type = types.int;
-+        default = 6697;
-+        description = ''
-+        '';
-+      };
-+
-+      joinChannels = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          List of channel to join at startup
-+        '';
-+      };
-+
-+      ircUser = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = ''
-+          IRC user
-+        '';
-+      };
-+
-+      ircNick = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = ''
-+          IRC nickname
-+        '';
-+      };
-+
-+      ircPass = mkOption {
-+        type = types.str;
-+        default = "";
-+        description = ''
-+          IRC password
-+        '';
-+      };
-+
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = "Extra configuration";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    systemd.services.pounce = {
-+      description = "Pounce";
-+      after = [ "network-online.target" ];
-+      wantedBy  = [ "multi-user.target" ];
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        ExecStart = "${pkgs.pounce}/bin/pounce ${configFile}";
-+        Restart = "always";
-+        RuntimeDirectory = "pounce";
-+        RuntimeDirectoryMode = "0700";
-+      };
-+    };
-+
-+    users.users = optionalAttrs (cfg.user == defaultUser) {
-+      ${defaultUser} =
-+        { description = "Pounce server daemon owner";
-+          group = cfg.group;
-+          home = cfg.dataDir;
-+          isNormalUser = true;
-+          createHome = true;
-+        };
-+      };
-+
-+    users.groups = optionalAttrs (cfg.user == defaultUser) {
-+      ${defaultUser} =
-+       {
-+         members = [ defaultUser ];
-+       };
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ heph2 ];
-+}
+@@ -17,7 +17,7 @@ let
+     port = ${toString cfg.ircHostPort}
+     user = ${cfg.ircUser}
+     nick = ${cfg.ircNick}
+-    ${optionalString (cfg.certFP != null) "client-cert = "+cfg.certFP+"\nsasl-external"} 
++    ${optionalString (cfg.certFP != null) "client-cert = "+cfg.certFP+"\nsasl-external"}
+     ${optionalString (cfg.ircPass != "") "pass = "+cfg.ircPass}
+     ${cfg.extraConfig}
+   '';
