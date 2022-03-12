@@ -1,34 +1,27 @@
-From: "Ferdi265" <Ferdi265@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wl-mirror: 0.8.1 -> 0.9.2
-Date: Sat, 12 Mar 2022 07:38:54 +0000
-Message-ID: <163785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flintlock: init at 0.1.0-alpha.9
+Date: Sat, 12 Mar 2022 07:43:54 +0000
+Message-ID: <163625.rc825263042@nixpkgs.nixlore.dev>
+In-Reply-To: <163625.rc824873283@nixpkgs.nixlore.dev>
+References: <163625@nixpkgs.nixlore.dev> <163625.rc824873283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163785
-X-GitHub-Login: Ferdi265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163625#discussion_r825263042
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/pkgs/applications/virtualization/flintlock/default.nix b/pkgs/applications/virtualization/flintlock/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  pname = "flintlock";
+> +  version = "0.1.0-alpha.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "weaveworks";
+> +    repo = "flintlock";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Xw3g2wh0fPUknSuAKoJL3jxVZS50wSPZ9Wz05zkTVXM=";
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: wl-mirror
-
-current version: 0.8.1
-desired version: 0.9.2
-
-###### Notify maintainers
-
-maintainers: @twitchyliquid64 @Synthetica9
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163785
+`sha256-` is as useless as `www.`
