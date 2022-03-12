@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireplumber completely broke audio and video playback
-Date: Sat, 12 Mar 2022 00:05:35 +0000
-Message-ID: <163066.c1065686422@nixpkgs.nixlore.dev>
-In-Reply-To: <163066@nixpkgs.nixlore.dev>
-References: <163066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fits-cloudctl: 0.10.10 -> 0.10.11
+Date: Sat, 12 Mar 2022 04:42:27 +0000
+Message-ID: <163102.merged.1647060147@nixpkgs.nixlore.dev>
+In-Reply-To: <163102@nixpkgs.nixlore.dev>
+References: <163102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1065686422
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163102
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, so this is the point where we have to make wireplumber configurable via nix. There has been [some work](https://github.com/NixOS/nixpkgs/issues/106128#issuecomment-922523346) towards that but the lua system maps rather badly to nix so nothing in nixpkgs yet.
-
-As an interim solution I think we should add an assert that tells people to manually switch back to media-session if they have both wireplumber and pulseaudio enabled?
+Merged into master as db0756bf8743268fb3cb86864bda803b70d83b2c.
