@@ -1,103 +1,1213 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildDunePackage: Use dune 2 by default
-Date: Sat, 12 Mar 2022 06:19:42 +0000
-Message-ID: <163766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] make dune 2 the default, introduce useDune1
+Date: Sat, 12 Mar 2022 06:19:43 +0000
+Message-ID: <163766.patch.924135928a9a@nixpkgs.nixlore.dev>
+In-Reply-To: <163766@nixpkgs.nixlore.dev>
+References: <163766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163766/commits/924135928a9adb7eab354eb87c9accb919bd5883
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-~~If we use dune 2 when the ocaml version is >= 4.12 we unbreak some packages on newer OCaml versions.
-The counter argument is that we might forget that dune 2 is used by default when testing the default OCaml.
-
-Since this commit is controversial I broke it out of #162745~~
-
-Changes the default of `buildDunePackage` so that it uses dune 2 by default.
-
-I've been running the following to see if I introduce any regressions:
-`find ./pkgs/development/ocaml-modules -maxdepth 1 -type d \( ! -name ocaml-modules \) -exec bash -c "./build.sh '{}'" \;`
-where `build.sh` is this:
-```sh
-PACKAGE=$(basename "$1")
-
-declare -A query_names=( \
-    ["gmetadom"]="gdome2" \
-    ["ansiterminal"]="ANSITerminal" \
-    ["ocp-ocamlres"]="ocplib-ocamlres" \
-    ["iso8601"]="ISO8601" \
-    ["ocaml-lsp"]="ocaml-lsp-server" \
-    ["ounit"]="ounit2" \
-    ["pipebang"]="pa_pipebang" \
-    ["reactivedata"]="reactiveData" \
-    ["lablgtk"]="lablgtk2" \
-    ["lablgtk-extras"]="lablgtk2-extras" \
-    ["ocurl"]="curl" \
-    ["tcslib"]="TCSLib" \
-    ["frontc"]="FrontC" \
-    ["piqi"]="piqilib" \
-    ["elina"]="elina" \
-    ["mlgmpidl"]="gmp" \
-    ["ocaml_pcre"]="pcre" \
-    ["ocaml_expat"]="expat" \
-    ["piqi-ocaml"]="piqi" \
-)
-
-
-get_query_name () {
-    if [ "${query_names[$1]+yes}" = "yes" ]; then
-        echo "${query_names[$1]}"
-    else
-        echo "$1"
-    fi
-}
-
-QUERY_NAME=$(get_query_name $PACKAGE)
-
-echo "$PACKAGE"
-echo "$QUERY_NAME"
-
-{
-echo "4.07 - $PACKAGE";
-nix-shell -I nixpkgs=./default.nix \
-    -p ocaml-ng.ocamlPackages_4_07.findlib \
-    "ocaml-ng.ocamlPackages_4_07.$PACKAGE" \
-    --run "echo \"query\" && ocamlfind query -r $QUERY_NAME";
-
-echo "4.12 - $PACKAGE";
-nix-shell -I nixpkgs=./default.nix \
-    -p ocaml-ng.ocamlPackages_4_12.findlib \
-    "ocaml-ng.ocamlPackages_4_12.$PACKAGE" \
-    --run "echo \"query\" && ocamlfind query -r $QUERY_NAME";
-} &> "./ocaml-logs/$PACKAGE.result.log"
-
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163766
-base-commit: 05fa1079a08a7d8745c4db963f126be3dc8fa353
+ doc/languages-frameworks/ocaml.section.md             |  8 +++-----
+ pkgs/applications/misc/orpie/default.nix              |  2 --
+ pkgs/applications/misc/stog/default.nix               |  1 -
+ .../networking/google-drive-ocamlfuse/default.nix     |  2 --
+ .../instant-messengers/jackline/default.nix           |  2 --
+ pkgs/applications/science/logic/alt-ergo/default.nix  | 10 ++++------
+ pkgs/applications/science/logic/anders/default.nix    |  2 --
+ pkgs/applications/science/logic/beluga/default.nix    |  2 --
+ pkgs/build-support/ocaml/dune.nix                     | 11 ++++++++---
+ pkgs/development/compilers/ligo/default.nix           |  2 --
+ .../compilers/reason/tests/hello/default.nix          |  2 --
+ .../coq-modules/addition-chains/default.nix           |  2 --
+ pkgs/development/coq-modules/gaia-hydras/default.nix  |  2 --
+ .../development/coq-modules/hydra-battles/default.nix |  2 --
+ .../development/coq-modules/mathcomp-word/default.nix |  1 -
+ pkgs/development/coq-modules/serapi/default.nix       |  2 --
+ pkgs/development/ocaml-modules/alcotest/default.nix   |  2 --
+ pkgs/development/ocaml-modules/alcotest/lwt.nix       |  2 +-
+ pkgs/development/ocaml-modules/alcotest/mirage.nix    |  2 +-
+ .../ocaml-modules/angstrom-async/default.nix          |  2 +-
+ .../ocaml-modules/angstrom-lwt-unix/default.nix       |  2 +-
+ .../ocaml-modules/angstrom-unix/default.nix           |  2 +-
+ pkgs/development/ocaml-modules/angstrom/default.nix   |  1 -
+ .../ocaml-modules/ansiterminal/default.nix            |  2 --
+ pkgs/development/ocaml-modules/arp/default.nix        |  1 -
+ .../ocaml-modules/asn1-combinators/default.nix        |  2 --
+ pkgs/development/ocaml-modules/atd/default.nix        |  2 --
+ pkgs/development/ocaml-modules/atdgen/default.nix     |  4 ++--
+ pkgs/development/ocaml-modules/awa/default.nix        |  1 -
+ pkgs/development/ocaml-modules/awa/lwt.nix            |  2 +-
+ pkgs/development/ocaml-modules/awa/mirage.nix         |  2 +-
+ pkgs/development/ocaml-modules/base64/default.nix     |  2 --
+ pkgs/development/ocaml-modules/bheap/default.nix      |  2 --
+ .../ocaml-modules/bigarray-compat/default.nix         |  2 --
+ .../ocaml-modules/bigarray-overlap/default.nix        |  2 --
+ pkgs/development/ocaml-modules/bigstring/default.nix  |  3 ---
+ .../development/ocaml-modules/bigstringaf/default.nix |  2 --
+ pkgs/development/ocaml-modules/biniou/default.nix     |  3 ---
+ pkgs/development/ocaml-modules/biocaml/default.nix    |  2 --
+ pkgs/development/ocaml-modules/bisect_ppx/default.nix |  1 -
+ pkgs/development/ocaml-modules/bistro/default.nix     |  2 --
+ pkgs/development/ocaml-modules/bitstring/default.nix  |  2 --
+ pkgs/development/ocaml-modules/bitstring/ppx.nix      |  2 +-
+ pkgs/development/ocaml-modules/bls12-381/default.nix  |  2 --
+ pkgs/development/ocaml-modules/bls12-381/gen.nix      |  2 --
+ pkgs/development/ocaml-modules/bls12-381/legacy.nix   |  2 +-
+ pkgs/development/ocaml-modules/bls12-381/unix.nix     |  2 +-
+ .../ocaml-modules/ca-certs-nss/default.nix            |  2 --
+ pkgs/development/ocaml-modules/ca-certs/default.nix   |  2 --
+ pkgs/development/ocaml-modules/cairo2/default.nix     |  1 -
+ pkgs/development/ocaml-modules/callipyge/default.nix  |  2 --
+ pkgs/development/ocaml-modules/camlimages/default.nix |  2 --
+ pkgs/development/ocaml-modules/camomile/default.nix   |  2 --
+ pkgs/development/ocaml-modules/caqti/async.nix        |  1 -
+ pkgs/development/ocaml-modules/caqti/default.nix      |  1 -
+ .../ocaml-modules/caqti/driver-mariadb.nix            |  1 -
+ .../ocaml-modules/caqti/driver-postgresql.nix         |  1 -
+ .../ocaml-modules/caqti/driver-sqlite3.nix            |  1 -
+ pkgs/development/ocaml-modules/caqti/dynload.nix      |  1 -
+ pkgs/development/ocaml-modules/caqti/lwt.nix          |  1 -
+ .../development/ocaml-modules/caqti/type-calendar.nix |  1 -
+ pkgs/development/ocaml-modules/carton/default.nix     |  1 -
+ pkgs/development/ocaml-modules/carton/git.nix         |  2 +-
+ pkgs/development/ocaml-modules/carton/lwt.nix         |  2 +-
+ pkgs/development/ocaml-modules/cfstream/default.nix   |  4 ----
+ pkgs/development/ocaml-modules/chacha/default.nix     |  3 ---
+ .../ocaml-modules/charInfo_width/default.nix          |  1 -
+ pkgs/development/ocaml-modules/checkseum/default.nix  |  3 ---
+ pkgs/development/ocaml-modules/cohttp/async.nix       |  1 -
+ pkgs/development/ocaml-modules/cohttp/default.nix     |  2 --
+ pkgs/development/ocaml-modules/cohttp/lwt-unix.nix    |  2 --
+ pkgs/development/ocaml-modules/cohttp/lwt.nix         |  1 -
+ pkgs/development/ocaml-modules/cohttp/mirage.nix      |  2 +-
+ pkgs/development/ocaml-modules/coin/default.nix       |  2 --
+ pkgs/development/ocaml-modules/color/default.nix      |  3 +--
+ pkgs/development/ocaml-modules/conduit/async.nix      |  1 -
+ pkgs/development/ocaml-modules/conduit/default.nix    |  1 -
+ pkgs/development/ocaml-modules/conduit/lwt-unix.nix   |  2 +-
+ pkgs/development/ocaml-modules/conduit/lwt.nix        |  2 +-
+ pkgs/development/ocaml-modules/conduit/mirage.nix     |  2 +-
+ pkgs/development/ocaml-modules/containers/data.nix    |  2 +-
+ pkgs/development/ocaml-modules/containers/default.nix |  2 --
+ pkgs/development/ocaml-modules/cooltt/default.nix     |  2 --
+ pkgs/development/ocaml-modules/cow/default.nix        |  1 -
+ pkgs/development/ocaml-modules/cpu/default.nix        |  2 --
+ pkgs/development/ocaml-modules/cpuid/default.nix      |  2 --
+ pkgs/development/ocaml-modules/crowbar/default.nix    |  3 ---
+ pkgs/development/ocaml-modules/cryptokit/default.nix  |  2 --
+ pkgs/development/ocaml-modules/csexp/default.nix      |  2 --
+ pkgs/development/ocaml-modules/cstruct/async.nix      |  2 +-
+ pkgs/development/ocaml-modules/cstruct/default.nix    |  2 --
+ pkgs/development/ocaml-modules/cstruct/lwt.nix        |  2 +-
+ pkgs/development/ocaml-modules/cstruct/ppx.nix        |  2 +-
+ pkgs/development/ocaml-modules/cstruct/sexp.nix       |  2 +-
+ pkgs/development/ocaml-modules/cstruct/unix.nix       |  2 +-
+ pkgs/development/ocaml-modules/csv/csvtool.nix        |  2 +-
+ pkgs/development/ocaml-modules/csv/default.nix        |  2 --
+ pkgs/development/ocaml-modules/csv/lwt.nix            |  2 +-
+ pkgs/development/ocaml-modules/curly/default.nix      |  2 --
+ pkgs/development/ocaml-modules/dap/default.nix        |  2 +-
+ .../ocaml-modules/data-encoding/default.nix           |  2 --
+ pkgs/development/ocaml-modules/dbf/default.nix        |  2 --
+ pkgs/development/ocaml-modules/decompress/default.nix |  2 --
+ pkgs/development/ocaml-modules/diet/default.nix       |  2 --
+ pkgs/development/ocaml-modules/digestif/default.nix   |  2 --
+ .../development/ocaml-modules/directories/default.nix |  2 --
+ pkgs/development/ocaml-modules/dispatch/default.nix   |  2 --
+ pkgs/development/ocaml-modules/dns/certify.nix        |  2 +-
+ pkgs/development/ocaml-modules/dns/cli.nix            |  2 +-
+ pkgs/development/ocaml-modules/dns/client.nix         |  2 --
+ pkgs/development/ocaml-modules/dns/default.nix        |  3 +--
+ pkgs/development/ocaml-modules/dns/mirage.nix         |  2 +-
+ pkgs/development/ocaml-modules/dns/resolver.nix       |  2 +-
+ pkgs/development/ocaml-modules/dns/server.nix         |  2 +-
+ pkgs/development/ocaml-modules/dns/stub.nix           |  2 +-
+ pkgs/development/ocaml-modules/dns/tsig.nix           |  2 +-
+ pkgs/development/ocaml-modules/dolmen/default.nix     |  2 --
+ .../development/ocaml-modules/domain-name/default.nix |  2 --
+ pkgs/development/ocaml-modules/dose3/default.nix      |  2 --
+ pkgs/development/ocaml-modules/dtoa/default.nix       |  2 --
+ pkgs/development/ocaml-modules/duff/default.nix       |  2 --
+ .../ocaml-modules/dune-action-plugin/default.nix      |  2 --
+ .../ocaml-modules/dune-build-info/default.nix         |  2 --
+ .../ocaml-modules/dune-configurator/default.nix       |  2 --
+ pkgs/development/ocaml-modules/dune-glob/default.nix  |  2 --
+ .../ocaml-modules/dune-private-libs/default.nix       |  2 --
+ pkgs/development/ocaml-modules/dune-site/default.nix  |  2 --
+ pkgs/development/ocaml-modules/duration/default.nix   |  2 --
+ pkgs/development/ocaml-modules/earley/default.nix     |  2 --
+ pkgs/development/ocaml-modules/earlybird/default.nix  |  2 --
+ pkgs/development/ocaml-modules/eigen/default.nix      |  2 --
+ pkgs/development/ocaml-modules/either/default.nix     |  2 --
+ pkgs/development/ocaml-modules/elpi/default.nix       |  3 +--
+ pkgs/development/ocaml-modules/emile/default.nix      |  2 --
+ pkgs/development/ocaml-modules/encore/default.nix     |  2 --
+ pkgs/development/ocaml-modules/eqaf/default.nix       |  2 --
+ pkgs/development/ocaml-modules/ethernet/default.nix   |  2 --
+ pkgs/development/ocaml-modules/ezjsonm/default.nix    |  2 --
+ pkgs/development/ocaml-modules/ezxmlm/default.nix     |  2 --
+ pkgs/development/ocaml-modules/faraday/async.nix      |  2 +-
+ pkgs/development/ocaml-modules/faraday/default.nix    |  2 --
+ pkgs/development/ocaml-modules/faraday/lwt-unix.nix   |  2 +-
+ pkgs/development/ocaml-modules/faraday/lwt.nix        |  2 +-
+ pkgs/development/ocaml-modules/fdkaac/default.nix     |  2 --
+ pkgs/development/ocaml-modules/ff/default.nix         |  2 --
+ pkgs/development/ocaml-modules/ff/pbt.nix             |  2 +-
+ pkgs/development/ocaml-modules/ff/sig.nix             |  2 --
+ pkgs/development/ocaml-modules/ffmpeg/base.nix        |  2 --
+ pkgs/development/ocaml-modules/ffmpeg/default.nix     |  2 +-
+ pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix   |  2 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avcodec.nix           |  2 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avdevice.nix          |  2 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avfilter.nix          |  2 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avutil.nix            |  2 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-swresample.nix        |  2 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-swscale.nix           |  2 +-
+ pkgs/development/ocaml-modules/fiat-p256/default.nix  |  2 --
+ pkgs/development/ocaml-modules/fileutils/default.nix  |  2 --
+ pkgs/development/ocaml-modules/fix/default.nix        |  2 --
+ pkgs/development/ocaml-modules/flac/default.nix       |  2 --
+ pkgs/development/ocaml-modules/functoria/default.nix  |  2 --
+ pkgs/development/ocaml-modules/functoria/runtime.nix  |  2 +-
+ pkgs/development/ocaml-modules/gapi-ocaml/default.nix |  2 --
+ pkgs/development/ocaml-modules/git/cohttp-unix.nix    |  2 +-
+ pkgs/development/ocaml-modules/git/cohttp.nix         |  2 +-
+ pkgs/development/ocaml-modules/git/default.nix        |  2 --
+ pkgs/development/ocaml-modules/git/paf.nix            |  2 +-
+ pkgs/development/ocaml-modules/git/unix.nix           |  2 --
+ pkgs/development/ocaml-modules/gluten/default.nix     |  2 --
+ pkgs/development/ocaml-modules/gluten/lwt-unix.nix    |  2 +-
+ pkgs/development/ocaml-modules/gluten/lwt.nix         |  2 +-
+ pkgs/development/ocaml-modules/gmap/default.nix       |  2 --
+ pkgs/development/ocaml-modules/gnuplot/default.nix    |  2 --
+ pkgs/development/ocaml-modules/graphics/default.nix   |  2 --
+ pkgs/development/ocaml-modules/graphql/cohttp.nix     |  2 --
+ pkgs/development/ocaml-modules/graphql/default.nix    |  2 +-
+ pkgs/development/ocaml-modules/graphql/lwt.nix        |  2 +-
+ pkgs/development/ocaml-modules/graphql/parser.nix     |  2 --
+ .../development/ocaml-modules/graphql_ppx/default.nix |  2 --
+ pkgs/development/ocaml-modules/gsl/default.nix        |  2 --
+ pkgs/development/ocaml-modules/h2/default.nix         |  1 -
+ .../ocaml-modules/hack_parallel/default.nix           |  3 +--
+ pkgs/development/ocaml-modules/hacl-star/default.nix  |  2 --
+ .../development/ocaml-modules/hacl_x25519/default.nix |  1 -
+ pkgs/development/ocaml-modules/hashcons/default.nix   |  2 --
+ pkgs/development/ocaml-modules/hex/default.nix        |  2 --
+ pkgs/development/ocaml-modules/hidapi/default.nix     |  2 --
+ pkgs/development/ocaml-modules/higlo/default.nix      |  1 -
+ pkgs/development/ocaml-modules/hkdf/default.nix       |  2 --
+ pkgs/development/ocaml-modules/hpack/default.nix      |  3 +--
+ pkgs/development/ocaml-modules/httpaf/default.nix     |  2 --
+ pkgs/development/ocaml-modules/hxd/default.nix        |  2 --
+ pkgs/development/ocaml-modules/imagelib/default.nix   |  2 --
+ pkgs/development/ocaml-modules/index/default.nix      |  2 --
+ pkgs/development/ocaml-modules/integers/default.nix   |  2 +-
+ pkgs/development/ocaml-modules/io-page/default.nix    |  3 +--
+ pkgs/development/ocaml-modules/io-page/unix.nix       |  2 +-
+ pkgs/development/ocaml-modules/ipaddr/cstruct.nix     |  2 +-
+ pkgs/development/ocaml-modules/ipaddr/default.nix     |  2 +-
+ pkgs/development/ocaml-modules/ipaddr/sexp.nix        |  2 +-
+ pkgs/development/ocaml-modules/iri/default.nix        |  2 --
+ .../ocaml-modules/irmin-watcher/default.nix           |  2 --
+ pkgs/development/ocaml-modules/irmin/chunk.nix        |  2 +-
+ pkgs/development/ocaml-modules/irmin/containers.nix   |  2 +-
+ pkgs/development/ocaml-modules/irmin/default.nix      |  3 +--
+ pkgs/development/ocaml-modules/irmin/fs.nix           |  2 --
+ pkgs/development/ocaml-modules/irmin/git.nix          |  2 --
+ pkgs/development/ocaml-modules/irmin/graphql.nix      |  2 --
+ pkgs/development/ocaml-modules/irmin/http.nix         |  2 --
+ pkgs/development/ocaml-modules/irmin/layers.nix       |  2 +-
+ pkgs/development/ocaml-modules/irmin/mirage-git.nix   |  2 +-
+ .../ocaml-modules/irmin/mirage-graphql.nix            |  2 +-
+ pkgs/development/ocaml-modules/irmin/mirage.nix       |  2 +-
+ pkgs/development/ocaml-modules/irmin/pack.nix         |  2 --
+ pkgs/development/ocaml-modules/irmin/ppx.nix          |  2 --
+ pkgs/development/ocaml-modules/irmin/test.nix         |  2 --
+ pkgs/development/ocaml-modules/irmin/unix.nix         |  2 --
+ pkgs/development/ocaml-modules/iter/default.nix       |  2 --
+ .../ocaml-modules/janestreet/janePackage_0_12.nix     |  2 ++
+ .../ocaml-modules/janestreet/janePackage_0_14.nix     |  3 +--
+ pkgs/development/ocaml-modules/jingoo/default.nix     |  2 --
+ .../ocaml-modules/json-data-encoding/bson.nix         |  2 +-
+ .../ocaml-modules/json-data-encoding/default.nix      |  2 --
+ pkgs/development/ocaml-modules/junit/alcotest.nix     |  2 +-
+ pkgs/development/ocaml-modules/junit/default.nix      |  3 +--
+ pkgs/development/ocaml-modules/junit/ounit.nix        |  2 +-
+ pkgs/development/ocaml-modules/jwto/default.nix       |  2 --
+ pkgs/development/ocaml-modules/kafka/default.nix      |  2 --
+ pkgs/development/ocaml-modules/kafka/lwt.nix          |  2 +-
+ pkgs/development/ocaml-modules/ke/default.nix         |  2 --
+ pkgs/development/ocaml-modules/lablgtk3/default.nix   |  2 --
+ pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix |  2 +-
+ .../ocaml-modules/lablgtk3/sourceview3.nix            |  2 +-
+ pkgs/development/ocaml-modules/lacaml/default.nix     |  2 --
+ .../development/ocaml-modules/lambda-term/default.nix |  2 --
+ pkgs/development/ocaml-modules/lambdasoup/default.nix |  2 --
+ pkgs/development/ocaml-modules/lens/default.nix       |  2 --
+ pkgs/development/ocaml-modules/letsencrypt/app.nix    |  1 -
+ .../development/ocaml-modules/letsencrypt/default.nix |  2 --
+ pkgs/development/ocaml-modules/letsencrypt/dns.nix    |  1 -
+ pkgs/development/ocaml-modules/linenoise/default.nix  |  2 --
+ pkgs/development/ocaml-modules/lru/default.nix        |  2 --
+ pkgs/development/ocaml-modules/lustre-v6/default.nix  |  2 --
+ pkgs/development/ocaml-modules/lutils/default.nix     |  2 --
+ pkgs/development/ocaml-modules/luv/default.nix        |  2 --
+ .../ocaml-modules/lwt-canceler/default.nix            |  2 --
+ pkgs/development/ocaml-modules/lwt-dllist/default.nix |  2 --
+ pkgs/development/ocaml-modules/lwt-exit/default.nix   |  2 --
+ .../development/ocaml-modules/lwt-watcher/default.nix |  2 --
+ pkgs/development/ocaml-modules/lwt/default.nix        |  2 --
+ pkgs/development/ocaml-modules/lwt/ppx.nix            |  4 +---
+ pkgs/development/ocaml-modules/lwt_log/default.nix    |  2 --
+ pkgs/development/ocaml-modules/lwt_react/default.nix  |  2 --
+ pkgs/development/ocaml-modules/lwt_ssl/default.nix    |  2 --
+ pkgs/development/ocaml-modules/macaddr/cstruct.nix    |  2 --
+ pkgs/development/ocaml-modules/macaddr/default.nix    |  2 --
+ pkgs/development/ocaml-modules/macaddr/sexp.nix       |  2 --
+ pkgs/development/ocaml-modules/magic-mime/default.nix |  2 --
+ pkgs/development/ocaml-modules/markup/default.nix     |  2 --
+ pkgs/development/ocaml-modules/mccs/default.nix       |  2 --
+ pkgs/development/ocaml-modules/mdx/default.nix        |  2 --
+ pkgs/development/ocaml-modules/menhir/default.nix     |  2 +-
+ pkgs/development/ocaml-modules/menhir/lib.nix         |  2 --
+ pkgs/development/ocaml-modules/menhir/sdk.nix         |  2 +-
+ .../ocaml-modules/merlin-extend/default.nix           |  2 --
+ pkgs/development/ocaml-modules/metrics/default.nix    |  2 --
+ pkgs/development/ocaml-modules/metrics/influx.nix     |  2 +-
+ pkgs/development/ocaml-modules/metrics/lwt.nix        |  2 +-
+ pkgs/development/ocaml-modules/metrics/mirage.nix     |  2 +-
+ pkgs/development/ocaml-modules/metrics/unix.nix       |  2 +-
+ pkgs/development/ocaml-modules/mew/default.nix        |  2 --
+ pkgs/development/ocaml-modules/mew_vi/default.nix     |  2 --
+ pkgs/development/ocaml-modules/mimic/default.nix      |  2 --
+ pkgs/development/ocaml-modules/minisat/default.nix    |  2 --
+ .../ocaml-modules/mirage-block-ramdisk/default.nix    |  2 --
+ .../ocaml-modules/mirage-block-unix/default.nix       |  2 --
+ .../ocaml-modules/mirage-block/combinators.nix        |  2 +-
+ .../ocaml-modules/mirage-block/default.nix            |  2 --
+ .../ocaml-modules/mirage-bootvar-unix/default.nix     |  2 --
+ .../ocaml-modules/mirage-bootvar-xen/default.nix      |  2 --
+ .../ocaml-modules/mirage-channel/default.nix          |  2 --
+ .../ocaml-modules/mirage-clock/default.nix            |  2 --
+ .../ocaml-modules/mirage-clock/freestanding.nix       |  1 -
+ pkgs/development/ocaml-modules/mirage-clock/unix.nix  |  2 +-
+ .../ocaml-modules/mirage-console/default.nix          |  2 --
+ .../development/ocaml-modules/mirage-console/unix.nix |  2 +-
+ .../ocaml-modules/mirage-crypto/default.nix           |  2 --
+ pkgs/development/ocaml-modules/mirage-crypto/ec.nix   |  3 +--
+ pkgs/development/ocaml-modules/mirage-crypto/pk.nix   |  2 +-
+ .../ocaml-modules/mirage-crypto/rng-async.nix         |  2 +-
+ .../ocaml-modules/mirage-crypto/rng-mirage.nix        |  2 +-
+ pkgs/development/ocaml-modules/mirage-crypto/rng.nix  |  2 +-
+ .../ocaml-modules/mirage-device/default.nix           |  2 --
+ .../ocaml-modules/mirage-flow/combinators.nix         |  2 +-
+ .../development/ocaml-modules/mirage-flow/default.nix |  3 +--
+ pkgs/development/ocaml-modules/mirage-flow/unix.nix   |  2 +-
+ pkgs/development/ocaml-modules/mirage-fs/default.nix  |  2 --
+ pkgs/development/ocaml-modules/mirage-kv/default.nix  |  2 --
+ .../development/ocaml-modules/mirage-logs/default.nix |  2 --
+ pkgs/development/ocaml-modules/mirage-nat/default.nix |  2 --
+ .../ocaml-modules/mirage-net-xen/default.nix          |  1 -
+ pkgs/development/ocaml-modules/mirage-net/default.nix |  2 --
+ .../ocaml-modules/mirage-profile/default.nix          |  2 --
+ .../ocaml-modules/mirage-protocols/default.nix        |  2 --
+ .../ocaml-modules/mirage-random-test/default.nix      |  2 --
+ .../ocaml-modules/mirage-random/default.nix           |  2 --
+ .../ocaml-modules/mirage-stack/default.nix            |  2 --
+ .../development/ocaml-modules/mirage-time/default.nix |  2 --
+ pkgs/development/ocaml-modules/mirage-time/unix.nix   |  2 +-
+ .../development/ocaml-modules/mirage-unix/default.nix |  2 --
+ .../ocaml-modules/mirage-vnetif/default.nix           |  2 --
+ pkgs/development/ocaml-modules/mirage-xen/default.nix |  2 --
+ pkgs/development/ocaml-modules/mirage/default.nix     |  2 --
+ pkgs/development/ocaml-modules/mirage/runtime.nix     |  2 --
+ pkgs/development/ocaml-modules/mirage/types-lwt.nix   |  2 +-
+ pkgs/development/ocaml-modules/mirage/types.nix       |  2 +-
+ pkgs/development/ocaml-modules/mmap/default.nix       |  2 --
+ pkgs/development/ocaml-modules/mparser/default.nix    |  2 --
+ pkgs/development/ocaml-modules/mparser/pcre.nix       |  2 --
+ pkgs/development/ocaml-modules/mrmime/default.nix     |  2 --
+ pkgs/development/ocaml-modules/mustache/default.nix   |  3 +--
+ pkgs/development/ocaml-modules/netchannel/default.nix |  2 --
+ pkgs/development/ocaml-modules/noise/default.nix      |  2 --
+ pkgs/development/ocaml-modules/npy/default.nix        |  2 --
+ .../ocaml-modules/ocaml-gettext/camomile.nix          |  2 +-
+ .../ocaml-modules/ocaml-gettext/default.nix           |  2 --
+ pkgs/development/ocaml-modules/ocaml-gettext/stub.nix |  2 +-
+ pkgs/development/ocaml-modules/ocaml-lsp/default.nix  |  2 --
+ pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix  |  3 +--
+ pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix      |  3 +--
+ .../ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix   |  2 +-
+ .../ocaml-modules/ocaml-migrate-parsetree/2.x.nix     |  2 --
+ .../ocaml-modules/ocaml-monadic/default.nix           |  2 --
+ .../ocaml-modules/ocaml-print-intf/default.nix        |  2 --
+ .../ocaml-modules/ocaml-protoc/default.nix            |  2 --
+ pkgs/development/ocaml-modules/ocaml-r/default.nix    |  2 --
+ .../ocaml-modules/ocaml-result/default.nix            |  2 +-
+ .../ocaml-modules/ocaml-syntax-shims/default.nix      |  2 --
+ .../ocaml-modules/ocaml-version/default.nix           |  2 --
+ .../ocaml-modules/ocamlformat-rpc-lib/default.nix     |  2 --
+ pkgs/development/ocaml-modules/ocamlfuse/default.nix  |  1 +
+ pkgs/development/ocaml-modules/ocamlgraph/default.nix |  2 --
+ pkgs/development/ocaml-modules/ocamlgraph/gtk.nix     |  2 +-
+ pkgs/development/ocaml-modules/ocf/default.nix        |  3 +--
+ pkgs/development/ocaml-modules/ocf/ppx.nix            |  2 +-
+ .../ocaml-modules/ocplib-endian/default.nix           |  2 --
+ .../ocaml-modules/ocplib-json-typed/browser.nix       |  2 --
+ .../ocaml-modules/ocplib-json-typed/bson.nix          |  2 +-
+ .../ocaml-modules/ocplib-json-typed/default.nix       |  3 +--
+ .../ocaml-modules/ocsigen-server/default.nix          |  3 +--
+ pkgs/development/ocaml-modules/octavius/default.nix   |  2 +-
+ pkgs/development/ocaml-modules/odate/default.nix      |  2 --
+ .../development/ocaml-modules/odoc-parser/default.nix |  2 --
+ pkgs/development/ocaml-modules/odoc/default.nix       |  2 --
+ pkgs/development/ocaml-modules/ogg/default.nix        |  2 --
+ pkgs/development/ocaml-modules/opam-core/default.nix  |  2 --
+ .../ocaml-modules/opam-file-format/default.nix        |  2 --
+ .../development/ocaml-modules/opam-format/default.nix |  2 --
+ .../ocaml-modules/opam-repository/default.nix         |  2 --
+ pkgs/development/ocaml-modules/opam-state/default.nix |  2 --
+ pkgs/development/ocaml-modules/opium/default.nix      |  2 --
+ .../ocaml-modules/opium_kernel/default.nix            |  2 --
+ pkgs/development/ocaml-modules/opti/default.nix       |  2 --
+ pkgs/development/ocaml-modules/optint/default.nix     |  2 --
+ pkgs/development/ocaml-modules/opus/default.nix       |  2 --
+ pkgs/development/ocaml-modules/otoml/default.nix      |  2 --
+ pkgs/development/ocaml-modules/otr/default.nix        |  2 --
+ pkgs/development/ocaml-modules/ounit2/default.nix     |  2 +-
+ pkgs/development/ocaml-modules/owl-base/default.nix   |  2 --
+ pkgs/development/ocaml-modules/owl/default.nix        |  2 +-
+ pkgs/development/ocaml-modules/paf/cohttp.nix         |  1 -
+ pkgs/development/ocaml-modules/paf/default.nix        |  3 +--
+ pkgs/development/ocaml-modules/paf/le.nix             |  1 -
+ pkgs/development/ocaml-modules/parany/default.nix     |  3 +--
+ pkgs/development/ocaml-modules/parmap/default.nix     |  2 --
+ pkgs/development/ocaml-modules/parse-argv/default.nix |  2 --
+ pkgs/development/ocaml-modules/path_glob/default.nix  |  3 +--
+ pkgs/development/ocaml-modules/pbkdf/default.nix      |  2 --
+ .../development/ocaml-modules/pcap-format/default.nix |  2 --
+ pkgs/development/ocaml-modules/pcre/default.nix       |  2 --
+ pkgs/development/ocaml-modules/pecu/default.nix       |  2 --
+ pkgs/development/ocaml-modules/pgocaml/default.nix    |  2 --
+ pkgs/development/ocaml-modules/pgocaml/ppx.nix        |  2 +-
+ .../ocaml-modules/phylogenetics/default.nix           |  2 --
+ pkgs/development/ocaml-modules/piaf/default.nix       |  2 --
+ pkgs/development/ocaml-modules/posix/base.nix         |  2 --
+ pkgs/development/ocaml-modules/posix/socket.nix       |  2 +-
+ pkgs/development/ocaml-modules/posix/types.nix        |  2 +-
+ pkgs/development/ocaml-modules/postgresql/default.nix |  2 --
+ pkgs/development/ocaml-modules/pp/default.nix         |  3 +--
+ pkgs/development/ocaml-modules/pprint/default.nix     |  2 --
+ pkgs/development/ocaml-modules/ppx_bap/default.nix    |  2 --
+ pkgs/development/ocaml-modules/ppx_blob/default.nix   |  2 --
+ pkgs/development/ocaml-modules/ppx_cstubs/default.nix |  2 --
+ .../ocaml-modules/ppx_derivers/default.nix            |  2 +-
+ .../ocaml-modules/ppx_deriving/default.nix            |  2 --
+ .../ocaml-modules/ppx_deriving_cmdliner/default.nix   |  2 --
+ .../ocaml-modules/ppx_deriving_protobuf/default.nix   |  2 --
+ .../ocaml-modules/ppx_deriving_rpc/default.nix        |  2 +-
+ .../ocaml-modules/ppx_deriving_yaml/default.nix       |  2 --
+ .../ocaml-modules/ppx_deriving_yojson/default.nix     |  2 --
+ .../development/ocaml-modules/ppx_gen_rec/default.nix |  2 --
+ pkgs/development/ocaml-modules/ppx_import/default.nix |  2 --
+ pkgs/development/ocaml-modules/ppx_tools/default.nix  |  5 ++---
+ .../ocaml-modules/ppx_tools_versioned/default.nix     |  2 --
+ .../ocaml-modules/ppx_yojson_conv_lib/default.nix     |  2 --
+ pkgs/development/ocaml-modules/ppxlib/default.nix     |  6 +++---
+ pkgs/development/ocaml-modules/prettym/default.nix    |  2 --
+ pkgs/development/ocaml-modules/printbox/default.nix   |  2 --
+ pkgs/development/ocaml-modules/printbox/text.nix      |  2 +-
+ .../ocaml-modules/prof_spacetime/default.nix          |  2 --
+ pkgs/development/ocaml-modules/progress/default.nix   |  2 --
+ .../ocaml-modules/psmt2-frontend/default.nix          |  2 --
+ pkgs/development/ocaml-modules/psq/default.nix        |  2 --
+ pkgs/development/ocaml-modules/ptmap/default.nix      |  2 --
+ pkgs/development/ocaml-modules/ptset/default.nix      |  2 --
+ pkgs/development/ocaml-modules/qcheck/alcotest.nix    |  2 +-
+ pkgs/development/ocaml-modules/qcheck/core.nix        |  2 --
+ pkgs/development/ocaml-modules/qcheck/default.nix     |  2 +-
+ pkgs/development/ocaml-modules/qcheck/ounit.nix       |  2 +-
+ pkgs/development/ocaml-modules/qtest/default.nix      |  2 --
+ pkgs/development/ocaml-modules/randomconv/default.nix |  2 --
+ pkgs/development/ocaml-modules/rdbg/default.nix       |  2 --
+ pkgs/development/ocaml-modules/re/default.nix         |  2 +-
+ .../ocaml-modules/reason-native/default.nix           |  3 +--
+ .../reason-native/tests/console/default.nix           |  2 --
+ pkgs/development/ocaml-modules/repr/default.nix       |  2 --
+ pkgs/development/ocaml-modules/repr/ppx.nix           |  2 +-
+ .../ocaml-modules/resource-pooling/default.nix        |  2 --
+ pkgs/development/ocaml-modules/resto/acl.nix          |  2 +-
+ .../development/ocaml-modules/resto/cohttp-client.nix |  2 +-
+ .../resto/cohttp-self-serving-client.nix              |  2 +-
+ .../development/ocaml-modules/resto/cohttp-server.nix |  2 +-
+ pkgs/development/ocaml-modules/resto/cohttp.nix       |  2 +-
+ pkgs/development/ocaml-modules/resto/default.nix      |  2 --
+ pkgs/development/ocaml-modules/resto/directory.nix    |  2 +-
+ .../ocaml-modules/resto/ezresto-directory.nix         |  2 +-
+ pkgs/development/ocaml-modules/resto/ezresto.nix      |  2 +-
+ pkgs/development/ocaml-modules/resto/json.nix         |  2 +-
+ pkgs/development/ocaml-modules/rfc7748/default.nix    |  2 --
+ pkgs/development/ocaml-modules/ringo/default.nix      |  2 --
+ pkgs/development/ocaml-modules/ringo/lwt.nix          |  2 +-
+ pkgs/development/ocaml-modules/rosetta/default.nix    |  2 --
+ pkgs/development/ocaml-modules/routes/default.nix     |  3 +--
+ pkgs/development/ocaml-modules/rpclib/default.nix     |  2 --
+ pkgs/development/ocaml-modules/rpclib/lwt.nix         |  2 +-
+ pkgs/development/ocaml-modules/safepass/default.nix   |  2 --
+ .../ocaml-modules/secp256k1-internal/default.nix      |  2 --
+ pkgs/development/ocaml-modules/secp256k1/default.nix  |  2 --
+ pkgs/development/ocaml-modules/sedlex/2.nix           |  2 --
+ .../ocaml-modules/semaphore-compat/default.nix        |  2 --
+ pkgs/development/ocaml-modules/sha/default.nix        |  2 --
+ .../ocaml-modules/shared-memory-ring/default.nix      |  2 --
+ .../ocaml-modules/shared-memory-ring/lwt.nix          |  2 +-
+ pkgs/development/ocaml-modules/shine/default.nix      |  2 --
+ .../ocaml-modules/spacetime_lib/default.nix           |  2 --
+ pkgs/development/ocaml-modules/speex/default.nix      |  2 --
+ pkgs/development/ocaml-modules/spelll/default.nix     |  2 --
+ pkgs/development/ocaml-modules/sqlite3/default.nix    |  3 +--
+ pkgs/development/ocaml-modules/srt/default.nix        |  2 --
+ pkgs/development/ocaml-modules/ssl/default.nix        |  3 +--
+ pkgs/development/ocaml-modules/stdint/default.nix     |  2 --
+ .../ocaml-modules/stdlib-shims/default.nix            |  2 +-
+ pkgs/development/ocaml-modules/stringext/default.nix  |  3 +--
+ .../ocaml-modules/syslog-message/default.nix          |  2 --
+ pkgs/development/ocaml-modules/tar/default.nix        |  2 --
+ pkgs/development/ocaml-modules/tar/unix.nix           |  2 +-
+ pkgs/development/ocaml-modules/tcpip/default.nix      |  2 --
+ pkgs/development/ocaml-modules/terminal/default.nix   |  2 --
+ .../ocaml-modules/terminal_size/default.nix           |  2 --
+ .../ocaml-modules/tezos/010-PtGRANAD-test-helpers.nix |  2 +-
+ .../ocaml-modules/tezos/011-PtHangz2-test-helpers.nix |  2 +-
+ .../ocaml-modules/tezos/base-test-helpers.nix         |  2 +-
+ pkgs/development/ocaml-modules/tezos/base.nix         |  2 +-
+ pkgs/development/ocaml-modules/tezos/clic.nix         |  2 +-
+ .../ocaml-modules/tezos/client-010-PtGRANAD.nix       |  2 +-
+ .../ocaml-modules/tezos/client-011-PtHangz2.nix       |  2 +-
+ pkgs/development/ocaml-modules/tezos/client-base.nix  |  2 +-
+ pkgs/development/ocaml-modules/tezos/context.nix      |  2 +-
+ pkgs/development/ocaml-modules/tezos/crypto.nix       |  2 +-
+ .../tezos/embedded-protocol-010-PtGRANAD.nix          |  2 +-
+ .../tezos/embedded-protocol-demo-noops.nix            |  2 +-
+ pkgs/development/ocaml-modules/tezos/error-monad.nix  |  2 +-
+ .../tezos/event-logging-test-helpers.nix              |  2 +-
+ .../development/ocaml-modules/tezos/event-logging.nix |  2 +-
+ .../ocaml-modules/tezos/hacl-glue-unix.nix            |  2 +-
+ pkgs/development/ocaml-modules/tezos/hacl-glue.nix    |  2 +-
+ pkgs/development/ocaml-modules/tezos/legacy-store.nix |  2 +-
+ pkgs/development/ocaml-modules/tezos/lmdb.nix         |  2 --
+ .../ocaml-modules/tezos/lwt-result-stdlib.nix         |  2 +-
+ pkgs/development/ocaml-modules/tezos/micheline.nix    |  2 +-
+ pkgs/development/ocaml-modules/tezos/mockup-proxy.nix |  2 +-
+ .../ocaml-modules/tezos/mockup-registration.nix       |  2 +-
+ pkgs/development/ocaml-modules/tezos/p2p-services.nix |  2 +-
+ pkgs/development/ocaml-modules/tezos/p2p.nix          |  2 +-
+ .../tezos/protocol-010-PtGRANAD-parameters.nix        |  2 +-
+ .../ocaml-modules/tezos/protocol-010-PtGRANAD.nix     |  2 +-
+ .../tezos/protocol-011-PtHangz2-parameters.nix        |  2 +-
+ .../ocaml-modules/tezos/protocol-011-PtHangz2.nix     |  2 +-
+ .../ocaml-modules/tezos/protocol-alpha.nix            |  2 +-
+ .../ocaml-modules/tezos/protocol-compiler.nix         |  2 +-
+ .../ocaml-modules/tezos/protocol-demo-noops.nix       |  2 +-
+ .../tezos/protocol-environment-packer.nix             |  2 +-
+ .../ocaml-modules/tezos/protocol-environment-sigs.nix |  2 +-
+ .../tezos/protocol-environment-structs.nix            |  2 +-
+ .../ocaml-modules/tezos/protocol-environment.nix      |  2 +-
+ .../tezos/protocol-plugin-010-PtGRANAD.nix            |  2 +-
+ .../tezos/protocol-plugin-011-PtHangz2.nix            |  2 +-
+ .../ocaml-modules/tezos/protocol-plugin-alpha.nix     |  2 +-
+ .../ocaml-modules/tezos/protocol-updater.nix          |  2 +-
+ pkgs/development/ocaml-modules/tezos/proxy.nix        |  2 +-
+ pkgs/development/ocaml-modules/tezos/requester.nix    |  2 +-
+ .../ocaml-modules/tezos/rpc-http-client-unix.nix      |  2 +-
+ .../ocaml-modules/tezos/rpc-http-client.nix           |  2 +-
+ pkgs/development/ocaml-modules/tezos/rpc-http.nix     |  2 +-
+ pkgs/development/ocaml-modules/tezos/rpc.nix          |  2 +-
+ pkgs/development/ocaml-modules/tezos/sapling.nix      |  2 +-
+ .../development/ocaml-modules/tezos/shell-context.nix |  2 +-
+ .../tezos/shell-services-test-helpers.nix             |  2 +-
+ .../ocaml-modules/tezos/shell-services.nix            |  2 +-
+ pkgs/development/ocaml-modules/tezos/shell.nix        |  2 +-
+ .../ocaml-modules/tezos/signer-backends.nix           |  2 +-
+ .../ocaml-modules/tezos/signer-services.nix           |  2 +-
+ pkgs/development/ocaml-modules/tezos/stdlib-unix.nix  |  2 +-
+ pkgs/development/ocaml-modules/tezos/stdlib.nix       |  2 --
+ pkgs/development/ocaml-modules/tezos/store.nix        |  2 +-
+ pkgs/development/ocaml-modules/tezos/test-helpers.nix |  2 +-
+ pkgs/development/ocaml-modules/tezos/validation.nix   |  2 +-
+ pkgs/development/ocaml-modules/tezos/version.nix      |  2 +-
+ pkgs/development/ocaml-modules/tezos/workers.nix      |  2 +-
+ pkgs/development/ocaml-modules/theora/default.nix     |  2 --
+ pkgs/development/ocaml-modules/tls/async.nix          |  2 --
+ pkgs/development/ocaml-modules/tls/default.nix        |  2 --
+ pkgs/development/ocaml-modules/tls/mirage.nix         |  2 +-
+ pkgs/development/ocaml-modules/toml/default.nix       |  2 --
+ pkgs/development/ocaml-modules/torch/default.nix      |  2 --
+ pkgs/development/ocaml-modules/trie/default.nix       |  2 --
+ pkgs/development/ocaml-modules/tsort/default.nix      |  1 -
+ pkgs/development/ocaml-modules/tuntap/default.nix     |  2 --
+ pkgs/development/ocaml-modules/tyxml/default.nix      |  2 --
+ pkgs/development/ocaml-modules/uecc/default.nix       |  2 --
+ pkgs/development/ocaml-modules/unstrctrd/default.nix  |  2 --
+ pkgs/development/ocaml-modules/uri/default.nix        |  2 --
+ pkgs/development/ocaml-modules/uri/sexp.nix           |  2 +-
+ pkgs/development/ocaml-modules/uuuu/default.nix       |  2 --
+ pkgs/development/ocaml-modules/vchan/default.nix      |  3 +--
+ pkgs/development/ocaml-modules/vector/default.nix     |  2 --
+ pkgs/development/ocaml-modules/visitors/default.nix   |  2 --
+ pkgs/development/ocaml-modules/vlq/default.nix        |  2 --
+ pkgs/development/ocaml-modules/vorbis/default.nix     |  2 --
+ pkgs/development/ocaml-modules/wayland/default.nix    |  2 --
+ pkgs/development/ocaml-modules/webmachine/default.nix |  2 --
+ pkgs/development/ocaml-modules/wodan/default.nix      |  2 --
+ pkgs/development/ocaml-modules/wodan/irmin.nix        |  2 +-
+ pkgs/development/ocaml-modules/wodan/unix.nix         |  2 +-
+ pkgs/development/ocaml-modules/wtf8/default.nix       |  2 --
+ pkgs/development/ocaml-modules/x509/default.nix       |  2 --
+ .../ocaml-modules/xenstore-tool/default.nix           |  2 +-
+ pkgs/development/ocaml-modules/xenstore/default.nix   |  2 --
+ .../ocaml-modules/xenstore_transport/default.nix      |  1 -
+ pkgs/development/ocaml-modules/xtmpl/default.nix      |  3 +--
+ pkgs/development/ocaml-modules/xtmpl/ppx.nix          |  2 +-
+ pkgs/development/ocaml-modules/yaml/default.nix       |  2 --
+ pkgs/development/ocaml-modules/yaml/yaml-sexp.nix     |  2 +-
+ pkgs/development/ocaml-modules/yojson/default.nix     |  2 --
+ pkgs/development/ocaml-modules/yuscii/default.nix     |  2 --
+ pkgs/development/ocaml-modules/zed/default.nix        |  2 --
+ pkgs/development/ocaml-modules/zmq/default.nix        |  2 --
+ pkgs/development/ocaml-modules/zmq/lwt.nix            |  2 +-
+ pkgs/development/tools/comby/default.nix              |  3 +--
+ pkgs/development/tools/ocaml/cppo/default.nix         |  2 --
+ pkgs/development/tools/ocaml/cppo/ocamlbuild.nix      |  2 +-
+ pkgs/development/tools/ocaml/crunch/default.nix       |  2 --
+ pkgs/development/tools/ocaml/dune-release/default.nix |  2 --
+ pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix |  1 -
+ pkgs/development/tools/ocaml/js_of_ocaml/default.nix  |  2 +-
+ pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix      |  2 +-
+ .../tools/ocaml/js_of_ocaml/ocamlbuild.nix            |  2 +-
+ pkgs/development/tools/ocaml/js_of_ocaml/ppx.nix      |  2 +-
+ .../tools/ocaml/js_of_ocaml/ppx_deriving_json.nix     |  2 +-
+ pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix    |  2 +-
+ pkgs/development/tools/ocaml/merlin/4.x.nix           |  2 --
+ pkgs/development/tools/ocaml/merlin/default.nix       |  2 --
+ .../tools/ocaml/merlin/dot-merlin-reader.nix          |  2 --
+ pkgs/development/tools/ocaml/obelisk/default.nix      |  3 +--
+ .../tools/ocaml/ocaml-recovery-parser/default.nix     |  1 -
+ pkgs/development/tools/ocaml/ocaml-top/default.nix    |  2 --
+ pkgs/development/tools/ocaml/ocamlformat/generic.nix  |  2 --
+ pkgs/development/tools/ocaml/ocp-indent/default.nix   |  2 --
+ pkgs/development/tools/ocaml/ocp-index/default.nix    |  2 --
+ pkgs/development/tools/ocaml/opam/installer.nix       |  2 --
+ pkgs/development/tools/ocaml/utop/default.nix         |  2 --
+ pkgs/tools/misc/flitter/default.nix                   |  2 --
+ pkgs/tools/typesetting/satysfi/default.nix            |  1 -
+ pkgs/tools/typesetting/soupault/default.nix           |  2 --
+ pkgs/tools/wayland/wayland-proxy-virtwl/default.nix   |  3 +--
+ 596 files changed, 252 insertions(+), 975 deletions(-)
+
+[nixlore: this patch is 337517 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+diff --git a/pkgs/applications/misc/orpie/default.nix b/pkgs/applications/misc/orpie/default.nix
+diff --git a/pkgs/applications/misc/stog/default.nix b/pkgs/applications/misc/stog/default.nix
+diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
+diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
+diff --git a/pkgs/applications/science/logic/anders/default.nix b/pkgs/applications/science/logic/anders/default.nix
+diff --git a/pkgs/applications/science/logic/beluga/default.nix b/pkgs/applications/science/logic/beluga/default.nix
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+diff --git a/pkgs/development/compilers/reason/tests/hello/default.nix b/pkgs/development/compilers/reason/tests/hello/default.nix
+diff --git a/pkgs/development/coq-modules/addition-chains/default.nix b/pkgs/development/coq-modules/addition-chains/default.nix
+diff --git a/pkgs/development/coq-modules/gaia-hydras/default.nix b/pkgs/development/coq-modules/gaia-hydras/default.nix
+diff --git a/pkgs/development/coq-modules/hydra-battles/default.nix b/pkgs/development/coq-modules/hydra-battles/default.nix
+diff --git a/pkgs/development/coq-modules/mathcomp-word/default.nix b/pkgs/development/coq-modules/mathcomp-word/default.nix
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+diff --git a/pkgs/development/ocaml-modules/alcotest/lwt.nix b/pkgs/development/ocaml-modules/alcotest/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/alcotest/mirage.nix b/pkgs/development/ocaml-modules/alcotest/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/angstrom-async/default.nix b/pkgs/development/ocaml-modules/angstrom-async/default.nix
+diff --git a/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix b/pkgs/development/ocaml-modules/angstrom-lwt-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/angstrom-unix/default.nix b/pkgs/development/ocaml-modules/angstrom-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
+diff --git a/pkgs/development/ocaml-modules/ansiterminal/default.nix b/pkgs/development/ocaml-modules/ansiterminal/default.nix
+diff --git a/pkgs/development/ocaml-modules/arp/default.nix b/pkgs/development/ocaml-modules/arp/default.nix
+diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+diff --git a/pkgs/development/ocaml-modules/atd/default.nix b/pkgs/development/ocaml-modules/atd/default.nix
+diff --git a/pkgs/development/ocaml-modules/atdgen/default.nix b/pkgs/development/ocaml-modules/atdgen/default.nix
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+diff --git a/pkgs/development/ocaml-modules/awa/lwt.nix b/pkgs/development/ocaml-modules/awa/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/awa/mirage.nix b/pkgs/development/ocaml-modules/awa/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/base64/default.nix b/pkgs/development/ocaml-modules/base64/default.nix
+diff --git a/pkgs/development/ocaml-modules/bheap/default.nix b/pkgs/development/ocaml-modules/bheap/default.nix
+diff --git a/pkgs/development/ocaml-modules/bigarray-compat/default.nix b/pkgs/development/ocaml-modules/bigarray-compat/default.nix
+diff --git a/pkgs/development/ocaml-modules/bigarray-overlap/default.nix b/pkgs/development/ocaml-modules/bigarray-overlap/default.nix
+diff --git a/pkgs/development/ocaml-modules/bigstring/default.nix b/pkgs/development/ocaml-modules/bigstring/default.nix
+diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/biniou/default.nix b/pkgs/development/ocaml-modules/biniou/default.nix
+diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/bisect_ppx/default.nix b/pkgs/development/ocaml-modules/bisect_ppx/default.nix
+diff --git a/pkgs/development/ocaml-modules/bistro/default.nix b/pkgs/development/ocaml-modules/bistro/default.nix
+diff --git a/pkgs/development/ocaml-modules/bitstring/default.nix b/pkgs/development/ocaml-modules/bitstring/default.nix
+diff --git a/pkgs/development/ocaml-modules/bitstring/ppx.nix b/pkgs/development/ocaml-modules/bitstring/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/default.nix b/pkgs/development/ocaml-modules/bls12-381/default.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/gen.nix b/pkgs/development/ocaml-modules/bls12-381/gen.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/legacy.nix b/pkgs/development/ocaml-modules/bls12-381/legacy.nix
+diff --git a/pkgs/development/ocaml-modules/bls12-381/unix.nix b/pkgs/development/ocaml-modules/bls12-381/unix.nix
+diff --git a/pkgs/development/ocaml-modules/ca-certs-nss/default.nix b/pkgs/development/ocaml-modules/ca-certs-nss/default.nix
+diff --git a/pkgs/development/ocaml-modules/ca-certs/default.nix b/pkgs/development/ocaml-modules/ca-certs/default.nix
+diff --git a/pkgs/development/ocaml-modules/cairo2/default.nix b/pkgs/development/ocaml-modules/cairo2/default.nix
+diff --git a/pkgs/development/ocaml-modules/callipyge/default.nix b/pkgs/development/ocaml-modules/callipyge/default.nix
+diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
+diff --git a/pkgs/development/ocaml-modules/camomile/default.nix b/pkgs/development/ocaml-modules/camomile/default.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/async.nix b/pkgs/development/ocaml-modules/caqti/async.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/default.nix b/pkgs/development/ocaml-modules/caqti/default.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/driver-mariadb.nix b/pkgs/development/ocaml-modules/caqti/driver-mariadb.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/driver-postgresql.nix b/pkgs/development/ocaml-modules/caqti/driver-postgresql.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix b/pkgs/development/ocaml-modules/caqti/driver-sqlite3.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/dynload.nix b/pkgs/development/ocaml-modules/caqti/dynload.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/lwt.nix b/pkgs/development/ocaml-modules/caqti/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/type-calendar.nix b/pkgs/development/ocaml-modules/caqti/type-calendar.nix
+diff --git a/pkgs/development/ocaml-modules/carton/default.nix b/pkgs/development/ocaml-modules/carton/default.nix
+diff --git a/pkgs/development/ocaml-modules/carton/git.nix b/pkgs/development/ocaml-modules/carton/git.nix
+diff --git a/pkgs/development/ocaml-modules/carton/lwt.nix b/pkgs/development/ocaml-modules/carton/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+diff --git a/pkgs/development/ocaml-modules/chacha/default.nix b/pkgs/development/ocaml-modules/chacha/default.nix
+diff --git a/pkgs/development/ocaml-modules/charInfo_width/default.nix b/pkgs/development/ocaml-modules/charInfo_width/default.nix
+diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/async.nix b/pkgs/development/ocaml-modules/cohttp/async.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt.nix b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/mirage.nix b/pkgs/development/ocaml-modules/cohttp/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/coin/default.nix b/pkgs/development/ocaml-modules/coin/default.nix
+diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/async.nix b/pkgs/development/ocaml-modules/conduit/async.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/lwt-unix.nix b/pkgs/development/ocaml-modules/conduit/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/lwt.nix b/pkgs/development/ocaml-modules/conduit/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/mirage.nix b/pkgs/development/ocaml-modules/conduit/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
+diff --git a/pkgs/development/ocaml-modules/cow/default.nix b/pkgs/development/ocaml-modules/cow/default.nix
+diff --git a/pkgs/development/ocaml-modules/cpu/default.nix b/pkgs/development/ocaml-modules/cpu/default.nix
+diff --git a/pkgs/development/ocaml-modules/cpuid/default.nix b/pkgs/development/ocaml-modules/cpuid/default.nix
+diff --git a/pkgs/development/ocaml-modules/crowbar/default.nix b/pkgs/development/ocaml-modules/crowbar/default.nix
+diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/async.nix b/pkgs/development/ocaml-modules/cstruct/async.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/sexp.nix b/pkgs/development/ocaml-modules/cstruct/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/unix.nix b/pkgs/development/ocaml-modules/cstruct/unix.nix
+diff --git a/pkgs/development/ocaml-modules/csv/csvtool.nix b/pkgs/development/ocaml-modules/csv/csvtool.nix
+diff --git a/pkgs/development/ocaml-modules/csv/default.nix b/pkgs/development/ocaml-modules/csv/default.nix
+diff --git a/pkgs/development/ocaml-modules/csv/lwt.nix b/pkgs/development/ocaml-modules/csv/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+diff --git a/pkgs/development/ocaml-modules/dap/default.nix b/pkgs/development/ocaml-modules/dap/default.nix
+diff --git a/pkgs/development/ocaml-modules/data-encoding/default.nix b/pkgs/development/ocaml-modules/data-encoding/default.nix
+diff --git a/pkgs/development/ocaml-modules/dbf/default.nix b/pkgs/development/ocaml-modules/dbf/default.nix
+diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
+diff --git a/pkgs/development/ocaml-modules/diet/default.nix b/pkgs/development/ocaml-modules/diet/default.nix
+diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
+diff --git a/pkgs/development/ocaml-modules/directories/default.nix b/pkgs/development/ocaml-modules/directories/default.nix
+diff --git a/pkgs/development/ocaml-modules/dispatch/default.nix b/pkgs/development/ocaml-modules/dispatch/default.nix
+diff --git a/pkgs/development/ocaml-modules/dns/certify.nix b/pkgs/development/ocaml-modules/dns/certify.nix
+diff --git a/pkgs/development/ocaml-modules/dns/cli.nix b/pkgs/development/ocaml-modules/dns/cli.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client.nix b/pkgs/development/ocaml-modules/dns/client.nix
+diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
+diff --git a/pkgs/development/ocaml-modules/dns/mirage.nix b/pkgs/development/ocaml-modules/dns/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/dns/resolver.nix b/pkgs/development/ocaml-modules/dns/resolver.nix
+diff --git a/pkgs/development/ocaml-modules/dns/server.nix b/pkgs/development/ocaml-modules/dns/server.nix
+diff --git a/pkgs/development/ocaml-modules/dns/stub.nix b/pkgs/development/ocaml-modules/dns/stub.nix
+diff --git a/pkgs/development/ocaml-modules/dns/tsig.nix b/pkgs/development/ocaml-modules/dns/tsig.nix
+diff --git a/pkgs/development/ocaml-modules/dolmen/default.nix b/pkgs/development/ocaml-modules/dolmen/default.nix
+diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
+diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
+diff --git a/pkgs/development/ocaml-modules/dtoa/default.nix b/pkgs/development/ocaml-modules/dtoa/default.nix
+diff --git a/pkgs/development/ocaml-modules/duff/default.nix b/pkgs/development/ocaml-modules/duff/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-action-plugin/default.nix b/pkgs/development/ocaml-modules/dune-action-plugin/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-build-info/default.nix b/pkgs/development/ocaml-modules/dune-build-info/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-configurator/default.nix b/pkgs/development/ocaml-modules/dune-configurator/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-glob/default.nix b/pkgs/development/ocaml-modules/dune-glob/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-private-libs/default.nix b/pkgs/development/ocaml-modules/dune-private-libs/default.nix
+diff --git a/pkgs/development/ocaml-modules/dune-site/default.nix b/pkgs/development/ocaml-modules/dune-site/default.nix
+diff --git a/pkgs/development/ocaml-modules/duration/default.nix b/pkgs/development/ocaml-modules/duration/default.nix
+diff --git a/pkgs/development/ocaml-modules/earley/default.nix b/pkgs/development/ocaml-modules/earley/default.nix
+diff --git a/pkgs/development/ocaml-modules/earlybird/default.nix b/pkgs/development/ocaml-modules/earlybird/default.nix
+diff --git a/pkgs/development/ocaml-modules/eigen/default.nix b/pkgs/development/ocaml-modules/eigen/default.nix
+diff --git a/pkgs/development/ocaml-modules/either/default.nix b/pkgs/development/ocaml-modules/either/default.nix
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+diff --git a/pkgs/development/ocaml-modules/emile/default.nix b/pkgs/development/ocaml-modules/emile/default.nix
+diff --git a/pkgs/development/ocaml-modules/encore/default.nix b/pkgs/development/ocaml-modules/encore/default.nix
+diff --git a/pkgs/development/ocaml-modules/eqaf/default.nix b/pkgs/development/ocaml-modules/eqaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/ethernet/default.nix b/pkgs/development/ocaml-modules/ethernet/default.nix
+diff --git a/pkgs/development/ocaml-modules/ezjsonm/default.nix b/pkgs/development/ocaml-modules/ezjsonm/default.nix
+diff --git a/pkgs/development/ocaml-modules/ezxmlm/default.nix b/pkgs/development/ocaml-modules/ezxmlm/default.nix
+diff --git a/pkgs/development/ocaml-modules/faraday/async.nix b/pkgs/development/ocaml-modules/faraday/async.nix
+diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
+diff --git a/pkgs/development/ocaml-modules/faraday/lwt-unix.nix b/pkgs/development/ocaml-modules/faraday/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/faraday/lwt.nix b/pkgs/development/ocaml-modules/faraday/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/fdkaac/default.nix b/pkgs/development/ocaml-modules/fdkaac/default.nix
+diff --git a/pkgs/development/ocaml-modules/ff/default.nix b/pkgs/development/ocaml-modules/ff/default.nix
+diff --git a/pkgs/development/ocaml-modules/ff/pbt.nix b/pkgs/development/ocaml-modules/ff/pbt.nix
+diff --git a/pkgs/development/ocaml-modules/ff/sig.nix b/pkgs/development/ocaml-modules/ff/sig.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/base.nix b/pkgs/development/ocaml-modules/ffmpeg/base.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/default.nix b/pkgs/development/ocaml-modules/ffmpeg/default.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix
+diff --git a/pkgs/development/ocaml-modules/fiat-p256/default.nix b/pkgs/development/ocaml-modules/fiat-p256/default.nix
+diff --git a/pkgs/development/ocaml-modules/fileutils/default.nix b/pkgs/development/ocaml-modules/fileutils/default.nix
+diff --git a/pkgs/development/ocaml-modules/fix/default.nix b/pkgs/development/ocaml-modules/fix/default.nix
+diff --git a/pkgs/development/ocaml-modules/flac/default.nix b/pkgs/development/ocaml-modules/flac/default.nix
+diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
+diff --git a/pkgs/development/ocaml-modules/functoria/runtime.nix b/pkgs/development/ocaml-modules/functoria/runtime.nix
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/git/cohttp-unix.nix b/pkgs/development/ocaml-modules/git/cohttp-unix.nix
+diff --git a/pkgs/development/ocaml-modules/git/cohttp.nix b/pkgs/development/ocaml-modules/git/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/git/default.nix b/pkgs/development/ocaml-modules/git/default.nix
+diff --git a/pkgs/development/ocaml-modules/git/paf.nix b/pkgs/development/ocaml-modules/git/paf.nix
+diff --git a/pkgs/development/ocaml-modules/git/unix.nix b/pkgs/development/ocaml-modules/git/unix.nix
+diff --git a/pkgs/development/ocaml-modules/gluten/default.nix b/pkgs/development/ocaml-modules/gluten/default.nix
+diff --git a/pkgs/development/ocaml-modules/gluten/lwt-unix.nix b/pkgs/development/ocaml-modules/gluten/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/gluten/lwt.nix b/pkgs/development/ocaml-modules/gluten/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/gmap/default.nix b/pkgs/development/ocaml-modules/gmap/default.nix
+diff --git a/pkgs/development/ocaml-modules/gnuplot/default.nix b/pkgs/development/ocaml-modules/gnuplot/default.nix
+diff --git a/pkgs/development/ocaml-modules/graphics/default.nix b/pkgs/development/ocaml-modules/graphics/default.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/cohttp.nix b/pkgs/development/ocaml-modules/graphql/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/default.nix b/pkgs/development/ocaml-modules/graphql/default.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/lwt.nix b/pkgs/development/ocaml-modules/graphql/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/graphql/parser.nix b/pkgs/development/ocaml-modules/graphql/parser.nix
+diff --git a/pkgs/development/ocaml-modules/graphql_ppx/default.nix b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
+diff --git a/pkgs/development/ocaml-modules/gsl/default.nix b/pkgs/development/ocaml-modules/gsl/default.nix
+diff --git a/pkgs/development/ocaml-modules/h2/default.nix b/pkgs/development/ocaml-modules/h2/default.nix
+diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
+diff --git a/pkgs/development/ocaml-modules/hacl-star/default.nix b/pkgs/development/ocaml-modules/hacl-star/default.nix
+diff --git a/pkgs/development/ocaml-modules/hacl_x25519/default.nix b/pkgs/development/ocaml-modules/hacl_x25519/default.nix
+diff --git a/pkgs/development/ocaml-modules/hashcons/default.nix b/pkgs/development/ocaml-modules/hashcons/default.nix
+diff --git a/pkgs/development/ocaml-modules/hex/default.nix b/pkgs/development/ocaml-modules/hex/default.nix
+diff --git a/pkgs/development/ocaml-modules/hidapi/default.nix b/pkgs/development/ocaml-modules/hidapi/default.nix
+diff --git a/pkgs/development/ocaml-modules/higlo/default.nix b/pkgs/development/ocaml-modules/higlo/default.nix
+diff --git a/pkgs/development/ocaml-modules/hkdf/default.nix b/pkgs/development/ocaml-modules/hkdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/hpack/default.nix b/pkgs/development/ocaml-modules/hpack/default.nix
+diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
+diff --git a/pkgs/development/ocaml-modules/imagelib/default.nix b/pkgs/development/ocaml-modules/imagelib/default.nix
+diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
+diff --git a/pkgs/development/ocaml-modules/integers/default.nix b/pkgs/development/ocaml-modules/integers/default.nix
+diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
+diff --git a/pkgs/development/ocaml-modules/io-page/unix.nix b/pkgs/development/ocaml-modules/io-page/unix.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/cstruct.nix b/pkgs/development/ocaml-modules/ipaddr/cstruct.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/default.nix b/pkgs/development/ocaml-modules/ipaddr/default.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/sexp.nix b/pkgs/development/ocaml-modules/ipaddr/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/iri/default.nix b/pkgs/development/ocaml-modules/iri/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin-watcher/default.nix b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/chunk.nix b/pkgs/development/ocaml-modules/irmin/chunk.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/containers.nix b/pkgs/development/ocaml-modules/irmin/containers.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/fs.nix b/pkgs/development/ocaml-modules/irmin/fs.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/git.nix b/pkgs/development/ocaml-modules/irmin/git.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/graphql.nix b/pkgs/development/ocaml-modules/irmin/graphql.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/http.nix b/pkgs/development/ocaml-modules/irmin/http.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/layers.nix b/pkgs/development/ocaml-modules/irmin/layers.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage-git.nix b/pkgs/development/ocaml-modules/irmin/mirage-git.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix b/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage.nix b/pkgs/development/ocaml-modules/irmin/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/pack.nix b/pkgs/development/ocaml-modules/irmin/pack.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/test.nix b/pkgs/development/ocaml-modules/irmin/test.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/unix.nix b/pkgs/development/ocaml-modules/irmin/unix.nix
+diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
+diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
+diff --git a/pkgs/development/ocaml-modules/json-data-encoding/bson.nix b/pkgs/development/ocaml-modules/json-data-encoding/bson.nix
+diff --git a/pkgs/development/ocaml-modules/json-data-encoding/default.nix b/pkgs/development/ocaml-modules/json-data-encoding/default.nix
+diff --git a/pkgs/development/ocaml-modules/junit/alcotest.nix b/pkgs/development/ocaml-modules/junit/alcotest.nix
+diff --git a/pkgs/development/ocaml-modules/junit/default.nix b/pkgs/development/ocaml-modules/junit/default.nix
+diff --git a/pkgs/development/ocaml-modules/junit/ounit.nix b/pkgs/development/ocaml-modules/junit/ounit.nix
+diff --git a/pkgs/development/ocaml-modules/jwto/default.nix b/pkgs/development/ocaml-modules/jwto/default.nix
+diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
+diff --git a/pkgs/development/ocaml-modules/kafka/lwt.nix b/pkgs/development/ocaml-modules/kafka/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/ke/default.nix b/pkgs/development/ocaml-modules/ke/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk3/default.nix b/pkgs/development/ocaml-modules/lablgtk3/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix b/pkgs/development/ocaml-modules/lablgtk3/gtkspell3.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk3/sourceview3.nix b/pkgs/development/ocaml-modules/lablgtk3/sourceview3.nix
+diff --git a/pkgs/development/ocaml-modules/lacaml/default.nix b/pkgs/development/ocaml-modules/lacaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+diff --git a/pkgs/development/ocaml-modules/lambdasoup/default.nix b/pkgs/development/ocaml-modules/lambdasoup/default.nix
+diff --git a/pkgs/development/ocaml-modules/lens/default.nix b/pkgs/development/ocaml-modules/lens/default.nix
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/app.nix b/pkgs/development/ocaml-modules/letsencrypt/app.nix
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/default.nix b/pkgs/development/ocaml-modules/letsencrypt/default.nix
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/dns.nix b/pkgs/development/ocaml-modules/letsencrypt/dns.nix
+diff --git a/pkgs/development/ocaml-modules/linenoise/default.nix b/pkgs/development/ocaml-modules/linenoise/default.nix
+diff --git a/pkgs/development/ocaml-modules/lru/default.nix b/pkgs/development/ocaml-modules/lru/default.nix
+diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
+diff --git a/pkgs/development/ocaml-modules/lutils/default.nix b/pkgs/development/ocaml-modules/lutils/default.nix
+diff --git a/pkgs/development/ocaml-modules/luv/default.nix b/pkgs/development/ocaml-modules/luv/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt-canceler/default.nix b/pkgs/development/ocaml-modules/lwt-canceler/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt-dllist/default.nix b/pkgs/development/ocaml-modules/lwt-dllist/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt-exit/default.nix b/pkgs/development/ocaml-modules/lwt-exit/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt-watcher/default.nix b/pkgs/development/ocaml-modules/lwt-watcher/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt/ppx.nix b/pkgs/development/ocaml-modules/lwt/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/lwt_log/default.nix b/pkgs/development/ocaml-modules/lwt_log/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt_react/default.nix b/pkgs/development/ocaml-modules/lwt_react/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt_ssl/default.nix b/pkgs/development/ocaml-modules/lwt_ssl/default.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/cstruct.nix b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/default.nix b/pkgs/development/ocaml-modules/macaddr/default.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/sexp.nix b/pkgs/development/ocaml-modules/macaddr/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/magic-mime/default.nix b/pkgs/development/ocaml-modules/magic-mime/default.nix
+diff --git a/pkgs/development/ocaml-modules/markup/default.nix b/pkgs/development/ocaml-modules/markup/default.nix
+diff --git a/pkgs/development/ocaml-modules/mccs/default.nix b/pkgs/development/ocaml-modules/mccs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
+diff --git a/pkgs/development/ocaml-modules/menhir/default.nix b/pkgs/development/ocaml-modules/menhir/default.nix
+diff --git a/pkgs/development/ocaml-modules/menhir/lib.nix b/pkgs/development/ocaml-modules/menhir/lib.nix
+diff --git a/pkgs/development/ocaml-modules/menhir/sdk.nix b/pkgs/development/ocaml-modules/menhir/sdk.nix
+diff --git a/pkgs/development/ocaml-modules/merlin-extend/default.nix b/pkgs/development/ocaml-modules/merlin-extend/default.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/default.nix b/pkgs/development/ocaml-modules/metrics/default.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/influx.nix b/pkgs/development/ocaml-modules/metrics/influx.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/lwt.nix b/pkgs/development/ocaml-modules/metrics/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/mirage.nix b/pkgs/development/ocaml-modules/metrics/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/unix.nix b/pkgs/development/ocaml-modules/metrics/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mew/default.nix b/pkgs/development/ocaml-modules/mew/default.nix
+diff --git a/pkgs/development/ocaml-modules/mew_vi/default.nix b/pkgs/development/ocaml-modules/mew_vi/default.nix
+diff --git a/pkgs/development/ocaml-modules/mimic/default.nix b/pkgs/development/ocaml-modules/mimic/default.nix
+diff --git a/pkgs/development/ocaml-modules/minisat/default.nix b/pkgs/development/ocaml-modules/minisat/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix b/pkgs/development/ocaml-modules/mirage-block-ramdisk/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block-unix/default.nix b/pkgs/development/ocaml-modules/mirage-block-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block/combinators.nix b/pkgs/development/ocaml-modules/mirage-block/combinators.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block/default.nix b/pkgs/development/ocaml-modules/mirage-block/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-xen/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-channel/default.nix b/pkgs/development/ocaml-modules/mirage-channel/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-clock/default.nix b/pkgs/development/ocaml-modules/mirage-clock/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-clock/freestanding.nix b/pkgs/development/ocaml-modules/mirage-clock/freestanding.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-clock/unix.nix b/pkgs/development/ocaml-modules/mirage-clock/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-console/default.nix b/pkgs/development/ocaml-modules/mirage-console/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-console/unix.nix b/pkgs/development/ocaml-modules/mirage-console/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/ec.nix b/pkgs/development/ocaml-modules/mirage-crypto/ec.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/pk.nix b/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-device/default.nix b/pkgs/development/ocaml-modules/mirage-device/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/combinators.nix b/pkgs/development/ocaml-modules/mirage-flow/combinators.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/default.nix b/pkgs/development/ocaml-modules/mirage-flow/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/unix.nix b/pkgs/development/ocaml-modules/mirage-flow/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-fs/default.nix b/pkgs/development/ocaml-modules/mirage-fs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-kv/default.nix b/pkgs/development/ocaml-modules/mirage-kv/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-logs/default.nix b/pkgs/development/ocaml-modules/mirage-logs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-nat/default.nix b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-net-xen/default.nix b/pkgs/development/ocaml-modules/mirage-net-xen/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-net/default.nix b/pkgs/development/ocaml-modules/mirage-net/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-profile/default.nix b/pkgs/development/ocaml-modules/mirage-profile/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-protocols/default.nix b/pkgs/development/ocaml-modules/mirage-protocols/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-random-test/default.nix b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-random/default.nix b/pkgs/development/ocaml-modules/mirage-random/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-stack/default.nix b/pkgs/development/ocaml-modules/mirage-stack/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-time/default.nix b/pkgs/development/ocaml-modules/mirage-time/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-time/unix.nix b/pkgs/development/ocaml-modules/mirage-time/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-unix/default.nix b/pkgs/development/ocaml-modules/mirage-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-vnetif/default.nix b/pkgs/development/ocaml-modules/mirage-vnetif/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-xen/default.nix b/pkgs/development/ocaml-modules/mirage-xen/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/default.nix b/pkgs/development/ocaml-modules/mirage/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/types-lwt.nix b/pkgs/development/ocaml-modules/mirage/types-lwt.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/types.nix b/pkgs/development/ocaml-modules/mirage/types.nix
+diff --git a/pkgs/development/ocaml-modules/mmap/default.nix b/pkgs/development/ocaml-modules/mmap/default.nix
+diff --git a/pkgs/development/ocaml-modules/mparser/default.nix b/pkgs/development/ocaml-modules/mparser/default.nix
+diff --git a/pkgs/development/ocaml-modules/mparser/pcre.nix b/pkgs/development/ocaml-modules/mparser/pcre.nix
+diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
+diff --git a/pkgs/development/ocaml-modules/mustache/default.nix b/pkgs/development/ocaml-modules/mustache/default.nix
+diff --git a/pkgs/development/ocaml-modules/netchannel/default.nix b/pkgs/development/ocaml-modules/netchannel/default.nix
+diff --git a/pkgs/development/ocaml-modules/noise/default.nix b/pkgs/development/ocaml-modules/noise/default.nix
+diff --git a/pkgs/development/ocaml-modules/npy/default.nix b/pkgs/development/ocaml-modules/npy/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/default.nix b/pkgs/development/ocaml-modules/ocaml-gettext/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/2.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/2.x.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-print-intf/default.nix b/pkgs/development/ocaml-modules/ocaml-print-intf/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-protoc/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-r/default.nix b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-result/default.nix b/pkgs/development/ocaml-modules/ocaml-result/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix b/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-version/default.nix b/pkgs/development/ocaml-modules/ocaml-version/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix b/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix b/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
+diff --git a/pkgs/development/ocaml-modules/ocf/default.nix b/pkgs/development/ocaml-modules/ocf/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocf/ppx.nix b/pkgs/development/ocaml-modules/ocf/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/ocplib-endian/default.nix b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocplib-json-typed/browser.nix b/pkgs/development/ocaml-modules/ocplib-json-typed/browser.nix
+diff --git a/pkgs/development/ocaml-modules/ocplib-json-typed/bson.nix b/pkgs/development/ocaml-modules/ocplib-json-typed/bson.nix
+diff --git a/pkgs/development/ocaml-modules/ocplib-json-typed/default.nix b/pkgs/development/ocaml-modules/ocplib-json-typed/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+diff --git a/pkgs/development/ocaml-modules/octavius/default.nix b/pkgs/development/ocaml-modules/octavius/default.nix
+diff --git a/pkgs/development/ocaml-modules/odate/default.nix b/pkgs/development/ocaml-modules/odate/default.nix
+diff --git a/pkgs/development/ocaml-modules/odoc-parser/default.nix b/pkgs/development/ocaml-modules/odoc-parser/default.nix
+diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
+diff --git a/pkgs/development/ocaml-modules/ogg/default.nix b/pkgs/development/ocaml-modules/ogg/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-file-format/default.nix b/pkgs/development/ocaml-modules/opam-file-format/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-format/default.nix b/pkgs/development/ocaml-modules/opam-format/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-repository/default.nix b/pkgs/development/ocaml-modules/opam-repository/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-state/default.nix b/pkgs/development/ocaml-modules/opam-state/default.nix
+diff --git a/pkgs/development/ocaml-modules/opium/default.nix b/pkgs/development/ocaml-modules/opium/default.nix
+diff --git a/pkgs/development/ocaml-modules/opium_kernel/default.nix b/pkgs/development/ocaml-modules/opium_kernel/default.nix
+diff --git a/pkgs/development/ocaml-modules/opti/default.nix b/pkgs/development/ocaml-modules/opti/default.nix
+diff --git a/pkgs/development/ocaml-modules/optint/default.nix b/pkgs/development/ocaml-modules/optint/default.nix
+diff --git a/pkgs/development/ocaml-modules/opus/default.nix b/pkgs/development/ocaml-modules/opus/default.nix
+diff --git a/pkgs/development/ocaml-modules/otoml/default.nix b/pkgs/development/ocaml-modules/otoml/default.nix
+diff --git a/pkgs/development/ocaml-modules/otr/default.nix b/pkgs/development/ocaml-modules/otr/default.nix
+diff --git a/pkgs/development/ocaml-modules/ounit2/default.nix b/pkgs/development/ocaml-modules/ounit2/default.nix
+diff --git a/pkgs/development/ocaml-modules/owl-base/default.nix b/pkgs/development/ocaml-modules/owl-base/default.nix
+diff --git a/pkgs/development/ocaml-modules/owl/default.nix b/pkgs/development/ocaml-modules/owl/default.nix
+diff --git a/pkgs/development/ocaml-modules/paf/cohttp.nix b/pkgs/development/ocaml-modules/paf/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/paf/default.nix b/pkgs/development/ocaml-modules/paf/default.nix
+diff --git a/pkgs/development/ocaml-modules/paf/le.nix b/pkgs/development/ocaml-modules/paf/le.nix
+diff --git a/pkgs/development/ocaml-modules/parany/default.nix b/pkgs/development/ocaml-modules/parany/default.nix
+diff --git a/pkgs/development/ocaml-modules/parmap/default.nix b/pkgs/development/ocaml-modules/parmap/default.nix
+diff --git a/pkgs/development/ocaml-modules/parse-argv/default.nix b/pkgs/development/ocaml-modules/parse-argv/default.nix
+diff --git a/pkgs/development/ocaml-modules/path_glob/default.nix b/pkgs/development/ocaml-modules/path_glob/default.nix
+diff --git a/pkgs/development/ocaml-modules/pbkdf/default.nix b/pkgs/development/ocaml-modules/pbkdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/pcap-format/default.nix b/pkgs/development/ocaml-modules/pcap-format/default.nix
+diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
+diff --git a/pkgs/development/ocaml-modules/pecu/default.nix b/pkgs/development/ocaml-modules/pecu/default.nix
+diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/pgocaml/ppx.nix b/pkgs/development/ocaml-modules/pgocaml/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+diff --git a/pkgs/development/ocaml-modules/piaf/default.nix b/pkgs/development/ocaml-modules/piaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/posix/base.nix b/pkgs/development/ocaml-modules/posix/base.nix
+diff --git a/pkgs/development/ocaml-modules/posix/socket.nix b/pkgs/development/ocaml-modules/posix/socket.nix
+diff --git a/pkgs/development/ocaml-modules/posix/types.nix b/pkgs/development/ocaml-modules/posix/types.nix
+diff --git a/pkgs/development/ocaml-modules/postgresql/default.nix b/pkgs/development/ocaml-modules/postgresql/default.nix
+diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
+diff --git a/pkgs/development/ocaml-modules/pprint/default.nix b/pkgs/development/ocaml-modules/pprint/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_bap/default.nix b/pkgs/development/ocaml-modules/ppx_bap/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_blob/default.nix b/pkgs/development/ocaml-modules/ppx_blob/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_cstubs/default.nix b/pkgs/development/ocaml-modules/ppx_cstubs/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_derivers/default.nix b/pkgs/development/ocaml-modules/ppx_derivers/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving/default.nix b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_rpc/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_rpc/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix b/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+diff --git a/pkgs/development/ocaml-modules/prettym/default.nix b/pkgs/development/ocaml-modules/prettym/default.nix
+diff --git a/pkgs/development/ocaml-modules/printbox/default.nix b/pkgs/development/ocaml-modules/printbox/default.nix
+diff --git a/pkgs/development/ocaml-modules/printbox/text.nix b/pkgs/development/ocaml-modules/printbox/text.nix
+diff --git a/pkgs/development/ocaml-modules/prof_spacetime/default.nix b/pkgs/development/ocaml-modules/prof_spacetime/default.nix
+diff --git a/pkgs/development/ocaml-modules/progress/default.nix b/pkgs/development/ocaml-modules/progress/default.nix
+diff --git a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+diff --git a/pkgs/development/ocaml-modules/psq/default.nix b/pkgs/development/ocaml-modules/psq/default.nix
+diff --git a/pkgs/development/ocaml-modules/ptmap/default.nix b/pkgs/development/ocaml-modules/ptmap/default.nix
+diff --git a/pkgs/development/ocaml-modules/ptset/default.nix b/pkgs/development/ocaml-modules/ptset/default.nix
+diff --git a/pkgs/development/ocaml-modules/qcheck/alcotest.nix b/pkgs/development/ocaml-modules/qcheck/alcotest.nix
+diff --git a/pkgs/development/ocaml-modules/qcheck/core.nix b/pkgs/development/ocaml-modules/qcheck/core.nix
+diff --git a/pkgs/development/ocaml-modules/qcheck/default.nix b/pkgs/development/ocaml-modules/qcheck/default.nix
+diff --git a/pkgs/development/ocaml-modules/qcheck/ounit.nix b/pkgs/development/ocaml-modules/qcheck/ounit.nix
+diff --git a/pkgs/development/ocaml-modules/qtest/default.nix b/pkgs/development/ocaml-modules/qtest/default.nix
+diff --git a/pkgs/development/ocaml-modules/randomconv/default.nix b/pkgs/development/ocaml-modules/randomconv/default.nix
+diff --git a/pkgs/development/ocaml-modules/rdbg/default.nix b/pkgs/development/ocaml-modules/rdbg/default.nix
+diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
+diff --git a/pkgs/development/ocaml-modules/reason-native/default.nix b/pkgs/development/ocaml-modules/reason-native/default.nix
+diff --git a/pkgs/development/ocaml-modules/reason-native/tests/console/default.nix b/pkgs/development/ocaml-modules/reason-native/tests/console/default.nix
+diff --git a/pkgs/development/ocaml-modules/repr/default.nix b/pkgs/development/ocaml-modules/repr/default.nix
+diff --git a/pkgs/development/ocaml-modules/repr/ppx.nix b/pkgs/development/ocaml-modules/repr/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/resource-pooling/default.nix b/pkgs/development/ocaml-modules/resource-pooling/default.nix
+diff --git a/pkgs/development/ocaml-modules/resto/acl.nix b/pkgs/development/ocaml-modules/resto/acl.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-client.nix b/pkgs/development/ocaml-modules/resto/cohttp-client.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix b/pkgs/development/ocaml-modules/resto/cohttp-self-serving-client.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp-server.nix b/pkgs/development/ocaml-modules/resto/cohttp-server.nix
+diff --git a/pkgs/development/ocaml-modules/resto/cohttp.nix b/pkgs/development/ocaml-modules/resto/cohttp.nix
+diff --git a/pkgs/development/ocaml-modules/resto/default.nix b/pkgs/development/ocaml-modules/resto/default.nix
+diff --git a/pkgs/development/ocaml-modules/resto/directory.nix b/pkgs/development/ocaml-modules/resto/directory.nix
+diff --git a/pkgs/development/ocaml-modules/resto/ezresto-directory.nix b/pkgs/development/ocaml-modules/resto/ezresto-directory.nix
+diff --git a/pkgs/development/ocaml-modules/resto/ezresto.nix b/pkgs/development/ocaml-modules/resto/ezresto.nix
+diff --git a/pkgs/development/ocaml-modules/resto/json.nix b/pkgs/development/ocaml-modules/resto/json.nix
+diff --git a/pkgs/development/ocaml-modules/rfc7748/default.nix b/pkgs/development/ocaml-modules/rfc7748/default.nix
+diff --git a/pkgs/development/ocaml-modules/ringo/default.nix b/pkgs/development/ocaml-modules/ringo/default.nix
+diff --git a/pkgs/development/ocaml-modules/ringo/lwt.nix b/pkgs/development/ocaml-modules/ringo/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/rosetta/default.nix b/pkgs/development/ocaml-modules/rosetta/default.nix
+diff --git a/pkgs/development/ocaml-modules/routes/default.nix b/pkgs/development/ocaml-modules/routes/default.nix
+diff --git a/pkgs/development/ocaml-modules/rpclib/default.nix b/pkgs/development/ocaml-modules/rpclib/default.nix
+diff --git a/pkgs/development/ocaml-modules/rpclib/lwt.nix b/pkgs/development/ocaml-modules/rpclib/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/safepass/default.nix b/pkgs/development/ocaml-modules/safepass/default.nix
+diff --git a/pkgs/development/ocaml-modules/secp256k1-internal/default.nix b/pkgs/development/ocaml-modules/secp256k1-internal/default.nix
+diff --git a/pkgs/development/ocaml-modules/secp256k1/default.nix b/pkgs/development/ocaml-modules/secp256k1/default.nix
+diff --git a/pkgs/development/ocaml-modules/sedlex/2.nix b/pkgs/development/ocaml-modules/sedlex/2.nix
+diff --git a/pkgs/development/ocaml-modules/semaphore-compat/default.nix b/pkgs/development/ocaml-modules/semaphore-compat/default.nix
+diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
+diff --git a/pkgs/development/ocaml-modules/shared-memory-ring/default.nix b/pkgs/development/ocaml-modules/shared-memory-ring/default.nix
+diff --git a/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix b/pkgs/development/ocaml-modules/shared-memory-ring/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/shine/default.nix b/pkgs/development/ocaml-modules/shine/default.nix
+diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
+diff --git a/pkgs/development/ocaml-modules/speex/default.nix b/pkgs/development/ocaml-modules/speex/default.nix
+diff --git a/pkgs/development/ocaml-modules/spelll/default.nix b/pkgs/development/ocaml-modules/spelll/default.nix
+diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
+diff --git a/pkgs/development/ocaml-modules/srt/default.nix b/pkgs/development/ocaml-modules/srt/default.nix
+diff --git a/pkgs/development/ocaml-modules/ssl/default.nix b/pkgs/development/ocaml-modules/ssl/default.nix
+diff --git a/pkgs/development/ocaml-modules/stdint/default.nix b/pkgs/development/ocaml-modules/stdint/default.nix
+diff --git a/pkgs/development/ocaml-modules/stdlib-shims/default.nix b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
+diff --git a/pkgs/development/ocaml-modules/stringext/default.nix b/pkgs/development/ocaml-modules/stringext/default.nix
+diff --git a/pkgs/development/ocaml-modules/syslog-message/default.nix b/pkgs/development/ocaml-modules/syslog-message/default.nix
+diff --git a/pkgs/development/ocaml-modules/tar/default.nix b/pkgs/development/ocaml-modules/tar/default.nix
+diff --git a/pkgs/development/ocaml-modules/tar/unix.nix b/pkgs/development/ocaml-modules/tar/unix.nix
+diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
+diff --git a/pkgs/development/ocaml-modules/terminal/default.nix b/pkgs/development/ocaml-modules/terminal/default.nix
+diff --git a/pkgs/development/ocaml-modules/terminal_size/default.nix b/pkgs/development/ocaml-modules/terminal_size/default.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/010-PtGRANAD-test-helpers.nix b/pkgs/development/ocaml-modules/tezos/010-PtGRANAD-test-helpers.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/011-PtHangz2-test-helpers.nix b/pkgs/development/ocaml-modules/tezos/011-PtHangz2-test-helpers.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/base-test-helpers.nix b/pkgs/development/ocaml-modules/tezos/base-test-helpers.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/base.nix b/pkgs/development/ocaml-modules/tezos/base.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/clic.nix b/pkgs/development/ocaml-modules/tezos/clic.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/client-010-PtGRANAD.nix b/pkgs/development/ocaml-modules/tezos/client-010-PtGRANAD.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/client-011-PtHangz2.nix b/pkgs/development/ocaml-modules/tezos/client-011-PtHangz2.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/client-base.nix b/pkgs/development/ocaml-modules/tezos/client-base.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/context.nix b/pkgs/development/ocaml-modules/tezos/context.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/crypto.nix b/pkgs/development/ocaml-modules/tezos/crypto.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/embedded-protocol-010-PtGRANAD.nix b/pkgs/development/ocaml-modules/tezos/embedded-protocol-010-PtGRANAD.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/embedded-protocol-demo-noops.nix b/pkgs/development/ocaml-modules/tezos/embedded-protocol-demo-noops.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/error-monad.nix b/pkgs/development/ocaml-modules/tezos/error-monad.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/event-logging-test-helpers.nix b/pkgs/development/ocaml-modules/tezos/event-logging-test-helpers.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/event-logging.nix b/pkgs/development/ocaml-modules/tezos/event-logging.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/hacl-glue-unix.nix b/pkgs/development/ocaml-modules/tezos/hacl-glue-unix.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/hacl-glue.nix b/pkgs/development/ocaml-modules/tezos/hacl-glue.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/legacy-store.nix b/pkgs/development/ocaml-modules/tezos/legacy-store.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/lmdb.nix b/pkgs/development/ocaml-modules/tezos/lmdb.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/lwt-result-stdlib.nix b/pkgs/development/ocaml-modules/tezos/lwt-result-stdlib.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/micheline.nix b/pkgs/development/ocaml-modules/tezos/micheline.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/mockup-proxy.nix b/pkgs/development/ocaml-modules/tezos/mockup-proxy.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/mockup-registration.nix b/pkgs/development/ocaml-modules/tezos/mockup-registration.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/p2p-services.nix b/pkgs/development/ocaml-modules/tezos/p2p-services.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/p2p.nix b/pkgs/development/ocaml-modules/tezos/p2p.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-010-PtGRANAD-parameters.nix b/pkgs/development/ocaml-modules/tezos/protocol-010-PtGRANAD-parameters.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-010-PtGRANAD.nix b/pkgs/development/ocaml-modules/tezos/protocol-010-PtGRANAD.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-011-PtHangz2-parameters.nix b/pkgs/development/ocaml-modules/tezos/protocol-011-PtHangz2-parameters.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-011-PtHangz2.nix b/pkgs/development/ocaml-modules/tezos/protocol-011-PtHangz2.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-alpha.nix b/pkgs/development/ocaml-modules/tezos/protocol-alpha.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-compiler.nix b/pkgs/development/ocaml-modules/tezos/protocol-compiler.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-demo-noops.nix b/pkgs/development/ocaml-modules/tezos/protocol-demo-noops.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-environment-packer.nix b/pkgs/development/ocaml-modules/tezos/protocol-environment-packer.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-environment-sigs.nix b/pkgs/development/ocaml-modules/tezos/protocol-environment-sigs.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-environment-structs.nix b/pkgs/development/ocaml-modules/tezos/protocol-environment-structs.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-environment.nix b/pkgs/development/ocaml-modules/tezos/protocol-environment.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-plugin-010-PtGRANAD.nix b/pkgs/development/ocaml-modules/tezos/protocol-plugin-010-PtGRANAD.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-plugin-011-PtHangz2.nix b/pkgs/development/ocaml-modules/tezos/protocol-plugin-011-PtHangz2.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-plugin-alpha.nix b/pkgs/development/ocaml-modules/tezos/protocol-plugin-alpha.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/protocol-updater.nix b/pkgs/development/ocaml-modules/tezos/protocol-updater.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/proxy.nix b/pkgs/development/ocaml-modules/tezos/proxy.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/requester.nix b/pkgs/development/ocaml-modules/tezos/requester.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/rpc-http-client-unix.nix b/pkgs/development/ocaml-modules/tezos/rpc-http-client-unix.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/rpc-http-client.nix b/pkgs/development/ocaml-modules/tezos/rpc-http-client.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/rpc-http.nix b/pkgs/development/ocaml-modules/tezos/rpc-http.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/rpc.nix b/pkgs/development/ocaml-modules/tezos/rpc.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/sapling.nix b/pkgs/development/ocaml-modules/tezos/sapling.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/shell-context.nix b/pkgs/development/ocaml-modules/tezos/shell-context.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/shell-services-test-helpers.nix b/pkgs/development/ocaml-modules/tezos/shell-services-test-helpers.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/shell-services.nix b/pkgs/development/ocaml-modules/tezos/shell-services.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/shell.nix b/pkgs/development/ocaml-modules/tezos/shell.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/signer-backends.nix b/pkgs/development/ocaml-modules/tezos/signer-backends.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/signer-services.nix b/pkgs/development/ocaml-modules/tezos/signer-services.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/stdlib-unix.nix b/pkgs/development/ocaml-modules/tezos/stdlib-unix.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/stdlib.nix b/pkgs/development/ocaml-modules/tezos/stdlib.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/store.nix b/pkgs/development/ocaml-modules/tezos/store.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/test-helpers.nix b/pkgs/development/ocaml-modules/tezos/test-helpers.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/validation.nix b/pkgs/development/ocaml-modules/tezos/validation.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/version.nix b/pkgs/development/ocaml-modules/tezos/version.nix
+diff --git a/pkgs/development/ocaml-modules/tezos/workers.nix b/pkgs/development/ocaml-modules/tezos/workers.nix
+diff --git a/pkgs/development/ocaml-modules/theora/default.nix b/pkgs/development/ocaml-modules/theora/default.nix
+diff --git a/pkgs/development/ocaml-modules/tls/async.nix b/pkgs/development/ocaml-modules/tls/async.nix
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+diff --git a/pkgs/development/ocaml-modules/tls/mirage.nix b/pkgs/development/ocaml-modules/tls/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/toml/default.nix b/pkgs/development/ocaml-modules/toml/default.nix
+diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
+diff --git a/pkgs/development/ocaml-modules/trie/default.nix b/pkgs/development/ocaml-modules/trie/default.nix
+diff --git a/pkgs/development/ocaml-modules/tsort/default.nix b/pkgs/development/ocaml-modules/tsort/default.nix
+diff --git a/pkgs/development/ocaml-modules/tuntap/default.nix b/pkgs/development/ocaml-modules/tuntap/default.nix
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+diff --git a/pkgs/development/ocaml-modules/uecc/default.nix b/pkgs/development/ocaml-modules/uecc/default.nix
+diff --git a/pkgs/development/ocaml-modules/unstrctrd/default.nix b/pkgs/development/ocaml-modules/unstrctrd/default.nix
+diff --git a/pkgs/development/ocaml-modules/uri/default.nix b/pkgs/development/ocaml-modules/uri/default.nix
+diff --git a/pkgs/development/ocaml-modules/uri/sexp.nix b/pkgs/development/ocaml-modules/uri/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/uuuu/default.nix b/pkgs/development/ocaml-modules/uuuu/default.nix
+diff --git a/pkgs/development/ocaml-modules/vchan/default.nix b/pkgs/development/ocaml-modules/vchan/default.nix
+diff --git a/pkgs/development/ocaml-modules/vector/default.nix b/pkgs/development/ocaml-modules/vector/default.nix
+diff --git a/pkgs/development/ocaml-modules/visitors/default.nix b/pkgs/development/ocaml-modules/visitors/default.nix
+diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
+diff --git a/pkgs/development/ocaml-modules/vorbis/default.nix b/pkgs/development/ocaml-modules/vorbis/default.nix
+diff --git a/pkgs/development/ocaml-modules/wayland/default.nix b/pkgs/development/ocaml-modules/wayland/default.nix
+diff --git a/pkgs/development/ocaml-modules/webmachine/default.nix b/pkgs/development/ocaml-modules/webmachine/default.nix
+diff --git a/pkgs/development/ocaml-modules/wodan/default.nix b/pkgs/development/ocaml-modules/wodan/default.nix
+diff --git a/pkgs/development/ocaml-modules/wodan/irmin.nix b/pkgs/development/ocaml-modules/wodan/irmin.nix
+diff --git a/pkgs/development/ocaml-modules/wodan/unix.nix b/pkgs/development/ocaml-modules/wodan/unix.nix
+diff --git a/pkgs/development/ocaml-modules/wtf8/default.nix b/pkgs/development/ocaml-modules/wtf8/default.nix
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore_transport/default.nix b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
+diff --git a/pkgs/development/ocaml-modules/xtmpl/default.nix b/pkgs/development/ocaml-modules/xtmpl/default.nix
+diff --git a/pkgs/development/ocaml-modules/xtmpl/ppx.nix b/pkgs/development/ocaml-modules/xtmpl/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/default.nix b/pkgs/development/ocaml-modules/yaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
+diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
+diff --git a/pkgs/development/ocaml-modules/yuscii/default.nix b/pkgs/development/ocaml-modules/yuscii/default.nix
+diff --git a/pkgs/development/ocaml-modules/zed/default.nix b/pkgs/development/ocaml-modules/zed/default.nix
+diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
+diff --git a/pkgs/development/ocaml-modules/zmq/lwt.nix b/pkgs/development/ocaml-modules/zmq/lwt.nix
+diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
+diff --git a/pkgs/development/tools/ocaml/cppo/default.nix b/pkgs/development/tools/ocaml/cppo/default.nix
+diff --git a/pkgs/development/tools/ocaml/cppo/ocamlbuild.nix b/pkgs/development/tools/ocaml/cppo/ocamlbuild.nix
+diff --git a/pkgs/development/tools/ocaml/crunch/default.nix b/pkgs/development/tools/ocaml/crunch/default.nix
+diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/default.nix b/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix b/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ppx.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ppx.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ppx_deriving_json.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ppx_deriving_json.nix
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix b/pkgs/development/tools/ocaml/js_of_ocaml/tyxml.nix
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
+diff --git a/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
+diff --git a/pkgs/development/tools/ocaml/obelisk/default.nix b/pkgs/development/tools/ocaml/obelisk/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
+diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocp-index/default.nix b/pkgs/development/tools/ocaml/ocp-index/default.nix
+diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+diff --git a/pkgs/tools/misc/flitter/default.nix b/pkgs/tools/misc/flitter/default.nix
+diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/924135928a9adb7eab354eb87c9accb919bd5883.patch
