@@ -1,20 +1,22 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] logrotate: update to freeform
-Date: Sat, 12 Mar 2022 02:03:27 +0000
-Message-ID: <162063.c1065788005@nixpkgs.nixlore.dev>
-In-Reply-To: <162063@nixpkgs.nixlore.dev>
-References: <162063@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 14:21:07 +0000
+Message-ID: <162063.rc825307744@nixpkgs.nixlore.dev>
+In-Reply-To: <162063.patch.e92c05349c60@nixpkgs.nixlore.dev>
+References: <162063@nixpkgs.nixlore.dev> <162063.patch.e92c05349c60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#issuecomment-1065788005
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r825307744
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to review without the backwards compatibility, you can check https://github.com/martinetd/nixpkgs/blob/logrotate_post_cleanup/nixos/modules/services/logging/logrotate.nix out -- it's the very same branch with one extra commit that removes all the cruft, so the final file can be easier to review.
+> diff --git a/nixos/modules/services/networking/lxd-image-server.nix b/nixos/modules/services/networking/lxd-image-server.nix
+> @@ -56,11 +56,9 @@ in
+>          frequency = "daily";
+>          rotate = 21;
+>          create = "755 lxd-image-server ${cfg.group}";
+> -        missingok = true;
 
-I'm all for deprecating old API but there should be at least one release in between, e.g. release 22.05 with compat and then rip it out in half a year after people have had time to see the warnings when they upgraded. I think upgrades should be as painless as possible to get it over with, and give time to fix warnings later when there's less going on all at once.
-
-
-It's still quite complex frankly -- the config file syntax is a mess in the first place so we can't use any common generator, and ordering being semantically important requires jumping through some hoops with priority, but it's probably a bit better than the current state... :|
+please put changes to other modules in a separate pr
