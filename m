@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2022.3.3 -> 2022.3.4
-Date: Sat, 12 Mar 2022 13:13:37 +0000
-Message-ID: <163822.merged.1647090817@nixpkgs.nixlore.dev>
-In-Reply-To: <163822@nixpkgs.nixlore.dev>
-References: <163822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fioctl: 0.23 -> 0.24
+Date: Sat, 12 Mar 2022 13:17:14 +0000
+Message-ID: <163790.r908003283@nixpkgs.nixlore.dev>
+In-Reply-To: <163790@nixpkgs.nixlore.dev>
+References: <163790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163822
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163790#pullrequestreview-908003283
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 758e0334ab64f6ac0fcecc03531f78bc2572a8d4.
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
