@@ -1,17 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: 4.1.6 -> 4.2
-Date: Sat, 12 Mar 2022 14:40:40 +0000
-Message-ID: <163751.r908012205@nixpkgs.nixlore.dev>
-In-Reply-To: <163751@nixpkgs.nixlore.dev>
-References: <163751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Remove top-level `with` from expression
+Date: Sat, 12 Mar 2022 14:45:50 +0000
+Message-ID: <163631.merged.1647096350@nixpkgs.nixlore.dev>
+In-Reply-To: <163631@nixpkgs.nixlore.dev>
+References: <163631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163751#pullrequestreview-908012205
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163631
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bfortz <bfortz@users.noreply.github.com>
+Merged into master as a0429ebd5183ac93f404d4a672eb2ccd9828f2f3.
