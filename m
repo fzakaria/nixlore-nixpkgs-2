@@ -1,23 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.8.20 -> 1.9.3
-Date: Sat, 12 Mar 2022 13:18:13 +0000
-Message-ID: <163718.c1065882199@nixpkgs.nixlore.dev>
-In-Reply-To: <163718@nixpkgs.nixlore.dev>
-References: <163718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [gnome] Pantheon: drop dark style preference patch part 1
+Date: Sat, 12 Mar 2022 13:24:10 +0000
+Message-ID: <163828.c1065883058@nixpkgs.nixlore.dev>
+In-Reply-To: <163828@nixpkgs.nixlore.dev>
+References: <163828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163718#issuecomment-1065882199
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163828#issuecomment-1065883058
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have checked it before, but now I see that there are already #117725 (1.8.20 -> 1.9.1) and  #150215 (1.8.20 -> 1.9.2). They may become obsolete by this PR.
+Ah no... I only read the change log, but when I actually test this, look like this does not work :-(
 
-I rebased onto the latest staging, added some changes from #117725, but re-enabled the parallel build: I could not reproduce the issue (I successfully rebuilt doxygen 10 times). I looked in the doxygen git history, but couldn't find where the issue may have been fixed since 1.9.1.
-
-Other than [indicated previously](https://github.com/NixOS/nixpkgs/pull/117725#issuecomment-808974669), python3.8-pandas-1.3.5 builds fine for me:
-
-```
-= 132817 passed, 6325 skipped, 42045 deselected, 619 xfailed, 1 xpassed, 130 warnings in 738.54s (0:12:18) 
-```
+Looking into it, in the worst case we have to keep (and rebase) the patch. I though when dark style preference work for libadwaita apps in Pantheon it should also work for libhandy apps when the app opt in :crying_cat_face:
