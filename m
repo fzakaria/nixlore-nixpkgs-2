@@ -1,56 +1,44 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpa_supplicant: rename withDbus to dbusSupport
-Date: Sat, 12 Mar 2022 15:31:05 +0000
-Message-ID: <163858.patch.a6a823834b25@nixpkgs.nixlore.dev>
-In-Reply-To: <163858@nixpkgs.nixlore.dev>
-References: <163858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vte: respect the global systemdSupport flag
+Date: Sat, 12 Mar 2022 15:35:40 +0000
+Message-ID: <163859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163858/commits/a6a823834b2588ae3d63ea60597f2f43b4a62bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163859
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wpa_supplicant/default.nix currently uses the option "withDbus" to
-decide whether or not to compile with dbus support.  It is the only
-nix package that uses this choice of name.  Most other packages use
-dbusSupport instead.
+This commit allows to compile vte without systemd (-D_systemd=false)
+if the systemdSupport attribute is set to false.  This can be done
+globally in nixpkgs.conf, and is understood by other packages.  See
+also PR #160972.
 
-Let's rename this option to dbusSupport, so that users desiring to
-compile without dbus can set the option once in nixpkgs.conf and have
-all packages understand that directive.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/wpa_supplicant/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-index 925ec71d3fa1..1d58d47cf663 100644
---- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
-+++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, openssl, pkg-config, libnl
- , nixosTests, wpa_supplicant_gui
--, withDbus ? true, dbus
-+, dbusSupport ? true, dbus
- , withReadline ? true, readline
- , withPcsclite ? true, pcsclite
- , readOnlyModeSSIDs ? false
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     CONFIG_EAP_AKA=y
-     CONFIG_EAP_AKA_PRIME=y
-     CONFIG_PCSC=y
--  '' + optionalString withDbus ''
-+  '' + optionalString dbusSupport ''
-     CONFIG_CTRL_IFACE_DBUS=y
-     CONFIG_CTRL_IFACE_DBUS_NEW=y
-     CONFIG_CTRL_IFACE_DBUS_INTRO=y
-@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ openssl libnl ]
--    ++ optional withDbus dbus
-+    ++ optional dbusSupport dbus
-     ++ optional withReadline readline
-     ++ optional withPcsclite pcsclite;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/163859
+base-commit: 605f21e375f0065868023874988164766e7896b0
