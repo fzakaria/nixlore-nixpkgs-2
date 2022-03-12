@@ -1,46 +1,57 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: =?utf-8?q?=EF=BD=88=EF=BD=89=EF=BD=8C=EF=BD=8A=EF=BD=95=EF=BD=93=EF=BD=94?= =?utf-8?q?=EF=BD=89?= <hiljusti@so.dang.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigi: 3.0.0 -> 3.0.2
-Date: Sat, 12 Mar 2022 08:43:58 +0000
-Message-ID: <163793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigi: 3.0.0 -> 3.0.2
+Date: Sat, 12 Mar 2022 08:43:59 +0000
+Message-ID: <163793.patch.583fc3ce9005@nixpkgs.nixlore.dev>
+In-Reply-To: <163793@nixpkgs.nixlore.dev>
+References: <163793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163793/commits/583fc3ce90058e319a55e1dfe1f12908eabccf2f
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-(Also mentioned in https://github.com/NixOS/nixpkgs/pull/163540)
-
-- https://github.com/hiljusti/sigi/releases/tag/v3.0.2
-- https://github.com/hiljusti/sigi/releases/tag/v3.0.1
-
-These updates introduce some minor bug fixes and updates.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163793
-base-commit: 60779b2fde21d3d48bc1999fc0ce6540eba07924
+ pkgs/applications/misc/sigi/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
+index 731608db7da1..674432e7a024 100644
+--- a/pkgs/applications/misc/sigi/default.nix
++++ b/pkgs/applications/misc/sigi/default.nix
+@@ -2,25 +2,30 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sigi";
+-  version = "3.0.0";
++  version = "3.0.2";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-1xZMj6NjwA9pVOEL4CDv4XHC3usu3WdjsLJuW3vgxc8=";
++    sha256 = "sha256-N+8DdokiYW5mHIQJisdTja8xMVGip37X6c/xBYnQaRU=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  # As part of its tests, sigi hard-codes a location to BATS based on git
++  # submodules. The tests are recommeded to skip for Linux packaging. They'll
++  # move to Rust after this issue: https://github.com/hiljusti/sigi/issues/19
++  checkFlags = [ "SKIP_BATS_TESTS=1" ];
++
+   postInstall = ''
+     installManPage sigi.1
+   '';
+ 
+-  cargoSha256 = "sha256-NUWm2GkK7bASo6bAOgQgHate45iDG5l3G/KhtLrjzQ8=";
++  cargoSha256 = "sha256-vO9ocTDcGt/T/sLCP+tCHXihV1H2liFDjI7OhhmPd3I=";
+ 
+   passthru.tests.version = testVersion { package = sigi; };
+ 
+   meta = with lib; {
+-    description = "CLI tool for organization and planning";
++    description = "Organizing CLI for people who don't love organizing.";
+     homepage = "https://github.com/hiljusti/sigi";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ hiljusti ];
