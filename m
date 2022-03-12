@@ -1,36 +1,17 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: srcml 0.9.5_beta outdated.
-Date: Sat, 12 Mar 2022 12:30:49 +0000
-Message-ID: <163830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [gnome] Pantheon: drop dark style preference patch part 1
+Date: Sat, 12 Mar 2022 12:32:41 +0000
+Message-ID: <163828.r907999543@nixpkgs.nixlore.dev>
+In-Reply-To: <163828@nixpkgs.nixlore.dev>
+References: <163828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163830
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163828#pullrequestreview-907999543
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: srcml
-
-current version: 0.9.5_beta
-desired version: 1.0.0
-
-###### Notify maintainers
-
-maintainers: @leenaars
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-Also, possibly move it from `version-management` to another directory, as this is clearly not a version management program. Instead, it is a code analysis program.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/163830
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
