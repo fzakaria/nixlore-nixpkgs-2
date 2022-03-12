@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mysql-shell: init at 8.0.28
-Date: Sat, 12 Mar 2022 21:08:39 +0000
-Message-ID: <161342.rc825351147@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 21:08:59 +0000
+Message-ID: <161342.rc825351184@nixpkgs.nixlore.dev>
 In-Reply-To: <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
 References: <161342@nixpkgs.nixlore.dev> <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161342#discussion_r825351147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161342#discussion_r825351184
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/mysql-shell/default.nix b/pkgs/development/tools/mysql-shell/default.nix
 > @@ -0,0 +1,174 @@
 > [...]
+> +        sha256 = "sha256-2Gk2nrbeTyuy2407Mbe3OWjjVuX/xDVPS5ZlirHkiyI=";
+> +      }
+> +    )
+> +  ];
 > +
-> +  preBuild = ''
-> +    cmake -DWITH_BOOST=system \
-> +      -DWITH_SYSTEM_LIBS=ON \
-> +      -DWITH_ROUTER=OFF \
-> +      -DWITH_UNIT_TESTS=OFF \
-> +      -DFORCE_UNSUPPORTED_COMPILER=1 \
-> +      -S ../mysql-${version} -B ../mysql-${version}-build
+> +  sourceRoot = "mysql-shell-${version}-src";
+> +
+> +  patchPhase = ''
 
-cmake flags?
+```suggestion
+  postPatch = ''
+```
