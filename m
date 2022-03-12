@@ -1,44 +1,20 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_kirc:_0.2.9_=E2=86=92_0.3.1?=
-Date: Sat, 12 Mar 2022 09:20:46 +0000
-Message-ID: <163799.patch.8c5892cee474@nixpkgs.nixlore.dev>
-In-Reply-To: <163799@nixpkgs.nixlore.dev>
-References: <163799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/doc: update rl-2111 w.r.t. iptables-nft migration
+Date: Sat, 12 Mar 2022 09:22:16 +0000
+Message-ID: <163800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163799/commits/8c5892cee474366d14839a92441f27e3a7c3b4de
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163800
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/kirc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #163454.
 
-diff --git a/pkgs/applications/networking/irc/kirc/default.nix b/pkgs/applications/networking/irc/kirc/default.nix
-index 08823cab5735..71bd96d3b70e 100644
---- a/pkgs/applications/networking/irc/kirc/default.nix
-+++ b/pkgs/applications/networking/irc/kirc/default.nix
-@@ -5,18 +5,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kirc";
--  version = "0.2.9";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "mcpcpc";
-     repo = pname;
-     rev = version;
--    hash = "sha256-KRCVjz59SHjk86VgfGxYKk/Ti3o77dV7fdRu9mB3FSo=";
-+    hash = "sha256-bLBrkbW/Iv1v9z5NOiMAA/dH5/9FlqusRV5rSqjdlPw=";
-   };
- 
-   dontConfigure = true;
- 
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+  installFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with lib; {
-     homepage = "http://kirc.io/";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163800
+base-commit: f4a235894d9a69a6be54371d5bf20ad244ea84c8
