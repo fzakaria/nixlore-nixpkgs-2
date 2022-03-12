@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74Extensions.blackfire: 1.74.0 -> 1.75.0
-Date: Sat, 12 Mar 2022 10:24:40 +0000
-Message-ID: <163811.patch.ced72901e5c7@nixpkgs.nixlore.dev>
-In-Reply-To: <163811@nixpkgs.nixlore.dev>
-References: <163811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDunePackage: Use dune 2 by default
+Date: Sat, 12 Mar 2022 10:31:39 +0000
+Message-ID: <163766.c1065858501@nixpkgs.nixlore.dev>
+In-Reply-To: <163766@nixpkgs.nixlore.dev>
+References: <163766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163811/commits/ced72901e5c778e23baf8c2693bb526f644c5084
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163766#issuecomment-1065858501
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/blackfire/php-probe.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
-index c66c2a5bfd8e..cffc73b2dce1 100644
---- a/pkgs/development/tools/misc/blackfire/php-probe.nix
-+++ b/pkgs/development/tools/misc/blackfire/php-probe.nix
-@@ -19,11 +19,11 @@ let
-   }.${lib.versions.majorMinor php.version} or (throw "Unsupported PHP version.");
- in stdenv.mkDerivation rec {
-   pname = "php-blackfire";
--  version = "1.74.0";
-+  version = "1.75.0";
- 
-   src = fetchurl {
-     url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire-php/blackfire-php_${version}_amd64.deb";
--    sha256 = "79uOQmTovGbY0NLpc3m/xFULS899u2XdR16qd8L4FLw=";
-+    sha256 = "MsmQJSEr1GOqzw2jq77ZJn13AYqMIGY+yez6dMxyOMo=";
-   };
- 
-   nativeBuildInputs = [
+Dune version is independent of the OCaml version if I understand it correctly. I feel like we should much rather bite the bullet and change the default value of `useDune2` to `true` and migrate all existing expressions over, explicitly marking the ones that still need dune 1. If we're able to do that migration with no regressions, that should be fine for 22.05 with a changelog entry.
