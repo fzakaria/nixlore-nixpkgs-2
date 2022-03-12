@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell: init at 8.0.28
-Date: Sat, 12 Mar 2022 21:10:22 +0000
-Message-ID: <161342.rc825351322@nixpkgs.nixlore.dev>
-In-Reply-To: <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
-References: <161342@nixpkgs.nixlore.dev> <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lean: 3.39.2 -> 3.41.0
+Date: Sat, 12 Mar 2022 22:43:20 +0000
+Message-ID: <161434.merged.1647125000@nixpkgs.nixlore.dev>
+In-Reply-To: <161434@nixpkgs.nixlore.dev>
+References: <161434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161342#discussion_r825351322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161434
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mysql-shell/default.nix b/pkgs/development/tools/mysql-shell/default.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +, CoreServices
-> +, developer_cmds
-> +, DarwinTools
-> +, testVersion
-> +, mysql-shell
-> +}:
-> +
-> +with builtins;
-
-```suggestion
-```
-Please prefix `lib.` where necessary.
+Merged into master as 529b89d755c626fc8065eefe32da8b013411d025.
