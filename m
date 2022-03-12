@@ -1,24 +1,17 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/tomcat:_configure_default_group_and_fix_b?= =?utf-8?q?roken_default_package_=E2=80=A6?=
-Date: Sat, 12 Mar 2022 12:24:16 +0000
-Message-ID: <163716.rc825293933@nixpkgs.nixlore.dev>
-In-Reply-To: <163716.rc825231931@nixpkgs.nixlore.dev>
-References: <163716@nixpkgs.nixlore.dev> <163716.rc825231931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file-roller: 3.40.0 -> 3.41.90
+Date: Sat, 12 Mar 2022 12:24:22 +0000
+Message-ID: <163814.c1065874427@nixpkgs.nixlore.dev>
+In-Reply-To: <163814@nixpkgs.nixlore.dev>
+References: <163814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163716#discussion_r825293933
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163814#issuecomment-1065874427
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
-> @@ -23,7 +23,7 @@ in
->  
->        package = mkOption {
->          type = types.package;
-> -        default = pkgs.tomcat85;
-> +        default = pkgs.tomcat9;
->          defaultText = literalExpression "pkgs.tomcat85";
+> This breaks pantheon.file-roller and it should be okay to just drop all elementary specific stuff and alias pantheon.file-roller to the vanilla one.
 
-Ah yes, good catch. I just did a grep on anything referring to `tomcat8` and found another bad example. I've just corrected it and amended the commit.
+Actually I almost forget to do that, I opened #163828.
