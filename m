@@ -1,23 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
-Date: Sat, 12 Mar 2022 16:23:12 +0000
-Message-ID: <162624.r908022831@nixpkgs.nixlore.dev>
-In-Reply-To: <162624@nixpkgs.nixlore.dev>
-References: <162624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.33.0 -> 5.34.0
+Date: Sat, 12 Mar 2022 19:13:32 +0000
+Message-ID: <163054.c1065946003@nixpkgs.nixlore.dev>
+In-Reply-To: <163054@nixpkgs.nixlore.dev>
+References: <163054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#pullrequestreview-908022831
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163054#issuecomment-1065946003
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Btw: All updates also need to be backported. I forgot to mention this explicitly but it's documented in the file:
 
-Modulo @mweinelt comments, I feel we have a pretty good start here.
-
-I can come back in the next months with a proper plan for the configuration then plugins' configuration, before that, I think it would be a good idea to discuss with upstream.
-
-Thank you a lot @n0emis !
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/5ccf046d89c0d35642cd4471993f5d6ada5bdcbd/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix#L27-L33
