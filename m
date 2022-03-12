@@ -1,47 +1,47 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update makemkv
-Date: Sat, 12 Mar 2022 05:37:44 +0000
-Message-ID: <163757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makemkv: 1.16.5 -> 1.16.7
+Date: Sat, 12 Mar 2022 05:37:45 +0000
+Message-ID: <163757.patch.6084b47a42f6@nixpkgs.nixlore.dev>
+In-Reply-To: <163757@nixpkgs.nixlore.dev>
+References: <163757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163757/commits/6084b47a42f651d3fa07c8e8a9c3464edc8247bb
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Change log](https://www.makemkv.com/download/) 1.16.7 is mostly a bugfix update released 27.2.2022.
-
-Fixed hicolor icon location to fit with the themes subdirectories.
-```
-nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-1 package built:
-makemkv
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163757
-base-commit: db0756bf8743268fb3cb86864bda803b70d83b2c
+ pkgs/applications/video/makemkv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+index 26d80b1596c2..02e4d2ca732d 100644
+--- a/pkgs/applications/video/makemkv/default.nix
++++ b/pkgs/applications/video/makemkv/default.nix
+@@ -14,21 +14,21 @@
+ }:
+ 
+ let
+-  version = "1.16.5";
++  version = "1.16.7";
+   # Using two URLs as the first one will break as soon as a new version is released
+   src_bin = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
+     ];
+-    sha256 = "1y14yxhjj0sdq0s24qr58m0ddhna2rf0q0w3ny888as4wbqiwvm0";
++    sha256 = "sha256-YjsYW2MmzDZqOMdYlqE0dZ399Qq8hJRQ9BCViNexLHs=";
+   };
+   src_oss = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
+     ];
+-    sha256 = "131vdi4gyc996z77rrcqb9nfbd62j8314ai4ib1jnilmrsrk93p5";
++    sha256 = "sha256-TL0PRP/pDg16qsbYi9RYyD0egNDaxuApmR86hiR/Rq8=";
+   };
+ 
+ in mkDerivation {
