@@ -1,29 +1,26 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [NixOS 21.11] nixos/mattermost: fix evaluation with Nix >= 2.6
-Date: Sat, 12 Mar 2022 20:54:06 +0000
-Message-ID: <163834.rc825349375@nixpkgs.nixlore.dev>
-In-Reply-To: <163834.patch.e1e5358f3395@nixpkgs.nixlore.dev>
-References: <163834@nixpkgs.nixlore.dev> <163834.patch.e1e5358f3395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcpdump: Filter Darwin from supported platforms
+Date: Sat, 12 Mar 2022 20:55:26 +0000
+Message-ID: <163888.rc825349577@nixpkgs.nixlore.dev>
+In-Reply-To: <163888.patch.cd74397f7962@nixpkgs.nixlore.dev>
+References: <163888@nixpkgs.nixlore.dev> <163888.patch.cd74397f7962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163834#discussion_r825349375
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163888#discussion_r825349577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-> @@ -7,7 +7,12 @@ let
->    cfg = config.services.mattermost;
->  
->    defaultConfig = builtins.fromJSON (builtins.replaceStrings [ "\\u0026" ] [ "&" ]
-> -    (readFile "${pkgs.mattermost}/config/config.json")
-> +    # Use `unsafeDiscardStringContext` to support evaluation with Nix >= 2.6 where the
-> +    # string passed to `fromJSON` is not allowed to have a context.
-> +    # This is safe because `config.json` does not reference any store paths.
-> +    (builtins.unsafeDiscardStringContext
+> diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
+> @@ -26,6 +26,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://www.tcpdump.org/";
+>      license = licenses.bsd3;
+>      maintainers = with maintainers; [ globin ];
+> -    platforms = platforms.unix;
+> +    platforms = with platforms; filter (p: ! elem p darwin) unix;
 
-Yes:
-```
-nix shell nixpkgs/38346f64616c3176f73ad0f20e51557ec0f3d75d#nix_2_3 -c nix eval '(builtins ? unsafeDiscardStringContext)' #=> true
+```suggestion
+    platforms = platforms.unix;
+    badPlatforms = platforms.darwin;
 ```
