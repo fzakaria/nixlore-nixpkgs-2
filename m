@@ -1,17 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [gnome] Pantheon: drop dark style preference patch part 1
-Date: Sat, 12 Mar 2022 12:22:07 +0000
-Message-ID: <163828.c1065874129@nixpkgs.nixlore.dev>
-In-Reply-To: <163828@nixpkgs.nixlore.dev>
-References: <163828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
+Date: Sat, 12 Mar 2022 12:22:12 +0000
+Message-ID: <163612.rc825293699@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.rc825292527@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.rc825292527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163828#issuecomment-1065874129
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825293699
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gnome.epiphany gnome.file-roller
-@ofborg build pantheon.epiphany pantheon.file-roller
-@ofborg test pantheon
+> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
+> @@ -1,29 +1,30 @@
+> -{lib, stdenv, fetchurl, ncurses, libpcap }:
+> +{ lib, stdenv, fetchurl, ncurses, libpcap, cmake, openssl, git }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "3.6.0";
+> +  version = "3.6.1";
+>  
+>    pname = "sipp";
+
+Included in my updated commit
