@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
-Date: Sat, 12 Mar 2022 12:24:53 +0000
-Message-ID: <162624.rc825294036@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 12:27:49 +0000
+Message-ID: <162624.rc825295058@nixpkgs.nixlore.dev>
 In-Reply-To: <162624.patch.dbd49febb5c5@nixpkgs.nixlore.dev>
 References: <162624@nixpkgs.nixlore.dev> <162624.patch.dbd49febb5c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#discussion_r825294036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#discussion_r825295058
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
 > @@ -0,0 +1,227 @@
 > [...]
-> +    };
 > +
-> +    extraConfig = mkOption {
-> +      type = types.lines;
-> +      default = "";
+> +    enableLdap = mkOption {
+> +      type = types.bool;
+> +      default = false;
 > +      description = ''
-> +        Additional lines of configuration appended to the <literal>configuration.py</literal>.
-> +        See https://netbox.readthedocs.io/en/stable/configuration/optional-settings/ for more details.
+> +        Enable LDAP-Authentication for Netbox.
+> +        Configuration for this is done through <literal>ldapConfig</literal>.
+> +      '';
 
 ```suggestion
-        See the <link xlink:href="https://netbox.readthedocs.io/en/stable/configuration/optional-settings/">documentation</link> for more possible options.
+      description = ''
+        Enable LDAP-Authentication for Netbox.
+        
+        This requires a configuration file being pass through <literal>ldapConfigPath</literal>.
+      '';
 ```
-Users love clickable links.
