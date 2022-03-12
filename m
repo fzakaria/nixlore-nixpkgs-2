@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: 2021-11-01 -> 2022-02-01
-Date: Fri, 11 Mar 2022 15:18:17 +0000
-Message-ID: <160054.merged.1647011897@nixpkgs.nixlore.dev>
-In-Reply-To: <160054@nixpkgs.nixlore.dev>
-References: <160054@nixpkgs.nixlore.dev>
+Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
+Date: Sat, 12 Mar 2022 00:47:47 +0000
+Message-ID: <159612.c1065749614@nixpkgs.nixlore.dev>
+In-Reply-To: <159612@nixpkgs.nixlore.dev>
+References: <159612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160054
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1065749614
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2181eb14708902d836e1a1195bcd36762b378227.
+> There are two copies of openblas-0.3.19 with different hashes, at 29 MB each, one pulled in by opencv-4.5.4, and the other by blas-3 and lapack-3.
+
+Should we even have opencv around? It seems like it only gets pulled in by gst-plugins-bad.
+
+Looks like that supports building without opencv as a dep.
+
+Could either drop gst-plugins-bad or disable opencv in it by default?
