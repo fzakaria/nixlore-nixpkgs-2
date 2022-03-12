@@ -1,29 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 12:44:58 +0000
-Message-ID: <163612.rc825297597@nixpkgs.nixlore.dev>
-In-Reply-To: <163612.rc825292744@nixpkgs.nixlore.dev>
-References: <163612@nixpkgs.nixlore.dev> <163612.rc825292744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
+Date: Sat, 12 Mar 2022 12:47:47 +0000
+Message-ID: <163568.c1065877467@nixpkgs.nixlore.dev>
+In-Reply-To: <163568@nixpkgs.nixlore.dev>
+References: <163568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825297597
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#issuecomment-1065877467
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
-> @@ -1,29 +1,30 @@
-> [...]
-> -    cp pcap/* $out/share/pcap
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv sipp $out/bin
->    '';
->  
-> -  buildInputs = [ncurses libpcap];
-> +  buildInputs = [ ncurses libpcap cmake openssl git ];
+All suggestions applied, please review the new changes.
 
-Feel free to add me as co-author.
-
-> Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+Because of the pytorch problem, build on darwin will fail, I'll try to fix it later.
