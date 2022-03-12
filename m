@@ -1,13 +1,13 @@
-From: "steinybot" <steinybot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains: add support for Apple M1
-Date: Sat, 12 Mar 2022 19:40:34 +0000
-Message-ID: <160115.rc825341467@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 20:40:39 +0000
+Message-ID: <160115.rc825348086@nixpkgs.nixlore.dev>
 In-Reply-To: <160115.rc825317817@nixpkgs.nixlore.dev>
 References: <160115@nixpkgs.nixlore.dev> <160115.rc825317817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160115#discussion_r825341467
-X-GitHub-Login: steinybot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160115#discussion_r825348086
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > +#! /usr/bin/env nix-shell
 > +#! nix-shell -i python3 -p python310 python310.pkgs.packaging python310.pkgs.requests python310.pkgs.xmltodict
 
-It doesn't work with older python3 versions. Does that matter?
+Older python3 versions as in 3.8, 3.9 or earlier?
