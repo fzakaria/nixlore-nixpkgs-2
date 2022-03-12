@@ -1,27 +1,24 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 12:22:48 +0000
-Message-ID: <163612.rc825293771@nixpkgs.nixlore.dev>
-In-Reply-To: <163612.rc825292443@nixpkgs.nixlore.dev>
-References: <163612@nixpkgs.nixlore.dev> <163612.rc825292443@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/tomcat:_configure_default_group_and_fix_b?= =?utf-8?q?roken_default_package_=E2=80=A6?=
+Date: Sat, 12 Mar 2022 12:24:16 +0000
+Message-ID: <163716.rc825293933@nixpkgs.nixlore.dev>
+In-Reply-To: <163716.rc825231931@nixpkgs.nixlore.dev>
+References: <163716@nixpkgs.nixlore.dev> <163716.rc825231931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825293771
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163716#discussion_r825293933
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
-> @@ -1,29 +1,30 @@
-> [...]
+> diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+> @@ -23,7 +23,7 @@ in
 >  
->    src = fetchurl {
-> -    url = "https://github.com/SIPp/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
-> -    sha256 = "1fx1iy2n0m2kr91n1ii30frbscq375k3lqihdgvrqxn0zq8pnzp4";
-> +    url =
-> +      "https://github.com/SIPp/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
-> +    sha256 = "sha256-alYOg6/5gvMx3byt+zvVMMWJbNW3V91utoITPMhg7LE=";
->    };
+>        package = mkOption {
+>          type = types.package;
+> -        default = pkgs.tomcat85;
+> +        default = pkgs.tomcat9;
+>          defaultText = literalExpression "pkgs.tomcat85";
 
-now included
+Ah yes, good catch. I just did a grep on anything referring to `tomcat8` and found another bad example. I've just corrected it and amended the commit.
