@@ -1,20 +1,47 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] vscodium: 1.65.1 -> 1.65.2
-Date: Sat, 12 Mar 2022 22:47:58 +0000
-Message-ID: <163913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscodium: 1.65.1 -> 1.65.2
+Date: Sat, 12 Mar 2022 22:47:59 +0000
+Message-ID: <163913.patch.899d10ed8758@nixpkgs.nixlore.dev>
+In-Reply-To: <163913@nixpkgs.nixlore.dev>
+References: <163913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163913/commits/899d10ed8758a6f4824c58b3c843635e15c38bb4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #163666.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f03b1a937e3bfd692ae5154a1eb5245810b269cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163913
-base-commit: 0f85665118d850aae5164d385d24783d0b16cf1b
+ pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 4fd3e89ec591..a91227d9db40 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -13,10 +13,10 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "09zpc8c2il6x88h65kbm6z8vfnx0byzpcqqy9a1za5ilqr3dhk43";
+-    x86_64-darwin = "09m2ij0phf5ni5m110z2bnmd9z50lz1qsh7w7cfawycjhwsl602z";
+-    aarch64-linux = "1nsdn9mc4ahrz392w2z071sfxc5jmwhamlaid2qy899cc7sk8nqr";
+-    armv7l-linux = "1ii6li6l09ccxf0gyjy3f5752kr4a8pga5w0a0ndgfa73mhlamin";
++    x86_64-linux = "1sh2f7hwhilwmlgy11kl0s2n3phpcir15wyl2fkyhsr2kdj4jz9r";
++    x86_64-darwin = "1s04d91f08982wi8hb4dw0j57d6zqrdgns16ihrgsvahrzksgq4b";
++    aarch64-linux = "1a97lk1qz2lz0lk5lpja32zy07iwdbskp6baf429iz7fz232rshm";
++    armv7l-linux = "0vjqxqcr7fq3ncx1nl6ny7qcqm4vlsn33c074hhcg5292blg2a0p";
+   }.${system};
+ 
+   sourceRoot = {
+@@ -31,7 +31,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.65.1";
++    version = "1.65.2";
+     pname = "vscodium";
+ 
+     executableName = "codium";
