@@ -1,33 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
-Date: Sat, 12 Mar 2022 13:30:47 +0000
-Message-ID: <163568.rc825302041@nixpkgs.nixlore.dev>
-In-Reply-To: <163568.patch.540861c5f870@nixpkgs.nixlore.dev>
-References: <163568@nixpkgs.nixlore.dev> <163568.patch.540861c5f870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxterm: 3.11.1 -> 3.12.1
+Date: Sat, 12 Mar 2022 13:31:02 +0000
+Message-ID: <163593.merged.1647091862@nixpkgs.nixlore.dev>
+In-Reply-To: <163593@nixpkgs.nixlore.dev>
+References: <163593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r825302041
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163593
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/piano-transcription-inference/default.nix b/pkgs/development/python-modules/piano-transcription-inference/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  '';
-> +
-> +  # Make NUMBA_CACHE_DIR writable, or RuntimeError: cannot cache function
-> +  # '__shear_dense': no locator available
-> +  # https://github.com/numba/numba/issues/4032#issuecomment-488102702
-> +  checkPhase = ''
-> +    export NUMBA_CACHE_DIR="$(mktemp -d)"
-> +  '';
-
-```suggestion
-  preCheck = ''
-    export NUMBA_CACHE_DIR="$(mktemp -d)"
-  '';
-```
-
-Or else you are overwriting the standard `checkPhase`, so I'm not sure you're running any tests right now like this.
+Merged into master as 9bac6d4bd953cd08c630b83c28c065ce335f2dcc.
