@@ -1,49 +1,108 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] llvmPackages_14.openmp: unbreak
-Date: Sat, 12 Mar 2022 17:20:08 +0000
-Message-ID: <163868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] llvmPackages_14.openmp: fix install dirs patch
+Date: Sat, 12 Mar 2022 17:20:09 +0000
+Message-ID: <163868.patch.641c2d3b7b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <163868@nixpkgs.nixlore.dev>
+References: <163868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163868/commits/641c2d3b7b6c2ded28399875400ffa0f1f62acc8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixup old patches causing OpenMP to be marked broken,
-one of which can be removed in favor of pointing the build
-at the required tools directly.
-
-Mostly get tests working, but few failures I haven't tracked down
-caused me to ultimately disable them for now.
-
-Help testing or pointing to something that should work on Linux with
-this is appreciated :).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163868
-base-commit: 511b7ecf49eb8676dfb976d76ad9dadfdc2c1ec6
+ .../llvm/14/openmp/gnu-install-dirs.patch     | 52 ++-----------------
+ 1 file changed, 4 insertions(+), 48 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/14/openmp/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/14/openmp/gnu-install-dirs.patch
+index 352a46923115..e85fde46ca3f 100644
+--- a/pkgs/development/compilers/llvm/14/openmp/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/14/openmp/gnu-install-dirs.patch
+@@ -1,17 +1,7 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 7f11a05f5622..fb90f8f6a49b 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -8,6 +8,8 @@ if (OPENMP_STANDALONE_BUILD OR "${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_CURRENT_S
+-   set(OPENMP_STANDALONE_BUILD TRUE)
+-   project(openmp C CXX)
+- 
+-+  include(GNUInstallDirs)
+-+
+-   # CMAKE_BUILD_TYPE was not set, default to Release.
+-   if (NOT CMAKE_BUILD_TYPE)
+-     set(CMAKE_BUILD_TYPE Release)
+-@@ -19,7 +21,7 @@ if (OPENMP_STANDALONE_BUILD OR "${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_CURRENT_S
++@@ -24,7 +24,7 @@ if (OPENMP_STANDALONE_BUILD)
+    set(OPENMP_LIBDIR_SUFFIX "" CACHE STRING
+      "Suffix of lib installation directory, e.g. 64 => lib64")
+    # Do not use OPENMP_LIBDIR_SUFFIX directly, use OPENMP_INSTALL_LIBDIR.
+@@ -20,7 +10,7 @@ index 7f11a05f5622..fb90f8f6a49b 100644
+  
+    # Group test settings.
+    set(OPENMP_TEST_C_COMPILER ${CMAKE_C_COMPILER} CACHE STRING
+-@@ -30,7 +32,7 @@ if (OPENMP_STANDALONE_BUILD OR "${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_CURRENT_S
++@@ -35,7 +35,7 @@ if (OPENMP_STANDALONE_BUILD)
+  else()
+    set(OPENMP_ENABLE_WERROR ${LLVM_ENABLE_WERROR})
+    # If building in tree, we honor the same install suffix LLVM uses.
+@@ -29,10 +19,10 @@ index 7f11a05f5622..fb90f8f6a49b 100644
+  
+    if (NOT MSVC)
+      set(OPENMP_TEST_C_COMPILER ${LLVM_RUNTIME_OUTPUT_INTDIR}/clang)
+-index 0e1ce2afd154..8b3810f83713 100644
++diff --git a/libomptarget/plugins/amdgpu/CMakeLists.txt b/libomptarget/plugins/amdgpu/CMakeLists.txt
+ --- a/libomptarget/plugins/amdgpu/CMakeLists.txt
+ +++ b/libomptarget/plugins/amdgpu/CMakeLists.txt
+-@@ -80,7 +80,7 @@ add_library(omptarget.rtl.amdgpu SHARED
++@@ -74,7 +74,7 @@ add_library(omptarget.rtl.amdgpu SHARED
+  
+  # Install plugin under the lib destination folder.
+  # When we build for debug, OPENMP_LIBDIR_SUFFIX get set to -debug
+@@ -42,7 +32,6 @@ index 0e1ce2afd154..8b3810f83713 100644
+  
+  if(CMAKE_SYSTEM_NAME MATCHES "FreeBSD")
+ diff --git a/libomptarget/plugins/ve/CMakeLists.txt b/libomptarget/plugins/ve/CMakeLists.txt
+-index 16ce0891ca23..db30ee9c769f 100644
+ --- a/libomptarget/plugins/ve/CMakeLists.txt
+ +++ b/libomptarget/plugins/ve/CMakeLists.txt
+ @@ -32,7 +32,7 @@ if(${LIBOMPTARGET_DEP_VEO_FOUND})
+@@ -54,36 +43,3 @@ index 16ce0891ca23..db30ee9c769f 100644
+  
+    target_link_libraries(
+      "omptarget.rtl.${tmachine_libname}"
+-diff --git a/runtime/src/CMakeLists.txt b/runtime/src/CMakeLists.txt
+-index e4f4e6e1e73f..1164b3b22b0e 100644
+---- a/runtime/src/CMakeLists.txt
+-+++ b/runtime/src/CMakeLists.txt
+-@@ -346,13 +346,13 @@ add_dependencies(libomp-micro-tests libomp-test-deps)
+- # We want to install libomp in DESTDIR/CMAKE_INSTALL_PREFIX/lib
+- # We want to install headers in DESTDIR/CMAKE_INSTALL_PREFIX/include
+- if(${OPENMP_STANDALONE_BUILD})
+--  set(LIBOMP_HEADERS_INSTALL_PATH include)
+-+  set(LIBOMP_HEADERS_INSTALL_PATH "${CMAKE_INSTALL_INCLUDEDIR}")
+- else()
+-   string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION ${PACKAGE_VERSION})
+-   set(LIBOMP_HEADERS_INSTALL_PATH "${OPENMP_INSTALL_LIBDIR}/clang/${CLANG_VERSION}/include")
+- endif()
+- if(WIN32)
+--  install(TARGETS omp RUNTIME DESTINATION bin)
+-+  install(TARGETS omp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+-   install(TARGETS ${LIBOMP_IMP_LIB_TARGET} ARCHIVE DESTINATION "${OPENMP_INSTALL_LIBDIR}")
+-   # Create aliases (regular copies) of the library for backwards compatibility
+-   set(LIBOMP_ALIASES "libiomp5md")
+-diff --git a/tools/multiplex/CMakeLists.txt b/tools/multiplex/CMakeLists.txt
+-index 64317c112176..4002784da736 100644
+---- a/tools/multiplex/CMakeLists.txt
+-+++ b/tools/multiplex/CMakeLists.txt
+-@@ -4,7 +4,7 @@ if(LIBOMP_OMPT_SUPPORT)
+-   add_library(ompt-multiplex INTERFACE)
+-   target_include_directories(ompt-multiplex INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+- 
+--  install(FILES ompt-multiplex.h DESTINATION include)
+-+  install(FILES ompt-multiplex.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+- 
+-   add_subdirectory(tests)
+- endif()
