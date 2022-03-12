@@ -1,48 +1,108 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_treesheets:_1.0.1_=E2=86=92_unstable-2022-03-12?=
-Date: Sat, 12 Mar 2022 17:34:52 +0000
-Message-ID: <163872@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_treesheets:_1.0.1_=E2=86=92_unstable-2022-03-12?=
+Date: Sat, 12 Mar 2022 17:34:53 +0000
+Message-ID: <163872.patch.ae54adf8ff94@nixpkgs.nixlore.dev>
+In-Reply-To: <163872@nixpkgs.nixlore.dev>
+References: <163872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163872/commits/ae54adf8ff94faf6ce8be85a70a43f5188628342
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- Switch to unstable, using tagged releases is [discouraged](https://github.com/aardappel/treesheets/issues/150#issuecomment-874213576)
+- Switch to unstable, using tagged releases is discouraged:
+  https://github.com/aardappel/treesheets/issues/150#issuecomment-874213576
   - Also add updateScript to that effect.
-- CMake is now preferred on Linux, and it installs files to proper locations: https://github.com/aardappel/treesheets/pull/201
+- CMake is now preferred on Linux, and it installs files to proper locations:
+  https://github.com/aardappel/treesheets/pull/201
+- CMake does not set version correctly so we need to do it ourselves.
 - Format the expression.
-- Switch to GTK 3
-
-cc @obadz @avery @DeeUnderscore
-
-Closes: https://github.com/NixOS/nixpkgs/pull/163492
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163872
-base-commit: b783c48432cdfc35224a39bd95666daa62fef126
+ .../office/treesheets/default.nix             | 58 +++++++++----------
+ 1 file changed, 27 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
+index d8fe8649381d..91716ee31dda 100644
+--- a/pkgs/applications/office/treesheets/default.nix
++++ b/pkgs/applications/office/treesheets/default.nix
+@@ -1,41 +1,37 @@
+-{ lib, stdenv, fetchFromGitHub, wxGTK, makeWrapper }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, wxGTK
++, cmake
++, ninja
++, unstableGitUpdater
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "treesheets";
+-  version = "1.0.1";
++  version = "unstable-2022-03-12";
+ 
+   src = fetchFromGitHub {
+-    owner  = "aardappel";
+-    repo   = "treesheets";
+-    rev    = "v${version}";
+-    sha256 = "0krsj7i5yr76imf83krz2lmlmpbsvpwqg2d4r0jwxiydjfyj4qr4";
++    owner = "aardappel";
++    repo = "treesheets";
++    rev = "120c10d4d9ea1ce76db5c1bbd6f5d705b397b57d";
++    sha256 = "oXgOvvRoZpueEeWnD3jsc6y5RIAzkXzLeEe7BSErBpw=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ wxGTK ];
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
+ 
+-  preConfigure = "cd src";
++  buildInputs = [
++    wxGTK
++  ];
+ 
+-  postInstall = ''
+-    mkdir "$out/share" -p
+-    cp -av ../TS "$out/share/libexec"
++  NIX_CFLAGS_COMPILE = "-DPACKAGE_VERSION=\"${builtins.replaceStrings [ "unstable-" ] [ "" ] version}\"";
+ 
+-    mkdir "$out/bin" -p
+-    makeWrapper "$out/share/libexec/treesheets" "$out/bin/treesheets"
+-
+-    mkdir "$out/share/doc" -p
+-
+-    for f in readme.html docs examples
+-    do
+-      mv -v "$out/share/libexec/$f" "$out/share/doc"
+-      ln -sv "$out/share/doc/$f" "$out/share/libexec/$f"
+-    done
+-
+-    mkdir "$out/share/applications" -p
+-    mv -v "$out/share/libexec/treesheets.desktop" "$out/share/applications"
+-    substituteInPlace "$out/share/applications/treesheets.desktop" \
+-      --replace "Icon=images/treesheets.svg" "Icon=$out/share/libexec/images/treesheets.svg"
+-  '';
++  passthru = {
++    updateScript = unstableGitUpdater { };
++  };
+ 
+   meta = with lib; {
+     description = "Free Form Data Organizer";
+@@ -49,9 +45,9 @@ stdenv.mkDerivation rec {
+       planning, requirements gathering, presentation of information, etc.
+     '';
+ 
+-    homepage    = "https://strlen.com/treesheets/";
++    homepage = "https://strlen.com/treesheets/";
+     maintainers = with maintainers; [ obadz avery ];
+-    platforms   = platforms.linux;
+-    license     = licenses.zlib;
++    platforms = platforms.linux;
++    license = licenses.zlib;
+   };
+ }
