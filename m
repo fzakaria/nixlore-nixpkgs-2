@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 6.3.3 -> 6.4.2
-Date: Sat, 12 Mar 2022 15:24:10 +0000
-Message-ID: <163857.patch.3a87b878ffb0@nixpkgs.nixlore.dev>
-In-Reply-To: <163857@nixpkgs.nixlore.dev>
-References: <163857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: rename withDbus to dbusSupport
+Date: Sat, 12 Mar 2022 15:31:04 +0000
+Message-ID: <163858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163857/commits/3a87b878ffb04daedea88b06316d340b21399a66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163858
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mmctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+wpa_supplicant/default.nix currently uses the option "withDbus" to
+decide whether or not to compile with dbus support.  It is the only
+nix package that uses this choice of name.  Most other packages use
+dbusSupport instead.
 
-diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
-index 71e4de7479c0..c9de0bf14ca8 100644
---- a/pkgs/tools/misc/mmctl/default.nix
-+++ b/pkgs/tools/misc/mmctl/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchFromGitHub, buildGoModule }:
- buildGoModule rec {
-   pname = "mmctl";
--  version = "6.3.3";
-+  version = "6.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mmctl";
-     rev = "v${version}";
--    sha256 = "sha256-V2p6diXymu37aJdHs0ZQJ7ak4LWe55KYCq15JRzMF48=";
-+    sha256 = "sha256-FlqkY4LvAW9Cibs+3UkMDWA+uc62wMh13BllWuxjVZU=";
-   };
- 
-   vendorSha256 = null;
+Let's rename this option to dbusSupport, so that users desiring to
+compile without dbus can set the option once in nixpkgs.conf and have
+all packages understand that directive.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163858
+base-commit: 605f21e375f0065868023874988164766e7896b0
