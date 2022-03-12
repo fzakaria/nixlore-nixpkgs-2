@@ -1,27 +1,20 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] remote-ssh: fix Node not patching automatically
-Date: Sat, 12 Mar 2022 19:17:41 +0000
-Message-ID: <163797.rc825339317@nixpkgs.nixlore.dev>
-In-Reply-To: <163797.rc825315693@nixpkgs.nixlore.dev>
-References: <163797@nixpkgs.nixlore.dev> <163797.rc825315693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] signal-desktop: 5.33.0 -> 5.34.0
+Date: Sat, 12 Mar 2022 19:18:51 +0000
+Message-ID: <163889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163797#discussion_r825339317
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163889
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix b/pkgs/applications/editors/vscode/extensions/remote-ssh/default.nix
-> @@ -9,29 +9,61 @@
-> [...]
-> -        ln -s ''$localNodePath ''$f
-> +    echo "VS Code Node: $f"
-> +
-> +    # Check if VS Code Server has a non-working Node or the wrong version of Node
-> +    if ! nodeVersion=$($f -v) || [ "\''${nodeVersion:1:2}" != "14" ]; then
-> +      echo "VS Code Node Version: $nodeVersion"
-> +
-> +      nodePath=$(nix-build "<nixpkgs>" -A nodejs-14_x --no-out-link)/bin/node
+Bot-based backport to `release-21.11`, triggered by a label in #163054.
 
-the code runs on every connect, so if it stops working for whatever reason (like Node being gc'd) it'll just build Node again
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163889
+base-commit: 3fc870f5a912d0c76bf8035349cedb9f9cef959a
