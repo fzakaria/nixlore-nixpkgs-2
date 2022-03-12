@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap-splitter: 645 -> 647
-Date: Sat, 12 Mar 2022 20:55:24 +0000
-Message-ID: <162983.merged.1647118524@nixpkgs.nixlore.dev>
-In-Reply-To: <162983@nixpkgs.nixlore.dev>
-References: <162983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.gccForLibs: use recent gcc
+Date: Sat, 12 Mar 2022 21:28:44 +0000
+Message-ID: <163044.c1065965710@nixpkgs.nixlore.dev>
+In-Reply-To: <163044@nixpkgs.nixlore.dev>
+References: <163044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162983
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163044#issuecomment-1065965710
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edb8c4d82a71f46613b5f66c9a9303190481a2aa.
+Thanks for testing.
