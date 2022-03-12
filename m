@@ -1,12 +1,12 @@
 From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 12:22:25 +0000
-Message-ID: <163612.rc825293720@nixpkgs.nixlore.dev>
-In-Reply-To: <163612.rc825292518@nixpkgs.nixlore.dev>
-References: <163612@nixpkgs.nixlore.dev> <163612.rc825292518@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 12:22:48 +0000
+Message-ID: <163612.rc825293771@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.rc825292443@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.rc825292443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825293720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825293771
 X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,29 +1,30 @@
 > [...]
 >  
->    pname = "sipp";
->  
 >    src = fetchurl {
 > -    url = "https://github.com/SIPp/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
 > -    sha256 = "1fx1iy2n0m2kr91n1ii30frbscq375k3lqihdgvrqxn0zq8pnzp4";
 > +    url =
 > +      "https://github.com/SIPp/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-alYOg6/5gvMx3byt+zvVMMWJbNW3V91utoITPMhg7LE=";
+>    };
 
-Updated
+now included
