@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flat-remix-gtk: 20220215 -> 20220310
-Date: Sat, 12 Mar 2022 10:12:47 +0000
-Message-ID: <163808.patch.9533b97a8c72@nixpkgs.nixlore.dev>
-In-Reply-To: <163808@nixpkgs.nixlore.dev>
-References: <163808@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-21.11] Linux kernels 2022-03-11
+Date: Sat, 12 Mar 2022 10:15:42 +0000
+Message-ID: <163809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163808/commits/9533b97a8c729b55571fde0c88813bf22e281884
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163809
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/flat-remix-gtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #163782.
 
-diff --git a/pkgs/data/themes/flat-remix-gtk/default.nix b/pkgs/data/themes/flat-remix-gtk/default.nix
-index 59b2714285ed..fec900a2d7e7 100644
---- a/pkgs/data/themes/flat-remix-gtk/default.nix
-+++ b/pkgs/data/themes/flat-remix-gtk/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flat-remix-gtk";
--  version = "20220215";
-+  version = "20220310";
- 
-   src = fetchFromGitHub {
-     owner = "daniruiz";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-J9PAHQ/MbdDuX16ioQQnzZpIZs/NJVkJjLL4nfaeNkU=";
-+    sha256 = "sha256-fKkqMGb1UopjM7hTTury1I3oD5AlHqKP+WLmgAZIQxo=";
-   };
- 
-   dontBuild = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163809
+base-commit: f4a235894d9a69a6be54371d5bf20ad244ea84c8
