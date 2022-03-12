@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_14.{mlir,flang}: init
-Date: Sat, 12 Mar 2022 18:09:20 +0000
-Message-ID: <163878.c1065933205@nixpkgs.nixlore.dev>
-In-Reply-To: <163878@nixpkgs.nixlore.dev>
-References: <163878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libre: 2.0.1 -> 2.6.1
+Date: Sat, 12 Mar 2022 18:09:23 +0000
+Message-ID: <163836.c1065933213@nixpkgs.nixlore.dev>
+In-Reply-To: <163836@nixpkgs.nixlore.dev>
+References: <163836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163878#issuecomment-1065933205
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163836#issuecomment-1065933213
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Put these in 'tools' since while MLIR is largely a library here, it's not a runtime library like the others.
+@ofborg build baresip
