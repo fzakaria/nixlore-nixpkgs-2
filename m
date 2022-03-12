@@ -1,27 +1,32 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pounce: init module
-Date: Sat, 12 Mar 2022 16:27:15 +0000
-Message-ID: <163862.rc825321886@nixpkgs.nixlore.dev>
-In-Reply-To: <163862.patch.73f40c4a81fe@nixpkgs.nixlore.dev>
-References: <163862@nixpkgs.nixlore.dev> <163862.patch.73f40c4a81fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add xschem and gaw
+Date: Sat, 12 Mar 2022 16:27:58 +0000
+Message-ID: <163849.rc825321966@nixpkgs.nixlore.dev>
+In-Reply-To: <163849.patch.a40de4b14681@nixpkgs.nixlore.dev>
+References: <163849@nixpkgs.nixlore.dev> <163849.patch.a40de4b14681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163862#discussion_r825321886
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163849#discussion_r825321966
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pounce.nix b/nixos/modules/services/networking/pounce.nix
-> @@ -0,0 +1,224 @@
+> diff --git a/pkgs/applications/science/electronics/xschem/default.nix b/pkgs/applications/science/electronics/xschem/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +         Where pounce should listen for incoming connections
-> +        '';
-> +      };
+> +  pname = "xschem";
+> +  version = "3.0.0";
 > +
-> +      hostPort = mkOption {
-> +        type = types.int;
-> +        default = 6697;
-> +        description = ''
+> +  src = fetchFromGitHub {
+> +      owner = "StefanSchippers";
+> +      repo = "xschem";
+> +      rev = "${version}";
+> +      sha256 = "sha256-C57jo8tAbiqQAgf4Xp2lpFGOr6F1knPpFcYxPiqSM4k=";
 
-missing description (multiple occurences in this file)
+```suggestion
+    owner = "StefanSchippers";
+    repo = "xschem";
+    rev = version;
+    sha256 = "sha256-C57jo8tAbiqQAgf4Xp2lpFGOr6F1knPpFcYxPiqSM4k=";
+```
