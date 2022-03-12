@@ -1,17 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file-roller: 3.40.0 -> 3.41.90
-Date: Sat, 12 Mar 2022 12:24:22 +0000
-Message-ID: <163814.c1065874427@nixpkgs.nixlore.dev>
-In-Reply-To: <163814@nixpkgs.nixlore.dev>
-References: <163814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
+Date: Sat, 12 Mar 2022 12:26:26 +0000
+Message-ID: <163612.rc825294174@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.rc825292744@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.rc825292744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163814#issuecomment-1065874427
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825294174
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This breaks pantheon.file-roller and it should be okay to just drop all elementary specific stuff and alias pantheon.file-roller to the vanilla one.
+> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
+> @@ -1,29 +1,30 @@
+> [...]
+> -    cp pcap/* $out/share/pcap
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv sipp $out/bin
+>    '';
+>  
+> -  buildInputs = [ncurses libpcap];
+> +  buildInputs = [ ncurses libpcap cmake openssl git ];
 
-Actually I almost forget to do that, I opened #163828.
+Nice additions. Should I either incorporate those in my commit and add you as co-author or rather commit your suggestions from github? I'm new to this kind of workflow 😄🤷‍♂️
