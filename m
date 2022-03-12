@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-todo: unstable-2022-02-01 -> unstable-2022-03-11
-Date: Sat, 12 Mar 2022 14:04:31 +0000
-Message-ID: <163755.merged.1647093871@nixpkgs.nixlore.dev>
-In-Reply-To: <163755@nixpkgs.nixlore.dev>
-References: <163755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [gnome] Pantheon: drop dark style preference patch part 1
+Date: Sat, 12 Mar 2022 14:12:54 +0000
+Message-ID: <163828.c1065890512@nixpkgs.nixlore.dev>
+In-Reply-To: <163828@nixpkgs.nixlore.dev>
+References: <163828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163828#issuecomment-1065890512
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a610331778b6c7160b66f160bb0fc42a3da20a38.
+Weird, I would expect it to. But testing it in GNOME VM, switching to dark in Appearance panel of the Control Center does not make it Evince dark and File-Roller crashed for me.
