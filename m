@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "fish: 3.3.1 -> 3.4.0"
-Date: Sat, 12 Mar 2022 21:34:57 +0000
-Message-ID: <163904.r908057418@nixpkgs.nixlore.dev>
-In-Reply-To: <163904@nixpkgs.nixlore.dev>
-References: <163904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: 1.8.20 -> 1.9.3
+Date: Sat, 12 Mar 2022 21:35:34 +0000
+Message-ID: <163718.c1065966632@nixpkgs.nixlore.dev>
+In-Reply-To: <163718@nixpkgs.nixlore.dev>
+References: <163718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163904#pullrequestreview-908057418
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163718#issuecomment-1065966632
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How many cores do you have?
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Only 8.
+
+If it is safer to build sequentially, I can add it back.
