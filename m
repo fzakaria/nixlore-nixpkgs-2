@@ -1,44 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] cudatoolkit: expose compute-sanitizer, nsys utilities
-Date: Wed, 09 Mar 2022 02:13:51 +0000
-Message-ID: <153542.c1062484460@nixpkgs.nixlore.dev>
-In-Reply-To: <153542@nixpkgs.nixlore.dev>
-References: <153542@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 00:54:39 +0000
+Message-ID: <153542.rc825215811@nixpkgs.nixlore.dev>
+In-Reply-To: <153542.rc822124284@nixpkgs.nixlore.dev>
+References: <153542@nixpkgs.nixlore.dev> <153542.rc822124284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153542#issuecomment-1062484460
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153542#discussion_r825215811
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a build error:
-```
-❯ nix-build --option substituters "" \
--A cudatoolkit_11_0 \
--A cudatoolkit_11_1 \
--A cudatoolkit_11_2 \
--A cudatoolkit_11_3 \
--A cudatoolkit_11_4 \
--A cudatoolkit_11_5
-...
-trying https://mirrors.kernel.org/gentoo/distfiles/mime-types-9.tar.bz2
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0   369    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download mime-types-9 from any mirror
-error: builder for '/nix/store/sxa6kjmihnlj4a2mp3iphhvkf9q5zavh-mime-types-9.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://mirrors.kernel.org/gentoo/distfiles/mime-types-9.tar.bz2
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0   369    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download mime-types-9 from any mirror
-       For full logs, run 'nix log /nix/store/sxa6kjmihnlj4a2mp3iphhvkf9q5zavh-mime-types-9.drv'.
-...
-```
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -119,6 +119,12 @@ stdenv.mkDerivation rec {
+> [...]
+>        done
+>        mv pkg/builds/cuda_nvcc/nvvm $out/nvvm
+> +
+> +      mv pkg/builds/cuda_sanitizer_api $out/cuda_sanitizer_api
+> +      ln -s $out/cuda_sanitizer_api/compute-sanitizer/compute-sanitizer $out/bin/compute-sanitizer
+> +
+> +      mv pkg/builds/nsight_systems/target-linux-x64 $out/target-linux-x64
+> +      mv pkg/builds/nsight_systems/host-linux-x64 $out/host-linux-x64
 
-Would you mind rebasing onto the latest master to see if that fixes it? Build failure doesn't seem to be your fault.
+Thanks, I think you're right that we can support nsys for >=10.0 and [compute-sanitizer for >=10.1](https://docs.nvidia.com/compute-sanitizer/ReleaseNotes/index.html#updates-2019-1).
