@@ -1,27 +1,36 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 12:26:26 +0000
-Message-ID: <163612.rc825294174@nixpkgs.nixlore.dev>
-In-Reply-To: <163612.rc825292744@nixpkgs.nixlore.dev>
-References: <163612@nixpkgs.nixlore.dev> <163612.rc825292744@nixpkgs.nixlore.dev>
+Subject: srcml 0.9.5_beta outdated.
+Date: Sat, 12 Mar 2022 12:30:49 +0000
+Message-ID: <163830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825294174
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163830
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
-> @@ -1,29 +1,30 @@
-> [...]
-> -    cp pcap/* $out/share/pcap
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv sipp $out/bin
->    '';
->  
-> -  buildInputs = [ncurses libpcap];
-> +  buildInputs = [ ncurses libpcap cmake openssl git ];
+###### Checklist
 
-Nice additions. Should I either incorporate those in my commit and add you as co-author or rather commit your suggestions from github? I'm new to this kind of workflow 😄🤷‍♂️
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: srcml
+
+current version: 0.9.5_beta
+desired version: 1.0.0
+
+###### Notify maintainers
+
+maintainers: @leenaars
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+Also, possibly move it from `version-management` to another directory, as this is clearly not a version management program. Instead, it is a code analysis program.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/163830
