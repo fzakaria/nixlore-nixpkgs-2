@@ -1,85 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pysigma-pipeline-crowdstrike: init at 0.1.3
-Date: Sat, 12 Mar 2022 11:20:38 +0000
-Message-ID: <163819.patch.a5615d445e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sigma-cli: init at 0.3.0
+Date: Sat, 12 Mar 2022 11:20:39 +0000
+Message-ID: <163819.patch.2e0fce9838a2@nixpkgs.nixlore.dev>
 In-Reply-To: <163819@nixpkgs.nixlore.dev>
 References: <163819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163819/commits/a5615d445e24762dbafb467adedb0c51ca3b48d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163819/commits/2e0fce9838a21f5e070ac5ac70c8ba10940202ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pysigma-pipeline-crowdstrike/default.nix  | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix
+ pkgs/tools/security/sigma-cli/default.nix | 50 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/security/sigma-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix b/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix
+diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
 new file mode 100644
-index 000000000000..22f589d3b149
+index 000000000000..3bf4e7889124
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysigma-pipeline-crowdstrike/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/tools/security/sigma-cli/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, pysigma
-+, pytestCheckHook
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pysigma-pipeline-crowdstrike";
-+  version = "0.1.3";
++python3.pkgs.buildPythonApplication rec {
++  pname = "sigma-cli";
++  version = "0.3.0";
 +  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "SigmaHQ";
-+    repo = "pySigma-pipeline-crowdstrike";
++    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-JNJHKydMzKreN+6liLlGMT1CFBUr/IX8Ah+exddKR3g=";
++    hash = "sha256-Nfd78Y35naDTzwodcdvJr/02CptcHxS717VGsR/QOuI=";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    poetry-core
 +  ];
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
++    click
++    prettytable
 +    pysigma
++    pysigma-backend-splunk
++    pysigma-pipeline-crowdstrike
++    pysigma-pipeline-sysmon
 +  ];
 +
-+  checkInputs = [
++  checkInputs = with python3.pkgs; [
 +    pytestCheckHook
 +  ];
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'prettytable = "^3.1.1"' 'prettytable = "*"'
++  '';
++
 +  pythonImportsCheck = [
-+    "sigma.pipelines.crowdstrike"
++    "sigma.cli"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library to support CrowdStrike pipeline for pySigma";
-+    homepage = "https://github.com/SigmaHQ/pySigma-pipeline-crowdstrike";
-+    license = with licenses; [ lgpl21Only ];
++    description = "Sigma command line interface";
++    homepage = "https://github.com/SigmaHQ/sigma-cli";
++    license = with licenses; [ lgpl21Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b3ea00bbab91..dbe8150c54e6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7651,6 +7651,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d3698945c82..5497af8c0845 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9831,6 +9831,8 @@ with pkgs;
  
-   pysigma-backend-splunk = callPackage ../development/python-modules/pysigma-backend-splunk { };
+   slither-analyzer = with python3Packages; toPythonApplication slither-analyzer;
  
-+  pysigma-pipeline-crowdstrike = callPackage ../development/python-modules/pysigma-pipeline-crowdstrike { };
++  sigma-cli = callPackage ../tools/security/sigma-cli { };
 +
-   pysigma-pipeline-sysmon = callPackage ../development/python-modules/pysigma-pipeline-sysmon { };
+   signify = callPackage ../tools/security/signify { };
  
-   pysignalclirestapi = callPackage ../development/python-modules/pysignalclirestapi { };
+   # aka., pgp-tools
