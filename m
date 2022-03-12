@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xschem and gaw
-Date: Sat, 12 Mar 2022 16:28:01 +0000
-Message-ID: <163849.rc825321968@nixpkgs.nixlore.dev>
-In-Reply-To: <163849.patch.a40de4b14681@nixpkgs.nixlore.dev>
-References: <163849@nixpkgs.nixlore.dev> <163849.patch.a40de4b14681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pounce: init module
+Date: Sat, 12 Mar 2022 16:28:07 +0000
+Message-ID: <163862.rc825321977@nixpkgs.nixlore.dev>
+In-Reply-To: <163862.patch.73f40c4a81fe@nixpkgs.nixlore.dev>
+References: <163862@nixpkgs.nixlore.dev> <163862.patch.73f40c4a81fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163849#discussion_r825321968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163862#discussion_r825321977
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/xschem/default.nix b/pkgs/applications/science/electronics/xschem/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/modules/services/networking/pounce.nix b/nixos/modules/services/networking/pounce.nix
+> @@ -0,0 +1,224 @@
 > [...]
-> +, libXpm
-> +, pkg-config
-> +, tcl
-> +, tk
-> +}:
+> +      };
 > +
-> +stdenv.mkDerivation rec {
-> +
+> +      ircHost = mkOption {
+> +        type = types.str;
+> +        example = "irc.libera.chat";
+> +        default = "";
+> +        description = ''
+> +          IRC channel
 
-```suggestion
-```
+host, or channel? what does this option do?
