@@ -1,42 +1,55 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [gnome] Pantheon: drop dark style preference patch part 1
-Date: Sat, 12 Mar 2022 12:20:33 +0000
-Message-ID: <163828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.epiphany: drop dark style preference patch
+Date: Sat, 12 Mar 2022 12:20:34 +0000
+Message-ID: <163828.patch.e9b8dc08faf8@nixpkgs.nixlore.dev>
+In-Reply-To: <163828@nixpkgs.nixlore.dev>
+References: <163828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163828/commits/e9b8dc08faf8b8501325bbf778b724ad4d32ce19
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Those patches no longer applies ~~and we no longer need them~~ (?).
-This is part 1 because looks like we need to bump `libarchive` first (in staging-next) before bumping `evince`...
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The vanilla epiphany already support dark style
+preference in Pantheon, so no need to keep the patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163828
-base-commit: b9695eb351d4715c4b9d4bb239856d8c6fbad989
+ pkgs/desktops/gnome/core/epiphany/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index 594b9ef7d2ff..1939aadb1f5d 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -11,7 +11,6 @@
+ , icu
+ , wrapGAppsHook
+ , gnome
+-, pantheon
+ , libportal-gtk3
+ , libxml2
+ , libxslt
+@@ -52,13 +51,6 @@ stdenv.mkDerivation rec {
+     # Pantheon specific patches for epiphany
+     # https://github.com/elementary/browser
+     #
+-    # Make this respect dark mode settings from Pantheon
+-    # https://github.com/elementary/browser/pull/21
+-    # https://github.com/elementary/browser/pull/41
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/elementary/browser/cc17559a7ac6effe593712b4f3d0bbefde6e3b62/dark-style.patch";
+-      sha256 = "sha256-RzMUc9P51UN3tRFefzRtMniXR9duOOmLj5eu5gL2TEQ=";
+-    })
+     # Patch to unlink nav buttons
+     # https://github.com/elementary/browser/pull/18
+     (fetchpatch {
+@@ -110,8 +102,6 @@ stdenv.mkDerivation rec {
+     p11-kit
+     sqlite
+     webkitgtk
+-  ] ++ lib.optionals withPantheon [
+-    pantheon.granite
+   ];
+ 
+   # Tests need an X display
