@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkip: 0.18.1 -> 0.19.0
-Date: Sat, 12 Mar 2022 09:11:19 +0000
-Message-ID: <163742.merged.1647076279@nixpkgs.nixlore.dev>
-In-Reply-To: <163742@nixpkgs.nixlore.dev>
-References: <163742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdk-go: 1.0.5 -> 1.0.6
+Date: Sat, 12 Mar 2022 09:11:41 +0000
+Message-ID: <163735.r907975781@nixpkgs.nixlore.dev>
+In-Reply-To: <163735@nixpkgs.nixlore.dev>
+References: <163735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163735#pullrequestreview-907975781
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53cb8e187b47f260cc027261686c561e51a10318.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
