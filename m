@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 12:08:56 +0000
-Message-ID: <163612.rc825292527@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 12:09:31 +0000
+Message-ID: <163612.rc825292594@nixpkgs.nixlore.dev>
 In-Reply-To: <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
 References: <163612@nixpkgs.nixlore.dev> <163612.patch.c16653f880db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825292527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825292594
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,29 +1,30 @@
 > -{lib, stdenv, fetchurl, ncurses, libpcap }:
 > +{ lib, stdenv, fetchurl, ncurses, libpcap, cmake, openssl, git }:
->  
->  stdenv.mkDerivation rec {
-> -  version = "3.6.0";
-> +  version = "3.6.1";
->  
->    pname = "sipp";
 
 ```suggestion
-  pname = "sipp";
-  version = "3.6.1";
+{ lib, stdenv, fetchurl, ncurses, libpcap, cmake, openssl, git, lksctp-tools }:
 ```
