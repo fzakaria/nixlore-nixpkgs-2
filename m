@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e2fsprogs: build fuse2fs and add output for fuse2fs
-Date: Sat, 12 Mar 2022 18:30:08 +0000
-Message-ID: <163882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e2fsprogs: build fuse2fs and add output for fuse2fs
+Date: Sat, 12 Mar 2022 18:30:09 +0000
+Message-ID: <163882.patch.b7dcb6e2c70d@nixpkgs.nixlore.dev>
+In-Reply-To: <163882@nixpkgs.nixlore.dev>
+References: <163882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163882/commits/b7dcb6e2c70d9e2ed06a17d0ba728f156943c080
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -49,31 +51,60 @@ after fuse dep
 16M	/nix/store/4s21k8k7p1mfik0b33r2spq5hq7774k1-glibc-2.33-108
 36M	total
 
-###### Description of changes
-adds a fuse2fs output closes https://github.com/NixOS/nixpkgs/issues/163881
+e2fsprogs: build fuse2fs on linux only
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the fuse for macos might be broken
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163882
-base-commit: ac371a24667a1a5d879a1409edb89ca0f224f918
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 11 +++++++++--
+ pkgs/top-level/aliases.nix                   |  1 +
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 6fbc0b9b45f2..d4c4738be751 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, buildPackages, fetchurl, fetchpatch, pkg-config, libuuid, gettext, texinfo
++, fuse
+ , shared ? !stdenv.hostPlatform.isStatic
+ , e2fsprogs, runCommand
+ }:
+@@ -12,11 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1fgvwbj9ihz5svzrd2l0s18k16r4qg3wimrniv71fn3vdcg0shxp";
+   };
+ 
+-  outputs = [ "bin" "dev" "out" "man" "info" ];
++  # fuse2fs adds 14mb of dependencies
++  outputs = [ "bin" "dev" "out" "man" "info" ]
++    ++ lib.optionals stdenv.isLinux [ "fuse2fs" ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ pkg-config texinfo ];
+-  buildInputs = [ libuuid gettext ];
++  buildInputs = [ libuuid gettext ]
++    ++ lib.optionals stdenv.isLinux [ fuse ];
+ 
+   # Only use glibc's __GNUC_PREREQ(X,Y) (checks if compiler is gcc version >= X.Y) when using glibc
+   patches = if stdenv.hostPlatform.libc == "glibc" then null
+@@ -62,6 +66,9 @@ stdenv.mkDerivation rec {
+     if [ -f $out/lib/${pname}/e2scrub_all_cron ]; then
+       mv $out/lib/${pname}/e2scrub_all_cron $bin/bin/
+     fi
++  '' + lib.optionalString stdenv.isLinux ''
++    mkdir -p $fuse2fs/bin
++    mv $bin/bin/fuse2fs $fuse2fs/bin/fuse2fs
+   '';
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 174d2c721993..6629edad53a1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -371,6 +371,7 @@ mapAliases ({
+   fslint = throw "fslint has been removed: end of life. Upstream recommends using czkawka (https://qarmin.github.io/czkawka/) instead"; # Added 2022-01-15
+   fuse_exfat = throw "'fuse_exfat' has been renamed to/replaced by 'exfat'"; # Converted to throw 2022-02-22
+   fuseki = throw "'fuseki' has been renamed to/replaced by 'apache-jena-fuseki'"; # Converted to throw 2022-02-22
++  fuse2fs = if stdenv.isLinux then e2fsprogs.fuse2fs else null; # Added 2022-03-27 preserve, reason: convenience, arch has a package named fuse2fs too.
+   fwupdate = throw "fwupdate was merged into fwupd"; # Added 2020-05-19
+ 
+   ### G ###
