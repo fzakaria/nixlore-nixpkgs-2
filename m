@@ -1,54 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymediaroom: 0.6.4.1 -> 0.6.5
-Date: Sat, 12 Mar 2022 11:53:44 +0000
-Message-ID: <163825.patch.fd0f34dbe6e0@nixpkgs.nixlore.dev>
-In-Reply-To: <163825@nixpkgs.nixlore.dev>
-References: <163825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-frdp: unstable-2021-10-01 -> unstable-2021-10-28
+Date: Sat, 12 Mar 2022 11:55:02 +0000
+Message-ID: <163761.r907993391@nixpkgs.nixlore.dev>
+In-Reply-To: <163761@nixpkgs.nixlore.dev>
+References: <163761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163825/commits/fd0f34dbe6e08ed08c5b387a64743a949cc7d483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163761#pullrequestreview-907993391
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymediaroom/default.nix          | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pymediaroom/default.nix b/pkgs/development/python-modules/pymediaroom/default.nix
-index e977cb23d752..f789a4cff617 100644
---- a/pkgs/development/python-modules/pymediaroom/default.nix
-+++ b/pkgs/development/python-modules/pymediaroom/default.nix
-@@ -8,14 +8,16 @@
- 
- buildPythonPackage rec {
-   pname = "pymediaroom";
--  version = "0.6.4.1";
--  disabled = pythonOlder "3.5";
-+  version = "0.6.5";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "dgomes";
-     repo = pname;
-     rev = version;
--    sha256 = "1klf2dxd8rlq3n4b9m03lzwcsasn9vi6m3hzrjqhqnprhrnp0xmy";
-+    sha256 = "sha256-iRxPCunbgU4kbTLBKNFS6IlTP/6jGoQfWx0TDqTXymE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -25,7 +27,10 @@ buildPythonPackage rec {
- 
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "pymediaroom" ];
-+
-+  pythonImportsCheck = [
-+    "pymediaroom"
-+  ];
- 
-   meta = with lib; {
-     description = "Python Remote Control for Mediaroom STB";
+Changes look okay (new signal): https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/9c15c1202ed66fe20334e33d798cc5ebd39917f0...a44d84ec687f41ad37e43697b28a018f65780780
+
+Also part of https://github.com/NixOS/nixpkgs/pull/160343 but that should not bother us.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
