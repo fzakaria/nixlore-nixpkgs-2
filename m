@@ -1,15 +1,20 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] meshcentral: 0.9.59 -> 0.9.79
-Date: Sat, 12 Mar 2022 11:04:24 +0000
-Message-ID: <163816.merged.1647083064@nixpkgs.nixlore.dev>
-In-Reply-To: <163816@nixpkgs.nixlore.dev>
-References: <163816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] meshcentral: 0.9.79 -> 0.9.98
+Date: Sat, 12 Mar 2022 11:09:47 +0000
+Message-ID: <163817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163816
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163817
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as dbb9baf72038b5d226684be74d2bf7118f9b57f0.
+Bot-based backport to `release-21.11`, triggered by a label in #163792.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163817
+base-commit: dbb9baf72038b5d226684be74d2bf7118f9b57f0
