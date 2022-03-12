@@ -1,154 +1,43 @@
-From: "Heph" <srht@mrkeebs.eu>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Added missing description to options, changed to DynamicUser and StateDirectory instead of RuntimeDirectory
-Date: Sat, 12 Mar 2022 16:11:20 +0000
-Message-ID: <163862.patch.73f40c4a81fe@nixpkgs.nixlore.dev>
-In-Reply-To: <163862@nixpkgs.nixlore.dev>
-References: <163862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-tss: 3.0.3 -> 3.2.0
+Date: Sat, 12 Mar 2022 16:17:52 +0000
+Message-ID: <163863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163862/commits/73f40c4a81fe108df6e52b363d3b8f855cc1b356
-X-GitHub-Login: heph2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163863
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/pounce.nix | 57 +++++---------------
- 1 file changed, 14 insertions(+), 43 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/pounce.nix b/nixos/modules/services/networking/pounce.nix
-index 0eac4ef457a4..525eb52a3753 100644
---- a/nixos/modules/services/networking/pounce.nix
-+++ b/nixos/modules/services/networking/pounce.nix
-@@ -6,7 +6,7 @@ let
-   cfg = config.services.pounce;
-   defaultUser = "pounce";
-   configFile = pkgs.writeText "pounce" ''
--    ${optionalString (cfg.sslCa != null) "local-ca = "+cfg.sslCa}
-+    ${optionalString (cfg.sslCa != null) "local-ca = ${cfg.sslCa}"}
-     local-host = ${cfg.hostAddress}
-     local-port = ${toString cfg.hostPort}
-     local-priv = ${cfg.sslKey}
-@@ -25,14 +25,7 @@ in
- {
-   options = {
-     services.pounce = {
--
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--        Whether to enable Pounce
--        '';
--      };
-+      enable = mkEnableOption "the Pounce IRC bouncer";
- 
-       user = mkOption {
-         default = defaultUser;
-@@ -53,18 +46,10 @@ in
-         '';
-       };
- 
--      dataDir = mkOption {
--        type = types.path;
--        default = "/var/lib/pounce";
--        description = ''
--          The data directory for pounce.
--        '';
--      };
--
-       package = mkOption {
-         type = types.package;
-         default = pkgs.pounce;
--        defaultText = "pkgs.pounce";
-+        defaultText = literalExpression "pkgs.pounce";
-         description = ''
-           Set version of pounce package to use.
-         '';
-@@ -72,16 +57,17 @@ in
- 
-       hostAddress = mkOption {
-         type = types.str;
--        default = "127.0.0.1";
-+        default = "localhost";
-         description = ''
--         Where pounce should listen for incoming connections
-+          Where pounce should listen for incoming connections.
-         '';
-       };
- 
-       hostPort = mkOption {
--        type = types.int;
-+        type = types.port;
-         default = 6697;
-         description = ''
-+          The port on which Pounce listens.
-         '';
-       };
- 
-@@ -118,15 +104,16 @@ in
-         default = null;
-         example = "/etc/pounce/libera-user.pem";
-         description = ''
--           Path to certFP certificate for login to IRC server
-+           Path to certFP certificate for login to IRC server.
-         '';
-       };
- 
--      # If you want to use password, you need to generate it with pounce -x
-       hashedPass = mkOption {
-         type = types.str;
-         default = "";
-         description = ''
-+          Use password instead of TLS certificate for login.
-+          Generate using: pounce -x
-         '';
-       };
- 
-@@ -135,7 +122,7 @@ in
-         example = "irc.libera.chat";
-         default = "";
-         description = ''
--          IRC channel
-+          IRC Host to connect.
-         '';
-       };
- 
-@@ -143,6 +130,7 @@ in
-         type = types.int;
-         default = 6697;
-         description = ''
-+          IRC Port to connect.
-         '';
-       };
- 
-@@ -197,27 +185,10 @@ in
-         Group = cfg.group;
-         ExecStart = "${pkgs.pounce}/bin/pounce ${configFile}";
-         Restart = "always";
--        RuntimeDirectory = "pounce";
--        RuntimeDirectoryMode = "0700";
-+        DynamicUser = true;
-+        StateDirectory = "pounce";
-       };
-     };
--
--    users.users = optionalAttrs (cfg.user == defaultUser) {
--      ${defaultUser} =
--        { description = "Pounce server daemon owner";
--          group = cfg.group;
--          home = cfg.dataDir;
--          isNormalUser = true;
--          createHome = true;
--        };
--      };
--
--    users.groups = optionalAttrs (cfg.user == defaultUser) {
--      ${defaultUser} =
--       {
--         members = [ defaultUser ];
--       };
--    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [ heph2 ];
+Bump tpm2-tss to its latest upstream release. Tested with `nix-build -A . systemd` with this change rebased on master.
+
+Removing myself from maintainers, I don't want to deal with derivations that have to have their changes go through staging.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163863
+base-commit: 46baf627e21a3199b56e7fef95963a9c47b06042
