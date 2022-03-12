@@ -1,15 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian depends on an electron version that is EOL
-Date: Fri, 11 Mar 2022 15:25:06 +0000
-Message-ID: <158956.c1065215467@nixpkgs.nixlore.dev>
-In-Reply-To: <158956@nixpkgs.nixlore.dev>
-References: <158956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde/plasma5: 5.23.5 -> 5.24.0
+Date: Sat, 12 Mar 2022 07:02:05 +0000
+Message-ID: <158716.c1065829733@nixpkgs.nixlore.dev>
+In-Reply-To: <158716@nixpkgs.nixlore.dev>
+References: <158716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158956#issuecomment-1065215467
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158716#issuecomment-1065829733
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any chance of a backport to 21.11? (I can do it, but will be at least a few days before I have enough free time to get around to it)
+@jansol and @peterhoeg I think what @haizaar was asking is what is the plan to move forward since the `plasma-phone-components` was removed upstream.
+
+But those links are very useful for someone trying to understand the flow :smile:
