@@ -1,29 +1,75 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] openmp: no longer broken
-Date: Sat, 12 Mar 2022 17:20:11 +0000
-Message-ID: <163868.patch.5e04d64aed16@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] openmp: tests, few failures
+Date: Sat, 12 Mar 2022 17:20:12 +0000
+Message-ID: <163868.patch.7151381aab2f@nixpkgs.nixlore.dev>
 In-Reply-To: <163868@nixpkgs.nixlore.dev>
 References: <163868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163868/commits/5e04d64aed16e8c068f7b41d2308aa450ab29dfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163868/commits/7151381aab2fab8f97033681dbb4e461b1780da1
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/14/openmp/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../compilers/llvm/14/openmp/default.nix            | 13 +++++++++----
+ .../compilers/llvm/14/openmp/run-lit-directly.patch | 12 ++++++++++++
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/14/openmp/run-lit-directly.patch
 
 diff --git a/pkgs/development/compilers/llvm/14/openmp/default.nix b/pkgs/development/compilers/llvm/14/openmp/default.nix
-index 2b580a9c169c..7add0c7ed465 100644
+index 7add0c7ed465..6ccfde29e28b 100644
 --- a/pkgs/development/compilers/llvm/14/openmp/default.nix
 +++ b/pkgs/development/compilers/llvm/14/openmp/default.nix
-@@ -50,6 +50,5 @@ stdenv.mkDerivation rec {
-     # "All of the code is dual licensed under the MIT license and the UIUC
-     # License (a BSD-like license)":
-     license = with lib.licenses; [ mit ncsa ];
--    broken = true; # TODO: gnu-install-dirs.patch fails to apply
-   };
- }
+@@ -5,6 +5,7 @@
+ , runCommand
+ , cmake
+ , llvm
++, lit
+ , clang-unwrapped
+ , perl
+ , pkg-config
+@@ -26,16 +27,20 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./gnu-install-dirs.patch
+     ./fix-find-tool.patch
++    ./run-lit-directly.patch
+   ];
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ cmake perl pkg-config clang-unwrapped ];
++  nativeBuildInputs = [ cmake perl pkg-config clang-unwrapped lit ];
+   buildInputs = [ llvm ];
+ 
+-  cmakeFlags = [
+-    "-DLIBOMPTARGET_BUILD_AMDGCN_BCLIB=OFF" # Building the AMDGCN device RTL currently fails
+-  ];
++  doCheck = true;
++  checkTarget = "check-openmp";
++
++  preCheck = ''
++    patchShebangs ../tools/archer/tests/deflake.bash
++  '';
+ 
+   meta = llvm_meta // {
+     homepage = "https://openmp.llvm.org/";
+diff --git a/pkgs/development/compilers/llvm/14/openmp/run-lit-directly.patch b/pkgs/development/compilers/llvm/14/openmp/run-lit-directly.patch
+new file mode 100644
+index 000000000000..1e952fdc36a8
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/14/openmp/run-lit-directly.patch
+@@ -0,0 +1,12 @@
++diff --git a/cmake/OpenMPTesting.cmake b/cmake/OpenMPTesting.cmake
++--- a/cmake/OpenMPTesting.cmake
+++++ b/cmake/OpenMPTesting.cmake
++@@ -185,7 +185,7 @@ function(add_openmp_testsuite target comment)
++   if (${OPENMP_STANDALONE_BUILD})
++     set(LIT_ARGS ${OPENMP_LIT_ARGS} ${ARG_ARGS})
++     add_custom_target(${target}
++-      COMMAND ${PYTHON_EXECUTABLE} ${OPENMP_LLVM_LIT_EXECUTABLE} ${LIT_ARGS} ${ARG_UNPARSED_ARGUMENTS}
+++      COMMAND ${OPENMP_LLVM_LIT_EXECUTABLE} ${LIT_ARGS} ${ARG_UNPARSED_ARGUMENTS}
++       COMMENT ${comment}
++       DEPENDS ${ARG_DEPENDS}
++       USES_TERMINAL
