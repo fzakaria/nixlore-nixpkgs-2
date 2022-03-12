@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
-Date: Sat, 12 Mar 2022 11:42:54 +0000
-Message-ID: <163612.rc825289157@nixpkgs.nixlore.dev>
+Date: Sat, 12 Mar 2022 11:43:58 +0000
+Message-ID: <163612.rc825289241@nixpkgs.nixlore.dev>
 In-Reply-To: <163612.rc825287182@nixpkgs.nixlore.dev>
 References: <163612@nixpkgs.nixlore.dev> <163612.rc825287182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825289157
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825289241
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ncurses libpcap];
 > +  buildInputs = [ ncurses libpcap cmake openssl git ];
 
-You're not supposed to omit cmake, but instead put it into `nativeBuildInputs` as opposed to `buildInputs`.
-
-I'm guessing that it uses `git describe` to find out a version number, but that is moot when using fetchurl anyway.
+Thanks. Saw your other comments after that one. Makes sense now.
