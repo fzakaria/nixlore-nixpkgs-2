@@ -1,41 +1,202 @@
-From: "steinybot" <steinybot@users.noreply.github.com>
+From: "Jason Pickens" <jasonpickensnz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: add darwin support
-Date: Sat, 12 Mar 2022 22:55:27 +0000
-Message-ID: <163915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: add darwin support
+Date: Sat, 12 Mar 2022 22:55:28 +0000
+Message-ID: <163915.patch.482d10726c94@nixpkgs.nixlore.dev>
+In-Reply-To: <163915@nixpkgs.nixlore.dev>
+References: <163915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163915/commits/482d10726c94a515091f1f1e87db8abccd8ece0e
 X-GitHub-Login: steinybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds x86_64-darwin target.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163915
-base-commit: 6885610b2044bd9a5ac1e4fedec199cc2a16ce5d
+ pkgs/games/steam/darwin.nix     | 25 ++++++++++++++++++
+ pkgs/games/steam/default.nix    |  5 ++--
+ pkgs/games/steam/linux.nix      | 43 +++++++++++++++++++++++++++++++
+ pkgs/games/steam/steam.nix      | 45 ++++-----------------------------
+ pkgs/top-level/all-packages.nix |  2 +-
+ 5 files changed, 77 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/games/steam/darwin.nix
+ create mode 100644 pkgs/games/steam/linux.nix
+
+diff --git a/pkgs/games/steam/darwin.nix b/pkgs/games/steam/darwin.nix
+new file mode 100644
+index 000000000000..176b856ccb80
+--- /dev/null
++++ b/pkgs/games/steam/darwin.nix
+@@ -0,0 +1,25 @@
++{ fetchurl, lib, meta, pname, stdenvNoCC, undmg, version }:
++
++stdenvNoCC.mkDerivation {
++  inherit pname version;
++
++  src = fetchurl {
++    url = "https://cdn.akamai.steamstatic.com/client/installer/steam.dmg";
++    sha256 = "0pja22z5vbf3v7gmb0l1mjqv9dliz0qiq9ss7w5m1114fzvq39gk";
++  };
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ undmg ];
++
++  installPhase = ''
++    mkdir -p "$out/Applications"
++    cp -r "Steam.app" "$out/Applications"
++  '';
++
++  meta = meta // {
++    platforms = [ "x86_64-darwin" ];
++    maintainers = with lib.maintainers; [ steinybot ];
++  };
++
++  passthru.run = throw "steam-run is not supported on Darwin.";
++}
+diff --git a/pkgs/games/steam/default.nix b/pkgs/games/steam/default.nix
+index 430a2b3a67de..d7a97468f471 100644
+--- a/pkgs/games/steam/default.nix
++++ b/pkgs/games/steam/default.nix
+@@ -6,11 +6,12 @@
+ let
+   steamPackagesFun = self: let
+     inherit (self) callPackage;
+-  in {
++  in rec {
+     steamArch = if stdenv.hostPlatform.system == "x86_64-linux" then "amd64"
+                 else if stdenv.hostPlatform.system == "i686-linux" then "i386"
+                 else throw "Unsupported platform: ${stdenv.hostPlatform.system}";
+ 
++    steam-main = if stdenv.isLinux then steam-fhsenv else steam;
+     steam-runtime = callPackage ./runtime.nix { };
+     steam-runtime-wrapped = callPackage ./runtime-wrapped.nix { };
+     steam = callPackage ./steam.nix { };
+@@ -29,7 +30,7 @@ let
+     selfBuildHost = pkgsBuildHost.${steamPackagesAttr};
+     selfBuildTarget = pkgsBuildTarget.${steamPackagesAttr};
+     selfHostHost = pkgsHostHost.${steamPackagesAttr};
+-    selfTargetTarget = pkgsTargetTarget.${steamPackagesAttr};
++    selfTargetTarget = pkgsTargetTarget.${steamPackagesAttr} or {};
+   };
+   keep = self: { };
+   extra = spliced0: { };
+diff --git a/pkgs/games/steam/linux.nix b/pkgs/games/steam/linux.nix
+new file mode 100644
+index 000000000000..e904b404dd12
+--- /dev/null
++++ b/pkgs/games/steam/linux.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchurl, runtimeShell, traceDeps ? false, bash, pname, version, meta }:
++
++let
++  traceLog = "/tmp/steam-trace-dependencies.log";
++
++in stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchurl {
++    # use archive url so the tarball doesn't 404 on a new release
++    url = "https://repo.steampowered.com/steam/archive/stable/steam_${version}.tar.gz";
++    sha256 = "sha256-sO07g3j1Qejato2LWJ2FrW3AzfMCcBz46HEw7aKxojQ=";
++  };
++
++  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
++
++  postInstall = ''
++    rm $out/bin/steamdeps
++    ${lib.optionalString traceDeps ''
++      cat > $out/bin/steamdeps <<EOF
++      #!${runtimeShell}
++      echo \$1 >> ${traceLog}
++      cat \$1 >> ${traceLog}
++      echo >> ${traceLog}
++      EOF
++      chmod +x $out/bin/steamdeps
++    ''}
++
++    # install udev rules
++    mkdir -p $out/etc/udev/rules.d/
++    cp ./subprojects/steam-devices/*.rules $out/etc/udev/rules.d/
++    substituteInPlace $out/etc/udev/rules.d/60-steam-input.rules \
++      --replace "/bin/sh" "${bash}/bin/bash"
++
++    # this just installs a link, "steam.desktop -> /lib/steam/steam.desktop"
++    rm $out/share/applications/steam.desktop
++    sed -e 's,/usr/bin/steam,steam,g' steam.desktop > $out/share/applications/steam.desktop
++  '';
++
++  meta = with lib; meta // {
++    maintainers = with maintainers; [ jagajaga jonringer ];
++  };
++}
+diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+index 88e2473801a0..38f80b88e290 100644
+--- a/pkgs/games/steam/steam.nix
++++ b/pkgs/games/steam/steam.nix
+@@ -1,48 +1,13 @@
+-{ lib, stdenv, fetchurl, runtimeShell, traceDeps ? false, bash }:
++{ callPackage, lib, stdenv }:
+ 
+ let
+-  traceLog = "/tmp/steam-trace-dependencies.log";
++  package = if stdenv.isLinux then ./linux.nix else ./darwin.nix;
++in callPackage package {
+   version = "1.0.0.74";
+-
+-in stdenv.mkDerivation {
+   pname = "steam-original";
+-  inherit version;
+-
+-  src = fetchurl {
+-    # use archive url so the tarball doesn't 404 on a new release
+-    url = "https://repo.steampowered.com/steam/archive/stable/steam_${version}.tar.gz";
+-    sha256 = "sha256-sO07g3j1Qejato2LWJ2FrW3AzfMCcBz46HEw7aKxojQ=";
+-  };
+-
+-  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+-
+-  postInstall = ''
+-    rm $out/bin/steamdeps
+-    ${lib.optionalString traceDeps ''
+-      cat > $out/bin/steamdeps <<EOF
+-      #!${runtimeShell}
+-      echo \$1 >> ${traceLog}
+-      cat \$1 >> ${traceLog}
+-      echo >> ${traceLog}
+-      EOF
+-      chmod +x $out/bin/steamdeps
+-    ''}
+-
+-    # install udev rules
+-    mkdir -p $out/etc/udev/rules.d/
+-    cp ./subprojects/steam-devices/*.rules $out/etc/udev/rules.d/
+-    substituteInPlace $out/etc/udev/rules.d/60-steam-input.rules \
+-      --replace "/bin/sh" "${bash}/bin/bash"
+-
+-    # this just installs a link, "steam.desktop -> /lib/steam/steam.desktop"
+-    rm $out/share/applications/steam.desktop
+-    sed -e 's,/usr/bin/steam,steam,g' steam.desktop > $out/share/applications/steam.desktop
+-  '';
+-
+-  meta = with lib; {
++  meta = {
+     description = "A digital distribution platform";
+     homepage = "https://store.steampowered.com/";
+-    license = licenses.unfreeRedistributable;
+-    maintainers = with maintainers; [ jagajaga jonringer ];
++    license = lib.licenses.unfreeRedistributable;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 14b813124822..4a34a486929f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31547,7 +31547,7 @@ with pkgs;
+     buildFHSUserEnv = buildFHSUserEnvBubblewrap;
+   });
+ 
+-  steam = steamPackages.steam-fhsenv;
++  steam = steamPackages.steam-main;
+ 
+   steam-run = steam.run;
+ 
