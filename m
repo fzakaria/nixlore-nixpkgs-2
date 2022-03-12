@@ -1,114 +1,39 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudatoolkit: cuda-memcheck broken
-Date: Sat, 12 Mar 2022 03:28:59 +0000
-Message-ID: <163739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eksctl: 0.86.0 -> 0.87.0
+Date: Sat, 12 Mar 2022 03:39:23 +0000
+Message-ID: <163740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163739
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163740
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `cuda-memcheck` binary included with `cudatoolkit` fails to produce the expected output, instead printing `Internal error (7)`.
+###### Description of changes
 
-### Steps To Reproduce
-The following example (from the [cuda-memcheck docs](https://docs.nvidia.com/cuda/cuda-memcheck/index.html#example-use-of-memcheck)), when run under `cuda-memcheck`, does not produce the [expected output](https://docs.nvidia.com/cuda/cuda-memcheck/index.html#memcheck-demo-output-with-memcheck-release-build):
-```cuda
-#include <stdio.h>
+###### Things done
 
-__device__ int x;
-
-__global__ void unaligned_kernel(void) {
-    *(int*) ((char*)&x + 1) = 42;
-}
-
-__device__ void out_of_bounds_function(void) {
-    *(int*) 0x87654320 = 42;
-}
-
-__global__ void out_of_bounds_kernel(void) {
-    out_of_bounds_function();
-}
-
-void run_unaligned(void) {
-    printf("Running unaligned_kernel\n");
-    unaligned_kernel<<<1,1>>>();
-    printf("Ran unaligned_kernel: %s\n",
-    cudaGetErrorString(cudaGetLastError()));
-    printf("Sync: %s\n", cudaGetErrorString(cudaDeviceSynchronize()));
-}
-
-void run_out_of_bounds(void) {
-    printf("Running out_of_bounds_kernel\n");
-    out_of_bounds_kernel<<<1,1>>>();
-    printf("Ran out_of_bounds_kernel: %s\n",
-    cudaGetErrorString(cudaGetLastError()));
-    printf("Sync: %s\n", cudaGetErrorString(cudaDeviceSynchronize()));
-}
-
-int main() {
-    int *devMem;
-
-    printf("Mallocing memory\n");
-    cudaMalloc((void**)&devMem, 1024);
-
-    run_unaligned();
-    run_out_of_bounds();
-
-    cudaDeviceReset();
-    cudaFree(devMem);
-
-    return 0;
-}
-```
-To reproduce:
-```console
-$ nix-shell --pure -p cudatoolkit_10_1 --command "nvcc memcheck_demo.cu && LD_LIBRARY_PATH=/run/opengl-driver/lib ./a.out"
-Mallocing memory
-Running unaligned_kernel
-Ran unaligned_kernel: no error
-Sync: misaligned address
-Running out_of_bounds_kernel
-Ran out_of_bounds_kernel: misaligned address
-Sync: misaligned address
-```
-(Note: if the `LD_LIBRARY_PATH` setting is removed, this fails with `CUDA driver version is insufficient for CUDA runtime version`)
-
-The above output is [as expected](https://docs.nvidia.com/cuda/cuda-memcheck/index.html#memcheck-demo-output). But when run under cuda-memcheck, errors are not detected and the message `Internal Error (7)` is printed:
-```console
-$ nix-shell --pure -p cudatoolkit_11_6 --command "nvcc memcheck_demo.cu && LD_LIBRARY_PATH=/run/opengl-driver/lib cuda-memcheck a.out"
-========= CUDA-MEMCHECK
-========= This tool is deprecated and will be removed in a future release of the CUDA toolkit
-========= Please use the compute-sanitizer tool as a drop-in replacement
-Mallocing memory
-Running unaligned_kernel
-Ran unaligned_kernel: no error
-Sync: no error
-Running out_of_bounds_kernel
-Ran out_of_bounds_kernel: no error
-Sync: misaligned address
-========= Internal error (7)
-========= No CUDA-MEMCHECK results found
-```
-This reproduction works for other versions of cudatoolkit I tried (e.g. 11.5, 10.1).
-
-### Expected behavior
-The cuda-memcheck binary should produce the [expected output](https://docs.nvidia.com/cuda/cuda-memcheck/index.html#memcheck-demo-output-with-memcheck-release-build) when run on the example. In particular, it should not print `Internal error (7)`.
-
-### Notify maintainers
-[@NixOS/cuda-maintainers](https://github.com/orgs/NixOS/teams/cuda-maintainers)
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.25, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.6.1`
- - channels(matt): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/163739
+GitHub: https://github.com/NixOS/nixpkgs/pull/163740
+base-commit: 963a524d9313f84d640bf59868e8df3fb8141481
