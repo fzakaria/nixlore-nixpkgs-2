@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] looking-glass-client: disable native optimizations
-Date: Sat, 12 Mar 2022 16:15:39 +0000
-Message-ID: <162856.merged.1647101739@nixpkgs.nixlore.dev>
-In-Reply-To: <162856@nixpkgs.nixlore.dev>
-References: <162856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] netbox: init at 3.1.10
+Date: Sat, 12 Mar 2022 16:20:27 +0000
+Message-ID: <162624.rc825321036@nixpkgs.nixlore.dev>
+In-Reply-To: <162624.patch.dbd49febb5c5@nixpkgs.nixlore.dev>
+References: <162624@nixpkgs.nixlore.dev> <162624.patch.dbd49febb5c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162856
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162624#discussion_r825321036
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 3fc870f5a912d0c76bf8035349cedb9f9cef959a.
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -0,0 +1,227 @@
+> [...]
+> +  pkg = (pkgs.netbox.overrideAttrs (old: {
+> +    installPhase = old.installPhase + ''
+> +      ln -s ${configFile} $out/opt/netbox/netbox/netbox/configuration.py
+> +    '' + optionalString cfg.enableLdap ''
+> +      ln -s ${ldapConfigPath} $out/opt/netbox/netbox/netbox/ldap_config.py
+> +    '';
+> +  })).override {
+> +    plugins = ps: ((cfg.plugins ps)
+
+At some point, we will have to think on how we want to configure plugins, see: <https://github.com/N-Multifibra/netbox-proxbox> but I think for now, it's okay.
