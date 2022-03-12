@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-texttospeech: 2.10.2 -> 2.11.0
-Date: Sat, 12 Mar 2022 18:03:48 +0000
-Message-ID: <163877.patch.c451480cb1ff@nixpkgs.nixlore.dev>
-In-Reply-To: <163877@nixpkgs.nixlore.dev>
-References: <163877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvmPackages_14.{mlir,flang}: init
+Date: Sat, 12 Mar 2022 18:08:13 +0000
+Message-ID: <163878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163877/commits/c451480cb1ffbd08b9f176c80bae787393c12e63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163878
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index 73c09e61c7cb..a7c49f0cabe9 100644
---- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-texttospeech";
--  version = "2.10.2";
-+  version = "2.11.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-EykIDxoO8ePp4hLtINTz/RahfS4KU7GhwS4gkMBA32w=";
-+    sha256 = "sha256-UJSP3a9G6k1arMpoh4/rWrnR4gYtPW6d6LGwWuk5WGg=";
-   };
- 
-   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
+Add packages for MLIR and Flang.
+
+MLIR: https://mlir.llvm.org/
+Flang: https://flang.llvm.org/docs/
+
+Mostly came for packaging MLIR, but flang is nice to have and helps
+check that the produced MLIR package is functional.
+
+Note that (for now) using flang to produce binaries requires `gfortran`
+available as well.
+
+Editor bits for MLIR are installed as well as mlir-lsp-server.
+
+Includes some of the `runners` for MLIR which are at least neat and while don't
+significantly increase closure size, might be a liability should this
+end up a dependency of something lighter (size or portability).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163878
+base-commit: 516a2c46638216951f9f3d8c58eb5dcea52b95ce
