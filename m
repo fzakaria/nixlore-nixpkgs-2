@@ -1,15 +1,29 @@
-From: "barinov274" <barinov274@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unigine-superposition: init at 1.1
-Date: Sat, 12 Mar 2022 12:39:47 +0000
-Message-ID: <163820.closed.1647088787@nixpkgs.nixlore.dev>
-In-Reply-To: <163820@nixpkgs.nixlore.dev>
-References: <163820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
+Date: Sat, 12 Mar 2022 12:44:58 +0000
+Message-ID: <163612.rc825297597@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.rc825292744@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.rc825292744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163820
-X-GitHub-Login: barinov274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825297597
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
+> @@ -1,29 +1,30 @@
+> [...]
+> -    cp pcap/* $out/share/pcap
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv sipp $out/bin
+>    '';
+>  
+> -  buildInputs = [ncurses libpcap];
+> +  buildInputs = [ ncurses libpcap cmake openssl git ];
+
+Feel free to add me as co-author.
+
+> Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
