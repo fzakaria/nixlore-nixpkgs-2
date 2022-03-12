@@ -1,17 +1,27 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efm-langserver: 0.0.40 -> 0.0.41
-Date: Sat, 12 Mar 2022 12:02:29 +0000
-Message-ID: <163780.r907993946@nixpkgs.nixlore.dev>
-In-Reply-To: <163780@nixpkgs.nixlore.dev>
-References: <163780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.6.0 -> 3.6.1
+Date: Sat, 12 Mar 2022 12:06:49 +0000
+Message-ID: <163612.rc825292341@nixpkgs.nixlore.dev>
+In-Reply-To: <163612.rc825290819@nixpkgs.nixlore.dev>
+References: <163612@nixpkgs.nixlore.dev> <163612.rc825290819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163780#pullrequestreview-907993946
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163612#discussion_r825292341
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/sipp/default.nix b/pkgs/development/tools/misc/sipp/default.nix
+> @@ -1,29 +1,30 @@
+> [...]
+>  
+> -  postInstall = ''
+> -    mkdir -pv $out/share/pcap
+> -    cp pcap/* $out/share/pcap
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv sipp $out/bin
+>    '';
 
-Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
+And I've confirmed it isn't.
