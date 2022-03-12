@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-gammactl: init at unstable-2021-09-13
-Date: Fri, 11 Mar 2022 23:51:54 +0000
-Message-ID: <163388.rc825197826@nixpkgs.nixlore.dev>
-In-Reply-To: <163388.patch.1b095174cc0f@nixpkgs.nixlore.dev>
-References: <163388@nixpkgs.nixlore.dev> <163388.patch.1b095174cc0f@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Sat, 12 Mar 2022 00:05:35 +0000
+Message-ID: <163066.c1065686422@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163388#discussion_r825197826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1065686422
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wl-gammactl/default.nix b/pkgs/tools/wayland/wl-gammactl/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  buildInputs = [ wayland wlroots gtk3 ];
-> +
-> +  postUnpack = ''
-> +    rmdir source/wlr-protocols
-> +    ln -s ${wlr-protocols}/share/wlr-protocols source
-> +  '';
-> +
-> +  patchPhase = ''
+Right, so this is the point where we have to make wireplumber configurable via nix. There has been [some work](https://github.com/NixOS/nixpkgs/issues/106128#issuecomment-922523346) towards that but the lua system maps rather badly to nix so nothing in nixpkgs yet.
 
-```suggestion
-  postPatch = ''
-```
+As an interim solution I think we should add an assert that tells people to manually switch back to media-session if they have both wireplumber and pulseaudio enabled?
