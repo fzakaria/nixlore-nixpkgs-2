@@ -1,27 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-music-kontrollers: init
-Date: Sat, 12 Mar 2022 09:16:33 +0000
-Message-ID: <106822.rc825273591@nixpkgs.nixlore.dev>
-In-Reply-To: <106822.rc825206014@nixpkgs.nixlore.dev>
-References: <106822@nixpkgs.nixlore.dev> <106822.rc825206014@nixpkgs.nixlore.dev>
+Date: Sun, 13 Mar 2022 20:05:09 +0000
+Message-ID: <106822.rc825497196@nixpkgs.nixlore.dev>
+In-Reply-To: <106822.patch.3de1c0516f8b@nixpkgs.nixlore.dev>
+References: <106822@nixpkgs.nixlore.dev> <106822.patch.3de1c0516f8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r825273591
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r825497196
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/open-music-kontrollers/synthpod.nix b/pkgs/applications/audio/open-music-kontrollers/synthpod.nix
-> @@ -0,0 +1,13 @@
-> [...]
-> +callPackage ./generic.nix (args // rec {
-> +  pname = "synthpod";
-> +  version = "unstable-2021-10-22";
-> +
-> +  url = "https://git.open-music-kontrollers.ch/lv2/synthpod/snapshot/synthpod-6f284bdad882037a522c120af92b96d8abf2de60.tar.xz";
-> +  sha256 = "sha256-59WBlOKum5Pcmq2CfFfRHCNEa8uPCoBk0kSjFlIcypw=";
-> +
-> +  additionalBuildInputs = [ lilv libjack2 alsaLib zita-alsa-pcmi libxcb xcbutilxrm sratom gtk2 gtk3 qt4 qt5.qtbase qt5.wrapQtAppsHook  libvterm-neovim robodoc cmake ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28065,6 +28065,20 @@ with pkgs;
+>  
+>    openjump = callPackage ../applications/misc/openjump { };
+>  
+> +  open-music-kontrollers = lib.recurseIntoAttrs {
+> +    eteroj = callPackage ../applications/audio/open-music-kontrollers/eteroj.nix { };
+> +    jit = callPackage ../applications/audio/open-music-kontrollers/jit.nix { };
+> +    mephisto= callPackage ../applications/audio/open-music-kontrollers/mephisto.nix { };
 
-Thanks!
+```suggestion
+    mephisto = callPackage ../applications/audio/open-music-kontrollers/mephisto.nix { };
+```
