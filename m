@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/gear: 21.12.2 -> 21.12.3
-Date: Sat, 12 Mar 2022 23:18:15 +0000
-Message-ID: <163079.c1065982637@nixpkgs.nixlore.dev>
-In-Reply-To: <163079@nixpkgs.nixlore.dev>
-References: <163079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: init at 2022-1.0
+Date: Sun, 13 Mar 2022 00:25:05 +0000
+Message-ID: <163352.c1065991380@nixpkgs.nixlore.dev>
+In-Reply-To: <163352@nixpkgs.nixlore.dev>
+References: <163352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163079#issuecomment-1065982637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163352#issuecomment-1065991380
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should go to master with the framework 5.91 update. You can throw things onto staging-next when some update is required for it. Same is done with rust from time to time. Or someone is checking this PR every other day if staging-next is already merged.
-
-Also the delay is caused by Darwin which is totally unrelated to this and also does not trigger a rebuild of rust.
+Oh, sorry, gonna do.
