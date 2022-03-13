@@ -1,68 +1,39 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: When booting old generation, nix-env --list-generations has wrong "current"
-Date: Sun, 13 Mar 2022 00:40:29 +0000
-Message-ID: <163936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firecracker: fix aarch64 sha
+Date: Sun, 13 Mar 2022 01:00:48 +0000
+Message-ID: <163937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163936
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After selecting an older generation in the bootloader, listing system generations still indicates the latest generation as the current one.
+###### Description of changes
 
-### Steps To Reproduce
-Select an old generation in the bootloader. The booted system has an older kernel. The last generation is marked as "current".
+###### Things done
 
-```console
-# uname -a
-Linux nixos-unstable 5.10.47 #1-NixOS SMP Wed Jun 30 13:04:24 UTC 2021 x86_64 GNU/Linux
-# nix-env --list-generations --profile /nix/var/nix/profiles/system
-   1   2021-07-10 22:14:08
-   2   2021-07-10 22:17:42
-   3   2021-07-10 22:20:26
-   4   2021-07-11 06:07:44
-   5   2022-03-12 23:46:43   (current)
-```
-
-Reboot into the default newest generation. See the newer kernel but same output from `--list-generations`.
-
-```console
-# uname -a
-Linux nixos-unstable 5.15.27 #1-NixOS SMP Tue Mar 8 18:12:55 UTC 2022 x86_64 GNU/Linux
-# nix-env --list-generations --profile /nix/var/nix/profiles/system
-   1   2021-07-10 22:14:08
-   2   2021-07-10 22:17:42
-   3   2021-07-10 22:20:26
-   4   2021-07-11 06:07:44
-   5   2022-03-12 23:46:43   (current)
-```
-
-### Expected behavior
-I expect the booted, active generation to be marked as current.
-
-### Additional context
-You can do `--switch-generation` and it will change "current", but obviously the kernel isn't reloaded.
-
-If I add `nmap` to `pkgs` in `/etc/nixos/configuration.nix` and `nixos-rebuild switch`, I get generation 6. If I `--switch-generation 5`, "current" changes but `nmap` still exists in the path, even after re-logging. If I then boot generation 5 from the bootloader, `nmap` is not available.
-
-It seems to me that `--switch-generation` and `--list-generations` are unusable on system generations.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.27, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos-22.05pre359917.fcd48a5a069"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/163936
+GitHub: https://github.com/NixOS/nixpkgs/pull/163937
+base-commit: b783c48432cdfc35224a39bd95666daa62fef126
