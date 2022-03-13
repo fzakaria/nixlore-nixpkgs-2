@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: add javascriptSupport option
-Date: Sun, 13 Mar 2022 22:38:13 +0000
-Message-ID: <164049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: add javascriptSupport option
+Date: Sun, 13 Mar 2022 22:38:14 +0000
+Message-ID: <164049.patch.f2ebc057eedd@nixpkgs.nixlore.dev>
+In-Reply-To: <164049@nixpkgs.nixlore.dev>
+References: <164049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164049/commits/f2ebc057eeddfe8bb207fdadc8d78ae1976d43ee
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 This commit adds a javascriptSupport option, allowing to compile mpv
 without mujs.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164049
-base-commit: 1900db5c70cfb296727d98cd0c40ac43fd5dcd3c
+ pkgs/applications/video/mpv/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 576f79c47793..3ceda57fb899 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -15,7 +15,6 @@
+ , freetype
+ , libass
+ , libpthreadstubs
+-, mujs
+ , nv-codec-headers
+ , lua
+ , libuchardet
+@@ -56,6 +55,7 @@
+ , cmsSupport         ? true,           lcms2
+ , dvdnavSupport      ? stdenv.isLinux, libdvdnav
+ , jackaudioSupport   ? false,          libjack2
++, javascriptSupport  ? true,           mujs
+ , libpngSupport      ? true,           libpng
+ , openalSupport      ? true,           openalSoft
+ , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
+@@ -108,6 +108,7 @@ in stdenv.mkDerivation rec {
+     (lib.enableFeature archiveSupport  "libarchive")
+     (lib.enableFeature cddaSupport     "cdda")
+     (lib.enableFeature dvdnavSupport   "dvdnav")
++    (lib.enableFeature javascriptSupport "javascript")
+     (lib.enableFeature openalSupport   "openal")
+     (lib.enableFeature sdl2Support     "sdl2")
+     (lib.enableFeature sixelSupport    "sixel")
+@@ -134,7 +135,6 @@ in stdenv.mkDerivation rec {
+     libpthreadstubs
+     libuchardet
+     luaEnv
+-    mujs
+   ] ++ lib.optionals alsaSupport        [ alsa-lib ]
+     ++ lib.optionals archiveSupport     [ libarchive ]
+     ++ lib.optionals bluraySupport      [ libbluray ]
+@@ -145,6 +145,7 @@ in stdenv.mkDerivation rec {
+     ++ lib.optionals drmSupport         [ libdrm mesa ]
+     ++ lib.optionals dvdnavSupport      [ libdvdnav libdvdnav.libdvdread ]
+     ++ lib.optionals jackaudioSupport   [ libjack2 ]
++    ++ lib.optionals javascriptSupport  [ mujs ]
+     ++ lib.optionals libpngSupport      [ libpng ]
+     ++ lib.optionals openalSupport      [ openalSoft ]
+     ++ lib.optionals pulseSupport       [ libpulseaudio ]
