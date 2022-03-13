@@ -1,64 +1,21 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: add javascriptSupport option
-Date: Sun, 13 Mar 2022 22:38:14 +0000
-Message-ID: <164049.patch.f2ebc057eedd@nixpkgs.nixlore.dev>
-In-Reply-To: <164049@nixpkgs.nixlore.dev>
-References: <164049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: autoPatchelfHook / fixDarwinDylibNames only on Linux / Darwin
+Date: Sun, 13 Mar 2022 22:47:01 +0000
+Message-ID: <163924.c1066198019@nixpkgs.nixlore.dev>
+In-Reply-To: <163924@nixpkgs.nixlore.dev>
+References: <163924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164049/commits/f2ebc057eeddfe8bb207fdadc8d78ae1976d43ee
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163924#issuecomment-1066198019
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds a javascriptSupport option, allowing to compile mpv
-without mujs.
----
- pkgs/applications/video/mpv/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> None of the other setup hook derivations (i.e. fixDarwinDylibNames, but it won't fail on Linux anyway) do it 
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 576f79c47793..3ceda57fb899 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -15,7 +15,6 @@
- , freetype
- , libass
- , libpthreadstubs
--, mujs
- , nv-codec-headers
- , lua
- , libuchardet
-@@ -56,6 +55,7 @@
- , cmsSupport         ? true,           lcms2
- , dvdnavSupport      ? stdenv.isLinux, libdvdnav
- , jackaudioSupport   ? false,          libjack2
-+, javascriptSupport  ? true,           mujs
- , libpngSupport      ? true,           libpng
- , openalSupport      ? true,           openalSoft
- , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
-@@ -108,6 +108,7 @@ in stdenv.mkDerivation rec {
-     (lib.enableFeature archiveSupport  "libarchive")
-     (lib.enableFeature cddaSupport     "cdda")
-     (lib.enableFeature dvdnavSupport   "dvdnav")
-+    (lib.enableFeature javascriptSupport "javascript")
-     (lib.enableFeature openalSupport   "openal")
-     (lib.enableFeature sdl2Support     "sdl2")
-     (lib.enableFeature sixelSupport    "sixel")
-@@ -134,7 +135,6 @@ in stdenv.mkDerivation rec {
-     libpthreadstubs
-     libuchardet
-     luaEnv
--    mujs
-   ] ++ lib.optionals alsaSupport        [ alsa-lib ]
-     ++ lib.optionals archiveSupport     [ libarchive ]
-     ++ lib.optionals bluraySupport      [ libbluray ]
-@@ -145,6 +145,7 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals drmSupport         [ libdrm mesa ]
-     ++ lib.optionals dvdnavSupport      [ libdvdnav libdvdnav.libdvdread ]
-     ++ lib.optionals jackaudioSupport   [ libjack2 ]
-+    ++ lib.optionals javascriptSupport  [ mujs ]
-     ++ lib.optionals libpngSupport      [ libpng ]
-     ++ lib.optionals openalSupport      [ openalSoft ]
-     ++ lib.optionals pulseSupport       [ libpulseaudio ]
+If you see a value in modifying derivations to not use autoPatchelfHook on darwin, then it must fail loudly when not fixed otherwise it will bitrot.
+
+> Works but maybe there's a better way?
+
+The way you found look good enough to me, but modifying makeSetupHook to optionally take meta as argument would be better.
