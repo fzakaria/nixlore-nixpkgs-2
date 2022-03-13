@@ -1,36 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] denemo: 2.5.0 -> 2.6.0
-Date: Sun, 13 Mar 2022 07:54:35 +0000
-Message-ID: <163970.patch.c06126a33594@nixpkgs.nixlore.dev>
-In-Reply-To: <163970@nixpkgs.nixlore.dev>
-References: <163970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freedroidrpg: add upstream fix for -fno-common toolchains
+Date: Sun, 13 Mar 2022 08:00:29 +0000
+Message-ID: <163971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163970/commits/c06126a33594a0e0e31b894b735b3330a960c6b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163971
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/denemo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without the upstream change build fails on toolchains that default to
+`-fno-common` (like clang-13 or upstream  gcc-10+):
 
-diff --git a/pkgs/applications/audio/denemo/default.nix b/pkgs/applications/audio/denemo/default.nix
-index 3a2dbd139d76..7e27bf783705 100644
---- a/pkgs/applications/audio/denemo/default.nix
-+++ b/pkgs/applications/audio/denemo/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "denemo";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "https://ftp.gnu.org/gnu/denemo/denemo-${version}.tar.gz";
--    sha256 = "sha256-B6GbBL/o/z0emT+Iw6XvWmAsJCmIwSGCyV1DkhDyfBY=";
-+    sha256 = "sha256-S+WXDGmEf5fx+HYnXJdE5QNOfJg7EqEEX7IMI2SUtV0=";
-   };
- 
-   buildInputs = [
+    $ nix build --impure --expr 'with import ./.{}; freedroidrpg.override { stdenv = clang13Stdenv; }' -L
+    ...
+    freedroidrpg> ld: addon_crafting_ui.o:/build/freedroidrpg-0.16.1/src/./struct.h:1025:
+      multiple definition of `tux_rendering'; action.o:/build/freedroidrpg-0.16.1/src/./struct.h:1025: first defined here
+    ...
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163971
+base-commit: 1944ec70cf5e56417ba5bb48d7a8893001ff6f3d
