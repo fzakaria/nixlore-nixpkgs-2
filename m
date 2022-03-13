@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-26652
-Date: Sun, 13 Mar 2022 19:06:07 +0000
-Message-ID: <164009.rc825490807@nixpkgs.nixlore.dev>
-In-Reply-To: <164009.patch.fcfedc78900b@nixpkgs.nixlore.dev>
-References: <164009@nixpkgs.nixlore.dev> <164009.patch.fcfedc78900b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tcsh refactor
+Date: Sun, 13 Mar 2022 19:16:45 +0000
+Message-ID: <164023.merged.1647199005@nixpkgs.nixlore.dev>
+In-Reply-To: <164023@nixpkgs.nixlore.dev>
+References: <164023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164009#discussion_r825490807
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164023
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-> @@ -1,4 +1,4 @@
-> -{  buildGoPackage, fetchFromGitHub, lib  }:
-> +{  buildGoPackage, fetchFromGitHub, lib, fetchpatch }:
-
-```suggestion
-{  buildGoPackage, fetchFromGitHub, lib }:
-```
+Merged into master as 328bd3c30e4fc4c3d69bc08516f27e8d85f839b6.
