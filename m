@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapce: init at 0.0.10
-Date: Sun, 13 Mar 2022 19:30:03 +0000
-Message-ID: <162984.c1066166818@nixpkgs.nixlore.dev>
-In-Reply-To: <162984@nixpkgs.nixlore.dev>
-References: <162984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kafdrop: init at 3.29.0
+Date: Sun, 13 Mar 2022 19:33:24 +0000
+Message-ID: <162742.c1066167322@nixpkgs.nixlore.dev>
+In-Reply-To: <162742@nixpkgs.nixlore.dev>
+References: <162742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162984#issuecomment-1066166818
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162742#issuecomment-1066167322
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> ```
+> https://packages.confluent.io/maven/io/confluent/common/6.1.4/common-6.1.4.pom
+> ```
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/772
+There's two slashes. That's why it fails. I dunno where this can be fixed though.
