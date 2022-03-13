@@ -1,41 +1,74 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcompris: 2.1 -> 2.3
-Date: Sun, 13 Mar 2022 12:20:36 +0000
-Message-ID: <163992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcompris: 2.1 -> 2.3
+Date: Sun, 13 Mar 2022 12:20:37 +0000
+Message-ID: <163992.patch.3b249958b110@nixpkgs.nixlore.dev>
+In-Reply-To: <163992@nixpkgs.nixlore.dev>
+References: <163992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163992/commits/3b249958b110ac1cffdd41a52880490141ecf1b8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream update.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163992
-base-commit: 8d0f7b0cdad909b3d7d4904909a0361e4673026c
+ pkgs/games/gcompris/default.nix | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+index c4c737d228cc..5343bae4a6cb 100644
+--- a/pkgs/games/gcompris/default.nix
++++ b/pkgs/games/gcompris/default.nix
+@@ -18,11 +18,11 @@
+ 
+ mkDerivation rec {
+   pname = "gcompris";
+-  version = "2.1";
++  version = "2.3";
+ 
+   src = fetchurl {
+-    url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
+-    sha256 = "sha256-ljOY/uybXzfwOFmhBXB4sC4Vn/C8BP1BeUUPpdHuQwo=";
++    url = "https://download.kde.org/stable/gcompris/qt/src/gcompris-qt-${version}.tar.xz";
++    sha256 = "sha256-UgWLp5IVqbeFFCO/PRFJ/X1sPm7nSkagVcgEp5SdzGI=";
+   };
+ 
+   cmakeFlags = [
+@@ -32,15 +32,24 @@ mkDerivation rec {
+   nativeBuildInputs = [ cmake gettext ninja qttools ];
+ 
+   buildInputs = [
+-    qmlbox2d qtbase qtdeclarative qtgraphicaleffects qtmultimedia qtquickcontrols qtsensors qtxmlpatterns
++    qmlbox2d
++    qtdeclarative
++    qtgraphicaleffects
++    qtmultimedia
++    qtquickcontrols
++    qtsensors
++    qtxmlpatterns
+   ] ++ (with gst_all_1; [
+-    gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
+   ]);
+ 
+   postInstall = ''
+-    install -Dm444 ../org.kde.gcompris.desktop        $out/share/applications/gcompris.desktop
+-    install -Dm444 ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
++    install -Dm444 ../org.kde.gcompris.desktop     -t $out/share/applications
+     install -Dm444 ../org.kde.gcompris.appdata.xml -t $out/share/metainfo
++    install -Dm444 ../images/256-apps-gcompris-qt.png $out/share/icons/hicolor/256x256/apps/gcompris-qt.png
+ 
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   '';
+@@ -49,6 +58,7 @@ mkDerivation rec {
+     description = "A high quality educational software suite, including a large number of activities for children aged 2 to 10";
+     homepage = "https://gcompris.net/";
+     license = licenses.gpl3Plus;
++    mainProgram = "gcompris-qt";
+     maintainers = with maintainers; [ guibou ];
+     platforms = platforms.linux;
+   };
