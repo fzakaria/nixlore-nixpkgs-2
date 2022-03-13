@@ -1,288 +1,57 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] nixos: systemd: split off logind into separate module
-Date: Sun, 13 Mar 2022 16:07:31 +0000
-Message-ID: <164016.patch.c647002a9449@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] nixos: systemd-logind: use cfg shorthand
+Date: Sun, 13 Mar 2022 16:07:32 +0000
+Message-ID: <164016.patch.e2cb8903da7d@nixpkgs.nixlore.dev>
 In-Reply-To: <164016@nixpkgs.nixlore.dev>
 References: <164016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164016/commits/c647002a9449ea9bcc8327087386cd9b89a43c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164016/commits/e2cb8903da7d36a4fbb6edd97b672e66e08a0339
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/system/boot/systemd.nix        |  97 ----------------
- nixos/modules/system/boot/systemd/logind.nix | 113 +++++++++++++++++++
- 3 files changed, 114 insertions(+), 97 deletions(-)
- create mode 100644 nixos/modules/system/boot/systemd/logind.nix
+ nixos/modules/system/boot/systemd/logind.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 053f70aaf05e..d512e2ac40ff 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1166,6 +1166,7 @@
-   ./system/boot/stage-1.nix
-   ./system/boot/stage-2.nix
-   ./system/boot/systemd.nix
-+  ./system/boot/systemd/logind.nix
-   ./system/boot/systemd/nspawn.nix
-   ./system/boot/timesyncd.nix
-   ./system/boot/tmp.nix
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index f8b2c3c5245d..0d4fd83e6e06 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -80,16 +80,6 @@ let
-       "printer.target"
-       "smartcard.target"
+diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
+index e2113303280b..c02813760b57 100644
+--- a/nixos/modules/system/boot/systemd/logind.nix
++++ b/nixos/modules/system/boot/systemd/logind.nix
+@@ -3,6 +3,8 @@
+ with lib;
  
--      # Login stuff.
--      "systemd-logind.service"
--      "autovt@.service"
--      "systemd-user-sessions.service"
--      "dbus-org.freedesktop.import1.service"
--      "dbus-org.freedesktop.machine1.service"
--      "dbus-org.freedesktop.login1.service"
--      "user@.service"
--      "user-runtime-dir@.service"
--
-       # Journal.
-       "systemd-journald.socket"
-       "systemd-journald@.socket"
-@@ -227,11 +217,6 @@ let
-     ];
- 
- 
--  logindHandlerType = types.enum [
--    "ignore" "poweroff" "reboot" "halt" "kexec" "suspend"
--    "hibernate" "hybrid-sleep" "suspend-then-hibernate" "lock"
--  ];
--
-   proxy_env = config.networking.proxy.envVars;
- 
- in
-@@ -487,69 +472,6 @@ in
-       '';
+ let
++  cfg = config.services.logind;
++
+   logindHandlerType = types.enum [
+     "ignore" "poweroff" "reboot" "halt" "kexec" "suspend"
+     "hibernate" "hybrid-sleep" "suspend-then-hibernate" "lock"
+@@ -61,7 +63,7 @@ in
      };
  
--    services.logind.extraConfig = mkOption {
--      default = "";
--      type = types.lines;
--      example = "IdleAction=lock";
--      description = ''
--        Extra config options for systemd-logind. See
--        <link xlink:href="https://www.freedesktop.org/software/systemd/man/logind.conf.html">
--        logind.conf(5)</link> for available options.
--      '';
--    };
--
--    services.logind.killUserProcesses = mkOption {
--      default = false;
--      type = types.bool;
--      description = ''
--        Specifies whether the processes of a user should be killed
--        when the user logs out.  If true, the scope unit corresponding
--        to the session and all processes inside that scope will be
--        terminated.  If false, the scope is "abandoned" (see
--        <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.scope.html#">
--        systemd.scope(5)</link>), and processes are not killed.
--        </para>
--
--        <para>
--        See <link xlink:href="https://www.freedesktop.org/software/systemd/man/logind.conf.html#KillUserProcesses=">logind.conf(5)</link>
--        for more details.
--      '';
--    };
--
--    services.logind.lidSwitch = mkOption {
--      default = "suspend";
--      example = "ignore";
--      type = logindHandlerType;
--
--      description = ''
--        Specifies what to be done when the laptop lid is closed.
--      '';
--    };
--
--    services.logind.lidSwitchDocked = mkOption {
--      default = "ignore";
--      example = "suspend";
--      type = logindHandlerType;
--
--      description = ''
--        Specifies what to be done when the laptop lid is closed
--        and another screen is added.
--      '';
--    };
--
--    services.logind.lidSwitchExternalPower = mkOption {
+     services.logind.lidSwitchExternalPower = mkOption {
 -      default = config.services.logind.lidSwitch;
--      defaultText = literalExpression "services.logind.lidSwitch";
--      example = "ignore";
--      type = logindHandlerType;
--
--      description = ''
--        Specifies what to do when the laptop lid is closed and the system is
--        on external power. By default use the same action as specified in
--        services.logind.lidSwitch.
--      '';
--    };
--
-     systemd.sleep.extraConfig = mkOption {
-       default = "";
-       type = types.lines;
-@@ -837,15 +759,6 @@ in
-           ${config.systemd.coredump.extraConfig}
-         '';
- 
--      "systemd/logind.conf".text = ''
--        [Login]
++      default = cfg.lidSwitch;
+       defaultText = literalExpression "services.logind.lidSwitch";
+       example = "ignore";
+       type = logindHandlerType;
+@@ -90,11 +92,11 @@ in
+     environment.etc = {
+       "systemd/logind.conf".text = ''
+         [Login]
 -        KillUserProcesses=${if config.services.logind.killUserProcesses then "yes" else "no"}
 -        HandleLidSwitch=${config.services.logind.lidSwitch}
 -        HandleLidSwitchDocked=${config.services.logind.lidSwitchDocked}
 -        HandleLidSwitchExternalPower=${config.services.logind.lidSwitchExternalPower}
 -        ${config.services.logind.extraConfig}
--      '';
--
-       "systemd/sleep.conf".text = ''
-         [Sleep]
-         ${config.systemd.sleep.extraConfig}
-@@ -1002,16 +915,6 @@ in
-     systemd.services.systemd-update-utmp.restartIfChanged = false;
-     systemd.services.systemd-user-sessions.restartIfChanged = false; # Restart kills all active sessions.
-     systemd.services.systemd-udev-settle.restartIfChanged = false; # Causes long delays in nixos-rebuild
--    # Restarting systemd-logind breaks X11
--    # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
--    # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
--    # - this might be addressed in the future by xorg
--    #systemd.services.systemd-logind.restartTriggers = [ config.environment.etc."systemd/logind.conf".source ];
--    systemd.services.systemd-logind.restartIfChanged = false;
--    systemd.services.systemd-logind.stopIfChanged = false;
--    # The user-runtime-dir@ service is managed by systemd-logind we should not touch it or else we break the users' sessions.
--    systemd.services."user-runtime-dir@".stopIfChanged = false;
--    systemd.services."user-runtime-dir@".restartIfChanged = false;
-     systemd.services.systemd-journald.restartTriggers = [ config.environment.etc."systemd/journald.conf".source ];
-     systemd.services.systemd-journald.stopIfChanged = false;
-     systemd.services."systemd-journald@".restartTriggers = [ config.environment.etc."systemd/journald.conf".source ];
-diff --git a/nixos/modules/system/boot/systemd/logind.nix b/nixos/modules/system/boot/systemd/logind.nix
-new file mode 100644
-index 000000000000..e2113303280b
---- /dev/null
-+++ b/nixos/modules/system/boot/systemd/logind.nix
-@@ -0,0 +1,113 @@
-+{ config, lib, pkgs, utils, ... }:
-+
-+with lib;
-+
-+let
-+  logindHandlerType = types.enum [
-+    "ignore" "poweroff" "reboot" "halt" "kexec" "suspend"
-+    "hibernate" "hybrid-sleep" "suspend-then-hibernate" "lock"
-+  ];
-+in
-+{
-+  options = {
-+    services.logind.extraConfig = mkOption {
-+      default = "";
-+      type = types.lines;
-+      example = "IdleAction=lock";
-+      description = ''
-+        Extra config options for systemd-logind. See
-+        <link xlink:href="https://www.freedesktop.org/software/systemd/man/logind.conf.html">
-+        logind.conf(5)</link> for available options.
-+      '';
-+    };
-+
-+    services.logind.killUserProcesses = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+        Specifies whether the processes of a user should be killed
-+        when the user logs out.  If true, the scope unit corresponding
-+        to the session and all processes inside that scope will be
-+        terminated.  If false, the scope is "abandoned" (see
-+        <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.scope.html#">
-+        systemd.scope(5)</link>), and processes are not killed.
-+        </para>
-+
-+        <para>
-+        See <link xlink:href="https://www.freedesktop.org/software/systemd/man/logind.conf.html#KillUserProcesses=">logind.conf(5)</link>
-+        for more details.
-+      '';
-+    };
-+
-+    services.logind.lidSwitch = mkOption {
-+      default = "suspend";
-+      example = "ignore";
-+      type = logindHandlerType;
-+
-+      description = ''
-+        Specifies what to be done when the laptop lid is closed.
-+      '';
-+    };
-+
-+    services.logind.lidSwitchDocked = mkOption {
-+      default = "ignore";
-+      example = "suspend";
-+      type = logindHandlerType;
-+
-+      description = ''
-+        Specifies what to be done when the laptop lid is closed
-+        and another screen is added.
-+      '';
-+    };
-+
-+    services.logind.lidSwitchExternalPower = mkOption {
-+      default = config.services.logind.lidSwitch;
-+      defaultText = literalExpression "services.logind.lidSwitch";
-+      example = "ignore";
-+      type = logindHandlerType;
-+
-+      description = ''
-+        Specifies what to do when the laptop lid is closed and the system is
-+        on external power. By default use the same action as specified in
-+        services.logind.lidSwitch.
-+      '';
-+    };
-+  };
-+
-+  config = {
-+    systemd.additionalUpstreamSystemUnits = [
-+      # Login stuff.
-+      "systemd-logind.service"
-+      "autovt@.service"
-+      "systemd-user-sessions.service"
-+      "dbus-org.freedesktop.import1.service"
-+      "dbus-org.freedesktop.machine1.service"
-+      "dbus-org.freedesktop.login1.service"
-+      "user@.service"
-+      "user-runtime-dir@.service"
-+    ];
-+
-+    environment.etc = {
-+      "systemd/logind.conf".text = ''
-+        [Login]
-+        KillUserProcesses=${if config.services.logind.killUserProcesses then "yes" else "no"}
-+        HandleLidSwitch=${config.services.logind.lidSwitch}
-+        HandleLidSwitchDocked=${config.services.logind.lidSwitchDocked}
-+        HandleLidSwitchExternalPower=${config.services.logind.lidSwitchExternalPower}
-+        ${config.services.logind.extraConfig}
-+      '';
-+    };
-+
-+    # Restarting systemd-logind breaks X11
-+    # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
-+    # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
-+    # - this might be addressed in the future by xorg
-+    #systemd.services.systemd-logind.restartTriggers = [ config.environment.etc."systemd/logind.conf".source ];
-+    systemd.services.systemd-logind.restartIfChanged = false;
-+    systemd.services.systemd-logind.stopIfChanged = false;
-+
-+    # The user-runtime-dir@ service is managed by systemd-logind we should not touch it or else we break the users' sessions.
-+    systemd.services."user-runtime-dir@".stopIfChanged = false;
-+    systemd.services."user-runtime-dir@".restartIfChanged = false;
-+  };
-+}
++        KillUserProcesses=${if cfg.killUserProcesses then "yes" else "no"}
++        HandleLidSwitch=${cfg.lidSwitch}
++        HandleLidSwitchDocked=${cfg.lidSwitchDocked}
++        HandleLidSwitchExternalPower=${cfg.lidSwitchExternalPower}
++        ${cfg.extraConfig}
+       '';
+     };
+ 
