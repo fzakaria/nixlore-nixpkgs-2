@@ -1,25 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/tomcat:_configure_default_group_and_fix_b?= =?utf-8?q?roken_default_package_=E2=80=A6?=
-Date: Sun, 13 Mar 2022 20:48:51 +0000
-Message-ID: <163716.c1066179501@nixpkgs.nixlore.dev>
-In-Reply-To: <163716@nixpkgs.nixlore.dev>
-References: <163716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _7zz: correct license
+Date: Sun, 13 Mar 2022 20:49:20 +0000
+Message-ID: <163999.c1066179578@nixpkgs.nixlore.dev>
+In-Reply-To: <163999@nixpkgs.nixlore.dev>
+References: <163999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163716#issuecomment-1066179501
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163999#issuecomment-1066179578
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+> On top of that, the license requires that you agree to these use restrictions, or you must remove the software (source and binary) from your hard disks.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-163716-to-release-21.11 origin/release-21.11
-cd .worktree/backport-163716-to-release-21.11
-git checkout -b backport-163716-to-release-21.11
-ancref=$(git merge-base cc49175ed600f46a2e0ca10ba683ceb4de8a891b 86fafe5f5026651ae5139f4880f177b350c8ec83)
-git cherry-pick -x $ancref..86fafe5f5026651ae5139f4880f177b350c8ec83
-```
+https://fedoraproject.org/wiki/Licensing:Unrar
+
+We might actually want to strip the code from the src FOD :eyes:
+Maybe that crap doesn't count if it's `.tar.xz`-ed up :shrug:
