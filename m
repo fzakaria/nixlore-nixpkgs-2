@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 8.3.0 -> 8.4.0
-Date: Sun, 13 Mar 2022 19:51:06 +0000
-Message-ID: <163983.merged.1647201066@nixpkgs.nixlore.dev>
-In-Reply-To: <163983@nixpkgs.nixlore.dev>
-References: <163983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_14: 14.0.0-rc2 -> 14.0.0-rc4
+Date: Sun, 13 Mar 2022 19:52:10 +0000
+Message-ID: <163996.merged.1647201130@nixpkgs.nixlore.dev>
+In-Reply-To: <163996@nixpkgs.nixlore.dev>
+References: <163996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163983
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163996
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bee339073d072913e5898f309d28b4925f446ab.
+Merged into master as 1203e7fc416979acf6eec2d43ad51c2c25fdb573.
