@@ -1,47 +1,148 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] DRAFT: netbox: init at 3.0.7
-Date: Sun, 13 Mar 2022 23:53:20 +0000
-Message-ID: <164057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] netbox: init at 3.0.7
+Date: Sun, 13 Mar 2022 23:53:21 +0000
+Message-ID: <164057.patch.596bb410adaf@nixpkgs.nixlore.dev>
+In-Reply-To: <164057@nixpkgs.nixlore.dev>
+References: <164057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164057/commits/596bb410adaf6a6fcf9e5cd1951951e86cb526b1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Annoying. I prepared these changes back in september/october and never got around to upstream them. They're incomplete but I hope there's something worth recycling in #162624.
-
-I failed to find this again at the time because it sat in a local working dir on a branch called django-things. :disappointed:
-
-@n0emis @RaitoBezarius PTAL.
-
-NOT INTENDED FOR MERGE.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164057
-base-commit: 1073633d8914364109bf453af7bed0aa06e5f5bf
+ pkgs/servers/web-apps/netbox/default.nix      | 81 +++++++++++++++++++
+ .../web-apps/netbox/test-with-sqlite3.patch   | 19 +++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 102 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/netbox/default.nix
+ create mode 100644 pkgs/servers/web-apps/netbox/test-with-sqlite3.patch
+
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+new file mode 100644
+index 000000000000..e16615f4a1a0
+--- /dev/null
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -0,0 +1,81 @@
++{ lib
++, python3
++, fetchFromGitHub
++
++, configFile ? false
++}:
++
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      django = super.django_3;
++    };
++  };
++in
++
++with python.pkgs;
++
++buildPythonApplication rec {
++  pname = "netbox";
++  version = "3.0.7";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "netbox-community";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "15231llr36nx6karqdhl3vvcan7g0hxwjxkf40vyalrnavrrh5v4";
++  };
++
++  propagatedBuildInputs = [
++    django
++    django-cors-headers
++    django-debug-toolbar
++    django-filter
++    django-graphiql-debug-toolbar
++    django-mptt
++    django-pglocks
++    django-prometheus
++    django-redis
++    django-rq
++    django-tables2
++    django-taggit
++    django-timezone-field
++    djangorestframework
++    drf-yasg
++    graphene-django
++    jinja2
++    jsonschema
++    markdown
++    markdown-include
++    netaddr
++    packaging
++    pillow
++    psycopg2
++    pyyaml
++    svgwrite
++    tablib
++  ];
++
++  installPhase = ''
++    install -d $out/opt/netbox
++    cp -r netbox/* $out/opt/netbox
++  '';
++
++  postInstall = lib.optionalString (configFile) ''
++    cp ${configFile} $out/opt/netbox/netbox/configuration.py
++  '';
++
++  doCheck = false; # testing requires a running postgresql instance
++
++  passthru = {
++    pythonPath = lib.makeLibPath propagatedBuildInputs;
++  };
++
++  meta = with lib; {
++    description = "Infrastructure resource modeling for network automation";
++    homepage = "https://github.com/netbox-community/netbox";
++    license = licenses.asl20;
++    maintainers = with maihntainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/servers/web-apps/netbox/test-with-sqlite3.patch b/pkgs/servers/web-apps/netbox/test-with-sqlite3.patch
+new file mode 100644
+index 000000000000..7e004aab5ad1
+--- /dev/null
++++ b/pkgs/servers/web-apps/netbox/test-with-sqlite3.patch
+@@ -0,0 +1,19 @@
++diff --git a/netbox/netbox/configuration.testing.py b/netbox/netbox/configuration.testing.py
++index 59529b80c..acb14c475 100644
++--- a/netbox/netbox/configuration.testing.py
+++++ b/netbox/netbox/configuration.testing.py
++@@ -6,12 +6,8 @@
++ ALLOWED_HOSTS = ['*']
++ 
++ DATABASE = {
++-    'NAME': 'netbox',
++-    'USER': 'netbox',
++-    'PASSWORD': 'netbox',
++-    'HOST': 'localhost',
++-    'PORT': '',
++-    'CONN_MAX_AGE': 300,
+++    'ENGINE': 'sqlite3',
+++    'NAME': ':memory:',
++ }
++ 
++ PLUGINS = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca55821a01eb..a14d9d5abcac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20818,6 +20818,8 @@ with pkgs;
+ 
+   networkaudiod = callPackage ../servers/networkaudiod { };
+ 
++  netbox = callPackage ../servers/web-apps/netbox { };
++
+   unifiedpush-common-proxies = callPackage ../servers/unifiedpush-common-proxies { };
+ 
+   unit = callPackage ../servers/http/unit { };
