@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polymc: 1.0.6 -> 1.1
-Date: Sun, 13 Mar 2022 18:57:39 +0000
-Message-ID: <164033.patch.54671cfef034@nixpkgs.nixlore.dev>
-In-Reply-To: <164033@nixpkgs.nixlore.dev>
-References: <164033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDunePackage: use dune_2 by default
+Date: Sun, 13 Mar 2022 18:59:54 +0000
+Message-ID: <164007.rc825490111@nixpkgs.nixlore.dev>
+In-Reply-To: <164007.rc825477255@nixpkgs.nixlore.dev>
+References: <164007@nixpkgs.nixlore.dev> <164007.rc825477255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164033/commits/54671cfef0347d2cded1f988081c49cfddc4042f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164007#discussion_r825490111
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/polymc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
+> @@ -1,4 +1,7 @@
+> -{ lib, fetchFromGitHub, buildDunePackage, owee }:
+> +{ lib, fetchFromGitHub, buildDunePackage, ocaml, owee }:
+> +
+> +lib.throwIfNot (lib.versionAtLeast "4.12" ocaml.version)
 
-diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
-index 0d63a8ad5f91..ec1bc58ed570 100644
---- a/pkgs/games/polymc/default.nix
-+++ b/pkgs/games/polymc/default.nix
-@@ -16,13 +16,13 @@
- 
- mkDerivation rec {
-   pname = "polymc";
--  version = "1.0.6";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "PolyMC";
-     repo = "PolyMC";
-     rev = version;
--    sha256 = "sha256-KgLWbZxtxTpuFdMOJNyADYw9rMWoLgczrbSrH4qv6NI=";
-+    sha256 = "sha256-p5vbpNZI/JiQJclEo/Pu/46qVul+3DAzaoow8jabHrI=";
-     fetchSubmodules = true;
-   };
- 
+Right, I feel like `lib.versionOlder ocaml.version "4.13"` would be a bit more readable, but not too important.
