@@ -1,43 +1,59 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "Kid" <44045911+kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fish: 3.3.1 -> 3.4.0
-Date: Sun, 13 Mar 2022 07:03:03 +0000
-Message-ID: <163968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fish: 3.3.1 -> 3.4.0
+Date: Sun, 13 Mar 2022 07:03:04 +0000
+Message-ID: <163968.patch.a9f0d6993ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <163968@nixpkgs.nixlore.dev>
+References: <163968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163968/commits/a9f0d6993ab67752d82323936fd3f6daaf00c7a7
 X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/fish-shell/fish-shell/releases/tag/3.4.0
-
-Resubmit in light of https://github.com/NixOS/nixpkgs/pull/163886#issuecomment-1065971268
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163968
-base-commit: e6a768fa505df3c5cd906ab5da26beefb0cfa105
+ pkgs/shells/fish/default.nix              | 6 ++----
+ pkgs/shells/fish/tests-pcre2-update.patch | 7 -------
+ 2 files changed, 2 insertions(+), 11 deletions(-)
+ delete mode 100644 pkgs/shells/fish/tests-pcre2-update.patch
+
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 622521781c1b..b26695cab0e2 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -134,7 +134,7 @@ let
+ 
+   fish = stdenv.mkDerivation rec {
+     pname = "fish";
+-    version = "3.3.1";
++    version = "3.4.0";
+ 
+     src = fetchurl {
+       # There are differences between the release tarball and the tarball GitHub
+@@ -144,11 +144,9 @@ let
+       # --version`), as well as the local documentation for all builtins (and
+       # maybe other things).
+       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
+-      sha256 = "sha256-tbTuGlJpdiy76ZOkvWUH5nXkEAzpu+hCFKXusrGfrok=";
++      sha256 = "sha256-tbSKuEhrGe9xajL39GuIuepTVhVfDpZ+6Z9Ak2RUE8U=";
+     };
+ 
+-    patches = [ ./tests-pcre2-update.patch ]; # should be included in >= 3.4
+-
+     # Fix FHS paths in tests
+     postPatch = ''
+       # src/fish_tests.cpp
+diff --git a/pkgs/shells/fish/tests-pcre2-update.patch b/pkgs/shells/fish/tests-pcre2-update.patch
+deleted file mode 100644
+index 5e0c327c540a..000000000000
+--- a/pkgs/shells/fish/tests-pcre2-update.patch
++++ /dev/null
+@@ -1,7 +0,0 @@
+-Adapted formating to 3.3.1 from
+-https://github.com/fish-shell/fish-shell/commit/ec8844d834cc9fe626e9fc326c6f5410341d532a
+---- a/src/fish_tests.cpp
+-+++ b/src/fish_tests.cpp
+-@@ -5726,2 +5725,0 @@
+--        {{L"string", L"match", L"-r", L"(?=ab\\K)", L"ab", 0}, STATUS_CMD_OK, L"\n"},
+--        {{L"string", L"match", L"-r", L"(?=ab\\K)..(?=cd\\K)", L"abcd", 0}, STATUS_CMD_OK, L"\n"},
