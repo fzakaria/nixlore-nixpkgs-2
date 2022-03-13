@@ -1,27 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "AlexChalk" <AlexChalk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
-Date: Sun, 13 Mar 2022 12:07:16 +0000
-Message-ID: <162745.rc825438237@nixpkgs.nixlore.dev>
-In-Reply-To: <162745.rc820265258@nixpkgs.nixlore.dev>
-References: <162745@nixpkgs.nixlore.dev> <162745.rc820265258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: build with libgpod
+Date: Sun, 13 Mar 2022 12:41:53 +0000
+Message-ID: <162952.c1066093295@nixpkgs.nixlore.dev>
+In-Reply-To: <162952@nixpkgs.nixlore.dev>
+References: <162952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#discussion_r825438237
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162952#issuecomment-1066093295
+X-GitHub-Login: AlexChalk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/owee/default.nix b/pkgs/development/ocaml-modules/owee/default.nix
-> @@ -1,15 +1,17 @@
-> [...]
->    minimumOCamlVersion = "4.06";
->    pname = "owee";
-> -  version = "0.3";
-> +  version = "0.4";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
->  
->    src = fetchFromGitHub {
-
-I have now changed how we get `owee` sources, are we good to go on this now?
+As long as people can get it if they want it that seems fine. So as an end user, how would I pass this option from inside a `pkgs.buildEnv`?
