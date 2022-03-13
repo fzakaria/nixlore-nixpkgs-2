@@ -1,22 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDunePackage: use dune_2 by default
-Date: Sun, 13 Mar 2022 17:50:57 +0000
-Message-ID: <164007.rc825482369@nixpkgs.nixlore.dev>
-In-Reply-To: <164007.rc825477255@nixpkgs.nixlore.dev>
-References: <164007@nixpkgs.nixlore.dev> <164007.rc825477255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.9.3 -> 0.10.0
+Date: Sun, 13 Mar 2022 17:51:55 +0000
+Message-ID: <163730.merged.1647193915@nixpkgs.nixlore.dev>
+In-Reply-To: <163730@nixpkgs.nixlore.dev>
+References: <163730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164007#discussion_r825482369
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163730
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
-> @@ -1,4 +1,7 @@
-> -{ lib, fetchFromGitHub, buildDunePackage, owee }:
-> +{ lib, fetchFromGitHub, buildDunePackage, ocaml, owee }:
-> +
-> +lib.throwIfNot (lib.versionAtLeast "4.12" ocaml.version)
-
-No. Minimal sets a lower bound. Here it’s a upper bound.
+Merged into master as d8a76f7bef5279ce70b9ebb588d78da4a8a63aad.
