@@ -1,56 +1,52 @@
 From: "hqurve" <hqurve@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jupyter-kernel: Link extraPaths
-Date: Sun, 13 Mar 2022 21:58:18 +0000
-Message-ID: <164048.patch.d011ca205fdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/jupyter: Add kernels.<name>.extraPaths option
+Date: Sun, 13 Mar 2022 21:58:19 +0000
+Message-ID: <164048.patch.5536b56135a3@nixpkgs.nixlore.dev>
 In-Reply-To: <164048@nixpkgs.nixlore.dev>
 References: <164048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164048/commits/d011ca205fdd40828186d196cc1a678638687211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164048/commits/5536b56135a3d2909651535b7b66ecad2dd8f882
 X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jupyter/kernel.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ nixos/modules/services/development/jupyter/default.nix   | 3 +++
+ .../services/development/jupyter/kernel-options.nix      | 9 +++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/pkgs/applications/editors/jupyter/kernel.nix b/pkgs/applications/editors/jupyter/kernel.nix
-index fba884f5a2fd..0fd59ca391e9 100644
---- a/pkgs/applications/editors/jupyter/kernel.nix
-+++ b/pkgs/applications/editors/jupyter/kernel.nix
-@@ -39,26 +39,22 @@ in
- 
-       ${concatStringsSep "\n" (mapAttrsToList (kernelName: unfilteredKernel:
-         let
--          allowedKernelKeys = ["argv" "displayName" "language" "interruptMode" "env" "metadata" "logo32" "logo64"];
-+          allowedKernelKeys = ["argv" "displayName" "language" "interruptMode" "env" "metadata" "logo32" "logo64" "extraPaths"];
-           kernel = filterAttrs (n: v: (any (x: x == n) allowedKernelKeys)) unfilteredKernel;
-           config = builtins.toJSON (
-             kernel
-             // {display_name = if (kernel.displayName != "") then kernel.displayName else kernelName;}
-             // (optionalAttrs (kernel ? interruptMode) { interrupt_mode = kernel.interruptMode; })
-           );
--          logo32 =
--            if (kernel.logo32 != null)
--            then "ln -s ${kernel.logo32} 'kernels/${kernelName}/logo-32x32.png';"
--            else "";
--          logo64 =
--            if (kernel.logo64 != null)
--            then "ln -s ${kernel.logo64} 'kernels/${kernelName}/logo-64x64.png';"
--            else "";
-+          extraPaths = kernel.extraPaths or {}
-+            // lib.optionalAttrs (kernel.logo32 != null) { "logo-32x32.png" = kernel.logo32; }
-+            // lib.optionalAttrs (kernel.logo64 != null) { "logo-64x64.png" = kernel.logo64; }
-+          ;
-+          linkExtraPaths = lib.mapAttrsToList (name: value: "ln -s ${value} 'kernels/${kernelName}/${name}';") extraPaths;
-         in ''
-           mkdir 'kernels/${kernelName}';
-           echo '${config}' > 'kernels/${kernelName}/kernel.json';
--          ${logo32}
--          ${logo64}
-+          ${lib.concatStringsSep "\n" linkExtraPaths}
-         '') definitions)}
- 
-       mkdir $out
+diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
+index bebb3c3f13f0..f8d77a1131e3 100644
+--- a/nixos/modules/services/development/jupyter/default.nix
++++ b/nixos/modules/services/development/jupyter/default.nix
+@@ -143,6 +143,9 @@ in {
+             language = "python";
+             logo32 = "''${env.sitePackages}/ipykernel/resources/logo-32x32.png";
+             logo64 = "''${env.sitePackages}/ipykernel/resources/logo-64x64.png";
++            extraPaths = {
++              "cool.txt" = pkgs.writeText "cool" "cool content";
++            };
+           };
+         }
+       '';
+diff --git a/nixos/modules/services/development/jupyter/kernel-options.nix b/nixos/modules/services/development/jupyter/kernel-options.nix
+index 348a8b44b382..0a9eaafa3185 100644
+--- a/nixos/modules/services/development/jupyter/kernel-options.nix
++++ b/nixos/modules/services/development/jupyter/kernel-options.nix
+@@ -56,5 +56,14 @@ with lib;
+         Path to 64x64 logo png.
+       '';
+     };
++
++    extraPaths = mkOption {
++      type = types.attrsOf types.path;
++      default = { };
++      example = literalExpression ''"{ examples = ''${env.sitePack}/IRkernel/kernelspec/kernel.js"; }'';
++      description = ''
++        Extra paths to link in kernel directory
++      '';
++    };
+   };
+ }
