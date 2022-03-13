@@ -1,39 +1,80 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash: 1.6.0 -> 1.10.0
-Date: Sun, 13 Mar 2022 14:18:20 +0000
-Message-ID: <164004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash: 1.6.0 -> 1.10.0
+Date: Sun, 13 Mar 2022 14:18:21 +0000
+Message-ID: <164004.patch.fbc9c00e4f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <164004@nixpkgs.nixlore.dev>
+References: <164004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164004/commits/fbc9c00e4f5e3fe07b90c95346c8c236d34ca5ed
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164004
-base-commit: 75501aff5a660e09fe1328dc8f6b8900fb6c71d3
+ pkgs/tools/networking/clash/default.nix | 22 +++++++++++++++++-----
+ pkgs/top-level/all-packages.nix         |  4 +++-
+ 2 files changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
+index 221a6c280b26..844335df223c 100644
+--- a/pkgs/tools/networking/clash/default.nix
++++ b/pkgs/tools/networking/clash/default.nix
+@@ -1,24 +1,36 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, testVersion, clash }:
+ 
+ buildGoModule rec {
+   pname = "clash";
+-  version = "1.6.0";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Dreamacro";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-XG/nci8Sj0vfa/SFPpJwl1Zmt/23LfKxocejplZtS0E=";
++    sha256 = "sha256-cAJjW+NzG48HcDRx12LLdj8VYyIroL+GWqrUrpHOOIk=";
+   };
+ 
+-  vendorSha256 = "sha256-WR1CpjEMHRkpd0/iqrOm0oVXvyQO+r6GyeP0L0zx8aA=";
++  vendorSha256 = "sha256-hE2MgjaVme+4vG7+rmJXfjycd3N2R6cA5iSUUTFcQXE=";
+ 
+-  doCheck = false;
++  postPatch = ''
++    # Do not build testing suit
++    rm -rf ./test
++  '';
++
++  CGO_ENABLED = 0;
+ 
+   ldflags = [
++    "-s"
++    "-w"
+     "-X github.com/Dreamacro/clash/constant.Version=${version}"
+   ];
+ 
++  passthru.tests.version = testVersion {
++    package = clash;
++    command = "clash -v";
++  };
++
+   meta = with lib; {
+     description = "A rule-based tunnel in Go";
+     homepage = "https://github.com/Dreamacro/clash";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26ffdb577550..eb736a328681 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2613,7 +2613,9 @@ with pkgs;
+ 
+   clac = callPackage ../tools/misc/clac {};
+ 
+-  clash = callPackage ../tools/networking/clash { };
++  clash = callPackage ../tools/networking/clash {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   clasp = callPackage ../tools/misc/clasp { };
+ 
