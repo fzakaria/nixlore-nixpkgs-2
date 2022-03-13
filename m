@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swtpm: fix build on darwin
-Date: Sun, 13 Mar 2022 17:43:42 +0000
-Message-ID: <163569.merged.1647193422@nixpkgs.nixlore.dev>
-In-Reply-To: <163569@nixpkgs.nixlore.dev>
-References: <163569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDunePackage: use dune_2 by default
+Date: Sun, 13 Mar 2022 17:50:57 +0000
+Message-ID: <164007.rc825482369@nixpkgs.nixlore.dev>
+In-Reply-To: <164007.rc825477255@nixpkgs.nixlore.dev>
+References: <164007@nixpkgs.nixlore.dev> <164007.rc825477255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163569
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164007#discussion_r825482369
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 218f367564a3cf233e183fad8f0b21e73400dd76.
+> diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
+> @@ -1,4 +1,7 @@
+> -{ lib, fetchFromGitHub, buildDunePackage, owee }:
+> +{ lib, fetchFromGitHub, buildDunePackage, ocaml, owee }:
+> +
+> +lib.throwIfNot (lib.versionAtLeast "4.12" ocaml.version)
+
+No. Minimal sets a lower bound. Here it’s a upper bound.
