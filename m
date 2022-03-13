@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: 0.3.1 -> 0.3.2
-Date: Sun, 13 Mar 2022 05:19:13 +0000
-Message-ID: <163907.c1066029050@nixpkgs.nixlore.dev>
-In-Reply-To: <163907@nixpkgs.nixlore.dev>
-References: <163907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgswitch: 0.5.382 -> 0.5.389
+Date: Sun, 13 Mar 2022 05:25:29 +0000
+Message-ID: <163928.r908089931@nixpkgs.nixlore.dev>
+In-Reply-To: <163928@nixpkgs.nixlore.dev>
+References: <163928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163907#issuecomment-1066029050
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163928#pullrequestreview-908089931
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh gotcha... Where is `updateScript` defined? I didn't think that `python3Packages.jax(lib)` had one.
+Approved.
+
+Reviewed-by: psibi <psibi@users.noreply.github.com>
