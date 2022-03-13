@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Sat, 12 Mar 2022 18:52:39 +0000
-Message-ID: <160733.c1065941635@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-cash: update and fix build
+Date: Sun, 13 Mar 2022 08:17:13 +0000
+Message-ID: <160607.c1066050399@nixpkgs.nixlore.dev>
+In-Reply-To: <160607@nixpkgs.nixlore.dev>
+References: <160607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1065941635
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160607#issuecomment-1066050399
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I uploaded `dhall-lsp-server-1.1.0` to Hackage, which replaces the `haskell-lsp` dependency with `lsp`
-
-@Gabriel439 One problem with that is that it still requires `aeson == 1.5.*`, would it be hard to support `aeson >= 2.0`?
+Is this PR still active?
