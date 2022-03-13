@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: init at 2.6.1
-Date: Sat, 12 Mar 2022 21:13:41 +0000
-Message-ID: <163518.rc825351611@nixpkgs.nixlore.dev>
-In-Reply-To: <163518.patch.ed99c5e04633@nixpkgs.nixlore.dev>
-References: <163518@nixpkgs.nixlore.dev> <163518.patch.ed99c5e04633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.34.0 -> 5.35.0
+Date: Sun, 13 Mar 2022 03:48:07 +0000
+Message-ID: <163529.c1066015720@nixpkgs.nixlore.dev>
+In-Reply-To: <163529@nixpkgs.nixlore.dev>
+References: <163529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163518#discussion_r825351611
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163529#issuecomment-1066015720
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/feroxbuster/default.nix b/pkgs/tools/security/feroxbuster/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ] ++ lib.optional stdenv.isDarwin [
+> I always prefer to have such formatting changes in a dedicated commit. Otherwise the diff gets pretty "useless". (Edit: Oh, wow, the GitHub web UI now posts comments twice?!? That's a new one...)
 
-```suggestion
-  ] ++ lib.optionals stdenv.isDarwin [
-```
+Got it! I'll undo it and do a force push :)
