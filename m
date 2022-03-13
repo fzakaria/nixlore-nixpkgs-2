@@ -1,22 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] logrotate: update to freeform
-Date: Sat, 12 Mar 2022 22:52:53 +0000
-Message-ID: <162063.rc825360882@nixpkgs.nixlore.dev>
-In-Reply-To: <162063.rc825307744@nixpkgs.nixlore.dev>
-References: <162063@nixpkgs.nixlore.dev> <162063.rc825307744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowdown: 0.10.0 -> 0.11.1
+Date: Sun, 13 Mar 2022 03:18:36 +0000
+Message-ID: <162058.c1066013129@nixpkgs.nixlore.dev>
+In-Reply-To: <162058@nixpkgs.nixlore.dev>
+References: <162058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r825360882
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162058#issuecomment-1066013129
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/lxd-image-server.nix b/nixos/modules/services/networking/lxd-image-server.nix
-> @@ -56,11 +56,9 @@ in
->          frequency = "daily";
->          rotate = 21;
->          create = "755 lxd-image-server ${cfg.group}";
-> -        missingok = true;
+Looks like 0.11.1 is out, FWIW: https://github.com/kristapsdz/lowdown/releases/tag/VERSION_0_11_1 .  Might be good to include that while we're here, but no worries if not.
 
-nevermind, i was thinking about some other PR while looking at the files
+Also, sounds like `nix-plugins` and `nix-docs` are broken but not marked that way? (oh I see the discussion on the other issue...)
