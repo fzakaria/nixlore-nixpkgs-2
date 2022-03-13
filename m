@@ -1,40 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_14: 14.0.0-rc2 -> 14.0.0-rc4
-Date: Sun, 13 Mar 2022 13:07:32 +0000
-Message-ID: <163996.patch.f0c2e464685a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_14: 14.0.0-rc2 -> 14.0.0-rc4
+Date: Sun, 13 Mar 2022 13:07:44 +0000
+Message-ID: <163996.c1066097550@nixpkgs.nixlore.dev>
 In-Reply-To: <163996@nixpkgs.nixlore.dev>
 References: <163996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163996/commits/f0c2e464685a4e638f088d4b18e57a32a7014239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163996#issuecomment-1066097550
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/14/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index 5a91fb17fe61..ce126f7b502f 100644
---- a/pkgs/development/compilers/llvm/14/default.nix
-+++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -19,7 +19,7 @@
- 
- let
-   release_version = "14.0.0";
--  candidate = "rc2"; # empty or "rcN"
-+  candidate = "rc4"; # empty or "rcN"
-   dash-candidate = lib.optionalString (candidate != "") "-${candidate}";
-   rev = ""; # When using a Git commit
-   rev-version = ""; # When using a Git commit
-@@ -30,7 +30,7 @@ let
-     owner = "llvm";
-     repo = "llvm-project";
-     rev = if rev != "" then rev else "llvmorg-${version}";
--    sha256 = "sha256-5wJEaWvwJohtjqlIsBkqQ5rE6rcWw07MaQnN1RxPb5w=";
-+    sha256 = "0xm3hscg6xv48rjdi7sg9ky960af1qyg5k3jyavnaqimlaj9wxgp";
-   };
- 
-   llvm_meta = {
+@ofborg build llvmPackages_14.stdenv
