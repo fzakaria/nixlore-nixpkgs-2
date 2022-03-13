@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mysql-shell: init at 8.0.28
-Date: Sun, 13 Mar 2022 04:12:04 +0000
-Message-ID: <161342.rc825384969@nixpkgs.nixlore.dev>
-In-Reply-To: <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
-References: <161342@nixpkgs.nixlore.dev> <161342.patch.bdfa8c5bdfe4@nixpkgs.nixlore.dev>
+Date: Sun, 13 Mar 2022 04:42:14 +0000
+Message-ID: <161342.rc825387302@nixpkgs.nixlore.dev>
+In-Reply-To: <161342.rc825384969@nixpkgs.nixlore.dev>
+References: <161342@nixpkgs.nixlore.dev> <161342.rc825384969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161342#discussion_r825384969
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161342#discussion_r825387302
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchurl {
 > +      url = "https://dev.mysql.com/get/Downloads/MySQL-8.0/mysql-${version}.tar.gz";
 
-Is not it possible to use `mysqlclient` from `mysql80` package?
+No. MySQL Shell needs `mysqlclient` and `mysqlxclient`. There are some tedious rules in MySQL Shell's build scripts which make it hard to use the libraries from `mysql80` package. As far as I can tell.
