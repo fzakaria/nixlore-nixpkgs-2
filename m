@@ -1,43 +1,99 @@
-From: "charlesbaynham" <charlesbaynham@users.noreply.github.com>
+From: "Charles Baynham" <charles.baynham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipdeptree: init at 2.2.1
-Date: Sun, 13 Mar 2022 15:55:14 +0000
-Message-ID: <164013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipdeptree: init at 2.2.1
+Date: Sun, 13 Mar 2022 15:55:15 +0000
+Message-ID: <164013.patch.e1275103bc23@nixpkgs.nixlore.dev>
+In-Reply-To: <164013@nixpkgs.nixlore.dev>
+References: <164013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164013/commits/e1275103bc23c8d6877ce54a14f40d40f5a752d4
 X-GitHub-Login: charlesbaynham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add package pipdeptree
-
-###### Description of changes
-
-Add pipdeptree - a command line utility to show dependency trees of python packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164013
-base-commit: efe0307291c4a792951a947011f2e90038b6d116
+ maintainers/maintainer-list.nix               |  6 +++
+ .../python-modules/pipdeptree/default.nix     | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pipdeptree/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 99b64520ffa7..69e53fc66d08 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2025,6 +2025,12 @@
+     githubId = 8228888;
+     name = "Charlie Hanley";
+   };
++  charlesbaynham = {
++    email = "charlesbaynham@gmail.com";
++    github = "charlesbaynham";
++    githubId = 4397637;
++    name = "Charles Baynham";
++  };
+   CharlesHD = {
+     email = "charleshdespointes@gmail.com";
+     github = "CharlesHD";
+diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
+new file mode 100644
+index 000000000000..b6dbfe53d8d9
+--- /dev/null
++++ b/pkgs/development/python-modules/pipdeptree/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, tox
++, pip
++}:
++
++buildPythonPackage rec {
++  pname = "pipdeptree";
++  version = "2.2.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.4";
++
++  src = fetchFromGitHub {
++    owner = "naiquevin";
++    repo = "pipdeptree";
++    rev = "${version}";
++    sha256 = "sha256-CL0li/79qptOtOGLwder5s0+6zv7+PUnl+bD6p+XBtA=";
++  };
++
++  propagatedBuildInputs = [
++    pip
++  ];
++
++  checkInputs = [
++    tox
++  ];
++
++  pythonImportsCheck = [
++    "pipdeptree"
++  ];
++
++  meta = with lib; {
++    description = "Command line utility to show dependency tree of packages";
++    homepage = "https://github.com/naiquevin/pipdeptree";
++    license = licenses.mit;
++    maintainers = with maintainers; [ charlesbaynham ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 25bab7f31af6..6ca4c75b9269 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6160,6 +6160,8 @@ in {
+ 
+   pipdate = callPackage ../development/python-modules/pipdate { };
+ 
++  pipdeptree = callPackage ../development/python-modules/pipdeptree { };
++
+   pipenv-poetry-migrate = callPackage ../development/python-modules/pipenv-poetry-migrate { };
+ 
+   pip-tools = callPackage ../development/python-modules/pip-tools { };
