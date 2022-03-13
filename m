@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDunePackage: use dune_2 by default
-Date: Sun, 13 Mar 2022 17:52:51 +0000
-Message-ID: <164007.c1066150677@nixpkgs.nixlore.dev>
-In-Reply-To: <164007@nixpkgs.nixlore.dev>
-References: <164007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-chromecast: 0.2.11 -> 0.2.12
+Date: Sun, 13 Mar 2022 17:52:55 +0000
+Message-ID: <163802.merged.1647193975@nixpkgs.nixlore.dev>
+In-Reply-To: <163802@nixpkgs.nixlore.dev>
+References: <163802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164007#issuecomment-1066150677
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163802
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> According to a quick grep `pkgs/development/ocaml-modules/reason-native/console.nix` also relies on the default value, did you check whether it still works with dune 2?
-
-I did rebuild all changed path. This includes `reason-native` for OCaml versions from 4.04 to 4.07 (included).
+Merged into master as c3c460cc25c40a5a61b79b1b45ffdc44ccd57157.
