@@ -1,41 +1,35 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Remove ancient unfree bitmap fonts from fonts.defaultXFonts
-Date: Sun, 13 Mar 2022 22:54:08 +0000
-Message-ID: <164050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/fonts: Remove ancient bitmap fonts from defaultXFonts
+Date: Sun, 13 Mar 2022 22:54:09 +0000
+Message-ID: <164050.patch.95077158aadd@nixpkgs.nixlore.dev>
+In-Reply-To: <164050@nixpkgs.nixlore.dev>
+References: <164050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164050/commits/95077158aadd83015f59c018f64c14c7655fdb81
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #160740
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/issues/160740
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164050
-base-commit: 1900db5c70cfb296727d98cd0c40ac43fd5dcd3c
+ nixos/modules/config/fonts/fonts.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/nixos/modules/config/fonts/fonts.nix b/nixos/modules/config/fonts/fonts.nix
+index 04952898cb76..adc6654afc79 100644
+--- a/nixos/modules/config/fonts/fonts.nix
++++ b/nixos/modules/config/fonts/fonts.nix
+@@ -39,11 +39,6 @@ let
+   defaultXFonts =
+     [ (if hasHidpi then fontcursormisc_hidpi else pkgs.xorg.fontcursormisc)
+       pkgs.xorg.fontmiscmisc
+-    ] ++ optionals (config.nixpkgs.config.allowUnfree or false)
+-    [ # these are unfree, and will make usage with xserver fail
+-      pkgs.xorg.fontbhlucidatypewriter100dpi
+-      pkgs.xorg.fontbhlucidatypewriter75dpi
+-      pkgs.xorg.fontbh100dpi
+     ];
+ 
+ in
