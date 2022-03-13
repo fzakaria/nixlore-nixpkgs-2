@@ -1,78 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: add patch for CVE-2022-26652
-Date: Sun, 13 Mar 2022 14:54:33 +0000
-Message-ID: <164009.patch.fcfedc78900b@nixpkgs.nixlore.dev>
-In-Reply-To: <164009@nixpkgs.nixlore.dev>
-References: <164009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php.packages.phive: init at 0.15.0
+Date: Sun, 13 Mar 2022 14:55:25 +0000
+Message-ID: <163986.rc825460475@nixpkgs.nixlore.dev>
+In-Reply-To: <163986.rc825454831@nixpkgs.nixlore.dev>
+References: <163986@nixpkgs.nixlore.dev> <163986.rc825454831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164009/commits/fcfedc78900b7a1972c89c5ce0b32986a75f3cc1
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163986#discussion_r825460475
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nats-server/2.6.0-CVE-2022-26652.patch    | 40 +++++++++++++++++++
- pkgs/servers/nats-server/default.nix          |  1 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/servers/nats-server/2.6.0-CVE-2022-26652.patch
+> diff --git a/pkgs/development/php-packages/phive/default.nix b/pkgs/development/php-packages/phive/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  dontUnpack = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
 
-diff --git a/pkgs/servers/nats-server/2.6.0-CVE-2022-26652.patch b/pkgs/servers/nats-server/2.6.0-CVE-2022-26652.patch
-new file mode 100644
-index 000000000000..7dfaebd5783c
---- /dev/null
-+++ b/pkgs/servers/nats-server/2.6.0-CVE-2022-26652.patch
-@@ -0,0 +1,40 @@
-+Based on upstream https://github.com/nats-io/nats-server/commit/b4128693ed61aa0c32179af07677bcf1d8301dcd
-+with test changes removed (as we don't run them (yet)) and
-+the path -> filepath changes omitted as it is for the benefit
-+of windows, which we don't really support
-+
-+--- a/server/stream.go
-++++ b/server/stream.go
-+@@ -3620,6 +3619,17 @@
-+ 	}
-+ 	defer os.RemoveAll(sdir)
-+ 
-++	logAndReturnError := func() error {
-++		a.mu.RLock()
-++		err := fmt.Errorf("unexpected content (account=%s)", a.Name)
-++		if a.srv != nil {
-++			a.srv.Errorf("Stream restore failed due to %v", err)
-++		}
-++		a.mu.RUnlock()
-++		return err
-++	}
-++	sdirCheck := filepath.Clean(sdir) + string(os.PathSeparator)
-++
-+ 	tr := tar.NewReader(s2.NewReader(r))
-+ 	for {
-+ 		hdr, err := tr.Next()
-+@@ -3629,7 +3639,13 @@
-+ 		if err != nil {
-+ 			return nil, err
-+ 		}
-+-		fpath := path.Join(sdir, filepath.Clean(hdr.Name))
-++		if hdr.Typeflag != tar.TypeReg && hdr.Typeflag != tar.TypeRegA {
-++			return nil, logAndReturnError()
-++		}
-++		fpath := filepath.Join(sdir, filepath.Clean(hdr.Name))
-++		if !strings.HasPrefix(fpath, sdirCheck) {
-++			return nil, logAndReturnError()
-++		}
-+ 		os.MkdirAll(filepath.Dir(fpath), defaultDirPerms)
-+ 		fd, err := os.OpenFile(fpath, os.O_CREATE|os.O_RDWR, 0600)
-+ 		if err != nil {
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index 2ed93ccce0d9..8163f2077982 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -17,6 +17,7 @@ buildGoPackage rec {
- 
-   patches = [
-     ./2.6.0-CVE-2022-24450.patch
-+    ./2.6.0-CVE-2022-26652.patch
-   ];
- 
-   meta = {
+Indeed sorry about this, going to fix it asap. Bad copy paste bad !
