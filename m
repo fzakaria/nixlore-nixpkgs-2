@@ -1,41 +1,19 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.34.0 -> 5.35.0
-Date: Sun, 13 Mar 2022 19:43:59 +0000
-Message-ID: <164035.patch.dc703fd94790@nixpkgs.nixlore.dev>
-In-Reply-To: <164035@nixpkgs.nixlore.dev>
-References: <164035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aio-geojson-client: 0.16 -> 0.17
+Date: Sun, 13 Mar 2022 19:46:27 +0000
+Message-ID: <164029.r908178453@nixpkgs.nixlore.dev>
+In-Reply-To: <164029@nixpkgs.nixlore.dev>
+References: <164029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164035/commits/dc703fd94790ae70dcc871a96b782bf51f4582e5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164029#pullrequestreview-908178453
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e46bfadd6d089d4d3c830f4779172dca0b92a0ac)
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 5c16b1b9108a..bcab954b24be 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -24,7 +24,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.34.0"; # Please backport all updates to the stable channel.
-+  version = "5.35.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-uU4WJtd9qwrjHgsK0oDg/pCf/5lfNhoMDEd/lHUnLwk=";
-+    sha256 = "sha256-2KF2OLq6/vHElgloxn+kgQisJC+HAkpOBfsKfEPW35c=";
-   };
- 
-   nativeBuildInputs = [
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
