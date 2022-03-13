@@ -1,51 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_ocamlPackages.owee:_0.3_=E2=86=92_0.4?=
-Date: Sun, 13 Mar 2022 14:50:17 +0000
-Message-ID: <164007.patch.c5a8f99cbf78@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.ocamlfuse: 2.7.1_cvs6 -> 2.7.1_cvs7
+Date: Sun, 13 Mar 2022 14:50:18 +0000
+Message-ID: <164007.patch.ab96eb2f9c42@nixpkgs.nixlore.dev>
 In-Reply-To: <164007@nixpkgs.nixlore.dev>
 References: <164007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164007/commits/c5a8f99cbf784e8374b2dd501e4e7741975d3ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164007/commits/ab96eb2f9c42a9507738a61a6b9c77f7e41b0f8b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/ocaml-modules/owee/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/ocaml-modules/ocamlfuse/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/owee/default.nix b/pkgs/development/ocaml-modules/owee/default.nix
-index 9eb81003d47a..7b15437a7ed2 100644
---- a/pkgs/development/ocaml-modules/owee/default.nix
-+++ b/pkgs/development/ocaml-modules/owee/default.nix
-@@ -1,20 +1,19 @@
--{ lib, buildDunePackage, fetchFromGitHub }:
-+{ lib, buildDunePackage, fetchurl }:
+diff --git a/pkgs/development/ocaml-modules/ocamlfuse/default.nix b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+index 4dcaca427886..13ac62f64514 100644
+--- a/pkgs/development/ocaml-modules/ocamlfuse/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlfuse/default.nix
+@@ -1,14 +1,14 @@
+ { lib, buildDunePackage, fetchFromGitHub, camlidl, fuse, dune-configurator }:
  
- buildDunePackage rec {
--  minimumOCamlVersion = "4.06";
-+  minimalOCamlVersion = "4.06";
-+  useDune2 = true;
-   pname = "owee";
--  version = "0.3";
-+  version = "0.4";
+-buildDunePackage {
++buildDunePackage rec {
+   pname = "ocamlfuse";
+-  version = "2.7.1_cvs6_e35e76b";
++  version = "2.7.1_cvs7";
  
--  src = fetchFromGitHub {
--    owner = "let-def";
--    repo = "owee";
--    rev = "v${version}";
--    sha256 = "0jp8ca57488d7sj2nqy4yxcdpda6sxx51yyi8k6888hbinhyqp0j";
-+  src = fetchurl {
-+    url = "https://github.com/let-def/owee/releases/download/v${version}/owee-${version}.tbz";
-+    sha256 = "sha256:055bi0yfdki1pqagbhrwmfvigyawjgsmqw04zhpp6hds8513qzvb";
+   src = fetchFromGitHub {
+     owner = "astrada";
+     repo = "ocamlfuse";
+-    rev = "e35e76bee3b06806256b5bfca108b7697267cd5c";
+-    sha256 = "1v9g0wh7rnjkrjrnw50145g6ry38plyjs8fq8w0nlzwizhf3qhff";
++    rev = "v${version}";
++    sha256 = "6nmPXZx38hBGlg+gV9nnlRpPfeSAqDj4zBPcjUNvTRo=";
    };
  
-   meta = {
-     description = "An experimental OCaml library to work with DWARF format";
--    inherit (src.meta) homepage;
-+    homepage = "https://github.com/let-def/owee/";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
-   };
+   # This currently fails with dune
