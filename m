@@ -1,19 +1,23 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
-Date: Sun, 13 Mar 2022 01:40:19 +0000
-Message-ID: <120015.c1066001891@nixpkgs.nixlore.dev>
+Date: Sun, 13 Mar 2022 05:08:00 +0000
+Message-ID: <120015.c1066027673@nixpkgs.nixlore.dev>
 In-Reply-To: <120015@nixpkgs.nixlore.dev>
 References: <120015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#issuecomment-1066001891
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#issuecomment-1066027673
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really cool PR! Thanks for the work so far. I tried to get systemd in initrd in the past, but got stuck a number of times. This PR was a good starting point for me :+1:
+About making cpio archives, Linux provides a utility to do so without copying files around, and I have something made here in a WIP project to "borrow" the utility from Linux:
 
-I worked a bit on this PR today. Brought it up-to-date with nixos-unstable. I also worked on another improvement in makeInitrdNG so that it can avoid doing copying of files (it currently copies files to a temporary directory to make cpio happy). It speeds up the initrd creation a tad bit more. The changes are here: https://github.com/bobvanderlinden/nixpkgs/tree/rewrite-initrd-systemd
+ - https://github.com/celun/celun/blob/41bd4c1f870ce73d59bb1348de6cabac7a145da3/pkgs/mkCpio/default.nix
 
-Also, I was made aware on Matrix that there is a room dedicated to Stage 1 Systemd. I thought it might be useful to mention it here too: https://matrix.to/#/#stage1systemd:helsinki-systems.de
+And a module that produces the file format used by that utility:
+
+ - https://github.com/celun/celun/blob/41bd4c1f870ce73d59bb1348de6cabac7a145da3/modules/wip/stage-1/contents.nix
+
+I have no idea if it's any better than what you're using in your rework, @bobvanderlinden, but that's another option to look at I guess.
