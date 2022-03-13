@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.19.3
-Date: Sun, 13 Mar 2022 10:14:04 +0000
-Message-ID: <163670.c1066067744@nixpkgs.nixlore.dev>
-In-Reply-To: <163670@nixpkgs.nixlore.dev>
-References: <163670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.11] udisks: move util-linux to buildInputs
+Date: Sun, 13 Mar 2022 10:14:25 +0000
+Message-ID: <163984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163670#issuecomment-1066067744
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163984
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think for package builds ofborg will only push fail status when [a fixed output derivation's hash was incorrect](https://github.com/NixOS/ofborg/blob/d934ebe9af7adcde114a4cb66cf9458cc1dd8e28/ofborg/src/message/buildresult.rs#L34), example is https://github.com/NixOS/nixpkgs/commit/a17174204ce263c7363083d0c1aaad1481fed397 (I haven't investigate that yet...)
+Bot-based backport to `staging-21.11`, triggered by a label in #155261.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/163984
+base-commit: a567bfc7453458171784b36bae146bf463627098
