@@ -1,10 +1,12 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_himalaya:_0.5.8_=E2=86=92_0.5.9?=
-Date: Sun, 13 Mar 2022 04:07:19 +0000
-Message-ID: <163954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_himalaya:_0.5.8_=E2=86=92_0.5.9?=
+Date: Sun, 13 Mar 2022 04:07:20 +0000
+Message-ID: <163954.patch.aef8fe5c6885@nixpkgs.nixlore.dev>
+In-Reply-To: <163954@nixpkgs.nixlore.dev>
+References: <163954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163954/commits/aef8fe5c6885b229950bbdd467ff6dfe58443a33
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,49 @@ Content-Transfer-Encoding: 8bit
 Version bump, but also included the comment suggested for the build
 flags as suggested on the last merge request. It would seem that
 ‘official’ description for the project has changed as well.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163954
-base-commit: eca6aec422cab5ad629a93eb77074340b39ceaab
+ .../networking/mailreaders/himalaya/default.nix        | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+index 1c2d41100863..a9ab058af6b9 100644
+--- a/pkgs/applications/networking/mailreaders/himalaya/default.nix
++++ b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "himalaya";
+-  version = "0.5.8";
++  version = "0.5.9";
+ 
+   src = fetchFromGitHub {
+     owner = "soywod";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Ejaspj0YpkGmfO1omOhx8ZDg77J7NqC32mw5Cd3K1FM=";
++    sha256 = "sha256-g+ySsHnJ4FpmJLEjlutuiJmMkKI3Jb+HkWi1WBIo1aw=";
+   };
+ 
+-  cargoSha256 = "sha256-xce2iHrqTxIirrut4dN7526pjE4T+ruaDS44jr+KeGs=";
++  cargoSha256 = "sha256-NkkONl57zSilElVAOXUBxWnims4+EIVkkTdExbeBAaQ=";
+ 
+   nativeBuildInputs = lib.optionals enableCompletions [ installShellFiles ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
+@@ -34,6 +34,8 @@ rustPlatform.buildRustPackage rec {
+       openssl
+     ];
+ 
++  # flag added because without end-to-end testing is ran which requires
++  # additional tooling and servers to test
+   cargoTestFlags = [ "--lib" ];
+ 
+   postInstall = lib.optionalString enableCompletions ''
+@@ -45,7 +47,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "CLI email client written in Rust";
++    description = "Command-line interface for email management";
+     homepage = "https://github.com/soywod/himalaya";
+     changelog = "https://github.com/soywod/himalaya/blob/v${version}/CHANGELOG.md";
+     license = licenses.bsdOriginal;
