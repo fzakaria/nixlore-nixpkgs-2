@@ -1,43 +1,77 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "yuu" <yuuyin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] strictdoc: init at 0.0.26
-Date: Sun, 13 Mar 2022 06:14:35 +0000
-Message-ID: <163964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.datauri: init at 1.1.0
+Date: Sun, 13 Mar 2022 06:14:36 +0000
+Message-ID: <163964.patch.1f31b264a44a@nixpkgs.nixlore.dev>
+In-Reply-To: <163964@nixpkgs.nixlore.dev>
+References: <163964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163964/commits/1f31b264a44a4f66cd4fd23d8bf5490215eb5385
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add requirements specification and management tool https://github.com/strictdoc-project/strictdoc
-
-Part of https://github.com/NixOS/nixpkgs/issues/164019
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/163964
-base-commit: ff3ee9b75b4078cae43dbfcd3720333cdb0db4fc
+ .../python-modules/datauri/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datauri/default.nix
+
+diff --git a/pkgs/development/python-modules/datauri/default.nix b/pkgs/development/python-modules/datauri/default.nix
+new file mode 100644
+index 000000000000..da6ffe3bd266
+--- /dev/null
++++ b/pkgs/development/python-modules/datauri/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "datauri";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "fcurella";
++    repo = "python-datauri";
++    rev = "v${version}";
++    sha256 = "sha256-Eevd/xxKgxvvsAfI/L/KShH+PfxffBGyVwKewLgyEu0=";
++  };
++
++  pythonImportsCheck = [
++    "datauri"
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # UnicodeDecodeError: 'utf-8' codec can't decode
++    "tests/test_file_ebcdic.txt"
++  ];
++
++  meta = with lib; {
++    description = "Data URI manipulation made easy.";
++    homepage = "https://github.com/fcurella/python-datauri";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ yuu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d16359d29f1..3ff64f4707f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2152,6 +2152,8 @@ in {
+ 
+   datatable = callPackage ../development/python-modules/datatable { };
+ 
++  datauri = callPackage ../development/python-modules/datauri { };
++
+   dateparser = callPackage ../development/python-modules/dateparser { };
+ 
+   dateutils = callPackage ../development/python-modules/dateutils { };
