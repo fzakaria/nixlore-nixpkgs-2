@@ -1,73 +1,24 @@
-From: =?utf-8?q?Ma=C3=ABlys_Bras_de_fer?= <mae.bdf@outlook.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdboot-builder: fix crash in exception handling
-Date: Sun, 13 Mar 2022 14:24:40 +0000
-Message-ID: <164005.patch.422b51d7fd71@nixpkgs.nixlore.dev>
-In-Reply-To: <164005@nixpkgs.nixlore.dev>
-References: <164005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vte: respect the global systemdSupport flag
+Date: Sun, 13 Mar 2022 14:26:10 +0000
+Message-ID: <163859.rc825456445@nixpkgs.nixlore.dev>
+In-Reply-To: <163859.rc825326894@nixpkgs.nixlore.dev>
+References: <163859@nixpkgs.nixlore.dev> <163859.rc825326894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164005/commits/422b51d7fd71882e96254aebf3906fe4d7ebf43b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163859#discussion_r825456445
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 529b09a729d06c3a18ce16526992d4e693257734)
----
- .../systemd-boot/systemd-boot-builder.py      | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+> @@ -45,6 +46,8 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  mesonFlags = lib.optionals (!systemdSupport) [ "-D_systemd=false" ];
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 4e1f980e4aee..1e5f8f1c80d0 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -15,9 +15,12 @@ import re
- import datetime
- import glob
- import os.path
--from typing import Tuple, List, Optional
-+from typing import NamedTuple, List, Optional
- 
--SystemIdentifier = Tuple[Optional[str], int, Optional[str]]
-+class SystemIdentifier(NamedTuple):
-+    profile: Optional[str]
-+    generation: int
-+    specialisation: Optional[str]
- 
- 
- def copy_if_not_exists(source: str, dest: str) -> None:
-@@ -161,7 +164,14 @@ def get_generations(profile: Optional[str] = None) -> List[SystemIdentifier]:
-     gen_lines.pop()
- 
-     configurationLimit = @configurationLimit@
--    configurations: List[SystemIdentifier] = [ (profile, int(line.split()[0]), None) for line in gen_lines ]
-+    configurations = [
-+        SystemIdentifier(
-+            profile=profile,
-+            generation=int(line.split()[0]),
-+            specialisation=None
-+        )
-+        for line in gen_lines
-+    ]
-     return configurations[-configurationLimit:]
- 
- 
-@@ -170,7 +180,7 @@ def get_specialisations(profile: Optional[str], generation: int, _: Optional[str
-             system_dir(profile, generation, None), "specialisation")
-     if not os.path.exists(specialisations_dir):
-         return []
--    return [(profile, generation, spec) for spec in os.listdir(specialisations_dir)]
-+    return [SystemIdentifier(profile, generation, spec) for spec in os.listdir(specialisations_dir)]
- 
- 
- def remove_old_entries(gens: List[SystemIdentifier]) -> None:
-@@ -281,7 +291,8 @@ def main() -> None:
-             if os.readlink(system_dir(*gen)) == args.default_config:
-                 write_loader_conf(*gen)
-         except OSError as e:
--            print("ignoring generation '{}' in the list of boot entries because of the following error:\n{}".format(*gen, e), file=sys.stderr)
-+            profile = f"profile '{gen.profile}'" if gen.profile else "default profile"
-+            print("ignoring {} in the list of boot entries because of the following error:\n{}".format(profile, e), file=sys.stderr)
- 
-     memtest_entry_file = "@efiSysMountPoint@/loader/entries/memtest86.conf"
-     if os.path.exists(memtest_entry_file):
+Sorry, by inputs I meant `propagatedBuildInputs` too.
+
+It is actually not an official rule for Nixpkgs – it was observed as a common pattern in Nixpkgs, and some parts of the ecosystem (e.g. GNOME packaging) have stricter coding style that [incorporated it as a rule](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/attribute-ordering.md). It is a bit unfortunate that we have differing coding styles throughout Nixpkgs but package sets like GNOME contain so many packages that such extra rules are necessary to make maintenance feasible with the limited amount of maintainers. At least for GNOME, you can use [nixpkgs-hammering](https://github.com/jtojnar/nixpkgs-hammering) to check that.
