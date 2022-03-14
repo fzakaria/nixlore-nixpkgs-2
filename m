@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfst: 1.8.1 -> 1.8.2
-Date: Mon, 14 Mar 2022 06:53:26 +0000
-Message-ID: <164076.patch.282633bed3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <164076@nixpkgs.nixlore.dev>
-References: <164076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyisy: 3.0.3 -> 3.0.5
+Date: Mon, 14 Mar 2022 07:01:29 +0000
+Message-ID: <164075.c1066442501@nixpkgs.nixlore.dev>
+In-Reply-To: <164075@nixpkgs.nixlore.dev>
+References: <164075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164076/commits/282633bed3c2ccb41b6c495bf4aa583e0014b80f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164075#issuecomment-1066442501
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openfst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 164075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/openfst/default.nix b/pkgs/development/libraries/openfst/default.nix
-index 599d1cad0cc5..cf4984229129 100644
---- a/pkgs/development/libraries/openfst/default.nix
-+++ b/pkgs/development/libraries/openfst/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openfst";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchurl {
-     url = "http://www.openfst.org/twiki/pub/FST/FstDownload/${pname}-${version}.tar.gz";
--    sha256 = "sha256-JPtTtyu2h+P6julscqMf8pINmbmAoKj2HdpCb8pnE/A=";
-+    sha256 = "sha256-3ph782JHIcXVujIa+VdRiY5PS7Qcijbi1k8GJ2Vti0I=";
-   };
- 
-   configureFlags = [
+  3 packages built:
+
+- home-assistant-component-tests.isy994
+- python310Packages.pyisy
+- python39Packages.pyisy
