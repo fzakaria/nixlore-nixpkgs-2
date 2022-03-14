@@ -1,15 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-vm-tools: 11.3.5 -> 12.0.0
-Date: Mon, 14 Mar 2022 17:52:43 +0000
-Message-ID: <163685.c1067117520@nixpkgs.nixlore.dev>
-In-Reply-To: <163685@nixpkgs.nixlore.dev>
-References: <163685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] vscode-extensions: update installed extensions
+Date: Mon, 14 Mar 2022 17:53:08 +0000
+Message-ID: <163634.rc826231317@nixpkgs.nixlore.dev>
+In-Reply-To: <163634.rc825351841@nixpkgs.nixlore.dev>
+References: <163634@nixpkgs.nixlore.dev> <163634.rc825351841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163685#issuecomment-1067117520
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163634#discussion_r826231317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #164144 for `release-21.11`.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1590,8 +1590,8 @@ let
+>          mktplcRef = {
+>            name = "java";
+>            publisher = "redhat";
+> -          version = "1.3.0";
+> -          sha256 = "sha256-Y5hP/Rq9BsFwbCRQWOfiLHKoYkKBpZx8blg9o74obfk=";
+> +          version = "1.4.0";
+> +          sha256 = "sha256-9q3ilNukx3sQ6Fr1LhuQdjHHS251SDoHxC33w+qrfAI=";
+
+That is what ofborg gave me...
