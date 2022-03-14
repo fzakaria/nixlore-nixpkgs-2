@@ -1,19 +1,27 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Separate static libraries to dev outputs automatically
-Date: Mon, 14 Mar 2022 17:39:27 +0000
-Message-ID: <164141.c1067105285@nixpkgs.nixlore.dev>
-In-Reply-To: <164141@nixpkgs.nixlore.dev>
-References: <164141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: init at unstable-2022-03-24
+Date: Mon, 14 Mar 2022 17:46:38 +0000
+Message-ID: <164132.rc826224709@nixpkgs.nixlore.dev>
+In-Reply-To: <164132.patch.6bb8b59f5779@nixpkgs.nixlore.dev>
+References: <164132@nixpkgs.nixlore.dev> <164132.patch.6bb8b59f5779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164141#issuecomment-1067105285
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164132#discussion_r826224709
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Summing up all static libraries on my system, it seems they consume 523M
-```
-nix-store -qR /run/current-system | xargs -i find {} -name '*.a' | xargs du -ch | tail -1
-523M    total
-```
+> diff --git a/pkgs/tools/networking/ipfetch/default.nix b/pkgs/tools/networking/ipfetch/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  postInstall = ''
+> +    wrapProgram $out/bin/${pname} \
+> +      --prefix PATH : "${depsPath}"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Neofetch but for ip adresses";
+> +    license = licenses.gpl3Only;
+
+https://github.com/trakBan/ipfetch/issues/4
