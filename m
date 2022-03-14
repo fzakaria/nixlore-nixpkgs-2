@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add extraGrammars attribute
-Date: Mon, 14 Mar 2022 08:32:26 +0000
-Message-ID: <161456.c1066508754@nixpkgs.nixlore.dev>
-In-Reply-To: <161456@nixpkgs.nixlore.dev>
-References: <161456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-02-22
+Date: Mon, 14 Mar 2022 09:12:53 +0000
+Message-ID: <161366.c1066544365@nixpkgs.nixlore.dev>
+In-Reply-To: <161366@nixpkgs.nixlore.dev>
+References: <161366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161456#issuecomment-1066508754
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161366#issuecomment-1066544365
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m okay with the extraGrammars attr, not sure about any overlay business. Overlays are only useful if you have grammars feeding as inputs to other grammars, which afaik is not the case with tree-sitter grammars.
+@fabianhjr  Regarding audio getting stuck, are you using pipewire+wireplumber? It sounds like you might be running into the problem that was fixed by #163060
