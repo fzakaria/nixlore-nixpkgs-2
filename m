@@ -1,78 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meilisearch: init at 0.18.0
-Date: Mon, 14 Mar 2022 08:02:00 +0000
-Message-ID: <164080.patch.36ad60841c59@nixpkgs.nixlore.dev>
-In-Reply-To: <164080@nixpkgs.nixlore.dev>
-References: <164080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.0.938 -> 2.0.941
+Date: Mon, 14 Mar 2022 08:02:45 +0000
+Message-ID: <164081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164080/commits/36ad60841c59828f58c36d208d1150bac4bc67f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164081
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meilisearch/default.nix    | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/meilisearch/default.nix
+###### Description of changes
+https://github.com/bridgecrewio/checkov/releases/
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-new file mode 100644
-index 000000000000..aa40394dab67
---- /dev/null
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "meilisearch";
-+  version = "0.18.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "meilisearch";
-+    repo = "meilisearch-python";
-+    rev = "v${version}";
-+    hash = "sha256-iIFTZKORCXr4mNeWBtbOPWXwORuTV/IKhLYkqFgd3Hw=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "meilisearch"
-+  ];
-+
-+  # Tests spin up a local server and are not mocking the requests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Client for the Meilisearch API";
-+    homepage = "https://github.com/meilisearch/meilisearch-python";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57c8e10d0b49..bd9c496a83b5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5053,6 +5053,8 @@ in {
- 
-   mediafile = callPackage ../development/python-modules/mediafile { };
- 
-+  meilisearch = callPackage ../development/python-modules/meilisearch { };
-+
-   meinheld = callPackage ../development/python-modules/meinheld { };
- 
-   meld3 = callPackage ../development/python-modules/meld3 { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164081
+base-commit: 0c5586c2f26249527c09efab70d12d7ff63a3ff1
