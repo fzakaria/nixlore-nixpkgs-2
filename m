@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 19:08:58 +0000
-Message-ID: <163695.rc826291594@nixpkgs.nixlore.dev>
-In-Reply-To: <163695.patch.af7cb945a67b@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev> <163695.patch.af7cb945a67b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove ancient unfree bitmap fonts from fonts.defaultXFonts
+Date: Mon, 14 Mar 2022 19:36:00 +0000
+Message-ID: <164050.rc826311622@nixpkgs.nixlore.dev>
+In-Reply-To: <164050.rc825649906@nixpkgs.nixlore.dev>
+References: <164050@nixpkgs.nixlore.dev> <164050.rc825649906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826291594
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164050#discussion_r826311622
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/civetweb/default.nix b/pkgs/development/libraries/civetweb/default.nix
-> @@ -10,36 +12,31 @@ stdenv.mkDerivation rec {
->      owner = pname;
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
-> +    sha256 = "Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+> @@ -404,6 +404,24 @@
+> [...]
+> +        <para>
+> +          <literal>fonts.fonts</literal> no longer includes ancient
+> +          bitmap fonts when both
+> +          <literal>config.services.xserver.enable</literal> and
+> +          <literal>config.nixpkgs.config.allowUnfree</literal> are
+> +          enabled. If you still want these fonts, use:
+> +        </para>
+> +        <programlisting language="bash">
 
-```suggestion
-    sha256 = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
-```
-or
-```suggestion
-    hash = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
-```
+Indeed, it looks like a bug in pandoc.
