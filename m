@@ -1,23 +1,35 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ReplayCoding" <ReplayCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
+Subject: [PATCH 0/1] python: fix enableOptimizations with clang
 Date: Mon, 14 Mar 2022 23:01:52 +0000
-Message-ID: <164163.rc826447501@nixpkgs.nixlore.dev>
-In-Reply-To: <164163.rc826445052@nixpkgs.nixlore.dev>
-References: <164163@nixpkgs.nixlore.dev> <164163.rc826445052@nixpkgs.nixlore.dev>
+Message-ID: <164174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r826447501
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164174
+X-GitHub-Login: ReplayCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
-> @@ -33,6 +33,8 @@ assertExecutable() {
->  # To troubleshoot a binary wrapper after you compiled it,
->  # use the `strings` command or open the binary file in a text editor.
->  makeWrapper() {
-> +    local NIX_CFLAGS_COMPILE NIX_CFLAGS_LINK
-> +    unset NIX_CFLAGS_COMPILE NIX_CFLAGS_LINK
+###### Description of changes
+This PR fixes `enableOptimizations = true` when using the clang stdenv.
 
-cf point 1 in OP
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164174
+base-commit: 73ad5f9e147c0d2a2061f1d4bd91e05078dc0b58
