@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rencode: switch to fetchFromGitHub
-Date: Mon, 14 Mar 2022 15:19:16 +0000
-Message-ID: <163576.r908962071@nixpkgs.nixlore.dev>
-In-Reply-To: <163576@nixpkgs.nixlore.dev>
-References: <163576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.channels-redis: 3.3.1 -> 3.4.0
+Date: Mon, 14 Mar 2022 15:19:37 +0000
+Message-ID: <163850.r908962609@nixpkgs.nixlore.dev>
+In-Reply-To: <163850@nixpkgs.nixlore.dev>
+References: <163850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163576#pullrequestreview-908962071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163850#pullrequestreview-908962609
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,10 @@ Approved.
 
 LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/163576
+Result of nixpkgs-review pr 163850 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-1 package failed to build:
-ib-controller
-
-7 packages built:
-deluge python310Packages.rencode python39Packages.rencode run-scaled xpra xpraWithNvenc zeronet
-```
+- paperless-ng
+- python310Packages.channels-redis
+- python39Packages.channels-redis
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
