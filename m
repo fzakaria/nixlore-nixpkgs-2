@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: 97.0.2 -> 98.0
-Date: Mon, 14 Mar 2022 11:10:25 +0000
-Message-ID: <163197.c1066654206@nixpkgs.nixlore.dev>
-In-Reply-To: <163197@nixpkgs.nixlore.dev>
-References: <163197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bcachefs: unstable-2022-01-12 -> unstable-2022-03-09
+Date: Mon, 14 Mar 2022 11:12:45 +0000
+Message-ID: <163433.c1066656524@nixpkgs.nixlore.dev>
+In-Reply-To: <163433@nixpkgs.nixlore.dev>
+References: <163433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163197#issuecomment-1066654206
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163433#issuecomment-1066656524
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because we already have nss 3.75 on release-21.11, but for unstable it is stuck waiting in staging-next.
+Given there's a new on-disk format, this should be the last backport to 21.11 too, further updates should be aimed for 22.05.
