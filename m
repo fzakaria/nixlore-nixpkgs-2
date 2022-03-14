@@ -1,30 +1,72 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tmnvanderberg" <tmnvanderberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-vet: 0.10.4 -> 0.10.5
-Date: Sun, 13 Dec 2026 07:50:25 +0000
-Message-ID: <601660.c7668476331@nixpkgs.nixlore.dev>
-In-Reply-To: <601660@nixpkgs.nixlore.dev>
-References: <601660@nixpkgs.nixlore.dev>
+Subject: error: selector 'glibc-locales' matches no derivations
+Date: Mon, 14 Mar 2022 20:27:57 +0000
+Message-ID: <194568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601660#issuecomment-7668476331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194568
+X-GitHub-Login: tmnvanderberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+**Describe the bug**
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+While running `nixos-rebuild switch` i get the following output: 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+building Nix...
+building the system configuration...
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+        LANGUAGE = "",
+        LC_ALL = (unset),
+        LC_TIME = "en_AT.UTF-8",
+        LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+activating the configuration...
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+        LANGUAGE = "",
+        LC_ALL = (unset),
+        LC_TIME = "en_AT.UTF-8",
+        LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+setting up /etc...
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+        LANGUAGE = "",
+        LC_ALL = (unset),
+        LC_TIME = "en_AT.UTF-8",
+        LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+reloading user units for tmn...
+error: selector 'glibc-locales' matches no derivations
+setting up tmpfiles
+```
+**Steps To Reproduce**
+
+Run `sudo nixos-rebuild switch` with my [config](https://github.com/tmnvanderberg/dotfiles/blob/master/system/configuration.nix).
+
+**Expected behavior**
+
+Locales not broken :)
+
+**`nix-env --version` output**
+
+nix-env (Nix) 2.3.16
+
+**Additional context**
+
+I tried the following to no effect.
+```
+i18n.defaultLocale = "en_US.UTF-8";
+i18n.supportedLocales = ["all"];
+```
+Removing all packages does not fix the error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194568
