@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
-Date: Mon, 14 Mar 2022 16:50:36 +0000
-Message-ID: <164105.rc826171233@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 16:54:33 +0000
+Message-ID: <164105.rc826175187@nixpkgs.nixlore.dev>
 In-Reply-To: <164105.rc826166208@nixpkgs.nixlore.dev>
 References: <164105@nixpkgs.nixlore.dev> <164105.rc826166208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826171233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826175187
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/ibus/ibus/pull/2388/commits/33b4b3932bfea476a841f8df99e20049b83f4b0e.patch";
 
-> `Fixes systemd unit installation path https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection`
-
-Wrong clipboard?
+Done, linked to the upstream issue
