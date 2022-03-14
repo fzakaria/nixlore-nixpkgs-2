@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devilutionx: fix invalid icon filename references
-Date: Mon, 14 Mar 2022 11:08:13 +0000
-Message-ID: <163750.merged.1647256093@nixpkgs.nixlore.dev>
-In-Reply-To: <163750@nixpkgs.nixlore.dev>
-References: <163750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Remove metalab references
+Date: Mon, 14 Mar 2022 11:26:43 +0000
+Message-ID: <164046.merged.1647257203@nixpkgs.nixlore.dev>
+In-Reply-To: <164046@nixpkgs.nixlore.dev>
+References: <164046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163750
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164046
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad02135fb2e9fcf2d5fcff1e5ee8a21c89a27444.
+Merged into master as 8590804259507dce26b0c669736c801d696f6ec5.
