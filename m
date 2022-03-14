@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "asjur" <asjur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
-Date: Mon, 14 Mar 2022 07:10:25 +0000
-Message-ID: <162745.c1066448725@nixpkgs.nixlore.dev>
-In-Reply-To: <162745@nixpkgs.nixlore.dev>
-References: <162745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitkraken: 8.3.0 -> 8.3.3
+Date: Mon, 14 Mar 2022 08:08:24 +0000
+Message-ID: <162753.c1066487777@nixpkgs.nixlore.dev>
+In-Reply-To: <162753@nixpkgs.nixlore.dev>
+References: <162753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#issuecomment-1066448725
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162753#issuecomment-1066487777
+X-GitHub-Login: asjur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I rebased this on master, if the facile/nonstd commit is too controversial I can just drop it from here.
+Done. Sha for ARM64 Darwin is up to date.
