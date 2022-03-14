@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-shell-extensions: 41.2 -> 42.0
-Date: Mon, 14 Mar 2022 01:29:03 +0000
-Message-ID: <164061.c1066246286@nixpkgs.nixlore.dev>
-In-Reply-To: <164061@nixpkgs.nixlore.dev>
-References: <164061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: fix installBootLoader escaping
+Date: Mon, 14 Mar 2022 01:31:45 +0000
+Message-ID: <164060.c1066247667@nixpkgs.nixlore.dev>
+In-Reply-To: <164060@nixpkgs.nixlore.dev>
+References: <164060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164061#issuecomment-1066246286
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164060#issuecomment-1066247667
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm I have re-added gnome to skiplist https://github.com/ryantm/nixpkgs-update/commit/d5c9b9d9d66b9b3e58e449fd7bd624b7c3fcc86b
+I guess I have to be more specific
+@ofborg test boot.biosCdrom boot.biosUsb boot.ubootExtlinux boot.uefiUsb systemd-boot.basic
