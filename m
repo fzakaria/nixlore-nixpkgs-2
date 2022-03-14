@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] nats-server: add patch for CVE-2022-26652
-Date: Mon, 14 Mar 2022 00:46:29 +0000
-Message-ID: <164009.merged.1647218789@nixpkgs.nixlore.dev>
-In-Reply-To: <164009@nixpkgs.nixlore.dev>
-References: <164009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose_2: 2.3.0 -> 2.3.3
+Date: Mon, 14 Mar 2022 00:47:51 +0000
+Message-ID: <163963.merged.1647218871@nixpkgs.nixlore.dev>
+In-Reply-To: <163963@nixpkgs.nixlore.dev>
+References: <163963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164009
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163963
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 632ec9c8db5f525c5a52a383722ec6244f69390a.
+Merged into master as 4e508d597931c6007df95c7eec0484152064048c.
