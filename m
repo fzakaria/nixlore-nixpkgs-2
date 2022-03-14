@@ -1,19 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20220303 -> 20220314
-Date: Mon, 14 Mar 2022 18:27:13 +0000
-Message-ID: <164148.c1067149794@nixpkgs.nixlore.dev>
-In-Reply-To: <164148@nixpkgs.nixlore.dev>
-References: <164148@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager 4.0.0 is broken
+Date: Mon, 14 Mar 2022 18:29:51 +0000
+Message-ID: <164150.c1067152242@nixpkgs.nixlore.dev>
+In-Reply-To: <164150@nixpkgs.nixlore.dev>
+References: <164150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164148#issuecomment-1067149794
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164150#issuecomment-1067152242
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164148` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+It's already been fixed in master, sorry for the breakage!
 
-  1 package built:
-
-- signalbackup-tools
+c.f.  #164067
