@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] tuxguitar: 1.5.4 -> 1.5.5
-Date: Mon, 14 Mar 2022 15:21:54 +0000
-Message-ID: <164107.r908966310@nixpkgs.nixlore.dev>
-In-Reply-To: <164107@nixpkgs.nixlore.dev>
-References: <164107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
+Date: Mon, 14 Mar 2022 15:24:16 +0000
+Message-ID: <164105.rc826073153@nixpkgs.nixlore.dev>
+In-Reply-To: <164105.rc826011775@nixpkgs.nixlore.dev>
+References: <164105@nixpkgs.nixlore.dev> <164105.rc826011775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164107#pullrequestreview-908966310
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826073153
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/inputmethods/ibus/fix-paths.patch b/pkgs/tools/inputmethods/ibus/fix-paths.patch
+> @@ -1,6 +1,41 @@
+> [...]
+> + AM_CONDITIONAL([ENABLE_SYSTEMD], [test x"$enable_systemd" = x"yes"])
+> + 
+> + if test x"$enable_systemd" = x"yes"; then
+> +-    PKG_CHECK_MODULES(SYSTEMD, [
+> +-        systemd >= 0.7.5
+> +-    ])
+> +-    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [`$PKG_CONFIG --variable systemduserunitdir systemd`])
+> ++    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [/lib/systemd/user])
 
-LGTM
-
-Result of nixpkgs-review pr 164107 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- tuxguitar
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Opened https://github.com/ibus/ibus/pull/2388
