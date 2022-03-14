@@ -1,29 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "barinov274" <barinov274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
-Date: Mon, 14 Mar 2022 14:36:10 +0000
-Message-ID: <164105.rc826018370@nixpkgs.nixlore.dev>
-In-Reply-To: <164105.rc826011775@nixpkgs.nixlore.dev>
-References: <164105@nixpkgs.nixlore.dev> <164105.rc826011775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add BarinovMaxim
+Date: Mon, 14 Mar 2022 14:38:14 +0000
+Message-ID: <164121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826018370
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164121
+X-GitHub-Login: barinov274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus/fix-paths.patch b/pkgs/tools/inputmethods/ibus/fix-paths.patch
-> @@ -1,6 +1,41 @@
-> [...]
-> + AM_CONDITIONAL([ENABLE_SYSTEMD], [test x"$enable_systemd" = x"yes"])
-> + 
-> + if test x"$enable_systemd" = x"yes"; then
-> +-    PKG_CHECK_MODULES(SYSTEMD, [
-> +-        systemd >= 0.7.5
-> +-    ])
-> +-    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [`$PKG_CONFIG --variable systemduserunitdir systemd`])
-> ++    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [/lib/systemd/user])
+Add myself to maintainer list.
 
-D'oh. Lost myself in the autohoops.
+I added myself to maintainer list in that commit https://github.com/NixOS/nixpkgs/pull/161221 where I wanted to add a new package. But this package won't be merged for a long time but I want to add another one package. I think it's not best decision to add myself in maintainer list in another commit
 
-Which way do we prefer?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164121
+base-commit: 1cec41b727197f8df4f203cb3dfffed80706ca45
