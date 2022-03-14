@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "heph2" <heph2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tatsu: 5.7.3 -> 5.8.0
-Date: Mon, 14 Mar 2022 16:30:15 +0000
-Message-ID: <163991.r909075560@nixpkgs.nixlore.dev>
-In-Reply-To: <163991@nixpkgs.nixlore.dev>
-References: <163991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pounce: init module
+Date: Mon, 14 Mar 2022 16:34:11 +0000
+Message-ID: <163862.rc826154799@nixpkgs.nixlore.dev>
+In-Reply-To: <163862.rc825324328@nixpkgs.nixlore.dev>
+References: <163862@nixpkgs.nixlore.dev> <163862.rc825324328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163991#pullrequestreview-909075560
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163862#discussion_r826154799
+X-GitHub-Login: heph2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/pounce.nix b/nixos/modules/services/networking/pounce.nix
+> @@ -0,0 +1,224 @@
+> [...]
+> +    };
+> +
+> +    users.users = optionalAttrs (cfg.user == defaultUser) {
+> +      ${defaultUser} =
+> +        { description = "Pounce server daemon owner";
+> +          group = cfg.group;
+> +          home = cfg.dataDir;
+> +          isNormalUser = true;
 
-LGTM
-
-Result of nixpkgs-review pr 163991 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.ics
-- python310Packages.tatsu
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've started polishing the module. I am not too sure about how I should use ```settings``` as pointed out by @aanderse
