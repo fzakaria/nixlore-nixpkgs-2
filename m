@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: unstable-2022-03-11 -> unstable-2022-03-14
-Date: Mon, 14 Mar 2022 13:54:33 +0000
-Message-ID: <164117.patch.890437821134@nixpkgs.nixlore.dev>
-In-Reply-To: <164117@nixpkgs.nixlore.dev>
-References: <164117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.23.3+k3s1 -> 1.23.4+k3s1
+Date: Mon, 14 Mar 2022 14:00:17 +0000
+Message-ID: <164110.c1066829158@nixpkgs.nixlore.dev>
+In-Reply-To: <164110@nixpkgs.nixlore.dev>
+References: <164110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164117/commits/890437821134149478359b0781bd085ebdace0bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164110#issuecomment-1066829158
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The changes proposed here are correct. We could merge this PR. But I think we need to further investigate one issue:
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index e2932c16a109..5ac0fef1555e 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "unstable-2022-03-11";
-+  version = "unstable-2022-03-14";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "e3beafbdb4f2ac3f889f81aec0cad5ec473c8612";
--    sha256 = "sha256-xZSZUJ2TNaUzfwEFpnzr5EPlOvILLyiQ/3K1iiup7kU=";
-+    rev = "30098db22a43274ceb87e078e603889f403a35c4";
-+    sha256 = "sha256-ORpXBFGPY6A/HEYX9Hhwb3wP2KcAE+z3pTxf6j7CwGg=";
-   };
- 
-   sourceRoot = "source/klippy";
+At: https://r.ryantm.com/log/updatescript/k3s/2022-03-14.log
+
+There is a problem:
+`NIXPKGS_K3S_FOLDER=/var/cache/nixpkgs-update/updatescript/worktree/k3s//var/cache/nixpkgs-update/updatescript/worktree/k3s/pkgs/applications/networking/cluster/k3s/`
+
+I wonder if this problem will be solved next time bot is triggered or patch #163844 hasn't worked.
