@@ -1,68 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] treewide: fetchFromGitHub
-Date: Mon, 14 Mar 2022 11:39:20 +0000
-Message-ID: <163582.c1066680452@nixpkgs.nixlore.dev>
-In-Reply-To: <163582@nixpkgs.nixlore.dev>
-References: <163582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dendrite: rename http(s)Port to http(s)Address
+Date: Mon, 14 Mar 2022 11:44:27 +0000
+Message-ID: <163772.c1066686720@nixpkgs.nixlore.dev>
+In-Reply-To: <163772@nixpkgs.nixlore.dev>
+References: <163772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582#issuecomment-1066680452
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163772#issuecomment-1066686720
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  50 packages built:
-
-- Literate
-- adb-sync
-- alock
-- azure-vhd-utils
-- bash-my-aws
-- brickd
-- bud
-- codesearch
-- das_watchdog
-- dconf2nix
-- diffoscope
-- diffoscopeMinimal
-- gawp
-- go-mtpfs
-- go-repo-root
-- go-upower-notify
-- gosu
-- gotags
-- gvolicon
-- i3cat
-- jd
-- lightdm-enso-os-greeter
-- lightum
-- morty
-- ps3netsrv
-- python310Packages.editorconfig
-- python310Packages.jsbeautifier
-- python310Packages.mutag
-- python310Packages.samplerate
-- python39Packages.editorconfig
-- python39Packages.jsbeautifier
-- python39Packages.mutag
-- python39Packages.samplerate
-- rt5677-firmware
-- rtags
-- s3gof3r
-- sdl-jstest
-- svg2tikz
-- tpm-luks
-- trustedGrub
-- trustedGrub-for-HP
-- ua
-- usermount
-- vimPlugins.YouCompleteMe
-- vimPlugins.vim-go
-- vobsub2srt
-- waitron
-- ws
-- xtrlock-pam
-- ycmd
+`http(s)Address` the name itself should be clean enough, and the default value is visible in the generated document as a hint. For backward compatibility, we may keep `http(s)Port` and default `http(s)Address` to that, but that would make the module a lot messier.
