@@ -1,19 +1,17 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "russell" <russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_himalaya:_0.5.8_=E2=86=92_0.5.9?=
-Date: Mon, 14 Mar 2022 16:09:37 +0000
-Message-ID: <163954.r909045952@nixpkgs.nixlore.dev>
-In-Reply-To: <163954@nixpkgs.nixlore.dev>
-References: <163954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendir: 0.24.0 -> 0.26.0
+Date: Mon, 14 Mar 2022 16:12:28 +0000
+Message-ID: <163942.r909050123@nixpkgs.nixlore.dev>
+In-Reply-To: <163942@nixpkgs.nixlore.dev>
+References: <163942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163954#pullrequestreview-909045952
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163942#pullrequestreview-909050123
+X-GitHub-Login: russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixpkgs-review pr 163954` without error on NixOS
-
-Reviewed-by: yanganto <yanganto@users.noreply.github.com>
+Reviewed-by: russell <russell@users.noreply.github.com>
