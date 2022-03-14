@@ -1,42 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amber-secret: 0.1.2 -> 0.1.3
-Date: Mon, 14 Mar 2022 02:16:27 +0000
-Message-ID: <164063.patch.46ce994651bb@nixpkgs.nixlore.dev>
-In-Reply-To: <164063@nixpkgs.nixlore.dev>
-References: <164063@nixpkgs.nixlore.dev>
+Subject: regression: tianocore/edk2 (ovmf uefi) update breaks qemu/kvm vm's
+Date: Mon, 14 Mar 2022 02:22:57 +0000
+Message-ID: <164064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164063/commits/46ce994651bbc78c2bdd248baaceb00f4cedb9cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164064
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/amber/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Commit 9222b68380eb9195c7c87ca460fcb626d4e600ce broke my virt-manager vm's.  Every vm starts, but then immediately hangs at a black screen with 100% cpu usage on 1 core.  `htop` shows that thread split roughly 30/70 between kernel and virtualization.  I tried leaving the vm's running for a few hours but that made no difference.  I tried clearing the nvram folder, `/var/lib/libvirt/qemu/nvram/*` but that didn't help either.
 
-diff --git a/pkgs/tools/security/amber/default.nix b/pkgs/tools/security/amber/default.nix
-index 5fb88ca9921b..c2196cea686a 100644
---- a/pkgs/tools/security/amber/default.nix
-+++ b/pkgs/tools/security/amber/default.nix
-@@ -3,16 +3,16 @@
- rustPlatform.buildRustPackage rec {
-   # Renaming it to amber-secret because another package named amber exists
-   pname = "amber-secret";
--  version = "0.1.2";
-+  version = "0.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "fpco";
-     repo = "amber";
-     rev = "v${version}";
--    sha256 = "sha256-+vipQl/HWoYnOPkQLjeIedpnnqPVYaUWhks9eCgMOxQ=";
-+    sha256 = "sha256-kPDNTwsfI+8nOgsLv2aONrLGSRZhw5YzNntJ2tbE0oI=";
-   };
- 
--  cargoSha256 = "sha256-xWEQvCyd8auE0q9rBt9iDgU8Dscf4pq/gsAINH2eQY4=";
-+  cargoSha256 = "sha256-fTdTgbeOQXEpLHq9tHiPLkttvaxS/WJ86h3jRdrfbJM=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
+9222b68380eb9195c7c87ca460fcb626d4e600ce updated the OVMF UEFI firmware my vm's were using, so I bisected the [edk2](https://github.com/tianocore/edk2) source and found the offending upstream [commit](https://github.com/tianocore/edk2/commit/b8675deaa819631db2667df63f89799fe65fc906).  It's something to do with TPM, and indeed I have software TPM enabled in my system config:
+```xml
+  <!-- virt-manager config -->
+  <os>
+    <type arch="x86_64" machine="pc-q35-5.0">hvm</type>
+    <loader readonly="yes" type="rom">/run/libvirt/nix-ovmf/OVMF_CODE.fd</loader>
+    <nvram>/var/lib/libvirt/qemu/nvram/ubuntu_VARS.fd</nvram>
+  </os>
+```
+```nix
+{
+  virtualisation.libvirtd = {
+    enable = true;
+    onBoot = "ignore";
+    onShutdown = "shutdown";
+
+    qemu = {
+      ovmf = {
+        enable = true;
+        package = pkgs.OVMFFull; # (1)
+      };
+      runAsRoot = false;
+      swtpm.enable = true; # (2)
+    };
+  };
+}
+```
+I tried removing line 2 but that didn't change anything (the particular ubuntu vm I'm trying to boot isn't even using tpm).  I also tried removing line 1 to force the system to use the `pkgs.OVMF` default, but that started throwing `qemu: could not load PC BIOS '/run/libvirt/nix-ovmf/OVMF_CODE.fd'` errors even though that file exists.  I'm not sure what else I can try short of recreating the vm's from scratch.
+
+### Expected behavior
+VM boots into "tianocore" uefi logo, then proceeds to boot as normal.
+
+### Additional context
+Ryzen 3950x
+Asrock X570 Taichi
+
+### Notify maintainers
+@alyssais
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.28, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164064
