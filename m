@@ -1,29 +1,27 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/lxc-container: split logic into a profile and installation image module
-Date: Mon, 14 Mar 2022 16:44:39 +0000
-Message-ID: <164129.rc826165215@nixpkgs.nixlore.dev>
-In-Reply-To: <164129.rc826149141@nixpkgs.nixlore.dev>
-References: <164129@nixpkgs.nixlore.dev> <164129.rc826149141@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 16:45:07 +0000
+Message-ID: <164129.rc826165683@nixpkgs.nixlore.dev>
+In-Reply-To: <164129.rc826147937@nixpkgs.nixlore.dev>
+References: <164129@nixpkgs.nixlore.dev> <164129.rc826147937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164129#discussion_r826165215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164129#discussion_r826165683
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/lxc-image.nix b/nixos/modules/virtualisation/lxc-image.nix
-> @@ -0,0 +1,128 @@
+> diff --git a/nixos/modules/profiles/lxc-container.nix b/nixos/modules/profiles/lxc-container.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +            templates = templates.properties;
-> +          };
-> +          target = "/metadata.yaml";
-> +        }
-> +      ] ++ templates.files;
-> +    };
+> +        target = "/sbin/init";
+> +      }
+> +    ];
 > +
-> +    # Allow the user to login as root without password.
+> +    extraCommands = "mkdir -p proc sys dev";
+> +  };
+> +
+> +  boot.postBootCommands =
 
-Hydra image only would mean putting the config here, right? https://github.com/NixOS/nixpkgs/blob/master/nixos/release.nix#L314
-
-Personally I'd say these are good settings to have for an installation image. Also chances are high that people will look into the file when building an install image, at least compared to using the profile. It only does things that are also set in profiles/installation-device.nix, even though that does a lot more not very suited for containers I guess.
+Oh right, will move that!
