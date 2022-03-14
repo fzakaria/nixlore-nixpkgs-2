@@ -1,32 +1,29 @@
-From: "Ivar Scholten" <ivar.scholten@protonmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuget-to-nix: add missing comma
-Date: Mon, 14 Mar 2022 16:49:39 +0000
-Message-ID: <164133.patch.a42c074db07f@nixpkgs.nixlore.dev>
-In-Reply-To: <164133@nixpkgs.nixlore.dev>
-References: <164133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
+Date: Mon, 14 Mar 2022 16:50:36 +0000
+Message-ID: <164105.rc826171233@nixpkgs.nixlore.dev>
+In-Reply-To: <164105.rc826166208@nixpkgs.nixlore.dev>
+References: <164105@nixpkgs.nixlore.dev> <164105.rc826166208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164133/commits/a42c074db07f10716a3c6e25cae3c394b615c109
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826171233
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a regression introduced in bbcb7d3d34ca5ea620740184eea9db61e4b84f8b
----
- pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -60,16 +63,20 @@ in
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-1qx06MlEUjSS067FdQG1Bdi4ZAh3hPcNjUX5PIiC3Sk=";
+> +    sha256 = "7Vuj4Gyd+dLUoCkR4SPkfGPwVQPRo2pHk0pRAsmtjxc=";
+>    };
+>  
+>    patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/ibus/ibus/pull/2388/commits/33b4b3932bfea476a841f8df99e20049b83f4b0e.patch";
 
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-index 2d02767814e0..d2e7882caf6d 100755
---- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-@@ -9,7 +9,7 @@ fi
- 
- pkgs=$1
- tmpfile=$(mktemp /tmp/nuget-to-nix.XXXXXX)
--trap 'rm -f "$tmpfile" EXIT
-+trap "rm -f ${tmpfile}" EXIT
- 
- echo "{ fetchNuGet }: ["
- 
+> `Fixes systemd unit installation path https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection`
+
+Wrong clipboard?
