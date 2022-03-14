@@ -1,67 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] wget: 1.21.2 -> 1.21.3
-Date: Mon, 14 Mar 2022 15:50:17 +0000
-Message-ID: <164124.r909015549@nixpkgs.nixlore.dev>
-In-Reply-To: <164124@nixpkgs.nixlore.dev>
-References: <164124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: 98.0 -> 98.0.1
+Date: Mon, 14 Mar 2022 15:50:24 +0000
+Message-ID: <164126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164124#pullrequestreview-909015549
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164126
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Description of changes
+https://www.mozilla.org/en-US/firefox/98.0.1/releasenotes/
 
-Result of nixpkgs-review pr 164124 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+###### Things done
 
-- timedoctor
-- vogl    42 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- abcde
-- appimagekit
-- argus
-- asterisk (asterisk-lts ,asterisk-stable ,asterisk_18)
-- asterisk-module-sccp
-- asterisk_13
-- asterisk_16
-- asterisk_17
-- bochs
-- bozohttpd
-- bozohttpd-minimal
-- cloud-init
-- cloud-utils
-- dasht
-- debootstrap
-- distrobuilder
-- fwknop
-- git-annex (haskellPackages.git-annex)
-- git-annex-metadata-gui
-- google-chrome
-- google-chrome-beta
-- google-chrome-dev
-- gtk-pipe-viewer
-- megasync
-- navi
-- openrussian-cli
-- pcsctools
-- pipe-viewer
-- playonlinux
-- pleroma
-- python38Packages.git-annex-adapter
-- python39Packages.git-annex-adapter
-- q4wine
-- quickemu
-- saleae-logic-2
-- tlaps
-- vimPlugins.vim-dasht
-- wget
-- wgetpaste
-- woeusb
-- yle-dl
-- znapzend
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164126
+base-commit: 94790aa6df84d9d823de46ed0e1d7ac5fbcb2139
