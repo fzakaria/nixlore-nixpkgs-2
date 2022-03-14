@@ -1,19 +1,23 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] logrotate: update to freeform
-Date: Mon, 14 Mar 2022 21:59:18 +0000
-Message-ID: <162063.c1067338749@nixpkgs.nixlore.dev>
-In-Reply-To: <162063@nixpkgs.nixlore.dev>
-References: <162063@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 22:15:12 +0000
+Message-ID: <162063.rc826424099@nixpkgs.nixlore.dev>
+In-Reply-To: <162063.patch.829c611b489f@nixpkgs.nixlore.dev>
+References: <162063@nixpkgs.nixlore.dev> <162063.patch.829c611b489f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#issuecomment-1067338749
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162063#discussion_r826424099
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> add a comment with a link to this pr and that the deprecated options should be removed before 22.11
+> diff --git a/nixos/modules/services/logging/logrotate.nix b/nixos/modules/services/logging/logrotate.nix
+> @@ -6,6 +6,8 @@ let
+>    cfg = config.services.logrotate;
+>  
+>    # deprecated legacy compat settings
+> +  # these options will be removed before 22.11 in the following PR:
+> +  # https://github.com/NixOS/nixpkgs/pull/164169k
 
-Thanks for your review!
-
-I've opened a PR with option removal (as draft) and added a comment with a link to it.
+there's a k
