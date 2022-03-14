@@ -1,17 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dendrite: always substitute environment variables in config
-Date: Mon, 14 Mar 2022 10:45:53 +0000
-Message-ID: <164096.r908596941@nixpkgs.nixlore.dev>
-In-Reply-To: <164096@nixpkgs.nixlore.dev>
-References: <164096@nixpkgs.nixlore.dev>
+Subject: ipfetch: init at unstable-2022-03-14
+Date: Mon, 14 Mar 2022 11:06:19 +0000
+Message-ID: <164097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164096#pullrequestreview-908596941
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164097
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Neofetch like tool that can lookup IPs. :earth_americas:
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/trakBan/ipfetch
+* source URL: https://github.com/trakBan/ipfetch
+* license: gpl3
+* platforms: posix shell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164097
