@@ -1,17 +1,15 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarsolver: 1.9 -> 2.0
-Date: Mon, 14 Mar 2022 15:30:14 +0000
-Message-ID: <162803.r908980997@nixpkgs.nixlore.dev>
-In-Reply-To: <162803@nixpkgs.nixlore.dev>
-References: <162803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obfuscate: init at 0.0.4
+Date: Mon, 14 Mar 2022 16:12:53 +0000
+Message-ID: <162664.merged.1647274373@nixpkgs.nixlore.dev>
+In-Reply-To: <162664@nixpkgs.nixlore.dev>
+References: <162664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162803#pullrequestreview-908980997
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162664
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hjones2199 <hjones2199@users.noreply.github.com>
+Merged into master as 318bb3330897af9bce84b118564b9ec02af8f500.
