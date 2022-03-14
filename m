@@ -1,20 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 20:18:01 +0000
-Message-ID: <163695.r909344918@nixpkgs.nixlore.dev>
-In-Reply-To: <163695@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: depends on udev, not systemd
+Date: Mon, 14 Mar 2022 20:19:34 +0000
+Message-ID: <164052.merged.1647289174@nixpkgs.nixlore.dev>
+In-Reply-To: <164052@nixpkgs.nixlore.dev>
+References: <164052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#pullrequestreview-909344918
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164052
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`proxysql` still builds and starts, which is good enough for me.
-we don't use the prometheus exporter anyway, tbh.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Merged into master as 936d56766575a4815bcc9cb267b75c57e2f3292b.
