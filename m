@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.bitlist: 0.6.2 -> 0.7.0, python3Packages.fountains: 1.2.0 -> 1.3.0
-Date: Mon, 14 Mar 2022 14:22:04 +0000
-Message-ID: <164111.c1066854659@nixpkgs.nixlore.dev>
-In-Reply-To: <164111@nixpkgs.nixlore.dev>
-References: <164111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
+Date: Mon, 14 Mar 2022 14:25:09 +0000
+Message-ID: <164105.c1066858366@nixpkgs.nixlore.dev>
+In-Reply-To: <164105@nixpkgs.nixlore.dev>
+References: <164105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164111#issuecomment-1066854659
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#issuecomment-1066858366
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164111` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I would put it to `nixos/modules/programs/environment.nix` as well.
 
-  8 packages built:
-
-- python310Packages.bitlist
-- python310Packages.fe25519
-- python310Packages.fountains
-- python310Packages.ge25519
-- python39Packages.bitlist
-- python39Packages.fe25519
-- python39Packages.fountains
-- python39Packages.ge25519
+Currently we are also getting it from https://github.com/NixOS/nixpkgs/blob/aee602ac0ee907c7b7d0a15c815b29d098a0bbd7/nixos/modules/config/system-path.nix#L152 but that will ideally change.
