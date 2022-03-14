@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager 4.0.0 is broken
-Date: Mon, 14 Mar 2022 18:29:52 +0000
-Message-ID: <164150.closed.1647282592@nixpkgs.nixlore.dev>
-In-Reply-To: <164150@nixpkgs.nixlore.dev>
-References: <164150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocm-*: 5.0.2
+Date: Mon, 14 Mar 2022 18:30:30 +0000
+Message-ID: <164098.c1067152802@nixpkgs.nixlore.dev>
+In-Reply-To: <164098@nixpkgs.nixlore.dev>
+References: <164098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164150
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164098#issuecomment-1067152802
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> What about the rock-smi hash update?
+
+I'm getting the exact same hash.
