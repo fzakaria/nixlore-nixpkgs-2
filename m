@@ -1,44 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lab: 0.23.0 -> 0.24.0
-Date: Mon, 14 Mar 2022 17:49:23 +0000
-Message-ID: <164143.patch.44a3a284df33@nixpkgs.nixlore.dev>
-In-Reply-To: <164143@nixpkgs.nixlore.dev>
-References: <164143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.11] open-vm-tools: 11.3.5 -> 12.0.0
+Date: Mon, 14 Mar 2022 17:52:41 +0000
+Message-ID: <164144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164143/commits/44a3a284df33c8984aa2038b4b3bb5ff4922d4e2
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164144
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/lab/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.11`, triggered by a label in #163685.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-index f1be6a4fc8de..8f4acbc3fc43 100644
---- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "lab";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "zaquestion";
-     repo = "lab";
-     rev = "v${version}";
--    sha256 = "0g8v3cli8rvr0zsxiv4w0afzqmh0d85a832c4hc75b3f9amkr0dl";
-+    sha256 = "sha256-sw00D/PJaLAPHoPdJC2WYUNklIzMbc/bXt2jlQZ7E90=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "09xn5vycb9shygs13pfwxlb89j6rhrbplm10mfgxi4kzlvm7agl6";
-+  vendorSha256 = "sha256-FwnVMH//GwFbi+llFF6XNqrZX2hRB4r51p8TRz2vN+g=";
- 
-   doCheck = false;
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164144
+base-commit: 6d0a757a8945192bf8f609f1f208115365faa645
