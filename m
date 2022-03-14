@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] treewide: fetchFromGitHub
-Date: Mon, 14 Mar 2022 17:49:59 +0000
-Message-ID: <163582.rc826227912@nixpkgs.nixlore.dev>
-In-Reply-To: <163582.patch.fca3e2ac9368@nixpkgs.nixlore.dev>
-References: <163582@nixpkgs.nixlore.dev> <163582.patch.fca3e2ac9368@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 17:51:35 +0000
+Message-ID: <163582.rc826229619@nixpkgs.nixlore.dev>
+In-Reply-To: <163582.patch.7b4607f83fd9@nixpkgs.nixlore.dev>
+References: <163582@nixpkgs.nixlore.dev> <163582.patch.7b4607f83fd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582#discussion_r826227912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163582#discussion_r826229619
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/editorconfig/default.nix b/pkgs/development/python-modules/editorconfig/default.nix
-> @@ -1,18 +1,19 @@
-> [...]
+> diff --git a/pkgs/tools/networking/s3gof3r/default.nix b/pkgs/tools/networking/s3gof3r/default.nix
+> @@ -1,17 +1,24 @@
+> -{ lib, buildGoPackage, fetchgit }:
+> +{ lib, buildGoPackage, fetchFromGitHub }:
 >  
-> -  # fetchgit used to ensure test submodule is available
-> -  src = fetchgit {
-> -    url = "https://github.com/editorconfig/editorconfig-core-py";
-> +  src = fetchFromGitHub {
-> +    owner = "editorconfig";
-> +    repo = "editorconfig-core-py";
->      rev = "1a8fb62b9941fded9e4fb83a3d0599427f5484cb"; # Not tagged
+>  buildGoPackage rec {
+>    pname = "s3gof3r";
+> -  version = "20151109-${lib.strings.substring 0 7 rev}";
+> -  rev = "31603a0dc94aefb822bfe2ceea75a6be6013b445";
+> +  version = "unstable-2015-11-09";
 
 ```suggestion
-    rev = "v${version}";
+  version = "0.5.0";
 ```
