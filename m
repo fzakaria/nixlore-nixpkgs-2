@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 22:40:14 +0000
-Message-ID: <163695.merged.1647297614@nixpkgs.nixlore.dev>
-In-Reply-To: <163695@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] udisks: move util-linux to buildInputs
+Date: Mon, 14 Mar 2022 22:40:34 +0000
+Message-ID: <163984.merged.1647297634@nixpkgs.nixlore.dev>
+In-Reply-To: <163984@nixpkgs.nixlore.dev>
+References: <163984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163984
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73ad5f9e147c0d2a2061f1d4bd91e05078dc0b58.
+Merged into staging-21.11 as 0a60e89aa1e05ff713a8b48fcd53af48783fba91.
