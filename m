@@ -1,15 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: 3.3.1 -> 3.4.0
-Date: Mon, 14 Mar 2022 19:49:31 +0000
-Message-ID: <163968.c1067221209@nixpkgs.nixlore.dev>
-In-Reply-To: <163968@nixpkgs.nixlore.dev>
-References: <163968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polymc: 1.0.6 -> 1.1.0
+Date: Mon, 14 Mar 2022 20:07:55 +0000
+Message-ID: <163978.r909334197@nixpkgs.nixlore.dev>
+In-Reply-To: <163978@nixpkgs.nixlore.dev>
+References: <163978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163968#issuecomment-1067221209
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163978#pullrequestreview-909334197
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From that issue, it seems that the pexpect tests are just flaky (and indeed, I was able to get a few successful builds on the community box every once in a while). Would you please disable the tests that they think are most likely to be flaky (i.e. all the pexpect tests and the `history_*` tests) and leave a link back to that issue? 🙏
+Approved.
+
+Built and used for a bit, works fine
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
