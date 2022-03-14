@@ -1,25 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 17:54:04 +0000
-Message-ID: <163695.rc826232160@nixpkgs.nixlore.dev>
-In-Reply-To: <163695.rc826214451@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev> <163695.rc826214451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcpdump: Filter Darwin from supported platforms
+Date: Mon, 14 Mar 2022 18:00:58 +0000
+Message-ID: <163888.merged.1647280858@nixpkgs.nixlore.dev>
+In-Reply-To: <163888@nixpkgs.nixlore.dev>
+References: <163888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826232160
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163888
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-> @@ -123,8 +121,9 @@ stdenv.mkDerivation rec {
->      ln -s ${nlohmann_json.src}/single_include/nlohmann/json.hpp .
->      popd
->  
-> -    pushd prometheus-cpp/prometheus-cpp/3rdparty
-> -    replace_dep . "${civetweb.src}" civetweb
-> +    pushd prometheus-cpp
-> +    tar xf v0.9.0.tar.gz
-
-I think I'd prefer option 2, assuming it works
+Merged into master as dab246af156c62045b4622f61e9092c0a26562a2.
