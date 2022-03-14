@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jujutsu: init at 0.3.1
-Date: Mon, 14 Mar 2022 19:34:02 +0000
-Message-ID: <161421.merged.1647286442@nixpkgs.nixlore.dev>
-In-Reply-To: <161421@nixpkgs.nixlore.dev>
-References: <161421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules/bundler-env: Replace makeWrapper with makeBinaryWrapper to make bundled ruby apps work on macOS
+Date: Mon, 14 Mar 2022 21:05:37 +0000
+Message-ID: <161298.c1067286571@nixpkgs.nixlore.dev>
+In-Reply-To: <161298@nixpkgs.nixlore.dev>
+References: <161298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161298#issuecomment-1067286571
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 438d426b89406eb1b5f20f8bc07cfd6cd40acb1c.
+I guess the people here will be interested in https://github.com/NixOS/nixpkgs/pull/164163
