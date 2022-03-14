@@ -1,29 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
-Date: Mon, 14 Mar 2022 16:45:40 +0000
-Message-ID: <164105.rc826166208@nixpkgs.nixlore.dev>
-In-Reply-To: <164105.patch.44564fc39c8a@nixpkgs.nixlore.dev>
-References: <164105@nixpkgs.nixlore.dev> <164105.patch.44564fc39c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuget-to-nix: add missing comma
+Date: Mon, 14 Mar 2022 16:49:38 +0000
+Message-ID: <164133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826166208
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164133
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-> @@ -60,16 +63,20 @@ in
-> [...]
->      rev = version;
-> -    sha256 = "sha256-1qx06MlEUjSS067FdQG1Bdi4ZAh3hPcNjUX5PIiC3Sk=";
-> +    sha256 = "7Vuj4Gyd+dLUoCkR4SPkfGPwVQPRo2pHk0pRAsmtjxc=";
->    };
->  
->    patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/ibus/ibus/pull/2388/commits/33b4b3932bfea476a841f8df99e20049b83f4b0e.patch";
+###### Things done
+This fixes a regression introduced in #162187:
+```
+nuget-to-nix: line 25: unexpected EOF while looking for matching `''
+```
+ We should probably add some unit tests in the future to make sure this doesn't happen again.
 
-This URL might disappear, https://github.com/ibus/ibus/commit/33b4b3932bfea476a841f8df99e20049b83f4b0e.patch should be more stable.
+cc @zimbatm @asmundo
 
-Also please add a comment like `Fixes systemd unit installation path https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection` before the `fetchpatch` line.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164133
+base-commit: a624ff71ce538f7a9d9ad046f741db8daca4d1e6
