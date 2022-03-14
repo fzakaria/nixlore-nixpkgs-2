@@ -1,19 +1,15 @@
-From: "russell" <russell@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendir: 0.24.0 -> 0.26.0
-Date: Mon, 14 Mar 2022 16:15:10 +0000
-Message-ID: <163942.r909054131@nixpkgs.nixlore.dev>
-In-Reply-To: <163942@nixpkgs.nixlore.dev>
-References: <163942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-doc,nix-plugin: fix by pinning to nix 2.5 (2.6 breaks)
+Date: Mon, 14 Mar 2022 16:16:17 +0000
+Message-ID: <163951.c1067017006@nixpkgs.nixlore.dev>
+In-Reply-To: <163951@nixpkgs.nixlore.dev>
+References: <163951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163942#pullrequestreview-909054131
-X-GitHub-Login: russell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163951#issuecomment-1067017006
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested it locally it works
-
-Reviewed-by: russell <russell@users.noreply.github.com>
+Noted. I will look into this upstream.
