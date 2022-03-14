@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.amcrest: 1.9.4 -> 1.9.7
-Date: Mon, 14 Mar 2022 12:22:40 +0000
-Message-ID: <164083.r908703739@nixpkgs.nixlore.dev>
-In-Reply-To: <164083@nixpkgs.nixlore.dev>
-References: <164083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pantheon: prepare for vala 0.56
+Date: Mon, 14 Mar 2022 12:22:42 +0000
+Message-ID: <164085.c1066722812@nixpkgs.nixlore.dev>
+In-Reply-To: <164085@nixpkgs.nixlore.dev>
+References: <164085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164083#pullrequestreview-908703739
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164085#issuecomment-1066722812
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 164085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- pantheon.elementary-mail
+- pantheon.elementary-photos
