@@ -1,25 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vscode-extensions: update installed extensions
-Date: Mon, 14 Mar 2022 17:53:08 +0000
-Message-ID: <163634.rc826231317@nixpkgs.nixlore.dev>
-In-Reply-To: <163634.rc825351841@nixpkgs.nixlore.dev>
-References: <163634@nixpkgs.nixlore.dev> <163634.rc825351841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
+Date: Mon, 14 Mar 2022 17:54:04 +0000
+Message-ID: <163695.rc826232160@nixpkgs.nixlore.dev>
+In-Reply-To: <163695.rc826214451@nixpkgs.nixlore.dev>
+References: <163695@nixpkgs.nixlore.dev> <163695.rc826214451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163634#discussion_r826231317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826232160
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -1590,8 +1590,8 @@ let
->          mktplcRef = {
->            name = "java";
->            publisher = "redhat";
-> -          version = "1.3.0";
-> -          sha256 = "sha256-Y5hP/Rq9BsFwbCRQWOfiLHKoYkKBpZx8blg9o74obfk=";
-> +          version = "1.4.0";
-> +          sha256 = "sha256-9q3ilNukx3sQ6Fr1LhuQdjHHS251SDoHxC33w+qrfAI=";
+> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
+> @@ -123,8 +121,9 @@ stdenv.mkDerivation rec {
+>      ln -s ${nlohmann_json.src}/single_include/nlohmann/json.hpp .
+>      popd
+>  
+> -    pushd prometheus-cpp/prometheus-cpp/3rdparty
+> -    replace_dep . "${civetweb.src}" civetweb
+> +    pushd prometheus-cpp
+> +    tar xf v0.9.0.tar.gz
 
-That is what ofborg gave me...
+I think I'd prefer option 2, assuming it works
