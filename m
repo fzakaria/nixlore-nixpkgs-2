@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vt-py: 0.13.1 -> 0.13.2
-Date: Mon, 14 Mar 2022 15:11:01 +0000
-Message-ID: <164123.patch.c7cbbd837426@nixpkgs.nixlore.dev>
-In-Reply-To: <164123@nixpkgs.nixlore.dev>
-References: <164123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
+Date: Mon, 14 Mar 2022 15:12:33 +0000
+Message-ID: <164105.rc826059968@nixpkgs.nixlore.dev>
+In-Reply-To: <164105.rc826011775@nixpkgs.nixlore.dev>
+References: <164105@nixpkgs.nixlore.dev> <164105.rc826011775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164123/commits/c7cbbd8374269587e33874ed5737c43609148590
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826059968
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vt-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/ibus/fix-paths.patch b/pkgs/tools/inputmethods/ibus/fix-paths.patch
+> @@ -1,6 +1,41 @@
+> [...]
+> + AM_CONDITIONAL([ENABLE_SYSTEMD], [test x"$enable_systemd" = x"yes"])
+> + 
+> + if test x"$enable_systemd" = x"yes"; then
+> +-    PKG_CHECK_MODULES(SYSTEMD, [
+> +-        systemd >= 0.7.5
+> +-    ])
+> +-    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [`$PKG_CONFIG --variable systemduserunitdir systemd`])
+> ++    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [/lib/systemd/user])
 
-diff --git a/pkgs/development/python-modules/vt-py/default.nix b/pkgs/development/python-modules/vt-py/default.nix
-index 2d0988473ddb..13eeb86be8db 100644
---- a/pkgs/development/python-modules/vt-py/default.nix
-+++ b/pkgs/development/python-modules/vt-py/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "vt-py";
--  version = "0.13.1";
-+  version = "0.13.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "VirusTotal";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-85ohhynXHWjuwKB18DciB48tNGZcHzafobMDaGoTkoc=";
-+    sha256 = "sha256-ULzMz81s/C5wjIUtZ+Rz5o1Uump1FV0rTcNW9keERDk=";
-   };
- 
-   propagatedBuildInputs = [
+Oh, I was trying to do something like that earlier, missed `--define-variable`. Yeah that sounds reasonable
