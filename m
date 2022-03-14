@@ -1,25 +1,29 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 19:05:16 +0000
-Message-ID: <163695.rc826288976@nixpkgs.nixlore.dev>
-In-Reply-To: <163695.rc826214451@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev> <163695.rc826214451@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 19:08:58 +0000
+Message-ID: <163695.rc826291594@nixpkgs.nixlore.dev>
+In-Reply-To: <163695.patch.af7cb945a67b@nixpkgs.nixlore.dev>
+References: <163695@nixpkgs.nixlore.dev> <163695.patch.af7cb945a67b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826288976
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826291594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-> @@ -123,8 +121,9 @@ stdenv.mkDerivation rec {
->      ln -s ${nlohmann_json.src}/single_include/nlohmann/json.hpp .
->      popd
->  
-> -    pushd prometheus-cpp/prometheus-cpp/3rdparty
-> -    replace_dep . "${civetweb.src}" civetweb
-> +    pushd prometheus-cpp
-> +    tar xf v0.9.0.tar.gz
+> diff --git a/pkgs/development/libraries/civetweb/default.nix b/pkgs/development/libraries/civetweb/default.nix
+> @@ -10,36 +12,31 @@ stdenv.mkDerivation rec {
+>      owner = pname;
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
+> +    sha256 = "Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
 
-Done in [`90a50ca` (#163695)](https://github.com/NixOS/nixpkgs/pull/163695/commits/90a50caa4e439e4c9fe9e6cb098d0556abdc7720). It seems to work (build succeeds at the very least).
+```suggestion
+    sha256 = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
+```
+or
+```suggestion
+    hash = "sha256-Qh6BGPk7a01YzCeX42+Og9M+fjXRs7kzNUCyT4mYab4=";
+```
