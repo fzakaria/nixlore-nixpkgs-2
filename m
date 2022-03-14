@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ancient bitmap Lucida fonts are included when unfree packages and xserver are enabled
-Date: Sun, 13 Mar 2022 23:00:36 +0000
-Message-ID: <160740.c1066200117@nixpkgs.nixlore.dev>
-In-Reply-To: <160740@nixpkgs.nixlore.dev>
-References: <160740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-runtime: 4.5.2 -> 5.0.1
+Date: Mon, 14 Mar 2022 04:03:04 +0000
+Message-ID: <161050.merged.1647230584@nixpkgs.nixlore.dev>
+In-Reply-To: <161050@nixpkgs.nixlore.dev>
+References: <161050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160740#issuecomment-1066200117
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161050
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/164050
+Merged into master as fe1898a2b5833da316e23296551e08b379f088c9.
