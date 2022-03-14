@@ -1,21 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
-Date: Mon, 14 Mar 2022 22:42:52 +0000
-Message-ID: <164163.rc826438492@nixpkgs.nixlore.dev>
-In-Reply-To: <164163.rc826418584@nixpkgs.nixlore.dev>
-References: <164163@nixpkgs.nixlore.dev> <164163.rc826418584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: respect global dbusSupport flag
+Date: Mon, 14 Mar 2022 22:46:40 +0000
+Message-ID: <164157.c1067376007@nixpkgs.nixlore.dev>
+In-Reply-To: <164157@nixpkgs.nixlore.dev>
+References: <164157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r826438492
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164157#issuecomment-1067376007
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -193,7 +193,7 @@ let
->        makeWrapper ${cfg.packages.gitlab.rubyEnv}/bin/rails $out/bin/gitlab-rails \
->            ${concatStrings (mapAttrsToList (name: value: "--set ${name} '${value}' ") gitlabEnv)} \
->            --set PATH '${lib.makeBinPath [ pkgs.nodejs pkgs.gzip pkgs.git pkgs.gnutar postgresqlPackage pkgs.coreutils pkgs.procps ]}:$PATH' \
+> and `dbus` is a pretty tiny dependency anyway.
 
-Same thing, this isn't affected.
+Perhaps, but it has attack surface implications.
+
+> The explanation of devdocs disabling is unsatisfactory too.
+
+I agree.
+
+Digging through the evince build machinery to figure out exactly what causes this spooky-action-at-a-distance would require significant effort.  I would expend that effort if the devdocs problem were the only obstacle to this being merged.
