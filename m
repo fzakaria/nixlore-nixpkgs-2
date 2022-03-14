@@ -1,26 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 17:12:05 +0000
-Message-ID: <163695.c1067077535@nixpkgs.nixlore.dev>
-In-Reply-To: <163695@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-doc,nix-plugin: fix by pinning to nix 2.5 (2.6 breaks)
+Date: Mon, 14 Mar 2022 17:14:58 +0000
+Message-ID: <163951.c1067080654@nixpkgs.nixlore.dev>
+In-Reply-To: <163951@nixpkgs.nixlore.dev>
+References: <163951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#issuecomment-1067077535
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163951#issuecomment-1067080654
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ready for review -- I've re-vendored `prometheus-cpp` while we wait for upstream to decide on whether or not they'll upgrade to prometheus-cpp 1.0.0. At that point, we can probably revert `proxysql: use vendored prometheus-cpp`.
+Thanks @dtzWill 
 
----
+@lf- I maintain nix bindings for Haskell. Feel free to ping me if something about the update is weird.
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- civetweb
-- minetestserver
-- prometheus-cpp
-- proxysql
+I hope one day we can have a stable interface, but I don't think it should be a priority now.
