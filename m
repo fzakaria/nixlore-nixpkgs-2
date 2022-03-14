@@ -1,19 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.938 -> 2.0.941
-Date: Mon, 14 Mar 2022 13:22:23 +0000
-Message-ID: <164081.c1066779633@nixpkgs.nixlore.dev>
-In-Reply-To: <164081@nixpkgs.nixlore.dev>
-References: <164081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] os-release: preserve fields from being excessively quoted
+Date: Mon, 14 Mar 2022 13:25:53 +0000
+Message-ID: <164068.c1066783445@nixpkgs.nixlore.dev>
+In-Reply-To: <164068@nixpkgs.nixlore.dev>
+References: <164068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164081#issuecomment-1066779633
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164068#issuecomment-1066783445
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164081` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
-
-- checkov
+I'd still argue that these downstream consumers are broken, but to avoid pissing off too many people, please change this to look for non-alphanummeric in the values and then write them out un-quoted in that case.
