@@ -1,40 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt515.qtwebengine: drop obsoleted patch regarding glibc2.34 compat
-Date: Mon, 14 Mar 2022 14:17:02 +0000
-Message-ID: <164120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt515.qtwebengine: drop obsoleted patch regarding glibc2.34 compat
+Date: Mon, 14 Mar 2022 14:17:03 +0000
+Message-ID: <164120.patch.dd6b901a38c1@nixpkgs.nixlore.dev>
+In-Reply-To: <164120@nixpkgs.nixlore.dev>
+References: <164120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164120/commits/dd6b901a38c1b734cba404ed1295f4e3de61f8a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 It does not apply anymore, which makes the build fail.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164120
-base-commit: d7e181ff83f28f2e4b270deef08d7479c2d2bdfd
+ pkgs/development/libraries/qt-5/5.15/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 74b92dda1df2..5943a80a701e 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -56,13 +56,7 @@ let
+     qtdeclarative = [ ./qtdeclarative.patch ];
+     qtscript = [ ./qtscript.patch ];
+     qtserialport = [ ./qtserialport.patch ];
+-    qtwebengine = [
+-      # glibc 2.34 compat
+-      (fetchpatch {
+-        url = "https://src.fedoraproject.org/rpms/qt5-qtwebengine/raw/d122c011631137b79455850c363676c655cf9e09/f/qtwebengine-everywhere-src-5.15.5-SIGSTKSZ.patch";
+-        sha256 = "sha256-1zS7nvbe5ZVuW/wSNOUBc2Qz0aB483Kfnz1JbzKEI+M=";
+-      })
+-    ] ++ lib.optionals stdenv.isDarwin [
++    qtwebengine = lib.optionals stdenv.isDarwin [
+       ./qtwebengine-darwin-no-platform-check.patch
+       ./qtwebengine-mac-dont-set-dsymutil-path.patch
+     ];
