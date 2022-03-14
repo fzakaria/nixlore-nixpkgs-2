@@ -1,23 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
-Date: Mon, 14 Mar 2022 22:40:44 +0000
-Message-ID: <164163.rc826437470@nixpkgs.nixlore.dev>
-In-Reply-To: <164163.rc826427282@nixpkgs.nixlore.dev>
-References: <164163@nixpkgs.nixlore.dev> <164163.rc826427282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: add withGnome option (defaults to true on Linux)
+Date: Mon, 14 Mar 2022 22:41:02 +0000
+Message-ID: <164156.c1067373055@nixpkgs.nixlore.dev>
+In-Reply-To: <164156@nixpkgs.nixlore.dev>
+References: <164156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r826437470
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164156#issuecomment-1067373055
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/assaultcube/default.nix b/pkgs/games/assaultcube/default.nix
-> @@ -52,13 +52,13 @@ stdenv.mkDerivation rec {
->        install -Dpm644 packages/misc/icon.png $out/share/pixmaps/assaultcube.png
->  
->        makeWrapper $out/bin/ac_client $out/bin/${pname} \
-> -        --run "cd $out/$gamedatadir" --add-flags "--home=\$HOME/.assaultcube/v1.2next --init"
-> +        --chdir "$out/$gamedatadir" --add-flags "--home=\$HOME/.assaultcube/v1.2next --init"
+> Again, this is a niche request with trivial benefit, adding pointless complexity to already complex expression.
 
-Same thing, no wrapGAppsHook here
+Well, I guess we disagree.
+
+Your review is marked as "changes requested".  Are you requesting any changes to this PR?
