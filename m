@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-music-kontrollers: init
-Date: Mon, 14 Mar 2022 17:48:47 +0000
-Message-ID: <106822.rc826226615@nixpkgs.nixlore.dev>
-In-Reply-To: <106822.patch.1282a971ebb7@nixpkgs.nixlore.dev>
-References: <106822@nixpkgs.nixlore.dev> <106822.patch.1282a971ebb7@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 20:29:44 +0000
+Message-ID: <106822.rc826351170@nixpkgs.nixlore.dev>
+In-Reply-To: <106822.rc826226615@nixpkgs.nixlore.dev>
+References: <106822@nixpkgs.nixlore.dev> <106822.rc826226615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r826226615
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r826351170
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  additionalBuildInputs = [ lilv libjack2 alsa-lib zita-alsa-pcmi libxcb xcbutilxrm sratom gtk2 gtk3 qt4 qt5.qtbase qt5.wrapQtAppsHook  libvterm-neovim robodoc cmake ];
 
-```suggestion
-  additionalBuildInputs = [ lilv libjack2 alsa-lib zita-alsa-pcmi libxcb xcbutilxrm sratom gtk2 gtk3 qt4 qt5.qtbase qt5.wrapQtAppsHook libvterm-neovim robodoc cmake ];
-```
-You are sure about gtk2 and gtk3 and gt4 and qt5?
+Yup: https://github.com/OpenMusicKontrollers/synthpod#optional-dependencies-for-plugin-uis
