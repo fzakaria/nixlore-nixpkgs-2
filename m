@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Sun, 13 Mar 2022 13:39:25 +0000
-Message-ID: <161788.c1066104512@nixpkgs.nixlore.dev>
-In-Reply-To: <161788@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ruby: specify RUBY_REVISION
+Date: Mon, 14 Mar 2022 09:12:52 +0000
+Message-ID: <161801.c1066544340@nixpkgs.nixlore.dev>
+In-Reply-To: <161801@nixpkgs.nixlore.dev>
+References: <161801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1066104512
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161801#issuecomment-1066544340
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/what-would-you-do-if-you-were-the-bdfl-of-nix/6949/17
+@thiagokokada considering both of your comments: I don't see an easy way to disable the bundled gems, and I don't have a good justification for skipping them other than "the build breaks". I've instead resolved the build issues.
