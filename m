@@ -1,20 +1,85 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jeremy Kolb" <jkolb@ara.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-21.11] open-vm-tools: 11.3.5 -> 12.0.0
-Date: Mon, 14 Mar 2022 17:52:41 +0000
-Message-ID: <164144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-vm-tools: 11.3.5 -> 12.0.0
+Date: Mon, 14 Mar 2022 17:52:42 +0000
+Message-ID: <164144.patch.e16fc3d1ee8a@nixpkgs.nixlore.dev>
+In-Reply-To: <164144@nixpkgs.nixlore.dev>
+References: <164144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164144/commits/e16fc3d1ee8ae4c10733205b1c3b98f582322426
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #163685.
+Switches to fuse3 and applies a patch for array out of bounds
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+See https://github.com/vmware/open-vm-tools/blob/master/ReleaseNotes.md
 
+(cherry picked from commit ff614973c5889f4308e92d39a8c2f70626d0ec5a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164144
-base-commit: 6d0a757a8945192bf8f609f1f208115365faa645
+ .../virtualization/open-vm-tools/default.nix  | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index c3721bbe36e5..8fe161ed4b37 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, lib, fetchFromGitHub, makeWrapper, autoreconfHook
+-, bash, fuse, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
++{ stdenv, lib, fetchFromGitHub, fetchpatch, makeWrapper, autoreconfHook
++, bash, fuse3, libmspack, openssl, pam, xercesc, icu, libdnet, procps, libtirpc, rpcsvc-proto
+ , libX11, libXext, libXinerama, libXi, libXrender, libXrandr, libXtst
+ , pkg-config, glib, gdk-pixbuf-xlib, gtk3, gtkmm3, iproute2, dbus, systemd, which
+ , libdrm, udev
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "open-vm-tools";
+-  version = "11.3.5";
++  version = "12.0.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "vmware";
+     repo   = "open-vm-tools";
+     rev    = "stable-${version}";
+-    sha256 = "03fahljrijq4ij8a4v8d7806mpf22ppkgr61n5s974g3xfdvpl13";
++    sha256 = "sha256-agWTGf8x6bxZ7S5bU2scHt8IdLLe/hZdaEMfHIK9d8U=";
+   };
+ 
+   sourceRoot = "${src.name}/open-vm-tools";
+@@ -22,10 +22,24 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config ];
+-  buildInputs = [ fuse glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
++  buildInputs = [ fuse3 glib icu libdnet libdrm libmspack libtirpc openssl pam procps rpcsvc-proto udev xercesc ]
+       ++ lib.optionals withX [ gdk-pixbuf-xlib gtk3 gtkmm3 libX11 libXext libXinerama libXi libXrender libXrandr libXtst ];
+ 
++  patches = [
++    # glibc 2.35 and GCC 11 & 12 reporting possible array bounds overflow
++    # Will be fixed in the release after 12.0.0
++    (fetchpatch {
++      url = "https://github.com/vmware/open-vm-tools/commit/de6d129476724668b8903e2a87654f50ba21b1b2.patch";
++      sha256 = "1xn76idqqilabmcr53h3skff3zb683kw3863im72aj04s6mzp40l";
++    })
++  ];
++
++  prePatch = ''
++    cd ..
++  '';
++
+   postPatch = ''
++     cd open-vm-tools
+      sed -i 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' Makefile.am
+      sed -i 's,^confdir = ,confdir = ''${prefix},' scripts/Makefile.am
+      sed -i 's,usr/bin,''${prefix}/usr/bin,' scripts/Makefile.am
+@@ -43,6 +57,7 @@ stdenv.mkDerivation rec {
+     "--without-kernel-modules"
+     "--without-xmlsecurity"
+     "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
++    "--with-fuse=fuse3"
+   ] ++ lib.optional (!withX) "--without-x";
+ 
+   enableParallelBuilding = true;
