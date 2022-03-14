@@ -1,17 +1,20 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubemq: init kubemq-community at 2.2.12 and kubemqctl at 3.5.1
-Date: Mon, 14 Mar 2022 09:16:35 +0000
-Message-ID: <163657.c1066547893@nixpkgs.nixlore.dev>
-In-Reply-To: <163657@nixpkgs.nixlore.dev>
-References: <163657@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_himalaya:_0.5.8_=E2=86=92_0.5.9?=
+Date: Mon, 14 Mar 2022 09:35:33 +0000
+Message-ID: <163954.c1066565846@nixpkgs.nixlore.dev>
+In-Reply-To: <163954@nixpkgs.nixlore.dev>
+References: <163954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163657#issuecomment-1066547893
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163954#issuecomment-1066565846
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you fix the commit message for the two packages please, both are missing an `e`. Our CI will build them automatically if the commit messages match.
+@yanganto hasn't responded to the last several merge request for version bumps, should another person be added as a maintainer as well?
 
-Well that was stupid :( Thanks for all the feedback
+https://github.com/NixOS/nixpkgs/pull/136872
+https://github.com/NixOS/nixpkgs/pull/142867
+https://github.com/NixOS/nixpkgs/pull/159138
+https://github.com/NixOS/nixpkgs/pull/162465
