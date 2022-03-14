@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Refactor bsd-fingerd
-Date: Mon, 14 Mar 2022 22:32:15 +0000
-Message-ID: <164131.merged.1647297135@nixpkgs.nixlore.dev>
-In-Reply-To: <164131@nixpkgs.nixlore.dev>
-References: <164131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logrotate: cleanup legacy options
+Date: Mon, 14 Mar 2022 22:33:02 +0000
+Message-ID: <164169.c1067367823@nixpkgs.nixlore.dev>
+In-Reply-To: <164169@nixpkgs.nixlore.dev>
+References: <164169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164131
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164169#issuecomment-1067367823
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c484c5788e643862dd70adf45e99eb1919145603.
+actually, we can just do this right after the 22.05 release so in 2-3 months
