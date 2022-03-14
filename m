@@ -1,25 +1,25 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.5.2 -> 3.6.0
-Date: Mon, 14 Mar 2022 18:41:06 +0000
-Message-ID: <164027.r909245001@nixpkgs.nixlore.dev>
-In-Reply-To: <164027@nixpkgs.nixlore.dev>
-References: <164027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
+Date: Mon, 14 Mar 2022 19:05:16 +0000
+Message-ID: <163695.rc826288976@nixpkgs.nixlore.dev>
+In-Reply-To: <163695.rc826214451@nixpkgs.nixlore.dev>
+References: <163695@nixpkgs.nixlore.dev> <163695.rc826214451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164027#pullrequestreview-909245001
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826288976
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
+> @@ -123,8 +121,9 @@ stdenv.mkDerivation rec {
+>      ln -s ${nlohmann_json.src}/single_include/nlohmann/json.hpp .
+>      popd
+>  
+> -    pushd prometheus-cpp/prometheus-cpp/3rdparty
+> -    replace_dep . "${civetweb.src}" civetweb
+> +    pushd prometheus-cpp
+> +    tar xf v0.9.0.tar.gz
 
-Builds successfully and works well. Tested basic chat and voice chat.
-
-Result of `nixpkgs-review pr 164027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tdesktop
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Done in [`90a50ca` (#163695)](https://github.com/NixOS/nixpkgs/pull/163695/commits/90a50caa4e439e4c9fe9e6cb098d0556abdc7720). It seems to work (build succeeds at the very least).
