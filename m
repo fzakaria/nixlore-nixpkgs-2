@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose_2: 2.3.0 -> 2.3.3
-Date: Mon, 14 Mar 2022 00:47:51 +0000
-Message-ID: <163963.merged.1647218871@nixpkgs.nixlore.dev>
-In-Reply-To: <163963@nixpkgs.nixlore.dev>
-References: <163963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: 41.3 -> 41.4
+Date: Mon, 14 Mar 2022 01:18:04 +0000
+Message-ID: <164051.r908218941@nixpkgs.nixlore.dev>
+In-Reply-To: <164051@nixpkgs.nixlore.dev>
+References: <164051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163963
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164051#pullrequestreview-908218941
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e508d597931c6007df95c7eec0484152064048c.
+Approved.
+
+https://gitlab.gnome.org/GNOME/evince//-/compare/41.3...41.4
+
+Tested pantheon.evince on x86_64-linux with the steps mentioned in https://gitlab.gnome.org/GNOME/evince/-/issues/965#note_1363067
+
+Result of `nixpkgs-review pr 164051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- gnome.gnome-documents
+
+  6 packages built:
+
+- denemo
+- evince (gnome.evince)
+- glom
+- gnome.gnome-books
+- gnome.sushi
+- pantheon.evince
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
