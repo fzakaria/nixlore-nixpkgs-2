@@ -1,46 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purescript: 0.14.7 -> 0.15.0-alpha-02
-Date: Mon, 14 Mar 2022 07:22:37 +0000
-Message-ID: <164077.patch.d1576cf57199@nixpkgs.nixlore.dev>
-In-Reply-To: <164077@nixpkgs.nixlore.dev>
-References: <164077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: refactor
+Date: Mon, 14 Mar 2022 07:34:37 +0000
+Message-ID: <164078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164077/commits/d1576cf57199e2eab58f3245dc4c7461213a0191
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164078
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/compilers/purescript/purescript/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-index cbf36516465b..6d1103a479ee 100644
---- a/pkgs/development/compilers/purescript/purescript/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/default.nix
-@@ -18,7 +18,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "purescript";
--  version = "0.14.7";
-+  version = "0.15.0-alpha-02";
- 
-   # These hashes can be updated automatically by running the ./update.sh script.
-   src =
-@@ -26,12 +26,12 @@ in stdenv.mkDerivation rec {
-     then
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
--      sha256 = "0pc07xv5h7jgiy04rcrnsjb97nk5zs7jrvcsqggn0izlnrcyi8rc";
-+      sha256 = "1cfjrp6cgn70x8hwdnhrw1h8q602kbd1l8mxwngrwa1x1bgxcsd6";
-     }
-     else
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
--      sha256 = "0vcjxb1v76wg4hmisnw0pp6wl0pwp4fa19cw08zdhgy62w06mqfa";
-+      sha256 = "12z1x0zk23k6chdzilk5dlnz5sqlqq9pjxn9gma2346vgnjjcrw3";
-     };
- 
- 
+This takes all the package refactoring that happened in #163714, but removes the
+version bump that turned out to be really tricky.
+
+I'm hoping with this landed the actual bump will be easier, since I made the
+feature configuration more strict, and joined the patches.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164078
+base-commit: fad085c08f97ff526cda9bcfb83c6c00291c66fd
