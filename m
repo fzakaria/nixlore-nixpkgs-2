@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql11Packages.pgroonga: 2.3.4 -> 2.3.5
-Date: Mon, 14 Mar 2022 11:25:21 +0000
-Message-ID: <164099.patch.58760ac1a412@nixpkgs.nixlore.dev>
-In-Reply-To: <164099@nixpkgs.nixlore.dev>
-References: <164099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: Always symlink nginx configuration to /etc/nginx/nginx.conf
+Date: Mon, 14 Mar 2022 11:29:58 +0000
+Message-ID: <164100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164099/commits/58760ac1a412a71d5783255e792d1c0fb610bb31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164100
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index c0d05fc1769f..d4085b00ec51 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgroonga";
--  version = "2.3.4";
-+  version = "2.3.5";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-XE669KfHEyY5TghMUC0GcIqdPTsdAs04pA/t84k+i2E=";
-+    sha256 = "sha256-Auw9dBS2JVvnsJM00PCfLeDl1M+HOYJRCbD0Bro6dlg=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+The commit 855be673584bbe10a3a2aa81ad31ab3ba42b3a7f introduced symlinking the configuration if enableReload was chosen. This was out of a technical necessity to implement reloading. The commit also advertises as an `ability to review generated Nginx config`.
+
+This commit extends the behavior to always symlink the configuration to `/etc/nginx/nginx.conf`, making it easier to quickly find and inspect the nginx configuration on a nixos machine.
+
+See https://github.com/NixOS/nixpkgs/pull/57429
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC @danbst
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164100
+base-commit: 04b4e759e84353279524e23661cd1622f76df6ed
