@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus: 1.5.24 -> 1.5.26
-Date: Mon, 14 Mar 2022 14:35:02 +0000
-Message-ID: <164105.rc826017138@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 14:36:10 +0000
+Message-ID: <164105.rc826018370@nixpkgs.nixlore.dev>
 In-Reply-To: <164105.rc826011775@nixpkgs.nixlore.dev>
 References: <164105@nixpkgs.nixlore.dev> <164105.rc826011775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826017138
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164105#discussion_r826018370
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +-    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [`$PKG_CONFIG --variable systemduserunitdir systemd`])
 > ++    AC_SUBST([SYSTEMD_USER_UNIT_DIR], [/lib/systemd/user])
 
-Also there is an alternative of keeping systemd and overriding the path using environment variable:
+D'oh. Lost myself in the autohoops.
 
-https://github.com/NixOS/nixpkgs/blob/5838071b796962321636e4ec5fca7b48753b74ef/pkgs/tools/misc/colord/default.nix#L97
+Which way do we prefer?
