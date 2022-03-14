@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icon-library: 0.0.8 -> 0.0.11
-Date: Mon, 14 Mar 2022 12:56:48 +0000
-Message-ID: <163046.merged.1647262608@nixpkgs.nixlore.dev>
-In-Reply-To: <163046@nixpkgs.nixlore.dev>
-References: <163046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarsolver: 1.9 -> 2.0
+Date: Mon, 14 Mar 2022 15:30:14 +0000
+Message-ID: <162803.r908980997@nixpkgs.nixlore.dev>
+In-Reply-To: <162803@nixpkgs.nixlore.dev>
+References: <162803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163046
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162803#pullrequestreview-908980997
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 873b0ad28a460e02078eed803752d50533bf16c0.
+Approved.
+
+Reviewed-by: hjones2199 <hjones2199@users.noreply.github.com>
