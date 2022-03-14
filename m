@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] prometheus-cpp: 0.9.0 -> 1.0.0
-Date: Mon, 14 Mar 2022 17:34:57 +0000
-Message-ID: <163695.rc826214451@nixpkgs.nixlore.dev>
-In-Reply-To: <163695.patch.c281c1e4e96a@nixpkgs.nixlore.dev>
-References: <163695@nixpkgs.nixlore.dev> <163695.patch.c281c1e4e96a@nixpkgs.nixlore.dev>
+Date: Mon, 14 Mar 2022 17:42:22 +0000
+Message-ID: <163695.rc826220877@nixpkgs.nixlore.dev>
+In-Reply-To: <163695.rc826214451@nixpkgs.nixlore.dev>
+References: <163695@nixpkgs.nixlore.dev> <163695.rc826214451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826214451
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163695#discussion_r826220877
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,11 @@ Content-Transfer-Encoding: 8bit
 > +    pushd prometheus-cpp
 > +    tar xf v0.9.0.tar.gz
 
-Won't this be overwritten during build? Or maybe I'm reading the diff in `makefiles.patch` wrong…
+(Diffs on in-tree diffs are always a mess lol)
 
-Sorry that this is such a mess, I couldn't come up with a better solution, at the time.
+Oh, it seems you're right. I think we have 2 paths forward:
+
+1) we could also use their civetweb vendor and just remove this entire prometheus-cpp section
+2) or we could undo my diff on the `makefiles.patch` and keep this manual un`tar`ing of the archive
+
+Do you have a preference?
