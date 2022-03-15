@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgoldrunner: init at 21.08.0
-Date: Wed, 09 Mar 2022 15:37:18 +0000
-Message-ID: <138923.rc822784992@nixpkgs.nixlore.dev>
-In-Reply-To: <138923.rc822076568@nixpkgs.nixlore.dev>
-References: <138923@nixpkgs.nixlore.dev> <138923.rc822076568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.in-place: init at 0.5.0
+Date: Tue, 15 Mar 2022 19:14:29 +0000
+Message-ID: <138759.c1068366288@nixpkgs.nixlore.dev>
+In-Reply-To: <138759@nixpkgs.nixlore.dev>
+References: <138759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138923#discussion_r822784992
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138759#issuecomment-1068366288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kgoldrunner.nix b/pkgs/applications/kde/kgoldrunner.nix
-> @@ -0,0 +1,15 @@
-> [...]
-> +  nativeBuildInputs = [ extra-cmake-modules ];
-> +  buildInputs = [ kio kxmlgui libkdegames ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://apps.kde.org/kgoldrunner/";
-> +    description = "Hunt gold, dodge enemies and solve puzzles";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.linux;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, I think so.
+https://discourse.nixos.org/t/executable-nix-shell-for-directly-calling-a-binary-from-pip/18181/4
