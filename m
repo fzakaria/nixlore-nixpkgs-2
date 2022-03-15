@@ -1,13 +1,13 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kratos: 0.8.0-alpha.3 -> 0.8.3-alpha.1.pre.0
-Date: Tue, 15 Mar 2022 13:34:08 +0000
-Message-ID: <164268.rc826978002@nixpkgs.nixlore.dev>
-In-Reply-To: <164268.patch.df2327ee2471@nixpkgs.nixlore.dev>
-References: <164268@nixpkgs.nixlore.dev> <164268.patch.df2327ee2471@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 13:37:01 +0000
+Message-ID: <164268.rc826981089@nixpkgs.nixlore.dev>
+In-Reply-To: <164268.rc826978002@nixpkgs.nixlore.dev>
+References: <164268@nixpkgs.nixlore.dev> <164268.rc826978002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164268#discussion_r826978002
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164268#discussion_r826981089
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  - If you are relying on the SQLite images, update your Docker Pull commands as follows:
 > +    - `docker pull oryd/kratos:{version}`
 
-Is this relevant if you're using nix? If not I'd drop it.
+Right, I will drop the brew stuff, but leave the docker pull command update
