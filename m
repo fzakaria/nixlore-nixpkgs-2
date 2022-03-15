@@ -1,71 +1,41 @@
-From: "Alexander Shpilkin" <ashpilkin@gmail.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/facetimehd: add option hardware.facetimehd.withCalibration
-Date: Tue, 15 Mar 2022 01:27:59 +0000
-Message-ID: <164185.patch.0d233ebed02d@nixpkgs.nixlore.dev>
-In-Reply-To: <164185@nixpkgs.nixlore.dev>
-References: <164185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insomnia: 2021.7.2 -> 2022.1.1
+Date: Tue, 15 Mar 2022 01:39:43 +0000
+Message-ID: <164186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164185/commits/0d233ebed02d41aeef53e1c35b596baa20ce9c31
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164186
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new option (disabled by default) pulls in the experimental sensor
-calibration files for the Facetime HD camera. These will also be pulled
-in by hardware.enableAllFirmware.
----
- nixos/modules/hardware/all-firmware.nix           |  5 ++++-
- .../modules/hardware/video/webcam/facetimehd.nix  | 15 ++++++++++++++-
- 2 files changed, 18 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 5b60b17312f9..e8e09ce79f8a 100644
---- a/nixos/modules/hardware/all-firmware.nix
-+++ b/nixos/modules/hardware/all-firmware.nix
-@@ -84,7 +84,10 @@ in {
-         b43Firmware_6_30_163_46
-         b43FirmwareCutter
-         xow_dongle-firmware
--      ] ++ optional pkgs.stdenv.hostPlatform.isx86 facetimehd-firmware;
-+      ] ++ optionals pkgs.stdenv.hostPlatform.isx86 [
-+        facetimehd-calibration
-+        facetimehd-firmware
-+      ];
-     })
-     (mkIf cfg.wirelessRegulatoryDatabase {
-       hardware.firmware = [ pkgs.wireless-regdb ];
-diff --git a/nixos/modules/hardware/video/webcam/facetimehd.nix b/nixos/modules/hardware/video/webcam/facetimehd.nix
-index d311f600c319..7470b08844ae 100644
---- a/nixos/modules/hardware/video/webcam/facetimehd.nix
-+++ b/nixos/modules/hardware/video/webcam/facetimehd.nix
-@@ -14,6 +14,18 @@ in
- 
-   options.hardware.facetimehd.enable = mkEnableOption "facetimehd kernel module";
- 
-+  options.hardware.facetimehd.withCalibration = mkOption {
-+    default = false;
-+    example = true;
-+    type = types.bool;
-+    description = ''
-+      Whether to include sensor calibration files for facetimehd.
-+      This makes colors look much better but is experimental, see
-+      <link xlink:href="https://github.com/patjak/facetimehd/wiki/Extracting-the-sensor-calibration-files"/>
-+      for details.
-+    '';
-+  };
-+
-   config = mkIf cfg.enable {
- 
-     assertions = singleton {
-@@ -27,7 +39,8 @@ in
- 
-     boot.extraModulePackages = [ kernelPackages.facetimehd ];
- 
--    hardware.firmware = [ pkgs.facetimehd-firmware ];
-+    hardware.firmware = [ pkgs.facetimehd-firmware ]
-+      ++ optional cfg.withCalibration pkgs.facetimehd-calibration;
- 
-     # unload module during suspend/hibernate as it crashes the whole system
-     powerManagement.powerDownCommands = ''
+Updates insomnia to it's [2022 release](https://github.com/Kong/insomnia/releases/tag/core%402022.1.1).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164186
+base-commit: 803ff494100be574d74137ffa1ba3ce6f069c41c
