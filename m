@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocminfo: 4.5.2 -> 5.0.1
-Date: Mon, 14 Mar 2022 04:02:57 +0000
-Message-ID: <160498.merged.1647230577@nixpkgs.nixlore.dev>
-In-Reply-To: <160498@nixpkgs.nixlore.dev>
-References: <160498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compdb: init at 0.2.0
+Date: Tue, 15 Mar 2022 12:30:52 +0000
+Message-ID: <160492.c1067932307@nixpkgs.nixlore.dev>
+In-Reply-To: <160492@nixpkgs.nixlore.dev>
+References: <160492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160498
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160492#issuecomment-1067932307
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ccc3b88279f6202d5ee4c4f2e1cd5ff2219844.
+Would it be possible to get this merged? @FRidh @jonringer
