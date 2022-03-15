@@ -1,41 +1,129 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kratos: 0.8.0-alpha.3 -> 0.8.3-alpha.1.pre.0
-Date: Tue, 15 Mar 2022 13:29:59 +0000
-Message-ID: <164268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kratos: 0.8.0-alpha.3 -> 0.8.3-alpha.1.pre.0
+Date: Tue, 15 Mar 2022 13:30:00 +0000
+Message-ID: <164268.patch.df2327ee2471@nixpkgs.nixlore.dev>
+In-Reply-To: <164268@nixpkgs.nixlore.dev>
+References: <164268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164268/commits/df2327ee2471582ef0f56e72eb221519d6dbcd24
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to a new version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164268
-base-commit: 3eb07eeafb52bcbf02ce800f032f18d666a9498d
+ .../from_md/release-notes/rl-2205.section.xml | 46 +++++++++++++++++++
+ .../manual/release-notes/rl-2205.section.md   |  8 ++++
+ pkgs/applications/misc/kratos/default.nix     |  8 ++--
+ 3 files changed, 58 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 396de8cd77c2..841fbff7a64d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1280,6 +1280,52 @@
+           instead of <literal>configuration.nix</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          ORY Kratos was updated to version 0.8.3-alpha.1.pre.0, which
++          introduces some breaking changes:
++        </para>
++        <itemizedlist spacing="compact">
++          <listitem>
++            <para>
++              If you are relying on the SQLite images, update your
++              Docker Pull commands as follows:
++            </para>
++            <itemizedlist spacing="compact">
++              <listitem>
++                <para>
++                  <literal>docker pull oryd/kratos:{version}</literal>
++                </para>
++              </listitem>
++            </itemizedlist>
++          </listitem>
++          <listitem>
++            <para>
++              Additionally, all passwords now have to be at least 8
++              characters long.
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              For more details, see:
++            </para>
++            <itemizedlist spacing="compact">
++              <listitem>
++                <para>
++                  <link xlink:href="https://github.com/ory/kratos/releases/tag/v0.8.1-alpha.1">Release
++                  Notes for v0.8.1-alpha-1</link>
++                </para>
++              </listitem>
++              <listitem>
++                <para>
++                  <link xlink:href="https://github.com/ory/kratos/releases/tag/v0.8.2-alpha.1">Release
++                  Notes for v0.8.2-alpha-1</link>
++                </para>
++              </listitem>
++            </itemizedlist>
++          </listitem>
++        </itemizedlist>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>fetchFromSourcehut</literal> now allows fetching
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 2f730de737c0..694b95c6cb22 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -480,6 +480,14 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `nixos-generate-config` now puts the dhcp configuration in `hardware-configuration.nix` instead of `configuration.nix`.
+ 
++- ORY Kratos was updated to version 0.8.3-alpha.1.pre.0, which introduces some breaking changes:
++  - If you are relying on the SQLite images, update your Docker Pull commands as follows:
++    - `docker pull oryd/kratos:{version}`
++  - Additionally, all passwords now have to be at least 8 characters long.
++  - For more details, see:
++    - [Release Notes for v0.8.1-alpha-1](https://github.com/ory/kratos/releases/tag/v0.8.1-alpha.1)
++    - [Release Notes for v0.8.2-alpha-1](https://github.com/ory/kratos/releases/tag/v0.8.2-alpha.1)
++
+ - `fetchFromSourcehut` now allows fetching repositories recursively
+   using `fetchgit` or `fetchhg` if the argument `fetchSubmodules`
+   is set to `true`.
+diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
+index a0b67042ecac..043f607c010d 100644
+--- a/pkgs/applications/misc/kratos/default.nix
++++ b/pkgs/applications/misc/kratos/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kratos";
+-  version = "0.8.0-alpha.3";
++  version = "0.8.3-alpha.1.pre.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ory";
+     repo = "kratos";
+     rev = "v${version}";
+-    sha256 = "0ihq2kxjackicxg0hrpmx6bsgz056xbaq3j8py37z2w6mwszarcg";
++    sha256 = "1225paf0x6lb6cb3q5f4lyz0r426ifx4x8145q7nsc6v64srck2y";
+   };
+ 
+-  vendorSha256 = "175pckj30cm5xkbvsdvwzarvwapsylyjgj4ss8v5r1sa0fjpj008";
++  vendorSha256 = "10zhxbccjsp6hbmk2lnvbag6c92hz703mcaigaj4wvlf7glpldm6";
+ 
+   subPackages = [ "." ];
+ 
+@@ -25,7 +25,7 @@ buildGoModule rec {
+        test/e2e/run.sh
+        script/testenv.sh
+        script/test-envs.sh
+-       persistence/sql/migratest/update_fixtures.sh
++       script/debug-entrypoint.sh
+     )
+     patchShebangs "''${files[@]}"
+ 
