@@ -1,49 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/33] matrixcli: switch to fetchFromGitHub
-Date: Tue, 15 Mar 2022 10:40:04 +0000
-Message-ID: <164248.patch.bfccc7c38c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/33] tpmmanager: switch to fetchFromGitHub
+Date: Tue, 15 Mar 2022 10:40:05 +0000
+Message-ID: <164248.patch.3a1e01562747@nixpkgs.nixlore.dev>
 In-Reply-To: <164248@nixpkgs.nixlore.dev>
 References: <164248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248/commits/bfccc7c38c007c8f96d64dc2a837dc770fd81c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248/commits/3a1e015627474c8f1da6a5c83577cd3e293a7475
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/matrixcli/default.nix           | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/tpmmanager/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrixcli/default.nix b/pkgs/applications/networking/instant-messengers/matrixcli/default.nix
-index 7e88a77193b6..9b501facb7f6 100644
---- a/pkgs/applications/networking/instant-messengers/matrixcli/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrixcli/default.nix
+diff --git a/pkgs/applications/misc/tpmmanager/default.nix b/pkgs/applications/misc/tpmmanager/default.nix
+index b2839a97efcc..e30e1c9dc5b9 100644
+--- a/pkgs/applications/misc/tpmmanager/default.nix
++++ b/pkgs/applications/misc/tpmmanager/default.nix
 @@ -1,13 +1,14 @@
--{ lib, fetchgit
-+{ lib, fetchFromGitHub
-   , buildPythonApplication, buildPythonPackage
-   , pygobject3, pytest-runner, requests, responses, pytest, python-olm
-   , canonicaljson, olm
- }:
- let
--  mainsrc = fetchgit {
--    url = "https://github.com/saadnpq/matrixcli";
-+  mainsrc = fetchFromGitHub {
-+    owner = "saadnpq";
-+    repo = "matrixcli";
-     rev = "61ebde173ca2f77185c261c2b7f6db297ca89863";
--    sha256 = "0xcjjy2xwlcixr9fwgzcfjjkivqpk104h7dslfa7lz9jq9pzqzvq";
-+    sha256 = "sha256-eH/8b8IyfXqUo7odSECYF+84pXTsP+5S7pFR3oWXknU=";
-     fetchSubmodules = true;
+-{ lib, stdenv, fetchgit, qt4, qmake4Hook, trousers }:
++{ lib, stdenv, fetchFromGitHub, qt4, qmake4Hook, trousers }:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.8.1";
+   pname = "tpmmanager";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/Sirrix-AG/TPMManager";
++  src = fetchFromGitHub {
++    owner = "Rohde-Schwarz";
++    repo = "TPMManager";
+     rev = "9f989206635a6d2c1342576c90fa73eb239519cd";
+-    sha256 = "24a606f88fed67ed0d0e61dc220295e9e1ab8db3ef3d028fa34b04ff30652d8e";
++    sha256 = "sha256-JKYG+I/tZ+0NDmHcIgKV6eGrjbPvPQKPo0sE/zBlLY4=";
    };
  
-@@ -35,7 +36,6 @@ let
- 
- in
- buildPythonApplication rec {
--  name = "${pname}-${version}";
-   pname = "matrixcli";
-   version = "0.0.2019-08-15";
- 
+   nativeBuildInputs = [ qmake4Hook ];
