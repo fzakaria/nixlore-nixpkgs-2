@@ -1,42 +1,41 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust: fix importCargoLock for repositories without toplevel Cargo.toml
-Date: Tue, 15 Mar 2022 21:32:01 +0000
-Message-ID: <164323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust: fix importCargoLock for repositories without toplevel Cargo.toml
+Date: Tue, 15 Mar 2022 21:32:02 +0000
+Message-ID: <164323.patch.4a7a0e5bc2be@nixpkgs.nixlore.dev>
+In-Reply-To: <164323@nixpkgs.nixlore.dev>
+References: <164323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164323/commits/4a7a0e5bc2be25a75bad2fcd27f80084592b9415
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some crates (e.g. https://github.com/sassman/yew_form) do not have a Cargo.toml at the top-level, but only in
+Some crates do not have a Cargo.toml at the top-level, but only in
 nested directories. Before this change importCargoLock used to fail with:
 
 error: manifest path `/nix/store/some-store-path/Cargo.toml` does not exist
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164323
-base-commit: c9c2c228bd991dc8d9d4213bbe66e8819a44515c
+ pkgs/build-support/rust/import-cargo-lock.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index fd3608741ea3..e571c01f95c5 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -128,8 +128,13 @@ let
+ 
+         # If the target package is in a workspace, or if it's the top-level
+         # crate, we should find the crate path using `cargo metadata`.
+-        crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
++        # Some packages do not have a Cargo.toml at the top-level,
++        # but only in nested directories.
++        # Only check the top-level Cargo.toml, if it actually exists
++        if [[ -f $tree/Cargo.toml ]]; then
++          crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
+           ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path')
++        fi
+ 
+         # If the repository is not a workspace the package might be in a subdirectory.
+         if [[ -z $crateCargoTOML ]]; then
