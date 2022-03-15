@@ -1,33 +1,24 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] DisnixWebService: compile with OpenJDK8 to retain compatibility with Tomcat 9.x
-Date: Tue, 15 Mar 2022 18:51:20 +0000
-Message-ID: <164300.patch.4206a9bbbafa@nixpkgs.nixlore.dev>
-In-Reply-To: <164300@nixpkgs.nixlore.dev>
-References: <164300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
+Date: Tue, 15 Mar 2022 18:52:35 +0000
+Message-ID: <164163.rc827312385@nixpkgs.nixlore.dev>
+In-Reply-To: <164163.rc827310260@nixpkgs.nixlore.dev>
+References: <164163@nixpkgs.nixlore.dev> <164163.rc827310260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164300/commits/4206a9bbbafa5bf8af82ae89d58c097e32ee79b5
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#discussion_r827312385
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+> @@ -19,12 +20,14 @@ rec {
+>    '';
+>  
+>    expectSomeLineContainingYInFileXToMentionZ = file: filter: expected: ''
+> -    if ! cat "${file}" | grep "${filter}"; then
+> -        ${fail "The file “${file}” should include a line containing “${filter}”."}
+> +    file=${escapeShellArg file} filter=${escapeShellArg filter} expected=${escapeShellArg expected}
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7302e057d36d..459b3df2f3a6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33720,7 +33720,9 @@ with pkgs;
- 
-   disnixos = callPackage ../tools/package-management/disnix/disnixos { };
- 
--  DisnixWebService = callPackage ../tools/package-management/disnix/DisnixWebService { };
-+  DisnixWebService = callPackage ../tools/package-management/disnix/DisnixWebService {
-+    jdk = jdk8;
-+  };
- 
-   i3a = callPackage ../misc/i3a { };
- 
+Is there prior discussion on this? I feel like `with lib` and `with builtins` are acceptable.
