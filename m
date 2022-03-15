@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Tue, 15 Mar 2022 10:32:15 +0000
-Message-ID: <163431.c1067817976@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LLVM 10,11,12,13,14: add enableZ3 argument
+Date: Tue, 15 Mar 2022 10:57:18 +0000
+Message-ID: <163314.c1067845054@nixpkgs.nixlore.dev>
+In-Reply-To: <163314@nixpkgs.nixlore.dev>
+References: <163314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#issuecomment-1067817976
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163314#issuecomment-1067845054
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the build on Hydra, I think: https://hydra.nixos.org/eval/1748939?filter=plantuml#tabs-now-fail
+@Ericson2314, I'll try to add the necessary flags to make z3 cross-compilable.
