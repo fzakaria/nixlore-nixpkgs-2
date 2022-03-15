@@ -1,32 +1,32 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] steam: don't set XDG_DATA_DIR
-Date: Tue, 15 Mar 2022 05:40:06 +0000
-Message-ID: <164206.patch.c6e4ab003c26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildFHSUserEnv: append graphics share to XDG_DATA_DIR
+Date: Tue, 15 Mar 2022 05:40:07 +0000
+Message-ID: <164206.patch.2ef5757e68e7@nixpkgs.nixlore.dev>
 In-Reply-To: <164206@nixpkgs.nixlore.dev>
 References: <164206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164206/commits/c6e4ab003c264bfb9a2736dbfb08f4e6c5f5e5d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164206/commits/2ef5757e68e78b95453a5ac699ecaf078ac0a5e7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/steam/fhsenv.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/build-support/build-fhs-userenv/env.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 37ec8ef8c7e2..6f5f4f1a1ed9 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -229,9 +229,6 @@ in buildFHSUserEnv rec {
-         export TZ="$new_TZ"
-       fi
-     fi
--
--    # XDG_DATA_DIRS is used by pressure-vessel and vulkan loaders to find the corresponding icd
--    export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
-   '' + extraProfile;
+diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+index 7251500f76c5..dfe745897f8d 100644
+--- a/pkgs/build-support/build-fhs-userenv/env.nix
++++ b/pkgs/build-support/build-fhs-userenv/env.nix
+@@ -60,6 +60,9 @@ let
+     export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
+     export TZDIR='/etc/zoneinfo'
  
-   runScript = writeScript "steam-wrapper.sh" ''
++    # XDG_DATA_DIRS is used by pressure-vessel (steam proton) and vulkan loaders to find the corresponding icd
++    export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
++
+     # Force compilers and other tools to look in default search paths
+     unset NIX_ENFORCE_PURITY
+     export NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
