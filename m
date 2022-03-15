@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-storage: 2.1.0 -> 2.2.0
-Date: Tue, 15 Mar 2022 10:26:11 +0000
-Message-ID: <164244.patch.0bcb8a3a3d04@nixpkgs.nixlore.dev>
-In-Reply-To: <164244@nixpkgs.nixlore.dev>
-References: <164244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtail: init at 4.0.0
+Date: Tue, 15 Mar 2022 10:26:24 +0000
+Message-ID: <164152.rc826807849@nixpkgs.nixlore.dev>
+In-Reply-To: <164152.patch.298b9ae24da7@nixpkgs.nixlore.dev>
+References: <164152@nixpkgs.nixlore.dev> <164152.patch.298b9ae24da7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164244/commits/0bcb8a3a3d041598789a66e999a924fbd8cf1150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164152#discussion_r826807849
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-storage/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/dtail/default.nix b/pkgs/tools/system/dtail/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-dn8bcCgz3Bj7jsTS4O+RhhTh4qHXE3auRwgnomtrhvU=";
+> +  };
+> +
+> +  doCheck = false;
+> +
+> +  buildInputs = lib.optionals aclSupport [ acl ];
 
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index f77c718ed8b9..bce214102094 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-storage";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0a5e7ab1a38d2c24be8e566e50b8b0daa8af8fd49d4ab312b1fda5c147429893";
-+    sha256 = "sha256-01mWgBE11R20m7j3p+Kc7cwlqotDXu0MTA7y+e5W0dk=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+  buildInputs = lib.optional aclSupport acl;
+```
