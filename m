@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pgadmin4: init at 6.3
-Date: Tue, 15 Mar 2022 00:42:43 +0000
-Message-ID: <154764.rc826488088@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 00:48:34 +0000
+Message-ID: <154764.rc826490224@nixpkgs.nixlore.dev>
 In-Reply-To: <154764.rc826470517@nixpkgs.nixlore.dev>
 References: <154764@nixpkgs.nixlore.dev> <154764.rc826470517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#discussion_r826488088
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154764#discussion_r826490224
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pgadmin3 = callPackage ../tools/admin/pgadmin/3.nix {
 
-> in case someone needs it. I think we should get rid of it after 22.05 gets released tho.
-
-What does pgadmin3 provide that pgadmin4 doesn't? This is NixOS unstable, remove insecure software and add a changelog entry if necessary.
+I say prune abandonware, and leave a release note.
