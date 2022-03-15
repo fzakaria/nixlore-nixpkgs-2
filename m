@@ -1,39 +1,31 @@
-From: "lewiscowper" <lewiscowper@users.noreply.github.com>
+From: "Lewis Cowper" <593574+lewiscowper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greetd.tuigreet - Fix typo
-Date: Tue, 15 Mar 2022 23:23:59 +0000
-Message-ID: <164332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo
+Date: Tue, 15 Mar 2022 23:24:00 +0000
+Message-ID: <164332.patch.5e07e6841a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <164332@nixpkgs.nixlore.dev>
+References: <164332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164332/commits/5e07e6841a0c03a2c55102e9b9a7b2931979de08
 X-GitHub-Login: lewiscowper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164332
-base-commit: cec06cbfb0a45571d5897039d7c27c5895872c49
+ pkgs/os-specific/linux/tuigreet/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/tuigreet/default.nix b/pkgs/os-specific/linux/tuigreet/default.nix
+index 581b89fb1c64..95de5b8c8d9c 100644
+--- a/pkgs/os-specific/linux/tuigreet/default.nix
++++ b/pkgs/os-specific/linux/tuigreet/default.nix
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-H5xqk7Yd3M8sFGHlmhAS0fhh3eM4dkvkNQGVxRSXUJs=";
+ 
+   meta = with lib; {
+-    description = "Graphical console greter for greetd";
++    description = "Graphical console greeter for greetd";
+     homepage = "https://github.com/apognu/tuigreet";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ luc65r ivar ];
