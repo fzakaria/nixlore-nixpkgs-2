@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.19.0 -> 0.22.0
-Date: Tue, 15 Mar 2022 22:52:11 +0000
-Message-ID: <163771.merged.1647384731@nixpkgs.nixlore.dev>
-In-Reply-To: <163771@nixpkgs.nixlore.dev>
-References: <163771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocclr: 4.5.2 -> 5.0.2
+Date: Tue, 15 Mar 2022 23:34:04 +0000
+Message-ID: <164015.c1068564117@nixpkgs.nixlore.dev>
+In-Reply-To: <164015@nixpkgs.nixlore.dev>
+References: <164015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163771
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164015#issuecomment-1068564117
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e8b4b7e1597c713f33f453cd58ba47912403c89.
+The maintainers just need to check the list of broken builds. The breakage was clearly visible.
