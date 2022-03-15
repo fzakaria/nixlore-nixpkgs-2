@@ -1,12 +1,12 @@
 From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyinfra: init at 1.7
-Date: Tue, 15 Mar 2022 13:43:45 +0000
-Message-ID: <164252.rc826988624@nixpkgs.nixlore.dev>
-In-Reply-To: <164252.rc826951396@nixpkgs.nixlore.dev>
-References: <164252@nixpkgs.nixlore.dev> <164252.rc826951396@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 13:43:53 +0000
+Message-ID: <164252.rc826988786@nixpkgs.nixlore.dev>
+In-Reply-To: <164252.rc826949073@nixpkgs.nixlore.dev>
+References: <164252@nixpkgs.nixlore.dev> <164252.rc826949073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164252#discussion_r826988624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164252#discussion_r826988786
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
 > @@ -0,0 +1,59 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, pythonOlder
-> +, gevent
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-r+7ka3WKE6uHP//p1N71hgTGit7Eo3x9INpbKPYbFMI=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    gevent
 
 Addressed with c85bebe
