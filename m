@@ -1,45 +1,84 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/33] cntk: switch to fetchFromGitHub
-Date: Tue, 15 Mar 2022 10:39:54 +0000
-Message-ID: <164248.patch.f8684d34e99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/33] mmex: switch to fetchFromGitHub
+Date: Tue, 15 Mar 2022 10:39:55 +0000
+Message-ID: <164248.patch.ee2a1e3a1986@nixpkgs.nixlore.dev>
 In-Reply-To: <164248@nixpkgs.nixlore.dev>
 References: <164248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248/commits/f8684d34e99bdaf3d6c01d05dfb236a19dd10eb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248/commits/ee2a1e3a1986536d97a35c0ae163bcf914921b22
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/cntk/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/office/mmex/default.nix | 55 +++++++++++------------
+ 1 file changed, 26 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/applications/science/math/cntk/default.nix b/pkgs/applications/science/math/cntk/default.nix
-index ba2225b903fa..eb14982575a2 100644
---- a/pkgs/applications/science/math/cntk/default.nix
-+++ b/pkgs/applications/science/math/cntk/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, fetchFromGitHub, cmake
-+{ lib, stdenv, fetchFromGitHub, cmake
- , fetchpatch
- , openblas, blas, lapack, opencv3, libzip, boost, protobuf, mpi
- , onebitSGDSupport ? false
-@@ -22,11 +22,12 @@ in stdenv.mkDerivation rec {
-   pname = "CNTK";
-   version = "2.7";
+diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
+index 7113997c90f3..c5a4e93de785 100644
+--- a/pkgs/applications/office/mmex/default.nix
++++ b/pkgs/applications/office/mmex/default.nix
+@@ -1,35 +1,32 @@
+-{ lib, stdenv, fetchgit, sqlite, wxGTK30, gettext, wrapGAppsHook }:
++{ lib, stdenv, fetchFromGitHub, sqlite, wxGTK30, gettext, wrapGAppsHook }:
  
--  # Submodules
--  src = fetchgit {
--    url = "https://github.com/Microsoft/CNTK";
+-
+-let
++stdenv.mkDerivation rec {
++  pname = "money-manager-ex";
+   version = "1.3.3";
+-in
+-  stdenv.mkDerivation {
+-    pname = "money-manager-ex";
+-    inherit version;
+ 
+-    src = fetchgit {
+-      url = "https://github.com/moneymanagerex/moneymanagerex.git";
+-      rev = "refs/tags/v${version}";
+-      sha256 = "0r4n93z3scv0i0zqflsxwv7j4yl8jy3gr0m4l30y1q8qv0zj9n74";
+-    };
 +  src = fetchFromGitHub {
-+    owner = "Microsoft";
-+    repo = "CNTK";
-     rev = "v${version}";
--    sha256 = "18l9k7s966a26ywcf7flqyhm61788pcb9fj3wk61jrmgkhy2pcns";
-+    sha256 = "sha256-2rIrPJyvZhnM5EO6tNhF6ARTocfUHce4N0IZk/SZiaI=";
-+    fetchSubmodules = true;
-   };
++    owner = "moneymanagerex";
++    repo = "moneymanagerex";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-5NgkP9gY4eDBoKSC/IaXiHoiz+ZdU4c/iGAzPf5IlmQ=";
++  };
  
-   patches = [
+-    nativeBuildInputs = [
+-      wrapGAppsHook
+-    ];
++  nativeBuildInputs = [
++    wrapGAppsHook
++  ];
+ 
+-    buildInputs = [
+-      gettext
+-      sqlite
+-      wxGTK30
+-      wxGTK30.gtk
+-    ];
++  buildInputs = [
++    gettext
++    sqlite
++    wxGTK30
++    wxGTK30.gtk
++  ];
+ 
+-    meta = {
+-      description = "Easy-to-use personal finance software";
+-      homepage = "https://www.moneymanagerex.org/";
+-      license = lib.licenses.gpl2Plus;
+-      maintainers = with lib.maintainers; [viric];
+-      platforms = with lib.platforms; linux;
+-    };
+-  }
++  meta = {
++    description = "Easy-to-use personal finance software";
++    homepage = "https://www.moneymanagerex.org/";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [viric];
++    platforms = with lib.platforms; linux;
++  };
++}
