@@ -1,41 +1,31 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dotnetCorePackages.*_6_0: 6.0.0 -> 6.0.3
-Date: Tue, 15 Mar 2022 17:22:39 +0000
-Message-ID: <164276.c1068250011@nixpkgs.nixlore.dev>
-In-Reply-To: <164276@nixpkgs.nixlore.dev>
-References: <164276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] license-generator: init at 0.8.1
+Date: Tue, 15 Mar 2022 17:23:19 +0000
+Message-ID: <164265.rc827234880@nixpkgs.nixlore.dev>
+In-Reply-To: <164265.patch.3f17d46820e7@nixpkgs.nixlore.dev>
+References: <164265@nixpkgs.nixlore.dev> <164265.patch.3f17d46820e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164276#issuecomment-1068250011
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164265#discussion_r827234880
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the work, it looks like you need to regenerate the lockfile for `ArchiSteamFarm`, `github-runner` and `ryujinx` as well.
+> diff --git a/pkgs/tools/misc/license-generator/default.nix b/pkgs/tools/misc/license-generator/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +      inherit pname version;
+> +      sha256 = "sha256-ZVhsbaJJ9WBcQPx2yikIAQJeBXwC6ZAJkfCRmokNV3I=";
+> +    };
+> +
+> +    cargoSha256 = "sha256-Yh9q/aYHXUF2eIFpJ7ccgeyIO5mQMgRDCNr+ZyS166Y=";
+> +
+> +    meta = with lib; {
+> +      description = "A command-line tool for generating license files.";
 
-Result of `nixpkgs-review pr 164276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```suggestion
+      description = "Command-line tool for generating license files";
+```
 
-  1 package blacklisted:
-
-- tests.writers
-
-  3 packages failed to build:
-
-- ArchiSteamFarm
-- github-runner
-- ryujinx
-
-  11 packages built:
-
-- btcpayserver
-- discordchatexporter-cli
-- dotnet-aspnetcore (dotnetCorePackages.aspnetcore_6_0)
-- dotnet-runtime (dotnetCorePackages.runtime_6_0)
-- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
-- inklecate
-- jackett
-- nbxplorer
-- omnisharp-roslyn
-- opentabletdriver
-- pinta
+See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
