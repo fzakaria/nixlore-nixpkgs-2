@@ -1,44 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-settings-daemon338: fix build with meson 0.61
-Date: Tue, 15 Mar 2022 13:23:01 +0000
-Message-ID: <164266.patch.4a71acf24e19@nixpkgs.nixlore.dev>
-In-Reply-To: <164266@nixpkgs.nixlore.dev>
-References: <164266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moserial: init at 3.0.21
+Date: Tue, 15 Mar 2022 13:23:43 +0000
+Message-ID: <164267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164266/commits/4a71acf24e1987af18e83c8a5ac8c55db60d1b18
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164267
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/core/gnome-settings-daemon/3.38/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-index aae01577a881..b043883a492c 100644
---- a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
- , fetchpatch
- , substituteAll
- , fetchurl
-@@ -70,6 +71,14 @@ stdenv.mkDerivation rec {
-     })
- 
-     # Fix build with new meson
-+    # plugins/power/meson.build:78:7: ERROR: Function does not take positional arguments.
-+    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/283
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/afa7e4bb9c519e2daf500a6079088669500768c0.patch";
-+      sha256 = "8wxJIKPoZyfs1t0zAsb5SVCdt297NUiGmXIBNI6hbCQ=";
-+    })
-+    # meson.build:86:3: ERROR: The `==` operator of str does not accept objects of type bool (True)
-+    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/249
-     (fetchpatch {
-       url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/28e28e9e598342c897ae5ca350d0da6f4aea057b.diff";
-       sha256 = "U+suR7wYjLWPqmkJpHm6pPOWL7sjL6GhIFX8MHrBRAY=";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164267
+base-commit: 8ea209dfe3a9981f8186f976fc9bfaa075ece2c6
