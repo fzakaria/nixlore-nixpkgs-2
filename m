@@ -1,89 +1,105 @@
 From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sndbus-cpp: init at 1.1.0
-Date: Tue, 15 Mar 2022 01:05:08 +0000
-Message-ID: <164182.patch.541064d899ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gummy: init at 0.1
+Date: Tue, 15 Mar 2022 01:05:09 +0000
+Message-ID: <164182.patch.adf885ca00c8@nixpkgs.nixlore.dev>
 In-Reply-To: <164182@nixpkgs.nixlore.dev>
 References: <164182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164182/commits/541064d899ce51d291c0aca27834b740ab21ea4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164182/commits/adf885ca00c87beded0c4697b5818710d5cd485f
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sdbus-cpp/default.nix           | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/libraries/sdbus-cpp/default.nix
+ pkgs/tools/misc/gummy/default.nix | 66 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/tools/misc/gummy/default.nix
 
-diff --git a/pkgs/development/libraries/sdbus-cpp/default.nix b/pkgs/development/libraries/sdbus-cpp/default.nix
+diff --git a/pkgs/tools/misc/gummy/default.nix b/pkgs/tools/misc/gummy/default.nix
 new file mode 100644
-index 000000000000..d665a6d94a5a
+index 000000000000..f7950650f7fc
 --- /dev/null
-+++ b/pkgs/development/libraries/sdbus-cpp/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/tools/misc/gummy/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
++, testVersion
++, gummy
 +, cmake
-+, pkg-config
-+, systemd
-+, expat
++, libX11
++, libXext
++, sdbus-cpp
++, udev
++, coreutils
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "sdbus-cpp";
-+  version = "1.1.0";
++  pname = "gummy";
++  version = "0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "kistler-group";
-+    repo = "sdbus-cpp";
-+    rev = "v${version}";
-+    sha256 = "sha256-AjaZ6YmMlnN0jAcUBkft01XHkrze0nSr3dUMechsLrQ=";
++    owner = "fushko";
++    repo = "gummy";
++    rev = version;
++    sha256 = "sha256-CbZFuvFMmbFVX8k3duhhsg0fd9kVmhsj0VeFYil9YiE=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    systemd
-+    expat
++    libX11
++    libXext
++    sdbus-cpp
++    udev
 +  ];
 +
 +  cmakeFlags = [
-+    "-DBUILD_CODE_GEN=ON"
++    "-DUDEV_DIR=${placeholder "out"}/lib/udev"
 +  ];
 +
++  # Fixes the "gummy start" command, without this it cannot find the binary.
++  # Setting this through cmake does not seem to work.
++  postPatch = ''
++    substituteInPlace src/gummy/gummy.cpp \
++      --replace "CMAKE_INSTALL_DAEMON_PATH" "\"${placeholder "out"}/libexec/gummyd\""
++  '';
++
++  preFixup = ''
++    substituteInPlace $out/lib/udev/99-gummy.rules \
++      --replace "/bin/chmod" "${coreutils}/bin/chmod"
++
++    ln -s $out/libexec/gummyd $out/bin/gummyd
++  '';
++
++  passthru.tests.version = testVersion { package = gummy; };
++
 +  meta = with lib; {
-+    homepage = "https://github.com/Kistler-Group/sdbus-cpp";
-+    changelog = "https://github.com/Kistler-Group/sdbus-cpp/blob/v${version}/ChangeLog";
-+    description = "High-level C++ D-Bus library designed to provide easy-to-use yet powerful API";
++    homepage = "https://github.com/Fushko/gummy";
++    description = "Brightness and temperature manager for X11";
 +    longDescription = ''
-+      sdbus-c++ is a high-level C++ D-Bus library for Linux designed to provide expressive, easy-to-use API in modern C++.
-+      It adds another layer of abstraction on top of sd-bus, a nice, fresh C D-Bus implementation by systemd.
-+      It's been written primarily as a replacement of dbus-c++, which currently suffers from a number of (unresolved) bugs,
-+      concurrency issues and inherent design complexities and limitations.
++      CLI screen manager for X11 that allows automatic and manual brightness/temperature adjustments,
++      via backlight (currently only for embedded displays) and gamma. Multiple monitors are supported.
 +    '';
-+    mainProgram = "sdbus-c++-xml2cpp";
-+    license = licenses.lgpl2Only;
-+    platforms = platforms.linux;
++    license = licenses.gpl3Only;
 +    maintainers = [ maintainers.ivar ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 071bf333e6f5..d966b8d9cb58 100644
+index d966b8d9cb58..d163a01f30c0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1100,6 +1100,8 @@ with pkgs;
+@@ -33283,6 +33283,8 @@ with pkgs;
  
-   redfang = callPackage ../tools/networking/redfang { };
+   gummi = callPackage ../applications/misc/gummi { };
  
-+  sdbus-cpp = callPackage ../development/libraries/sdbus-cpp { };
++  gummy = callPackage ../tools/misc/gummy { };
 +
-   sdlookup = callPackage ../tools/security/sdlookup { };
+   gxemul = callPackage ../applications/emulators/gxemul { };
  
-   sx-go = callPackage ../tools/security/sx-go { };
+   hatari = callPackage ../applications/emulators/hatari { };
