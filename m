@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC 2.6.6 crashes when opening file chooser (no GSettings schemas)
-Date: Mon, 14 Mar 2022 15:14:50 +0000
-Message-ID: <163482.c1066926196@nixpkgs.nixlore.dev>
-In-Reply-To: <163482@nixpkgs.nixlore.dev>
-References: <163482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Ftools:_6.4_=E2=86=92_6.5?=
+Date: Tue, 15 Mar 2022 07:38:01 +0000
+Message-ID: <163498.merged.1647329881@nixpkgs.nixlore.dev>
+In-Reply-To: <163498@nixpkgs.nixlore.dev>
+References: <163498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163482#issuecomment-1066926196
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163498
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i3 is not relevant to this problem, but the qt5 settings are. Fix in https://github.com/NixOS/nixpkgs/pull/163608.
+Merged into master as aa6313a23d749f0d73f91af35a2fe15e74501451.
