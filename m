@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-netapp: 6.0.1 -> 7.0.0
-Date: Tue, 15 Mar 2022 16:10:08 +0000
-Message-ID: <164247.merged.1647360608@nixpkgs.nixlore.dev>
-In-Reply-To: <164247@nixpkgs.nixlore.dev>
-References: <164247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider: init at 1.3.1308
+Date: Tue, 15 Mar 2022 16:15:22 +0000
+Message-ID: <164066.rc827164131@nixpkgs.nixlore.dev>
+In-Reply-To: <164066.patch.557c643ee63a@nixpkgs.nixlore.dev>
+References: <164066@nixpkgs.nixlore.dev> <164066.patch.557c643ee63a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164066#discussion_r827164131
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0db6f05623bc90e036294f1f3c59c1e3232c016.
+> diff --git a/pkgs/applications/audio/cider/default.nix b/pkgs/applications/audio/cider/default.nix
+> @@ -0,0 +1,33 @@
+> +{ appimageTools, lib, fetchurl }:
+> +
+> +appimageTools.wrapType2 rec {
+> +  pname = "cider";
+> +  version = "1.3.1308";
+> +  name = "${pname}-${version}";
+
+```suggestion
+```
+no longer required
