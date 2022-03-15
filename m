@@ -1,37 +1,22 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: 5.4.4 -> 5.5.0
-Date: Tue, 15 Mar 2022 12:45:38 +0000
-Message-ID: <164261.patch.a1a2ae2955ba@nixpkgs.nixlore.dev>
-In-Reply-To: <164261@nixpkgs.nixlore.dev>
-References: <164261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borg-sans-mono: init at 0.2.0
+Date: Tue, 15 Mar 2022 12:46:27 +0000
+Message-ID: <164177.rc826931476@nixpkgs.nixlore.dev>
+In-Reply-To: <164177.rc826749791@nixpkgs.nixlore.dev>
+References: <164177@nixpkgs.nixlore.dev> <164177.rc826749791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164261/commits/a1a2ae2955ba2a97f4680491cee37975c82c92ac
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164177#discussion_r826931476
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/tags/v5.5.0
----
- pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2381,6 +2381,8 @@ with pkgs;
+>  
+>    borgmatic = callPackage ../tools/backup/borgmatic { };
+>  
+> +  borg-sans-mono_ttf = callPackage ../data/fonts/borg-sans-mono { };
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 4d12a6d7172a..d47b5a3e6a3c 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -17,11 +17,11 @@ lua = luajitPackages;
- 
- unwrapped = stdenv.mkDerivation rec {
-   pname = "knot-resolver";
--  version = "5.4.4";
-+  version = "5.5.0";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
--    sha256 = "588964319e943679d391cc9c886d40ef858ecd9b33ae160023b4e2b5182b2cea";
-+    sha256 = "4e6f48c74d955f143d603f6072670cb41ab9acdd95d4455d6e74b6908562c55a";
-   };
- 
-   outputs = [ "out" "dev" ];
+the rest looks good now, can you just fix the commit and PR message to `borg-sans-mono`
