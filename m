@@ -1,16 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AllanBlanchard" <AllanBlanchard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_1_1; 1.1.1m -> 1.1.1.n; openssl_3_0: 3.0.1 -> 3.0.2
-Date: Tue, 15 Mar 2022 16:24:12 +0000
-Message-ID: <164281.c1068188237@nixpkgs.nixlore.dev>
-In-Reply-To: <164281@nixpkgs.nixlore.dev>
-References: <164281@nixpkgs.nixlore.dev>
+Subject: Ocaml dune and dune subpackages coherence
+Date: Tue, 15 Mar 2022 16:24:40 +0000
+Message-ID: <164287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164281#issuecomment-1068188237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164287
+X-GitHub-Login: AllanBlanchard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The jobs would perhaps appear eventually, but let me:
-@OfBorg build openssl_1_1 openssl_3_0
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+
+- `nix search` name: dune-site
+    - current version: 2.9.3
+    - desired version: 3.0.3
+- `nix search` name: dune-private-libs
+    - current version: 2.9.3
+    - desired version: 3.0.3
+
+Currently, it seems to me that there is no way to build a package that requires both Dune 3 and `dune-site`.
+
+###### Notify maintainers
+
+maintainers: @vbgl @marsam 
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164287
