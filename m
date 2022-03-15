@@ -1,29 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pipewire: 0.3.45 -> 0.3.48
-Date: Tue, 15 Mar 2022 16:41:28 +0000
-Message-ID: <160482.rc827192738@nixpkgs.nixlore.dev>
-In-Reply-To: <160482.rc827182135@nixpkgs.nixlore.dev>
-References: <160482@nixpkgs.nixlore.dev> <160482.rc827182135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Hydra updates
+Date: Tue, 15 Mar 2022 21:40:44 +0000
+Message-ID: <160202.c1068498981@nixpkgs.nixlore.dev>
+In-Reply-To: <160202@nixpkgs.nixlore.dev>
+References: <160202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160482#discussion_r827192738
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160202#issuecomment-1068498981
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
-> @@ -37,6 +39,61 @@
-> [...]
-> -  "context.exec": [],
-> -  "stream.properties": {}
-> +  "context.exec": [
-> +    {
-> +      "path": "pactl",
-> +      "args": "load-module module-always-sink"
-> +    }
-> +  ],
+Gonna try and run this for a bit to see if it works as expected, ping me if you'd like to hear how it went :).
 
-Removing the file is out of the question and maintaining a diff just for this seems like an unnecessary maintenance burden.
-
-However I think it would make sense to pull in a basic set of pulseaudio utils when pulseaudio support is enabled. I'm thinking pactl, paplay and whatever tools are pulled into pulseaudio installs by default. Not sure how easy/hard that would be to do though, i.e. how entangled those are in the pulseaudio package.
+I'm in favor of removing the multi-versioning, so :+1: from me on that one. IMO the commit history is clean enough, and I think this could be acceptable wrt the policy (but I'd recommend to check it if you don't have it fresh in your mind).
