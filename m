@@ -1,23 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyinfra: init at 1.7
-Date: Tue, 15 Mar 2022 13:08:18 +0000
-Message-ID: <164252.rc826951396@nixpkgs.nixlore.dev>
-In-Reply-To: <164252.patch.01bba26c1eee@nixpkgs.nixlore.dev>
-References: <164252@nixpkgs.nixlore.dev> <164252.patch.01bba26c1eee@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 13:08:38 +0000
+Message-ID: <164252.r910169749@nixpkgs.nixlore.dev>
+In-Reply-To: <164252@nixpkgs.nixlore.dev>
+References: <164252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164252#discussion_r826951396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164252#pullrequestreview-910169749
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-> @@ -0,0 +1,59 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, pythonOlder
-> +, gevent
-
-Put the attrs from gevent in alphabetical ordering, one per line.
+Changes requested.
