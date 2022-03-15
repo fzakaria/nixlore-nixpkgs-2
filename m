@@ -1,15 +1,27 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: stop static binaries referencing libs
-Date: Tue, 15 Mar 2022 15:39:59 +0000
-Message-ID: <156510.c1068135549@nixpkgs.nixlore.dev>
-In-Reply-To: <156510@nixpkgs.nixlore.dev>
-References: <156510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klee: build with klee-uclibc
+Date: Tue, 15 Mar 2022 23:11:22 +0000
+Message-ID: <156413.rc827488878@nixpkgs.nixlore.dev>
+In-Reply-To: <156413.rc810709751@nixpkgs.nixlore.dev>
+References: <156413@nixpkgs.nixlore.dev> <156413.rc810709751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156510#issuecomment-1068135549
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156413#discussion_r827488878
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The openssl dylib install names are somehow incorrect. I wrote a long and careful message about the cause and how to fix it, and then discovered that it has already been fixed upstream: https://github.com/openssl/openssl/commit/597d24e2ab395991cb2048529714ea534c173591. On top of this patch, the `allowedRequisites` of stdenv for aarch64-darwin now have to include `openssl.lib`, presumably due to `sigtool`. With [both of these changes](https://github.com/thefloweringash/nixpkgs/commits/stdenv-darwin-openssl-libdir), I can build `stdenv` and `hello`.
+> diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
+> @@ -14,13 +14,42 @@
+> [...]
+> +
+> +# Python used for KLEE tests.
+> +, kleePython ? python3.withPackages (ps: with ps; [ tabulate ])
+> +
+> +# The klee-uclibc derivation.
+> +, kleeuClibc ? callPackage ./klee-uclibc.nix {
+> +    inherit kleeClang kleeLLVM kleePython extraKleeuClibcConfig debugRuntime runtimeAsserts;
+> +  }
+
+I went ahead and used the normal inputs and moved any changes I had to make to the let block.
