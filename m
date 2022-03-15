@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrussian-cli: refactor to use lua.withPackages
-Date: Tue, 15 Mar 2022 19:00:44 +0000
-Message-ID: <161396.merged.1647370844@nixpkgs.nixlore.dev>
-In-Reply-To: <161396@nixpkgs.nixlore.dev>
-References: <161396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: init at 0.9.5
+Date: Tue, 15 Mar 2022 19:21:16 +0000
+Message-ID: <161368.c1068373272@nixpkgs.nixlore.dev>
+In-Reply-To: <161368@nixpkgs.nixlore.dev>
+References: <161368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161396
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161368#issuecomment-1068373272
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a31cb9033e20a048e816e6e864dab23474b0f893.
+sorry it took us a while to come back to you. This has just been merged on master in https://github.com/NixOS/nixpkgs/pull/163483
+feel free to just make a commit to add youself as a maintainer, and I'lll merge within 24 hours.
+Otherwise, just closing this MR is fine too.
