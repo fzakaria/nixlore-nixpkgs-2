@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.parts: 1.2.2 -> 1.3.0
-Date: Tue, 15 Mar 2022 05:13:37 +0000
-Message-ID: <163975.r909668831@nixpkgs.nixlore.dev>
-In-Reply-To: <163975@nixpkgs.nixlore.dev>
-References: <163975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-tour: refactor, add desktop entry, 0.0.1 -> unstable-2022-01-03
+Date: Tue, 15 Mar 2022 05:14:21 +0000
+Message-ID: <163575.c1067572129@nixpkgs.nixlore.dev>
+In-Reply-To: <163575@nixpkgs.nixlore.dev>
+References: <163575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163975#pullrequestreview-909668831
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163575#issuecomment-1067572129
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Result of nixpkgs-review pr 163975 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/773
