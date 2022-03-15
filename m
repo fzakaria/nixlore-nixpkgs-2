@@ -1,19 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] treewide: fetchFromGitHub
-Date: Tue, 15 Mar 2022 18:39:14 +0000
-Message-ID: <164248.rc827301372@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 18:39:25 +0000
+Message-ID: <164248.rc827301531@nixpkgs.nixlore.dev>
 In-Reply-To: <164248@nixpkgs.nixlore.dev>
 References: <164248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248#discussion_r827301372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248#discussion_r827301531
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-format-markdown.nix b/pkgs/development/compilers/elm/packages/elm-format-markdown.nix
-> @@ -1,11 +1,12 @@
+> diff --git a/pkgs/development/compilers/elm/packages/elm-format-lib.nix b/pkgs/development/compilers/elm/packages/elm-format-lib.nix
+> @@ -1,17 +1,18 @@
 > [...]
 > -    url = "https://github.com/avh4/elm-format";
 > -    sha256 = "0bcjkcs1dy1csz0mpk7d4b5wf93fsj9p86x8fp42mb0pipdd0bh6";
