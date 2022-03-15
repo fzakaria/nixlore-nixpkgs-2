@@ -1,43 +1,53 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/33] nix-tour: switch to fetchFromGitHub
-Date: Tue, 15 Mar 2022 10:40:06 +0000
-Message-ID: <164248.patch.45c1cc217556@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/33] mop: switch to fetchFromGitHub
+Date: Tue, 15 Mar 2022 10:40:07 +0000
+Message-ID: <164248.patch.e71499940349@nixpkgs.nixlore.dev>
 In-Reply-To: <164248@nixpkgs.nixlore.dev>
 References: <164248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248/commits/45c1cc217556a056bb91c8680e262d997008df22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248/commits/e71499940349f49696cb193454b9853ed999ed09
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/nix-tour/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/mop/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/nix-tour/default.nix b/pkgs/applications/misc/nix-tour/default.nix
-index 57b1b6256906..7eed625f1e90 100644
---- a/pkgs/applications/misc/nix-tour/default.nix
-+++ b/pkgs/applications/misc/nix-tour/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchgit, electron, runtimeShell } :
-+{ lib, stdenv, fetchFromGitHub, electron, runtimeShell } :
+diff --git a/pkgs/applications/misc/mop/default.nix b/pkgs/applications/misc/mop/default.nix
+index f31b79c9ddf4..105728b7f044 100644
+--- a/pkgs/applications/misc/mop/default.nix
++++ b/pkgs/applications/misc/mop/default.nix
+@@ -1,9 +1,15 @@
+-{ lib, buildGoPackage, fetchgit }:
++{ lib, buildGoPackage, fetchFromGitHub }:
  
- stdenv.mkDerivation rec {
-   pname = "nix-tour";
-@@ -6,10 +6,11 @@ stdenv.mkDerivation rec {
+ buildGoPackage rec {
+   pname = "mop";
+   version = "0.2.0";
+-  rev = "bc666ec165d08b43134f7ec0bf29083ad5466243";
++
++  src = fetchFromGitHub {
++    owner = "mop-tracker";
++    repo = "mop";
++    rev = "bc666ec165d08b43134f7ec0bf29083ad5466243";
++    sha256 = "sha256-fX7G4M3gfv31Eb2HChTY4RfVF2U92000U4ZnFNML5X4=";
++  };
  
-   buildInputs = [ electron ];
+   goPackagePath = "github.com/michaeldv/mop";
+   goDeps = ./deps.nix;
+@@ -16,12 +22,6 @@ buildGoPackage rec {
+     mv cmd mop
+   '';
  
 -  src = fetchgit {
--    url = "https://github.com/nixcloud/tour_of_nix";
-+  src = fetchFromGitHub {
-+    owner = "nixcloud";
-+    repo = "tour_of_nix";
-     rev = "v${version}";
--    sha256 = "09b1vxli4zv1nhqnj6c0vrrl51gaira94i8l7ww96fixqxjgdwvb";
-+    sha256 = "sha256-a/P2ZMc9OpM4PxRFklSO6oVCc96AGWkxtGF/EmnfYSU=";
-   };
- 
-   installPhase = ''
+-    inherit rev;
+-    url = "https://github.com/mop-tracker/mop";
+-    sha256 = "0zp51g9i8rw6acs4vnrxclbxa5z1v0a0m1xx27szszp0rphcczkx";
+-  };
+-
+   meta = with lib; {
+     description = "Simple stock tracker implemented in go";
+     homepage =  "https://github.com/mop-tracker/mop";
