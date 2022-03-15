@@ -1,19 +1,16 @@
-From: "maxice8" <maxice8@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuild: 3.7.0 -> 3.9.0
-Date: Tue, 15 Mar 2022 16:00:39 +0000
-Message-ID: <163248.c1068160218@nixpkgs.nixlore.dev>
-In-Reply-To: <163248@nixpkgs.nixlore.dev>
-References: <163248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-nextest: init at 0.9.9
+Date: Tue, 15 Mar 2022 19:19:59 +0000
+Message-ID: <163126.c1068372002@nixpkgs.nixlore.dev>
+In-Reply-To: <163126@nixpkgs.nixlore.dev>
+References: <163126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163248#issuecomment-1068160218
-X-GitHub-Login: maxice8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163126#issuecomment-1068372002
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm somehow it doesn't work for me, I only get exit code `127` :(
-
-That is weird, `127` is code for `command not found`, maybe it can't find `apk` ? (I have `apk-tools` in my environment)
-
-do you mind running it with `sh -x` instead so we can see where it went wrong ?
+this took us a while to come back to you, this has just been merged on master in https://github.com/NixOS/nixpkgs/pull/163483
+feel free to ping me if you want to make an mr to add yourself as a maintainer. (or you can rebase this MR and just add the commit that adds yourself as a maintainer)
