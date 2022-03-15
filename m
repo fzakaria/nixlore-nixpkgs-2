@@ -1,13 +1,13 @@
-From: "TheSirC" <TheSirC@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crowdsec: init at 1.3.1
-Date: Tue, 15 Mar 2022 08:45:16 +0000
-Message-ID: <162633.rc826713053@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 08:46:55 +0000
+Message-ID: <162633.rc826714503@nixpkgs.nixlore.dev>
 In-Reply-To: <162633.rc820552213@nixpkgs.nixlore.dev>
 References: <162633@nixpkgs.nixlore.dev> <162633.rc820552213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162633#discussion_r826713053
-X-GitHub-Login: TheSirC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162633#discussion_r826714503
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +  ];
 
-Sounds great! Let me know when you need crashtest subjects!
+Will do. I at least need to add some bouncers and maybe add a nixos module for configuration
