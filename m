@@ -1,28 +1,17 @@
-From: "ettom" <ettom@users.noreply.github.com>
+From: "TheOPtimal" <TheOPtimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapserver: don't open ports by default
-Date: Tue, 15 Mar 2022 00:06:09 +0000
-Message-ID: <155424.rc826474757@nixpkgs.nixlore.dev>
-In-Reply-To: <155424.rc786318353@nixpkgs.nixlore.dev>
-References: <155424@nixpkgs.nixlore.dev> <155424.rc786318353@nixpkgs.nixlore.dev>
+Subject: Re: GNOME and accountsservice are acting up
+Date: Tue, 15 Mar 2022 07:46:54 +0000
+Message-ID: <155157.c1067667286@nixpkgs.nixlore.dev>
+In-Reply-To: <155157@nixpkgs.nixlore.dev>
+References: <155157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155424#discussion_r826474757
-X-GitHub-Login: ettom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155157#issuecomment-1067667286
+X-GitHub-Login: TheOPtimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-> @@ -564,6 +564,14 @@
-> [...]
->          </itemizedlist>
->        </listitem>
-> +      <listitem>
-> +        <para>
-> +          The option <literal>services.snapserver.openFirewall</literal>
-> +          will no longer default to <literal>true</literal> starting
-> +          with NixOS 22.11. Enable it explicitly if you need to control
-> +          Snapserver remotely.
+automounting works now even without enabling gvfs, and i have to manually enter username in GDM
 
-https://github.com/NixOS/nixpkgs/blob/16f6057072e80c64591c09acddc096068015408a/nixos/modules/services/audio/snapserver.nix#L313-L316
-What if `openFirewall` is false? Looks like 2 ports are still opened?
+this might be because i turned off mutable users
