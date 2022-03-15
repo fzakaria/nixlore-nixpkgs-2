@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Ftools:_6.4_=E2=86=92_6.5?=
-Date: Tue, 15 Mar 2022 07:38:01 +0000
-Message-ID: <163498.merged.1647329881@nixpkgs.nixlore.dev>
-In-Reply-To: <163498@nixpkgs.nixlore.dev>
-References: <163498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
+Date: Tue, 15 Mar 2022 11:47:48 +0000
+Message-ID: <163522.rc826883192@nixpkgs.nixlore.dev>
+In-Reply-To: <163522.rc824168317@nixpkgs.nixlore.dev>
+References: <163522@nixpkgs.nixlore.dev> <163522.rc824168317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163498
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r826883192
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa6313a23d749f0d73f91af35a2fe15e74501451.
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -28,13 +28,15 @@ buildGoModule rec {
+>        "-s" "-w"
+>        "-X ${package_url}.version=${version}"
+>        "-X ${package_url}.buildDate=unknown"
+> -      "-X ${package_url}.gitCommit=${commit}"
+> -      "-X ${package_url}.gitTag=${tag}"
+> +      "-X ${package_url}.gitCommit=unknown"
+
+Well, then I will do this time manually and work on that.
