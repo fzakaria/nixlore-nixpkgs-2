@@ -1,15 +1,15 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server 1.2021.12 -> 1.2022.2
-Date: Tue, 15 Mar 2022 11:27:26 +0000
-Message-ID: <163431.c1067880645@nixpkgs.nixlore.dev>
-In-Reply-To: <163431@nixpkgs.nixlore.dev>
-References: <163431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: 3.7.0 -> 3.9.0
+Date: Tue, 15 Mar 2022 11:56:17 +0000
+Message-ID: <163248.c1067902159@nixpkgs.nixlore.dev>
+In-Reply-To: <163248@nixpkgs.nixlore.dev>
+References: <163248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163431#issuecomment-1067880645
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163248#issuecomment-1067902159
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nazarewk did it rebuild the deps for you or were the deps still in your nix store?
+Hm somehow it doesn't work for me, I only get exit code `127` :(
