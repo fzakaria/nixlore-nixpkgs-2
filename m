@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyinfra: init at 1.7
-Date: Tue, 15 Mar 2022 13:08:38 +0000
-Message-ID: <164252.r910169749@nixpkgs.nixlore.dev>
-In-Reply-To: <164252@nixpkgs.nixlore.dev>
-References: <164252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borg-sans-mono: init at 0.2.0
+Date: Tue, 15 Mar 2022 13:09:07 +0000
+Message-ID: <164177.rc826952216@nixpkgs.nixlore.dev>
+In-Reply-To: <164177.rc826749791@nixpkgs.nixlore.dev>
+References: <164177@nixpkgs.nixlore.dev> <164177.rc826749791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164252#pullrequestreview-910169749
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164177#discussion_r826952216
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2381,6 +2381,8 @@ with pkgs;
+>  
+>    borgmatic = callPackage ../tools/backup/borgmatic { };
+>  
+> +  borg-sans-mono_ttf = callPackage ../data/fonts/borg-sans-mono { };
+
+thanks. Can you also change the pname to `borg-sans-mono`, sorry I missed it
