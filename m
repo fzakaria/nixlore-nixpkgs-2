@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-music-kontrollers: init
-Date: Tue, 15 Mar 2022 00:49:14 +0000
-Message-ID: <106822.rc826490445@nixpkgs.nixlore.dev>
+Date: Tue, 15 Mar 2022 19:04:35 +0000
+Message-ID: <106822.rc827321716@nixpkgs.nixlore.dev>
 In-Reply-To: <106822.rc826226615@nixpkgs.nixlore.dev>
 References: <106822@nixpkgs.nixlore.dev> <106822.rc826226615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r826490445
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106822#discussion_r827321716
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  additionalBuildInputs = [ lilv libjack2 alsa-lib zita-alsa-pcmi libxcb xcbutilxrm sratom gtk2 gtk3 qt4 qt5.qtbase qt5.wrapQtAppsHook  libvterm-neovim robodoc cmake ];
 
-Why do you think the docs are out of date? I'm happy to ask upstream, but would like to understand  why I should be doubting them before I do.
-What do you mean by "lists potentials"? Did you perhaps not see these are optional and are now wondering if they are, or did I misinterpret the question?
-I know too little to understand why I shouldn't mix these. There are other nix pkgs that have multiple gui toolkits in their dependencies, no?
+To my understanding plugins can use something of that list.
+You shouldn't really mix gtk2, gtk3 or gtk4 and qt4, qt5 or qt6 because they are the same with in different versions. Sure you can mix gtk3 and qt5 but mixing gtk2 and gtk3 sounds like trouble to me.
