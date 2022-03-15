@@ -1,26 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/locate: disable default findutils pruneNames
-Date: Tue, 15 Mar 2022 18:22:02 +0000
-Message-ID: <164270.rc827287337@nixpkgs.nixlore.dev>
-In-Reply-To: <164270.patch.a65930ca21b1@nixpkgs.nixlore.dev>
-References: <164270@nixpkgs.nixlore.dev> <164270.patch.a65930ca21b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: 1.18rc -> 1.18
+Date: Tue, 15 Mar 2022 18:22:55 +0000
+Message-ID: <164292.c1068315753@nixpkgs.nixlore.dev>
+In-Reply-To: <164292@nixpkgs.nixlore.dev>
+References: <164292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164270#discussion_r827287337
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164292#issuecomment-1068315753
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-> @@ -183,7 +183,11 @@ in
-> 
->      pruneNames = mkOption {
->        type = listOf str;
-> -      default = [ ".bzr" ".cache" ".git" ".hg" ".svn" ];
-> +      default = lib.optional (!isFindutils) [ ".bzr" ".cache" ".git" ".hg" ".svn" ];
-> +      defaultText = literalDocBook ''
-> +        <literal>[ ".bzr" ".cache" ".git" ".hg" ".svn" ]</literal>, if
-> +        supported by the locate implementation.
+Result of `nixpkgs-review pr 164292` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I think we should include that findutils is the only locate implementation not supporting this.
+  2 packages marked as broken and skipped:
+
+- bazel-watcher
+- openscad
+
+  2 packages failed to build:
+
+- darktile
+- lib3mf
+
+  26 packages built:
+
+- automaticcomponenttoolkit
+- docker (docker-client)
+- docker-gc
+- fn-cli
+- gamenetworkingsockets
+- go
+- go_1_17
+- kubebuilder
+- kubectl
+- kubelogin
+- nncp
+- operator-sdk
+- out-of-tree
+- prometheus
+- prometheus-alertmanager
+- prometheus-pushgateway
+- prometheus-xmpp-alerts
+- python310Packages.dask-gateway-server
+- python310Packages.jupyter-repo2docker
+- python39Packages.dask-gateway-server
+- python39Packages.jupyter-repo2docker
+- qbec
+- slides
+- tarsum
+- thefuck
+- vgo2nix
