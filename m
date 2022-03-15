@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "maxice8" <maxice8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.11.0 -> 1.13.0
-Date: Tue, 15 Mar 2022 15:35:41 +0000
-Message-ID: <163265.merged.1647358541@nixpkgs.nixlore.dev>
-In-Reply-To: <163265@nixpkgs.nixlore.dev>
-References: <163265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: 3.7.0 -> 3.9.0
+Date: Tue, 15 Mar 2022 16:00:39 +0000
+Message-ID: <163248.c1068160218@nixpkgs.nixlore.dev>
+In-Reply-To: <163248@nixpkgs.nixlore.dev>
+References: <163248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163265
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163248#issuecomment-1068160218
+X-GitHub-Login: maxice8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac6b251ac264506377cad7b79caa7bb2fc709010.
+> Hm somehow it doesn't work for me, I only get exit code `127` :(
+
+That is weird, `127` is code for `command not found`, maybe it can't find `apk` ? (I have `apk-tools` in my environment)
+
+do you mind running it with `sh -x` instead so we can see where it went wrong ?
