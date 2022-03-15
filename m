@@ -1,41 +1,50 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ndspy: 3.0.0 -> 4.0.0
-Date: Tue, 15 Mar 2022 20:51:45 +0000
-Message-ID: <164316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ndspy: 3.0.0 -> 4.0.0
+Date: Tue, 15 Mar 2022 20:51:46 +0000
+Message-ID: <164316.patch.b3559b7817d0@nixpkgs.nixlore.dev>
+In-Reply-To: <164316@nixpkgs.nixlore.dev>
+References: <164316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164316/commits/b3559b7817d057ee04dfdfe8dcf8da2d892bc6ba
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Redoing #164310 with checkPhase. The source is now fetched from GitHub as Pypi version of a package doesn't contain tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164316
-base-commit: f4aabde8580957e93118e45f3ad467bb5d9f131f
+ .../python-modules/ndspy/default.nix            | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ndspy/default.nix b/pkgs/development/python-modules/ndspy/default.nix
+index 9c4d91df9d65..be3510823b38 100644
+--- a/pkgs/development/python-modules/ndspy/default.nix
++++ b/pkgs/development/python-modules/ndspy/default.nix
+@@ -1,18 +1,19 @@
+-{ lib, buildPythonPackage, fetchPypi, crcmod }:
++{ lib, buildPythonPackage, fetchFromGitHub, crcmod, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+   pname = "ndspy";
+-  version = "3.0.0";
++  version = "4.0.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1s0i81gspas22bjwk9vhy3x5sw1svyybk7c2j1ixc77drr9ym20a";
++  src = fetchFromGitHub {
++    owner = "RoadrunnerWMC";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0x3sp10had1mq192m7kgjivvs8kpjagxjgj9d4z95dfjhzzbjh70";
+   };
+ 
+   propagatedBuildInputs = [ crcmod ];
+-
+-  doCheck = false; # there are no tests
+-  pythonImportsCheck = [ "ndspy" ];
++  checkInputs = [ pytestCheckHook ];
++  preCheck = "cd tests";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/RoadrunnerWMC/ndspy";
