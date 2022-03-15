@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cider: init at 1.3.1308
-Date: Tue, 15 Mar 2022 16:16:11 +0000
-Message-ID: <164066.r910476208@nixpkgs.nixlore.dev>
-In-Reply-To: <164066@nixpkgs.nixlore.dev>
-References: <164066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: hasura-graphql-engine: 2.0.10 -> 2.3.1
+Date: Tue, 15 Mar 2022 16:17:34 +0000
+Message-ID: <164253.c1068180775@nixpkgs.nixlore.dev>
+In-Reply-To: <164253@nixpkgs.nixlore.dev>
+References: <164253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164066#pullrequestreview-910476208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164253#issuecomment-1068180775
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+hmm, not sure I want to dig into the hasura code. But if I find the time (probably not, quite busy rn) I will try to do that :)
