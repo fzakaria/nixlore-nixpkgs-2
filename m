@@ -1,15 +1,15 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `tdesktop-beta`: init at 3.6.0 & `tdesktop`: fix executable path for shortcuts
-Date: Tue, 15 Mar 2022 12:58:31 +0000
-Message-ID: <163705.r910161600@nixpkgs.nixlore.dev>
-In-Reply-To: <163705@nixpkgs.nixlore.dev>
-References: <163705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janus-gateway: 0.11.8 -> 1.0.0
+Date: Tue, 15 Mar 2022 13:00:59 +0000
+Message-ID: <163873.merged.1647349259@nixpkgs.nixlore.dev>
+In-Reply-To: <163873@nixpkgs.nixlore.dev>
+References: <163873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163705#pullrequestreview-910161600
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163873
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you considered separating into 3 files: `tdesktop/generic.nix`, `tdesktop/default.nix`, `tdesktop/beta.nix`? Won't it grow into too much `if` statements with future releases if not separated?
+Merged into master as 46521d673c4ef9b73e975050842a0d4c50ac51e4.
