@@ -1,19 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
-Date: Tue, 15 Mar 2022 19:05:15 +0000
-Message-ID: <164163.c1068356844@nixpkgs.nixlore.dev>
-In-Reply-To: <164163@nixpkgs.nixlore.dev>
-References: <164163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.18.1 -> 0.18.2
+Date: Tue, 15 Mar 2022 19:05:51 +0000
+Message-ID: <164232.r910696821@nixpkgs.nixlore.dev>
+In-Reply-To: <164232@nixpkgs.nixlore.dev>
+References: <164232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#issuecomment-1068356844
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164232#pullrequestreview-910696821
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the goal is to totally switch most things to binary wrappers we should also not layer them.
+Approved.
 
-I'm not seeing the connection, I think these are independent questions.
-
-To be clear, when I said "the basic motivation" I meant what motivated **me** to make this PR. I'm not saying we shouldn't unlayer the wrappers, or that this is the only way to fix thunar, but it seemed like a logical step forward.
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
