@@ -1,15 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juju: 2.9.25 -> 2.9.26
-Date: Tue, 15 Mar 2022 13:13:45 +0000
-Message-ID: <164243.merged.1647350025@nixpkgs.nixlore.dev>
-In-Reply-To: <164243@nixpkgs.nixlore.dev>
-References: <164243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bada-bib: 0.5.1 -> 0.6.0
+Date: Tue, 15 Mar 2022 13:15:09 +0000
+Message-ID: <164255.c1067975279@nixpkgs.nixlore.dev>
+In-Reply-To: <164255@nixpkgs.nixlore.dev>
+References: <164255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164243
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164255#issuecomment-1067975279
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7e833068c848100a09e69e47bec15082532cfab.
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-164255-to-release-21.11 origin/release-21.11
+cd .worktree/backport-164255-to-release-21.11
+git checkout -b backport-164255-to-release-21.11
+ancref=$(git merge-base 9c0dd184928e48d66a50291a7e0ee394029166ed 69895c62486ca4b884aa7f1275255a6e68f77b04)
+git cherry-pick -x $ancref..69895c62486ca4b884aa7f1275255a6e68f77b04
+```
