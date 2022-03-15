@@ -1,19 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: fix build on machines where glibc does not provide L1 cache size
-Date: Tue, 15 Mar 2022 19:08:56 +0000
-Message-ID: <163854.r910700234@nixpkgs.nixlore.dev>
-In-Reply-To: <163854@nixpkgs.nixlore.dev>
-References: <163854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos: systemd: split module up into multiple files
+Date: Tue, 15 Mar 2022 19:23:47 +0000
+Message-ID: <164016.c1068375855@nixpkgs.nixlore.dev>
+In-Reply-To: <164016@nixpkgs.nixlore.dev>
+References: <164016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163854#pullrequestreview-910700234
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164016#issuecomment-1068375855
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Built and ran on `aarch64-linux`, also reviewed the code changes in the patch, looks good.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/777
