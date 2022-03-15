@@ -1,49 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pycep-parser: 0.3.1 -> 0.3.2
-Date: Tue, 15 Mar 2022 07:32:51 +0000
-Message-ID: <164225.patch.aed33ef9ad30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] checkov: 2.0.954 -> 2.0.962
+Date: Tue, 15 Mar 2022 07:32:52 +0000
+Message-ID: <164225.patch.6526edae1636@nixpkgs.nixlore.dev>
 In-Reply-To: <164225@nixpkgs.nixlore.dev>
 References: <164225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164225/commits/aed33ef9ad300ab30d965bc16d7fec318b98ed55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164225/commits/6526edae1636e88567ef2e48141bb9638866c56c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycep-parser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/analysis/checkov/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycep-parser/default.nix b/pkgs/development/python-modules/pycep-parser/default.nix
-index f286e6b45bdb..d76f72630a6b 100644
---- a/pkgs/development/python-modules/pycep-parser/default.nix
-+++ b/pkgs/development/python-modules/pycep-parser/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 58fed0070d08..f2f9ec46b6e8 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -32,13 +32,13 @@ with py.pkgs;
  
- buildPythonPackage rec {
-   pname = "pycep-parser";
--  version = "0.3.1";
-+  version = "0.3.2";
-   format = "pyproject";
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.0.954";
++  version = "2.0.962";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "gruebel";
-     repo = "pycep";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = pname;
      rev = version;
--    hash = "sha256-S4jBqMgyreWrEp1SuR8J5RVFc+i1O0xbfgux1UvFP5k=";
-+    hash = "sha256-ud26xJQWdu7wtv75/K16HSSw0MvaSr3H1hDZBPjSzYE=";
+-    hash = "sha256-gCUciYTEL+4Pt9vAGbun0WFQWneOhDDXh7Dn9+sZbWw=";
++    hash = "sha256-hpoOOU1Z8xVqoJJdGcSoWujm3amiPkZ1Qjiqh66J+ZM=";
    };
  
-   nativeBuildInputs = [
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'version = "0.3.1-alpha.1"' 'version = "${version}"' \
-+      --replace 'version = "0.3.2-alpha.4"' 'version = "${version}"' \
-       --replace 'regex = "^2022.3.2"' 'regex = "*"'
-   '';
- 
+   nativeBuildInputs = with py.pkgs; [
+@@ -53,6 +53,7 @@ buildPythonApplication rec {
+     bc-python-hcl2
+     boto3
+     cachetools
++    charset-normalizer
+     cloudsplaining
+     colorama
+     configargparse
