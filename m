@@ -1,16 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mdavezac" <mdavezac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: Why is `-lncurses` added to `LIBS` in `python3-config`?
-Date: Wed, 16 Mar 2022 11:30:31 +0000
-Message-ID: <158256.c1069025872@nixpkgs.nixlore.dev>
-In-Reply-To: <158256@nixpkgs.nixlore.dev>
-References: <158256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treesitter grammars: on darwin should use .so suffix
+Date: Wed, 16 Mar 2022 15:52:13 +0000
+Message-ID: <158261.c1069285004@nixpkgs.nixlore.dev>
+In-Reply-To: <158261@nixpkgs.nixlore.dev>
+References: <158261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158256#issuecomment-1069025872
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158261#issuecomment-1069285004
+X-GitHub-Login: mdavezac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like this is an old hack for the readline support: https://github.com/NixOS/nixpkgs/blob/8c0b7e4ad2c23b3bb9c71c431520096d4361942f/pkgs/development/interpreters/python/3.1/default.nix#L73
-It's possible that you can just remove it.
+This seems to work for me on mac. Please let me know if I should add anything for merging.
