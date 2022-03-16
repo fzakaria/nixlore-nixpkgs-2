@@ -1,36 +1,47 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cppy: 1.1.0 -> 1.2.0
-Date: Wed, 16 Mar 2022 18:22:08 +0000
-Message-ID: <164469.patch.e9d2785e6b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cppy: enable tests, add pythonImportsCheck
+Date: Wed, 16 Mar 2022 18:22:09 +0000
+Message-ID: <164469.patch.698af35a8ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <164469@nixpkgs.nixlore.dev>
 References: <164469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164469/commits/e9d2785e6b2bccfeb5b23d1eb3c474d0877861ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164469/commits/698af35a8ec2e6ba89d2e0398e6a8524a1e2954e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's not much, but it's something, at least.
 ---
- pkgs/development/python-modules/cppy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cppy/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cppy/default.nix b/pkgs/development/python-modules/cppy/default.nix
-index fffa91744248..4d5465d98a97 100644
+index 4d5465d98a97..9c41a16abfbe 100644
 --- a/pkgs/development/python-modules/cppy/default.nix
 +++ b/pkgs/development/python-modules/cppy/default.nix
-@@ -6,11 +6,11 @@
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy3k
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "cppy";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4eda6f1952054a270f32dc11df7c5e24b259a09fddf7bfaa5f33df9fb4a29642";
-+    sha256 = "sha256-leiGLk+CbD8qa3tlgzOxYvgMvp+UOqDQp6ay74UK7/w=";
+@@ -13,12 +14,12 @@ buildPythonPackage rec {
+     sha256 = "sha256-leiGLk+CbD8qa3tlgzOxYvgMvp+UOqDQp6ay74UK7/w=";
    };
  
-   # Headers-only library, no tests
+-  # Headers-only library, no tests
+-  doCheck = false;
+-
+   # Not supported
+   disabled = !isPy3k;
+ 
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "cppy" ];
++
+   meta = {
+     description = "C++ headers for C extension development";
+     homepage = "https://github.com/nucleic/cppy";
