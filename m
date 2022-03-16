@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbguard: 1.1.0 -> 1.1.1
-Date: Wed, 16 Mar 2022 22:47:53 +0000
-Message-ID: <164509.patch.055d7abdb620@nixpkgs.nixlore.dev>
-In-Reply-To: <164509@nixpkgs.nixlore.dev>
-References: <164509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glslViewer: 1.6.8 -> 2.0.5
+Date: Wed, 16 Mar 2022 22:49:38 +0000
+Message-ID: <164489.rc828512525@nixpkgs.nixlore.dev>
+In-Reply-To: <164489.rc828495377@nixpkgs.nixlore.dev>
+References: <164489@nixpkgs.nixlore.dev> <164489.rc828495377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164509/commits/055d7abdb6208a67888b21565abae2f857e59aac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489#discussion_r828512525
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/usbguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+> @@ -1,53 +1,40 @@
+> [...]
+> +      "-GNinja"
+> +  ];
+>  
+>    meta = with lib; {
+> -    description = "Live GLSL coding renderer";
+> -    homepage = "http://patriciogonzalezvivo.com/2015/glslViewer/";
+> -    license = licenses.bsd3;
+> -    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/os-specific/linux/usbguard/default.nix b/pkgs/os-specific/linux/usbguard/default.nix
-index de4517872fc4..35505af5a1ed 100644
---- a/pkgs/os-specific/linux/usbguard/default.nix
-+++ b/pkgs/os-specific/linux/usbguard/default.nix
-@@ -24,14 +24,14 @@
- assert libgcrypt != null -> libsodium == null;
- 
- stdenv.mkDerivation rec {
--  version = "1.1.0";
-+  version = "1.1.1";
-   pname = "usbguard";
- 
-   src = fetchFromGitHub {
-     owner = "USBGuard";
-     repo = pname;
-     rev = "usbguard-${version}";
--    sha256 = "sha256-lnHeU/X/2N81WPLakRYLs8TjpBhxBPhiXDJ+wNW0sU0=";
-+    sha256 = "sha256-lAh+l9GF+FHQqv2kEYU5JienZKGwR5e45BYAwjieYgw=";
-     fetchSubmodules = true;
-   };
- 
+No, but I have not how to test it, sorry if there is an automated way to do it.
