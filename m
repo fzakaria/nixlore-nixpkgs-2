@@ -1,29 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glslViewer: 1.6.8 -> 2.0.5
-Date: Wed, 16 Mar 2022 22:53:55 +0000
-Message-ID: <164489.rc828514537@nixpkgs.nixlore.dev>
-In-Reply-To: <164489.rc828495377@nixpkgs.nixlore.dev>
-References: <164489@nixpkgs.nixlore.dev> <164489.rc828495377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zdns: 20210327-8c53210 -> 2022-03-14-unstable
+Date: Wed, 16 Mar 2022 22:57:56 +0000
+Message-ID: <164507.c1069722654@nixpkgs.nixlore.dev>
+In-Reply-To: <164507@nixpkgs.nixlore.dev>
+References: <164507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489#discussion_r828514537
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164507#issuecomment-1069722654
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
-> @@ -1,53 +1,40 @@
-> [...]
-> +      "-GNinja"
-> +  ];
->  
->    meta = with lib; {
-> -    description = "Live GLSL coding renderer";
-> -    homepage = "http://patriciogonzalezvivo.com/2015/glslViewer/";
-> -    license = licenses.bsd3;
-> -    platforms = platforms.linux ++ platforms.darwin;
+Result of `nixpkgs-review pr 164507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's fine -- you can just assume it's still supported until somebody says otherwise. (In other words, please undo that :)
+  1 package built:
 
-Otherwise we'd be removing and adding platforms in almost every commit :smile:
+- zdns
