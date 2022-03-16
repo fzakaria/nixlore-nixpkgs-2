@@ -1,34 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fulcio: 0.1.1 -> 0.2.0
-Date: Wed, 16 Mar 2022 19:14:44 +0000
-Message-ID: <164442.rc828361729@nixpkgs.nixlore.dev>
-In-Reply-To: <164442.rc828357987@nixpkgs.nixlore.dev>
-References: <164442@nixpkgs.nixlore.dev> <164442.rc828357987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: systemd: split off helper functions into systemd-lib
+Date: Wed, 16 Mar 2022 19:15:16 +0000
+Message-ID: <164317.rc828362216@nixpkgs.nixlore.dev>
+In-Reply-To: <164317.rc828280647@nixpkgs.nixlore.dev>
+References: <164317@nixpkgs.nixlore.dev> <164317.rc828280647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164442#discussion_r828361729
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164317#discussion_r828362216
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/fulcio/default.nix b/pkgs/tools/security/fulcio/default.nix
-> @@ -2,33 +2,61 @@
-> [...]
-> +    "-X github.com/sigstore/fulcio/cmd/app.gitVersion=v${version}"
-> +    "-X github.com/sigstore/fulcio/cmd/app.gitTreeState=clean"
-> +  ];
-> +
-> +  # ldflags based on metadata from git and source
-> +  preBuild = ''
-> +    ldflags+=" -X github.com/sigstore/fulcio/cmd/app.gitCommit=$(cat COMMIT)"
-> +    ldflags+=" -X github.com/sigstore/fulcio/cmd/app.buildDate=$(cat SOURCE_DATE_EPOCH)"
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -235,4 +236,205 @@ in rec {
+>        ''}
+>      ''; # */
+>  
+> +  makeJobScript = name: text:
 
-Fulcio upstream is using `SOURCE_DATE_EPOCH` generated just like this to get a reproducable date. (They should probably call it commit date instead of build date or something)
-
-https://github.com/sigstore/fulcio/blob/main/Makefile#L30
-
-See for more:
-https://reproducible-builds.org/docs/source-date-epoch/
-
-(The git and makefile sections)
+I looked at https://github.com/NixOS/nixpkgs/pull/154154. It looks nice, but it hasn't had activity since januari 7th. I can't wait for that one to be worked on before I can do this PR, which is needed to work on an alternative to #120015 that will be easier to review/merge. #120015 is also stalled, probably because of hard to review/merge and maybe lack of time/motivation.
