@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.41.4 -> 0.41.5
-Date: Wed, 16 Mar 2022 21:10:20 +0000
-Message-ID: <164497.closed.1647465020@nixpkgs.nixlore.dev>
-In-Reply-To: <164497@nixpkgs.nixlore.dev>
-References: <164497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: 4.1.5 -> 4.2.1
+Date: Wed, 16 Mar 2022 21:11:56 +0000
+Message-ID: <164457.c1069637551@nixpkgs.nixlore.dev>
+In-Reply-To: <164457@nixpkgs.nixlore.dev>
+References: <164457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164497
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164457#issuecomment-1069637551
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build electrum
