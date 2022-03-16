@@ -1,19 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "ryanswrt" <ryanswrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-fprintd: init at 0.6
-Date: Wed, 16 Mar 2022 07:55:08 +0000
-Message-ID: <157807.rc827715361@nixpkgs.nixlore.dev>
-In-Reply-To: <157807.rc799060528@nixpkgs.nixlore.dev>
-References: <157807@nixpkgs.nixlore.dev> <157807.rc799060528@nixpkgs.nixlore.dev>
+Subject: Re: DVC 2.9.3 has a bug in the dvc daemon patch
+Date: Wed, 16 Mar 2022 07:57:26 +0000
+Message-ID: <157998.c1068836078@nixpkgs.nixlore.dev>
+In-Reply-To: <157998@nixpkgs.nixlore.dev>
+References: <157998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157807#discussion_r827715361
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157998#issuecomment-1068836078
+X-GitHub-Login: ryanswrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/open-fprintd/default.nix b/pkgs/tools/security/open-fprintd/default.nix
-> @@ -0,0 +1,44 @@
-> +{ lib, fetchFromGitHub, python38Packages }:
-
-Or it might be https://github.com/kurnevsky/nixfiles/blob/master/modules/python-validity.nix that didn't build...
+https://github.com/iterative/scmrepo has to be updated to support the latest version. Might be as easy as just removing the version restriction and re-building it; could help to create an issue on their side if that doesn't work
