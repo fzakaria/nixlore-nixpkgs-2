@@ -1,21 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyaussiebb: 0.0.11 -> 0.0.12
-Date: Wed, 16 Mar 2022 09:17:48 +0000
-Message-ID: <164390.c1068902064@nixpkgs.nixlore.dev>
-In-Reply-To: <164390@nixpkgs.nixlore.dev>
-References: <164390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
+Date: Wed, 16 Mar 2022 09:20:52 +0000
+Message-ID: <164372.rc827788085@nixpkgs.nixlore.dev>
+In-Reply-To: <164372.patch.9991e13d86b0@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev> <164372.patch.9991e13d86b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164390#issuecomment-1068902064
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r827788085
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7235,6 +7235,17 @@
+>      githubId = 1267527;
+>      name = "Daniel Firth";
+>    };
+> +  lockejan = {
 
-  3 packages built:
-
-- home-assistant-component-tests.aussie_broadband
-- python310Packages.pyaussiebb
-- python39Packages.pyaussiebb
+This should be a separate commit: `maintainers: add lockejan`
