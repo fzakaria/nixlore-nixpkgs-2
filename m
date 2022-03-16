@@ -1,39 +1,60 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gopass:_1.13.1_=E2=86=92_1.14.0?=
-Date: Wed, 16 Mar 2022 17:15:21 +0000
-Message-ID: <164460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gopass:_1.13.1_=E2=86=92_1.14.0?=
+Date: Wed, 16 Mar 2022 17:15:22 +0000
+Message-ID: <164460.patch.314407980e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <164460@nixpkgs.nixlore.dev>
+References: <164460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164460/commits/314407980e3f45d6138ce258fd76bca878d3b680
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-[Changelog](https://github.com/gopasspw/gopass/releases/tag/v1.14.0)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164460
-base-commit: ed32ed96331c213ebc2a0c579008f96efc89dcc9
+ pkgs/tools/security/gopass/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix        | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index 50dfe3b8ce63..ee70413591d4 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildGoModule rec {
+   pname = "gopass";
+-  version = "1.13.1";
++  version = "1.14.0";
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+@@ -21,10 +21,10 @@ buildGoModule rec {
+     owner = "gopasspw";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-g/ICT489uW3a5EnsxJPYOnV+yeOFfaFPMowdIK0M1Fc=";
++    sha256 = "sha256-swvZrsRuevBe8lVg67J0R9u3GB/Wc2ZR54Y6j1Bsa3E=";
+   };
+ 
+-  vendorSha256 = "sha256-HGc6jUp4WO5P5dwfa0r7+X78a8us9fWrf+/IOotZHqk=";
++  vendorSha256 = "sha256-Fq9jEJm65efBL5ShcB/XCM70UVDO/8STbbTOOHXrpSk=";
+ 
+   subPackages = [ "." ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 967ff3a77101..de2ca6fe6fb8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2028,7 +2028,9 @@ with pkgs;
+ 
+   go-audit = callPackage ../tools/system/go-audit { };
+ 
+-  gopass = callPackage ../tools/security/gopass { };
++  gopass = callPackage ../tools/security/gopass {
++    buildGoModule = buildGo118Module;
++  };
+ 
+   gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix { };
+ 
