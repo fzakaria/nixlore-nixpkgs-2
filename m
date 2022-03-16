@@ -1,15 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libthreadar: 1.3.5 -> 1.4.0
-Date: Wed, 16 Mar 2022 15:08:11 +0000
-Message-ID: <164403.c1069231067@nixpkgs.nixlore.dev>
-In-Reply-To: <164403@nixpkgs.nixlore.dev>
-References: <164403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libctl: init at 4.5.1
+Date: Wed, 16 Mar 2022 15:15:51 +0000
+Message-ID: <164369.rc828129366@nixpkgs.nixlore.dev>
+In-Reply-To: <164369.patch.9cdf795143a2@nixpkgs.nixlore.dev>
+References: <164369@nixpkgs.nixlore.dev> <164369.patch.9cdf795143a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164403#issuecomment-1069231067
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164369#discussion_r828129366
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, needed merge with 164353.
+> diff --git a/pkgs/development/libraries/libctl/default.nix b/pkgs/development/libraries/libctl/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "NanoComp";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "uOydBWYPXSBUi+4MM6FNx6B5l2to7Ny9Uc1MMTV9bGA=";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook guile pkg-config ];
+> +
+
+```suggestion
+  configureFlags = [ "--enable-shared" ];
+```
+
+As libctl will build only static libraries otherwise.
