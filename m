@@ -1,19 +1,23 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "DerickEddington" <DerickEddington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.143.0 -> 0.143.1
-Date: Wed, 16 Mar 2022 22:38:47 +0000
-Message-ID: <164230.r912353748@nixpkgs.nixlore.dev>
-In-Reply-To: <164230@nixpkgs.nixlore.dev>
-References: <164230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] comixcursors: fix longDescription rendering
+Date: Wed, 16 Mar 2022 22:42:34 +0000
+Message-ID: <164508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164230#pullrequestreview-912353748
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164508
+X-GitHub-Login: DerickEddington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-smoke test on real use cases lgtm too
+Fixes #162844, by simply shortening the `longDescription` so it is readable as plain text.
 
-Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
+###### Things done
+
+- [x] `nix-build -A comixcursors.all` - The derivation is unchanged, so it still uses the same prebuilts from `cache.nixos.org`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164508
+base-commit: 0395086d0c2bb189f03985486a23cfedbdf8c940
