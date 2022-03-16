@@ -1,41 +1,38 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixinsight: 1.8.8-12 -> 1.8.9
-Date: Wed, 16 Mar 2022 14:55:06 +0000
-Message-ID: <164443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixinsight: 1.8.8-12 -> 1.8.9
+Date: Wed, 16 Mar 2022 14:55:07 +0000
+Message-ID: <164443.patch.7bd0a4260ce4@nixpkgs.nixlore.dev>
+In-Reply-To: <164443@nixpkgs.nixlore.dev>
+References: <164443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164443/commits/7bd0a4260ce49ffc837abd1674a06d0118a62a6b
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-PixInsight update to latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164443
-base-commit: b13005f62433e5689c0d7b51606f2edacb035578
+ pkgs/applications/graphics/pixinsight/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/pixinsight/default.nix b/pkgs/applications/graphics/pixinsight/default.nix
+index 8396ba55638f..8e864b640968 100644
+--- a/pkgs/applications/graphics/pixinsight/default.nix
++++ b/pkgs/applications/graphics/pixinsight/default.nix
+@@ -7,12 +7,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pixinsight";
+-  version = "1.8.8-12";
++  version = "1.8.9";
+ 
+   src = requireFile rec {
+-    name = "PI-linux-x64-${version}-20211229-c.tar.xz";
++    name = "PI-linux-x64-${version}-20220313-c.tar.xz";
+     url = "https://pixinsight.com/";
+-    sha256 = "7095b83a276f8000c9fe50caadab4bf22a248a880e77b63e0463ad8d5469f617";
++    sha256 = "sha256-LvrTB8fofuysxR3OoZ2fkkOQU62yUAu8ePOczJG2uqU=";
+     message = ''
+       PixInsight is available from ${url} and requires a commercial (or trial) license.
+       After a license has been obtained, PixInsight can be downloaded from the software distribution
