@@ -1,40 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bumps: 0.8.1 -> 0.9.0
-Date: Wed, 16 Mar 2022 10:52:28 +0000
-Message-ID: <164408.patch.cd1c31b64231@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.bumps: add pythonImportsCheck
+Date: Wed, 16 Mar 2022 10:52:29 +0000
+Message-ID: <164408.patch.f28eddfd55af@nixpkgs.nixlore.dev>
 In-Reply-To: <164408@nixpkgs.nixlore.dev>
 References: <164408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164408/commits/cd1c31b642319e65bad7ee2c73b7bf62217f461a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164408/commits/f28eddfd55af9b2342b4fb9a4f59ad0c5a4ec709
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update meta
+- disable on older Python releases
 ---
- pkgs/development/python-modules/bumps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bumps/default.nix          | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
-index 6e0637d2a6bc..a45cd237daec 100644
+index a45cd237daec..d1926c9631aa 100644
 --- a/pkgs/development/python-modules/bumps/default.nix
 +++ b/pkgs/development/python-modules/bumps/default.nix
-@@ -2,7 +2,7 @@
+@@ -1,24 +1,37 @@
+-{ lib, buildPythonPackage, fetchPypi, six}:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, six
++}:
  
  buildPythonPackage rec {
    pname = "bumps";
--  version = "0.8.1";
-+  version = "0.9.0";
+   version = "0.9.0";
++  format = "setuptools";
  
-   propagatedBuildInputs = [six];
- 
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [six];
+-
+-  # Bumps does not provide its own tests.py, so the test
+-  # always fails
+-  doCheck = false;
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f4f2ee712a1e468a2ce5c0a32f67739a83331f0cb7b9c50b9e7510daefc12169";
-+    sha256 = "sha256-BY9kg0ksKfrpQgsl1aDDJJ+zKJmURqwTtKxlITxse+o=";
+-    sha256 = "sha256-BY9kg0ksKfrpQgsl1aDDJJ+zKJmURqwTtKxlITxse+o=";
++    hash = "sha256-BY9kg0ksKfrpQgsl1aDDJJ+zKJmURqwTtKxlITxse+o=";
    };
  
++  propagatedBuildInputs = [
++    six
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "bumps"
++  ];
++
    meta = with lib; {
+-    homepage = "https://www.reflectometry.org/danse/software.html";
+     description = "Data fitting with bayesian uncertainty analysis";
+-    maintainers = with maintainers; [ rprospero ];
++    homepage = "https://bumps.readthedocs.io/";
+     license = licenses.publicDomain;
++    maintainers = with maintainers; [ rprospero ];
+   };
+ }
