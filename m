@@ -1,32 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add option neededForBoot
-Date: Wed, 16 Mar 2022 09:21:48 +0000
-Message-ID: <155017.rc827788928@nixpkgs.nixlore.dev>
-In-Reply-To: <155017.patch.f2365636f85e@nixpkgs.nixlore.dev>
-References: <155017@nixpkgs.nixlore.dev> <155017.patch.f2365636f85e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.60.3 -> 0.61.2
+Date: Wed, 16 Mar 2022 09:24:25 +0000
+Message-ID: <154833.c1068908193@nixpkgs.nixlore.dev>
+In-Reply-To: <154833@nixpkgs.nixlore.dev>
+References: <154833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155017#discussion_r827788928
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154833#issuecomment-1068908193
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -295,6 +295,12 @@ let
->            description = "Wether to enable wol on this interface.";
->          };
->        };
-> +
-> +      neededForBoot = mkOption {
-> +        type = types.bool;
-> +        default = true;
-> +        description = "Whether to depend on the presence of this device on boot. Set this to false if this is a pluggable ethernet device (like an Ethernet USB dongle).";
-
-Can you break up this line?
-```suggestion
-        description = ''
-          Whether to depend on the presence of this device on boot.
-          Set this to <literal>false</literal> if this is a pluggable ethernet device (like an Ethernet USB dongle).
-        '';
-```
+When would the next staging-next cycle begin? I would like to take a look at the blast radius before determining whether it's appropriate to patch meson (again). FYI, meson 0.61.3 was just released 2 days ago, nothing interesting though, jut a reminder.
