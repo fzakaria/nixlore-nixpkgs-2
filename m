@@ -1,34 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile_3_0: fix attribute for updater script
-Date: Wed, 16 Mar 2022 23:17:39 +0000
-Message-ID: <164512.patch.a96ff655369c@nixpkgs.nixlore.dev>
-In-Reply-To: <164512@nixpkgs.nixlore.dev>
-References: <164512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] brave: 1.36.112 -> 1.36.116
+Date: Wed, 16 Mar 2022 23:18:41 +0000
+Message-ID: <164513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164512/commits/a96ff655369c140ac6231bb6c385ef4c746cd51f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164513
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change updater script extracts location from `guile` (`guile_2_2`).
+Bot-based backport to `release-21.11`, triggered by a label in #164498.
 
-I did not notice it initially as I use local override of `guile = guile_3_0`.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/interpreters/guile/3.0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-index 99f3f84829c7..d0f5aa5573b6 100644
---- a/pkgs/development/interpreters/guile/3.0.nix
-+++ b/pkgs/development/interpreters/guile/3.0.nix
-@@ -140,7 +140,7 @@ builder rec {
-       # Expect the text in format of '"https://ftp.gnu.org/gnu/guile/guile-3.0.8.tar.gz"'
-       new_version="$(curl -s https://www.gnu.org/software/guile/download/ |
-           pcregrep -o1 '"https://ftp.gnu.org/gnu/guile/guile-(3[.0-9]+).tar.gz"')"
--      update-source-version ${pname} "$new_version"
-+      update-source-version guile_3_0 "$new_version"
-     '';
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/164513
+base-commit: e6bbf8289878584e5585287bad40d8a11f56272b
