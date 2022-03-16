@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.27.3 -> 0.27.4
-Date: Wed, 16 Mar 2022 11:34:31 +0000
-Message-ID: <164340.c1069029591@nixpkgs.nixlore.dev>
-In-Reply-To: <164340@nixpkgs.nixlore.dev>
-References: <164340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
+Date: Wed, 16 Mar 2022 11:36:22 +0000
+Message-ID: <164372.rc827909915@nixpkgs.nixlore.dev>
+In-Reply-To: <164372.rc827788585@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev> <164372.rc827788585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164340#issuecomment-1069029591
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r827909915
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
+> +  };
+> +
+> +  vendorSha256 = null;
+> +
+> +  proxyVendor = true;
+> +
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/464
+This is actually a bug, I'll open a PR to correct it.
