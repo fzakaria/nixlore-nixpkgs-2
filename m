@@ -1,63 +1,88 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSUserEnv: fix error when share/glib-2.0/schemas is a link
-Date: Wed, 16 Mar 2022 13:00:31 +0000
-Message-ID: <164420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSUserEnv{Chroot,Bubblewrap}: fix handling of glib schema
+Date: Wed, 16 Mar 2022 13:00:32 +0000
+Message-ID: <164420.patch.d5bf6bac5c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <164420@nixpkgs.nixlore.dev>
+References: <164420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164420/commits/d5bf6bac5c0e51624eb26d38621718759df32eac
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes an error with
-```
-nix-build --expr 'with import <nixpkgs> {}; buildFHSUserEnv { name = "test"; targetPkgs = pkgs: with pkgs; [ gtk3 glib.dev ]; }'
-```
-```
-created 1369 symlinks in user environment
-ln: failed to create symbolic link '/nix/store/hfxdvdjaf4slwn2xhmm7v4kdmbaf9fzp-test-usr-target/share/glib-2.0/schemas/org.gtk.Demo.gschema.xml': Permission denied
-ln: failed to create symbolic link '/nix/store/hfxdvdjaf4slwn2xhmm7v4kdmbaf9fzp-test-usr-target/share/glib-2.0/schemas/org.gtk.Settings.ColorChooser.gschema.xml': Permission denied
-ln: failed to create symbolic link '/nix/store/hfxdvdjaf4slwn2xhmm7v4kdmbaf9fzp-test-usr-target/share/glib-2.0/schemas/org.gtk.Settings.Debug.gschema.xml': Permission denied
-ln: failed to create symbolic link '/nix/store/hfxdvdjaf4slwn2xhmm7v4kdmbaf9fzp-test-usr-target/share/glib-2.0/schemas/org.gtk.Settings.EmojiChooser.gschema.xml': Permission denied
-ln: failed to create symbolic link '/nix/store/hfxdvdjaf4slwn2xhmm7v4kdmbaf9fzp-test-usr-target/share/glib-2.0/schemas/org.gtk.Settings.FileChooser.gschema.xml': Permission denied
-```
-This seems to have been introduced by #161739, @Artturin.
-
-WIP because:
-
-- [x] bubblewrap probably needs the same fix
-- [ ] should this script be moved to a common location?
-- [x] remove verbose copy
-- [ ] use something safer than `.old`?
-- [ ] is `*` okay without dotglob?
-- [ ] perhaps there's a better/existing way of replacing a link with a directory containing links?
-- [ ] what do I need to test to know I didn't break anything?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+An error would occur if share/glib-2.0/schema was a symlink.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164420
-base-commit: 76760f593d03cc535bd049a9acc3591cb875146c
+ .../build-fhs-userenv-bubblewrap/env.nix      | 19 +++++++++++--------
+ pkgs/build-support/build-fhs-userenv/env.nix  | 19 +++++++++++--------
+ 2 files changed, 22 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+index d0f88df44537..93292122b739 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+@@ -97,18 +97,21 @@ let
+       if [[ -d  $out/share/gsettings-schemas/ ]]; then
+           # Recreate the standard schemas directory if its a symlink to make it writable
+           if [[ -L $out/share/glib-2.0 ]]; then
+-              ln -s $(readlink $out/share/glib-2.0) $out/share/glib-2.0.old
+-              rm -rf $out/share/glib-2.0
++              target=$(readlink $out/share/glib-2.0)
++              rm $out/share/glib-2.0
++              mkdir $out/share/glib-2.0
++              ln -fs $target/* $out/share/glib-2.0
+           fi
+ 
+-          mkdir -p $out/share/glib-2.0/schemas
+-
+-          # symlink any schema files or overrides to the standard schema directory
+-          if [[ -e $out/share/glib-2.0.old/schemas ]]; then
+-              ln -fs $out/share/glib-2.0.old/schemas/*.xml $out/share/glib-2.0/schemas
+-              ln -fs $out/share/glib-2.0.old/schemas/*.gsettings-schemas.override $out/share/glib-2.0/schemas
++          if [[ -L $out/share/glib-2.0/schemas ]]; then
++              target=$(readlink $out/share/glib-2.0/schemas)
++              rm $out/share/glib-2.0/schemas
++              mkdir $out/share/glib-2.0/schemas
++              ln -fs $target/* $out/share/glib-2.0/schemas
+           fi
+ 
++          mkdir -p $out/share/glib-2.0/schemas
++
+           for d in $out/share/gsettings-schemas/*; do
+               # Force symlink, in case there are duplicates
+               ln -fs $d/glib-2.0/schemas/*.xml $out/share/glib-2.0/schemas
+diff --git a/pkgs/build-support/build-fhs-userenv/env.nix b/pkgs/build-support/build-fhs-userenv/env.nix
+index 7251500f76c5..cdc3096fcbfd 100644
+--- a/pkgs/build-support/build-fhs-userenv/env.nix
++++ b/pkgs/build-support/build-fhs-userenv/env.nix
+@@ -138,18 +138,21 @@ let
+       if [[ -d  $out/share/gsettings-schemas/ ]]; then
+           # Recreate the standard schemas directory if its a symlink to make it writable
+           if [[ -L $out/share/glib-2.0 ]]; then
+-              ln -s $(readlink $out/share/glib-2.0) $out/share/glib-2.0.old
+-              rm -rf $out/share/glib-2.0
++              target=$(readlink $out/share/glib-2.0)
++              rm $out/share/glib-2.0
++              mkdir $out/share/glib-2.0
++              ln -fs $target/* $out/share/glib-2.0
+           fi
+ 
+-          mkdir -p $out/share/glib-2.0/schemas
+-
+-          # symlink any schema files or overrides to the standard schema directory
+-          if [[ -e $out/share/glib-2.0.old/schemas ]]; then
+-              ln -fs $out/share/glib-2.0.old/schemas/*.xml $out/share/glib-2.0/schemas
+-              ln -fs $out/share/glib-2.0.old/schemas/*.gsettings-schemas.override $out/share/glib-2.0/schemas
++          if [[ -L $out/share/glib-2.0/schemas ]]; then
++              target=$(readlink $out/share/glib-2.0/schemas)
++              rm $out/share/glib-2.0/schemas
++              mkdir $out/share/glib-2.0/schemas
++              ln -fs $target/* $out/share/glib-2.0/schemas
+           fi
+ 
++          mkdir -p $out/share/glib-2.0/schemas
++
+           for d in $out/share/gsettings-schemas/*; do
+               # Force symlink, in case there are duplicates
+               ln -fs $d/glib-2.0/schemas/*.xml $out/share/glib-2.0/schemas
