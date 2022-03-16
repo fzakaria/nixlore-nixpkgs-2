@@ -1,17 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libctl: init at 4.5.1
-Date: Wed, 16 Mar 2022 15:32:10 +0000
-Message-ID: <164369.r911843723@nixpkgs.nixlore.dev>
-In-Reply-To: <164369@nixpkgs.nixlore.dev>
-References: <164369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pg_flame: enable tests
+Date: Wed, 16 Mar 2022 15:32:32 +0000
+Message-ID: <164448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164369#pullrequestreview-911843723
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164448
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+pg_flame: enable tests
 
-Thx, looks good. Could you just squash the commits into a single one? Then I would approve :slightly_smiling_face:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164448
+base-commit: b13005f62433e5689c0d7b51606f2edacb035578
