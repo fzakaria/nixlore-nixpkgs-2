@@ -1,41 +1,66 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas Martin" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] melt: init at 0.2.0
-Date: Wed, 16 Mar 2022 14:29:27 +0000
-Message-ID: <164439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] melt: init at 0.2.0
+Date: Wed, 16 Mar 2022 14:29:28 +0000
+Message-ID: <164439.patch.fd971c043556@nixpkgs.nixlore.dev>
+In-Reply-To: <164439@nixpkgs.nixlore.dev>
+References: <164439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164439/commits/fd971c0435565c05d25ac2aa0faa9b54a7da6710
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [melt](https://github.com/charmbracelet/melt/), a tool to backup and restore Ed25519 SSH keys with seed words to the nixpkgs collection.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164439
-base-commit: 34606a5e8aa9b410460a09f8bf9b6e6d145ed09a
+ pkgs/tools/security/melt/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/security/melt/default.nix
+
+diff --git a/pkgs/tools/security/melt/default.nix b/pkgs/tools/security/melt/default.nix
+new file mode 100644
+index 000000000000..9f11d8f65688
+--- /dev/null
++++ b/pkgs/tools/security/melt/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "melt";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "charmbracelet";
++    repo = "melt";
++    rev = "v${version}";
++    sha256 = "sha256-HambmUodAwgi1/r/Nj7P7gXNK5pyBO3omMZ9ZvSK7cc=4";
++  };
++
++  vendorSha256 = "sha256-1f3QBbWaTiplEp/4ihds1PwrEnoq/81TzlT46TufGFs=";
++
++  doCheck = true;
++
++  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++
++  meta = with lib; {
++    description = "Backup and restore Ed25519 SSH keys with seed words";
++    homepage = "https://github.com/charmbracelet/melt";
++    changelog = "https://github.com/charmbracelet/melt/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ penguwin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5d828bf7d1f..73f8b2a35b4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8044,6 +8044,8 @@ with pkgs;
+ 
+   mscgen = callPackage ../tools/graphics/mscgen { };
+ 
++  melt = callPackage ../tools/security/melt { };
++
+   metabigor = callPackage ../tools/security/metabigor { };
+ 
+   metasploit = callPackage ../tools/security/metasploit { };
