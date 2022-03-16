@@ -1,15 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnbd: 1.9.5 -> 1.12.2
-Date: Wed, 16 Mar 2022 11:14:14 +0000
-Message-ID: <164385.merged.1647429254@nixpkgs.nixlore.dev>
-In-Reply-To: <164385@nixpkgs.nixlore.dev>
-References: <164385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soco: 0.26.4 -> 0.27.1
+Date: Wed, 16 Mar 2022 11:15:07 +0000
+Message-ID: <164410.c1069011875@nixpkgs.nixlore.dev>
+In-Reply-To: <164410@nixpkgs.nixlore.dev>
+References: <164410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164385
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164410#issuecomment-1069011875
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e517a35b9e5f309b63e26392de87ff1ebf7dcebc.
+Result of `nixpkgs-review pr 164410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
+- home-assistant-component-tests.sonos
+- python310Packages.soco
+- python39Packages.soco
+- soco-cli
