@@ -1,22 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-ld: init at 1.0.0 + nixos module
-Date: Wed, 16 Mar 2022 09:11:39 +0000
-Message-ID: <164260.rc827779327@nixpkgs.nixlore.dev>
-In-Reply-To: <164260.patch.a98ea7e6f874@nixpkgs.nixlore.dev>
-References: <164260@nixpkgs.nixlore.dev> <164260.patch.a98ea7e6f874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshtastic: 1.2.90 -> 1.2.92
+Date: Wed, 16 Mar 2022 09:14:51 +0000
+Message-ID: <164388.c1068899433@nixpkgs.nixlore.dev>
+In-Reply-To: <164388@nixpkgs.nixlore.dev>
+References: <164388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164260#discussion_r827779327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164388#issuecomment-1068899433
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
-> @@ -0,0 +1,11 @@
-> +{ pkgs, lib, config, ... }:
-> +{
-> +  options = {
-> +    programs.nix-ld.enable = lib.mkEnableOption "nix-ld";
+Result of `nixpkgs-review pr 164388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can drop also some paragraphs in the manual. Any pointers where this could go?
+  2 packages built:
+
+- python310Packages.meshtastic
+- python39Packages.meshtastic
