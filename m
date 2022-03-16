@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `julia_17-bin` build failure on x86_64-linux as of `e517a35b`
-Date: Wed, 16 Mar 2022 19:09:06 +0000
-Message-ID: <164424.c1069509219@nixpkgs.nixlore.dev>
-In-Reply-To: <164424@nixpkgs.nixlore.dev>
-References: <164424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fulcio: 0.1.1 -> 0.2.0
+Date: Wed, 16 Mar 2022 19:09:44 +0000
+Message-ID: <164442.rc828357987@nixpkgs.nixlore.dev>
+In-Reply-To: <164442.patch.fb1c9490bc0f@nixpkgs.nixlore.dev>
+References: <164442@nixpkgs.nixlore.dev> <164442.patch.fb1c9490bc0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164424#issuecomment-1069509219
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164442#discussion_r828357987
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Oddly enough, this exact same automated system has been running on julia_17-bin for months without issue prior to this.)
+> diff --git a/pkgs/tools/security/fulcio/default.nix b/pkgs/tools/security/fulcio/default.nix
+> @@ -2,33 +2,61 @@
+> [...]
+> +    "-X github.com/sigstore/fulcio/cmd/app.gitVersion=v${version}"
+> +    "-X github.com/sigstore/fulcio/cmd/app.gitTreeState=clean"
+> +  ];
+> +
+> +  # ldflags based on metadata from git and source
+> +  preBuild = ''
+> +    ldflags+=" -X github.com/sigstore/fulcio/cmd/app.gitCommit=$(cat COMMIT)"
+> +    ldflags+=" -X github.com/sigstore/fulcio/cmd/app.buildDate=$(cat SOURCE_DATE_EPOCH)"
+
+Maybe we should leave this one out since in our situation it is a bit of a lie?
