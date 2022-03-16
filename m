@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 111: wpa_supplicant-2.9: 2 advisories [9.8]
-Date: Tue, 15 Mar 2022 20:52:19 +0000
-Message-ID: <160718.closed.1647377539@nixpkgs.nixlore.dev>
-In-Reply-To: <160718@nixpkgs.nixlore.dev>
-References: <160718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
+Date: Wed, 16 Mar 2022 00:42:03 +0000
+Message-ID: <160733.c1068610036@nixpkgs.nixlore.dev>
+In-Reply-To: <160733@nixpkgs.nixlore.dev>
+References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160718
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1068610036
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I just sent a patch by email to the `knob` maintainer for GHC 9 support, but given that the package was last updated in 2012 and that its homepage is a 404, I don't have high hopes. Would it be acceptable in such a case to add the patch to nixpkgs?
