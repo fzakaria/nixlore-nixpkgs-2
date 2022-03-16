@@ -1,17 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libqalculate: 4.0.0 -> 4.1.0
-Date: Wed, 16 Mar 2022 07:21:36 +0000
-Message-ID: <164254.c1068812757@nixpkgs.nixlore.dev>
-In-Reply-To: <164254@nixpkgs.nixlore.dev>
-References: <164254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.7.3 -> 2.7.4
+Date: Wed, 16 Mar 2022 07:24:42 +0000
+Message-ID: <164353.c1068814710@nixpkgs.nixlore.dev>
+In-Reply-To: <164353@nixpkgs.nixlore.dev>
+References: <164353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164254#issuecomment-1068812757
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164353#issuecomment-1068814710
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good to update `qalculate-gtk` either along with or shortly after, should be fine but they usually release together :).
-
-Pushed this update here.
+@r-ryantm please add update libthreadar to version 1.4.0 - https://sourceforge.net/projects/libthreadar/files/1.4.0
+Thanks!
