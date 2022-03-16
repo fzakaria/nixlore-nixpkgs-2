@@ -1,40 +1,58 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mgdm" <mgdm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.oci: 4.67.0 -> 4.68.0
-Date: Wed, 16 Mar 2022 21:35:53 +0000
-Message-ID: <164499.patch.07f5ea424fed@nixpkgs.nixlore.dev>
-In-Reply-To: <164499@nixpkgs.nixlore.dev>
-References: <164499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/nginx: Only send one set of HTTP/3 headers
+Date: Wed, 16 Mar 2022 21:36:29 +0000
+Message-ID: <164500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164499/commits/07f5ea424fede4b9394d4c63b5d70add9dceb203
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164500
+X-GitHub-Login: mgdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the provider-source-address
----
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8ff0628a6615..457b9d342cce 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -772,12 +772,12 @@
-   },
-   "oci": {
-     "owner": "oracle",
--    "provider-source-address": "registry.terraform.io/hashicorp/oci",
-+    "provider-source-address": "registry.terraform.io/oracle/oci",
-     "repo": "terraform-provider-oci",
--    "rev": "v4.67.0",
--    "sha256": "sha256-kgnyGLF6UbWRbrjXDkh7y11jx4JO3hFo7/qdJzwX0rU=",
-+    "rev": "v4.68.0",
-+    "sha256": "sha256-f1Nk5NurQvJuGyGrZQnZIXIpaH1qFAX+oTBNan6rORI=",
-     "vendorSha256": null,
--    "version": "4.67.0"
-+    "version": "4.68.0"
-   },
-   "okta": {
-     "owner": "okta",
+Currently, enabling `http3` in an nginx virtual host results in a config that sends multiple sets of `Alt-Svc` and `QUIC-Status` headers for each listening interface. For example, I have a machine has IPv4 and IPv6 enabled, and the configuration looks like this:
+```nginx
+        listen 0.0.0.0:443 ssl http2 ;# UDP listener for **QUIC+HTTP/3
+        listen 0.0.0.0:443 http3 reuseport;
+        # Advertise that HTTP/3 is available
+        add_header Alt-Svc 'h3=":443"';
+        # Sent when QUIC was used
+        add_header QUIC-Status $quic;
+        listen [::0]:443 ssl http2 ;# UDP listener for **QUIC+HTTP/3
+        listen [::0]:443 http3 reuseport;
+        # Advertise that HTTP/3 is available
+        add_header Alt-Svc 'h3=":443"';
+        # Sent when QUIC was used
+        add_header QUIC-Status $quic;
+```
+The multiple `add_header` options cause the same headers to be sent twice.
+
+###### Things done
+
+This change will cause the configuration to only add these headers once.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164500
+base-commit: ffac01eb7f33d6b6bff5d605a4b76452b0a6b5d5
