@@ -1,46 +1,46 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomodifytags: 1.6.0 -> 1.16.0
-Date: Wed, 16 Mar 2022 14:12:35 +0000
-Message-ID: <164435.patch.44d5189fa827@nixpkgs.nixlore.dev>
-In-Reply-To: <164435@nixpkgs.nixlore.dev>
-References: <164435@nixpkgs.nixlore.dev>
+Subject: libvirt: openGL does not work with Nvidia GPUs
+Date: Wed, 16 Mar 2022 14:14:33 +0000
+Message-ID: <164436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164435/commits/44d5189fa827a7ab1744ee4921341b4dfaa3760f
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164436
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gomodifytags/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+### Describe the bug
+This bug has been discussed over at the discourse: https://discourse.nixos.org/t/opengl-with-libvirt-and-nvidia-driver/7177
 
-diff --git a/pkgs/development/tools/gomodifytags/default.nix b/pkgs/development/tools/gomodifytags/default.nix
-index 254113f21064..7a4070d96d6d 100644
---- a/pkgs/development/tools/gomodifytags/default.nix
-+++ b/pkgs/development/tools/gomodifytags/default.nix
-@@ -2,19 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gomodifytags";
--  version = "1.6.0";
--
--  vendorSha256 = null;
--
--  doCheck = false;
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "fatih";
-     repo = "gomodifytags";
-     rev = "v${version}";
--    sha256 = "1wmzl5sk5mc46njzn86007sqyyv6han058ppiw536qyhk88rzazq";
-+    sha256 = "1yhkn9mdvsn9i5v03c5smz32zlhkylnxhkcbjb7llafxzbhzgfm6";
-   };
- 
-+  vendorSha256 = "sha256-8efqJfu+gtoFbhdlDZfb8NsXV9hBDI2pvAQNH18VVhU=";
-+
-   meta = {
-     description = "Go tool to modify struct field tags";
-     homepage = "https://github.com/fatih/gomodifytags";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+Try to create a VM with either virt-manager or virsh, with SPICE openGL enabled
+
+### Expected behavior
+The expected behavior is that the VM would be created accordingly without throwing errors.
+Note: This does work correctly on my Intel iGPU laptop.
+
+### Error output
+```
+error: internal error: qemu unexpectedly closed the monitor: 2022-03-16T14:11:19.539281Z qemu-system-x86_64: egl: eglGetDisplay failed
+2022-03-16T14:11:19.539339Z qemu-system-x86_64: Failed to initialize EGL render node for SPICE GL
+```
+
+### Notify maintainers
+@fpletz @globin
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.14, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220311_d532269`
+ - channels(root): `""`
+ - channels(kranzes): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164436
