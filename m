@@ -1,32 +1,27 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: update electron_15 -> electron_17
-Date: Wed, 16 Mar 2022 22:14:33 +0000
-Message-ID: <164505.patch.ea9b174c6feb@nixpkgs.nixlore.dev>
-In-Reply-To: <164505@nixpkgs.nixlore.dev>
-References: <164505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glslViewer: 1.6.8 -> 2.0.5
+Date: Wed, 16 Mar 2022 22:16:09 +0000
+Message-ID: <164489.rc828495377@nixpkgs.nixlore.dev>
+In-Reply-To: <164489.patch.9df2d7a140bb@nixpkgs.nixlore.dev>
+References: <164489@nixpkgs.nixlore.dev> <164489.patch.9df2d7a140bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164505/commits/ea9b174c6febc6ac4564e8257e59854d3cbe8fc5
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489#discussion_r828495377
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-desktop/blob/v1.10.6/package.json#L64
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+> @@ -1,53 +1,40 @@
+> [...]
+> +      "-GNinja"
+> +  ];
+>  
+>    meta = with lib; {
+> -    description = "Live GLSL coding renderer";
+> -    homepage = "http://patriciogonzalezvivo.com/2015/glslViewer/";
+> -    license = licenses.bsd3;
+> -    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7663d3d9de2..d96f2d6454ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3038,7 +3038,7 @@ with pkgs;
- 
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_15;
-+    electron = electron_17;
-   };
-   element-desktop-wayland = writeScriptBin "element-desktop" ''
-     #!/bin/sh
+Did upstream stop supporting darwin as a platform?
