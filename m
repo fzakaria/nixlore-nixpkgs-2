@@ -1,20 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hahomematic: 0.36.3 -> 0.37.1
-Date: Wed, 16 Mar 2022 22:08:01 +0000
-Message-ID: <164502.c1069682113@nixpkgs.nixlore.dev>
-In-Reply-To: <164502@nixpkgs.nixlore.dev>
-References: <164502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-desktop: update electron_15 -> electron_17
+Date: Wed, 16 Mar 2022 22:14:32 +0000
+Message-ID: <164505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164502#issuecomment-1069682113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164505
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+https://github.com/vector-im/element-desktop/blob/v1.10.6/package.json#L64
 
-  2 packages built:
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164505
+base-commit: 0395086d0c2bb189f03985486a23cfedbdf8c940
