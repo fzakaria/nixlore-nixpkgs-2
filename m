@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.0.3 -> 22.1.0
-Date: Wed, 16 Mar 2022 21:25:00 +0000
-Message-ID: <164401.merged.1647465900@nixpkgs.nixlore.dev>
-In-Reply-To: <164401@nixpkgs.nixlore.dev>
-References: <164401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.41.4 -> 0.41.6
+Date: Wed, 16 Mar 2022 21:29:34 +0000
+Message-ID: <164458.merged.1647466174@nixpkgs.nixlore.dev>
+In-Reply-To: <164458@nixpkgs.nixlore.dev>
+References: <164458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164401
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164458
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85207c71d977d090abcb5c2e1c1563a31ec811f0.
+Merged into master as ffac01eb7f33d6b6bff5d605a4b76452b0a6b5d5.
