@@ -1,31 +1,52 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] stog: use dune version 3
-Date: Wed, 16 Mar 2022 16:45:47 +0000
-Message-ID: <164455.patch.6b8aa9199f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ocamlPackages.ordering: init at 3.0.3
+Date: Wed, 16 Mar 2022 16:45:48 +0000
+Message-ID: <164455.patch.c5bd034fb26f@nixpkgs.nixlore.dev>
 In-Reply-To: <164455@nixpkgs.nixlore.dev>
 References: <164455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164455/commits/6b8aa9199f7eb7dcc97d8b913e15ed19b933b076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164455/commits/c5bd034fb26fc146ef1fbcc25513e6948329711b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/stog/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/ordering/default.nix | 13 +++++++++++++
+ pkgs/top-level/ocaml-packages.nix                   |  2 ++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ordering/default.nix
 
-diff --git a/pkgs/applications/misc/stog/default.nix b/pkgs/applications/misc/stog/default.nix
-index 91a77d8de6fd..1d6373592fbf 100644
---- a/pkgs/applications/misc/stog/default.nix
-+++ b/pkgs/applications/misc/stog/default.nix
-@@ -10,7 +10,7 @@ else
- buildDunePackage rec {
-   pname = "stog";
-   version = "0.20.0";
--  useDune2 = true;
+diff --git a/pkgs/development/ocaml-modules/ordering/default.nix b/pkgs/development/ocaml-modules/ordering/default.nix
+new file mode 100644
+index 000000000000..c3bffc013f95
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ordering/default.nix
+@@ -0,0 +1,13 @@
++{ lib, buildDunePackage, dune_3 }:
++
++buildDunePackage {
++  pname = "ordering";
++  inherit (dune_3) version src;
 +  duneVersion = "3";
-   minimalOCamlVersion = "4.12";
-   src = fetchFromGitLab {
-     domain = "framagit.org";
++
++  dontAddPrefix = true;
++
++  meta = dune_3.meta // {
++    description = "Element ordering";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index cc126dc320de..8bded115c5e8 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1030,6 +1030,8 @@ let
+ 
+     opus = callPackage ../development/ocaml-modules/opus { };
+ 
++    ordering = callPackage ../development/ocaml-modules/ordering { };
++
+     otfm = callPackage ../development/ocaml-modules/otfm { };
+ 
+     otoml = callPackage ../development/ocaml-modules/otoml { };
