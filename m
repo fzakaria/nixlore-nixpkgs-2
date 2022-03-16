@@ -1,24 +1,32 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: update electron_15 -> electron_17
-Date: Wed, 16 Mar 2022 22:14:32 +0000
-Message-ID: <164505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: update electron_15 -> electron_17
+Date: Wed, 16 Mar 2022 22:14:33 +0000
+Message-ID: <164505.patch.ea9b174c6feb@nixpkgs.nixlore.dev>
+In-Reply-To: <164505@nixpkgs.nixlore.dev>
+References: <164505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164505/commits/ea9b174c6febc6ac4564e8257e59854d3cbe8fc5
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/vector-im/element-desktop/blob/v1.10.6/package.json#L64
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164505
-base-commit: 0395086d0c2bb189f03985486a23cfedbdf8c940
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7663d3d9de2..d96f2d6454ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3038,7 +3038,7 @@ with pkgs;
+ 
+   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
+-    electron = electron_15;
++    electron = electron_17;
+   };
+   element-desktop-wayland = writeScriptBin "element-desktop" ''
+     #!/bin/sh
