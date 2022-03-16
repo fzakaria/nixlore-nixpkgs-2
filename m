@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.dm-haiku` build failure on x86_64-linux as of `457587ce`
-Date: Wed, 16 Mar 2022 08:25:02 +0000
-Message-ID: <164358.closed.1647419102@nixpkgs.nixlore.dev>
-In-Reply-To: <164358@nixpkgs.nixlore.dev>
-References: <164358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.33.1 -> 0.34.1
+Date: Wed, 16 Mar 2022 08:26:09 +0000
+Message-ID: <164362.r911246349@nixpkgs.nixlore.dev>
+In-Reply-To: <164362@nixpkgs.nixlore.dev>
+References: <164362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164358
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164362#pullrequestreview-911246349
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
