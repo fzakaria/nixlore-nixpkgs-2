@@ -1,23 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
-Date: Wed, 16 Mar 2022 08:30:25 +0000
-Message-ID: <162374.rc827742845@nixpkgs.nixlore.dev>
-In-Reply-To: <162374.rc825279290@nixpkgs.nixlore.dev>
-References: <162374@nixpkgs.nixlore.dev> <162374.rc825279290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: 0.32.0 -> 0.32.1
+Date: Wed, 16 Mar 2022 10:46:29 +0000
+Message-ID: <162299.c1068986016@nixpkgs.nixlore.dev>
+In-Reply-To: <162299@nixpkgs.nixlore.dev>
+References: <162299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#discussion_r827742845
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162299#issuecomment-1068986016
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -55,7 +55,7 @@ in
->  , changelog ? null
->  , mainProgram ? null
->  , doCoverage ? false
-> -, doHaddock ? !(ghc.isHaLVM or false)
-> +, doHaddock ? !(ghc.isHaLVM or false) && ghc.hasHaddock
+Result of `nixpkgs-review pr 162299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The evaluation is fixed, now.
+  1 package built:
+
+- btrbk
