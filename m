@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwacom: 2.0.0 -> 2.1.0
-Date: Wed, 16 Mar 2022 11:12:49 +0000
-Message-ID: <164412.patch.38e4e460dbd7@nixpkgs.nixlore.dev>
-In-Reply-To: <164412@nixpkgs.nixlore.dev>
-References: <164412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnbd: 1.9.5 -> 1.12.2
+Date: Wed, 16 Mar 2022 11:14:14 +0000
+Message-ID: <164385.merged.1647429254@nixpkgs.nixlore.dev>
+In-Reply-To: <164385@nixpkgs.nixlore.dev>
+References: <164385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164412/commits/38e4e460dbd770e48de7a69b757b781435d0678e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164385
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwacom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-index 1517cf970782..7ccc0d2a1999 100644
---- a/pkgs/development/libraries/libwacom/default.nix
-+++ b/pkgs/development/libraries/libwacom/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwacom";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${version}";
--    sha256 = "sha256-k8pEgEu+oWNa0rI47osVPKaZGxgwX/ENaz9jPrQXy0E=";
-+    sha256 = "sha256-yqOhlbOgDIAsxgQWoLKj7WpwJXvxeuW8yCvuKTtE7h0=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as e517a35b9e5f309b63e26392de87ff1ebf7dcebc.
