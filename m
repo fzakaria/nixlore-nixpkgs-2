@@ -1,40 +1,54 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alexandra.hollmeier@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] friture: 0.48 -> 0.49
-Date: Wed, 16 Mar 2022 19:07:09 +0000
-Message-ID: <164475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] friture: 0.48 -> 0.49
+Date: Wed, 16 Mar 2022 19:07:10 +0000
+Message-ID: <164475.patch.f49fb8ec9fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <164475@nixpkgs.nixlore.dev>
+References: <164475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164475/commits/f49fb8ec9fdc05015ee14107a9760355ccee475e
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Also removes a backported patch no longer needed because it's included in the new version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164475
-base-commit: ae772b075c63434fdeb3abd3f7187a5604a66987
+ pkgs/applications/audio/friture/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
+index 7918ea178917..5beece9fcd47 100644
+--- a/pkgs/applications/audio/friture/default.nix
++++ b/pkgs/applications/audio/friture/default.nix
+@@ -4,13 +4,13 @@ let
+   py = python3Packages;
+ in py.buildPythonApplication rec {
+   pname = "friture";
+-  version = "0.48";
++  version = "0.49";
+ 
+   src = fetchFromGitHub {
+     owner = "tlecomte";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-oOH58jD49xAeSuP+l6tYUpwkYsnfeSGTt8x4DFzTY6g=";
++    sha256 = "sha256-xKgyBV/Qc+9PgXyxcT0xG1GXLC6KnjavJ/0SUE+9VSY=";
+   };
+ 
+   nativeBuildInputs = (with py; [ numpy cython scipy ]) ++
+@@ -28,15 +28,6 @@ in py.buildPythonApplication rec {
+     rtmixer
+   ];
+ 
+-  patches = [
+-    # Backported fix that resolves an issue with setuptools packaging
+-    (fetchpatch {
+-      name = "fix-setuptools-packaging.patch";
+-      url = "https://github.com/tlecomte/friture/commit/ea7210dae883edf17de8fec82f9428b18ee138b6.diff";
+-      sha256 = "sha256-Kv/vmC8kcqfOgfIPQyZN46sbV6bezhq6pyj8bvke6s8=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Remove version constraints from Python dependencies in setup.py
+     sed -i -E "s/\"([A-Za-z0-9]+)(=|>|<)=[0-9\.]+\"/\"\1\"/g" setup.py
