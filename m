@@ -1,39 +1,105 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] glslViewer: 1.6.8 -> 2.0.5
-Date: Wed, 16 Mar 2022 20:20:01 +0000
-Message-ID: <164489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glslViewer: 1.6.8 -> 2.0.5
+Date: Wed, 16 Mar 2022 20:20:02 +0000
+Message-ID: <164489.patch.a40cec12547f@nixpkgs.nixlore.dev>
+In-Reply-To: <164489@nixpkgs.nixlore.dev>
+References: <164489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164489/commits/a40cec12547faed4a0cd6010dd24c2c5a7ea3ecf
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164489
-base-commit: 0395086d0c2bb189f03985486a23cfedbdf8c940
+ pkgs/development/tools/glslviewer/default.nix | 70 ++++++++-----------
+ 1 file changed, 29 insertions(+), 41 deletions(-)
+
+diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+index 3f83e1fcb02f..f54e9563ef0c 100644
+--- a/pkgs/development/tools/glslviewer/default.nix
++++ b/pkgs/development/tools/glslviewer/default.nix
+@@ -1,53 +1,41 @@
+-{ lib, stdenv, fetchFromGitHub, glfw, pkg-config, libXrandr, libXdamage
+-, libXext, libXrender, libXinerama, libXcursor, libXxf86vm, libXi
+-, libX11, libGLU, python3Packages, ensureNewerSourcesForZipFilesHook
+-, Cocoa
++{
++    withFFMPG ? true,
++    stdenv, cmake, ninja, lib, fetchFromGitHub,
++    libX11, libXrandr, libXinerama, libXcursor, libXi, libXext, libGLU, ffmpeg,
++    Cocoa
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "glslviewer";
+-  version = "1.6.8";
+-
++  version = "2.0.4";
+   src = fetchFromGitHub {
+-    owner = "patriciogonzalezvivo";
+-    repo = "glslViewer";
+-    rev = version;
+-    sha256 = "0v7x93b61ama0gmzlx1zc56jgi7bvzsfvbkfl82xzwf2h5g1zni7";
++      owner = "patriciogonzalezvivo";
++      repo = "glslViewer";
++      fetchSubmodules = true;
++      rev = version;
++      sha256 = "sha256-Jrj8WlKrkPpmME50oVcZLQZs0bqbODAYibLJGPF7ock=";
+   };
+-
+-  nativeBuildInputs = [ pkg-config ensureNewerSourcesForZipFilesHook python3Packages.six ];
++  nativeBuildInputs = [cmake ninja];
+   buildInputs = [
+-    glfw libGLU glfw libXrandr libXdamage
+-    libXext libXrender libXinerama libXcursor libXxf86vm
+-    libXi libX11
+-  ] ++ (with python3Packages; [ python setuptools wrapPython ])
+-    ++ lib.optional stdenv.isDarwin Cocoa;
+-  pythonPath = with python3Packages; [ pyyaml requests ];
+-
+-  # Makefile has /usr/local/bin hard-coded for 'make install'
+-  preConfigure = ''
+-    substituteInPlace Makefile \
+-        --replace '/usr/local' "$out" \
+-        --replace '/usr/bin/clang++' 'clang++'
+-    substituteInPlace Makefile \
+-        --replace 'python setup.py install' "python setup.py install --prefix=$out"
+-    2to3 -w bin/*
+-  '';
+-
+-  preInstall = ''
+-    mkdir -p $out/bin $(toPythonPath "$out")
+-    export PYTHONPATH=$PYTHONPATH:$(toPythonPath "$out")
+-  '';
++      libX11
++      libXrandr
++      libXinerama
++      libXcursor
++      libXi
++      libXext
++      libGLU
++  ] ++ lib.optional withFFMPG ffmpeg ++ lib.optional stdenv.isDarwin Cocoa;
+ 
+-  postInstall = ''
+-    wrapPythonPrograms
+-  '';
++  cmakeFlags = [
++      "-DCMAKE_BUILD_TYPE='Release'"
++      "-GNinja"
++  ];
+ 
+   meta = with lib; {
+-    description = "Live GLSL coding renderer";
+-    homepage = "http://patriciogonzalezvivo.com/2015/glslViewer/";
+-    license = licenses.bsd3;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = [ maintainers.hodapp ];
++      description = "Live GLSL coding renderer";
++      homepage = "http://patriciogonzalezvivo.com/2015/glslViewer/";
++      license = licenses.bsd3;
++      platforms = platforms.linux ++ platforms.darwin;
++      maintainers = [ maintainers.hodapp ];
+   };
+ }
