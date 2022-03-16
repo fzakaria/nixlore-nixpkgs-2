@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jp: 0.1.3 -> 0.2.1
-Date: Wed, 16 Mar 2022 11:48:26 +0000
-Message-ID: <164259.c1069040624@nixpkgs.nixlore.dev>
-In-Reply-To: <164259@nixpkgs.nixlore.dev>
-References: <164259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 0.36.0 -> 0.37.0
+Date: Wed, 16 Mar 2022 11:49:56 +0000
+Message-ID: <164376.c1069041766@nixpkgs.nixlore.dev>
+In-Reply-To: <164376@nixpkgs.nixlore.dev>
+References: <164376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164259#issuecomment-1069040624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164376#issuecomment-1069041766
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
