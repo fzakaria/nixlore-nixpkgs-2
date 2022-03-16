@@ -1,15 +1,17 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.persistent-migration: dontCheck
-Date: Wed, 16 Mar 2022 16:31:03 +0000
-Message-ID: <164454.c1069325428@nixpkgs.nixlore.dev>
-In-Reply-To: <164454@nixpkgs.nixlore.dev>
-References: <164454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netproc: init at unstable-2022-02-11
+Date: Wed, 16 Mar 2022 16:37:22 +0000
+Message-ID: <164366.c1069332239@nixpkgs.nixlore.dev>
+In-Reply-To: <164366@nixpkgs.nixlore.dev>
+References: <164366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164454#issuecomment-1069325428
-X-GitHub-Login: m1-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164366#issuecomment-1069332239
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/778
