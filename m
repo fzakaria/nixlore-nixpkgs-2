@@ -1,41 +1,77 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "Dave Gallant" <davegallant@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authy: 1.9.0 -> 2.1.0
-Date: Wed, 16 Mar 2022 15:28:19 +0000
-Message-ID: <164446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authy: 1.9.0 -> 2.1.0
+Date: Wed, 16 Mar 2022 15:28:20 +0000
+Message-ID: <164446.patch.e6f5eec3f066@nixpkgs.nixlore.dev>
+In-Reply-To: <164446@nixpkgs.nixlore.dev>
+References: <164446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164446/commits/e6f5eec3f066b4133853b98cb6e17342fd8c52a1
 X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tried to bump the insecure electron version, but still seems to be stuck on `electron_9`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164446
-base-commit: 36458bbb9ccb59b6a014e867fa7af59233b9f5b5
+ pkgs/applications/misc/authy/default.nix | 37 +++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/authy/default.nix b/pkgs/applications/misc/authy/default.nix
+index 70a5075ae6b9..1dfe075fa840 100644
+--- a/pkgs/applications/misc/authy/default.nix
++++ b/pkgs/applications/misc/authy/default.nix
+@@ -1,7 +1,29 @@
+-{ alsa-lib, at-spi2-atk, at-spi2-core, atk, autoPatchelfHook, cairo, cups
+-, dbus, electron_9, expat, fetchurl, gdk-pixbuf, glib, gtk3, lib
+-, libappindicator-gtk3, libdbusmenu-gtk3, libuuid, makeWrapper
+-, nspr, nss, pango, squashfsTools, stdenv, systemd, xorg
++{ alsa-lib
++, at-spi2-atk
++, at-spi2-core
++, atk
++, autoPatchelfHook
++, cairo
++, cups
++, dbus
++, electron_9
++, expat
++, fetchurl
++, gdk-pixbuf
++, glib
++, gtk3
++, lib
++, libappindicator-gtk3
++, libdbusmenu-gtk3
++, libuuid
++, makeWrapper
++, nspr
++, nss
++, pango
++, squashfsTools
++, stdenv
++, systemd
++, xorg
+ }:
+ 
+ let
+@@ -11,8 +33,9 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "authy";
+-  version = "1.9.0";
+-  rev = "7";
++  # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/authy?channel=stable' | jq '.download_url,.version'
++  version = "2.1.0";
++  rev = "9";
+ 
+   buildInputs = [
+     alsa-lib
+@@ -50,7 +73,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://api.snapcraft.io/api/v1/snaps/download/H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_${rev}.snap";
+-    sha256 = "10az47cc3lgsdi0ixmmna08nqf9xm7gsl1ph00wfwrxzsi05ygx3";
++    sha256 = "sha256-RxjxOYrbneVctyTJTMvoN/UdREohaZWb1kTdEeI6mUU=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper squashfsTools ];
