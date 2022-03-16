@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clearsilver: remove
-Date: Wed, 16 Mar 2022 02:57:14 +0000
-Message-ID: <164346.merged.1647399434@nixpkgs.nixlore.dev>
-In-Reply-To: <164346@nixpkgs.nixlore.dev>
-References: <164346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dendrite: add an option loadCredential
+Date: Wed, 16 Mar 2022 03:05:18 +0000
+Message-ID: <164135.c1068682685@nixpkgs.nixlore.dev>
+In-Reply-To: <164135@nixpkgs.nixlore.dev>
+References: <164135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164346
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164135#issuecomment-1068682685
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e543cbb77ece4ce53aa1056ceae8b9f6b2e8c0f6.
+The change LGTM, I wanted to do this but there were issues at the time with systemd 247 (start reading [here](https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-853472016) if interested in the context)
