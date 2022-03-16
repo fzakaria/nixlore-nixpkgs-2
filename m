@@ -1,15 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.tifffile` build failure on x86_64-linux as of `cfcfea5d`
-Date: Wed, 16 Mar 2022 08:28:19 +0000
-Message-ID: <161810.closed.1647419299@nixpkgs.nixlore.dev>
-In-Reply-To: <161810@nixpkgs.nixlore.dev>
-References: <161810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faudio: 21.10 -> 22.02
+Date: Wed, 16 Mar 2022 11:27:34 +0000
+Message-ID: <161786.c1069023240@nixpkgs.nixlore.dev>
+In-Reply-To: <161786@nixpkgs.nixlore.dev>
+References: <161786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161810
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161786#issuecomment-1069023240
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+```
+The Wine/Win32 backend is now considered stable.
+All Wine users should upgrade to 7.0 or newer
+```
+
+All wine version seems to be at least version 7.0 in nixpkgs unstable
