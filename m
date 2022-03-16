@@ -1,30 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
-Date: Wed, 16 Mar 2022 11:32:27 +0000
-Message-ID: <164372.rc827906913@nixpkgs.nixlore.dev>
-In-Reply-To: <164372.patch.34d0b8601c75@nixpkgs.nixlore.dev>
-References: <164372@nixpkgs.nixlore.dev> <164372.patch.34d0b8601c75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.27.3 -> 0.27.4
+Date: Wed, 16 Mar 2022 11:32:41 +0000
+Message-ID: <164340.r911483488@nixpkgs.nixlore.dev>
+In-Reply-To: <164340@nixpkgs.nixlore.dev>
+References: <164340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r827906913
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164340#pullrequestreview-911483488
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  proxyVendor = true;
-> +
+Approved.
 
-`proxyVendor` isn't needed.
-```suggestion
-  vendorSha256 = "sha256-xJMWPDuqoNtCCUnKuUvwlYztyrej1uZttC0NsDvYnXI=";
 ```
+[nix-shell:/home/intj/.cache/nixpkgs-review/pr-164340]$ ./results/fluxcd/bin/flux --version
+flux version 0.27.4
+```
+
+LGTM
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
