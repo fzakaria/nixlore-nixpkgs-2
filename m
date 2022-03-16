@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_1_1; 1.1.1m -> 1.1.1.n; openssl_3_0: 3.0.1 -> 3.0.2
-Date: Wed, 16 Mar 2022 09:39:23 +0000
-Message-ID: <164281.c1068921888@nixpkgs.nixlore.dev>
-In-Reply-To: <164281@nixpkgs.nixlore.dev>
-References: <164281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.3 -> 0.13.5
+Date: Wed, 16 Mar 2022 09:39:34 +0000
+Message-ID: <164363.r911338219@nixpkgs.nixlore.dev>
+In-Reply-To: <164363@nixpkgs.nixlore.dev>
+References: <164363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164281#issuecomment-1068921888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164363#pullrequestreview-911338219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both of `*-small` channels now contain the new versions.  The big channels will take longer, some of them maybe even a couple days.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
