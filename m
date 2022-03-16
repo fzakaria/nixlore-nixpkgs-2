@@ -1,202 +1,69 @@
 From: "Roland Synnestvedt" <contact@rsynnest.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/unifi-video: clean up indentation and formatting
-Date: Wed, 16 Mar 2022 07:27:15 +0000
-Message-ID: <164377.patch.60e62c36df25@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/unifi-video: add deprecation warning for openFirewall
+Date: Wed, 16 Mar 2022 07:27:16 +0000
+Message-ID: <164377.patch.33b04f2a80aa@nixpkgs.nixlore.dev>
 In-Reply-To: <164377@nixpkgs.nixlore.dev>
 References: <164377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164377/commits/60e62c36df25e882d73881a627b8cd6816340bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164377/commits/33b04f2a80aa6a4556a0cbc102f82c2b8d788fe0
 X-GitHub-Login: rsynnest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/video/unifi-video.nix | 138 +++++++++----------
- 1 file changed, 68 insertions(+), 70 deletions(-)
+ .../doc/manual/from_md/release-notes/rl-2205.section.xml | 9 +++++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md        | 3 +++
+ nixos/modules/services/video/unifi-video.nix             | 4 ++++
+ 3 files changed, 16 insertions(+)
 
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 66f2ac7ae261..bc37478ddbbc 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1210,6 +1210,15 @@
+           using this default will print a warning when rebuilt.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>services.unifi-video.openPorts</literal> option
++          default value of <literal>true</literal> is now deprecated and
++          will be changed to <literal>false</literal> in 22.11.
++          Configurations using this default will print a warning when
++          rebuilt.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>security.acme</literal> certificates will now
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 018939939557..288f6c045f5d 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -454,6 +454,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - The `services.unifi.openPorts` option default value of `true` is now deprecated and will be changed to `false` in 22.11.
+   Configurations using this default will print a warning when rebuilt.
+ 
++- The `services.unifi-video.openPorts` option default value of `true` is now deprecated and will be changed to `false` in 22.11.
++  Configurations using this default will print a warning when rebuilt.
++
+ - `security.acme` certificates will now correctly check for CA
+   revokation before reaching their minimum age.
+ 
 diff --git a/nixos/modules/services/video/unifi-video.nix b/nixos/modules/services/video/unifi-video.nix
-index 53acb9d79b91..7456736c8b21 100644
+index 7456736c8b21..11d9fe305470 100644
 --- a/nixos/modules/services/video/unifi-video.nix
 +++ b/nixos/modules/services/video/unifi-video.nix
-@@ -91,76 +91,61 @@ let
-   stateDir = "/var/lib/unifi-video";
+@@ -174,6 +174,10 @@ in
  
- in
--  {
--
--    options.services.unifi-video = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether or not to enable the unifi-video service.
--        '';
--      };
-+{
+   config = mkIf cfg.enable {
  
--      jrePackage = mkOption {
--        type = types.package;
--        default = pkgs.jre8;
--        defaultText = literalExpression "pkgs.jre8";
--        description = ''
--          The JRE package to use. Check the release notes to ensure it is supported.
--        '';
--      };
-+  options.services.unifi-video = {
- 
--      unifiVideoPackage = mkOption {
--        type = types.package;
--        default = pkgs.unifi-video;
--        defaultText = literalExpression "pkgs.unifi-video";
--        description = ''
--          The unifi-video package to use.
--        '';
--      };
-+    enable = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether or not to enable the unifi-video service.
-+      '';
-+    };
- 
--      mongodbPackage = mkOption {
--        type = types.package;
--        default = pkgs.mongodb-4_0;
--        defaultText = literalExpression "pkgs.mongodb";
--        description = ''
--          The mongodb package to use.
--        '';
--      };
-+    jrePackage = mkOption {
-+      type = types.package;
-+      default = pkgs.jre8;
-+      defaultText = literalExpression "pkgs.jre8";
-+      description = ''
-+        The JRE package to use. Check the release notes to ensure it is supported.
-+      '';
-+    };
- 
--      logDir = mkOption {
--        type = types.str;
--        default = "${stateDir}/logs";
--        description = ''
--          Where to store the logs.
--        '';
--      };
-+    unifiVideoPackage = mkOption {
-+      type = types.package;
-+      default = pkgs.unifi-video;
-+      defaultText = literalExpression "pkgs.unifi-video";
-+      description = ''
-+        The unifi-video package to use.
-+      '';
-+    };
- 
--      dataDir = mkOption {
--        type = types.str;
--        default = "${stateDir}/data";
--        description = ''
--          Where to store the database and other data.
--        '';
--      };
-+    mongodbPackage = mkOption {
-+      type = types.package;
-+      default = pkgs.mongodb-4_0;
-+      defaultText = literalExpression "pkgs.mongodb";
-+      description = ''
-+        The mongodb package to use.
-+      '';
-+    };
- 
-+    logDir = mkOption {
-+      type = types.str;
-+      default = "${stateDir}/logs";
-+      description = ''
-+        Where to store the logs.
-+      '';
-+    };
- 
--      maximumJavaHeapSize = mkOption {
--        type = types.nullOr types.int;
--        default = 1024;
--        example = 4096;
--        description = ''
--          Set the maximimum heap size for the JVM in MB.
--        '';
--      };
-+    dataDir = mkOption {
-+      type = types.str;
-+      default = "${stateDir}/data";
-+      description = ''
-+        Where to store the database and other data.
-+      '';
-+    };
- 
--      pidFile = mkOption {
--        type = types.path;
--        default = "${cfg.dataDir}/unifi-video.pid";
--        defaultText = literalExpression ''"''${config.${opt.dataDir}}/unifi-video.pid"'';
--        description = "Location of unifi-video pid file.";
--      };
-     openFirewall = mkOption {
-       type = types.bool;
-       default = true;
-@@ -169,18 +154,33 @@ in
-       '';
-     };
- 
--};
-+    maximumJavaHeapSize = mkOption {
-+      type = types.nullOr types.int;
-+      default = 1024;
-+      example = 4096;
-+      description = ''
-+        Set the maximimum heap size for the JVM in MB.
-+      '';
-+    };
++    warnings = optional
++      (options.services.unifi-video.openFirewall.highestPrio >= (mkOptionDefault null).priority)
++      "The current services.unifi-video.openFirewall = true default is deprecated and will change to false in 22.11. Set it explicitly to silence this warning.";
 +
-+    pidFile = mkOption {
-+      type = types.path;
-+      default = "${cfg.dataDir}/unifi-video.pid";
-+      defaultText = literalExpression ''"''${config.${opt.dataDir}}/unifi-video.pid"'';
-+      description = "Location of unifi-video pid file.";
-+    };
-+
-+  };
- 
--config = mkIf cfg.enable {
--  users = {
--    users.unifi-video = {
-+  config = mkIf cfg.enable {
-+
-+    users.users.unifi-video = {
+     users.users.unifi-video = {
        description = "UniFi Video controller daemon user";
        home = stateDir;
-       group = "unifi-video";
-       isSystemUser = true;
-     };
--    groups.unifi-video = {};
--  };
-+    users.groups.unifi-video = {};
- 
-     networking.firewall = mkIf cfg.openFirewall {
-       # https://help.ui.com/hc/en-us/articles/217875218-UniFi-Video-Ports-Used
-@@ -237,7 +237,6 @@ config = mkIf cfg.enable {
-       "L+ '${stateDir}/conf/server.xml' 0700 unifi-video unifi-video - ${pkgs.unifi-video}/lib/unifi-video/conf/server.xml"
-       "L+ '${stateDir}/conf/tomcat-users.xml' 0700 unifi-video unifi-video - ${pkgs.unifi-video}/lib/unifi-video/conf/tomcat-users.xml"
-       "L+ '${stateDir}/conf/web.xml' 0700 unifi-video unifi-video - ${pkgs.unifi-video}/lib/unifi-video/conf/web.xml"
--
-     ];
- 
-     systemd.services.unifi-video = {
-@@ -258,7 +257,6 @@ config = mkIf cfg.enable {
-         WorkingDirectory = "${stateDir}";
-       };
-     };
--
-   };
- 
-   imports = [
