@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomodifytags: 1.6.0 -> 1.16.0
-Date: Wed, 16 Mar 2022 21:21:33 +0000
-Message-ID: <164435.merged.1647465693@nixpkgs.nixlore.dev>
-In-Reply-To: <164435@nixpkgs.nixlore.dev>
-References: <164435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20220314 -> 20220316
+Date: Wed, 16 Mar 2022 21:22:35 +0000
+Message-ID: <164495.c1069647837@nixpkgs.nixlore.dev>
+In-Reply-To: <164495@nixpkgs.nixlore.dev>
+References: <164495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164495#issuecomment-1069647837
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9c2c228bd991dc8d9d4213bbe66e8819a44515c.
+Result of `nixpkgs-review pr 164495` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
