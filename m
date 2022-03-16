@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] psst: init at 0.1.0
-Date: Wed, 09 Mar 2022 21:50:08 +0000
-Message-ID: <151479.merged.1646862608@nixpkgs.nixlore.dev>
-In-Reply-To: <151479@nixpkgs.nixlore.dev>
-References: <151479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] standardnotes: fix icon path
+Date: Wed, 16 Mar 2022 17:52:55 +0000
+Message-ID: <151366.c1069396924@nixpkgs.nixlore.dev>
+In-Reply-To: <151366@nixpkgs.nixlore.dev>
+References: <151366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151366#issuecomment-1069396924
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ed8bc2a43b72a1677699ba7bbcb7db8c6d01fbd.
+I would iike to get this merged. It's a simple one-liner that fixes the icon.
