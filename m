@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyaussiebb: 0.0.11 -> 0.0.12
-Date: Wed, 16 Mar 2022 09:23:30 +0000
-Message-ID: <164390.merged.1647422610@nixpkgs.nixlore.dev>
-In-Reply-To: <164390@nixpkgs.nixlore.dev>
-References: <164390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
+Date: Wed, 16 Mar 2022 09:24:25 +0000
+Message-ID: <164372.r911313854@nixpkgs.nixlore.dev>
+In-Reply-To: <164372@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164390
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#pullrequestreview-911313854
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24dd1743f26e7d60b9315f41fd9f8802ca7aab1f.
+Changes requested.
+
+Needs to be listed in `pkgs/top-level/all-packages.nix` as well.
