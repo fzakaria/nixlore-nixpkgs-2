@@ -1,41 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python38: 3.8.12 -> 3.8.13; python37: 3.7.12 -> 3.7.13
-Date: Wed, 16 Mar 2022 20:13:46 +0000
-Message-ID: <164487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python38: 3.8.12 -> 3.8.13
+Date: Wed, 16 Mar 2022 20:13:47 +0000
+Message-ID: <164487.patch.1d03fe544872@nixpkgs.nixlore.dev>
+In-Reply-To: <164487@nixpkgs.nixlore.dev>
+References: <164487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164487/commits/1d03fe5448720d34c9eb7a8ce5774442701d8f4a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://www.python.org/downloads/release/python-3713/
 https://www.python.org/downloads/release/python-3813/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164487
-base-commit: 526f424d8bb662da918a768e41b7bd9de3422065
+ .../interpreters/python/default.nix           | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 608486c3aa1e..37358c5c61ab 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -120,15 +120,6 @@ with pkgs;
+   };
+ 
+   sources = {
+-    python38 = {
+-      sourceVersion = {
+-        major = "3";
+-        minor = "8";
+-        patch = "12";
+-        suffix = "";
+-      };
+-      sha256 = "1si8hw2xpagh4iji89zdx69p3dv5mjqwwbx2x2sl6lrp41jaglxi";
+-    };
+     python39 = {
+       sourceVersion = {
+         major = "3";
+@@ -177,11 +168,18 @@ in {
+     inherit passthruFun;
+   };
+ 
+-  python38 = callPackage ./cpython ({
++  python38 = callPackage ./cpython {
+     self = python38;
++    sourceVersion = {
++      major = "3";
++      minor = "8";
++      patch = "13";
++      suffix = "";
++    };
++    sha256 = "sha256-bzCQdwEgQKo5/o8MYduMD6HEUTZ2MpnTdcnldW8Jz1c=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+-  } // sources.python38);
++  };
+ 
+   python39 = callPackage ./cpython ({
+     self = python39;
