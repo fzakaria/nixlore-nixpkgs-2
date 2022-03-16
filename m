@@ -1,37 +1,39 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] linux: 4.9.306 -> 4.9.307
-Date: Wed, 16 Mar 2022 16:51:00 +0000
-Message-ID: <164456.patch.7ea40efa4deb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] linux: 5.10.105 -> 5.10.106
+Date: Wed, 16 Mar 2022 16:51:01 +0000
+Message-ID: <164456.patch.48b578d278ec@nixpkgs.nixlore.dev>
 In-Reply-To: <164456@nixpkgs.nixlore.dev>
 References: <164456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164456/commits/7ea40efa4deb381d19bc39295709727495b00032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164456/commits/48b578d278ecd8d690c5706d7bd2dfec8fa86de0
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index df73833dc8e6..9eae11205caa 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index 3b59a11e3c15..dec0ebb154ac 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
  buildLinux (args // rec {
--  version = "4.9.306";
-+  version = "4.9.307";
-   extraMeta.branch = "4.9";
-   extraMeta.broken = stdenv.isAarch64;
+-  version = "5.10.105";
++  version = "5.10.106";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1cvsz3sf24g2623m7fxc6ilzsdmzi8s8lnks3sg68sax0qdx0ny7";
-+    sha256 = "1xyhz7hq8yyclxyavzk36sbl41vlb74pccd56240kq34ma1hyis7";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "11fb9y6sqrf0hvak83ym7sbbacjl3q51w523vxjdpjmrn850xp1x";
++    sha256 = "0yjrlghcxw3lhd6nc2m4zy4gk536w3a3w6mxdsml690fqz4531n6";
    };
  } // (args.argsOverride or {}))
