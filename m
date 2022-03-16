@@ -1,68 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-monitor: disable on older Python releases
-Date: Wed, 16 Mar 2022 09:47:39 +0000
-Message-ID: <164397.patch.2395dc3ae415@nixpkgs.nixlore.dev>
-In-Reply-To: <164397@nixpkgs.nixlore.dev>
-References: <164397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pleroma: wrap pleroma_ctl with RELEASE_COOKIE
+Date: Wed, 16 Mar 2022 09:50:51 +0000
+Message-ID: <164398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164397/commits/2395dc3ae4152133bbc51e894ae43010cb4ca9e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164398
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-monitor/default.nix               | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+At the moment, we can't run `pleroma_ctl` interactively: we're not injecting the deployment cookie path. Wrapping the binary with the appropriate value.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-monitor/default.nix b/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
-index 3220a3dfd06a..66818ce5b056 100644
---- a/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-monitor/default.nix
-@@ -1,22 +1,24 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPy3k
-+, pythonOlder
- , msrest
- , msrestazure
- , azure-common
- , azure-mgmt-core
--, azure-mgmt-nspkg
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-monitor";
-   version = "3.1.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-ROcUAm0KgIjO2A2XBpS00IeEPgd8x4cjoMfn6X9C+Gw=";
-+    hash = "sha256-ROcUAm0KgIjO2A2XBpS00IeEPgd8x4cjoMfn6X9C+Gw=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -24,13 +26,13 @@ buildPythonPackage rec {
-     msrestazure
-     azure-common
-     azure-mgmt-core
--  ] ++ lib.optionals (!isPy3k) [
--    azure-mgmt-nspkg
-   ];
- 
--  pythonNamespaces = [ "azure.mgmt" ];
-+  pythonNamespaces = [
-+    "azure.mgmt"
-+  ];
- 
--  # has no tests
-+  # Module has no tests
-   doCheck = false;
- 
-   meta = with lib; {
+Fixing the NixOS test as well: the toot patch was not applying cleanly. We don't need this patch anymore, the issue has been fixed upstream.
+
+See individual commit message for more information.
+
+CC @Kloenk who has a similar fix at https://github.com/NixOS/nixpkgs/pull/154740
+
+###### Things donecommits
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164398
+base-commit: 5855ff74f511423e3e2646248598b3ffff229223
