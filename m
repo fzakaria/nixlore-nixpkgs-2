@@ -1,15 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "yshym" <yshym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.36.111 -> 1.36.112
-Date: Wed, 16 Mar 2022 17:13:29 +0000
-Message-ID: <163723.c1069370563@nixpkgs.nixlore.dev>
-In-Reply-To: <163723@nixpkgs.nixlore.dev>
-References: <163723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `tdesktop-beta`: init at 3.6.0 & `tdesktop`: fix executable path for shortcuts
+Date: Wed, 16 Mar 2022 17:40:10 +0000
+Message-ID: <163705.rc828285796@nixpkgs.nixlore.dev>
+In-Reply-To: <163705.rc828067281@nixpkgs.nixlore.dev>
+References: <163705@nixpkgs.nixlore.dev> <163705.rc828067281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163723#issuecomment-1069370563
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163705#discussion_r828285796
+X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #164459 for `release-21.11`.
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+> @@ -66,8 +66,11 @@ def update_file(relpath, version, sha256, rev=None):
+>      tdesktop_version = tdesktop_tag.lstrip('v')
+>      tdesktop_hash = nix_prefetch_git('https://github.com/telegramdesktop/tdesktop.git', tdesktop_tag)
+>      update_file('default.nix', tdesktop_version, tdesktop_hash)
+> +    tdesktop_beta_tag = github_api_request('repos/telegramdesktop/tdesktop/releases')[0]['tag_name']
+
+Ok, I can see, that `/releases/latest` is about the latest non-prerelease tag. As far as I understand, the point of `-beta` package is just to allow users to get the bleeding edge version of the app. I thought if there are any use cases when we wouldn't want a beta package to update to a stable version, but can't see ones at least for this package, so let's assume this is resolved
