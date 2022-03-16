@@ -1,27 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
-Date: Wed, 16 Mar 2022 11:36:22 +0000
-Message-ID: <164372.rc827909915@nixpkgs.nixlore.dev>
-In-Reply-To: <164372.rc827788585@nixpkgs.nixlore.dev>
-References: <164372@nixpkgs.nixlore.dev> <164372.rc827788585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 0.36.0 -> 0.37.0
+Date: Wed, 16 Mar 2022 11:39:18 +0000
+Message-ID: <164376.r911490814@nixpkgs.nixlore.dev>
+In-Reply-To: <164376@nixpkgs.nixlore.dev>
+References: <164376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r827909915
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164376#pullrequestreview-911490814
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  proxyVendor = true;
-> +
+Approved.
 
-This is actually a bug, I'll open a PR to correct it.
+LGTM
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
