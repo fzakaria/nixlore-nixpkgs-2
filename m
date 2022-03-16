@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20220314 -> 20220316
-Date: Wed, 16 Mar 2022 21:22:35 +0000
-Message-ID: <164495.c1069647837@nixpkgs.nixlore.dev>
-In-Reply-To: <164495@nixpkgs.nixlore.dev>
-References: <164495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gmmlib: 22.0.3 -> 22.1.0
+Date: Wed, 16 Mar 2022 21:25:00 +0000
+Message-ID: <164401.merged.1647465900@nixpkgs.nixlore.dev>
+In-Reply-To: <164401@nixpkgs.nixlore.dev>
+References: <164401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164495#issuecomment-1069647837
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164495` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signalbackup-tools
+Merged into master as 85207c71d977d090abcb5c2e1c1563a31ec811f0.
