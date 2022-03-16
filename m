@@ -1,19 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.41.4 -> 0.41.6
-Date: Wed, 16 Mar 2022 17:10:53 +0000
-Message-ID: <164458.c1069367719@nixpkgs.nixlore.dev>
-In-Reply-To: <164458@nixpkgs.nixlore.dev>
-References: <164458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] brave: 1.36.111 -> 1.36.112
+Date: Wed, 16 Mar 2022 17:13:26 +0000
+Message-ID: <164459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164458#issuecomment-1069367719
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164459
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.11`, triggered by a label in #163723.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- syft
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164459
+base-commit: e39ef87d051203b345e0445a87aa97c81afbf5b2
