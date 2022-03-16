@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crcpp: 1.1.0.0 -> 1.2.0.0
-Date: Wed, 16 Mar 2022 01:52:20 +0000
-Message-ID: <164344.patch.44e4d3c3bdb7@nixpkgs.nixlore.dev>
-In-Reply-To: <164344@nixpkgs.nixlore.dev>
-References: <164344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd.tuigreet - Fix typo
+Date: Wed, 16 Mar 2022 01:57:58 +0000
+Message-ID: <164332.c1068652292@nixpkgs.nixlore.dev>
+In-Reply-To: <164332@nixpkgs.nixlore.dev>
+References: <164332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164344/commits/44e4d3c3bdb736a16f7d1e4fd86b2e116154bd95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164332#issuecomment-1068652292
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/crcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks! I changed the target branch so this should be good to go.
 
-diff --git a/pkgs/development/libraries/crcpp/default.nix b/pkgs/development/libraries/crcpp/default.nix
-index 3b9f4f942acf..6e1a55ba604f 100644
---- a/pkgs/development/libraries/crcpp/default.nix
-+++ b/pkgs/development/libraries/crcpp/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crcpp";
--  version = "1.1.0.0";
-+  version = "1.2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "d-bahr";
-     repo = "CRCpp";
-     rev = "release-${version}";
--    sha256 = "sha256-jBvh4dHSFChxNPVgkGVHy3TXSExsfwdVUfsA8XB1cn8=";
-+    sha256 = "sha256-OY8MF8fwr6k+ZSA/p1U+9GnTFoMSnUZxKVez+mda2tA=";
-   };
- 
-   dontBuild = true;
+You may read the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-commit-policy) for which branch to target, channel branches are [updated by bot](https://nixos.wiki/wiki/Nix_channels#Channel_update_process) and no PR should target them :-)
