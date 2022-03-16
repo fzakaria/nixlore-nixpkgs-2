@@ -1,135 +1,82 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nss_latest: 3.76.1 -> 3.77
-Date: Wed, 16 Mar 2022 23:13:17 +0000
-Message-ID: <164511.patch.eb9c616c7959@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] cacert: 3.74 -> 3.77
+Date: Wed, 16 Mar 2022 23:13:18 +0000
+Message-ID: <164511.patch.8e773802506e@nixpkgs.nixlore.dev>
 In-Reply-To: <164511@nixpkgs.nixlore.dev>
 References: <164511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164511/commits/eb9c616c79596c9ff43ec9e7ced46c4739a16047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164511/commits/8e773802506eb620d90921497d7ce2bcf62ad149
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nss/85_security_load_3.77+.patch          | 76 +++++++++++++++++++
- pkgs/development/libraries/nss/generic.nix    |  6 +-
- pkgs/development/libraries/nss/latest.nix     |  4 +-
- 3 files changed, 83 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/nss/85_security_load_3.77+.patch
+ pkgs/data/misc/cacert/default.nix |  4 ++--
+ pkgs/data/misc/cacert/update.sh   | 17 +++++++----------
+ 2 files changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/85_security_load_3.77+.patch b/pkgs/development/libraries/nss/85_security_load_3.77+.patch
-new file mode 100644
-index 000000000000..bae86c9d26ad
---- /dev/null
-+++ b/pkgs/development/libraries/nss/85_security_load_3.77+.patch
-@@ -0,0 +1,76 @@
-+diff --git nss/cmd/shlibsign/shlibsign.c nss/cmd/shlibsign/shlibsign.c
-+index ad8f3b84e..74676d039 100644
-+--- nss/cmd/shlibsign/shlibsign.c
-++++ nss/cmd/shlibsign/shlibsign.c
-+@@ -875,6 +875,8 @@ main(int argc, char **argv)
-+         goto cleanup;
-+     }
-+     lib = PR_LoadLibrary(libname);
-++    if (!lib)
-++        lib = PR_LoadLibrary(NIX_NSS_LIBDIR"libsoftokn3.so");
-+     assert(lib != NULL);
-+     if (!lib) {
-+         PR_fprintf(PR_STDERR, "loading softokn3 failed");
-+diff --git nss/lib/pk11wrap/pk11load.c nss/lib/pk11wrap/pk11load.c
-+index 119c8c512..720d39ccc 100644
-+--- nss/lib/pk11wrap/pk11load.c
-++++ nss/lib/pk11wrap/pk11load.c
-+@@ -486,6 +486,15 @@ secmod_LoadPKCS11Module(SECMODModule *mod, SECMODModule **oldModule)
-+ #else
-+         library = PR_LoadLibrary(mod->dllName);
-+ #endif // defined(_WIN32)
-++#ifndef NSS_STATIC_SOFTOKEN
-++        if ((library == NULL) &&
-++            !rindex(mod->dllName, PR_GetDirectorySeparator())) {
-++            library = PORT_LoadLibraryFromOrigin(my_shlib_name,
-++                (PRFuncPtr) &softoken_LoadDSO,
-++                mod->dllName);
-++        }
-++#endif
-++
-+         mod->library = (void *)library;
-+ 
-+         if (library == NULL) {
-+diff --git nss/lib/util/secload.c nss/lib/util/secload.c
-+index 12efd2f75..8b74478f6 100644
-+--- nss/lib/util/secload.c
-++++ nss/lib/util/secload.c
-+@@ -70,9 +70,14 @@ loader_LoadLibInReferenceDir(const char* referencePath, const char* name)
-+ 
-+     /* Remove the trailing filename from referencePath and add the new one */
-+     c = strrchr(referencePath, PR_GetDirectorySeparator());
-++    if (!c) { /* referencePath doesn't contain a / means that dladdr gave us argv[0]
-++               * and program was called from $PATH. Hack to get libs from NIX_NSS_LIBDIR */
-++        referencePath = NIX_NSS_LIBDIR;
-++        c = (char*) &referencePath[sizeof(NIX_NSS_LIBDIR) - 1]; /* last / */
-++    }
-+     if (c) {
-+         size_t referencePathSize = 1 + c - referencePath;
-+-        fullName = (char*)PORT_Alloc(strlen(name) + referencePathSize + 1);
-++        fullName = (char*) PORT_Alloc(strlen(name) + referencePathSize + 5);
-+         if (fullName) {
-+             memcpy(fullName, referencePath, referencePathSize);
-+             strcpy(fullName + referencePathSize, name);
-+@@ -82,6 +87,11 @@ loader_LoadLibInReferenceDir(const char* referencePath, const char* name)
-+ #endif
-+             libSpec.type = PR_LibSpec_Pathname;
-+             libSpec.value.pathname = fullName;
-++            if ((referencePathSize >= 4) &&
-++                (strncmp(fullName + referencePathSize - 4, "bin", 3) == 0)) {
-++                memcpy(fullName + referencePathSize -4, "lib", 3);
-++            }
-++            strcpy(fullName + referencePathSize, name);
-+             dlh = PR_LoadLibraryWithFlags(libSpec, PR_LD_NOW | PR_LD_LOCAL
-+ #ifdef PR_LD_ALT_SEARCH_PATH
-+                                                        /* allow library's dependencies to be found in the same directory
-+@@ -89,6 +99,10 @@ loader_LoadLibInReferenceDir(const char* referencePath, const char* name)
-+                                                        | PR_LD_ALT_SEARCH_PATH
-+ #endif
-+                                           );
-++            if (! dlh) {
-++                strcpy(fullName + referencePathSize, name);
-++                dlh = PR_LoadLibraryWithFlags(libSpec, PR_LD_NOW | PR_LD_LOCAL);
-++            }
-+             PORT_Free(fullName);
-+         }
-+     }
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 3d109b967905..39683503a5be 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -62,9 +62,13 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 4d79521c255c..ecd8a1c3dfd3 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
  
-   patches = [
-     # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
--    ./85_security_load.patch
-     ./ckpem.patch
-     ./fix-cross-compilation.patch
-+    (if (lib.versionOlder version "3.77") then
-+      ./85_security_load.patch
-+    else
-+      ./85_security_load_3.77+.patch
-+    )
-   ];
+-  srcVersion = "3.74";
++  srcVersion = "3.77";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -35,7 +35,7 @@ let
  
-   patchFlags = [ "-p0" ];
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index db8d0179add5..7d57e6d3680f 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+     src = if nssOverride != null then nssOverride.src else fetchurl {
+       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
+-      sha256 = "0mnhdkm4galhpvfz4rv0918jwmjlwkvcvb1f5va8f3zlz48qi4l8";
++      sha256 = "1pfy33b51914sivqyaxdwfd930hzb77gm07z4f57hnyk5xddypl2";
+     };
  
- import ./generic.nix {
--  version = "3.76.1";
--  sha256 = "0ai37ncg50n4s5243bfvsip8isqq1y6w2swg1n4xgqg2fk1h8cg1";
-+  version = "3.77";
-+  sha256 = "1pfy33b51914sivqyaxdwfd930hzb77gm07z4f57hnyk5xddypl2";
- }
+     dontBuild = true;
+diff --git a/pkgs/data/misc/cacert/update.sh b/pkgs/data/misc/cacert/update.sh
+index 72d581b9650f..9ad5ede0f7ef 100755
+--- a/pkgs/data/misc/cacert/update.sh
++++ b/pkgs/data/misc/cacert/update.sh
+@@ -13,14 +13,11 @@
+ # As of this writing there are a few magnitudes more packages depending on
+ # cacert than on nss.
+ #
+-# If the current nixpkgs revision contains the attribute `nss_latest` that will
+-# be used instead of `nss`. This is done to help the stable branch maintenance
+-# where (usually) after branch-off during the first Firefox upgrade that
+-# requries a new NSS version that attribute is introduced.
+-# By having this change in the unstable branch we can safely carry it from
+-# release to release without requiring more backport churn on those doing the
+-# stable maintenance.
+-
++# We use `nss_latest` instead of `nss_esr`, because that is the newer version
++# and we want up-to-date certificates.
++# `nss_esr` is used for the ecosystem at large through the `nss` attribute,
++# because it is updated less frequently and maintained for longer, whereas `nss_latest`
++# is used for software that actually needs a new nss, e.g. Firefox.
+ 
+ set -ex
+ 
+@@ -28,7 +25,7 @@ BASEDIR="$(dirname "$0")/../../../.."
+ 
+ 
+ CURRENT_PATH=$(nix-build --no-out-link -A cacert.out)
+-PATCHED_PATH=$(nix-build --no-out-link -E "with import $BASEDIR {}; let nss_pkg = pkgs.nss_latest or pkgs.nss; in (cacert.override { nssOverride = nss_pkg; }).out")
++PATCHED_PATH=$(nix-build --no-out-link -E "with import $BASEDIR {}; (cacert.override { nssOverride = nss_latest; }).out")
+ 
+ # Check the hash of the etc subfolder
+ # We can't check the entire output as that contains the nix-support folder
+@@ -37,6 +34,6 @@ CURRENT_HASH=$(nix-hash "$CURRENT_PATH/etc")
+ PATCHED_HASH=$(nix-hash "$PATCHED_PATH/etc")
+ 
+ if [[ "$CURRENT_HASH" !=  "$PATCHED_HASH" ]]; then
+-    NSS_VERSION=$(nix-instantiate --json --eval -E "with import $BASEDIR {}; nss.version" | jq -r .)
++    NSS_VERSION=$(nix-instantiate --json --eval -E "with import $BASEDIR {}; nss_latest.version" | jq -r .)
+     update-source-version --version-key=srcVersion cacert.src "$NSS_VERSION"
+ fi
