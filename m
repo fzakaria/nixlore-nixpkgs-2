@@ -1,19 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomodifytags: 1.6.0 -> 1.16.0
-Date: Wed, 16 Mar 2022 15:17:47 +0000
-Message-ID: <164435.r911805760@nixpkgs.nixlore.dev>
-In-Reply-To: <164435@nixpkgs.nixlore.dev>
-References: <164435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gost: enable tests
+Date: Wed, 16 Mar 2022 15:20:12 +0000
+Message-ID: <164444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164435#pullrequestreview-911805760
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164444
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+gost: enable tests
 
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164444
+base-commit: 5e2ced2025bf426e6c3a31c4cd542f0872a2c6af
