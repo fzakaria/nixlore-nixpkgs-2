@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] berglas: 0.5.1 -> 0.6.2
-Date: Wed, 16 Mar 2022 19:26:08 +0000
-Message-ID: <164463.merged.1647458768@nixpkgs.nixlore.dev>
-In-Reply-To: <164463@nixpkgs.nixlore.dev>
-References: <164463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxlib: cudatoolkit is necessary in propagatedBuildInputs when cudaSupport is enabled
+Date: Wed, 16 Mar 2022 19:28:47 +0000
+Message-ID: <164176.c1069533790@nixpkgs.nixlore.dev>
+In-Reply-To: <164176@nixpkgs.nixlore.dev>
+References: <164176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164176#issuecomment-1069533790
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1507172bf9d89a31b33925acf938cdd01b577f5.
+Ok, I'll go ahead and merge tomorrow unless anyone objects.
