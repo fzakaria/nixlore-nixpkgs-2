@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs: 1.1.22 -> 1.1.23
-Date: Wed, 16 Mar 2022 22:28:21 +0000
-Message-ID: <164506.c1069699668@nixpkgs.nixlore.dev>
-In-Reply-To: <164506@nixpkgs.nixlore.dev>
-References: <164506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.14.10 -> 0.15.0
+Date: Wed, 16 Mar 2022 22:28:54 +0000
+Message-ID: <164491.c1069700001@nixpkgs.nixlore.dev>
+In-Reply-To: <164491@nixpkgs.nixlore.dev>
+References: <164491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164506#issuecomment-1069699668
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164491#issuecomment-1069700001
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.august
-- python310Packages.yalexs
-- python39Packages.yalexs
+We need to also update all of the mautrix bridges, and not all of them are compatible with 0.15.* yet
