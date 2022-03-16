@@ -1,98 +1,41 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] electrum: 4.1.5 -> 4.2.1
-Date: Wed, 16 Mar 2022 17:07:33 +0000
-Message-ID: <164457.patch.882ecdce35dc@nixpkgs.nixlore.dev>
-In-Reply-To: <164457@nixpkgs.nixlore.dev>
-References: <164457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syft: 0.41.4 -> 0.41.6
+Date: Wed, 16 Mar 2022 17:08:20 +0000
+Message-ID: <164458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164457/commits/882ecdce35dc3d9c61bc9f6ef883bfe2d817d878
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164458
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 39 +++------------------
- 1 file changed, 4 insertions(+), 35 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 29a129192960..f9ef802ce422 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -21,7 +21,7 @@
- }:
- 
- let
--  version = "4.1.5";
-+  version = "4.2.1";
- 
-   libsecp256k1_name =
-     if stdenv.isLinux then "libsecp256k1.so.0"
-@@ -37,7 +37,7 @@ let
-     owner = "spesmilo";
-     repo = "electrum";
-     rev = version;
--    sha256 = "1ps8yaps5kfd7yv7bpdvssbwm6f5qivxcvhwn17cpddc2760a7nk";
-+    sha256 = "sha256-BoikYSsQZAv8WswIr5nmBsGmjZbTXaLAbdO2QtPvc7c=";
- 
-     extraPostFetch = ''
-       mv $out ./all
-@@ -45,19 +45,6 @@ let
-     '';
-   };
- 
--  py = python3.override {
--    packageOverrides = self: super: {
--
--      aiorpcx = super.aiorpcx.overridePythonAttrs (oldAttrs: rec {
--        version = "0.18.7";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "1rswrspv27x33xa5bnhrkjqzhv0sknv5kd7pl1vidw9d2z4rx2l0";
--        };
--      });
--    };
--  };
--
- in
- 
- python3.pkgs.buildPythonApplication {
-@@ -66,7 +53,7 @@ python3.pkgs.buildPythonApplication {
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    sha256 = "188r4zji985z8pm9b942xhmvv174yndk6jxagxl7ljk03wl2wiwi";
-+    sha256 = "sha256-2SxSTH9P380j2KaCbkXjgmQO7K2z81AG6PMA/EMggXA=";
-   };
- 
-   postUnpack = ''
-@@ -74,27 +61,9 @@ python3.pkgs.buildPythonApplication {
-     cp -ar ${tests} $sourceRoot/electrum/tests
-   '';
- 
--  postPatch = ''
--    substituteInPlace contrib/requirements/requirements.txt \
--      --replace "dnspython>=2.0,<2.1" "dnspython>=2.0"
--
--    # according to upstream, this is fine
--    # https://github.com/spesmilo/electrum/issues/7361
--    substituteInPlace contrib/requirements/requirements.txt \
--      --replace "qdarkstyle<2.9" "qdarkstyle>=2.7"
--  '';
--
--  patches = [
--    # trezorlib 0.13 compatibility
--    (fetchpatch {
--      url = "https://github.com/spesmilo/electrum/commit/97e61cfacdca374103e4184f0f9a07a0c5757afb.patch";
--      sha256 = "sha256-RGVBO9IskC+lQOHNGjrqH6EM/inNPJlcD9sSWedyT5E=";
--    })
--  ];
--
-   nativeBuildInputs = lib.optionals enableQt [ wrapQtAppsHook ];
- 
--  propagatedBuildInputs = with py.pkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     aiohttp
-     aiohttp-socks
-     aiorpcx
+Bump syft to `0.41.6`
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164458
+base-commit: ed32ed96331c213ebc2a0c579008f96efc89dcc9
