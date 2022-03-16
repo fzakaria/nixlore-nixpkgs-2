@@ -1,59 +1,38 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqlite: 3.38.0 -> 3.38.1
-Date: Wed, 16 Mar 2022 07:58:20 +0000
-Message-ID: <164381.patch.6d4cc22f8a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sqlite: add sqldiff, sqlite-analyzer to passthru.tests
+Date: Wed, 16 Mar 2022 07:58:21 +0000
+Message-ID: <164381.patch.a42cb5d56101@nixpkgs.nixlore.dev>
 In-Reply-To: <164381@nixpkgs.nixlore.dev>
 References: <164381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164381/commits/6d4cc22f8a56c345988c961278a2d5f3cb55c9e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164381/commits/a42cb5d56101b9759d70ec0f7f73e70a1025668a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.sqlite.org/releaselog/3_38_1.html
 ---
- pkgs/development/libraries/sqlite/default.nix | 4 ++--
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/sqlite/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 604e3a31dde2..4112d5af7c4a 100644
+index 4112d5af7c4a..6cb2eb4b2d10 100644
 --- a/pkgs/development/libraries/sqlite/default.nix
 +++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -11,13 +11,13 @@ in
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, zlib, interactive ? false, readline, ncurses
+ , python3Packages
+ , enableDeserialize ? false
++, sqldiff, sqlite-analyzer
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "sqlite${optionalString interactive "-interactive"}";
--  version = "3.38.0";
-+  version = "3.38.1";
+ with lib;
+@@ -85,6 +86,7 @@ stdenv.mkDerivation rec {
  
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2022/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "sha256-HHbiXcY9nzk14PQGrsUgoz7nfPVOpRR9/+H66Dae/2g=";
-+    sha256 = "sha256-jjqM65eU2Wg5lZDS3fnVwESpfdg9OLlhM2SiReyKL8Q=";
+   passthru.tests = {
+     inherit (python3Packages) sqlalchemy;
++    inherit sqldiff sqlite-analyzer;
    };
  
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 1a5d709016d6..6b07c762881e 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,12 +4,12 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.38.0";
-+    version = "3.38.1";
- 
-     # nixpkgs-update: no auto update
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2022/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "sha256-d8U9SBLK14VvXxoeB9KiwqNETSapZSdCefjdn6pv9IA=";
-+      sha256 = "sha256-F3rv2oF/qfUoJeF0hYf3wnqbXmtTpIHNQ0YfJ0bZMdg=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+   meta = {
