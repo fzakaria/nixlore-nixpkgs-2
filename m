@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cider: init at 1.3.1308
-Date: Wed, 16 Mar 2022 20:11:30 +0000
-Message-ID: <164066.rc828405370@nixpkgs.nixlore.dev>
-In-Reply-To: <164066.rc827164131@nixpkgs.nixlore.dev>
-References: <164066@nixpkgs.nixlore.dev> <164066.rc827164131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.962 -> 2.0.968
+Date: Wed, 16 Mar 2022 20:12:07 +0000
+Message-ID: <164481.c1069571788@nixpkgs.nixlore.dev>
+In-Reply-To: <164481@nixpkgs.nixlore.dev>
+References: <164481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164066#discussion_r828405370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164481#issuecomment-1069571788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/cider/default.nix b/pkgs/applications/audio/cider/default.nix
-> @@ -0,0 +1,33 @@
-> +{ appimageTools, lib, fetchurl }:
-> +
-> +appimageTools.wrapType2 rec {
-> +  pname = "cider";
-> +  version = "1.3.1308";
-> +  name = "${pname}-${version}";
+Result of `nixpkgs-review pr 164481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You mean line 15? That also accepts pname+version.
+  1 package built:
+
+- checkov
