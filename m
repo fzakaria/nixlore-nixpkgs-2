@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey: enable tests
-Date: Wed, 16 Mar 2022 17:02:34 +0000
-Message-ID: <164432.c1069358479@nixpkgs.nixlore.dev>
-In-Reply-To: <164432@nixpkgs.nixlore.dev>
-References: <164432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] treewide: fetchFromGitHub
+Date: Wed, 16 Mar 2022 17:03:08 +0000
+Message-ID: <164248.c1069359100@nixpkgs.nixlore.dev>
+In-Reply-To: <164248@nixpkgs.nixlore.dev>
+References: <164248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164432#issuecomment-1069358479
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248#issuecomment-1069359100
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`pkgs/development/compilers/elm/packages/elm.nix` seems to be auto-generated, dunno about the rest of the elmPackages:
 
-  1 package built:
-
-- hey
+https://github.com/NixOS/nixpkgs/blob/5226029af8ec287b6b7f8420562443d8c0b629d3/pkgs/development/compilers/elm/update.sh#L4
