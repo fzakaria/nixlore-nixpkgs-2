@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gometer: init at 5.2.0
-Date: Mon, 28 Feb 2022 13:45:31 +0000
-Message-ID: <145540.merged.1646055931@nixpkgs.nixlore.dev>
-In-Reply-To: <145540@nixpkgs.nixlore.dev>
-References: <145540@nixpkgs.nixlore.dev>
+Subject: Re: vscode-fhs: Cannot open links from vscode-fhs under KDE Plasma 5
+Date: Wed, 16 Mar 2022 14:53:19 +0000
+Message-ID: <145354.c1069215523@nixpkgs.nixlore.dev>
+In-Reply-To: <145354@nixpkgs.nixlore.dev>
+References: <145354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145354#issuecomment-1069215523
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c921bea68e5664529da435fcafc3d6481d7dad26.
+@eadwu any progress?
+do you know someone else who could feel responsible for this problem?
+
+It affects half of my OperatingSystem (I probably use that many electron based software), it is really a rather large in effect. It would be so great if this gets resolved.
