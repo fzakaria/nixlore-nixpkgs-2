@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cigrainger" <cigrainger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.awscrt: 0.13.3 -> 0.13.5
-Date: Wed, 16 Mar 2022 05:37:53 +0000
-Message-ID: <164363.patch.aa431ca7c724@nixpkgs.nixlore.dev>
-In-Reply-To: <164363@nixpkgs.nixlore.dev>
-References: <164363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider: init at 1.3.1308
+Date: Wed, 16 Mar 2022 05:38:57 +0000
+Message-ID: <164066.rc827644203@nixpkgs.nixlore.dev>
+In-Reply-To: <164066.rc827164131@nixpkgs.nixlore.dev>
+References: <164066@nixpkgs.nixlore.dev> <164066.rc827164131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164363/commits/aa431ca7c72439e72721041b0c8fd353a4e1eb8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164066#discussion_r827644203
+X-GitHub-Login: cigrainger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/cider/default.nix b/pkgs/applications/audio/cider/default.nix
+> @@ -0,0 +1,33 @@
+> +{ appimageTools, lib, fetchurl }:
+> +
+> +appimageTools.wrapType2 rec {
+> +  pname = "cider";
+> +  version = "1.3.1308";
+> +  name = "${pname}-${version}";
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index 6bc4c63aefb5..fa00971ff257 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.13.3";
-+  version = "0.13.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1GaKDpOGX/YbM4rByTw0nYgwHYFvOLHZ0GRvanX3vAU=";
-+    hash = "sha256-dUNljMKsbl6eByhEYivWgRJczTBw3N1RVl8r3e898mg=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
+I originally committed this but then reverted it as it caused tests to fail.
