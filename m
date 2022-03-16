@@ -1,73 +1,67 @@
 From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pleroma: Potentially wrap binaries with RELEASE_COOKIE
-Date: Wed, 16 Mar 2022 09:50:52 +0000
-Message-ID: <164398.patch.8b7845fee909@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/pleroma: inject release cookie path to the pleroma package
+Date: Wed, 16 Mar 2022 09:50:53 +0000
+Message-ID: <164398.patch.71d9048f72e4@nixpkgs.nixlore.dev>
 In-Reply-To: <164398@nixpkgs.nixlore.dev>
 References: <164398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164398/commits/8b7845fee9097594ac84745a959528cae5dd0187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164398/commits/71d9048f72e4ec7afffbcd562f14d53714110522
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pleroma_ctl and pleroma depend on mix_release to run which itself
-depends on a RELEASE_COOKIE. It'll fail to run without such a cookie.
+We inject the release cookie path to the pleroma derivation in order
+to wrap pleroma_ctl with it. Doing this allows us to remove the
+systemd-injected RELEASE_COOKIE path, which was sadly
+buggy (RELEASE_COOKIE should point to the *content* of the cookie, not
+the file containing it).
 
-Allowing the user to wrap this binary with a RELEASE_COOKIE. We don't
-set any by default, meaning this diff is no-op for the existing
-deployments relying on the pleroma package but not on the NixOS module.
+We take advantage of this to factor out the cookie path.
 ---
- pkgs/servers/pleroma/default.nix | 31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/pleroma.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
-index ec7de2ac57cd..dd4025a76c09 100644
---- a/pkgs/servers/pleroma/default.nix
-+++ b/pkgs/servers/pleroma/default.nix
-@@ -1,7 +1,8 @@
- { lib, beamPackages
- , fetchFromGitHub, fetchFromGitLab
--, file, cmake
-+, file, cmake, bash
- , nixosTests, writeText
-+, cookieFile ? null
- , ...
- }:
+diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
+index 9b8382392c0a..d94cfb17999c 100644
+--- a/nixos/modules/services/networking/pleroma.nix
++++ b/nixos/modules/services/networking/pleroma.nix
+@@ -1,6 +1,7 @@
+ { config, options, lib, pkgs, stdenv, ... }:
+ let
+   cfg = config.services.pleroma;
++  cookieFile = "/var/lib/pleroma/.cookie";
+ in {
+   options = {
+     services.pleroma = with lib; {
+@@ -8,7 +9,7 @@ in {
  
-@@ -17,6 +18,34 @@ beamPackages.mixRelease rec {
-     sha256 = "sha256-RcqqNNNCR4cxETUCyjChkpq+cQ1QzNOHHzdqBLtOc6g=";
-   };
- 
-+  preFixup = if (cookieFile != null) then ''
-+    # There's no way to use a subprocess to cat the content of the
-+    # file cookie using wrapProgram: it gets escaped (by design) with
-+    # a pair of backticks :(
-+    # We have to come up with our own custom wrapper to do this.
-+    function wrapWithCookie () {
-+        local hidden
-+        hidden="$(dirname "$1")/.$(basename "$1")"-wrapped
-+        while [ -e "$hidden" ]; do
-+            hidden="''${hidden}_"
-+        done
-+        mv "$1" "''${hidden}"
-+
-+        cat > "$1" << EOF
-+    #!${bash}/bin/bash
-+    export RELEASE_COOKIE="\$(cat "${cookieFile}")"
-+    exec -a "\$0" "''${hidden}" "\$@"
-+    EOF
-+        chmod +x "$1"
-+    }
-+
-+    for f in "$out"/bin/*; do
-+        if [[ -x "$f" ]]; then
-+            wrapWithCookie "$f"
-+        fi
-+    done
-+  '' else "";
-+
-   mixNixDeps = import ./mix.nix {
-     inherit beamPackages lib;
-     overrides = (final: prev: {
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.pleroma;
++        default = pkgs.pleroma.override { inherit cookieFile; };
+         defaultText = literalExpression "pkgs.pleroma";
+         description = "Pleroma package to use.";
+       };
+@@ -100,7 +101,6 @@ in {
+       after = [ "network-online.target" "postgresql.service" ];
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ config.environment.etc."/pleroma/config.exs".source ];
+-      environment.RELEASE_COOKIE = "/var/lib/pleroma/.cookie";
+       serviceConfig = {
+         User = cfg.user;
+         Group = cfg.group;
+@@ -118,10 +118,10 @@ in {
+         # Better be safe than sorry migration-wise.
+         ExecStartPre =
+           let preScript = pkgs.writers.writeBashBin "pleromaStartPre" ''
+-            if [ ! -f /var/lib/pleroma/.cookie ]
++            if [ ! -f "${cookieFile}" ]
+             then
+               echo "Creating cookie file"
+-              dd if=/dev/urandom bs=1 count=16 | hexdump -e '16/1 "%02x"' > /var/lib/pleroma/.cookie
++              dd if=/dev/urandom bs=1 count=16 | ${pkgs.hexdump}/bin/hexdump -e '16/1 "%02x"' > "${cookieFile}"
+             fi
+             ${cfg.package}/bin/pleroma_ctl migrate
+           '';
