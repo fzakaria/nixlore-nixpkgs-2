@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipyard: 0.3.47 -> 0.3.48
-Date: Wed, 16 Mar 2022 12:44:07 +0000
-Message-ID: <162497.c1069087218@nixpkgs.nixlore.dev>
-In-Reply-To: <162497@nixpkgs.nixlore.dev>
-References: <162497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: 0.32.0 -> 0.32.1
+Date: Wed, 16 Mar 2022 14:11:46 +0000
+Message-ID: <162299.merged.1647439906@nixpkgs.nixlore.dev>
+In-Reply-To: <162299@nixpkgs.nixlore.dev>
+References: <162299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162497#issuecomment-1069087218
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162299
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/466
+Merged into master as 0ebe4abb9b08baeb23663e0f4bb89641c988d89e.
