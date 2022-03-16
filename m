@@ -1,22 +1,15 @@
 From: "yshym" <yshym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `tdesktop-beta`: init at 3.6.0 & `tdesktop`: fix executable path for shortcuts
-Date: Wed, 16 Mar 2022 17:40:10 +0000
-Message-ID: <163705.rc828285796@nixpkgs.nixlore.dev>
-In-Reply-To: <163705.rc828067281@nixpkgs.nixlore.dev>
-References: <163705@nixpkgs.nixlore.dev> <163705.rc828067281@nixpkgs.nixlore.dev>
+Date: Wed, 16 Mar 2022 18:06:53 +0000
+Message-ID: <163705.r912066567@nixpkgs.nixlore.dev>
+In-Reply-To: <163705@nixpkgs.nixlore.dev>
+References: <163705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163705#discussion_r828285796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163705#pullrequestreview-912066567
 X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
-> @@ -66,8 +66,11 @@ def update_file(relpath, version, sha256, rev=None):
->      tdesktop_version = tdesktop_tag.lstrip('v')
->      tdesktop_hash = nix_prefetch_git('https://github.com/telegramdesktop/tdesktop.git', tdesktop_tag)
->      update_file('default.nix', tdesktop_version, tdesktop_hash)
-> +    tdesktop_beta_tag = github_api_request('repos/telegramdesktop/tdesktop/releases')[0]['tag_name']
-
-Ok, I can see, that `/releases/latest` is about the latest non-prerelease tag. As far as I understand, the point of `-beta` package is just to allow users to get the bleeding edge version of the app. I thought if there are any use cases when we wouldn't want a beta package to update to a stable version, but can't see ones at least for this package, so let's assume this is resolved
+Commit messages should contain information that the stable package was updated to 3.6.0
