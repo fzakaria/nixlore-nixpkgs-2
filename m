@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpie: 3.0.2 -> 3.1.0
-Date: Wed, 16 Mar 2022 20:27:06 +0000
-Message-ID: <164391.merged.1647462426@nixpkgs.nixlore.dev>
-In-Reply-To: <164391@nixpkgs.nixlore.dev>
-References: <164391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-ld: init at 1.0.0 + nixos module
+Date: Wed, 16 Mar 2022 20:27:43 +0000
+Message-ID: <164260.rc828417457@nixpkgs.nixlore.dev>
+In-Reply-To: <164260.patch.a98ea7e6f874@nixpkgs.nixlore.dev>
+References: <164260@nixpkgs.nixlore.dev> <164260.patch.a98ea7e6f874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164391
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164260#discussion_r828417457
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70ec72a29048436ddeb5d0c32f540104130fb51c.
+> diff --git a/pkgs/os-specific/linux/nix-ld/default.nix b/pkgs/os-specific/linux/nix-ld/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    in "${libDir}/${ldName}";
+> +
+> +    meta = with lib; {
+> +      description = "Run unpatched dynamic binaries on NixOS";
+> +      homepage = "https://github.com/Mic92/nix-ld";
+> +      license = licenses.mit;
+> +      maintainers = with maintainers; [ mic92 ];
+> +      platforms = platforms.unix;
+
+does it also work on darwin and BSD?
