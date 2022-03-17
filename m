@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add extraGrammars attribute
-Date: Thu, 17 Mar 2022 21:39:26 +0000
-Message-ID: <161456.c1071537884@nixpkgs.nixlore.dev>
-In-Reply-To: <161456@nixpkgs.nixlore.dev>
-References: <161456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mips64el support
+Date: Thu, 17 Mar 2022 21:39:47 +0000
+Message-ID: <161158.r913738221@nixpkgs.nixlore.dev>
+In-Reply-To: <161158@nixpkgs.nixlore.dev>
+References: <161158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161456#issuecomment-1071537884
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#pullrequestreview-913738221
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, had to use `makeOverridable` and `override`.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
