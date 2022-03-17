@@ -1,17 +1,27 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "jx11r" <jx11r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/modules: add more options to qtile
-Date: Thu, 17 Mar 2022 19:18:43 +0000
-Message-ID: <161087.c1071240947@nixpkgs.nixlore.dev>
-In-Reply-To: <161087@nixpkgs.nixlore.dev>
-References: <161087@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 23:37:03 +0000
+Message-ID: <161087.rc829590853@nixpkgs.nixlore.dev>
+In-Reply-To: <161087.rc829217006@nixpkgs.nixlore.dev>
+References: <161087@nixpkgs.nixlore.dev> <161087.rc829217006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161087#issuecomment-1071240947
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161087#discussion_r829590853
+X-GitHub-Login: jx11r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't actually use qtile yet because of this other bug that I reported upstream https://github.com/qtile/qtile/issues/3398 It seems it might be fixed in the dev version, but I can't build the new version because of another problem (also discussed in that issue.)
+> diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
+> @@ -1,25 +1,59 @@
+> [...]
+> +          Qtile package to use.
+> +        '';
+> +      };
+> +
+> +      configFile = mkOption {
+> +        type = with types; nullOr path;
+> +        default = null;
+> +        defaultText = literalExpression "~/.config/qtile/config.py";
 
-Afraid I don't have enough knowledge to comment on the changes in this pull request.
+I know, fixed.
