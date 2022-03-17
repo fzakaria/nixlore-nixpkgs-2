@@ -1,41 +1,63 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcp: 4.4.2-P1 -> 4.4.3
-Date: Thu, 17 Mar 2022 08:55:01 +0000
-Message-ID: <164560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcp: 4.4.2-P1 -> 4.4.3
+Date: Thu, 17 Mar 2022 08:55:02 +0000
+Message-ID: <164560.patch.8d677bb41526@nixpkgs.nixlore.dev>
+In-Reply-To: <164560@nixpkgs.nixlore.dev>
+References: <164560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164560/commits/8d677bb41526085c4cea8f902f00ab3469f00f56
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://ftp.isc.org/isc/dhcp/4.4.3/dhcp-4.4.3-RELNOTES
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164560
-base-commit: 6355e9898d348d05c781b65206eae6fb9f75db0d
+ pkgs/tools/networking/dhcp/default.nix | 20 +++-----------------
+ 1 file changed, 3 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 10418d978105..636211c3b63f 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchurl, fetchpatch, perl, file, nettools, iputils, iproute2, makeWrapper
++{ stdenv, fetchurl, perl, file, nettools, iputils, iproute2, makeWrapper
+ , coreutils, gnused, openldap ? null
+ , buildPackages, lib
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dhcp";
+-  version = "4.4.2-P1";
++  version = "4.4.3";
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/dhcp/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "06jsr0cg5rsmyibshrpcb9za0qgwvqccashdma7mlm1rflrh8pmh";
++    sha256 = "062q2g8cj2zv0zv22x6pg21m21bdlscxkg3li0ac0pm0qasccghf";
+   };
+ 
+   patches =
+@@ -18,20 +18,6 @@ stdenv.mkDerivation rec {
+       # patch, the hostname doesn't get set properly if the old
+       # hostname (i.e. before reboot) is equal to the new hostname.
+       ./set-hostname.patch
+-
+-      (fetchpatch {
+-        # upstream build fix against -fno-common compilers like >=gcc-10
+-        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/6c7e61578b1b449272dbb40dd8b98d03dad8a57a.patch";
+-        sha256 = "1g37ix0yf9zza8ri8bg438ygcjviniblfyb20y4gzc8lysy28m8b";
+-      })
+-
+-      # Fix parallel build failure, the patch is pending upstream inclusion:
+-      #  https://gitlab.isc.org/isc-projects/dhcp/-/merge_requests/76
+-      (fetchpatch {
+-        name = "parallel-make.patch";
+-        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/46d101b97c5a3b19a3f63f7b60e5f88994a64e22.patch";
+-        sha256 = "1y3nsmqjzcg4bhp1xmqp47v7rkl3bpcildkx6mlrg255yvxapmdp";
+-      })
+     ];
+ 
+   nativeBuildInputs = [ perl makeWrapper ];
