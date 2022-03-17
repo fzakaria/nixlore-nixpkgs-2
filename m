@@ -1,40 +1,36 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pantheon.gala: remove elementary-icon-theme from buildInputs
-Date: Thu, 17 Mar 2022 14:21:41 +0000
-Message-ID: <164602.patch.094b68cdc812@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pantheon.elementary-greeter: pick up hardcoded icon theme
+Date: Thu, 17 Mar 2022 14:21:42 +0000
+Message-ID: <164602.patch.b856f4ef6094@nixpkgs.nixlore.dev>
 In-Reply-To: <164602@nixpkgs.nixlore.dev>
 References: <164602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164602/commits/094b68cdc812e7118306d708053f00a821315bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164602/commits/b856f4ef6094e08e0a3b01bb4951306f6c2e9485
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gala does not hardcode the icon theme.
-Checked with grep -nr '"elementary"'.
+wrapGAppsHook no longer pick up XDG_ICON_DIRS for us.
 ---
- pkgs/desktops/pantheon/desktop/gala/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ .../desktops/pantheon/desktop/elementary-greeter/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-index 5a5af9ca5b98..75447adf4a26 100644
---- a/pkgs/desktops/pantheon/desktop/gala/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
-@@ -19,7 +19,6 @@
- , gnome-desktop
- , mutter
- , clutter
--, elementary-icon-theme
- , gnome-settings-daemon
- , wrapGAppsHook
- , gexiv2
-@@ -67,7 +66,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     bamf
-     clutter
--    elementary-icon-theme
-     gnome-settings-daemon
-     gexiv2
-     gnome-desktop
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+index 45a8f119ee05..84033e047eb8 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+@@ -91,8 +91,11 @@ stdenv.mkDerivation rec {
+       # for the compositor
+       --prefix PATH : "$out/bin"
+ 
+-      # the theme is hardcoded
++      # the GTK theme is hardcoded
+       --prefix XDG_DATA_DIRS : "${elementary-gtk-theme}/share"
++
++      # the icon theme is hardcoded
++      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
+     )
+   '';
+ 
