@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/switch-to-configuration: Major script cleanup
-Date: Thu, 17 Mar 2022 11:08:43 +0000
-Message-ID: <164034.rc829003637@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 11:11:12 +0000
+Message-ID: <164034.rc829005483@nixpkgs.nixlore.dev>
 In-Reply-To: <164034.rc825923828@nixpkgs.nixlore.dev>
 References: <164034@nixpkgs.nixlore.dev> <164034.rc825923828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164034#discussion_r829003637
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164034#discussion_r829005483
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    split('\n', read_file($reloadListFile, err_mode => 'quiet') // "");
 > +    split("\n", read_file($reloadListFile, err_mode => "quiet") // "");
 
-Heh, I don't know how I missed it
+Don't worry about it, I was confused as well because I couldn't find `'\n'` in the file :D
