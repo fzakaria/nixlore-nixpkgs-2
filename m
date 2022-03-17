@@ -1,38 +1,24 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2022-03-15 -> 2022-03-22
-Date: Thu, 17 Mar 2022 15:20:32 +0000
-Message-ID: <164606.patch.23b9ad346a30@nixpkgs.nixlore.dev>
-In-Reply-To: <164606@nixpkgs.nixlore.dev>
-References: <164606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-dateutil: 2.8.9 -> 2.8.10
+Date: Thu, 17 Mar 2022 15:35:08 +0000
+Message-ID: <164592.r913250515@nixpkgs.nixlore.dev>
+In-Reply-To: <164592@nixpkgs.nixlore.dev>
+References: <164592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164606/commits/23b9ad346a30b89b4e080b0a062700a305a99851
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164592#pullrequestreview-913250515
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 4338576c75e8..9df04ca06274 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2022-03-15";
-+  version = "2022-03-22";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-whV7zg7njGGjUpxsXZiNwVfHgrlop2RLZnCsBWQ+HkY=";
-+    sha256 = "sha256-2V6levydKfYtpctgcyBuLES0OujWi8eqlB3x/YoOyHY=";
- 
-   };
- 
+LGTM
+
+Result of nixpkgs-review pr 164592 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.types-dateutil
+- python39Packages.types-dateutil
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
