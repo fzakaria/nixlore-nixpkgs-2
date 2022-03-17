@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden: 1.31.3 -> 1.32.0
-Date: Thu, 17 Mar 2022 03:46:09 +0000
-Message-ID: <164532.patch.8ce8ef63e71c@nixpkgs.nixlore.dev>
-In-Reply-To: <164532@nixpkgs.nixlore.dev>
-References: <164532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: 2.3.5 -> 2.3.6
+Date: Thu, 17 Mar 2022 03:49:51 +0000
+Message-ID: <164530.merged.1647488991@nixpkgs.nixlore.dev>
+In-Reply-To: <164530@nixpkgs.nixlore.dev>
+References: <164530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164532/commits/8ce8ef63e71c0eeb66916c0803b37b1ccb47f570
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164530
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index ad7574257610..c7067d5a23aa 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwarden";
--  version = "1.31.3";
-+  version = "1.32.0";
- 
-   src = fetchurl {
-     url = "https://github.com/bitwarden/desktop/releases/download/v${version}/Bitwarden-${version}-amd64.deb";
--    sha256 = "sha256-ASL4+FZh5st3V5Z+jsfvLD26hG9KNVI+tht7kL8lbL4=";
-+    sha256 = "sha256-ZF0sL/XGqpziZ2UNpq6z0KMkXNbIc91pr1ENEdm99Ik=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Merged into master as 18c14a0ac4e61b3d0e34d9f9c7ed9505eac75e70.
