@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
-Date: Thu, 17 Mar 2022 06:35:36 +0000
-Message-ID: <164372.rc828794607@nixpkgs.nixlore.dev>
-In-Reply-To: <164372.rc827906913@nixpkgs.nixlore.dev>
-References: <164372@nixpkgs.nixlore.dev> <164372.rc827906913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38: 3.8.12 -> 3.8.13; python37: 3.7.12 -> 3.7.13
+Date: Thu, 17 Mar 2022 06:39:01 +0000
+Message-ID: <164487.merged.1647499141@nixpkgs.nixlore.dev>
+In-Reply-To: <164487@nixpkgs.nixlore.dev>
+References: <164487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r828794607
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164487
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  proxyVendor = true;
-> +
-
-Not sure I understand what you're asking? https://github.com/NixOS/nixpkgs/pull/164372#discussion_r827926584 explains why the previous approach was incorrect?
+Merged into master as c91c73a714e34bb141e0ec7285783b9b34323e1c.
