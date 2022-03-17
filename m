@@ -1,41 +1,52 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pflask: 2015-12-17 -> 2018-01-23
-Date: Thu, 17 Mar 2022 13:59:39 +0000
-Message-ID: <164601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pflask: 2015-12-17 -> 2018-01-23
+Date: Thu, 17 Mar 2022 13:59:40 +0000
+Message-ID: <164601.patch.c29f879db3fc@nixpkgs.nixlore.dev>
+In-Reply-To: <164601@nixpkgs.nixlore.dev>
+References: <164601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164601/commits/c29f879db3fc8cd6ba305b79539bf185a200e8e3
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Bumped mainly to remove python2 dep.
-(The current build doesn't even produce bin/pflask, so I doubt anyone was using this...)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164601
-base-commit: 8281490a6fa8b558a84a72dcc0976d17ecbc345e
+ pkgs/os-specific/linux/pflask/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pflask/default.nix b/pkgs/os-specific/linux/pflask/default.nix
+index ba525c1a387a..deb3e06ca49d 100644
+--- a/pkgs/os-specific/linux/pflask/default.nix
++++ b/pkgs/os-specific/linux/pflask/default.nix
+@@ -1,18 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, python2, wafHook }:
++{ lib, stdenv, fetchFromGitHub, python3, wafHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pflask";
+-  version = "unstable-2015-12-17";
++  version = "unstable-2018-01-23";
+ 
+   src = fetchFromGitHub {
+     owner = "ghedo";
+-    repo = "pflask";
+-    rev = "599418bb6453eaa0ccab493f9411f13726c1a636";
+-    hash = "sha256-0RjitZd2JUK7WUEJuw4qhUx3joY5OI0Hh74mTzp7GmY=";
++    repo = pname;
++    rev = "9ac31ffe2ed29453218aac89ae992abbd6e7cc69";
++    hash = "sha256-bAKPUj/EipZ98kHbZiFZZI3hLVMoQpCrYKMmznpSDhg=";
+   };
+ 
+-  nativeBuildInputs = [ wafHook ];
+-  buildInputs = [ python2 ];
++  nativeBuildInputs = [ python3 wafHook ];
++
++  postInstall = ''
++    mkdir -p $out/bin
++    cp build/pflask $out/bin
++  '';
+ 
+   meta = {
+     description = "Lightweight process containers for Linux";
