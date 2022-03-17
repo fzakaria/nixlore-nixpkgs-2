@@ -1,468 +1,63 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: Add support for caddy webserver
-Date: Thu, 17 Mar 2022 10:02:37 +0000
-Message-ID: <164565.patch.1e0386f3030d@nixpkgs.nixlore.dev>
-In-Reply-To: <164565@nixpkgs.nixlore.dev>
-References: <164565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: enable TASKSTATS, TASK_XACCT, TASK_DELAY_ACCT and TASK_IO_ACCOUNTING
+Date: Thu, 17 Mar 2022 10:09:42 +0000
+Message-ID: <164566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164565/commits/1e0386f3030d671b7300abb253e07f9ee264fb1c
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164566
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2205.section.xml |   9 +
- .../manual/release-notes/rl-2205.section.md   |   4 +
- nixos/modules/services/web-apps/nextcloud.nix | 270 +++++++++++-------
- nixos/tests/nextcloud/basic.nix               |   5 +-
- nixos/tests/nextcloud/default.nix             |  15 +-
- .../nextcloud/with-mysql-and-memcached.nix    |   3 +-
- .../nextcloud/with-postgresql-and-redis.nix   |   3 +-
- 7 files changed, 193 insertions(+), 116 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-index d91bad8042dc..af3132e4dc76 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
-@@ -1182,6 +1182,15 @@
-           </listitem>
-         </itemizedlist>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The nextcloud module now offers the ability to select a
-+          different webserver backend via
-+          <link xlink:href="options.html#opt-services.nextcloud.webserver"><literal>services.nextcloud.webserver</literal></link>.
-+          Currently <literal>nginx</literal> and
-+          <literal>caddy</literal> are supported.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           The
-diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-index 2e01297f15fa..871d64116271 100644
---- a/nixos/doc/manual/release-notes/rl-2205.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2205.section.md
-@@ -442,6 +442,10 @@ In addition to numerous new and upgraded packages, this release has the followin
-   * Legacy options have been mapped to the corresponding options under under [nix.settings](options.html#opt-nix.settings) but may be deprecated in the future.
-   * [nix.buildMachines.publicHostKey](options.html#opt-nix.buildMachines.publicHostKey) has been added.
- 
-+- The nextcloud module now offers the ability to select a different webserver
-+  backend via [`services.nextcloud.webserver`](options.html#opt-services.nextcloud.webserver).
-+  Currently `nginx` and `caddy` are supported.
-+
- - The `writers.writePyPy2`/`writers.writePyPy3` and corresponding `writers.writePyPy2Bin`/`writers.writePyPy3Bin` convenience functions to create executable Python 2/3 scripts using the PyPy interpreter were added.
- 
- - Some improvements have been made to the `hadoop` module:
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index b32220a5e579..4c65d3930ab0 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -5,6 +5,7 @@ with lib;
- let
-   cfg = config.services.nextcloud;
-   fpm = config.services.phpfpm.pools.nextcloud;
-+  webserver = config.services.${cfg.webserver};
- 
-   inherit (cfg) datadir;
- 
-@@ -506,6 +507,16 @@ in {
-       '';
-     };
- 
-+    webserver = mkOption {
-+      type = types.enum [ "nginx" "caddy" ];
-+      default = "nginx";
-+      description = ''
-+        Whether to use nginx or caddy for virtual host management.
-+        Further nginx configuration can be done by adapting <literal>services.nginx.virtualHosts.&lt;name&gt;</literal>.
-+        See <xref linkend="opt-services.nginx.virtualHosts"/> for further information.
-+      '';
-+    };
-+
-     nginx.recommendedHttpHeaders = mkOption {
-       type = types.bool;
-       default = true;
-@@ -795,8 +806,8 @@ in {
-             PATH = "/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin";
-           };
-           settings = mapAttrs (name: mkDefault) {
--            "listen.owner" = config.services.nginx.user;
--            "listen.group" = config.services.nginx.group;
-+            "listen.owner" = webserver.user;
-+            "listen.group" = webserver.group;
-           } // cfg.poolSettings;
-           extraConfig = cfg.poolConfig;
-         };
-@@ -807,124 +818,169 @@ in {
-         group = "nextcloud";
-         isSystemUser = true;
-       };
--      users.groups.nextcloud.members = [ "nextcloud" config.services.nginx.user ];
-+      users.groups.nextcloud.members = [ "nextcloud" webserver.user ];
- 
-       environment.systemPackages = [ occ ];
- 
--      services.nginx.enable = mkDefault true;
--
--      services.nginx.virtualHosts.${cfg.hostName} = {
--        root = cfg.package;
--        locations = {
--          "= /robots.txt" = {
--            priority = 100;
--            extraConfig = ''
--              allow all;
--              log_not_found off;
--              access_log off;
--            '';
--          };
--          "= /" = {
--            priority = 100;
-+      # Webserver configuration
-+
-+      services = {
-+
-+        nginx = lib.mkIf (cfg.webserver == "nginx") {
-+          enable = mkDefault true;
-+          virtualHosts.${cfg.hostName} = {
-+            root = cfg.package;
-+            locations = {
-+              "= /robots.txt" = {
-+                priority = 100;
-+                extraConfig = ''
-+                  allow all;
-+                  log_not_found off;
-+                  access_log off;
-+                '';
-+              };
-+              "= /" = {
-+                priority = 100;
-+                extraConfig = ''
-+                  if ( $http_user_agent ~ ^DavClnt ) {
-+                    return 302 /remote.php/webdav/$is_args$args;
-+                  }
-+                '';
-+              };
-+              "/" = {
-+                priority = 900;
-+                extraConfig = "rewrite ^ /index.php;";
-+              };
-+              "~ ^/store-apps" = {
-+                priority = 201;
-+                extraConfig = "root ${cfg.home};";
-+              };
-+              "~ ^/nix-apps" = {
-+                priority = 201;
-+                extraConfig = "root ${cfg.home};";
-+              };
-+              "^~ /.well-known" = {
-+                priority = 210;
-+                extraConfig = ''
-+                  absolute_redirect off;
-+                  location = /.well-known/carddav {
-+                    return 301 /remote.php/dav;
-+                  }
-+                  location = /.well-known/caldav {
-+                    return 301 /remote.php/dav;
-+                  }
-+                  location ~ ^/\.well-known/(?!acme-challenge|pki-validation) {
-+                    return 301 /index.php$request_uri;
-+                  }
-+                  try_files $uri $uri/ =404;
-+                '';
-+              };
-+              "~ ^/(?:build|tests|config|lib|3rdparty|templates|data)(?:$|/)".extraConfig = ''
-+                return 404;
-+              '';
-+              "~ ^/(?:\\.(?!well-known)|autotest|occ|issue|indie|db_|console)".extraConfig = ''
-+                return 404;
-+              '';
-+              "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
-+                priority = 500;
-+                extraConfig = ''
-+                  include ${config.services.nginx.package}/conf/fastcgi.conf;
-+                  fastcgi_split_path_info ^(.+?\.php)(\\/.*)$;
-+                  set $path_info $fastcgi_path_info;
-+                  try_files $fastcgi_script_name =404;
-+                  fastcgi_param PATH_INFO $path_info;
-+                  fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-+                  fastcgi_param HTTPS ${if cfg.https then "on" else "off"};
-+                  fastcgi_param modHeadersAvailable true;
-+                  fastcgi_param front_controller_active true;
-+                  fastcgi_pass unix:${fpm.socket};
-+                  fastcgi_intercept_errors on;
-+                  fastcgi_request_buffering off;
-+                  fastcgi_read_timeout 120s;
-+                '';
-+              };
-+              "~ \\.(?:css|js|woff2?|svg|gif|map)$".extraConfig = ''
-+                try_files $uri /index.php$request_uri;
-+                expires 6M;
-+                access_log off;
-+              '';
-+              "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
-+                try_files $uri/ =404;
-+                index index.php;
-+              '';
-+              "~ \\.(?:png|html|ttf|ico|jpg|jpeg|bcmap|mp4|webm)$".extraConfig = ''
-+                try_files $uri /index.php$request_uri;
-+                access_log off;
-+              '';
-+            };
-             extraConfig = ''
--              if ( $http_user_agent ~ ^DavClnt ) {
--                return 302 /remote.php/webdav/$is_args$args;
--              }
-+              index index.php index.html /index.php$request_uri;
-+              ${optionalString (cfg.nginx.recommendedHttpHeaders) ''
-+                add_header X-Content-Type-Options nosniff;
-+                add_header X-XSS-Protection "1; mode=block";
-+                add_header X-Robots-Tag none;
-+                add_header X-Download-Options noopen;
-+                add_header X-Permitted-Cross-Domain-Policies none;
-+                add_header X-Frame-Options sameorigin;
-+                add_header Referrer-Policy no-referrer;
-+                add_header Strict-Transport-Security "max-age=15552000; includeSubDomains" always;
-+              ''}
-+              client_max_body_size ${cfg.maxUploadSize};
-+              fastcgi_buffers 64 4K;
-+              fastcgi_hide_header X-Powered-By;
-+              gzip on;
-+              gzip_vary on;
-+              gzip_comp_level 4;
-+              gzip_min_length 256;
-+              gzip_proxied expired no-cache no-store private no_last_modified no_etag auth;
-+              gzip_types application/atom+xml application/javascript application/json application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
-+
-+              ${optionalString cfg.webfinger ''
-+                rewrite ^/.well-known/host-meta /public.php?service=host-meta last;
-+                rewrite ^/.well-known/host-meta.json /public.php?service=host-meta-json last;
-+              ''}
-             '';
-           };
--          "/" = {
--            priority = 900;
--            extraConfig = "rewrite ^ /index.php;";
--          };
--          "~ ^/store-apps" = {
--            priority = 201;
--            extraConfig = "root ${cfg.home};";
--          };
--          "~ ^/nix-apps" = {
--            priority = 201;
--            extraConfig = "root ${cfg.home};";
--          };
--          "^~ /.well-known" = {
--            priority = 210;
-+        };
-+
-+        caddy = lib.mkIf (cfg.webserver == "caddy") {
-+          enable = mkDefault true;
-+          virtualHosts."${if cfg.https then "https" else "http"}://${cfg.hostName}" = {
-             extraConfig = ''
--              absolute_redirect off;
--              location = /.well-known/carddav {
--                return 301 /remote.php/dav;
-+              root * ${cfg.package}
-+              file_server
-+
-+              php_fastcgi unix/${fpm.socket} {
-+                env font_controller_active true
-               }
--              location = /.well-known/caldav {
--                return 301 /remote.php/dav;
-+
-+              header {
-+                # enable HSTS
-+                Strict-Transport-Security max-age=31536000;
-               }
--              location ~ ^/\.well-known/(?!acme-challenge|pki-validation) {
--                return 301 /index.php$request_uri;
-+
-+              redir /.well-known/carddav /remote.php/dav 301
-+              redir /.well-known/caldav /remote.php/dav 301
-+
-+              # .htaccess / data / config / ... shouldn't be accessible from outside
-+              @forbidden {
-+                path    /.htaccess
-+                path    /data/*
-+                path    /config/*
-+                path    /db_structure
-+                path    /.xml
-+                path    /README
-+                path    /3rdparty/*
-+                path    /lib/*
-+                path    /templates/*
-+                path    /occ
-+                path    /console.php
-               }
--              try_files $uri $uri/ =404;
--            '';
--          };
--          "~ ^/(?:build|tests|config|lib|3rdparty|templates|data)(?:$|/)".extraConfig = ''
--            return 404;
--          '';
--          "~ ^/(?:\\.(?!well-known)|autotest|occ|issue|indie|db_|console)".extraConfig = ''
--            return 404;
--          '';
--          "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
--            priority = 500;
--            extraConfig = ''
--              include ${config.services.nginx.package}/conf/fastcgi.conf;
--              fastcgi_split_path_info ^(.+?\.php)(\\/.*)$;
--              set $path_info $fastcgi_path_info;
--              try_files $fastcgi_script_name =404;
--              fastcgi_param PATH_INFO $path_info;
--              fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
--              fastcgi_param HTTPS ${if cfg.https then "on" else "off"};
--              fastcgi_param modHeadersAvailable true;
--              fastcgi_param front_controller_active true;
--              fastcgi_pass unix:${fpm.socket};
--              fastcgi_intercept_errors on;
--              fastcgi_request_buffering off;
--              fastcgi_read_timeout 120s;
-+
-+              respond @forbidden 404
-             '';
-           };
--          "~ \\.(?:css|js|woff2?|svg|gif|map)$".extraConfig = ''
--            try_files $uri /index.php$request_uri;
--            expires 6M;
--            access_log off;
--          '';
--          "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
--            try_files $uri/ =404;
--            index index.php;
--          '';
--          "~ \\.(?:png|html|ttf|ico|jpg|jpeg|bcmap|mp4|webm)$".extraConfig = ''
--            try_files $uri /index.php$request_uri;
--            access_log off;
--          '';
-         };
--        extraConfig = ''
--          index index.php index.html /index.php$request_uri;
--          ${optionalString (cfg.nginx.recommendedHttpHeaders) ''
--            add_header X-Content-Type-Options nosniff;
--            add_header X-XSS-Protection "1; mode=block";
--            add_header X-Robots-Tag none;
--            add_header X-Download-Options noopen;
--            add_header X-Permitted-Cross-Domain-Policies none;
--            add_header X-Frame-Options sameorigin;
--            add_header Referrer-Policy no-referrer;
--            add_header Strict-Transport-Security "max-age=15552000; includeSubDomains" always;
--          ''}
--          client_max_body_size ${cfg.maxUploadSize};
--          fastcgi_buffers 64 4K;
--          fastcgi_hide_header X-Powered-By;
--          gzip on;
--          gzip_vary on;
--          gzip_comp_level 4;
--          gzip_min_length 256;
--          gzip_proxied expired no-cache no-store private no_last_modified no_etag auth;
--          gzip_types application/atom+xml application/javascript application/json application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
--
--          ${optionalString cfg.webfinger ''
--            rewrite ^/.well-known/host-meta /public.php?service=host-meta last;
--            rewrite ^/.well-known/host-meta.json /public.php?service=host-meta-json last;
--          ''}
--        '';
-       };
-     }
-   ]);
-diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-index eb37470a4c7b..7fa116232495 100644
---- a/nixos/tests/nextcloud/basic.nix
-+++ b/nixos/tests/nextcloud/basic.nix
-@@ -1,4 +1,4 @@
--args@{ pkgs, nextcloudVersion ? 22, ... }:
-+args@{ pkgs, nextcloudVersion ? 22, webserver ? "nginx", ... }:
- 
- (import ../make-test-python.nix ({ pkgs, ...}: let
-   adminpass = "notproduction";
-@@ -34,13 +34,14 @@ in {
-       networking.firewall.allowedTCPPorts = [ 80 ];
- 
-       systemd.tmpfiles.rules = [
--        "d /var/lib/nextcloud-data 0750 nextcloud nginx - -"
-+        "d /var/lib/nextcloud-data 0750 nextcloud ${webserver} - -"
-       ];
- 
-       services.nextcloud = {
-         enable = true;
-         datadir = "/var/lib/nextcloud-data";
-         hostName = "nextcloud";
-+        webserver = webserver;
-         config = {
-           # Don't inherit adminuser since "root" is supposed to be the default
-           adminpassFile = "${pkgs.writeText "adminpass" adminpass}"; # Don't try this at home!
-diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
-index b7b1c5c66002..39a3049a8472 100644
---- a/nixos/tests/nextcloud/default.nix
-+++ b/nixos/tests/nextcloud/default.nix
-@@ -5,17 +5,22 @@
- 
- with pkgs.lib;
- 
--foldl
--  (matrix: ver: matrix // {
--    "basic${toString ver}" = import ./basic.nix { inherit system pkgs; nextcloudVersion = ver; };
-+forEach [ 22 23 ] (ver:
-+  forEach [ "nginx" "caddy" ] (webserver: {
-+    "basic${toString ver}" = import ./basic.nix {
-+      inherit system pkgs;
-+      nextcloudVersion = ver;
-+      webserver = webserver;
-+    };
-     "with-postgresql-and-redis${toString ver}" = import ./with-postgresql-and-redis.nix {
-       inherit system pkgs;
-       nextcloudVersion = ver;
-+      webserver = webserver;
-     };
-     "with-mysql-and-memcached${toString ver}" = import ./with-mysql-and-memcached.nix {
-       inherit system pkgs;
-       nextcloudVersion = ver;
-+      webserver = webserver;
-     };
-   })
--{ }
--  [ 22 23 ]
-+)
-diff --git a/nixos/tests/nextcloud/with-mysql-and-memcached.nix b/nixos/tests/nextcloud/with-mysql-and-memcached.nix
-index 891001e30b23..ae48c49bb959 100644
---- a/nixos/tests/nextcloud/with-mysql-and-memcached.nix
-+++ b/nixos/tests/nextcloud/with-mysql-and-memcached.nix
-@@ -1,4 +1,4 @@
--args@{ pkgs, nextcloudVersion ? 22, ... }:
-+args@{ pkgs, nextcloudVersion ? 22, webserver ? "nginx", ... }:
- 
- (import ../make-test-python.nix ({ pkgs, ...}: let
-   adminpass = "hunter2";
-@@ -20,6 +20,7 @@ in {
-         enable = true;
-         hostName = "nextcloud";
-         https = true;
-+        webserver = webserver;
-         package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
-         caching = {
-           apcu = true;
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 36a69fda505b..110574671cbb 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -1,4 +1,4 @@
--args@{ pkgs, nextcloudVersion ? 22, ... }:
-+args@{ pkgs, nextcloudVersion ? 22, webserver ? "nginx", ... }:
- 
- (import ../make-test-python.nix ({ pkgs, ...}: let
-   adminpass = "hunter2";
-@@ -20,6 +20,7 @@ in {
-         enable = true;
-         hostName = "nextcloud";
-         package = pkgs.${"nextcloud" + (toString nextcloudVersion)};
-+        webserver = webserver;
-         caching = {
-           apcu = false;
-           redis = true;
+iotop needs TASKSTATS, TASK_DELAY_ACCT, TASK_XACCT and
+TASK_IO_ACCOUNTING to work. For x86_64, all these options are enabled
+by upstream[1]. For aarch64, however, only TASK_XACCT and
+TASK_IO_ACCOUNTING are enabled by upstream[2].
+
+This patch enables all these four options for aarch64, which have been
+enabled by many other distributions, e.g. debian[3], fedora[4],
+rhel[5] and gentoo[6].
+
+I tried to only enable TASKSTATS and TASK_DELAY_ACCT since the other
+two options are enabled by upstream, but it turns out that it's
+necessary to explicitly enable all four options. I do not figure out
+the reason though.
+
+Additionally, given that debian enables these four options for all
+arch[3], I think it's safe for us to do the same thing.
+
+[1]: https://github.com/torvalds/linux/blob/56e337f2cf1326323844927a04e9dbce9a244835/arch/x86/configs/x86_64_defconfig#L8-L11
+[2]: https://github.com/torvalds/linux/blob/56e337f2cf1326323844927a04e9dbce9a244835/arch/arm64/configs/defconfig#L10-L11
+[3]: https://salsa.debian.org/kernel-team/linux/-/blob/da6ddc7d8f1a95980d9a1c499fe58066cfe1986b/debian/config/config#L6356-6359
+[4]: https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-aarch64-fedora.config#_7398
+[5]: https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-aarch64-rhel.config#_5885
+[6]: https://github.com/gentoo/gentoo/blob/b839fccce25d49df2fcfe5ed184b557796b0d6bd/sys-kernel/gentoo-kernel/gentoo-kernel-5.15.29.ebuild#L27
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164566
+base-commit: 838f421cf3f90d8f6ca299e6742581ff13054c24
