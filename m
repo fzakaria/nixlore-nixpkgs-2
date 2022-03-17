@@ -1,54 +1,23 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression: tianocore/edk2 (ovmf uefi) update breaks qemu/kvm vm's
-Date: Thu, 17 Mar 2022 19:45:29 +0000
-Message-ID: <164064.c1071291977@nixpkgs.nixlore.dev>
-In-Reply-To: <164064@nixpkgs.nixlore.dev>
-References: <164064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudnn: 8.3.0 -> 8.3.2
+Date: Thu, 17 Mar 2022 19:54:16 +0000
+Message-ID: <164338.c1071311855@nixpkgs.nixlore.dev>
+In-Reply-To: <164338@nixpkgs.nixlore.dev>
+References: <164338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164064#issuecomment-1071291977
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164338#issuecomment-1071311855
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried to revert OVMF back but it doesn't help:
+> Which attribute should the users of `cudatoolkit-11.6` use for `cudnn`?
 
-```
-  virtualisation = {
+Sadly, none. I'm basing this off of NVIDIA's official version constraints. There's sort of a policy question here: How strictly should we track upstream's version constraints? As you note, it is possible to smudge those constraints in certain scenarios and it "seems to work." My personal inclination atm is to wait for a new cuDNN release that officially supports CUDA 11.6 because
+* Diverging from the official version constraints mean that the responsibility of testing cuDNN/CUDA combos falls on us, as opposed to upstream. That increases our maintenance burden and makes it that much more difficult when debugging issues, eg "Is X failing bc of this cuDNN/CUDA combo, or just bc the code is broken?". Reporting issues to NVIDIA upstream is also a lot easier if it occurs within their stated constraints.
+* Users can still override the official version constraints if they so desire. The package will still evaluate, just with `meta.broken` set. And that can be overridden as well with only a little fuss.
 
-    libvirtd = {
-      qemu.ovmf.package = pkgs.OVMFFull.override {
-        secureBoot = true;
-        csmSupport = true;
-        httpSupport = true;
-        tpmSupport = true;
-        edk2 = pkgs.edk2.overrideAttrs (oldAttrs: rec {
-          version = "202108";
+> Some package set maintainers may complain about the effort it takes to update and validate urls and hashes, but I think mkSrc is a step in good direction. This is because we can follow up with discarding this confusing cudnn_${cudnn-ver}_cudatoolkit_${cuda-ver} pattern and instead have a single overridable cudnn that chooses the sources and does all the checks
 
-          src = pkgs.fetchFromGitHub {
-            owner = "tianocore";
-            repo = "edk2";
-            rev = "edk2-stable202108";
-            fetchSubmodules = true;
-            sha256 = "1ps244f7y43afxxw6z95xscy24f9mpp8g0mfn90rd4229f193ba2";
-          };
-
-          patches = [
-            # Pull upstream fix for gcc-11 build.
-            (pkgs.fetchpatch {
-              name = "gcc-11-vla.patch";
-              url = "https://github.com/google/brotli/commit/0a3944c8c99b8d10cc4325f721b7c273d2b41f7b.patch";
-              sha256 = "10c6ibnxh4f8lrh9i498nywgva32jxy2c1zzvr9mcqgblf9d19pj";
-              # Apply submodule patch to subdirectory: "a/" -> "BaseTools/Source/C/BrotliCompress/brotli/"
-              stripLen = 1;
-              extraPrefix = "BaseTools/Source/C/BrotliCompress/brotli/";
-            })
-          ];
-        });
-
-      };
-
-      qemu.swtpm.enable = true;
-    };
-```
+Thanks! Yeah, I'm hoping that this is a step in the right direction. Dealing with these version constraints is a huge mental burden normally so it's nice to have the system help you out here and there.
