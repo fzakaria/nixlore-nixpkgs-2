@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] mips64el support
-Date: Thu, 17 Mar 2022 21:43:52 +0000
-Message-ID: <161158.c1071549642@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 21:47:39 +0000
+Message-ID: <161158.c1071559257@nixpkgs.nixlore.dev>
 In-Reply-To: <161158@nixpkgs.nixlore.dev>
 References: <161158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#issuecomment-1071549642
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#issuecomment-1071559257
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and sorry I didn't notice this over the past week. Ping me on matrix if I keep on missing something.
+Fixing the commit messages or squashing when merging would have been good ...
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
+
+https://user-images.githubusercontent.com/59103226/158900091-bceb819a-90e2-404d-9e7a-8ae3072cd91d.png
