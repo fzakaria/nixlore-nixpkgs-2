@@ -1,48 +1,17 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oauth2_proxy: add missing oidc providers
-Date: Thu, 17 Mar 2022 19:52:07 +0000
-Message-ID: <164632.patch.eef56691e374@nixpkgs.nixlore.dev>
-In-Reply-To: <164632@nixpkgs.nixlore.dev>
-References: <164632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: 2021e -> 2022a
+Date: Thu, 17 Mar 2022 19:57:40 +0000
+Message-ID: <164567.r913631009@nixpkgs.nixlore.dev>
+In-Reply-To: <164567@nixpkgs.nixlore.dev>
+References: <164567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164632/commits/eef56691e374ae4de2c6f3f51feb5c9be895d932
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164567#pullrequestreview-913631009
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add adfs and keycloak-oidc providrs
-- Sort the list alphabetically
----
- nixos/modules/services/security/oauth2_proxy.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
-index 4d3562424170..ce295bd4ba3b 100644
---- a/nixos/modules/services/security/oauth2_proxy.nix
-+++ b/nixos/modules/services/security/oauth2_proxy.nix
-@@ -102,17 +102,19 @@ in
-     # Taken from: https://github.com/oauth2-proxy/oauth2-proxy/blob/master/providers/providers.go
-     provider = mkOption {
-       type = types.enum [
--        "google"
-+        "adfs"
-         "azure"
-+        "bitbucket"
-+        "digitalocean"
-         "facebook"
-         "github"
--        "keycloak"
-         "gitlab"
-+        "google"
-+        "keycloak"
-+        "keycloak-oidc"
-         "linkedin"
-         "login.gov"
--        "bitbucket"
-         "nextcloud"
--        "digitalocean"
-         "oidc"
-       ];
-       default = "google";
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
