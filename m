@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet overwrites HOME environment variable
-Date: Thu, 17 Mar 2022 22:35:15 +0000
-Message-ID: <164295.c1071689525@nixpkgs.nixlore.dev>
-In-Reply-To: <164295@nixpkgs.nixlore.dev>
-References: <164295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-21.11] python38: 3.8.12 -> 3.8.13; python37: 3.7.12 -> 3.7.13
+Date: Thu, 17 Mar 2022 23:45:59 +0000
+Message-ID: <164540.c1071859552@nixpkgs.nixlore.dev>
+In-Reply-To: <164540@nixpkgs.nixlore.dev>
+References: <164540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164295#issuecomment-1071689525
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164540#issuecomment-1071859552
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I was trying to do this, but wasn't sure how to map from the email address in the commit to a github ID.
-
-`maintainers/maintainer-list.nix` helps
+Merging as the passthru tests have been completed by ofBorg.
