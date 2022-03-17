@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mart-w" <mart-w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmt: 2.3.0 -> 2.3.1
-Date: Thu, 17 Mar 2022 18:43:05 +0000
-Message-ID: <164623.patch.d29ff668b559@nixpkgs.nixlore.dev>
-In-Reply-To: <164623@nixpkgs.nixlore.dev>
-References: <164623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/paperless-ng: fix #164615
+Date: Thu, 17 Mar 2022 18:46:06 +0000
+Message-ID: <164624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164623/commits/d29ff668b559d7b1996bb65f3b6452db08809d2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164624
+X-GitHub-Login: mart-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/opensmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/logic/opensmt/default.nix b/pkgs/applications/science/logic/opensmt/default.nix
-index ef6f9b157d2f..9f104ab80a63 100644
---- a/pkgs/applications/science/logic/opensmt/default.nix
-+++ b/pkgs/applications/science/logic/opensmt/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensmt";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "usi-verification-and-security";
-     repo = "opensmt";
-     rev = "v${version}";
--    sha256 = "sha256-5Gw9+J+3LHNUNbcHxsQR/ivWndL2P7yBt/Q35fBMg58=";
-+    sha256 = "sha256-3F4Q/ZWlgkiiW7QVjnaaDLSNLVdfAOSmwYdQo1v9Lv4=";
-   };
- 
-   nativeBuildInputs = [ cmake bison flex ];
+Add an exception to the `paperless-ng-server` service's
+`SystemCallFilter` as the `mbind` syscall is needed when consuming a
+document while having a classification model present. Fix #164615.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164624
+base-commit: dd8cebebbf0f9352501f251ac37b851d947f92dc
