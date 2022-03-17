@@ -1,27 +1,24 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
-Date: Thu, 17 Mar 2022 09:05:19 +0000
-Message-ID: <164372.rc828894897@nixpkgs.nixlore.dev>
-In-Reply-To: <164372.rc827906913@nixpkgs.nixlore.dev>
-References: <164372@nixpkgs.nixlore.dev> <164372.rc827906913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elementary-planner: hardcoded themes & vala 0.56 fixes
+Date: Thu, 17 Mar 2022 09:07:55 +0000
+Message-ID: <164555.rc828897155@nixpkgs.nixlore.dev>
+In-Reply-To: <164555.patch.4d201e7ae5b5@nixpkgs.nixlore.dev>
+References: <164555@nixpkgs.nixlore.dev> <164555.patch.4d201e7ae5b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r828894897
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164555#discussion_r828897155
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  proxyVendor = true;
-> +
+> diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
+> @@ -72,6 +83,8 @@ stdenv.mkDerivation rec {
+>      gappsWrapperArgs+=(
+>        # the theme is hardcoded
+>        --prefix XDG_DATA_DIRS : "${pantheon.elementary-gtk-theme}/share"
+> +      # the icon is hardcoded
 
-I found some discussion in googlegroups. Fine for me now.
+```suggestion
+      # the icon theme is hardcoded
+```
