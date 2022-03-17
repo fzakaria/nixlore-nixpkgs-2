@@ -1,50 +1,23 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: remove ncurses flag
-Date: Thu, 17 Mar 2022 01:42:46 +0000
-Message-ID: <164524.patch.37ddcc687c06@nixpkgs.nixlore.dev>
-In-Reply-To: <164524@nixpkgs.nixlore.dev>
-References: <164524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netproc: init at unstable-2022-02-11
+Date: Thu, 17 Mar 2022 01:49:16 +0000
+Message-ID: <164366.rc828642111@nixpkgs.nixlore.dev>
+In-Reply-To: <164366.rc828459287@nixpkgs.nixlore.dev>
+References: <164366@nixpkgs.nixlore.dev> <164366.rc828459287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164524/commits/37ddcc687c0654be532e09d929b39d118eb93fcb
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164366#discussion_r828642111
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the additional linker flags were added in 9d3b0a2 (May 2008) as
-a workaround for readline support. They were kept since then, but it
-also means that `python3-config` outputs these flags
+> diff --git a/pkgs/tools/networking/netproc/default.nix b/pkgs/tools/networking/netproc/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, stdenv, fetchFromGitHub, ncurses }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "netproc";
+> +  version = "unstable-2022-02-11";
 
-```console
-$ python3-config --libs
- -lpthread -ldl -lcrypt -lncurses -lutil -lm -lm
-```
-
-while other GNU/Linux distros do not. For example, Debian 11:
-
-```console
-$ sudo apt install python3-dev
-$ python3-config --libs
- -lcrypt -lpthread -ldl  -lutil -lm -lm
-```
-
-This change removes the `-lncurses` flag and aligns Nix/NixOS with other
-distros.
----
- pkgs/development/interpreters/python/cpython/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 02ecf8d25b1e..4dc95d9e1fd7 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -282,7 +282,7 @@ in with passthru; stdenv.mkDerivation {
- 
-   CPPFLAGS = concatStringsSep " " (map (p: "-I${getDev p}/include") buildInputs);
-   LDFLAGS = concatStringsSep " " (map (p: "-L${getLib p}/lib") buildInputs);
--  LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"} ${optionalString (ncurses != null) "-lncurses"}";
-+  LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"}";
-   NIX_LDFLAGS = lib.optionalString stdenv.cc.isGNU ({
-     "glibc" = "-lgcc_s";
-     "musl" = "-lgcc_eh";
+The upstream mater branch makes a series of patches to fix build problem, especially ncursesw6, it's difficult to use fetchpatch to apply cleanly without hunk FAILED.
