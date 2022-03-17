@@ -1,41 +1,73 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ocaml-ng.ocamlPackages_4_01_0: some cleaning
-Date: Thu, 17 Mar 2022 08:47:39 +0000
-Message-ID: <164558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.magick: remove at 0.34
+Date: Thu, 17 Mar 2022 08:47:40 +0000
+Message-ID: <164558.patch.3b1d708ca9be@nixpkgs.nixlore.dev>
+In-Reply-To: <164558@nixpkgs.nixlore.dev>
+References: <164558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164558/commits/3b1d708ca9bebecbaaea3f0a386c61ff4256892d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix or remove broken packages (they currently fail to build although they evaluate).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164558
-base-commit: 6355e9898d348d05c781b65206eae6fb9f75db0d
+ .../ocaml-modules/magick/default.nix          | 34 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/magick/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/magick/default.nix b/pkgs/development/ocaml-modules/magick/default.nix
+deleted file mode 100644
+index 87c43fb68693..000000000000
+--- a/pkgs/development/ocaml-modules/magick/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ stdenv, lib, fetchurl, which, pkg-config, ocaml, findlib, imagemagick }:
+-
+-if lib.versionAtLeast ocaml.version "4.06"
+-then throw "magick is not available for OCaml ${ocaml.version}"
+-else
+-
+-stdenv.mkDerivation rec {
+-  pname = "ocaml-magick";
+-  version = "0.34";
+-
+-  src = fetchurl {
+-    url = "http://www.linux-nantes.org/~fmonnier/OCaml/ImageMagick/ImageMagick/OCaml-ImageMagick-${version}.tgz";
+-    sha256 = "0gn9l2qdr8gby2x8c2mb59x1kipb2plr45rbq6ymcxyi0wmzfh3q";
+-  };
+-
+-  nativeBuildInputs = [ which pkg-config ocaml findlib ];
+-  buildInputs = [ imagemagick ];
+-
+-  strictDeps = true;
+-
+-  createFindlibDestdir = true;
+-
+-  preConfigure = "substituteInPlace Makefile --replace gcc $CC";
+-
+-  installTargets = [ "find_install" ];
+-
+-  meta = {
+-    homepage = "http://www.linux-nantes.org/~fmonnier/OCaml/ImageMagick/";
+-    description = "ImageMagick Binding for OCaml";
+-    license = lib.licenses.mit;
+-    platforms = imagemagick.meta.platforms;
+-    maintainers = with lib.maintainers; [ vbgl ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index cc126dc320de..5c45168524f7 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -709,8 +709,6 @@ let
+ 
+     magic-mime = callPackage ../development/ocaml-modules/magic-mime { };
+ 
+-    magick = callPackage ../development/ocaml-modules/magick { };
+-
+     mariadb = callPackage ../development/ocaml-modules/mariadb {
+       inherit (pkgs) mariadb;
+     };
