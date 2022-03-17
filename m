@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/nginx: Only send one set of HTTP/3 headers
-Date: Thu, 17 Mar 2022 06:31:53 +0000
-Message-ID: <164500.c1070371706@nixpkgs.nixlore.dev>
-In-Reply-To: <164500@nixpkgs.nixlore.dev>
-References: <164500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
+Date: Thu, 17 Mar 2022 06:35:36 +0000
+Message-ID: <164372.rc828794607@nixpkgs.nixlore.dev>
+In-Reply-To: <164372.rc827906913@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev> <164372.rc827906913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164500#issuecomment-1070371706
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r828794607
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My variant fix bug - #146917
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "0nl5j64b61jw4bkf29y51svjbndmqqrqx96yaip4vjzj2dx9ywm4";
+> +  };
+> +
+> +  vendorSha256 = null;
+> +
+> +  proxyVendor = true;
+> +
+
+Not sure I understand what you're asking? https://github.com/NixOS/nixpkgs/pull/164372#discussion_r827926584 explains why the previous approach was incorrect?
