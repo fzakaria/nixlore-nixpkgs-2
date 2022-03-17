@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-telegram: 0.11.1 -> 0.11.2
-Date: Thu, 17 Mar 2022 09:00:42 +0000
-Message-ID: <162726.r912823730@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 09:00:48 +0000
+Message-ID: <162726.merged.1647507648@nixpkgs.nixlore.dev>
 In-Reply-To: <162726@nixpkgs.nixlore.dev>
 References: <162726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162726#pullrequestreview-912823730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162726
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as edf215f2eea63180c0307eaae7125a925c5a88ad.
