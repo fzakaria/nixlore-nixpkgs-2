@@ -1,70 +1,43 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.psautohint: 2.3.1 -> 2.4.0
-Date: Thu, 17 Mar 2022 22:33:17 +0000
-Message-ID: <164645.patch.e8270c95e480@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.fonttools: 4.29.1 -> 4.30.0
+Date: Thu, 17 Mar 2022 22:33:18 +0000
+Message-ID: <164645.patch.908b53db8891@nixpkgs.nixlore.dev>
 In-Reply-To: <164645@nixpkgs.nixlore.dev>
 References: <164645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164645/commits/e8270c95e480a6471e104c587fac0471b83c31e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164645/commits/908b53db88911588032193d7f6c9119de9ae8e73
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/adobe-type-tools/psautohint/blob/master/NEWS.md#v240---February-2-2022
+https://github.com/fonttools/fonttools/releases/tag/4.30.0
 ---
- .../python-modules/psautohint/default.nix        | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/fonttools/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
-index 3004d5f7a9b9..b9fb5f3aa146 100644
---- a/pkgs/development/python-modules/psautohint/default.nix
-+++ b/pkgs/development/python-modules/psautohint/default.nix
-@@ -3,19 +3,20 @@
- , lxml, fs # for fonttools extras
- , setuptools-scm
- , pytestCheckHook, pytest-cov, pytest-xdist
-+, runAllTests ? false, psautohint # for passthru.tests
- }:
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index 84f2edb72102..a70dfef00541 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -17,16 +17,15 @@
  
  buildPythonPackage rec {
-   pname = "psautohint";
--  version = "2.3.1";
-+  version = "2.4.0";
+   pname = "fonttools";
+-  version = "4.29.1";
++  version = "4.30.0";
  
+-  # Bump to 3.7 when https://github.com/fonttools/fonttools/pull/2417 is merged
 -  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "adobe-type-tools";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1knh428af0lvzijvd72i30jcvx9n6ga0hai69kxg8386jdpmmvkg";
-+    sha256 = "125nx7accvbk626qlfar90va1995kp9qfrz6a978q4kv2kk37xai";
-     fetchSubmodules = true; # data dir for tests
+     owner  = pname;
+     repo   = pname;
+     rev    = version;
+-    sha256 = "sha256-xviNGFcb1wj5WuA6UxHpw3BkpdjSJL3fbsBytJacp8w=";
++    sha256 = "1y9f071bdl66rsx42j16j5v53h85xra5qlg860rz3m054s2rmin9";
    };
  
-@@ -34,10 +35,7 @@ buildPythonPackage rec {
-     pytest-cov
-     pytest-xdist
-   ];
--  disabledTests = [
--    # Test that fails on pytest >= v6
--    # https://github.com/adobe-type-tools/psautohint/issues/284#issuecomment-742800965
--    "test_hashmap_old_version"
-+  disabledTests = lib.optionals (!runAllTests) [
-     # Slow tests, reduces test time from ~5 mins to ~30s
-     "test_mmufo"
-     "test_flex_ufo"
-@@ -48,6 +46,10 @@ buildPythonPackage rec {
-     "test_otf"
-   ];
- 
-+  passthru.tests = {
-+    fullTestsuite = psautohint.override { runAllTests = true; };
-+  };
-+
-   meta = with lib; {
-     description = "Script to normalize the XML and other data inside of a UFO";
-     homepage = "https://github.com/adobe-type-tools/psautohint";
+   # all dependencies are optional, but
