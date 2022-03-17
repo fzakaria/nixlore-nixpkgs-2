@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wrap-gapps-hook: don't add data directories of icon dependencies into XDG_DATA_DIRS
-Date: Thu, 17 Mar 2022 05:33:42 +0000
-Message-ID: <163623.rc828768492@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 05:51:24 +0000
+Message-ID: <163623.rc828775215@nixpkgs.nixlore.dev>
 In-Reply-To: <163623.rc824271741@nixpkgs.nixlore.dev>
 References: <163623@nixpkgs.nixlore.dev> <163623.rc824271741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#discussion_r828768492
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#discussion_r828775215
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,22 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -### Icons {#ssec-gnome-icons}
 
-Could you please also move that last change into a separate paragraph, rather than putting it in the middle of the first one? That is, something like:
-
-````patch
--When an application uses icons, an icon theme should be available in `XDG_DATA_DIRS` during runtime. The package for the default, icon-less [hicolor-icon-theme](https://www.freedesktop.org/wiki/Software/icon-theme/) (should be propagated by every icon theme) contains [a setup hook](#ssec-gnome-hooks-hicolor-icon-theme) that will pick up icon themes from `buildInputs` and add their datadirs to `XDG_ICON_DIRS` environment variable (this is Nixpgks specific, not actually a XDG standard variable). In the rare case you need to use icons from dependencies (e.g. when an app forces an icon theme), you can use the following to pick them up:
-+When an application uses icons, an icon theme should be available in `XDG_DATA_DIRS` during runtime. The package for the default, icon-less [hicolor-icon-theme](https://www.freedesktop.org/wiki/Software/icon-theme/) (should be propagated by every icon theme) contains [a setup hook](#ssec-gnome-hooks-hicolor-icon-theme) that will pick up icon themes from `buildInputs` and add their datadirs to `XDG_ICON_DIRS` environment variable (this is Nixpgks specific, not actually a XDG standard variable). Unfortunately, relying on that would mean every user has to download the theme included in the package expression no matter their preference. For that reason, we leave the installation of icon theme on the user. If you use one of the desktop environments, you probably already have an icon theme installed.
-+
-+In the rare case you need to use icons from dependencies (e.g. when an app forces an icon theme), you can use the following to pick them up:
- 
- ```nix
-   buildInputs = [
-     pantheon.elementary-icon-theme
-   ];
-   preFixup = ''
-     gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS")
-   '';
- ```
- 
--Unfortunately, relying on that would mean every user has to download the theme included in the package expression no matter their preference. For that reason, we leave the installation of icon theme on the user. If you use one of the desktop environments, you probably already have an icon theme installed.
-````
+As far as I understand that, `relying on that` in the original text meant `relying on wrapper`, so having that text after the rare-case example preserves the meaning while moving it just after XDG_ICON_DIRS text makes it feel like relying on XDG_ICON_DIRS makes every user to download the theme :thinking:
