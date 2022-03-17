@@ -1,59 +1,65 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-daemon: workaround NixOS/nix#6285
-Date: Thu, 17 Mar 2022 22:11:23 +0000
-Message-ID: <164644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-daemon: workaround NixOS/nix#6285
+Date: Thu, 17 Mar 2022 22:11:24 +0000
+Message-ID: <164644.patch.0d198e7a52c7@nixpkgs.nixlore.dev>
+In-Reply-To: <164644@nixpkgs.nixlore.dev>
+References: <164644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164644/commits/0d198e7a52c71db7b607bbcab91b3b28f7786587
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-daemon.socket is used to socket-activate nix-daemon.service when
-/nix/var/nix/daemon-socket/socket is accessed.
+The Nix-provided `nix-daemon.socket` file has a
 
-Having a ConditionPathIsReadWrite on the /nix/var/nix/daemon-socket
-directory will cause systemd to just skip if it's not present yet.
+> ConditionPathIsReadWrite=/nix/var/nix/daemon-socket/socket
 
-    [ 237.187747] systemd[1]: Nix Daemon Socket was skipped because of a failed condition check (ConditionPathIsReadWrite=/nix/var/nix/daemon-socket).
+line, to skip that unit if /nix/var/nix/daemon-socket/socket is
+read-only (which is the case in some nixos-containers with that folder
+bind-ro-mounted from the host).
 
-As it's the nix-daemon itself that creates this directory, we're in a
-chicken-and-egg problem - as long as the folder isn't created,
-nix-daemon won't start (as it's only socket-activated), and the socket
-unit will get skipped, as the directory doesn't exist yet.
+In these cases, the unit was skipped.
 
-I think we don't actually want to skip starting the socket unit when the
-directory doesn't exist yet.
+Systemd 250 (rightfully) started to also skip in these cases:
 
-This has surfaced in the systemd 250 bump (which probably did apply some
-more rigid checks), where tests with containers that bind-mount
-/nix/var/nix/daemon-socket started to fail.
+> [ 237.187747] systemd[1]: Nix Daemon Socket was skipped because of a failed condition check (ConditionPathIsReadWrite=/nix/var/nix/daemon-socket).
 
-###### Description of changes
+However, systemd < 250 didn't skip if /nix/var/nix/daemon-socket/socket
+didn't /exist at all/, and we were relying on this bug in the case for
+fresh NixOS systems, to have /nix/var/nix/daemon-socket/socket created
+initially.
 
-###### Things done
+Move the creation of that folder to systemd-tmpfiles, by shipping an
+appropriate file in `${nixPackage}/lib/tmpfiles.d/nix-daemon.conf`
+(NixOS/nix#6285).
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+In the meantime, set a systemd tmpfiles rule manually in NixOS.
 
+This has been tested to still work with read-only bind-mounted
+/nix/var/nix/daemon-socket/socket in containers, it'll keep them
+read-only ;-)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164644
-base-commit: 6ae26bb3c8f192281581014f76c3115bf60d7d84
+ nixos/modules/services/misc/nix-daemon.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 2b21df91b82f..0c3435ce70b6 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -708,6 +708,14 @@ in
+ 
+     systemd.packages = [ nixPackage ];
+ 
++    # Will only work once https://github.com/NixOS/nix/pull/6285 is merged
++    # systemd.tmpfiles.packages = [ nixPackage ];
++
++    # Can be dropped for Nix > https://github.com/NixOS/nix/pull/6285
++    systemd.tmpfiles.rules = [
++      "d /nix/var/nix/daemon-socket 0755 root root - -"
++    ];
++
+     systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
+ 
+     systemd.services.nix-daemon =
