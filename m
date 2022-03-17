@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ydotool: unstable-2021-01-20 -> 1.0.1
-Date: Thu, 17 Mar 2022 14:25:05 +0000
-Message-ID: <164170.merged.1647527105@nixpkgs.nixlore.dev>
-In-Reply-To: <164170@nixpkgs.nixlore.dev>
-References: <164170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labels: only add labels
+Date: Thu, 17 Mar 2022 14:52:34 +0000
+Message-ID: <164517.c1070974471@nixpkgs.nixlore.dev>
+In-Reply-To: <164517@nixpkgs.nixlore.dev>
+References: <164517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164170
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164517#issuecomment-1070974471
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc6a2728bdce6512de49c78c6456535a2f07f4c7.
+They'd prefer the title-based labeling for BSD, so I'll close this and just remove those paths from the label config.
