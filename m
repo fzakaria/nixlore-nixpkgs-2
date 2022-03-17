@@ -1,34 +1,17 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] elementary-planner: fix build with vala 0.56
-Date: Thu, 17 Mar 2022 08:40:59 +0000
-Message-ID: <164555.patch.4d201e7ae5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <164555@nixpkgs.nixlore.dev>
-References: <164555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add python pandoc-xnos
+Date: Thu, 17 Mar 2022 08:42:07 +0000
+Message-ID: <164328.c1070541868@nixpkgs.nixlore.dev>
+In-Reply-To: <164328@nixpkgs.nixlore.dev>
+References: <164328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164555/commits/4d201e7ae5b53114ecc19e3a5268081adb9f70b3
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164328#issuecomment-1070541868
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/elementary-planner/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/office/elementary-planner/default.nix b/pkgs/applications/office/elementary-planner/default.nix
-index 2cb3efd8f308..54ad0753c72e 100644
---- a/pkgs/applications/office/elementary-planner/default.nix
-+++ b/pkgs/applications/office/elementary-planner/default.nix
-@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
-     substituteInPlace src/Application.vala \
-       --replace '"gtk-theme-name", "elementary"' '"gtk-theme-name", "io.elementary.stylesheet.blueberry"'
- 
-+    # Fix build with vala 0.56
-+    # https://github.com/alainm23/planner/pull/884
-+    substituteInPlace src/Application.vala \
-+      --replace "public const OptionEntry[] PLANNER_OPTIONS" "private const OptionEntry[] PLANNER_OPTIONS"
-+
-     chmod +x build-aux/meson/post_install.py
-     patchShebangs build-aux/meson/post_install.py
-   '';
+https://discourse.nixos.org/t/executable-nix-shell-for-directly-calling-a-binary-from-pip/18181/5
