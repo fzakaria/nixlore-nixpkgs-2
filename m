@@ -1,23 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
-Date: Thu, 17 Mar 2022 16:21:45 +0000
-Message-ID: <162374.rc829244619@nixpkgs.nixlore.dev>
-In-Reply-To: <162374.rc825279290@nixpkgs.nixlore.dev>
-References: <162374@nixpkgs.nixlore.dev> <162374.rc825279290@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 18:43:04 +0000
+Message-ID: <162374.merged.1647542584@nixpkgs.nixlore.dev>
+In-Reply-To: <162374@nixpkgs.nixlore.dev>
+References: <162374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#discussion_r829244619
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -55,7 +55,7 @@ in
->  , changelog ? null
->  , mainProgram ? null
->  , doCoverage ? false
-> -, doHaddock ? !(ghc.isHaLVM or false)
-> +, doHaddock ? !(ghc.isHaLVM or false) && ghc.hasHaddock
-
-Done.
+Merged into haskell-updates as 299bfb168e74945c9b642d0bf3d5efe370121440.
