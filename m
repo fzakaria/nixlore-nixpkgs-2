@@ -1,42 +1,85 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: clean up obsolete version checks
-Date: Thu, 17 Mar 2022 17:59:20 +0000
-Message-ID: <164618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: clean up obsolete version checks
+Date: Thu, 17 Mar 2022 17:59:21 +0000
+Message-ID: <164618.patch.41be82b79e98@nixpkgs.nixlore.dev>
+In-Reply-To: <164618@nixpkgs.nixlore.dev>
+References: <164618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164618/commits/41be82b79e9891369aea330999be43e852a635d1
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 These checks are all redundant with the check for Nix ≥2.2 in
 default.nix.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164618
-base-commit: dd8cebebbf0f9352501f251ac37b851d947f92dc
+ pkgs/build-support/fetchipfs/default.nix     | 2 --
+ pkgs/build-support/fetchurl/default.nix      | 2 --
+ pkgs/build-support/nix-gitignore/default.nix | 6 ------
+ pkgs/top-level/all-packages.nix              | 1 -
+ 4 files changed, 11 deletions(-)
+
+diff --git a/pkgs/build-support/fetchipfs/default.nix b/pkgs/build-support/fetchipfs/default.nix
+index 7a66999ec569..0cbb094d6003 100644
+--- a/pkgs/build-support/fetchipfs/default.nix
++++ b/pkgs/build-support/fetchipfs/default.nix
+@@ -17,8 +17,6 @@
+ , preferLocalBuild ? true
+ }:
+ 
+-assert sha512 != "" -> builtins.compareVersions "1.11" builtins.nixVersion <= 0;
+-
+ let
+ 
+   hasHash = (outputHash != "" && outputHashAlgo != "")
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 776089dab999..dcab471fc839 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -100,8 +100,6 @@ in
+ , nativeBuildInputs ? [ ]
+ }:
+ 
+-assert sha512 != "" -> builtins.compareVersions "1.11" builtins.nixVersion <= 0;
+-
+ let
+   urls_ =
+     if urls != [] && url == "" then
+diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
+index 497dcb0660b0..d55465302e44 100644
+--- a/pkgs/build-support/nix-gitignore/default.nix
++++ b/pkgs/build-support/nix-gitignore/default.nix
+@@ -12,11 +12,6 @@ with builtins;
+ let
+   debug = a: trace a a;
+   last = l: elemAt l ((length l) - 1);
+-
+-  throwIfOldNix = let required = "2.0"; in
+-    if compareVersions nixVersion required == -1
+-    then throw "nix (v${nixVersion} =< v${required}) is too old for nix-gitignore"
+-    else true;
+ in rec {
+   # [["good/relative/source/file" true] ["bad.tmpfile" false]] -> root -> path
+   filterPattern = patterns: root:
+@@ -31,7 +26,6 @@ in rec {
+ 
+   # string -> [[regex bool]]
+   gitignoreToPatterns = gitignore:
+-    assert throwIfOldNix;
+     let
+       # ignore -> bool
+       isComment = i: (match "^(#.*|$)" i) != null;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f1584e5c0d94..d59ace12206e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33699,7 +33699,6 @@ with pkgs;
+ 
+   nix-repl = throw (
+     "nix-repl has been removed because it's not maintained anymore, " +
+-    (lib.optionalString (!lib.versionAtLeast "2" (lib.versions.major builtins.nixVersion)) "ugrade your Nix installation to a newer version and ") +
+     "use `nix repl` instead. Also see https://github.com/NixOS/nixpkgs/pull/44903"
+   );
+ 
