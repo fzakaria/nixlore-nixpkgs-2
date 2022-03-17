@@ -1,15 +1,17 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: allow grouping derivations into explicit layers
-Date: Wed, 16 Mar 2022 21:23:08 +0000
-Message-ID: <157670.closed.1647465788@nixpkgs.nixlore.dev>
-In-Reply-To: <157670@nixpkgs.nixlore.dev>
-References: <157670@nixpkgs.nixlore.dev>
+Subject: Re: DVC 2.9.3 has a bug in the dvc daemon patch
+Date: Thu, 17 Mar 2022 10:43:39 +0000
+Message-ID: <157998.c1070777135@nixpkgs.nixlore.dev>
+In-Reply-To: <157998@nixpkgs.nixlore.dev>
+References: <157998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157670
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157998#issuecomment-1070777135
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There is a bit of a chain to get it working again. The next `staging` merge will bring us a step closer as `gpgme` will get support for Python 3.10 and will allow us to update `scmrepo`.
+
+Unfortunately, it can't be fixed in `staging` at the moment because `gfortran` has issues.
