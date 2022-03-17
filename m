@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wrap-gapps-hook: don't add data directories of icon dependencies into XDG_DATA_DIRS
-Date: Thu, 17 Mar 2022 13:40:06 +0000
-Message-ID: <163623.r913157966@nixpkgs.nixlore.dev>
-In-Reply-To: <163623@nixpkgs.nixlore.dev>
-References: <163623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kn: 1.3.0 -> 1.3.1
+Date: Thu, 17 Mar 2022 14:10:12 +0000
+Message-ID: <164028.r913191644@nixpkgs.nixlore.dev>
+In-Reply-To: <164028@nixpkgs.nixlore.dev>
+References: <164028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#pullrequestreview-913157966
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164028#pullrequestreview-913191644
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks.
+LGTM
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
