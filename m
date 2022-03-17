@@ -1,31 +1,42 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshping: fix static build
-Date: Thu, 17 Mar 2022 15:16:25 +0000
-Message-ID: <164605.patch.b3421722c2d0@nixpkgs.nixlore.dev>
-In-Reply-To: <164605@nixpkgs.nixlore.dev>
-References: <164605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2022-03-15 -> 2022-03-22
+Date: Thu, 17 Mar 2022 15:20:31 +0000
+Message-ID: <164606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164605/commits/b3421722c2d0e27afd07c4730f1bc33c719de1ff
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164606
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sshping/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
+update to 2022-03-22
 
-diff --git a/pkgs/tools/networking/sshping/default.nix b/pkgs/tools/networking/sshping/default.nix
-index 13abba539ac5..5d8e136082d9 100644
---- a/pkgs/tools/networking/sshping/default.nix
-+++ b/pkgs/tools/networking/sshping/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libssh ];
- 
-   buildPhase = ''
--      $CXX -Wall -I ext/ -o bin/sshping src/sshping.cxx -lssh
-+      $CXX -Wall -I ext/ -o bin/sshping src/sshping.cxx -lssh -lz -lcrypto
-     '';
- 
-   installPhase = ''
+https://github.com/offensive-security/exploitdb/commit/62c4c0421ca78f0b8aca89a47eae4e4d13043d22
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164606
+base-commit: b5291965977c70eab99963b57ec158884654049a
