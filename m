@@ -1,43 +1,53 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.fonttools: 4.29.1 -> 4.30.0
-Date: Thu, 17 Mar 2022 22:33:18 +0000
-Message-ID: <164645.patch.908b53db8891@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.afdko: 3.7.1 -> 3.8.0
+Date: Thu, 17 Mar 2022 22:33:19 +0000
+Message-ID: <164645.patch.113a87cd27ec@nixpkgs.nixlore.dev>
 In-Reply-To: <164645@nixpkgs.nixlore.dev>
 References: <164645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164645/commits/908b53db88911588032193d7f6c9119de9ae8e73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164645/commits/113a87cd27ec0b08a4c323ad7b868c3bf6b96d8c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fonttools/fonttools/releases/tag/4.30.0
+https://github.com/adobe-type-tools/afdko/blob/develop/NEWS.md#380-released-2022-02-03
 ---
- pkgs/development/python-modules/fonttools/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/afdko/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index 84f2edb72102..a70dfef00541 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -17,16 +17,15 @@
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index 66f12ffd54b0..55c7f56ea43c 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -13,13 +13,13 @@
  
  buildPythonPackage rec {
-   pname = "fonttools";
--  version = "4.29.1";
-+  version = "4.30.0";
+   pname = "afdko";
+-  version = "3.7.1";
++  version = "3.8.0";
  
--  # Bump to 3.7 when https://github.com/fonttools/fonttools/pull/2417 is merged
 -  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
-     rev    = version;
--    sha256 = "sha256-xviNGFcb1wj5WuA6UxHpw3BkpdjSJL3fbsBytJacp8w=";
-+    sha256 = "1y9f071bdl66rsx42j16j5v53h85xra5qlg860rz3m054s2rmin9";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "05hj2mw3ppfjaig5zdk5db9vfrbbq5gmv5rzggmvvrj0yyfpr0pd";
++    sha256 = "1404jdwyv16mri5jh6qly63nli2iw9yq2nn37h8iqvlbawfbjj0p";
    };
  
-   # all dependencies are optional, but
+   format = "pyproject";
+@@ -40,12 +40,6 @@ buildPythonPackage rec {
+ 
+     # Use antlr4 runtime from nixpkgs and link it dynamically
+     ./use-dynamic-system-antlr4-runtime.patch
+-
+-    # Fix compatibility with latest fonttools.
+-    (fetchpatch {
+-      url = "https://github.com/adobe-type-tools/afdko/commit/120752c50a562e4f6c12ff4be1e3bd96ed664e82.patch";
+-      sha256 = "RDGIpNAuCmK+zqZOeOK7ddCjr9BuqPpcnbnxdtoE48M=";
+-    })
+   ];
+ 
+   # setup.py will always (re-)execute cmake in buildPhase
