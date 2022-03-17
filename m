@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: update electron_15 -> electron_17
-Date: Thu, 17 Mar 2022 04:09:35 +0000
-Message-ID: <164505.merged.1647490175@nixpkgs.nixlore.dev>
-In-Reply-To: <164505@nixpkgs.nixlore.dev>
-References: <164505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gaphas: 3.5.0 -> 3.5.1
+Date: Thu, 17 Mar 2022 04:10:05 +0000
+Message-ID: <164447.c1070305490@nixpkgs.nixlore.dev>
+In-Reply-To: <164447@nixpkgs.nixlore.dev>
+References: <164447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164505
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164447#issuecomment-1070305490
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4409c9afbd4c0cac688578a173a53cbf6a273aa2.
+Breaks gaphor. Need to check this manually.
