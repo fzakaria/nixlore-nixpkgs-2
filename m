@@ -1,46 +1,19 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 99.0.4844.51 -> 99.0.4844.74
-Date: Thu, 17 Mar 2022 06:55:27 +0000
-Message-ID: <164542.patch.7156c46f23da@nixpkgs.nixlore.dev>
-In-Reply-To: <164542@nixpkgs.nixlore.dev>
-References: <164542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: add withGnome option (defaults to true on Linux)
+Date: Thu, 17 Mar 2022 06:58:42 +0000
+Message-ID: <164156.c1070384547@nixpkgs.nixlore.dev>
+In-Reply-To: <164156@nixpkgs.nixlore.dev>
+References: <164156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164542/commits/7156c46f23da1c69be6796055d6a824196baa468
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164156#issuecomment-1070384547
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Edit: when I wrote the comment below I thought I was replying in [my other gnome PR, which adds dbusSupport](https://github.com/NixOS/nixpkgs/pull/164157).
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 4de0ecc53772..d71faf6a51e7 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "99.0.4844.51",
--    "sha256": "1qxsn8zvvvsnn0k7nn606rhaial8ikrlfh175msqpp50xibjxicp",
--    "sha256bin64": "04kqfppa88g2q54vp53avyyhqzrxljz49p4wqk76kq7fz2rm94x1",
-+    "version": "99.0.4844.74",
-+    "sha256": "165vzxv3xi4r9ia3qnqsr4p9ai0344w1pnq03c6jdq7x613lcprd",
-+    "sha256bin64": "1xzr7qv4rcardl3apr8w22dn81lzqkklhp26qqlbdcylacqqji04",
-     "deps": {
-       "gn": {
-         "version": "2022-01-10",
-@@ -56,8 +56,8 @@
-         "sha256": "1103lf38h7412949j6nrk48m2vv2rrxacn42sjg33lg88nyv7skv"
-       },
-       "ungoogled-patches": {
--        "rev": "99.0.4844.51-1",
--        "sha256": "0rs10jrng63lk4xgnqpgc8zxaj6lp70csbx6r0ihpv4z3rdn37va"
-+        "rev": "99.0.4844.74-1",
-+        "sha256": "1ki517fi55rz7ib2sq0q6gw1w1m2j4yakkpcgpmgvapg05s3zg7m"
-       }
-     }
-   }
+> @a-m-joseph what's the change in closure size ?
+
+~~By default no change, since `dbusSupport` is on-by-default.~~  Sorry, I was thinking about `dbusSupport`.  For `!withGnome` the closure size goes from 487.4M to 486.1M -- less than 0.3%.  So, disk space is not the motivation here.
