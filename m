@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elementary-planner: hardcoded themes & vala 0.56 fixes
-Date: Thu, 17 Mar 2022 08:56:46 +0000
-Message-ID: <164555.c1070560435@nixpkgs.nixlore.dev>
-In-Reply-To: <164555@nixpkgs.nixlore.dev>
-References: <164555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 4.0.0 -> 4.1.0
+Date: Thu, 17 Mar 2022 09:01:21 +0000
+Message-ID: <164539.merged.1647507681@nixpkgs.nixlore.dev>
+In-Reply-To: <164539@nixpkgs.nixlore.dev>
+References: <164539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164555#issuecomment-1070560435
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164539
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 17b0f2d6edcdae04f42e0dcddaa43360171ae1f0.
