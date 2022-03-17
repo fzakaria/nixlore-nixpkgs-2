@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: remove unneeded gtk2 dependency
-Date: Thu, 17 Mar 2022 21:46:42 +0000
-Message-ID: <164215.merged.1647553602@nixpkgs.nixlore.dev>
-In-Reply-To: <164215@nixpkgs.nixlore.dev>
-References: <164215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish: 7.0.2 -> 7.1.0
+Date: Thu, 17 Mar 2022 21:51:53 +0000
+Message-ID: <164526.c1071569264@nixpkgs.nixlore.dev>
+In-Reply-To: <164526@nixpkgs.nixlore.dev>
+References: <164526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164215
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164526#issuecomment-1071569264
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53c25e872163ccbf1362dbec5fff4432046b365c.
+[This](https://varnish-cache.org/releases/index.html) is the best source I've found for EOL dates, so far.
