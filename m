@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.check-manifest: 0.47 -> 0.48
-Date: Thu, 17 Mar 2022 08:19:11 +0000
-Message-ID: <164399.r912776516@nixpkgs.nixlore.dev>
-In-Reply-To: <164399@nixpkgs.nixlore.dev>
-References: <164399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.16.3 -> 1.16.4
+Date: Thu, 17 Mar 2022 08:19:12 +0000
+Message-ID: <164171.r912776522@nixpkgs.nixlore.dev>
+In-Reply-To: <164171@nixpkgs.nixlore.dev>
+References: <164171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164399#pullrequestreview-912776516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164171#pullrequestreview-912776522
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
