@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: remove ncurses flag
-Date: Thu, 17 Mar 2022 09:15:03 +0000
-Message-ID: <164524.c1070595102@nixpkgs.nixlore.dev>
-In-Reply-To: <164524@nixpkgs.nixlore.dev>
-References: <164524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.7.5 -> 0.7.6
+Date: Thu, 17 Mar 2022 09:18:25 +0000
+Message-ID: <164519.c1070601124@nixpkgs.nixlore.dev>
+In-Reply-To: <164519@nixpkgs.nixlore.dev>
+References: <164519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164524#issuecomment-1070595102
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164519#issuecomment-1070601124
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`comm -12 <(git grep -l python | sort) <(git grep -l "ncurses" | sort)` can be used for a rough identification. But unfortunately it will still be a lot of manual work.
+Result of `nixpkgs-review pr 164519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is probably best to first have this PR merged so that we can benefit from the binary cache when trying to remove `ncurses` from packages on the list and testing if they still build.
+  1 package built:
+
+- boundary
