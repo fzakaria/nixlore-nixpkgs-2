@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-telegram: 0.11.1 -> 0.11.2
-Date: Thu, 17 Mar 2022 09:00:48 +0000
-Message-ID: <162726.merged.1647507648@nixpkgs.nixlore.dev>
-In-Reply-To: <162726@nixpkgs.nixlore.dev>
-References: <162726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfaview: 8.37.0 -> 8.39.0
+Date: Thu, 17 Mar 2022 14:25:23 +0000
+Message-ID: <162954.c1070965349@nixpkgs.nixlore.dev>
+In-Reply-To: <162954@nixpkgs.nixlore.dev>
+References: <162954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162726
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162954#issuecomment-1070965349
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edf215f2eea63180c0307eaae7125a925c5a88ad.
+#164319 was already merged.
