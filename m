@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: Allow overriding installed plug-ins
-Date: Thu, 17 Mar 2022 03:39:19 +0000
-Message-ID: <164531.rc828727438@nixpkgs.nixlore.dev>
-In-Reply-To: <164531.patch.d2efc3ef7040@nixpkgs.nixlore.dev>
-References: <164531@nixpkgs.nixlore.dev> <164531.patch.d2efc3ef7040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudnn: 8.3.0 -> 8.3.2
+Date: Thu, 17 Mar 2022 03:42:32 +0000
+Message-ID: <164338.rc828728577@nixpkgs.nixlore.dev>
+In-Reply-To: <164338.rc828532771@nixpkgs.nixlore.dev>
+References: <164338@nixpkgs.nixlore.dev> <164338.rc828532771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164531#discussion_r828727438
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164338#discussion_r828728577
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -227,13 +224,28 @@ in {
+> diff --git a/pkgs/development/libraries/science/math/cudnn/default.nix b/pkgs/development/libraries/science/math/cudnn/default.nix
+> @@ -1,77 +1,120 @@
 > [...]
-> +                  ''
-> +                    Package ‘${p.name}’, is not a NetworkManager plug-in.
-> +                    Those need to have a ‘networkManagerPlugin’ attribute.
-> +                  '';
-> +            };
-> +          in
-> +          types.listOf networkManagerPluginPackage;
->          default = [ ];
+> +        "10.1" = "sha256-fq7IA5osMKsLx1jTA1iHZ2k972v0myJIWiwAvy4TbLM=";
+> +      }."${cudatoolkit.majorVersion}";
+> +    };
+>    };
+> +  cudnn_7_6_cudatoolkit_10_1 = cudnn_7_6_cudatoolkit_10_0.override { cudatoolkit = cudatoolkit_10_1; };
+>  
+> -  cudnn_7_6_cudatoolkit_10 = cudnn_7_6_cudatoolkit_10_2;
+> +  cudnn_7_6_cudatoolkit_10 = cudnn_7_6_cudatoolkit_10_0.override { cudatoolkit = cudatoolkit_10; };
 
-it might be helpful to add a defaultText listing the plugins added by default. if the docs say `Default: [ ]` we'd assume that no plugins would be loaded, which is not what's happening.
+done in https://github.com/NixOS/nixpkgs/pull/164338/commits/7618e2eab4cb8c1c536b2b660d4c47d818a50e8a
