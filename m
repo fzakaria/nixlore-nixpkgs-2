@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: init at 2.6.1
-Date: Wed, 16 Mar 2022 20:31:47 +0000
-Message-ID: <163518.merged.1647462707@nixpkgs.nixlore.dev>
-In-Reply-To: <163518@nixpkgs.nixlore.dev>
-References: <163518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
+Date: Thu, 17 Mar 2022 12:13:33 +0000
+Message-ID: <163477.c1070849248@nixpkgs.nixlore.dev>
+In-Reply-To: <163477@nixpkgs.nixlore.dev>
+References: <163477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163518
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#issuecomment-1070849248
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac173c1893baf9ca408b19b62adabb29e0c2a1c.
+waiting for the next release soon to clean this up and undraft
