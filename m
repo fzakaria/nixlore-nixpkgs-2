@@ -1,42 +1,47 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monitor: 0.12.0 -> 0.13.0
-Date: Thu, 17 Mar 2022 01:35:14 +0000
-Message-ID: <164522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monitor: 0.12.0 -> 0.13.0
+Date: Thu, 17 Mar 2022 01:35:15 +0000
+Message-ID: <164522.patch.6ea480daa5f8@nixpkgs.nixlore.dev>
+In-Reply-To: <164522@nixpkgs.nixlore.dev>
+References: <164522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164522/commits/6ea480daa5f8813a160d1c05257cf1e9cdfedc90
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/stsdc/monitor/compare/0.12.0...0.13.0
-https://github.com/stsdc/monitor/releases/tag/0.13.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164522
-base-commit: 398b99444ac5ef9446e18af44f7d2d3bec2cc4b2
+ pkgs/applications/system/monitor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
+index 653d727525e8..5de6e1165dc4 100644
+--- a/pkgs/applications/system/monitor/default.nix
++++ b/pkgs/applications/system/monitor/default.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monitor";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stsdc";
+     repo = "monitor";
+     rev = version;
+-    sha256 = "1fv98yz9393ddp0k96bwbgccy6x9dmmg8g1pjd3xs6m4c1bnvfc7";
++    sha256 = "sha256-qwx60cp3Q6PL1iwRP+M9Rtmxcis0EByi8fk13H4cXfc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/stsdc/monitor";
+     maintainers = with maintainers; [ xiorcale ] ++ teams.pantheon.members;
+     platforms = platforms.linux;
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     mainProgram = "com.github.stsdc.monitor";
+   };
+ }
