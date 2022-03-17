@@ -1,15 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcrypt.so.1: support newer hash types via libxcrypt
-Date: Tue, 22 Feb 2022 17:58:58 +0000
-Message-ID: <112371.c1048064836@nixpkgs.nixlore.dev>
-In-Reply-To: <112371@nixpkgs.nixlore.dev>
-References: <112371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
+Date: Thu, 17 Mar 2022 15:50:30 +0000
+Message-ID: <112083.c1071003639@nixpkgs.nixlore.dev>
+In-Reply-To: <112083@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112371#issuecomment-1048064836
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-1071003639
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I use a quick and dirty overlay on the daily but I am not working on a proper solution. I think broadly the action plan is correct.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-developer-role-antithesis-startup-on-site-in-dc-area/18234/1
