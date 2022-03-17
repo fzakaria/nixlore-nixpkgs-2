@@ -1,17 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python pandoc-xnos
-Date: Thu, 17 Mar 2022 11:08:53 +0000
-Message-ID: <164328.r912974394@nixpkgs.nixlore.dev>
-In-Reply-To: <164328@nixpkgs.nixlore.dev>
-References: <164328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-wormhole-rs: init at 0.3.0
+Date: Thu, 17 Mar 2022 11:22:54 +0000
+Message-ID: <164476.rc829014002@nixpkgs.nixlore.dev>
+In-Reply-To: <164476.rc828983185@nixpkgs.nixlore.dev>
+References: <164476@nixpkgs.nixlore.dev> <164476.rc828983185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164328#pullrequestreview-912974394
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164476#discussion_r829014002
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please create a commit per module with `python3Packages.xxx: init at x.x.x`?
+> diff --git a/pkgs/tools/networking/magic-wormhole-rs/default.nix b/pkgs/tools/networking/magic-wormhole-rs/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  cargoPatches = [ ./Cargo.toml.patch ];
+> +  cargoSha256 = "sha256-DG1kyukgzDbolX9Mg9hK1TRyzIWbAX6f54jSM8clj/c=";
+> +
+> +  # all tests involve networking and are bound fail
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "This is a Rust port of the Python version";
 
-The comments are also valid for the other modules.
+I'd like to keep it the same as the upstream project description.
+
+```suggestion
+    description = "Rust implementation of Magic Wormhole, with new features and enhancements";
+```
