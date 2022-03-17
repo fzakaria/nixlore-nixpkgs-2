@@ -1,13 +1,13 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wrap-gapps-hook: don't add data directories of icon dependencies into XDG_DATA_DIRS
-Date: Thu, 17 Mar 2022 05:51:24 +0000
-Message-ID: <163623.rc828775215@nixpkgs.nixlore.dev>
+Date: Thu, 17 Mar 2022 06:16:27 +0000
+Message-ID: <163623.rc828785724@nixpkgs.nixlore.dev>
 In-Reply-To: <163623.rc824271741@nixpkgs.nixlore.dev>
 References: <163623@nixpkgs.nixlore.dev> <163623.rc824271741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#discussion_r828775215
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163623#discussion_r828785724
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -### Icons {#ssec-gnome-icons}
 
-As far as I understand that, `relying on that` in the original text meant `relying on wrapper`, so having that text after the rare-case example preserves the meaning while moving it just after XDG_ICON_DIRS text makes it feel like relying on XDG_ICON_DIRS makes every user to download the theme :thinking:
+Yeah, it meant `relying on wrapper (specifically, on picking up an icon theme from buildInputs into the wrapper)`. Currently it is ordered 1. describe hook 2. mention rare exception 3. mention why it is not used as one might expect. Going from general to specifice (i.e. swapping 2. and 3. makes more sense to me). Though I agree that the wording could be better.
