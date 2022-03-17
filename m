@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ettom" <ettom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dosfstools: 4.1 -> 4.2
-Date: Thu, 17 Mar 2022 19:22:35 +0000
-Message-ID: <163074.merged.1647544955@nixpkgs.nixlore.dev>
-In-Reply-To: <163074@nixpkgs.nixlore.dev>
-References: <163074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zeyple: init at cc125b7
+Date: Thu, 17 Mar 2022 21:31:48 +0000
+Message-ID: <163082.rc829529508@nixpkgs.nixlore.dev>
+In-Reply-To: <163082.rc823318250@nixpkgs.nixlore.dev>
+References: <163082@nixpkgs.nixlore.dev> <163082.rc823318250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163074
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163082#discussion_r829529508
+X-GitHub-Login: ettom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd207d6bda55605113fc20ebd0c8ab6fb0fa60c9.
+> diff --git a/pkgs/misc/zeyple/default.nix b/pkgs/misc/zeyple/default.nix
+> @@ -0,0 +1,28 @@
+> +{ pkgs, lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "zeyple";
+> +  version = "cc125b7";
+
+No response from them yet. Could we move forward with this, regardless?
