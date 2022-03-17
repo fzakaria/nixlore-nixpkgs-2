@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velero: 1.8.0 -> 1.8.1
-Date: Thu, 17 Mar 2022 13:42:50 +0000
-Message-ID: <164510.merged.1647524570@nixpkgs.nixlore.dev>
-In-Reply-To: <164510@nixpkgs.nixlore.dev>
-References: <164510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaw: 20200922 -> 20220315
+Date: Thu, 17 Mar 2022 13:59:10 +0000
+Message-ID: <164375.c1070957079@nixpkgs.nixlore.dev>
+In-Reply-To: <164375@nixpkgs.nixlore.dev>
+References: <164375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164510
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164375#issuecomment-1070957079
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877eb10cfbdb3e3d54bdc7a7f6fd3c4b4e6396da.
+Hi @SuperSandro2000, you just merged the initial version of `gaw` a couple of days ago. In the mean time I've found a bug, discussed it with the author and he released an update fixing it.
