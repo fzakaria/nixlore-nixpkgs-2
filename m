@@ -1,36 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp2: only run tests on GNU
-Date: Thu, 17 Mar 2022 16:18:28 +0000
-Message-ID: <164608.patch.0a37c78ad406@nixpkgs.nixlore.dev>
-In-Reply-To: <164608@nixpkgs.nixlore.dev>
-References: <164608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcompare: 4.4.0.25886 -> 4.4.2.26348
+Date: Thu, 17 Mar 2022 16:24:23 +0000
+Message-ID: <164609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164608/commits/0a37c78ad406c5b1350d3fad015dd923946efb39
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164609
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes pkgsMusl.nghttp2.
+###### Description of changes
 
-Fixes: 32dbdc4388b ("nghttp2: 1.43.0 -> 1.47.0")
+https://www.scootersoftware.com/download.php?zz=v4changelog
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/nghttp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-index 4f22047c5a99..01df15c0a831 100644
---- a/pkgs/development/libraries/nghttp2/default.nix
-+++ b/pkgs/development/libraries/nghttp2/default.nix
-@@ -13,8 +13,8 @@
- , enableJemalloc ? false, jemalloc ? null
- , enablePython ? false, python ? null, cython ? null, ncurses ? null, setuptools ? null
- 
--# Unit tests ; on Darwin CUnit brings an additional dependency on ncurses which is inconvenient here
--, enableTests ? (!stdenv.isDarwin), cunit ? null, tzdata ? null
-+# Unit tests ; we have to set TZDIR, which is a GNUism.
-+, enableTests ? stdenv.hostPlatform.isGnu, cunit ? null, tzdata ? null
- 
- # downstream dependencies, for testing
- , curl
+GitHub: https://github.com/NixOS/nixpkgs/pull/164609
+base-commit: 9858da4185cd83b6a00bbf737d6dd8ad8ac84a76
