@@ -1,31 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole-rs: init at 0.3.0
-Date: Thu, 17 Mar 2022 11:22:54 +0000
-Message-ID: <164476.rc829014002@nixpkgs.nixlore.dev>
-In-Reply-To: <164476.rc828983185@nixpkgs.nixlore.dev>
-References: <164476@nixpkgs.nixlore.dev> <164476.rc828983185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix vendor conditional
+Date: Thu, 17 Mar 2022 11:24:59 +0000
+Message-ID: <164415.merged.1647516299@nixpkgs.nixlore.dev>
+In-Reply-To: <164415@nixpkgs.nixlore.dev>
+References: <164415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164476#discussion_r829014002
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164415
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/magic-wormhole-rs/default.nix b/pkgs/tools/networking/magic-wormhole-rs/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  cargoPatches = [ ./Cargo.toml.patch ];
-> +  cargoSha256 = "sha256-DG1kyukgzDbolX9Mg9hK1TRyzIWbAX6f54jSM8clj/c=";
-> +
-> +  # all tests involve networking and are bound fail
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "This is a Rust port of the Python version";
-
-I'd like to keep it the same as the upstream project description.
-
-```suggestion
-    description = "Rust implementation of Magic Wormhole, with new features and enhancements";
-```
+Merged into staging as b6aa99a8d2a1eadecb13c4e1887489c4850cfb09.
