@@ -1,31 +1,62 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/nixos-enter: fix resolv.conf error handling
-Date: Fri, 18 Mar 2022 16:33:53 +0000
-Message-ID: <164735.patch.1ee3d9477ba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nixos-enter: cleanup resolv.conf handling
+Date: Fri, 18 Mar 2022 16:33:54 +0000
+Message-ID: <164735.patch.69cff425e665@nixpkgs.nixlore.dev>
 In-Reply-To: <164735@nixpkgs.nixlore.dev>
 References: <164735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164735/commits/1ee3d9477ba01dbc3545de8cb321005dd1c7b37f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164735/commits/69cff425e6654786fdacbdc495a4f560fcdc7c61
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-enter.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/installer/tools/nixos-enter.sh | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
-index 115b3d7a7c5e..d69b50a8e279 100644
+index d69b50a8e279..89beeee7cf9e 100644
 --- a/nixos/modules/installer/tools/nixos-enter.sh
 +++ b/nixos/modules/installer/tools/nixos-enter.sh
-@@ -88,7 +88,7 @@ chroot_add_resolv_conf() {
-     mount --bind /etc/resolv.conf "$resolv_conf"
+@@ -63,29 +63,29 @@ mount --rbind /sys "$mountPoint/sys"
+ 
+ # modified from https://github.com/archlinux/arch-install-scripts/blob/bb04ab435a5a89cd5e5ee821783477bc80db797f/arch-chroot.in#L26-L52
+ chroot_add_resolv_conf() {
+-    local chrootdir=$1 resolv_conf=$1/etc/resolv.conf
++    local chrootDir="$1" resolvConf="$1/etc/resolv.conf"
+ 
+     [[ -e /etc/resolv.conf ]] || return 0
+ 
+     # Handle resolv.conf as a symlink to somewhere else.
+-    if [[ -L $chrootdir/etc/resolv.conf ]]; then
++    if [[ -L "$resolvConf" ]]; then
+       # readlink(1) should always give us *something* since we know at this point
+       # it's a symlink. For simplicity, ignore the case of nested symlinks.
+-      # We also ignore the possibility if `../`s escaping the root.
+-      resolv_conf=$(readlink "$chrootdir/etc/resolv.conf")
+-      if [[ $resolv_conf = /* ]]; then
+-        resolv_conf=$chrootdir$resolv_conf
++      # We also ignore the possibility of `../`s escaping the root.
++      resolvConf="$(readlink "$resolvConf")"
++      if [[ "$resolvConf" = /* ]]; then
++        resolvConf="$chrootDir$resolvConf"
+       else
+-        resolv_conf=$chrootdir/etc/$resolv_conf
++        resolvConf="$chrootDir/etc/$resolvConf"
+       fi
+     fi
+ 
+     # ensure file exists to bind mount over
+-    if [[ ! -f $resolv_conf ]]; then
+-      install -Dm644 /dev/null "$resolv_conf" || return 1
++    if [[ ! -f "$resolvConf" ]]; then
++      install -Dm644 /dev/null "$resolvConf" || return 1
+     fi
+ 
+-    mount --bind /etc/resolv.conf "$resolv_conf"
++    mount --bind /etc/resolv.conf "$resolvConf"
  }
  
--chroot_add_resolv_conf "$mountPoint" || print "ERROR: failed to set up resolv.conf"
-+chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf" >&2
- 
- (
-     # If silent, write both stdout and stderr of activation script to /dev/null
+ chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf" >&2
