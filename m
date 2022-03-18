@@ -1,15 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: declarative creation of buckets/groups/policies/users (#89559)
-Date: Fri, 18 Mar 2022 12:45:16 +0000
-Message-ID: <164235.c1072376431@nixpkgs.nixlore.dev>
-In-Reply-To: <164235@nixpkgs.nixlore.dev>
-References: <164235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnetCorePackages.*_6_0: 6.0.0 -> 6.0.3
+Date: Fri, 18 Mar 2022 14:39:36 +0000
+Message-ID: <164276.rc830064584@nixpkgs.nixlore.dev>
+In-Reply-To: <164276.patch.e7d2e92e32b6@nixpkgs.nixlore.dev>
+References: <164276@nixpkgs.nixlore.dev> <164276.patch.e7d2e92e32b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164235#issuecomment-1072376431
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164276#discussion_r830064584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse Hm, you might be right on that. The solution is not really declarative, do you have any proposal on how we could have s3 stuff like buckets, policies and users scripted in minio with nix? I have looked at the config files that get generated when you create these entities via the GUI, but I'm not sure how to create those from nix directly.
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+> @@ -62,6 +62,21 @@ let
+> [...]
+> +@@ -1,5 +1,5 @@
+> + {
+> +     "sdk": {
+> +-        "version": "6.0.100"
+> ++        "version": "6.0"
+> +     }
+> + }
+> +'';
+
+Why is this not a patch file or a substituteInPlace?
