@@ -1,34 +1,38 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lagrange:_1.11.1_=E2=86=92_1.12.0?=
-Date: Fri, 18 Mar 2022 19:07:00 +0000
-Message-ID: <164759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lagrange:_1.11.1_=E2=86=92_1.12.0?=
+Date: Fri, 18 Mar 2022 19:07:01 +0000
+Message-ID: <164759.patch.bbc6edfa3c73@nixpkgs.nixlore.dev>
+In-Reply-To: <164759@nixpkgs.nixlore.dev>
+References: <164759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164759/commits/bbc6edfa3c733ac9140a101ad240ea12365f02a3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/skyjake/lagrange/releases)
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164759
-base-commit: ee834e2efdc91c935ec0999969e6395fbf819b02
+ pkgs/applications/networking/browsers/lagrange/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+index 00d0bc8f6fd5..53d5733bb584 100644
+--- a/pkgs/applications/networking/browsers/lagrange/default.nix
++++ b/pkgs/applications/networking/browsers/lagrange/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lagrange";
+-  version = "1.11.1";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "skyjake";
+     repo = "lagrange";
+     rev = "v${version}";
+-    sha256 = "sha256-RrdD+G8DKOBm0TpmRQg1uMGNFAlAADFeK3h6oyo5RZ4=";
++    sha256 = "sha256-1eWd4En14p8E04kLWbsbJSEdjManQ87N/P3klFbUQx4=";
+     fetchSubmodules = true;
+   };
+ 
