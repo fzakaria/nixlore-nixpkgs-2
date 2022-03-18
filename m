@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia: Fix AMD APU for Prime Sync
-Date: Thu, 17 Mar 2022 04:53:00 +0000
-Message-ID: <153091.c1070324977@nixpkgs.nixlore.dev>
-In-Reply-To: <153091@nixpkgs.nixlore.dev>
-References: <153091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: Added nomachine server and rename to nomachine
+Date: Fri, 18 Mar 2022 14:27:36 +0000
+Message-ID: <153072.c1072463919@nixpkgs.nixlore.dev>
+In-Reply-To: <153072@nixpkgs.nixlore.dev>
+References: <153072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153091#issuecomment-1070324977
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153072#issuecomment-1072463919
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I think the next steps are adding configuration options for `serverConf` and `nodeConf` using [freeform modules](https://nixos.org/manual/nixos/stable/index.html#sec-freeform-modules) and `lib.generators.toKeyValue`, and figuring out the issue @austinbutler is seeing.
