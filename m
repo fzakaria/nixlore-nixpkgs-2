@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtwebengine fails to compile on master
-Date: Fri, 18 Mar 2022 17:21:52 +0000
-Message-ID: <164738.c1072624661@nixpkgs.nixlore.dev>
-In-Reply-To: <164738@nixpkgs.nixlore.dev>
-References: <164738@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.gi-adwaita build stuck
+Date: Fri, 18 Mar 2022 17:24:23 +0000
+Message-ID: <164686.c1072627663@nixpkgs.nixlore.dev>
+In-Reply-To: <164686@nixpkgs.nixlore.dev>
+References: <164686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164738#issuecomment-1072624661
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164686#issuecomment-1072627663
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't see any errors in the linked log.. but at the end (and in the snippet here) it looks like the compiler was killed (not an error with a clean exit), which suggests: out of memory (OOM) maybe? Those browser(-engine) builds can take a lot, especially if running many jobs at once.
+I have no clue what’s wrong here. Have you tried it on your local machine or is this just the hydra log?
