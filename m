@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust: add mips64el to list of bootstrap tarballs
-Date: Thu, 17 Mar 2022 21:51:25 +0000
-Message-ID: <162070.rc829540802@nixpkgs.nixlore.dev>
-In-Reply-To: <162070.patch.239cb0b66239@nixpkgs.nixlore.dev>
-References: <162070@nixpkgs.nixlore.dev> <162070.patch.239cb0b66239@nixpkgs.nixlore.dev>
+Date: Fri, 18 Mar 2022 02:04:26 +0000
+Message-ID: <162070.rc829642153@nixpkgs.nixlore.dev>
+In-Reply-To: <162070.rc829540802@nixpkgs.nixlore.dev>
+References: <162070@nixpkgs.nixlore.dev> <162070.rc829540802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162070#discussion_r829540802
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162070#discussion_r829642153
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    riscv64gc-unknown-linux-gnu
 > +  mips64el-unknown-linux-gnuabi64
 
-@a-m-joseph Please rebase this PR so it only adding this line.
+Done.
