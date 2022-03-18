@@ -1,102 +1,52 @@
-From: "Junji Hashimoto" <junji.hashimoto@gmail.com>
+From: "TuxCoder" <TuxCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tts: Switch from tensorboardx to torch.util.tensorboard
-Date: Fri, 18 Mar 2022 13:32:53 +0000
-Message-ID: <164712.patch.163450e36249@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seahub - add ipv6 support
+Date: Fri, 18 Mar 2022 13:51:45 +0000
+Message-ID: <164713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712/commits/163450e36249804cb57fced6e95d09bb86e84ca9
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164713
+X-GitHub-Login: TuxCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coqui-trainer/default.nix  | 21 +++++++++++++------
- pkgs/tools/audio/tts/default.nix              |  2 +-
- 2 files changed, 16 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/coqui-trainer/default.nix b/pkgs/development/python-modules/coqui-trainer/default.nix
-index de04e444e83a..3c447db0a0e1 100644
---- a/pkgs/development/python-modules/coqui-trainer/default.nix
-+++ b/pkgs/development/python-modules/coqui-trainer/default.nix
-@@ -1,15 +1,16 @@
- { lib
- , buildPythonPackage
-+, fetchpatch
- , fetchFromGitHub
-+, pythonAtLeast
- 
- , coqpit
- , fsspec
--, pytorch
-+, pytorch-bin
- 
- , pytestCheckHook
- , soundfile
--, tensorboardx
--, torchvision
-+, torchvision-bin
- }:
- 
- let
-@@ -20,6 +21,8 @@ buildPythonPackage {
-   inherit pname version;
-   format = "pyproject";
- 
-+  disabled = pythonAtLeast "3.10"; # https://github.com/coqui-ai/Trainer/issues/22
-+
-   src = fetchFromGitHub {
-     owner = "coqui-ai";
-     repo = "Trainer";
-@@ -27,12 +30,18 @@ buildPythonPackage {
-     hash = "sha256-NsgCh+N2qWmRkTOjXqisVCP5aInH2zcNz6lsnIfVLiY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/coqui-ai/Trainer/commit/07b447abf3290c8f2e5e723687b8a480b7382265.patch";
-+      sha256 = "0v1hl784d9rghkblcfwgzp0gg9d6r5r0yv2kapzdz2qymiajy7y2";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     coqpit
-     fsspec
--    pytorch
-+    pytorch-bin
-     soundfile
--    tensorboardx
-   ];
- 
-   # only one test and that requires training data from the internet
-@@ -40,7 +49,7 @@ buildPythonPackage {
- 
-   checkInputs = [
-     pytestCheckHook
--    torchvision
-+    torchvision-bin
-   ];
- 
-   pythonImportsCheck = [
-diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-index a7b0212a7b00..a15a29f9d574 100644
---- a/pkgs/tools/audio/tts/default.nix
-+++ b/pkgs/tools/audio/tts/default.nix
-@@ -57,6 +57,7 @@ python.pkgs.buildPythonApplication rec {
-         ''-e 's/${package}.*[<>=]+.*/${package}/g' \''
-       ) relaxedConstraints)}
-     requirements.txt
-+    sed -i '/tensorboardX/d' requirements.txt
-   '';
- 
-   nativeBuildInputs = with python.pkgs; [
-@@ -84,7 +85,6 @@ python.pkgs.buildPythonApplication rec {
-     pyworld
-     scipy
-     soundfile
--    tensorboardx
-     tensorflow
-     torchaudio-bin
-     tqdm
+This enables the AF_INET6 to allow ipv6 connections.
+In my case my testing setup(ipv6 only) oauth login was not working,
+also in the case of ipv6 first this should be added.
+
+###### Things done
+
+I only tested with the upsteam repo not with the fork.
+I added this to my config, should do the same as the PR:
+```
+systemd.services.seafile.serviceConfig.RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
+```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@greizgh
+I think you were working on this package can you take a look?
+Think this was only missing and not intentional.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164713
+base-commit: 1e6df25095097535a7370fc9afc5696dbe4b0242
