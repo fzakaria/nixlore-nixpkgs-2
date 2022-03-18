@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "barinov274" <barinov274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 7zz is licensed as unfree
-Date: Fri, 18 Mar 2022 04:47:20 +0000
-Message-ID: <163680.closed.1647578840@nixpkgs.nixlore.dev>
-In-Reply-To: <163680@nixpkgs.nixlore.dev>
-References: <163680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unigine-superposition: init at 1.1
+Date: Fri, 18 Mar 2022 05:32:35 +0000
+Message-ID: <163820.reopened.1647581555@nixpkgs.nixlore.dev>
+In-Reply-To: <163820@nixpkgs.nixlore.dev>
+References: <163820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163680
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163820
+X-GitHub-Login: barinov274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
