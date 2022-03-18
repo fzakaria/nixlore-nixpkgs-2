@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wrong and not configurable fontpath in `xwayland` used by `gdm`
-Date: Fri, 18 Mar 2022 09:31:54 +0000
-Message-ID: <155044.c1072233455@nixpkgs.nixlore.dev>
+Date: Fri, 18 Mar 2022 16:00:32 +0000
+Message-ID: <155044.c1072551061@nixpkgs.nixlore.dev>
 In-Reply-To: <155044@nixpkgs.nixlore.dev>
 References: <155044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155044#issuecomment-1072233455
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155044#issuecomment-1072551061
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In conclusion the xserver configuration passed trough the display-manager.service is ignored! So the problem is not with xfig, but with the xserver systemd configuration.
+`gdm` is now using `wayland` by default (and I'm using it). I checked with `strace` and it appears that `Xwayland` only reads the `xkb` configuration file, but is not looking for any other `X` configuration file.
 
-But that's the only configuration file! I don't think the display manager is ignoring it: nothing else would work without it.
-
-You could try using another display manager or `startx` to test this, but I'm pretty sure this is not the issue.
+This post came to the same conclusion https://unix.stackexchange.com/questions/433184/how-can-i-configure-xwayland-to-set-notrapsignals-to-the-correct-value.
