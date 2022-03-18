@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: 5.9 -> 5.9.1
-Date: Fri, 18 Mar 2022 16:52:30 +0000
-Message-ID: <161899.c1072599142@nixpkgs.nixlore.dev>
-In-Reply-To: <161899@nixpkgs.nixlore.dev>
-References: <161899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttchat: init at 0.1.6
+Date: Fri, 18 Mar 2022 17:10:59 +0000
+Message-ID: <161861.c1072615441@nixpkgs.nixlore.dev>
+In-Reply-To: <161861@nixpkgs.nixlore.dev>
+References: <161861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161899#issuecomment-1072599142
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161861#issuecomment-1072615441
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#164742 update request
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/782
