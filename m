@@ -1,99 +1,60 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: lua-unbound
-Date: Fri, 18 Mar 2022 07:42:21 +0000
-Message-ID: <164571.c1072106451@nixpkgs.nixlore.dev>
-In-Reply-To: <164571@nixpkgs.nixlore.dev>
-References: <164571@nixpkgs.nixlore.dev>
+Subject: KDE chromium based systems cannot attach files after sleep - report empty files everywhere
+Date: Fri, 18 Mar 2022 07:53:16 +0000
+Message-ID: <164685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164571#issuecomment-1072106451
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164685
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit doesn't work for me.
-With this change:
-```diff
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index d69546cdf07..a2ffc24c3ad 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -64,6 +64,7 @@ luasocket,,,,,,
- luasql-sqlite3,,,,,,vyp
- luassert,,,,,,
- luasystem,,,,,,
-+luaunbound,,,,,
- luautf8,,,,,,pstn
- luazip,,,,,,
- lua-yajl,,,,,,pstn
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 71d85a776bb..bffb8a4de20 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1944,6 +1944,31 @@ buildLuarocksPackage {
-   };
- }) {};
+### Describe the bug
 
-+luaunbound = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
-+, fetchurl, lua
-+}:
-+buildLuarocksPackage {
-+  pname = "luaunbound";
-+  version = "1.0.0-1";
-+  knownRockspec = (fetchurl {
-+    url    = "https://luarocks.org/manifests/zash/luaunbound-1.0.0-1.rockspec";
-+    sha256 = "sha256-dt+LIJBmnzgg2KcXHOf4QwzQO/psDA3tSbfIzNuKk/4=";
-+  }).outPath;
-+  src = fetchurl {
-+    url    = "https://code.zash.se/dl/luaunbound/luaunbound-1.0.0.tar.gz";
-+    sha256 = "sha256-beRapkwhzw7LzLc0t8HtqIc6YTW74UL781P3cqkHUNM=";
-+  };
-+
-+  disabled = (luaOlder "5.1") || (luaAtLeast "5.5");
-+  propagatedBuildInputs = [ lua ];
-+
-+  meta = with lib; {
-+    homepage = "https://www.zash.se/luaunbound.html";
-+    description = "A binding to libunbound";
-+    license.fullName = "MIT";
-+  };
-+}) {};
-+
- luautf8 = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
- , fetchurl, lua
- }:
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 9190f1fff86..8dbf11dc9a9 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -257,6 +257,12 @@ with prev;
-     ];
-   });
+Using KDE Plasma. When using chromium, chrome, brave or signal I experience the following behaviour:
+After sleep, I cannot anylonger attach files, however get everywhere the information that the files would be empty (which they are not).
 
-+  luaunbound = prev.lib.overrideLuarocks prev.luaunbound (drv: {
-+    buildInputs = [
-+      pkgs.unbound
-+    ];
-+  });
-+
-   luuid = (prev.lib.overrideLuarocks prev.luuid (drv: {
-     externalDeps = [
-       { name = "LIBUUID"; dep = pkgs.libuuid; }
-```
-Error build:
-```
-error: builder for '/nix/store/d8y05597wc1vah6ahdx22mm0prdacz54-lua5.2-luaunbound-1.0.0-1.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       > Error: Could not find library file for libunbound
-       >   No file libunbound.a in /nix/store/98d5pm4rwjvahyqcirhl0972c9l5nhj1-unbound-1.14.0/lib
-       >   No file libunbound.a in /nix/store/98d5pm4rwjvahyqcirhl0972c9l5nhj1-unbound-1.14.0/lib64
-       >   No file libunbound.so in /nix/store/98d5pm4rwjvahyqcirhl0972c9l5nhj1-unbound-1.14.0/lib
-       >   No file libunbound.so in /nix/store/98d5pm4rwjvahyqcirhl0972c9l5nhj1-unbound-1.14.0/lib64
-       >   No file matching libunbound.so.* in /nix/store/98d5pm4rwjvahyqcirhl0972c9l5nhj1-unbound-1.14.0/lib
-       >   No file matching libunbound.so.* in /nix/store/98d5pm4rwjvahyqcirhl0972c9l5nhj1-unbound-1.14.0/lib64
-       > You may have to install libunbound in your system and/or pass libunbound_DIR or libunbound_LIBDIR to the luarocks command.
-       > Example: luarocks install luaunbound libunbound_DIR=/usr/local
+On Firefox everything still works.
 
+The key distinction seems to be that firefox uses another file-picker (looks more bare-bones) while chromium based systems use the file-picker which looks more like dolphin.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install brave on kde plasma
+1. Have a fresh restart of your system
+1. open brave
+1. go to somewhere where you can upload a file (e.g. on wetransfer.com)
+1. check that you can attach files
+1. press sleep
+1. awake the system
+1. try again to upload the same file - it is zero size now
+
+### Expected behavior
+I would so lovely if file attachment just works
+
+### Screenshots
+outlook error
+![image](https://user-images.githubusercontent.com/4255480/158958907-86fdf3fd-8ffb-4a59-b895-c3fe421c4d19.png)
+
+
+### Notify maintainers
+@ttuegel it seems it has something todo with KDE file pickers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 5.16.10, NixOS, 21.11 (Porcupine)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.16`
+- channels(root): `"nixos-21.11.336538.64fc73bd74f, nixos-unstable-22.05pre342264.5b091d4fbe3"`
+- channels(MYUSERNAME_PLEASE_DONT_RECOMMEND_RUNNING_THINGS_WHICH_REVEAL_PRIVATE_INFORMATION): `"nixos-21.05.1226.f77036342e2"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164685
