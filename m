@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.20.1
-Date: Fri, 18 Mar 2022 09:07:27 +0000
-Message-ID: <164687.c1072214847@nixpkgs.nixlore.dev>
-In-Reply-To: <164687@nixpkgs.nixlore.dev>
-References: <164687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] perlPackages.NetSSLeay: add patch fixing build on macos monterey
+Date: Fri, 18 Mar 2022 09:09:21 +0000
+Message-ID: <164658.c1072216134@nixpkgs.nixlore.dev>
+In-Reply-To: <164658@nixpkgs.nixlore.dev>
+References: <164658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164687#issuecomment-1072214847
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164658#issuecomment-1072216134
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mmmm, and we wont be able to use it until it hits master. Even then you might want to wait a bit until its in the cache. Or you'll spend a bit of time building rust 1.59
-
-go 1.18 is on master but I didn't hit a cached build when building #164614
+Patch looks OK to me, doesn't bumping to 1.92 work in stable?
