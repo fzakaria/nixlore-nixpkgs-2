@@ -1,41 +1,91 @@
-From: "jmgilman" <jmgilman@users.noreply.github.com>
+From: "Joshua Gilman" <joshuagilman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.dunamai: init at 1.10.0
-Date: Fri, 18 Mar 2022 21:59:25 +0000
-Message-ID: <164784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dunamai: init at 1.10.0
+Date: Fri, 18 Mar 2022 21:59:26 +0000
+Message-ID: <164784.patch.fa9ee43d7f17@nixpkgs.nixlore.dev>
+In-Reply-To: <164784@nixpkgs.nixlore.dev>
+References: <164784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164784/commits/fa9ee43d7f17a3087f10065a9a07269313239231
 X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the [dunamai](https://github.com/mtkennerly/dunamai) python package.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164784
-base-commit: 648e29a94f8c3f89933a44aeb2a43d2eb2a71cd9
+ .../python-modules/dunamai/default.nix        | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dunamai/default.nix
+
+diff --git a/pkgs/development/python-modules/dunamai/default.nix b/pkgs/development/python-modules/dunamai/default.nix
+new file mode 100644
+index 000000000000..f4a24a7a7f8a
+--- /dev/null
++++ b/pkgs/development/python-modules/dunamai/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, poetry-core
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, importlib-metadata
++, packaging
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "dunamai";
++  version = "1.10.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "mtkennerly";
++    repo = "dunamai";
++    rev = "v${version}";
++    sha256 = "sha256-Sp0yfNkFwNc2qR9aSPteBqZcqRokM9whOVmduXVK3CI=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    packaging
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  # needs to be able to run dunami from PATH
++  preCheck = ''
++    export PATH=$PATH:$out/bin
++  '';
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "dunamai" ];
++
++  meta = with lib; {
++    description = "Dynamic version generation";
++    homepage = "https://github.com/mtkennerly/dunamai";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jmgilman ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 92da9eec9a6e..06c46f66ae74 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2502,6 +2502,8 @@ in {
+ 
+   dulwich = callPackage ../development/python-modules/dulwich { };
+ 
++  dunamai = callPackage ../development/python-modules/dunamai { };
++
+   dungeon-eos = callPackage ../development/python-modules/dungeon-eos { };
+ 
+   dwdwfsapi = callPackage ../development/python-modules/dwdwfsapi { };
