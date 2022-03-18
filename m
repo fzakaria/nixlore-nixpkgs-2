@@ -1,17 +1,56 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghdl: fix llvm backend, add passthru.tests
-Date: Tue, 01 Mar 2022 11:59:27 +0000
-Message-ID: <101423.c1055359600@nixpkgs.nixlore.dev>
-In-Reply-To: <101423@nixpkgs.nixlore.dev>
-References: <101423@nixpkgs.nixlore.dev>
+Subject: Re: "Bad file descriptor" and "Too many open files"
+Date: Fri, 18 Mar 2022 17:35:12 +0000
+Message-ID: <101459.c1072638255@nixpkgs.nixlore.dev>
+In-Reply-To: <101459@nixpkgs.nixlore.dev>
+References: <101459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101423#issuecomment-1055359600
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101459#issuecomment-1072638255
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Some notes on a possible workaround on macOS, based on some of the other comments/issues linked above:
 
-https://discourse.nixos.org/t/rstudio-cant-install-data-table/8708/3
+(based on <https://discussions.apple.com/thread/253001317?answerId=255632520022#255632520022>)
+
+1. Create a file at `/Library/LaunchDaemons/limit.maxfiles.plist`
+```
+<?xml version="1.0" encoding="UTF-8"?>  
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"  
+        "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">  
+  <dict>
+    <key>Label</key>
+    <string>limit.maxfiles</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>launchctl</string>
+      <string>limit</string>
+      <string>maxfiles</string>
+      <string>64000</string>
+      <string>524288</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>ServiceIPC</key>
+    <false/>
+  </dict>
+</plist>
+```
+2. Make sure the file is owned by `root:wheel`.
+
+3. Activate the config change by running
+```bash
+sudo launchctl load -w /Library/LaunchDaemons/limit.maxfiles.plist
+```
+4. (If you like), test the change by running
+```bash
+launchctl limit maxfiles
+```
+5. Finally, due to a race condition at startup, you’ll need to restart `nix-daemon` manually after every reboot (or until someone improves this outline to fix the race) by running something like:
+```bash
+sudo launchctl kickstart -k system/org.nixos.nix-daemon
+```
