@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 111: pjsip-2.11.1: 2 advisories [9.1]
-Date: Fri, 18 Mar 2022 16:35:04 +0000
-Message-ID: <160694.closed.1647621304@nixpkgs.nixlore.dev>
-In-Reply-To: <160694@nixpkgs.nixlore.dev>
-References: <160694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] belr: 5.0.55 -> 5.1.2
+Date: Fri, 18 Mar 2022 22:46:46 +0000
+Message-ID: <160885.c1072871499@nixpkgs.nixlore.dev>
+In-Reply-To: <160885@nixpkgs.nixlore.dev>
+References: <160885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160694
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160885#issuecomment-1072871499
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superceded by https://github.com/NixOS/nixpkgs/pull/162876.
