@@ -1,25 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cabal/Haskell: Importing generated path module leads to large closure
-Date: Fri, 18 Mar 2022 21:10:51 +0000
-Message-ID: <164630.c1072798086@nixpkgs.nixlore.dev>
-In-Reply-To: <164630@nixpkgs.nixlore.dev>
-References: <164630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean2: remove
+Date: Fri, 18 Mar 2022 21:12:41 +0000
+Message-ID: <164774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164630#issuecomment-1072798086
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164774
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could cabal2nix be smart enough to recognize when `data-dir` or `data-files` are used and set the flag appropriately?
+###### Description of changes
+Broken for 2+ years (5aa4b1994629ed0701b8b6d6e094da9d7d912721), superseded by lean3, uses python2...
 
-It [does](https://github.com/NixOS/cabal2nix/blob/c4bcf644e1c96e580b5cc697a11dc0e24a215a4f/src/Distribution/Nixpkgs/Haskell/FromCabal.hs#L120).
+###### Things done
 
-> Strangely, changing `data-dir` to `data-files` (w/o the `enableSeparateDataOutput` flag) also fixes the problem. shrug
-
-You should always set `data-files`, in fact it's the primary way of doing data file distribution in cabal. `data-dir` is just the place where Cabal looks for `data-files`. More specifically, setting `data-dir`, but having an empty `data-files` does nothing.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-That a reference to GHC is generated seems to be a weird edge case (maybe related to the fact that a `Paths_` module is re-exposed?), I'll have to look into more.
+GitHub: https://github.com/NixOS/nixpkgs/pull/164774
+base-commit: 7db6c1cd4204049b0929ce4c3c1435aeea1675d7
