@@ -1,89 +1,44 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean2: remove
-Date: Fri, 18 Mar 2022 21:12:42 +0000
-Message-ID: <164774.patch.d8c3376e8f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <164774@nixpkgs.nixlore.dev>
-References: <164774@nixpkgs.nixlore.dev>
+Subject: magic-wormhole-transit-relay: Cannot get environment
+Date: Fri, 18 Mar 2022 21:17:48 +0000
+Message-ID: <164775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164774/commits/d8c3376e8f2b83d7f69a16d3ed43306809d44d3e
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164775
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken, superseded by lean3, uses python2
----
- .../science/logic/lean2/default.nix           | 37 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 1 insertion(+), 38 deletions(-)
- delete mode 100644 pkgs/applications/science/logic/lean2/default.nix
+### Describe the bug
+`nix-build -E "with (import <nixpkgs> {}); python3.withPackages (pypkgs: with pypkgs; [magic-wormhole-transit-relay])"`
+```
+these derivations will be built:
+  /nix/store/igya112v7n181600l9va1kin9rp1i9mh-python3-3.9.6-env.drv
+building '/nix/store/igya112v7n181600l9va1kin9rp1i9mh-python3-3.9.6-env.drv'...
+error: collision between `/nix/store/bm9ravdndw17dzdy963a164sgnhwzqy4-python3.9-Twisted-21.7.0/lib/python3.9/site-packages/twisted/plugins/dropin.cache' and `/nix/store/s68magn0jnr2w3dhzc48sv89inp9k9wg-python3.9-magic-wormhole-transit-relay-0.2.1/lib/python3.9/site-packages/twisted/plugins/dropin.cache'
+builder for '/nix/store/igya112v7n181600l9va1kin9rp1i9mh-python3-3.9.6-env.drv' failed with exit code 25
+error: build of '/nix/store/igya112v7n181600l9va1kin9rp1i9mh-python3-3.9.6-env.drv' failed
+```
+### Expected behavior
+It builds
 
-diff --git a/pkgs/applications/science/logic/lean2/default.nix b/pkgs/applications/science/logic/lean2/default.nix
-deleted file mode 100644
-index 24d11c3a5319..000000000000
---- a/pkgs/applications/science/logic/lean2/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, gmp, mpfr, python2
--, gperftools, ninja, makeWrapper }:
--
--stdenv.mkDerivation {
--  pname = "lean2";
--  version = "2017-07-22";
--
--  src = fetchFromGitHub {
--    owner  = "leanprover";
--    repo   = "lean2";
--    rev    = "34dbd6c3ae612186b8f0f80d12fbf5ae7a059ec9";
--    sha256 = "1xv3j487zhh1zf2b4v19xzw63s2sgjhg8d62a0kxxyknfmdf3khl";
--  };
--
--  nativeBuildInputs = [ cmake makeWrapper ninja ];
--  buildInputs = [ gmp mpfr python2 gperftools ];
--
--  preConfigure = ''
--    patchShebangs bin/leantags
--    cd src
--  '';
--
--  cmakeFlags = [ "-GNinja" ];
--
--  postInstall = ''
--    wrapProgram $out/bin/linja --prefix PATH : $out/bin:${ninja}/bin
--  '';
--
--  meta = with lib; {
--    description = "Automatic and interactive theorem prover (version with HoTT support)";
--    homepage    = "http://leanprover.github.io";
--    license     = licenses.asl20;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice gebner ];
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c30baaac945a..c7ce13930dbc 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -565,6 +565,7 @@ mapAliases ({
- 
-   lastfmsubmitd = throw "lastfmsubmitd was removed from nixpkgs as the project is abandoned"; # Added 2022-01-01
-   latinmodern-math = lmmath;
-+  lean2 = throw "lean2 has been removed: superseded by lean3"; # Added 2022-03-18
-   letsencrypt = throw "'letsencrypt' has been renamed to/replaced by 'certbot'"; # Converted to throw 2022-02-22
-   libGL_driver = throw "'libGL_driver' has been renamed to/replaced by 'mesa.drivers'"; # Converted to throw 2022-02-22
-   libaudit = throw "'libaudit' has been renamed to/replaced by 'audit'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ebbbda0440e..053091b005cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32648,7 +32648,6 @@ with pkgs;
-   keymapviz = callPackage ../tools/misc/keymapviz { };
- 
-   lean = callPackage ../applications/science/logic/lean {};
--  lean2 = callPackage ../applications/science/logic/lean2 {};
-   lean3 = lean;
-   elan = callPackage ../applications/science/logic/elan {};
-   mathlibtools = with python3Packages; toPythonApplication mathlibtools;
+### Notify maintainers
+
+@dotlambda as the packager
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.28-1-lts, Arch Linux, noversion`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels: `"nixpkgs-21.11.335820.521e4d7d13b, nixpkgs-unstable-22.05pre352357.98bb5b77c8c"`
+ - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164775
