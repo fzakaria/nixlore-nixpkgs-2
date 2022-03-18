@@ -1,19 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] melt: init at 0.2.0
-Date: Fri, 18 Mar 2022 09:13:17 +0000
-Message-ID: <164439.c1072219213@nixpkgs.nixlore.dev>
-In-Reply-To: <164439@nixpkgs.nixlore.dev>
-References: <164439@nixpkgs.nixlore.dev>
+Date: Fri, 18 Mar 2022 09:15:43 +0000
+Message-ID: <164439.rc829818109@nixpkgs.nixlore.dev>
+In-Reply-To: <164439.patch.71924584a708@nixpkgs.nixlore.dev>
+References: <164439@nixpkgs.nixlore.dev> <164439.patch.71924584a708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164439#issuecomment-1072219213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164439#discussion_r829818109
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/melt/default.nix b/pkgs/tools/security/melt/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "melt";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-HambmUodAwgi1/r/Nj7P7gXNK5pyBO3omMZ9ZvSK7cc=4";
+> +  };
+> +
+> +  vendorSha256 = "sha256-1f3QBbWaTiplEp/4ihds1PwrEnoq/81TzlT46TufGFs=";
+> +
+> +  doCheck = false;
 
-  1 package built:
-
-- melt
+Could you please add a comment why they tests are not executed?
