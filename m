@@ -1,29 +1,26 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
-Date: Fri, 18 Mar 2022 21:50:07 +0000
-Message-ID: <163522.rc830370559@nixpkgs.nixlore.dev>
+Date: Fri, 18 Mar 2022 21:50:35 +0000
+Message-ID: <163522.rc830370729@nixpkgs.nixlore.dev>
 In-Reply-To: <163522.patch.5e06fb887974@nixpkgs.nixlore.dev>
 References: <163522@nixpkgs.nixlore.dev> <163522.patch.5e06fb887974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r830370559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#discussion_r830370729
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-> @@ -33,20 +32,7 @@ buildGoModule rec {
-> [...]
-> -  ];
-> -
-> -  doInstallCheck = true;
-> -  installCheckPhase = ''
-> -    $out/bin/argocd version --client | grep ${tag} > /dev/null
-> -    $out/bin/argocd-util version --client | grep ${tag} > /dev/null
-> -  '';
-> +  nativeBuildInputs = [ makeWrapper installShellFiles ];
+> @@ -55,6 +41,12 @@ buildGoModule rec {
+>      runHook postInstall
+>    '';
+>  
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/argocd version --client | grep ${tag} > /dev/null
+> +    $out/bin/argocd-util version --client | grep ${tag} > /dev/null
 
 ```suggestion
-  nativeBuildInputs = [ installShellFiles ];
 ```
