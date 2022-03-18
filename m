@@ -1,62 +1,39 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: disable darwin incompatible test
-Date: Fri, 18 Mar 2022 19:03:43 +0000
-Message-ID: <164731.c1072714122@nixpkgs.nixlore.dev>
-In-Reply-To: <164731@nixpkgs.nixlore.dev>
-References: <164731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: 0.10.1 -> 0.10.2
+Date: Fri, 18 Mar 2022 19:06:22 +0000
+Message-ID: <164758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164731#issuecomment-1072714122
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164758
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer, here's the output on my machine:
-```console
-❯ nix build .#python3Packages.azure-core
-error: builder for '/nix/store/chdvdv8l8pli3fhmvc81k1qjq0vzfxm7-python3.9-azure-core-1.21.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > Unclosed client session
-       > client_session: <aiohttp.client.ClientSession object at 0x103de7640>
-       > Unclosed connector
-       > connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103dafa60>, 10.94721475)]']
-       > connector: <aiohttp.connector.TCPConnector object at 0x103de74f0>
-       > Unclosed client session
-       > client_session: <aiohttp.client.ClientSession object at 0x103b5e220>
-       > Unclosed connector
-       > connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103eed7c0>, 10.961111833)]']
-       > connector: <aiohttp.connector.TCPConnector object at 0x103b5e940>
-       For full logs, run 'nix log /nix/store/chdvdv8l8pli3fhmvc81k1qjq0vzfxm7-python3.9-azure-core-1.21.1.drv'.
+###### Description of changes
 
-❯ uname -a
-Darwin MaloBookPro 21.4.0 Darwin Kernel Version 21.4.0: Mon Feb 21 20:35:58 PST 2022; root:xnu-8020.101.4~2/RELEASE_ARM64_T6000 arm64 arm Darwin
-```
-Where those 8 tests are still the culprit for me:
-```
-=========================== short test summary info ============================
-FAILED tests/test_rest_polling.py::test_put_operation_location_polling_fail
-FAILED tests/test_rest_polling.py::test_put_location_polling_fail - azure.cor...
-FAILED tests/test_rest_polling.py::test_patch_operation_location_polling_fail
-FAILED tests/test_rest_polling.py::test_patch_location_polling_fail - azure.c...
-FAILED tests/async_tests/test_rest_polling_async.py::test_put_operation_location_polling_fail
-FAILED tests/async_tests/test_rest_polling_async.py::test_put_location_polling_fail
-FAILED tests/async_tests/test_rest_polling_async.py::test_patch_operation_location_polling_fail
-FAILED tests/async_tests/test_rest_polling_async.py::test_patch_location_polling_fail
-========== 8 failed, 223 passed, 838 deselected, 9 warnings in 10.67s ==========
-Unclosed client session
-client_session: <aiohttp.client.ClientSession object at 0x103e0c2e0>
-Unclosed connector
-connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103dcc4c0>, 10.898959458)]']
-connector: <aiohttp.connector.TCPConnector object at 0x103e0c580>
-Unclosed client session
-client_session: <aiohttp.client.ClientSession object at 0x103de7640>
-Unclosed connector
-connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103dafa60>, 10.94721475)]']
-connector: <aiohttp.connector.TCPConnector object at 0x103de74f0>
-Unclosed client session
-client_session: <aiohttp.client.ClientSession object at 0x103b5e220>
-Unclosed connector
-connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103eed7c0>, 10.961111833)]']
-connector: <aiohttp.connector.TCPConnector object at 0x103b5e940>
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164758
+base-commit: d609c9c79e467929282a14c4226f823868e2672c
