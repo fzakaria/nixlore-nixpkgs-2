@@ -1,51 +1,58 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tensorflow-tensorboard: 2.6.0 -> 2.8.0 [WIP]
-Date: Fri, 18 Mar 2022 16:00:59 +0000
-Message-ID: <164730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tensorflow-tensorboard: 2.6.0 -> 2.8.0
+Date: Fri, 18 Mar 2022 16:01:00 +0000
+Message-ID: <164730.patch.e6997a4c433c@nixpkgs.nixlore.dev>
+In-Reply-To: <164730@nixpkgs.nixlore.dev>
+References: <164730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164730/commits/e6997a4c433c117563443952e5de5cd4265d0065
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-(I'm abandoning this for the time being. I only wanted tensorboard 2.8.0 in order to get python 3.10 working)
-
-Changes:
-
-* [Release notes](https://github.com/tensorflow/tensorboard/blob/ea35c6034141ae4c0fbdd23716539a57d5447dc2/RELEASE.md)
-
-TODO:
-
-- [ ] Doesn't build with python 3.10 because "sanic-21.12.1 not supported for interpreter python3.10"
-  * See https://github.com/NixOS/nixpkgs/pull/161869
-- [ ] Test
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164730
-base-commit: e8bfc4d4a85b0432c44e91dd5cb5c49a60aa0870
+ .../tensorflow-tensorboard/default.nix        | 20 +++----------------
+ 1 file changed, 3 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
+index ceebad2a4769..76a9e5911f75 100644
+--- a/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorflow-tensorboard/default.nix
+@@ -23,32 +23,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "tensorflow-tensorboard";
+-  version = "2.6.0";
++  version = "2.8.0";
+   format = "wheel";
+-  disabled = pythonOlder "3.6" || pythonAtLeast "3.10";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     pname = "tensorboard";
+     inherit version format;
+     dist = "py3";
+     python = "py3";
+-    sha256 = "sha256-99rEzftS0UyeP3RYXOKq+OYgNiCoZOUfr4SYiwn3u9s=";
++    sha256 = "sha256:1vqd2w2z1pdkls6yc6yf5b7av4hp62zbs8s9c3r7k42f8bj3i8v5";
+   };
+ 
+-  postPatch = ''
+-    chmod u+rwx -R ./dist
+-    pushd dist
+-    wheel unpack --dest unpacked ./*.whl
+-    pushd unpacked/tensorboard-${version}
+-
+-    substituteInPlace tensorboard-${version}.dist-info/METADATA \
+-      --replace "google-auth (<2,>=1.6.3)" "google-auth (<3,>=1.6.3)"
+-
+-    popd
+-    wheel pack ./unpacked/tensorboard-${version}
+-    popd
+-  '';
+-
+   propagatedBuildInputs = [
+     absl-py
+     grpcio
