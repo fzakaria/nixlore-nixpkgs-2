@@ -1,47 +1,15 @@
-From: "itsfarseen" <itsfarseen@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Wed, 16 Mar 2022 07:08:47 +0000
-Message-ID: <147786.c1068804835@nixpkgs.nixlore.dev>
-In-Reply-To: <147786@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev>
+Subject: Re: using magic-wormhole gives "ZIP does not support timestamps before 1980"
+Date: Fri, 18 Mar 2022 21:10:47 +0000
+Message-ID: <147840.c1072798060@nixpkgs.nixlore.dev>
+In-Reply-To: <147840@nixpkgs.nixlore.dev>
+References: <147840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786#issuecomment-1068804835
-X-GitHub-Login: itsfarseen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147840#issuecomment-1072798060
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I ended up doing:
-```nix
-let
-  nixpkgs-tars = "https://github.com/NixOS/nixpkgs/archive/";
-  pr_asusctl_tar = fetchTarball "${nixpkgs-tars}a4a81b6f6c27e5a964faea25b7b5cbe611f98691.tar.gz";
-in
-  { config, lib, pkgs, ... }:
-
-  {
-    imports =
-      [ # include the results of the hardware scan.
-        ./hardware-configuration.nix
-        "${pr_asusctl_tar}/nixos/modules/services/misc/asusctl.nix"
-        "${pr_asusctl_tar}/nixos/modules/services/misc/supergfxctl.nix"
-      ];
-
-    nixpkgs.overlays = [
-      (self: super: { 
-        asusctl = pkgs.callpackage "${pr_asusctl_tar}/pkgs/tools/misc/asusctl/default.nix" {};
-        supergfxctl = pkgs.callpackage "${pr_asusctl_tar}/pkgs/tools/misc/supergfxctl/default.nix" {};
-      })
-    ];
-    
-    environment.systemPackages = with pkgs; [
-      # .. snip ..
-      asusctl
-    ];
-
-    services.asusctl.enable = true;
-   
-    # .. snip .. 
-  }
-```
+This is a fundamental flaw in zip files and its usage in the Magic Wormhole protocol. See https://github.com/magic-wormhole/magic-wormhole/issues/401 for an upstream tracking issue.
