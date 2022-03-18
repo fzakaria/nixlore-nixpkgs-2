@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Packages.composer: 2.2.7 -> 2.2.9
-Date: Fri, 18 Mar 2022 23:45:51 +0000
-Message-ID: <164780.merged.1647647151@nixpkgs.nixlore.dev>
-In-Reply-To: <164780@nixpkgs.nixlore.dev>
-References: <164780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Packages.phpstan: 1.4.9 -> 1.4.10
+Date: Fri, 18 Mar 2022 23:46:11 +0000
+Message-ID: <164782.merged.1647647171@nixpkgs.nixlore.dev>
+In-Reply-To: <164782@nixpkgs.nixlore.dev>
+References: <164782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164782
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c0db2bf7cedbf3bcd9b33a27bbb9e32a6ee4c81.
+Merged into master as f18433bac5281dcbca6fee053fe658b4fcc64d15.
