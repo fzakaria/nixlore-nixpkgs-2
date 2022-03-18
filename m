@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.databricks-connect: 9.1.10 -> 9.1.11
-Date: Fri, 18 Mar 2022 19:02:54 +0000
-Message-ID: <164757.patch.1097d4706f79@nixpkgs.nixlore.dev>
-In-Reply-To: <164757@nixpkgs.nixlore.dev>
-References: <164757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.httplib2: disable darwin incompatible test
+Date: Fri, 18 Mar 2022 19:03:43 +0000
+Message-ID: <164731.c1072714122@nixpkgs.nixlore.dev>
+In-Reply-To: <164731@nixpkgs.nixlore.dev>
+References: <164731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164757/commits/1097d4706f797f6dcfdc0d10b64d3c3cf20597d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164731#issuecomment-1072714122
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/databricks-connect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jonringer, here's the output on my machine:
+```console
+❯ nix build .#python3Packages.azure-core
+error: builder for '/nix/store/chdvdv8l8pli3fhmvc81k1qjq0vzfxm7-python3.9-azure-core-1.21.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > Unclosed client session
+       > client_session: <aiohttp.client.ClientSession object at 0x103de7640>
+       > Unclosed connector
+       > connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103dafa60>, 10.94721475)]']
+       > connector: <aiohttp.connector.TCPConnector object at 0x103de74f0>
+       > Unclosed client session
+       > client_session: <aiohttp.client.ClientSession object at 0x103b5e220>
+       > Unclosed connector
+       > connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103eed7c0>, 10.961111833)]']
+       > connector: <aiohttp.connector.TCPConnector object at 0x103b5e940>
+       For full logs, run 'nix log /nix/store/chdvdv8l8pli3fhmvc81k1qjq0vzfxm7-python3.9-azure-core-1.21.1.drv'.
 
-diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-index d242c59acdbd..5f5f79c6ae63 100644
---- a/pkgs/development/python-modules/databricks-connect/default.nix
-+++ b/pkgs/development/python-modules/databricks-connect/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "databricks-connect";
--  version = "9.1.10";
-+  version = "9.1.11";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-OR3TXO6IzqwqbBbfFf+FGIUbwTa0DoKry84e1hL0I3Q=";
-+    sha256 = "sha256-I6P2NNGYboTSXa1zcPhumzSdMGDLZVEIT4or+7hHeoI=";
-   };
- 
-   sourceRoot = ".";
+❯ uname -a
+Darwin MaloBookPro 21.4.0 Darwin Kernel Version 21.4.0: Mon Feb 21 20:35:58 PST 2022; root:xnu-8020.101.4~2/RELEASE_ARM64_T6000 arm64 arm Darwin
+```
+Where those 8 tests are still the culprit for me:
+```
+=========================== short test summary info ============================
+FAILED tests/test_rest_polling.py::test_put_operation_location_polling_fail
+FAILED tests/test_rest_polling.py::test_put_location_polling_fail - azure.cor...
+FAILED tests/test_rest_polling.py::test_patch_operation_location_polling_fail
+FAILED tests/test_rest_polling.py::test_patch_location_polling_fail - azure.c...
+FAILED tests/async_tests/test_rest_polling_async.py::test_put_operation_location_polling_fail
+FAILED tests/async_tests/test_rest_polling_async.py::test_put_location_polling_fail
+FAILED tests/async_tests/test_rest_polling_async.py::test_patch_operation_location_polling_fail
+FAILED tests/async_tests/test_rest_polling_async.py::test_patch_location_polling_fail
+========== 8 failed, 223 passed, 838 deselected, 9 warnings in 10.67s ==========
+Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x103e0c2e0>
+Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103dcc4c0>, 10.898959458)]']
+connector: <aiohttp.connector.TCPConnector object at 0x103e0c580>
+Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x103de7640>
+Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103dafa60>, 10.94721475)]']
+connector: <aiohttp.connector.TCPConnector object at 0x103de74f0>
+Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x103b5e220>
+Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x103eed7c0>, 10.961111833)]']
+connector: <aiohttp.connector.TCPConnector object at 0x103b5e940>
+```
