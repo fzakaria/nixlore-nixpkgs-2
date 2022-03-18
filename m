@@ -1,93 +1,40 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddar: remove
-Date: Fri, 18 Mar 2022 18:37:10 +0000
-Message-ID: <164752.patch.3d45681f62d1@nixpkgs.nixlore.dev>
-In-Reply-To: <164752@nixpkgs.nixlore.dev>
-References: <164752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] disper: remove
+Date: Fri, 18 Mar 2022 18:44:36 +0000
+Message-ID: <164753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164752/commits/3d45681f62d15417293feb6bd280b26a2645180b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164753
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by #148779 and an unmaintained upstream.
----
- pkgs/tools/backup/ddar/default.nix | 40 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- pkgs/top-level/all-packages.nix    |  2 --
- 3 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/tools/backup/ddar/default.nix
+###### Description of changes
+Motivated by #148779 and an [unmaintained upstream](https://github.com/apeyser/disper/blob/4c367108b370d57ce178863fed7640bb846d3186/README).
 
-diff --git a/pkgs/tools/backup/ddar/default.nix b/pkgs/tools/backup/ddar/default.nix
-deleted file mode 100644
-index 4c8d1a28c27c..000000000000
---- a/pkgs/tools/backup/ddar/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib, python2, fetchFromGitHub, roundup, ncurses }:
--
--python2.pkgs.buildPythonApplication rec {
--  pname = "ddar";
--  version = "1.0";
--
--  src = fetchFromGitHub {
--    owner = "basak";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "158jdy5261k9yw540g48hddy5zyqrr81ir9fjlcy4jnrwfkg7ynm";
--  };
--
--  prePatch = ''
--    substituteInPlace t/local-functions \
--      --replace 'PATH="$ddar_src:$PATH"' 'PATH="$out/bin:$PATH"'
--    # Test requires additional software and compilation of some C programs
--    substituteInPlace t/basic-test.sh \
--      --replace it_stores_and_extracts_corpus0 dont_test
--  '';
--
--  preBuild = ''
--    make -f Makefile.prep synctus/ddar_pb2.py
--  '';
--
--  nativeBuildInputs = with python2.pkgs; [ protobuf.protobuf ];
--  propagatedBuildInputs = with python2.pkgs; [ protobuf ];
--
--  checkInputs = [ roundup ncurses ];
--
--  checkPhase = ''
--    roundup t/basic-test.sh
--  '';
--
--  meta = with lib; {
--    description = "Unix de-duplicating archiver";
--    license = licenses.gpl3;
--    homepage = src.meta.homepage;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c30baaac945a..58ad77d58197 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -231,6 +231,7 @@ mapAliases ({
-   dbus_libs = throw "'dbus_libs' has been renamed to/replaced by 'dbus'"; # Converted to throw 2022-02-22
-   dbus_tools = throw "'dbus_tools' has been renamed to/replaced by 'dbus.out'"; # Converted to throw 2022-02-22
-   dbvisualizer = throw "dbvisualizer has been removed from nixpkgs, as it's unmaintained"; # Added 2020-09-20
-+  ddar = throw "ddar has been removed: abandoned by upstream"; # Added 2022-03-18
-   deadbeef-mpris2-plugin = throw "'deadbeef-mpris2-plugin' has been renamed to/replaced by 'deadbeefPlugins.mpris2'"; # Converted to throw 2022-02-22
-   deadpixi-sam = deadpixi-sam-unstable;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ebbbda0440e..d6ebbf4b49a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2854,8 +2854,6 @@ with pkgs;
- 
-   dcw-gmt = callPackage ../applications/gis/gmt/dcw.nix { };
- 
--  ddar = callPackage ../tools/backup/ddar { };
--
-   ddate = callPackage ../tools/misc/ddate { };
- 
-   ddosify = callPackage ../development/tools/ddosify { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164753
+base-commit: d609c9c79e467929282a14c4226f823868e2672c
