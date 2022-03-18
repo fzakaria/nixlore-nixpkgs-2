@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am2r: init
-Date: Fri, 18 Mar 2022 09:40:36 +0000
-Message-ID: <164692.closed.1647596436@nixpkgs.nixlore.dev>
-In-Reply-To: <164692@nixpkgs.nixlore.dev>
-References: <164692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hostctl: 1.1.1 -> 1.1.2
+Date: Fri, 18 Mar 2022 09:41:51 +0000
+Message-ID: <164577.merged.1647596511@nixpkgs.nixlore.dev>
+In-Reply-To: <164577@nixpkgs.nixlore.dev>
+References: <164577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164692
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8b423e31ec924a4be07f6a647c7a31b7b7f8e0a9.
