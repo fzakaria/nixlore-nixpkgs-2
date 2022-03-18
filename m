@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "planetbeldar" <planetbeldar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: 0.8.7 -> 0.8.8
-Date: Fri, 18 Mar 2022 19:45:40 +0000
-Message-ID: <164483.merged.1647632740@nixpkgs.nixlore.dev>
-In-Reply-To: <164483@nixpkgs.nixlore.dev>
-References: <164483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnetCorePackages.*_6_0: 6.0.0 -> 6.0.3
+Date: Fri, 18 Mar 2022 19:48:24 +0000
+Message-ID: <164276.rc830308009@nixpkgs.nixlore.dev>
+In-Reply-To: <164276.rc830064584@nixpkgs.nixlore.dev>
+References: <164276@nixpkgs.nixlore.dev> <164276.rc830064584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164483
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164276#discussion_r830308009
+X-GitHub-Login: planetbeldar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8194cb438dd99e25fc4a3b535e605d865769ef1a.
+> diff --git a/pkgs/development/tools/omnisharp-roslyn/default.nix b/pkgs/development/tools/omnisharp-roslyn/default.nix
+> @@ -62,6 +62,21 @@ let
+> [...]
+> +@@ -1,5 +1,5 @@
+> + {
+> +     "sdk": {
+> +-        "version": "6.0.100"
+> ++        "version": "6.0"
+> +     }
+> + }
+> +'';
+
+#164761
