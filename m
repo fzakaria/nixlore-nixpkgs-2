@@ -1,41 +1,60 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cask: templates were dropped from latest version
-Date: Fri, 18 Mar 2022 03:58:42 +0000
-Message-ID: <164668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cask: templates were dropped from latest version
+Date: Fri, 18 Mar 2022 03:58:43 +0000
+Message-ID: <164668.patch.57b3aec8ecea@nixpkgs.nixlore.dev>
+In-Reply-To: <164668@nixpkgs.nixlore.dev>
+References: <164668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164668/commits/57b3aec8ecea836081224bb60a09c235cc4798fe
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version 0.8.8 dropped the templates.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164668
-base-commit: 056ce434a2a5eff5dceff22083cdbcb1b07e5244
+ pkgs/development/tools/cask/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/cask/default.nix b/pkgs/development/tools/cask/default.nix
+index f9e7d215f320..2eadc6b877f7 100644
+--- a/pkgs/development/tools/cask/default.nix
++++ b/pkgs/development/tools/cask/default.nix
+@@ -20,20 +20,22 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
++
+     emacs --batch -L . -f batch-byte-compile cask.el cask-cli.el
++
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
++
+     mkdir -p $out/bin
+-    mkdir -p $out/templates
+-    mkdir -p $out/share/emacs/site-lisp/cask/bin
+-    install -Dm644 *.el *.elc $out/share/emacs/site-lisp/cask
+-    install -Dm755 bin/cask $out/share/emacs/site-lisp/cask/bin
+-    install -Dm644 templates/* $out/templates/
++    dir=$out/share/emacs/site-lisp/cask
++    install -Dm444 -t $dir     *.el *.elc
++    install -Dm555 -t $dir/bin bin/cask
+     touch $out/.no-upgrade
+-    ln -s $out/share/emacs/site-lisp/cask/bin/cask $out/bin/cask
++    ln -s $dir/bin/cask $out/bin/cask
++
+     runHook postInstall
+   '';
+ 
+@@ -48,7 +50,7 @@ stdenv.mkDerivation rec {
+ 
+     homepage = "https://cask.readthedocs.io/en/latest/index.html";
+     license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ flexw ];
+     platforms = platforms.all;
+-    maintainers = [ maintainers.flexw ];
+   };
+ }
