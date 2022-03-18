@@ -1,19 +1,15 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Fri, 18 Mar 2022 23:38:22 +0000
-Message-ID: <164712.r914936575@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74Packages.composer: 2.2.7 -> 2.2.9
+Date: Fri, 18 Mar 2022 23:45:51 +0000
+Message-ID: <164780.merged.1647647151@nixpkgs.nixlore.dev>
+In-Reply-To: <164780@nixpkgs.nixlore.dev>
+References: <164780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#pullrequestreview-914936575
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164780
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for creating a PR!
-torchvision-bin and torchaudio-bin also depend on this.
-We should include them in another commit or require another PR.
+Merged into master as 7c0db2bf7cedbf3bcd9b33a27bbb9e32a6ee4c81.
