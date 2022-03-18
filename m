@@ -1,30 +1,25 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: add changelog
-Date: Fri, 18 Mar 2022 06:08:39 +0000
-Message-ID: <164676.patch.0c08a1a85a04@nixpkgs.nixlore.dev>
-In-Reply-To: <164676@nixpkgs.nixlore.dev>
-References: <164676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: 1.2.0 -> 1.2.1
+Date: Fri, 18 Mar 2022 06:08:53 +0000
+Message-ID: <164670.r913974379@nixpkgs.nixlore.dev>
+In-Reply-To: <164670@nixpkgs.nixlore.dev>
+References: <164670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164676/commits/0c08a1a85a04d0694b55c01da9097a41d955582e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164670#pullrequestreview-913974379
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/spire/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/tools/security/spire/default.nix b/pkgs/tools/security/spire/default.nix
-index 5f06abeda1b0..e3b91c3a2574 100644
---- a/pkgs/tools/security/spire/default.nix
-+++ b/pkgs/tools/security/spire/default.nix
-@@ -30,6 +30,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "The SPIFFE Runtime Environment";
-     homepage = "https://github.com/spiffe/spire";
-+    changelog = "https://github.com/spiffe/spire/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ jonringer fkautz ];
-   };
+LGTM
+
+Result of nixpkgs-review pr 164670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- spire
+- spire-agent
+- spire-server
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
