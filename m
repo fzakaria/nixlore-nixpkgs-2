@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: lua-unbound
-Date: Fri, 18 Mar 2022 03:16:33 +0000
-Message-ID: <164571.c1071987750@nixpkgs.nixlore.dev>
-In-Reply-To: <164571@nixpkgs.nixlore.dev>
-References: <164571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkeep: 0.9.0 -> 0.10.0
+Date: Fri, 18 Mar 2022 03:18:57 +0000
+Message-ID: <164652.merged.1647573537@nixpkgs.nixlore.dev>
+In-Reply-To: <164652@nixpkgs.nixlore.dev>
+References: <164652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164571#issuecomment-1071987750
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164652
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/0863f3bf6c12cbb0c366dcccdab5e2c2ee9403cd
+Merged into master as 290050ac6525d4cb5d6cbaa20460b83c997e73cd.
