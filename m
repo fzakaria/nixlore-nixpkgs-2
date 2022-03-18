@@ -1,17 +1,24 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove unnecessary overrides
-Date: Fri, 18 Mar 2022 17:10:11 +0000
-Message-ID: <164529.c1072614834@nixpkgs.nixlore.dev>
-In-Reply-To: <164529@nixpkgs.nixlore.dev>
-References: <164529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider: init at 1.3.1308
+Date: Fri, 18 Mar 2022 17:13:21 +0000
+Message-ID: <164066.rc830199828@nixpkgs.nixlore.dev>
+In-Reply-To: <164066.rc827164131@nixpkgs.nixlore.dev>
+References: <164066@nixpkgs.nixlore.dev> <164066.rc827164131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164529#issuecomment-1072614834
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164066#discussion_r830199828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently there is still a need for the overrides?
+> diff --git a/pkgs/applications/audio/cider/default.nix b/pkgs/applications/audio/cider/default.nix
+> @@ -0,0 +1,33 @@
+> +{ appimageTools, lib, fetchurl }:
+> +
+> +appimageTools.wrapType2 rec {
+> +  pname = "cider";
+> +  version = "1.3.1308";
+> +  name = "${pname}-${version}";
 
-Are we already testing the versions of the packages which should include the fixes?
+How do they fail? I need some more information to better help you.
