@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: Finally remove deprecated types.optionSet
-Date: Fri, 18 Mar 2022 10:42:23 +0000
-Message-ID: <164651.c1072287516@nixpkgs.nixlore.dev>
-In-Reply-To: <164651@nixpkgs.nixlore.dev>
-References: <164651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airshipper: work around deprecated names
+Date: Fri, 18 Mar 2022 10:44:04 +0000
+Message-ID: <164688.c1072288812@nixpkgs.nixlore.dev>
+In-Reply-To: <164688@nixpkgs.nixlore.dev>
+References: <164688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164651#issuecomment-1072287516
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164688#issuecomment-1072288812
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs/test/mkOption` still tries to reference option sets, but it is horribly bitrotten; essentially untouched since '08.
-It is safe to remove, but begs the question whether option merging is sufficiently tested in `lib/tests/modules.sh`? The test case description comments don't seem to reference such requirements.
+Result of `nixpkgs-review pr 164688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- airshipper
