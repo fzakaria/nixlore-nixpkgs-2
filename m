@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmv: 2.1 -> 2.3
-Date: Fri, 18 Mar 2022 17:10:57 +0000
-Message-ID: <163037.c1072615422@nixpkgs.nixlore.dev>
-In-Reply-To: <163037@nixpkgs.nixlore.dev>
-References: <163037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: check cargoSha256 in update script
+Date: Fri, 18 Mar 2022 18:11:51 +0000
+Message-ID: <162815.c1072667895@nixpkgs.nixlore.dev>
+In-Reply-To: <162815@nixpkgs.nixlore.dev>
+References: <162815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163037#issuecomment-1072615422
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162815#issuecomment-1072667895
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/782
+Alright, got _something_ working that doesn't rely on hardcoding a list of Rust plugins. I'm guessing there _has_ to be a smarter way to do this, but I couldn't get any Nix-native methods to work.
