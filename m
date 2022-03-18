@@ -1,23 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: Update copyright years
-Date: Fri, 18 Mar 2022 17:12:37 +0000
-Message-ID: <164570.rc830199261@nixpkgs.nixlore.dev>
-In-Reply-To: <164570.rc829900423@nixpkgs.nixlore.dev>
-References: <164570@nixpkgs.nixlore.dev> <164570.rc829900423@nixpkgs.nixlore.dev>
+Subject: Re: Cabal/Haskell: Importing generated path module leads to large closure
+Date: Fri, 18 Mar 2022 17:13:06 +0000
+Message-ID: <164630.c1072617129@nixpkgs.nixlore.dev>
+In-Reply-To: <164630@nixpkgs.nixlore.dev>
+References: <164630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164570#discussion_r830199261
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164630#issuecomment-1072617129
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/man-pages.xml b/nixos/doc/manual/man-pages.xml
-> @@ -6,7 +6,7 @@
->    <author><personname><firstname>Eelco</firstname><surname>Dolstra</surname></personname>
->     <contrib>Author</contrib>
->    </author>
-> -  <copyright><year>2007-2020</year><holder>Eelco Dolstra</holder>
-> +  <copyright><year>2007-2022</year><holder>Eelco Dolstra</holder>
+I agree with the problem description.
 
-`COPYING` says "Eelco Dolstra and the Nixpkgs/NixOS contributors". Legally it's a bit tautological since it basically just says that it's copyrighted by the people who hold the copyright...
+I am sadly not sure if this issue is actionable. i.e. what could we change to fix this without breaking anything else?
