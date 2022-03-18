@@ -1,15 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] volatility3: 2.0.0 -> 2.0.1
-Date: Fri, 18 Mar 2022 10:06:14 +0000
-Message-ID: <164641.merged.1647597974@nixpkgs.nixlore.dev>
-In-Reply-To: <164641@nixpkgs.nixlore.dev>
-References: <164641@nixpkgs.nixlore.dev>
+Subject: Update onlyoffice to 7.0.1
+Date: Fri, 18 Mar 2022 10:10:24 +0000
+Message-ID: <164694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164641
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164694
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef8c1a5c041ef0d4531b95a818db838364313e7.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: onlyoffice-bin
+
+current version: 6.3.1
+desired version: 7.0.1
+
+###### Notify maintainers
+
+maintainers: @nh2 @GTrunSec
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/164694
