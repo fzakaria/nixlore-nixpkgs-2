@@ -1,48 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/37] python3Packages.metar: disable test, remove patch
-Date: Fri, 18 Mar 2022 00:09:50 +0000
-Message-ID: <164656.patch.cd2d8e83897a@nixpkgs.nixlore.dev>
-In-Reply-To: <164656@nixpkgs.nixlore.dev>
-References: <164656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.21.1 -> 3.22.0
+Date: Fri, 18 Mar 2022 00:12:06 +0000
+Message-ID: <164653.c1071889944@nixpkgs.nixlore.dev>
+In-Reply-To: <164653@nixpkgs.nixlore.dev>
+References: <164653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164656/commits/cd2d8e83897ac6731b1390512aa66ac39151dcc9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164653#issuecomment-1071889944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test was fine for a day and started failing again yesterday, so we
-disable it this time until upstream makes a new release with more
-confidence.
+Result of `nixpkgs-review pr 164653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit ef7564a0acae0118b882a80df6e9cb35beaaee7f)
----
- pkgs/development/python-modules/metar/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/metar/default.nix b/pkgs/development/python-modules/metar/default.nix
-index 534941b41b95..ff51d5979a07 100644
---- a/pkgs/development/python-modules/metar/default.nix
-+++ b/pkgs/development/python-modules/metar/default.nix
-@@ -27,15 +27,15 @@ buildPythonPackage rec {
-       url = "https://github.com/python-metar/python-metar/commit/a4f9a4764b99bb0313876366d30728169db2770b.patch";
-       sha256 = "sha256-sURHUb4gCKVMqEWFklTsxF0kr0SxC02Yr0287rZIvC0=";
-     })
--    (fetchpatch {
--      # Fix failing test: https://github.com/python-metar/python-metar/issues/165
--      url = "https://github.com/python-metar/python-metar/commit/a4f9a4764b99bb0313876366d30728169db2770b.patch";
--      hash = "sha256-sURHUb4gCKVMqEWFklTsxF0kr0SxC02Yr0287rZIvC0=";
--    })
-   ];
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  disabledTests = [
-+    # https://github.com/python-metar/python-metar/issues/165
-+    "test_033_parseTime_auto_month"
-+  ];
-+
-   pythonImportsCheck = [ "metar" ];
- 
-   meta = with lib; {
+- python310Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
