@@ -1,63 +1,36 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] lib: Add toFunction
-Date: Fri, 18 Mar 2022 00:32:01 +0000
-Message-ID: <164660.patch.84274cbc95b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] nixosTest: Fix invocation
+Date: Fri, 18 Mar 2022 00:32:02 +0000
+Message-ID: <164660.patch.db6e76f5246f@nixpkgs.nixlore.dev>
 In-Reply-To: <164660@nixpkgs.nixlore.dev>
 References: <164660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660/commits/84274cbc95b370bf8e38430453b48b7017671a8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660/commits/db6e76f5246fa843c21bded326e1d0bd363f40ce
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+toFunction isn't quite the same as callPackage, but the difference
+should only be relevant for cross pkgs, which are generally not
+testable anyway.
 ---
- lib/default.nix |  3 ++-
- lib/trivial.nix | 19 +++++++++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 1746efc68196..2d231bbd2d92 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -68,7 +68,8 @@ let
-       bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
-       importJSON importTOML warn warnIf throwIfNot checkListOfEnum
-       info showWarnings nixpkgsVersion version
--      mod compare splitByAndCompare functionArgs setFunctionArgs isFunction
-+      mod compare splitByAndCompare
-+      functionArgs setFunctionArgs isFunction toFunction
-       toHexString toBaseDigits;
-     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
-       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index c68bac902e91..52648125059d 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -403,6 +403,25 @@ rec {
-   isFunction = f: builtins.isFunction f ||
-     (f ? __functor && isFunction (f.__functor f));
- 
-+  /*
-+    Turns any non-callable values into constant functions.
-+    Returns callable values as is.
-+
-+    Example:
-+
-+      nix-repl> lib.toFunction 1 2
-+      1
-+
-+      nix-repl> lib.toFunction (x: x + 1) 2
-+      3
-+  */
-+  toFunction =
-+    # Any value
-+    v:
-+    if isFunction v
-+    then v
-+    else k: v;
-+
-   /* Convert the given positive integer to a string of its hexadecimal
-      representation. For example:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2a40bdee621..09fc24d9bbd4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33612,9 +33612,7 @@ with pkgs;
+           loadedTest = if builtins.typeOf test == "path"
+             then import test
+             else test;
+-          calledTest = if lib.isFunction loadedTest
+-            then loadedTest { inherit pkgs lib; }
+-            else loadedTest;
++          calledTest = lib.toFunction loadedTest pkgs;
+         in
+           nixosTesting.makeTest calledTest;
  
