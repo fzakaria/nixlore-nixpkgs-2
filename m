@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airshipper: work around deprecated names
-Date: Fri, 18 Mar 2022 09:01:27 +0000
-Message-ID: <164688.c1072210564@nixpkgs.nixlore.dev>
-In-Reply-To: <164688@nixpkgs.nixlore.dev>
-References: <164688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.19.1 -> 1.20.1
+Date: Fri, 18 Mar 2022 09:02:34 +0000
+Message-ID: <164687.c1072211395@nixpkgs.nixlore.dev>
+In-Reply-To: <164687@nixpkgs.nixlore.dev>
+References: <164687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164688#issuecomment-1072210564
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164687#issuecomment-1072211395
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/veloren-airshipper-libegl-so-not-found/18225/8
+Pardon me, rustc 1.59.0 is still in staging (I mistook it for staging-next 😅)
