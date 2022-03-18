@@ -1,43 +1,42 @@
-From: "MMesch" <MMesch@users.noreply.github.com>
+From: "Matthias Meschede" <MMesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openapi-generator-cli-unstable: 6.0.0-2021-01-18 -> 6.0.0-2022-03-18
-Date: Fri, 18 Mar 2022 18:22:12 +0000
-Message-ID: <164750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openapi-generator-cli-unstable: 6.0.0-2021-01-18 -> 6.0.0-2022-03-18
+Date: Fri, 18 Mar 2022 18:22:13 +0000
+Message-ID: <164750.patch.2aa66e4e5322@nixpkgs.nixlore.dev>
+In-Reply-To: <164750@nixpkgs.nixlore.dev>
+References: <164750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164750/commits/2aa66e4e5322066a103871ac456c65024dd6a321
 X-GitHub-Login: MMesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates `openapi-generator-cli-unstable`
-
-###### Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Only tested with `nix run nixpkgs#openapi-generator-cli -- generate -i myopenapi.yaml -g haskell -o server` so far and this works.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164750
-base-commit: 44391b11e13f9aa4b67a8de335c332076f9c91b3
+ pkgs/tools/networking/openapi-generator-cli/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/openapi-generator-cli/unstable.nix b/pkgs/tools/networking/openapi-generator-cli/unstable.nix
+index 33eb33e10b06..9af28b3e09ea 100644
+--- a/pkgs/tools/networking/openapi-generator-cli/unstable.nix
++++ b/pkgs/tools/networking/openapi-generator-cli/unstable.nix
+@@ -1,7 +1,7 @@
+ { callPackage, lib, stdenv, fetchurl, jre, makeWrapper }:
+ 
+ let this = stdenv.mkDerivation rec {
+-  version = "6.0.0-2021-01-18";  # Also update the fetchurl link
++  version = "6.0.0-2022-03-18";  # Also update the fetchurl link
+   pname = "openapi-generator-cli";
+ 
+   jarfilename = "${pname}-${version}.jar";
+@@ -11,8 +11,8 @@ let this = stdenv.mkDerivation rec {
+   ];
+ 
+   src = fetchurl {
+-    url = "https://oss.sonatype.org/content/repositories/snapshots/org/openapitools/openapi-generator-cli/6.0.0-SNAPSHOT/openapi-generator-cli-6.0.0-20210118.082537-4.jar";
+-    sha256 = "1ji3yw9dp4srlgqxvb21vrcp2bzj4himxsmp8l8zid9nxsc1m71x";
++    url = "https://oss.sonatype.org/content/repositories/snapshots/org/openapitools/openapi-generator-cli/6.0.0-SNAPSHOT/openapi-generator-cli-6.0.0-20220318.042704-93.jar";
++    sha256 = "1h126kpbnpbrsnjrxb09hzb796dwl4g58d6wrh1hhv8svwy5p0bl";
+   };
+ 
+   dontUnpack = true;
