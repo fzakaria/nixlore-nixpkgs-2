@@ -1,52 +1,41 @@
-From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmtcp: 2021-03-01 -> 2022-02-28
-Date: Fri, 18 Mar 2022 19:26:11 +0000
-Message-ID: <164763.patch.11901d89c454@nixpkgs.nixlore.dev>
-In-Reply-To: <164763@nixpkgs.nixlore.dev>
-References: <164763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.puffer: init at unstable-2021-05-21
+Date: Fri, 18 Mar 2022 19:31:45 +0000
+Message-ID: <164764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164763/commits/11901d89c45423ec6787a37001203f3905fe06d9
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164764
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dmtcp/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/dmtcp/default.nix b/pkgs/os-specific/linux/dmtcp/default.nix
-index 50124a2bf452..6315d361ed68 100644
---- a/pkgs/os-specific/linux/dmtcp/default.nix
-+++ b/pkgs/os-specific/linux/dmtcp/default.nix
-@@ -1,16 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, bash, perl, python2 }:
--
--# There are fixes for python3 compatibility on master
-+{ lib, stdenv, fetchFromGitHub, bash, perl, python3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "dmtcp";
--  version = "unstable-2021-03-01";
-+  version = "unstable-2022-02-28";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "f999adbb8e88fe452a0e57ceb43b6eed7b4409f9";
--    sha256 = "sha256-codCHQui3fGfUZSNq8GuH4ad/GjD6I/S9rX83o8oFPc=";
-+    rev = "133687764c6742906006a1d247e3b83cd860fa1d";
-+    hash = "sha256-9Vr8IhoeATCfyt7Lp7kYe/7e87mFX9KMNGTqxJgIztE=";
-   };
- 
-   dontDisableStatic = true;
-@@ -30,7 +28,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace test/autotest.py \
-       --replace /bin/bash ${bash}/bin/bash \
-       --replace /usr/bin/perl ${perl}/bin/perl \
--      --replace /usr/bin/python ${python2}/bin/python \
-+      --replace /usr/bin/python ${python3.interpreter} \
-       --replace "os.environ['USER']" "\"nixbld1\"" \
-       --replace "os.getenv('USER')" "\"nixbld1\""
-   '';
+Add [Puffer Fish](https://github.com/nickeb96/puffer-fish), a fish shell text expansions plugin.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164764
+base-commit: d609c9c79e467929282a14c4226f823868e2672c
