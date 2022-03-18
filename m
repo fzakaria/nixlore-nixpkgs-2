@@ -1,15 +1,15 @@
-From: "barinov274" <barinov274@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unigine-superposition: init at 1.1
-Date: Fri, 18 Mar 2022 05:32:35 +0000
-Message-ID: <163820.reopened.1647581555@nixpkgs.nixlore.dev>
-In-Reply-To: <163820@nixpkgs.nixlore.dev>
-References: <163820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 0.16.6 -> 0.16.7
+Date: Fri, 18 Mar 2022 08:31:23 +0000
+Message-ID: <163829.c1072161961@nixpkgs.nixlore.dev>
+In-Reply-To: <163829@nixpkgs.nixlore.dev>
+References: <163829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163820
-X-GitHub-Login: barinov274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163829#issuecomment-1072161961
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Obsolete
