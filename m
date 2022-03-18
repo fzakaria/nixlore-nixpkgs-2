@@ -1,243 +1,40 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "armeenm" <armeenm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-core: disable test failing on some darwin systems
-Date: Fri, 18 Mar 2022 20:56:19 +0000
-Message-ID: <164769.c1072789895@nixpkgs.nixlore.dev>
-In-Reply-To: <164769@nixpkgs.nixlore.dev>
-References: <164769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smem: switch to python3
+Date: Fri, 18 Mar 2022 21:00:52 +0000
+Message-ID: <164772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164769#issuecomment-1072789895
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164772
+X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164769` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+smem 1.5 has support for python3; see https://github.com/NixOS/nixpkgs/commit/e8776d9a5f1bdc153080c5bcac6f7ce53f3477e0
 
-  34 packages failed to build:
+###### Things done
 
-- dvc-with-remotes
-- python310Packages.azure-eventhub
-- python310Packages.azure-servicebus
-- python310Packages.celery
-- python310Packages.django-raster
-- python310Packages.djmail
-- python310Packages.flower
-- python310Packages.kombu
-- python310Packages.snowflake-connector-python
-- python310Packages.snowflake-sqlalchemy
-- python310Packages.spacy-loggers
-- python310Packages.wandb
-- python39Packages.azure-eventhub
-- python39Packages.azure-servicebus
-- python39Packages.celery
-- python39Packages.django-raster
-- python39Packages.djmail
-- python39Packages.flower
-- python39Packages.kombu
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.spacy-loggers
-- python39Packages.wandb
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  188 packages built:
-
-- appdaemon
-- azure-cli
-- barman
-- python310Packages.azure-appconfiguration
-- python310Packages.azure-containerregistry
-- python310Packages.azure-core
-- python310Packages.azure-eventgrid
-- python310Packages.azure-identity
-- python310Packages.azure-keyvault
-- python310Packages.azure-keyvault-administration
-- python310Packages.azure-keyvault-certificates
-- python310Packages.azure-keyvault-keys
-- python310Packages.azure-keyvault-secrets
-- python310Packages.azure-mgmt-advisor
-- python310Packages.azure-mgmt-apimanagement
-- python310Packages.azure-mgmt-appconfiguration
-- python310Packages.azure-mgmt-applicationinsights
-- python310Packages.azure-mgmt-authorization
-- python310Packages.azure-mgmt-batch
-- python310Packages.azure-mgmt-batchai
-- python310Packages.azure-mgmt-billing
-- python310Packages.azure-mgmt-botservice
-- python310Packages.azure-mgmt-cdn
-- python310Packages.azure-mgmt-cognitiveservices
-- python310Packages.azure-mgmt-commerce
-- python310Packages.azure-mgmt-compute
-- python310Packages.azure-mgmt-consumption
-- python310Packages.azure-mgmt-containerinstance
-- python310Packages.azure-mgmt-containerregistry
-- python310Packages.azure-mgmt-containerservice
-- python310Packages.azure-mgmt-core
-- python310Packages.azure-mgmt-cosmosdb
-- python310Packages.azure-mgmt-databoxedge
-- python310Packages.azure-mgmt-datafactory
-- python310Packages.azure-mgmt-datalake-store
-- python310Packages.azure-mgmt-datamigration
-- python310Packages.azure-mgmt-deploymentmanager
-- python310Packages.azure-mgmt-devtestlabs
-- python310Packages.azure-mgmt-dns
-- python310Packages.azure-mgmt-eventgrid
-- python310Packages.azure-mgmt-eventhub
-- python310Packages.azure-mgmt-extendedlocation
-- python310Packages.azure-mgmt-hanaonazure
-- python310Packages.azure-mgmt-hdinsight
-- python310Packages.azure-mgmt-imagebuilder
-- python310Packages.azure-mgmt-iotcentral
-- python310Packages.azure-mgmt-iothub
-- python310Packages.azure-mgmt-iothubprovisioningservices
-- python310Packages.azure-mgmt-keyvault
-- python310Packages.azure-mgmt-kusto
-- python310Packages.azure-mgmt-loganalytics
-- python310Packages.azure-mgmt-logic
-- python310Packages.azure-mgmt-managedservices
-- python310Packages.azure-mgmt-managementgroups
-- python310Packages.azure-mgmt-managementpartner
-- python310Packages.azure-mgmt-maps
-- python310Packages.azure-mgmt-marketplaceordering
-- python310Packages.azure-mgmt-media
-- python310Packages.azure-mgmt-monitor
-- python310Packages.azure-mgmt-netapp
-- python310Packages.azure-mgmt-network
-- python310Packages.azure-mgmt-notificationhubs
-- python310Packages.azure-mgmt-policyinsights
-- python310Packages.azure-mgmt-privatedns
-- python310Packages.azure-mgmt-rdbms
-- python310Packages.azure-mgmt-recoveryservices
-- python310Packages.azure-mgmt-recoveryservicesbackup
-- python310Packages.azure-mgmt-redhatopenshift
-- python310Packages.azure-mgmt-redis
-- python310Packages.azure-mgmt-relay
-- python310Packages.azure-mgmt-reservations
-- python310Packages.azure-mgmt-resource
-- python310Packages.azure-mgmt-search
-- python310Packages.azure-mgmt-security
-- python310Packages.azure-mgmt-servicebus
-- python310Packages.azure-mgmt-servicefabric
-- python310Packages.azure-mgmt-servicefabricmanagedclusters
-- python310Packages.azure-mgmt-servicelinker
-- python310Packages.azure-mgmt-signalr
-- python310Packages.azure-mgmt-sql
-- python310Packages.azure-mgmt-sqlvirtualmachine
-- python310Packages.azure-mgmt-storage
-- python310Packages.azure-mgmt-subscription
-- python310Packages.azure-mgmt-synapse
-- python310Packages.azure-mgmt-web
-- python310Packages.azure-multiapi-storage
-- python310Packages.azure-storage-blob
-- python310Packages.azure-storage-file-share
-- python310Packages.azure-synapse-accesscontrol
-- python310Packages.azure-synapse-artifacts
-- python310Packages.azure-synapse-managedprivateendpoints
-- python310Packages.azure-synapse-spark
-- python310Packages.gensim
-- python310Packages.pathy
-- python310Packages.smart-open
-- python39Packages.azure-appconfiguration
-- python39Packages.azure-containerregistry
-- python39Packages.azure-core
-- python39Packages.azure-eventgrid
-- python39Packages.azure-identity
-- python39Packages.azure-keyvault
-- python39Packages.azure-keyvault-administration
-- python39Packages.azure-keyvault-certificates
-- python39Packages.azure-keyvault-keys
-- python39Packages.azure-keyvault-secrets
-- python39Packages.azure-mgmt-advisor
-- python39Packages.azure-mgmt-apimanagement
-- python39Packages.azure-mgmt-appconfiguration
-- python39Packages.azure-mgmt-applicationinsights
-- python39Packages.azure-mgmt-authorization
-- python39Packages.azure-mgmt-batch
-- python39Packages.azure-mgmt-batchai
-- python39Packages.azure-mgmt-billing
-- python39Packages.azure-mgmt-botservice
-- python39Packages.azure-mgmt-cdn
-- python39Packages.azure-mgmt-cognitiveservices
-- python39Packages.azure-mgmt-commerce
-- python39Packages.azure-mgmt-compute
-- python39Packages.azure-mgmt-consumption
-- python39Packages.azure-mgmt-containerinstance
-- python39Packages.azure-mgmt-containerregistry
-- python39Packages.azure-mgmt-containerservice
-- python39Packages.azure-mgmt-core
-- python39Packages.azure-mgmt-cosmosdb
-- python39Packages.azure-mgmt-databoxedge
-- python39Packages.azure-mgmt-datafactory
-- python39Packages.azure-mgmt-datalake-store
-- python39Packages.azure-mgmt-datamigration
-- python39Packages.azure-mgmt-deploymentmanager
-- python39Packages.azure-mgmt-devtestlabs
-- python39Packages.azure-mgmt-dns
-- python39Packages.azure-mgmt-eventgrid
-- python39Packages.azure-mgmt-eventhub
-- python39Packages.azure-mgmt-extendedlocation
-- python39Packages.azure-mgmt-hanaonazure
-- python39Packages.azure-mgmt-hdinsight
-- python39Packages.azure-mgmt-imagebuilder
-- python39Packages.azure-mgmt-iotcentral
-- python39Packages.azure-mgmt-iothub
-- python39Packages.azure-mgmt-iothubprovisioningservices
-- python39Packages.azure-mgmt-keyvault
-- python39Packages.azure-mgmt-kusto
-- python39Packages.azure-mgmt-loganalytics
-- python39Packages.azure-mgmt-logic
-- python39Packages.azure-mgmt-managedservices
-- python39Packages.azure-mgmt-managementgroups
-- python39Packages.azure-mgmt-managementpartner
-- python39Packages.azure-mgmt-maps
-- python39Packages.azure-mgmt-marketplaceordering
-- python39Packages.azure-mgmt-media
-- python39Packages.azure-mgmt-monitor
-- python39Packages.azure-mgmt-netapp
-- python39Packages.azure-mgmt-network
-- python39Packages.azure-mgmt-notificationhubs
-- python39Packages.azure-mgmt-policyinsights
-- python39Packages.azure-mgmt-privatedns
-- python39Packages.azure-mgmt-rdbms
-- python39Packages.azure-mgmt-recoveryservices
-- python39Packages.azure-mgmt-recoveryservicesbackup
-- python39Packages.azure-mgmt-redhatopenshift
-- python39Packages.azure-mgmt-redis
-- python39Packages.azure-mgmt-relay
-- python39Packages.azure-mgmt-reservations
-- python39Packages.azure-mgmt-resource
-- python39Packages.azure-mgmt-search
-- python39Packages.azure-mgmt-security
-- python39Packages.azure-mgmt-servicebus
-- python39Packages.azure-mgmt-servicefabric
-- python39Packages.azure-mgmt-servicefabricmanagedclusters
-- python39Packages.azure-mgmt-servicelinker
-- python39Packages.azure-mgmt-signalr
-- python39Packages.azure-mgmt-sql
-- python39Packages.azure-mgmt-sqlvirtualmachine
-- python39Packages.azure-mgmt-storage
-- python39Packages.azure-mgmt-subscription
-- python39Packages.azure-mgmt-synapse
-- python39Packages.azure-mgmt-web
-- python39Packages.azure-multiapi-storage
-- python39Packages.azure-storage-blob
-- python39Packages.azure-storage-file-share
-- python39Packages.azure-synapse-accesscontrol
-- python39Packages.azure-synapse-artifacts
-- python39Packages.azure-synapse-managedprivateendpoints
-- python39Packages.azure-synapse-spark
-- python39Packages.gensim
-- python39Packages.pathy
-- python39Packages.smart-open
-- snakemake
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164772
+base-commit: ac81bcb8b7dc7ddd3ac3b47ae5b0df1ecca94525
