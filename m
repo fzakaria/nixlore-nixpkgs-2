@@ -1,42 +1,51 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sequoia: use llvm 12 same as rust toolchain
-Date: Fri, 18 Mar 2022 00:16:16 +0000
-Message-ID: <164657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sequoia: use llvm 12 same as rust toolchain
+Date: Fri, 18 Mar 2022 00:16:17 +0000
+Message-ID: <164657.patch.006b333f5cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <164657@nixpkgs.nixlore.dev>
+References: <164657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164657/commits/006b333f5cb4499c3ed72a7847389bcda730553d
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-the rust toolchain uses llvm 12 by default so sequoia should use it too.
-incidentally this fixes aarch64-darwin build.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164657
-base-commit: 55dae422e271c4583756913760f2e2d1a0f5557b
+ pkgs/tools/security/sequoia/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
+index 324af6aa4c99..4803430018ed 100644
+--- a/pkgs/tools/security/sequoia/default.nix
++++ b/pkgs/tools/security/sequoia/default.nix
+@@ -5,7 +5,7 @@
+ , git
+ , nettle
+ # Use the same llvmPackages version as Rust
+-, llvmPackages_10
++, llvmPackages_12
+ , cargo
+ , rustc
+ , rustPlatform
+@@ -41,8 +41,8 @@ rustPlatform.buildRustPackage rec {
+     cargo
+     rustc
+     git
+-    llvmPackages_10.libclang.lib
+-    llvmPackages_10.clang
++    llvmPackages_12.libclang.lib
++    llvmPackages_12.clang
+     ensureNewerSourcesForZipFilesHook
+     capnproto
+   ] ++
+@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage rec {
+     "build-release"
+   ];
+ 
+-  LIBCLANG_PATH = "${llvmPackages_10.libclang.lib}/lib";
++  LIBCLANG_PATH = "${llvmPackages_12.libclang.lib}/lib";
+ 
+   # Sometimes, tests fail on CI (ofborg) & hydra without this
+   CARGO_TEST_ARGS = "--workspace --exclude sequoia-store";
