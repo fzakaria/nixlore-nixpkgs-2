@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust: add mips64el to list of bootstrap tarballs
-Date: Fri, 18 Mar 2022 02:04:26 +0000
-Message-ID: <162070.rc829642153@nixpkgs.nixlore.dev>
-In-Reply-To: <162070.rc829540802@nixpkgs.nixlore.dev>
-References: <162070@nixpkgs.nixlore.dev> <162070.rc829540802@nixpkgs.nixlore.dev>
+Date: Fri, 18 Mar 2022 03:00:35 +0000
+Message-ID: <162070.merged.1647572435@nixpkgs.nixlore.dev>
+In-Reply-To: <162070@nixpkgs.nixlore.dev>
+References: <162070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162070#discussion_r829642153
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162070
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/print-hashes.sh b/pkgs/development/compilers/rust/print-hashes.sh
-> @@ -19,6 +19,7 @@ PLATFORMS=(
->    aarch64-apple-darwin
->    powerpc64le-unknown-linux-gnu
->    riscv64gc-unknown-linux-gnu
-> +  mips64el-unknown-linux-gnuabi64
-
-Done.
+Merged into master as c6108020ffa61b55d823f11da85c24566c582217.
