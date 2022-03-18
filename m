@@ -1,16 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [gnome] Pantheon: drop dark style preference patch part 2
-Date: Fri, 18 Mar 2022 14:59:32 +0000
-Message-ID: <164705.c1072493460@nixpkgs.nixlore.dev>
-In-Reply-To: <164705@nixpkgs.nixlore.dev>
-References: <164705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2022-03-14 -> 2022-03-18
+Date: Fri, 18 Mar 2022 15:03:14 +0000
+Message-ID: <164707.r914483343@nixpkgs.nixlore.dev>
+In-Reply-To: <164707@nixpkgs.nixlore.dev>
+References: <164707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164705#issuecomment-1072493460
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164707#pullrequestreview-914483343
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/164705/checks?check_run_id=5602227858
-(evince) Seems to build fine this time :see_no_evil:
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
