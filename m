@@ -1,39 +1,66 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flatdict: init at 4.0.0
-Date: Fri, 18 Mar 2022 05:32:11 +0000
-Message-ID: <164674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flatdict: init at 4.0.0
+Date: Fri, 18 Mar 2022 05:32:12 +0000
+Message-ID: <164674.patch.88d93f503205@nixpkgs.nixlore.dev>
+In-Reply-To: <164674@nixpkgs.nixlore.dev>
+References: <164674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164674/commits/88d93f50320574f10f2e72e669582c30984928c9
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164674
-base-commit: c12cec8bc39c3c1153a42032a03a83d149d1e2ac
+ .../python-modules/flatdict/default.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flatdict/default.nix
+
+diff --git a/pkgs/development/python-modules/flatdict/default.nix b/pkgs/development/python-modules/flatdict/default.nix
+new file mode 100644
+index 000000000000..186118d30100
+--- /dev/null
++++ b/pkgs/development/python-modules/flatdict/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "flatdict";
++  version = "4.0.0";
++
++  src = fetchFromGitHub {
++    owner = "gmr";
++    repo = pname;
++    rev = version;
++    hash = "sha256-qH4MMDSXf92BPavnRdCka6lRoWZg+2KnHpHA8kt5JaM=";
++  };
++
++  pythonImportsCheck = [
++    "flatdict"
++  ];
++
++  meta = with lib; {
++    description = "Python module for interacting with nested dicts as a single level dict with delimited keys";
++    homepage = "https://github.com/gmr/flatdict";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ lovesegfault ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a8c3a4de4210..a77639b027ea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3027,6 +3027,8 @@ in {
+     inherit (pkgs) flatbuffers;
+   };
+ 
++  flatdict = callPackage ../development/python-modules/flatdict { };
++
+   flatten-dict = callPackage ../development/python-modules/flatten-dict { };
+ 
+   flax = callPackage ../development/python-modules/flax { };
