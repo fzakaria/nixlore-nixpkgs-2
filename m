@@ -1,29 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-core: disable test failing on some darwin systems
-Date: Fri, 18 Mar 2022 20:22:37 +0000
-Message-ID: <164769.rc830327111@nixpkgs.nixlore.dev>
-In-Reply-To: <164769.rc830324670@nixpkgs.nixlore.dev>
-References: <164769@nixpkgs.nixlore.dev> <164769.rc830324670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.9.6 -> 0.9.7
+Date: Fri, 18 Mar 2022 20:24:59 +0000
+Message-ID: <164581.merged.1647635099@nixpkgs.nixlore.dev>
+In-Reply-To: <164581@nixpkgs.nixlore.dev>
+References: <164581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164769#discussion_r830327111
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164581
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-> @@ -51,7 +51,25 @@ buildPythonPackage rec {
-> [...]
-> +    "test_patch_location_polling_fail"
-> +    "test_patch_operation_location_polling_fail"
-> +    "test_patch_operation_location_polling_fail"
-> +    "test_put_location_polling_fail"
-> +    "test_put_location_polling_fail"
-> +    "test_put_operation_location_polling_fail"
-> +    "test_put_operation_location_polling_fail"
-> +  ];
-
-Nice, didn't know that.
-
-Done.
+Merged into master as ac81bcb8b7dc7ddd3ac3b47ae5b0df1ecca94525.
