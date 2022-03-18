@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.301 -> 0.0.302
-Date: Fri, 18 Mar 2022 14:42:09 +0000
-Message-ID: <162580.merged.1647614529@nixpkgs.nixlore.dev>
-In-Reply-To: <162580@nixpkgs.nixlore.dev>
-References: <162580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunvox: 2.0c -> 2.0e
+Date: Fri, 18 Mar 2022 17:10:57 +0000
+Message-ID: <163000.c1072615430@nixpkgs.nixlore.dev>
+In-Reply-To: <163000@nixpkgs.nixlore.dev>
+References: <163000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163000#issuecomment-1072615430
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c62bd748790738de3a4111d42df621bf02762b4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/782
