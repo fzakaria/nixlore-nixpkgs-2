@@ -1,41 +1,128 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bookworm: 1.1.2 -> unstable-2022-01-09
-Date: Fri, 18 Mar 2022 18:57:06 +0000
-Message-ID: <164756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bookworm: 1.1.2 -> unstable-2022-01-09
+Date: Fri, 18 Mar 2022 18:57:07 +0000
+Message-ID: <164756.patch.37102b6bffa5@nixpkgs.nixlore.dev>
+In-Reply-To: <164756@nixpkgs.nixlore.dev>
+References: <164756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164756/commits/37102b6bffa5e5efbb021c39f1271cf5c396a6a2
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/babluboy/bookworm/compare/1.1.2...f3df858ce748a6bbc43f03a6e261ff76a6d7d303
-Motivated by #148779; bookworm shouldn't need python2 anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164756
-base-commit: 6340db62495590ec33b05867cd4654123e70010f
+ pkgs/applications/office/bookworm/default.nix | 73 +++++++++++++------
+ 1 file changed, 49 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/office/bookworm/default.nix b/pkgs/applications/office/bookworm/default.nix
+index 100818ad249d..9cdbd14e105c 100644
+--- a/pkgs/applications/office/bookworm/default.nix
++++ b/pkgs/applications/office/bookworm/default.nix
+@@ -1,42 +1,67 @@
+-{ lib, stdenv, fetchFromGitHub, pantheon, vala, python3, python2, pkg-config, libxml2, meson, ninja, gtk3, glib, webkitgtk, libgee
+-, gobject-introspection, sqlite, poppler, poppler_utils, html2text, curl, gnugrep, coreutils, bash, unzip, unar, wrapGAppsHook
+-, appstream, desktop-file-utils }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, appstream
++, bash
++, coreutils
++, curl
++, desktop-file-utils
++, glib
++, gnugrep
++, gobject-introspection
++, gtk3
++, html2text
++, libgee
++, libxml2
++, meson
++, ninja
++, pantheon
++, pkg-config
++, poppler
++, poppler_utils
++, python3
++, sqlite
++, unar
++, unzip
++, vala
++, webkitgtk
++, wrapGAppsHook
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bookworm";
+-  version = "1.1.2";
++  version = "unstable-2022-01-09";
+ 
+   src = fetchFromGitHub {
+     owner = "babluboy";
+     repo = pname;
+-    rev = version;
+-    sha256 = "0w0rlyahpgx0l6inkbj106agbnr2czil0vdcy1zzv70apnjz488j";
++    rev = "f3df858ce748a6bbc43f03a6e261ff76a6d7d303";
++    hash = "sha256-mLyJfblF5WnWBV3rX1ZRupccou4t5mBpo3W7+ECNMVI=";
+   };
+ 
+   nativeBuildInputs = [
+     bash
+-    gobject-introspection
+-    libxml2
+     meson
+     ninja
+     pkg-config
+-    python3
+     vala
+     wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    pantheon.granite
++    appstream
++    desktop-file-utils
+     glib
+-    libgee
++    gobject-introspection
+     gtk3
+     html2text
++    libgee
++    libxml2
++    pantheon.granite
+     poppler
+-    python2
++    python3
+     sqlite
+     webkitgtk
+-    appstream
+-    desktop-file-utils
+   ];
+ 
+   postPatch = ''
+@@ -57,13 +82,13 @@ stdenv.mkDerivation rec {
+     patchShebangs $out/share/bookworm/scripts/tasks/*.sh
+   '';
+ 
+-   meta = with lib; {
+-     description = "A simple, focused eBook reader";
+-     longDescription = ''
+-       Read the books you love without having to worry about different format complexities like epub, pdf, mobi, cbr, etc.
+-     '';
+-     homepage = "https://babluboy.github.io/bookworm/";
+-     license = licenses.gpl3Plus;
+-     platforms = platforms.linux;
+-   };
+- }
++  meta = with lib; {
++    description = "A simple, focused eBook reader";
++    longDescription = ''
++      Read the books you love without having to worry about different format complexities like epub, pdf, mobi, cbr, etc.
++    '';
++    homepage = "https://babluboy.github.io/bookworm/";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++  };
++}
