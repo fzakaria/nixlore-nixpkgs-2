@@ -1,59 +1,63 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] lib: applyIfFunction -> applyModuleArgsIfFunction
-Date: Fri, 18 Mar 2022 00:32:00 +0000
-Message-ID: <164660.patch.6a0b24b27675@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] lib: Add toFunction
+Date: Fri, 18 Mar 2022 00:32:01 +0000
+Message-ID: <164660.patch.84274cbc95b3@nixpkgs.nixlore.dev>
 In-Reply-To: <164660@nixpkgs.nixlore.dev>
 References: <164660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660/commits/6a0b24b27675d03a7f24c124e6c145076104e869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660/commits/84274cbc95b370bf8e38430453b48b7017671a8a
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/default.nix | 2 +-
- lib/modules.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ lib/default.nix |  3 ++-
+ lib/trivial.nix | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index 3fead03a4636..1746efc68196 100644
+index 1746efc68196..2d231bbd2d92 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -112,7 +112,7 @@ let
-       commitIdFromGitRepo cleanSourceWith pathHasContext
-       canCleanSource pathIsRegularFile pathIsGitRepo;
-     inherit (self.modules) evalModules setDefaultModuleLocation
--      unifyModuleSyntax applyIfFunction mergeModules
-+      unifyModuleSyntax applyModuleArgsIfFunction mergeModules
-       mergeModules' mergeOptionDecls evalOptionValue mergeDefinitions
-       pushDownProperties dischargeProperties filterOverrides
-       sortProperties fixupOptionType mkIf mkAssert mkMerge mkOverride
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 4c4d9f994dae..46739746e627 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -268,11 +268,11 @@ rec {
-       # Like unifyModuleSyntax, but also imports paths and calls functions if necessary
-       loadModule = args: fallbackFile: fallbackKey: m:
-         if isFunction m || isAttrs m then
--          unifyModuleSyntax fallbackFile fallbackKey (applyIfFunction fallbackKey m args)
-+          unifyModuleSyntax fallbackFile fallbackKey (applyModuleArgsIfFunction fallbackKey m args)
-         else if isList m then
-           let defs = [{ file = fallbackFile; value = m; }]; in
-           throw "Module imports can't be nested lists. Perhaps you meant to remove one level of lists? Definitions: ${showDefs defs}"
--        else unifyModuleSyntax (toString m) (toString m) (applyIfFunction (toString m) (import m) args);
-+        else unifyModuleSyntax (toString m) (toString m) (applyModuleArgsIfFunction (toString m) (import m) args);
+@@ -68,7 +68,8 @@ let
+       bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
+       importJSON importTOML warn warnIf throwIfNot checkListOfEnum
+       info showWarnings nixpkgsVersion version
+-      mod compare splitByAndCompare functionArgs setFunctionArgs isFunction
++      mod compare splitByAndCompare
++      functionArgs setFunctionArgs isFunction toFunction
+       toHexString toBaseDigits;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index c68bac902e91..52648125059d 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -403,6 +403,25 @@ rec {
+   isFunction = f: builtins.isFunction f ||
+     (f ? __functor && isFunction (f.__functor f));
  
-       /*
-       Collects all modules recursively into the form
-@@ -369,7 +369,7 @@ rec {
-         config = addFreeformType (addMeta (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]));
-       };
++  /*
++    Turns any non-callable values into constant functions.
++    Returns callable values as is.
++
++    Example:
++
++      nix-repl> lib.toFunction 1 2
++      1
++
++      nix-repl> lib.toFunction (x: x + 1) 2
++      3
++  */
++  toFunction =
++    # Any value
++    v:
++    if isFunction v
++    then v
++    else k: v;
++
+   /* Convert the given positive integer to a string of its hexadecimal
+      representation. For example:
  
--  applyIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
-+  applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }: if isFunction f then
-     let
-       # Module arguments are resolved in a strict manner when attribute set
-       # deconstruction is used.  As the arguments are now defined with the
