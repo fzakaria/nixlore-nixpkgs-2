@@ -1,26 +1,27 @@
-From: "TuxCoder" <TuxCoder@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahub - add ipv6 support
-Date: Sat, 19 Mar 2022 09:31:09 +0000
-Message-ID: <164713.c1072976702@nixpkgs.nixlore.dev>
-In-Reply-To: <164713@nixpkgs.nixlore.dev>
-References: <164713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postman: add darwin packages
+Date: Sat, 19 Mar 2022 09:31:20 +0000
+Message-ID: <164697.rc830463008@nixpkgs.nixlore.dev>
+In-Reply-To: <164697.rc830069912@nixpkgs.nixlore.dev>
+References: <164697@nixpkgs.nixlore.dev> <164697.rc830069912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164713#issuecomment-1072976702
-X-GitHub-Login: TuxCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164697#discussion_r830463008
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @greigh,
+> diff --git a/pkgs/development/web/postman/darwin.nix b/pkgs/development/web/postman/darwin.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      sha256 = "sha256-EtTf17LS18zC3JMbSoyZGGHuIcwGN3Q15XOhVqeh7C4=";
+> +    };
+> +
+> +    x86_64-darwin = {
+> +      arch = "64";
+> +      sha256 = "sha256-kTgbqGPgOn5dyjL/IMl3hg2+VUfB+jpPJsqXof8UL+c=";
+> +    };
+> +  }."${stdenvNoCC.hostPlatform.system}";
 
-
-> This is surprising since there is no seafile service, only seahub & seaf-server.
-
-Ok thanks for pointing out, yeah this bad manuel changes for debuging, need to reinstall my test system,..
-was such a small  patch, ... :)
-
->  Besides, seahub and seafile-server should be behind a reverse proxy (example configuration can be seen in nixos test), so only the reverse proxy have to deal with ipv6.
-
-Yes I also use a reverse proxy with a Unix socket,
-but I use for authentication Oauth2, this does a HTTPS request to a remote server, where I run into issues.
+@SuperSandro2000 Ok I'll add it but may I ask why it is needed because I always wondered? Is meta.platforms not already blocking unsupported systems from building?
