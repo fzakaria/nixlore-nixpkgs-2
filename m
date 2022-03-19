@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elisp updates
-Date: Sat, 19 Mar 2022 13:16:47 +0000
-Message-ID: <164822.merged.1647695807@nixpkgs.nixlore.dev>
-In-Reply-To: <164822@nixpkgs.nixlore.dev>
-References: <164822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autobahn: 21.11.1 -> 22.2.2
+Date: Sat, 19 Mar 2022 13:20:14 +0000
+Message-ID: <164855.c1073009145@nixpkgs.nixlore.dev>
+In-Reply-To: <164855@nixpkgs.nixlore.dev>
+References: <164855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164822
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164855#issuecomment-1073009145
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66daa87ee80d8617d42322e53148703ce407c374.
+ah ok, thanks :+1:
