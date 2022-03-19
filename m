@@ -1,55 +1,40 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.qiling: missing dependency pyyaml
-Date: Sat, 19 Mar 2022 20:00:38 +0000
-Message-ID: <164892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circup: remove whitespaces
+Date: Sat, 19 Mar 2022 20:02:35 +0000
+Message-ID: <164893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164892
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164893
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
+Remove whitespaces
 
-python3Packages.qiling seems to be missing a dependency `pyyaml` which was introduced in 1.4.1 (the current version in nixpkgs, 1.4.2 has already been released, so probably should be updated). The build fails:
+###### Things done
 
-```
-Executing pipInstallPhase
-/build/qiling-1.4.1/dist /build/qiling-1.4.1
-Processing ./qiling-1.4.1-py3-none-any.whl
-Requirement already satisfied: capstone>=4.0.1 in /nix/store/xivj08is1hlmgj2gz8alnxi00h0yq8zn-python3.9-capstone-4.0.2/lib/python3.9/site-packages (from qiling==1.4.1) (4.0.2)
-Requirement already satisfied: gevent>=20.9.0 in /nix/store/0sjcrj928cn5nwhc14arp929cnhsvlls-python3.9-gevent-21.12.0/lib/python3.9/site-packages (from qiling==1.4.1) (21.12.0)
-Requirement already satisfied: unicorn>=2.0.0-rc5 in /nix/store/pynr6rnjjjpmxyzvrzr6nv7n18swx9a2-python3.9-unicorn-2.0.0-rc5/lib/python3.9/site-packages (from qiling==1.4.1) (2.0.0rc5.post1)
-ERROR: Could not find a version that satisfies the requirement pyyaml>=6.0 (from qiling) (from versions: none)
-ERROR: No matching distribution found for pyyaml>=6.0
-builder for '/nix/store/mdwvj7knjfbqwl2500ihxhihbylb5bxd-python3.9-qiling-1.4.1.drv' failed with exit code 1
-error: build of '/nix/store/mdwvj7knjfbqwl2500ihxhihbylb5bxd-python3.9-qiling-1.4.1.drv' failed
-```
-I am puzzled how this slipped past the checks.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `$ nix-build -A python3Packages.qiling`
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Additional context
-
-I am building on Fedora.
-
-### Notify maintainers
-@grahamc @cole-h @jonringer 
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(): `"nixpkgs-21.05pre289536.c58b97674b1"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/164892
+GitHub: https://github.com/NixOS/nixpkgs/pull/164893
+base-commit: ce15662808d8ea43e09b6843a0faa9f80e2673a2
