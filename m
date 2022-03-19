@@ -1,38 +1,19 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.22.1 -> 1.22.2
-Date: Sat, 19 Mar 2022 01:05:43 +0000
-Message-ID: <164802.patch.290c5083e0f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.22.1 -> 1.22.2
+Date: Sat, 19 Mar 2022 01:08:23 +0000
+Message-ID: <164802.c1072909820@nixpkgs.nixlore.dev>
 In-Reply-To: <164802@nixpkgs.nixlore.dev>
 References: <164802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164802/commits/290c5083e0f77f41d20264e217047d6f51d16795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164802#issuecomment-1072909820
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 164802` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 8decb2f4d296..7c7bb84e15b7 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.22.1";
-+  version = "1.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "sha256-VUML5GwHrRYPd9lnOZuMA3T1SfdC0rVLP5m1yf+SA0A=";
-+    sha256 = "sha256-W4BcUDMxUZKFXueSI/Xlml17Jabi/hnnOyXgitao76A=";
-   };
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
+  1 package built:
+
+- tailscale
