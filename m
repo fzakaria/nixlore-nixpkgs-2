@@ -1,19 +1,27 @@
-From: "TuxCoder" <TuxCoder@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahub - add ipv6 support
-Date: Sat, 19 Mar 2022 18:33:24 +0000
-Message-ID: <164713.c1073059375@nixpkgs.nixlore.dev>
-In-Reply-To: <164713@nixpkgs.nixlore.dev>
-References: <164713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
+Date: Sat, 19 Mar 2022 18:41:14 +0000
+Message-ID: <164712.rc830514680@nixpkgs.nixlore.dev>
+In-Reply-To: <164712.rc830446187@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev> <164712.rc830446187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164713#issuecomment-1073059375
-X-GitHub-Login: TuxCoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r830514680
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I haven't thought about the other service, need better read the nix files,..
-It would be also necessary for DB connections, but I saw that currently seahub only supports sqlite :/
-If that is planed in the "near" future, I would also let it in for seaf-server.
+> diff --git a/pkgs/development/python-modules/pytorch/prefetch.sh b/pkgs/development/python-modules/pytorch/prefetch.sh
+> @@ -5,12 +5,19 @@ set -eou pipefail
+> [...]
+> +  "x86_64-linux-38 $linux_bucket/torch-${version}%2Bcu113-cp38-cp38-linux_x86_64.whl torch-${version}-cp38-cp38-linux_x86_64.whl"
+> +  "x86_64-linux-39 $linux_bucket/torch-${version}%2Bcu113-cp39-cp39-linux_x86_64.whl torch-${version}-cp39-cp39-linux_x86_64.whl"
+> +  "x86_64-linux-310 $linux_bucket/torch-${version}%2Bcu113-cp310-cp310-linux_x86_64.whl torch-${version}-cp310-cp310-linux_x86_64.whl"
+> +  "x86_64-darwin-37 $darwin_bucket/torch-${version}-cp37-none-macosx_10_9_x86_64.whl torch-${version}-cp37-none-macosx_10_9_x86_64.whl"
+> +  "x86_64-darwin-38 $darwin_bucket/torch-${version}-cp38-none-macosx_10_9_x86_64.whl torch-${version}-cp38-none-macosx_10_9_x86_64.whl"
+> +  "x86_64-darwin-39 $darwin_bucket/torch-${version}-cp39-none-macosx_10_9_x86_64.whl torch-${version}-cp39-none-macosx_10_9_x86_64.whl"
+> +  "aarch64-darwin-38 $darwin_bucket/torch-${version}-cp38-none-macosx_11_0_arm64.whl torch-${version}-cp38-none-macosx_11_0_arm64.whl"
+> +  "aarch64-darwin-39 $darwin_bucket/torch-${version}-cp39-none-macosx_11_0_arm64.whl torch-${version}-cp39-none-macosx_11_0_arm64.whl"
 
-By the way, nice migration "workaround" for the database!
+Sorry about that, I guess I missed it
