@@ -1,38 +1,39 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Sat, 19 Mar 2022 05:30:43 +0000
-Message-ID: <164712.rc830442833@nixpkgs.nixlore.dev>
-In-Reply-To: <164712.rc830404133@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev> <164712.rc830404133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] elisp updates
+Date: Sat, 19 Mar 2022 05:38:55 +0000
+Message-ID: <164822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r830442833
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164822
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-> @@ -30,8 +30,7 @@
->    isPy3k, pythonOlder }:
->  
->  # assert that everything needed for cuda is present and that the correct cuda versions are used
-> -assert !cudaSupport || (let majorIs = lib.versions.major cudatoolkit.version;
-> -                        in majorIs == "9" || majorIs == "10" || majorIs == "11");
-> +assert !cudaSupport || lib.versionAtLeast cudatoolkit.version "10.2.0";
+###### Description of changes
 
-Thanks cuda that is passed in should probably be 11.3 by default then.
+###### Things done
 
-My take that 10.2.0 is the minimum was based on a CMake error I got, but I haven't properly investigated if that's truly the lower bound. I just know < 10.2.0 definitely doesn't work
-```
--- Found CUDA: /nix/store/rclmj9izhxwhgwrgjk97mka3ndm4bzyn-cudatoolkit-10.1.243 (found version "10.1") 
--- Caffe2: CUDA detected: 10.1
--- Caffe2: CUDA nvcc is: /nix/store/rclmj9izhxwhgwrgjk97mka3ndm4bzyn-cudatoolkit-10.1.243/bin/nvcc
--- Caffe2: CUDA toolkit directory: /nix/store/rclmj9izhxwhgwrgjk97mka3ndm4bzyn-cudatoolkit-10.1.243
-CMake Error at cmake/public/cuda.cmake:42 (message):
-  PyTorch requires CUDA 10.2 or above.
-Call Stack (most recent call first):
-  cmake/Dependencies.cmake:1191 (include)
-  CMakeLists.txt:653 (include)
-```
-(Btw this check doesn't trigger against cudnn_cudatoolkit which is currently has cudatoolkit 10.1.0 - I'm looking at fixing via https://github.com/NixOS/nixpkgs/pull/164820)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164822
+base-commit: 5ed70a4da1cc3184535eb2faab91ddf3d687d576
