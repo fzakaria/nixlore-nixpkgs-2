@@ -1,29 +1,36 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] octavePackages.octproj: mark as broken
-Date: Sat, 19 Mar 2022 18:28:10 +0000
-Message-ID: <164879.patch.72f4cf36bd1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.pyplatec: mark as broken on linux
+Date: Sat, 19 Mar 2022 18:28:11 +0000
+Message-ID: <164879.patch.2dbb0a7d6c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <164879@nixpkgs.nixlore.dev>
 References: <164879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164879/commits/72f4cf36bd1acfc742703fef169bea5f52b7da8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164879/commits/2dbb0a7d6c9ca53e0f75ef3c9bc6484c4bc1311f
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/octproj/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/pyplatec/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/octave-modules/octproj/default.nix b/pkgs/development/octave-modules/octproj/default.nix
-index 74596c015f85..4bb2962ed6e1 100644
---- a/pkgs/development/octave-modules/octproj/default.nix
-+++ b/pkgs/development/octave-modules/octproj/default.nix
-@@ -28,5 +28,6 @@ buildOctavePackage rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ KarlJoad ];
-     description = "GNU Octave bindings to PROJ library for cartographic projections and CRS transformations";
-+    broken = true; # error: unlink: operation failed: No such file or directory
+diff --git a/pkgs/development/python-modules/pyplatec/default.nix b/pkgs/development/python-modules/pyplatec/default.nix
+index 0c8c6c4328af..aff4d54abc4d 100644
+--- a/pkgs/development/python-modules/pyplatec/default.nix
++++ b/pkgs/development/python-modules/pyplatec/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ }:
+@@ -16,6 +17,7 @@ buildPythonPackage rec {
+     description = "Library to simulate plate tectonics with Python bindings";
+     homepage    = "https://github.com/Mindwerks/plate-tectonics";
+     license     = licenses.lgpl3;
++    broken      = stdenv.isLinux;
    };
+ 
  }
