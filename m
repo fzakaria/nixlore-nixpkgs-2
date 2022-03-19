@@ -1,27 +1,25 @@
 From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Sat, 19 Mar 2022 18:41:14 +0000
-Message-ID: <164712.rc830514680@nixpkgs.nixlore.dev>
-In-Reply-To: <164712.rc830446187@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev> <164712.rc830446187@nixpkgs.nixlore.dev>
+Date: Sat, 19 Mar 2022 18:42:36 +0000
+Message-ID: <164712.rc830514816@nixpkgs.nixlore.dev>
+In-Reply-To: <164712.rc830458168@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev> <164712.rc830458168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r830514680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r830514816
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/prefetch.sh b/pkgs/development/python-modules/pytorch/prefetch.sh
-> @@ -5,12 +5,19 @@ set -eou pipefail
-> [...]
-> +  "x86_64-linux-38 $linux_bucket/torch-${version}%2Bcu113-cp38-cp38-linux_x86_64.whl torch-${version}-cp38-cp38-linux_x86_64.whl"
-> +  "x86_64-linux-39 $linux_bucket/torch-${version}%2Bcu113-cp39-cp39-linux_x86_64.whl torch-${version}-cp39-cp39-linux_x86_64.whl"
-> +  "x86_64-linux-310 $linux_bucket/torch-${version}%2Bcu113-cp310-cp310-linux_x86_64.whl torch-${version}-cp310-cp310-linux_x86_64.whl"
-> +  "x86_64-darwin-37 $darwin_bucket/torch-${version}-cp37-none-macosx_10_9_x86_64.whl torch-${version}-cp37-none-macosx_10_9_x86_64.whl"
-> +  "x86_64-darwin-38 $darwin_bucket/torch-${version}-cp38-none-macosx_10_9_x86_64.whl torch-${version}-cp38-none-macosx_10_9_x86_64.whl"
-> +  "x86_64-darwin-39 $darwin_bucket/torch-${version}-cp39-none-macosx_10_9_x86_64.whl torch-${version}-cp39-none-macosx_10_9_x86_64.whl"
-> +  "aarch64-darwin-38 $darwin_bucket/torch-${version}-cp38-none-macosx_11_0_arm64.whl torch-${version}-cp38-none-macosx_11_0_arm64.whl"
-> +  "aarch64-darwin-39 $darwin_bucket/torch-${version}-cp39-none-macosx_11_0_arm64.whl torch-${version}-cp39-none-macosx_11_0_arm64.whl"
+> diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
+> @@ -28,7 +29,7 @@ in buildPythonPackage {
+>  
+>    format = "wheel";
+>  
+> -  disabled = !(isPy37 || isPy38 || isPy39);
+> +  disabled = !(isPy37 || isPy38 || isPy39 || (isPy310 && stdenv.isLinux));
 
-Sorry about that, I guess I missed it
+I guess this is not correct since a macosx binary does exist apparently https://github.com/NixOS/nixpkgs/pull/164712/files/2c200e7142f4644bca9c29bc49525cbd53c28450#r830446187
+
+Not sure how I missed it
