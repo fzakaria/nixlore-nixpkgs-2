@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ipfs: improve how the commandline flags are generated
-Date: Sat, 19 Mar 2022 11:18:40 +0000
-Message-ID: <164846.c1072991307@nixpkgs.nixlore.dev>
-In-Reply-To: <164846@nixpkgs.nixlore.dev>
-References: <164846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.0 -> 9.18.1
+Date: Sat, 19 Mar 2022 11:26:16 +0000
+Message-ID: <164586.merged.1647689176@nixpkgs.nixlore.dev>
+In-Reply-To: <164586@nixpkgs.nixlore.dev>
+References: <164586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164846#issuecomment-1072991307
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164586
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Merged into master as 3eb0953ae805e400115d0433fc146051937d73e0.
