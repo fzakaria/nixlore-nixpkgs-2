@@ -1,45 +1,137 @@
-From: "cigrainger" <cigrainger@users.noreply.github.com>
+From: "Christopher Grainger" <chris@amplified.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero: 5.0.96.3 -> 6.0
-Date: Sat, 19 Mar 2022 05:19:34 +0000
-Message-ID: <164821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: 5.0.96.3 -> 6.0
+Date: Sat, 19 Mar 2022 05:19:35 +0000
+Message-ID: <164821.patch.47a80b3d36e5@nixpkgs.nixlore.dev>
+In-Reply-To: <164821@nixpkgs.nixlore.dev>
+References: <164821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164821/commits/47a80b3d36e520660eaa2ca734a5887628e4d6af
 X-GitHub-Login: cigrainger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Zotero 6](https://www.zotero.org/blog/zotero-6/) was released on March 17th. The [changelog](https://www.zotero.org/support/changelog) contains details.
-
-I also passed this through [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt). I'm happy to roll back those changes and just change the version and sha256 as those are the only substantive changes necessary.
-
-Closes https://github.com/NixOS/nixpkgs/issues/164818.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164821
-base-commit: 5ed70a4da1cc3184535eb2faab91ddf3d687d576
+ pkgs/applications/office/zotero/default.nix | 86 +++++++++++----------
+ 1 file changed, 46 insertions(+), 40 deletions(-)
+
+diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
+index 6fb8aecbbca5..53c61f0d993c 100644
+--- a/pkgs/applications/office/zotero/default.nix
++++ b/pkgs/applications/office/zotero/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchurl, wrapGAppsHook, makeDesktopItem
++{ lib
++, stdenv
++, fetchurl
++, wrapGAppsHook
++, makeDesktopItem
+ , atk
+ , cairo
+ , coreutils
+@@ -27,7 +31,8 @@
+ , libXt
+ , libnotify
+ , gnome
+-, libGLU, libGL
++, libGLU
++, libGL
+ , nspr
+ , nss
+ , pango
+@@ -36,55 +41,56 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zotero";
+-  version = "5.0.96.3";
++  version = "6.0";
+ 
+   src = fetchurl {
+-    url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
+-    sha256 = "sha256-eqSNzmkGNopGJ7VByvUffFEPJz3WHS7b5+jgUAW/hU4=";
++    url =
++      "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
++    sha256 = "0zkgmmflcj6vbyv8rs51jf3vx1zq8pl7b5d5asgayhrdlwi0qgff";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
+-  buildInputs= [ gsettings-desktop-schemas glib gtk3 gnome.adwaita-icon-theme dconf ];
++  buildInputs =
++    [ gsettings-desktop-schemas glib gtk3 gnome.adwaita-icon-theme dconf ];
+ 
+   dontConfigure = true;
+   dontBuild = true;
+   dontStrip = true;
+   dontPatchELF = true;
+ 
+-  libPath = lib.makeLibraryPath
+-    [ stdenv.cc.cc
+-      atk
+-      cairo
+-      curl
+-      cups
+-      dbus-glib
+-      dbus
+-      fontconfig
+-      freetype
+-      gdk-pixbuf
+-      glib
+-      glibc
+-      gtk3
+-      libX11
+-      libXScrnSaver
+-      libXcomposite
+-      libXcursor
+-      libxcb
+-      libXdamage
+-      libXext
+-      libXfixes
+-      libXi
+-      libXinerama
+-      libXrender
+-      libXt
+-      libnotify
+-      libGLU libGL
+-      nspr
+-      nss
+-      pango
+-    ] + ":" + lib.makeSearchPathOutput "lib" "lib64" [
+-      stdenv.cc.cc
+-    ];
++  libPath = lib.makeLibraryPath [
++    stdenv.cc.cc
++    atk
++    cairo
++    curl
++    cups
++    dbus-glib
++    dbus
++    fontconfig
++    freetype
++    gdk-pixbuf
++    glib
++    glibc
++    gtk3
++    libX11
++    libXScrnSaver
++    libXcomposite
++    libXcursor
++    libxcb
++    libXdamage
++    libXext
++    libXfixes
++    libXi
++    libXinerama
++    libXrender
++    libXt
++    libnotify
++    libGLU
++    libGL
++    nspr
++    nss
++    pango
++  ] + ":" + lib.makeSearchPathOutput "lib" "lib64" [ stdenv.cc.cc ];
+ 
+   postPatch = ''
+     sed -i '/pref("app.update.enabled", true);/c\pref("app.update.enabled", false);' defaults/preferences/prefs.js
