@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Print commands as they are run on verbose flag
-Date: Sat, 19 Mar 2022 14:17:30 +0000
-Message-ID: <163346.c1073018169@nixpkgs.nixlore.dev>
-In-Reply-To: <163346@nixpkgs.nixlore.dev>
-References: <163346@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber completely broke audio and video playback
+Date: Sat, 19 Mar 2022 15:45:14 +0000
+Message-ID: <163066.c1073032188@nixpkgs.nixlore.dev>
+In-Reply-To: <163066@nixpkgs.nixlore.dev>
+References: <163066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163346#issuecomment-1073018169
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163066#issuecomment-1073032188
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> How are you enabling Pipewire? Something like the snippet below?
+> 
+> ```
+>   services.pipewire = {
+>     enable = true;
+>     alsa.enable = true;
+>     jack.enable = true;
+>     pulse.enable = true;
+>   };
+> ```
 
-https://discourse.nixos.org/t/verbose-flag-for-nixos-rebuild-merged/18259/1
+```
+  hardware.pulseaudio.enable = false;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    jack.enable = true;
+    pulse.enable = true;
+  };
+```
+
+Fixed problem for me
