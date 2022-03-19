@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport 159668 to release 21.11
-Date: Sat, 19 Mar 2022 16:50:49 +0000
-Message-ID: <163245.merged.1647708649@nixpkgs.nixlore.dev>
-In-Reply-To: <163245@nixpkgs.nixlore.dev>
-References: <163245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: ghc921 -> ghc922
+Date: Sat, 19 Mar 2022 17:08:45 +0000
+Message-ID: <163426.c1073045999@nixpkgs.nixlore.dev>
+In-Reply-To: <163426@nixpkgs.nixlore.dev>
+References: <163426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163245
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163426#issuecomment-1073045999
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as f37ff173d917aee099a2a23ce37b2fcbc79b2955.
+Why is merging this into master impossible because of that? Wouldn’t making it available as `pkgs.haskell.compiler.ghc922` not break any existing packages?
