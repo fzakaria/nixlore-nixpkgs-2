@@ -1,35 +1,50 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nodejs-16_x: 16.14.0 -> 16.14.2
-Date: Sat, 19 Mar 2022 16:48:11 +0000
-Message-ID: <164874.patch.9516465000b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nodejs-17_x: 17.5.0 -> 17.7.2
+Date: Sat, 19 Mar 2022 16:48:12 +0000
+Message-ID: <164874.patch.4265aaa6a0e4@nixpkgs.nixlore.dev>
 In-Reply-To: <164874@nixpkgs.nixlore.dev>
 References: <164874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164874/commits/9516465000b423929900143258ed03fa861de5e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164874/commits/4265aaa6a0e40fabc64d0444f53930c5340da623
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/nodejs/node/releases/tag/v16.14.1
-- https://github.com/nodejs/node/releases/tag/v16.14.2
+- https://github.com/nodejs/node/releases/tag/v17.6.0
+- https://github.com/nodejs/node/releases/tag/v17.7.0
+- https://github.com/nodejs/node/releases/tag/v17.7.1
+- https://github.com/nodejs/node/releases/tag/v17.7.2
 ---
- pkgs/development/web/nodejs/v16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/v17.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 864672b12def..7f3dce2d70cf 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -8,8 +8,8 @@ let
+diff --git a/pkgs/development/web/nodejs/v17.nix b/pkgs/development/web/nodejs/v17.nix
+index 9540919b017f..20d76246020e 100644
+--- a/pkgs/development/web/nodejs/v17.nix
++++ b/pkgs/development/web/nodejs/v17.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, fetchpatch, python3, enableNpm ? true }:
++{ callPackage, python3, enableNpm ? true }:
+ 
+ let
+   buildNodejs = callPackage ./nodejs.nix {
+@@ -7,15 +7,9 @@ let
  in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.14.0";
--    sha256 = "sha256-BetkGT45H6iiwVnA9gwXGCRxUWX4DGf8q528lE4wxiM=";
-+    version = "16.14.2";
-+    sha256 = "sha256-6SLiFcxo61+U0z6KC2HiyGO3cxzIYAq5VdOCLakP+NE=";
-     patches = [
-       ./disable-darwin-v8-system-instrumentation.patch
-       # Fixes node incorrectly building vendored OpenSSL when we want system OpenSSL.
+ buildNodejs {
+   inherit enableNpm;
+-  version = "17.5.0";
+-  sha256 = "sha256-myTmgwV2xX7ja6SDM974vldSMph7Tak5Vot7ifdzzcM=";
++  version = "17.7.2";
++  sha256 = "sha256-OuXnTgsWIoz37faIU1mp0uAZrIQ5BsXgGUjXRvq6Sq8=";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation.patch
+-    # Fixes node incorrectly building vendored OpenSSL when we want system OpenSSL.
+-    # https://github.com/nodejs/node/pull/40965
+-    (fetchpatch {
+-      url = "https://github.com/nodejs/node/commit/65119a89586b94b0dd46b45f6d315c9d9f4c9261.patch";
+-      sha256 = "sha256-dihKYEdK68sQIsnfTRambJ2oZr0htROVbNZlFzSAL+I=";
+-    })
+   ];
+ }
