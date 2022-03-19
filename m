@@ -1,44 +1,32 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "Rehno Lindeque" <errantkid@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Make cudatoolkit 11.x and cudnn 8.x the default major versions [WIP]
-Date: Sat, 19 Mar 2022 05:03:12 +0000
-Message-ID: <164820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cudnn: default to 8.x
+Date: Sat, 19 Mar 2022 05:03:13 +0000
+Message-ID: <164820.patch.467b6aba524f@nixpkgs.nixlore.dev>
+In-Reply-To: <164820@nixpkgs.nixlore.dev>
+References: <164820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164820/commits/467b6aba524f493c766ee15400585e37c5131538
 X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is still work-in-progress. (Needs checking)
-
-* The desire to update the default cudnn was already mentioned in https://github.com/NixOS/nixpkgs/pull/164338/files/2000db2e332b552c3a7237b8fafb60be2c6687d2#r828723025 and https://github.com/NixOS/nixpkgs/pull/164338#discussion_r830322195
-* It should also help with https://github.com/NixOS/nixpkgs/pull/164712 which requires cudatoolkit >= 10.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164820
-base-commit: 2cb130080da82e1b1f6817ba9d919b69366b0dba
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fb17d0ef7c8..2d3eff448a98 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4638,8 +4638,7 @@ with pkgs;
+     cudnn_8_3_cudatoolkit_10
+     cudnn_8_3_cudatoolkit_11;
+ 
+-  # TODO(samuela): This is old and should be upgraded to 8.3 at some point.
+-  cudnn = cudnn_7_6_cudatoolkit_10_1;
++  cudnn = cudnn_8_3_cudatoolkit_10;
+ 
+   cutensorPackages = callPackages ../development/libraries/science/math/cutensor { };
+   inherit (cutensorPackages)
