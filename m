@@ -1,20 +1,22 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncast: 0.0.10 -> 0.0.11
-Date: Sat, 19 Mar 2022 10:05:18 +0000
-Message-ID: <163013.r914989065@nixpkgs.nixlore.dev>
-In-Reply-To: <163013@nixpkgs.nixlore.dev>
-References: <163013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
+Date: Sat, 19 Mar 2022 12:58:42 +0000
+Message-ID: <162745.rc830481435@nixpkgs.nixlore.dev>
+In-Reply-To: <162745@nixpkgs.nixlore.dev>
+References: <162745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163013#pullrequestreview-914989065
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#discussion_r830481435
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/angstrom-async/default.nix b/pkgs/development/ocaml-modules/angstrom-async/default.nix
+> @@ -7,6 +7,7 @@ buildDunePackage rec {
+>  
+>    minimumOCamlVersion = "4.04.1";
+>  
+> +  buildInputs = [ dune-configurator ];
 
-I was able to successfully run & stream on owncast 0.0.11.
-Everything seems to be working as it should!
-
-Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
+Why this change?
