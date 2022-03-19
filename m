@@ -1,46 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tools/package-management/nix: linker flag for nix>=2.4 targeting static mips64el
-Date: Sat, 19 Mar 2022 08:52:28 +0000
-Message-ID: <164835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] package-management/nix: linker flag for nix>=2.4 targeting static mips64el
+Date: Sat, 19 Mar 2022 08:52:29 +0000
+Message-ID: <164835.patch.0f182847d3eb@nixpkgs.nixlore.dev>
+In-Reply-To: <164835@nixpkgs.nixlore.dev>
+References: <164835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164835/commits/0f182847d3ebf3d0068f31e547fe9dc4bba5a29e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This commit adds the linker flag "-melf64ltsmip" to statically-linked
+cross-builds of nix>=2.4 targeting mips64el.  Without this linker flag,
+statically linked mips64el-linux-musl cross-builds of nix>=2.4 fail
+linking libutil:
 
-This commit adds the linker flag "-melf64ltsmip" to statically-linked    cross-builds of nix>=2.4 targeting mips64el.  Without this linker flag,    statically linked mips64el-linux-musl cross-builds of nix>=2.4 fail    linking libutil:
-```
-     mips64el-unknown-linux-musl-ld: failed to merge target specific data of file src/libutil/xml-writer.o
-     mips64el-unknown-linux-musl-ld: attempt to do relocatable link with elf64-tradlittlemips input and elf32-ntradlittlemips output
-     mips64el-unknown-linux-musl-ld: src/libutil/affinity.o: file class ELFCLASS64 incompatible with ELFCLASS32
-     mips64el-unknown-linux-musl-ld: final link failed: file in wrong format
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ mips64el-unknown-linux-musl-ld: failed to merge target specific data of file src/libutil/xml-writer.o
+ mips64el-unknown-linux-musl-ld: attempt to do relocatable link with elf64-tradlittlemips input and elf32-ntradlittlemips output
+ mips64el-unknown-linux-musl-ld: src/libutil/affinity.o: file class ELFCLASS64 incompatible with ELFCLASS32
+ mips64el-unknown-linux-musl-ld: final link failed: file in wrong format
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164835
-base-commit: 83e8ce412b4c7561b28acc924bd46a4bd08c2351
+ pkgs/tools/package-management/nix/common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index 2161ea3c309f..4518b4b93bf6 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -118,6 +118,13 @@ stdenv.mkDerivation {
+     (lib.optionalString enableStatic "-lssl -lbrotlicommon -lssh2 -lz -lnghttp2 -lcrypto")
+     # https://github.com/NixOS/nix/commits/74b4737d8f0e1922ef5314a158271acf81cd79f8
+     (lib.optionalString (stdenv.hostPlatform.system == "armv5tel-linux" || stdenv.hostPlatform.system == "armv6l-linux") "-latomic")
++  ] ++ lib.optionals (atLeast24 && stdenv.hostPlatform.isMips64 && stdenv.hostPlatform.isLittleEndian && enableStatic) [
++    "-melf64ltsmip"
++    # without this flag, statically linked mips64el-linux-musl cross-builds of nix>=2.4 fail linking libutil:
++    #   mips64el-unknown-linux-musl-ld: failed to merge target specific data of file src/libutil/xml-writer.o
++    #   mips64el-unknown-linux-musl-ld: attempt to do relocatable link with elf64-tradlittlemips input and elf32-ntradlittlemips output
++    #   mips64el-unknown-linux-musl-ld: src/libutil/affinity.o: file class ELFCLASS64 incompatible with ELFCLASS32
++    #   mips64el-unknown-linux-musl-ld: final link failed: file in wrong format
+   ];
+ 
+   preConfigure =
