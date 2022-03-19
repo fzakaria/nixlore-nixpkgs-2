@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.stable: 2.6.1 -> 2.7.0
-Date: Sat, 19 Mar 2022 21:31:12 +0000
-Message-ID: <163255.c1073114833@nixpkgs.nixlore.dev>
-In-Reply-To: <163255@nixpkgs.nixlore.dev>
-References: <163255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: ghc921 -> ghc922
+Date: Sat, 19 Mar 2022 21:56:15 +0000
+Message-ID: <163426.c1073117878@nixpkgs.nixlore.dev>
+In-Reply-To: <163426@nixpkgs.nixlore.dev>
+References: <163426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163255#issuecomment-1073114833
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163426#issuecomment-1073117878
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any reason why we don't care about backports anymore?
+Also normally we wouldn‘t expect haskell-updates to go without a merge for so long. So the drawback of not doing stuff on master was higher than expected.
