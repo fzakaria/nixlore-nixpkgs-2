@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver: 5.4.4 -> 5.5.0
-Date: Sat, 19 Mar 2022 20:55:01 +0000
-Message-ID: <164261.merged.1647723301@nixpkgs.nixlore.dev>
-In-Reply-To: <164261@nixpkgs.nixlore.dev>
-References: <164261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-wireguard-exporter: 3.5.0 -> 3.6.2
+Date: Sat, 19 Mar 2022 20:56:13 +0000
+Message-ID: <164090.merged.1647723373@nixpkgs.nixlore.dev>
+In-Reply-To: <164090@nixpkgs.nixlore.dev>
+References: <164090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164261
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164090
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9a8d2ec07dcee1d44d1391942663c66b5628c0.
+Merged into master as b250ca540ef8c47b67c4a93f4537d392377eacb4.
