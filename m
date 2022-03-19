@@ -1,52 +1,47 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nodejs-17_x: 17.5.0 -> 17.7.2
-Date: Sat, 19 Mar 2022 17:57:27 +0000
-Message-ID: <164877.patch.fb0c4a411770@nixpkgs.nixlore.dev>
-In-Reply-To: <164877@nixpkgs.nixlore.dev>
-References: <164877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: run update-hashes.sh to update hashes
+Date: Sat, 19 Mar 2022 18:00:45 +0000
+Message-ID: <164878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164877/commits/fb0c4a4117700c97b49aaf3229de024afc032d9c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164878
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/nodejs/node/releases/tag/v17.6.0
-- https://github.com/nodejs/node/releases/tag/v17.7.0
-- https://github.com/nodejs/node/releases/tag/v17.7.1
-- https://github.com/nodejs/node/releases/tag/v17.7.2
+This commit is the result of running
 
-(cherry picked from commit 4265aaa6a0e40fabc64d0444f53930c5340da623)
+  pkgs/development/compilers/rust/print-hashes.sh 1.57.0
+
+in order to generate the bootstrap hash for
+mips64el-unknown-linux-gnuabi64.  This commit is needed in order to
+bootstrap nix on mips64el because nix_2_4 depends on rustc.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/web/nodejs/v17.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v17.nix b/pkgs/development/web/nodejs/v17.nix
-index 9540919b017f..20d76246020e 100644
---- a/pkgs/development/web/nodejs/v17.nix
-+++ b/pkgs/development/web/nodejs/v17.nix
-@@ -1,4 +1,4 @@
--{ callPackage, fetchpatch, python3, enableNpm ? true }:
-+{ callPackage, python3, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -7,15 +7,9 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "17.5.0";
--  sha256 = "sha256-myTmgwV2xX7ja6SDM974vldSMph7Tak5Vot7ifdzzcM=";
-+  version = "17.7.2";
-+  sha256 = "sha256-OuXnTgsWIoz37faIU1mp0uAZrIQ5BsXgGUjXRvq6Sq8=";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
--    # Fixes node incorrectly building vendored OpenSSL when we want system OpenSSL.
--    # https://github.com/nodejs/node/pull/40965
--    (fetchpatch {
--      url = "https://github.com/nodejs/node/commit/65119a89586b94b0dd46b45f6d315c9d9f4c9261.patch";
--      sha256 = "sha256-dihKYEdK68sQIsnfTRambJ2oZr0htROVbNZlFzSAL+I=";
--    })
-   ];
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/164878
+base-commit: 5ff918bf559cf31028acce03b5fdd98fffbf84f2
