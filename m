@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lit: 13.0.0 -> 14.0.0
-Date: Sat, 19 Mar 2022 05:52:28 +0000
-Message-ID: <164159.merged.1647669148@nixpkgs.nixlore.dev>
-In-Reply-To: <164159@nixpkgs.nixlore.dev>
-References: <164159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapGAppsHook: use makeBinaryWrapper
+Date: Sat, 19 Mar 2022 07:49:41 +0000
+Message-ID: <164163.c1072963053@nixpkgs.nixlore.dev>
+In-Reply-To: <164163@nixpkgs.nixlore.dev>
+References: <164163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164159
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164163#issuecomment-1072963053
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83e8ce412b4c7561b28acc924bd46a4bd08c2351.
+Hey,
+
+As it seems to me, this PR only adds support for `--chdir` for `makeWrapper` and replaces all occurrences of `--run cd`? This seems like a good scope as a start, and I wonder if anyone had any further plans? (why is it a draft?).
+
+I think that perhaps adding a `wrapBinaryGAppsHook`, and to migrate packages to it one by one, could be a good idea since this transition is so intimidating.
