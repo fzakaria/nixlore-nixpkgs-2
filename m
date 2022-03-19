@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.971 -> 2.0.975
-Date: Sat, 19 Mar 2022 10:26:32 +0000
-Message-ID: <164841.c1072984584@nixpkgs.nixlore.dev>
-In-Reply-To: <164841@nixpkgs.nixlore.dev>
-References: <164841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocenaudio: 3.11.5 -> 3.11.6
+Date: Sat, 19 Mar 2022 10:34:52 +0000
+Message-ID: <164733.c1072985619@nixpkgs.nixlore.dev>
+In-Reply-To: <164733@nixpkgs.nixlore.dev>
+References: <164733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164841#issuecomment-1072984584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164733#issuecomment-1072985619
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- checkov
+Version 3.11.7 already released, so closing this for now
