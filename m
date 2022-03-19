@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktlint: 0.44.0 -> 0.45.0
-Date: Sat, 19 Mar 2022 15:32:46 +0000
-Message-ID: <164867.patch.364ab1f897d8@nixpkgs.nixlore.dev>
-In-Reply-To: <164867@nixpkgs.nixlore.dev>
-References: <164867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Zld 1.3.3
+Date: Sat, 19 Mar 2022 15:33:37 +0000
+Message-ID: <164663.c1073030433@nixpkgs.nixlore.dev>
+In-Reply-To: <164663@nixpkgs.nixlore.dev>
+References: <164663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164867/commits/364ab1f897d89487c3c9710046017a50b5c61637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164663#issuecomment-1073030433
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ktlint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I get exactly rpath problems.
+So to be sure I've got
+`export RUSTFLAGS="-Clink-arg=-fuse-ld=${pkgs.zld}/bin/zld`
+then I get an error Library no loaded: @rpath/libLTO.dylib
+Referenced from nix_zld_path/bin/zld
+Reason tried nix_zld_path/bin/libLTO.dylib (no such file)
 
-diff --git a/pkgs/development/tools/ktlint/default.nix b/pkgs/development/tools/ktlint/default.nix
-index 73fdb3dff8f2..08bfa727758b 100644
---- a/pkgs/development/tools/ktlint/default.nix
-+++ b/pkgs/development/tools/ktlint/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ktlint";
--  version = "0.44.0";
-+  version = "0.45.0";
- 
-   src = fetchurl {
-     url = "https://github.com/pinterest/ktlint/releases/download/${version}/ktlint";
--    sha256 = "1l2pmvqw8rjl2xmsdp31j8015clshab6p81i3i05h40rjjz57mvr";
-+    sha256 = "sha256-M6M1hYA13QTcX4btcni+GB1NEJYEEeuITIpmY2qS9CM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+just replace nix_zld_path with the nix zld path.
+So it's either missing something in the output derivation, or it's a matter of setting the rpath correctly.
+Perhaps it needs a wrapper just like ld-wrapper
