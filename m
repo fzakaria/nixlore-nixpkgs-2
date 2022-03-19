@@ -1,15 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reicast: remove && flycast: init at 1.2
-Date: Sat, 19 Mar 2022 16:14:29 +0000
-Message-ID: <163209.c1073037176@nixpkgs.nixlore.dev>
-In-Reply-To: <163209@nixpkgs.nixlore.dev>
-References: <163209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdragon: 1.1.1 -> 1.2.0
+Date: Sat, 19 Mar 2022 16:35:00 +0000
+Message-ID: <163058.c1073040214@nixpkgs.nixlore.dev>
+In-Reply-To: <163058@nixpkgs.nixlore.dev>
+References: <163058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163209#issuecomment-1073037176
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163058#issuecomment-1073040214
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status awaiting_changes
+Result of `nixpkgs-review pr 163058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xdragon
