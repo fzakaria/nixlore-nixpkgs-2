@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.71.0 -> 1.71.1
-Date: Sat, 19 Mar 2022 19:10:07 +0000
-Message-ID: <164541.merged.1647717007@nixpkgs.nixlore.dev>
-In-Reply-To: <164541@nixpkgs.nixlore.dev>
-References: <164541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish: 7.0.2 -> 7.1.0
+Date: Sat, 19 Mar 2022 20:02:10 +0000
+Message-ID: <164526.c1073073101@nixpkgs.nixlore.dev>
+In-Reply-To: <164526@nixpkgs.nixlore.dev>
+References: <164526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164541
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164526#issuecomment-1073073101
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc18d54a06a28a8da550836622df83dc071089a8.
+@risicle fixed the merge conflict
