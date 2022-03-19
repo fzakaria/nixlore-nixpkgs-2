@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lapce
-Date: Sat, 19 Mar 2022 17:33:08 +0000
-Message-ID: <162630.closed.1647711188@nixpkgs.nixlore.dev>
-In-Reply-To: <162630@nixpkgs.nixlore.dev>
-References: <162630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuview: init at 2.12.1
+Date: Sat, 19 Mar 2022 18:27:57 +0000
+Message-ID: <162765.c1073058579@nixpkgs.nixlore.dev>
+In-Reply-To: <162765@nixpkgs.nixlore.dev>
+References: <162765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162630
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162765#issuecomment-1073058579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/467
