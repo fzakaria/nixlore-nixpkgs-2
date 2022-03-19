@@ -1,39 +1,70 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci: add warning to actions with writeable GITHUB_TOKEN
-Date: Sat, 19 Mar 2022 18:44:08 +0000
-Message-ID: <164880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: add warning to actions with writeable GITHUB_TOKEN
+Date: Sat, 19 Mar 2022 18:44:09 +0000
+Message-ID: <164880.patch.92a720cbacbd@nixpkgs.nixlore.dev>
+In-Reply-To: <164880@nixpkgs.nixlore.dev>
+References: <164880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164880/commits/92a720cbacbdbbdf4be68eb1d0c2f2b83b226406
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: ckie <25263210+ckiee@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164880
-base-commit: f01f99a0bed10f151b9b6fbcbb10dc3b5f7319ee
+ .github/workflows/backport.yml    | 6 ++++++
+ .github/workflows/labels.yml      | 5 +++++
+ .github/workflows/pending-set.yml | 5 +++++
+ 3 files changed, 16 insertions(+)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index bcb164a04eef..4ee5adfaac1e 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -2,6 +2,12 @@ name: Backport
+ on:
+   pull_request_target:
+     types: [closed, labeled]
++
++# WARNING:
++# When extending this action, be aware that $GITHUB_TOKEN allows write access to
++# the GitHub repository. This means that it should not evaluate user input in a
++# way that allows code injection.
++
+ jobs:
+   backport:
+     name: Backport Pull Request
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index c464f8bf58a9..5f949ddc56b1 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -4,6 +4,11 @@ on:
+   pull_request_target:
+     types: [edited, opened, synchronize, reopened]
+ 
++# WARNING:
++# When extending this action, be aware that $GITHUB_TOKEN allows some write
++# access to the GitHub API. This means that it should not evaluate user input in
++# a way that allows code injection.
++
+ permissions:
+   contents: read
+   pull-requests: write
+diff --git a/.github/workflows/pending-set.yml b/.github/workflows/pending-set.yml
+index 944d1deefb9f..b15e4847e67c 100644
+--- a/.github/workflows/pending-set.yml
++++ b/.github/workflows/pending-set.yml
+@@ -3,6 +3,11 @@ name: "set pending status"
+ on:
+   pull_request_target:
+ 
++# WARNING:
++# When extending this action, be aware that $GITHUB_TOKEN allows write access to
++# the GitHub repository. This means that it should not evaluate user input in a
++# way that allows code injection.
++
+ jobs:
+   action:
+     runs-on: ubuntu-latest
