@@ -1,40 +1,28 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] docs: expand explanation of patchShebangs hook
-Date: Sat, 19 Mar 2022 08:16:32 +0000
-Message-ID: <121015.c1072967188@nixpkgs.nixlore.dev>
+Date: Sat, 19 Mar 2022 16:11:36 +0000
+Message-ID: <121015.c1073036619@nixpkgs.nixlore.dev>
 In-Reply-To: <121015@nixpkgs.nixlore.dev>
 References: <121015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#issuecomment-1072967188
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#issuecomment-1073036619
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @jtojnar Can we finish the discussion on using source links and merge this? I hope having links in the first place is undisputed, as it helps people diving into the code, and the code *is the definition* of how things work.
+@fricklerhandwerk I would prefer `master`, because the manual should document the version of the code it itself came from! (In general, with monorepos, there is a tendency to hit issues where the mono repo in affect refers to / depends on prior versions of itself, and I think that is no good!)
 
-Calling @Ericson2314 because we looked at the PR together.
+The maintenance burden is very real, however, and I don't want to sweap that under the rug. It's a lot of up-front the work, but I think the answer is doing a (very!) technical solution for this:
 
-Some considerations, leading me to conclude that *permalinks are the better option*:
+- The links are written without reference to github or any branch, in a custom URI syntax of our choosing.
+- Next to the docs are snippits of what we expect those links to point to. Maybe they are named with the URI for easy lookup.
 
-Pros:
-- permalinks do not break
-- maintenance is optional
-- correctness within documentation ensured without additional cost
+As part of the docs build:
+- A linter that can understand those URLs checks that the text snippit matches the URL
+- A pass on the markdown turns our custom URI into a github URL referring to the right branch (`master` for unstable docs, `release-*` for stable docs, etc.)
 
-Con: (same as for all prose documentation)
-- correctness w.r.t. release version may decay 
-- have to be updated manually
-  - hopefully by avid boyscout-y readers who notice a reference is old...
+We thus ensure the docs are in sync with no manual auditing effort, and as a bonus make the release process easier (no need to update the URLs, keep them updated with backports, etc.). Bonus, in addition to links we can have the same method for code snippets that render in the docs too!
 
-One could add an item to the release checklist, to go through permalinks and update them to the latest pre-release revision. That may in fact encourage people to actually look at the docs now and then and see if they still make sense. @tomberek what do you think? 
-
-Using links to release branches or `master`...
-Pro:
-- points to most recent version
-- may be fairly stable for many things (but we don't know)
-
-Con:
-- will break eventually
-- *must* be maintained to keep correctness
+This is a lot of work, but I think it is *extremely* valuable, as it would allow us to document Nixpkgs with *far, far* more textual references in a way is sustainable with respect to human effort and avoiding the damage of false out of date documentation (arguably worse that no docs at all!)
