@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libressl: 3.4.2 -> 3.4.3, drop 3.2
-Date: Sat, 19 Mar 2022 14:07:17 +0000
-Message-ID: <164291.merged.1647698837@nixpkgs.nixlore.dev>
-In-Reply-To: <164291@nixpkgs.nixlore.dev>
-References: <164291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] belcard: 5.0.55 -> 5.1.10
+Date: Sat, 19 Mar 2022 15:30:31 +0000
+Message-ID: <164523.merged.1647703831@nixpkgs.nixlore.dev>
+In-Reply-To: <164523@nixpkgs.nixlore.dev>
+References: <164523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164523
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3608592e50c13d56a82112bfb244cad3d82dec.
+Merged into master as 35a74aa665a681b60d68e3d3400fcaa11690ee50.
