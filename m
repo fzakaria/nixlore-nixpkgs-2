@@ -1,19 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_rocm.llvm: don't build shared libs
-Date: Sat, 19 Mar 2022 11:33:58 +0000
-Message-ID: <163698.r914995121@nixpkgs.nixlore.dev>
-In-Reply-To: <163698@nixpkgs.nixlore.dev>
-References: <163698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: init at 2.14.0
+Date: Sat, 19 Mar 2022 12:21:08 +0000
+Message-ID: <163687.c1073000400@nixpkgs.nixlore.dev>
+In-Reply-To: <163687@nixpkgs.nixlore.dev>
+References: <163687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163698#pullrequestreview-914995121
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163687#issuecomment-1073000400
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-ROCm still compiles and the OpenCL samples I tried still work.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+I don't see anything that jumps at me. Thank you for the contribution!
