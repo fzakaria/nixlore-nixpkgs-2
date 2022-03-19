@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.flake8-blind-except: 0.2.0 -> 0.2.1
-Date: Sat, 19 Mar 2022 10:24:23 +0000
-Message-ID: <164773.merged.1647685463@nixpkgs.nixlore.dev>
-In-Reply-To: <164773@nixpkgs.nixlore.dev>
-References: <164773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: remove elementary-icon-theme from buildInputs & vala 0.56 fixes
+Date: Sat, 19 Mar 2022 10:24:55 +0000
+Message-ID: <164837.c1072984353@nixpkgs.nixlore.dev>
+In-Reply-To: <164837@nixpkgs.nixlore.dev>
+References: <164837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164773
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164837#issuecomment-1072984353
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ce9e2a30840ad97e4e288c0d8e21d3a1ca82bb.
+Result of `nixpkgs-review pr 164837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- appeditor
+- bookworm
+- hashit
+- nasc
+- regextester
+- snippetpixie
+- spice-up
+- tootle
+- vocal
