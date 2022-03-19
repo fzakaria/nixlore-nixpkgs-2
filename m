@@ -1,37 +1,34 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] CODEOWNERS: only include NixOS/systemd and Kloenk
-Date: Sat, 19 Mar 2022 11:46:11 +0000
-Message-ID: <164850.patch.42784b3d2002@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] CODEOWNERS: use correct paths for systemd
+Date: Sat, 19 Mar 2022 11:46:12 +0000
+Message-ID: <164850.patch.d220f223ec66@nixpkgs.nixlore.dev>
 In-Reply-To: <164850@nixpkgs.nixlore.dev>
 References: <164850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850/commits/42784b3d20026475933bca01e0cd0f5b6e6c25b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850/commits/d220f223ec66f8eb71a1e96c6c859e3918a67ee1
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: zowoq <59103226+zowoq@users.noreply.github.com>
 ---
- .github/CODEOWNERS | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .github/CODEOWNERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 4f5839c8b5f5..895652830ee6 100644
+index 895652830ee6..cb9e7bfb04c1 100644
 --- a/.github/CODEOWNERS
 +++ b/.github/CODEOWNERS
-@@ -78,10 +78,10 @@
+@@ -78,8 +78,8 @@
  /nixos/lib/test-driver  @tfc
  
  # Systemd
--/nixos/modules/boot/systemd.nix      @NixOS/systemd @flokli @arianvp @NinjaTrappeur @aanderse
--/nixos/modules/boot/systemd-*.nix    @NixOS/systemd @flokli @arianvp @NinjaTrappeur @aanderse
--/nixos/lib/systemd-*.nix             @NixOS/systemd @flokli @arianvp @NinjaTrappeur @aanderse
--/pkgs/os-specific/linux/systemd      @NixOS/systemd @flokli @arianvp @NinjaTrappeur @aanderse
-+/nixos/modules/boot/systemd.nix      @NixOS/systemd @Kloenk
-+/nixos/modules/boot/systemd-*.nix    @NixOS/systemd @Kloenk
-+/nixos/lib/systemd-*.nix             @NixOS/systemd @Kloenk
-+/pkgs/os-specific/linux/systemd      @NixOS/systemd @Kloenk
+-/nixos/modules/boot/systemd.nix      @NixOS/systemd @Kloenk
+-/nixos/modules/boot/systemd-*.nix    @NixOS/systemd @Kloenk
++/nixos/modules/system/boot/systemd.nix      @NixOS/systemd @Kloenk
++/nixos/modules/system/boot/systemd    @NixOS/systemd @Kloenk
+ /nixos/lib/systemd-*.nix             @NixOS/systemd @Kloenk
+ /pkgs/os-specific/linux/systemd      @NixOS/systemd @Kloenk
  
- # Updaters
- ## update.nix
