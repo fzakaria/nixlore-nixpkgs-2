@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysaml2: 7.1.1 -> 7.1.2
-Date: Sat, 19 Mar 2022 20:31:21 +0000
-Message-ID: <162877.r915033157@nixpkgs.nixlore.dev>
-In-Reply-To: <162877@nixpkgs.nixlore.dev>
-References: <162877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: 3.6.0 -> 3.7.1
+Date: Sat, 19 Mar 2022 20:36:57 +0000
+Message-ID: <163016.c1073077310@nixpkgs.nixlore.dev>
+In-Reply-To: <163016@nixpkgs.nixlore.dev>
+References: <163016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162877#pullrequestreview-915033157
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163016#issuecomment-1073077310
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 162877 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- python310Packages.pysaml2
-- python39Packages.pysaml2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@twhitehead The bot should regenerate it soon.
