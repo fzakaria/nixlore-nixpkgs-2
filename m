@@ -1,12 +1,12 @@
 From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-apcupsd-exporter: 0.2.0 -> 0.3.0
-Date: Sat, 19 Mar 2022 20:59:40 +0000
-Message-ID: <164896.rc830526730@nixpkgs.nixlore.dev>
+Date: Sat, 19 Mar 2022 21:00:58 +0000
+Message-ID: <164896.rc830526824@nixpkgs.nixlore.dev>
 In-Reply-To: <164896.rc830526143@nixpkgs.nixlore.dev>
 References: <164896@nixpkgs.nixlore.dev> <164896.rc830526143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164896#discussion_r830526730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164896#discussion_r830526824
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,17 @@ Content-Transfer-Encoding: 8bit
 >  
 >    doCheck = false;
 
-https://github.com/NixOS/nixpkgs/pull/94632
+Looks good, removed:
 
-Looks like this was done en-masse some time ago, before I touched this package. I'll try removing it.
+```
+running tests
+=== RUN   TestUPSCollector
+=== RUN   TestUPSCollector/empty
+=== RUN   TestUPSCollector/full
+--- PASS: TestUPSCollector (0.00s)
+    --- PASS: TestUPSCollector/empty (0.00s)
+    --- PASS: TestUPSCollector/full (0.00s)
+PASS
+ok      github.com/mdlayher/apcupsd_exporter    0.005s
+
+```
