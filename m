@@ -1,24 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zld 1.3.3
-Date: Sat, 19 Mar 2022 15:33:37 +0000
-Message-ID: <164663.c1073030433@nixpkgs.nixlore.dev>
-In-Reply-To: <164663@nixpkgs.nixlore.dev>
-References: <164663@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine fails to compile on master
+Date: Sat, 19 Mar 2022 15:36:14 +0000
+Message-ID: <164738.c1073030837@nixpkgs.nixlore.dev>
+In-Reply-To: <164738@nixpkgs.nixlore.dev>
+References: <164738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164663#issuecomment-1073030433
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164738#issuecomment-1073030837
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get exactly rpath problems.
-So to be sure I've got
-`export RUSTFLAGS="-Clink-arg=-fuse-ld=${pkgs.zld}/bin/zld`
-then I get an error Library no loaded: @rpath/libLTO.dylib
-Referenced from nix_zld_path/bin/zld
-Reason tried nix_zld_path/bin/libLTO.dylib (no such file)
+Ah, that would make a lot of sense. Was confused about there being no errors as well, but I thought I may have missed it or something. I did notice it using 16gb of ram (all I have), and the swapfile as well but I never saw both max out. Assumed my entire computer would deadlock if that's the case.
 
-just replace nix_zld_path with the nix zld path.
-So it's either missing something in the output derivation, or it's a matter of setting the rpath correctly.
-Perhaps it needs a wrapper just like ld-wrapper
+I'll close this issue if hydra successfully builds it 👍
