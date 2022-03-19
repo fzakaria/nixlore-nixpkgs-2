@@ -1,40 +1,40 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rclone: prefix PATH of fuse
-Date: Sat, 19 Mar 2022 20:05:56 +0000
-Message-ID: <164894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone: prefix PATH of fuse
+Date: Sat, 19 Mar 2022 20:05:57 +0000
+Message-ID: <164894.patch.1502634e1afa@nixpkgs.nixlore.dev>
+In-Reply-To: <164894@nixpkgs.nixlore.dev>
+References: <164894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164894/commits/1502634e1afa3b3bf0fac86ca15b6c71f0f40530
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This is needed because `rclone` makes use of `fusermount` when mounting filesystems.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is needed because `rclone` makes use of `fusermount` when mounting
+filesystems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164894
-base-commit: 6b5006b249f007141692a3f294b01b13414c7516
+ pkgs/applications/networking/sync/rclone/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
+index e23ba5cdf2a5..9ebd9db67f9d 100644
+--- a/pkgs/applications/networking/sync/rclone/default.nix
++++ b/pkgs/applications/networking/sync/rclone/default.nix
+@@ -40,8 +40,13 @@ buildGoModule rec {
+         ${rcloneBin}/bin/rclone genautocomplete $shell rclone.$shell
+         installShellCompletion rclone.$shell
+       done
+-    '' + lib.optionalString (enableCmount && !stdenv.isDarwin) ''
+-      wrapProgram $out/bin/rclone --prefix LD_LIBRARY_PATH : "${fuse}/lib"
++    '' + lib.optionalString (enableCmount && !stdenv.isDarwin)
++      # use --suffix here to ensure we don't shadow /run/wrappers/bin/fusermount,
++      # as the setuid wrapper is required as non-root on NixOS.
++      ''
++      wrapProgram $out/bin/rclone \
++                  --suffix PATH : "${lib.makeBinPath [ fuse ] }" \
++                  --prefix LD_LIBRARY_PATH : "${fuse}/lib"
+     '';
+ 
+   meta = with lib; {
