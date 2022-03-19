@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.angr: 9.1.11752 -> 9.1.12332
-Date: Sat, 19 Mar 2022 19:27:11 +0000
-Message-ID: <164888.patch.ca659fc2368d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.angrop: 9.1.11752 -> 9.1.12332
+Date: Sat, 19 Mar 2022 19:27:12 +0000
+Message-ID: <164888.patch.a1beec3269f8@nixpkgs.nixlore.dev>
 In-Reply-To: <164888@nixpkgs.nixlore.dev>
 References: <164888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164888/commits/ca659fc2368d663c51c0942ba39565f4bdc610eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164888/commits/a1beec3269f8e47800cc373ade065f1f8b70c308
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/angr/default.nix | 4 ++--
+ pkgs/development/python-modules/angrop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 93a4b22f5dd1..1881da62f506 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -46,7 +46,7 @@ in
+diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
+index 21eeeb2369df..8164190cd49c 100644
+--- a/pkgs/development/python-modules/angrop/default.nix
++++ b/pkgs/development/python-modules/angrop/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "angr";
+   pname = "angrop";
 -  version = "9.1.11752";
 +  version = "9.1.12332";
    format = "setuptools";
  
    disabled = pythonOlder "3.6";
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-     owner = pname;
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "angr";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-4DUM1c3M/naJFqN/gdrX/NnJrY3ElUEOQ34cwcpSC+s=";
-+    hash = "sha256-GaW1XyFOnjU28HqptFC6+Fe41zYZMR716Nsq0dPy660=";
+-    hash = "sha256-nZGAuWp07VMpOvqw38FGSiUhaFjJOfCzOaam4Ex7qbY=";
++    hash = "sha256-lhwlZ7eHaEMaTW7c+WCRSeGSIQ5IeEx6XALyYJH+Ey0=";
    };
  
    propagatedBuildInputs = [
