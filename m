@@ -1,35 +1,21 @@
-From: "Will Cohen" <willcohen@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cloudcompare: mark as broken on linux
-Date: Sat, 19 Mar 2022 18:28:13 +0000
-Message-ID: <164879.patch.aed4d163f666@nixpkgs.nixlore.dev>
-In-Reply-To: <164879@nixpkgs.nixlore.dev>
-References: <164879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 29.4.4 -> 30.0.0
+Date: Sat, 19 Mar 2022 18:29:22 +0000
+Message-ID: <164868.c1073058782@nixpkgs.nixlore.dev>
+In-Reply-To: <164868@nixpkgs.nixlore.dev>
+References: <164868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164879/commits/aed4d163f6668719201f6e4b881dcb3d00172f48
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164868#issuecomment-1073058782
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/cloudcompare/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+After figuring out where the branding was moved to & what workarounds upstream deprecated, it seems to work.
 
-diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
-index 6a6820240f4a..1d5556b6a8b5 100644
---- a/pkgs/applications/graphics/cloudcompare/default.nix
-+++ b/pkgs/applications/graphics/cloudcompare/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , mkDerivation
- , fetchFromGitHub
- , fetchpatch
-@@ -114,5 +115,6 @@ mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ nh2 ];
-     platforms = with platforms; linux; # only tested here; might work on others
-+    broken = stdenv.isLinux; # plugins/core/IO/qPDALIO/CMakeFiles/QPDAL_IO_PLUGIN.dir/src/LASFilter.cpp.o] Error 1
-   };
- }
+![Bildschirmfoto von 2022-03-19 19-01-50](https://user-images.githubusercontent.com/23431373/159133304-d8dc94ba-8502-4a09-9272-118ac9ff5b4a.png)
+
+---
+
+Their infra currently seems to have some problems, keeping it a draft until it's available again.
