@@ -1,15 +1,19 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: support aarch64-linux
-Date: Thu, 17 Mar 2022 02:28:00 +0000
-Message-ID: <152277.c1069904299@nixpkgs.nixlore.dev>
-In-Reply-To: <152277@nixpkgs.nixlore.dev>
-References: <152277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
+Date: Sat, 19 Mar 2022 23:09:02 +0000
+Message-ID: <152113.c1073127613@nixpkgs.nixlore.dev>
+In-Reply-To: <152113@nixpkgs.nixlore.dev>
+References: <152113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152277#issuecomment-1069904299
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1073127613
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, forgot to mention testing. I've been running this with Invidious on linux-aarch64 for a few months and it's been working OK.
+> missing a `.desktop` file. If the upstream does not provide one, one should be created using `makeDesktopItem`.
+
+@mweinelt @davidak 
+
+https://github.com/yuuyins/nixpkgs/commit/bc11f5e546f742f2548df30a607ad6a63b17a33c
