@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytest-console-scripts: 1.3 -> 1.3.1
-Date: Sat, 19 Mar 2022 09:36:01 +0000
-Message-ID: <164838.patch.7f3a799d6d62@nixpkgs.nixlore.dev>
-In-Reply-To: <164838@nixpkgs.nixlore.dev>
-References: <164838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postman: add darwin packages
+Date: Sat, 19 Mar 2022 09:36:08 +0000
+Message-ID: <164697.rc830463473@nixpkgs.nixlore.dev>
+In-Reply-To: <164697.rc830069710@nixpkgs.nixlore.dev>
+References: <164697@nixpkgs.nixlore.dev> <164697.rc830069710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164838/commits/7f3a799d6d62e0ba332ea0bb45dca71aeb2184a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164697#discussion_r830463473
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-console-scripts/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/web/postman/darwin.nix b/pkgs/development/web/postman/darwin.nix
+> @@ -0,0 +1,50 @@
+> +{ stdenvNoCC
+> +, fetchurl
+> +, unzip
+> +, pname
+> +, version
+> +, meta
+> +, ...
 
-diff --git a/pkgs/development/python-modules/pytest-console-scripts/default.nix b/pkgs/development/python-modules/pytest-console-scripts/default.nix
-index 6bc6fb22b031..32ccd22c9692 100644
---- a/pkgs/development/python-modules/pytest-console-scripts/default.nix
-+++ b/pkgs/development/python-modules/pytest-console-scripts/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-console-scripts";
--  version = "1.3";
-+  version = "1.3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-w8rb9nz7MKHrHMHp5py23kTDpkhCbxub9j6F2XNX/H8=";
-+    hash = "sha256-XGw9qunPn77Q5lUHISiThgAZPcACpc8bGHJIZEugKFc=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+When do you use the _three dots_?
