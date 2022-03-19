@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: run update-hashes.sh to update hashes
-Date: Sat, 19 Mar 2022 23:00:43 +0000
-Message-ID: <164878.c1073126465@nixpkgs.nixlore.dev>
-In-Reply-To: <164878@nixpkgs.nixlore.dev>
-References: <164878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: 4.5 -> 4.5.1
+Date: Sat, 19 Mar 2022 23:08:15 +0000
+Message-ID: <164847.c1073127531@nixpkgs.nixlore.dev>
+In-Reply-To: <164847@nixpkgs.nixlore.dev>
+References: <164847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164878#issuecomment-1073126465
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164847#issuecomment-1073127531
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I said in [#162070 (comment)](https://github.com/NixOS/nixpkgs/pull/162070#issuecomment-1054959741),
-
-Sorry, I forgot about that.
+omg finally - I've been waiting for them to release this CVE fix for months.
