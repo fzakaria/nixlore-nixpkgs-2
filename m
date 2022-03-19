@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.971 -> 2.0.975
-Date: Sat, 19 Mar 2022 10:49:22 +0000
-Message-ID: <164841.merged.1647686962@nixpkgs.nixlore.dev>
-In-Reply-To: <164841@nixpkgs.nixlore.dev>
-References: <164841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sasmodels: 1.0.5 -> 1.0.6
+Date: Sat, 19 Mar 2022 10:49:35 +0000
+Message-ID: <164831.merged.1647686975@nixpkgs.nixlore.dev>
+In-Reply-To: <164831@nixpkgs.nixlore.dev>
+References: <164831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164831
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 432687b61fab32b06ce7a097379a396d272b3c6d.
+Merged into master as 66b7cd808ce120729b440f5ba8ca936900c79435.
