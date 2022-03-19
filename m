@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ipfs: improve how the commandline flags are generated
-Date: Sat, 19 Mar 2022 13:05:20 +0000
-Message-ID: <164846.c1073006718@nixpkgs.nixlore.dev>
-In-Reply-To: <164846@nixpkgs.nixlore.dev>
-References: <164846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvpn: 2.5.5 -> 2.5.6 (security, CVE-2022-0547)
+Date: Sat, 19 Mar 2022 13:14:51 +0000
+Message-ID: <164595.c1073008366@nixpkgs.nixlore.dev>
+In-Reply-To: <164595@nixpkgs.nixlore.dev>
+References: <164595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164846#issuecomment-1073006718
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164595#issuecomment-1073008366
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you do get around to it, I suggest changing the i2pd module first as it will be one of the easiest.
+`nixpkgs-review` happy, macos 10.15, nixos x86_64. `pkgsMusl` variants build happily.
