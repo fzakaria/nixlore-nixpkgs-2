@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 1.73.0 -> 1.73.1
-Date: Sat, 19 Mar 2022 03:38:05 +0000
-Message-ID: <162797.merged.1647661085@nixpkgs.nixlore.dev>
-In-Reply-To: <162797@nixpkgs.nixlore.dev>
-References: <162797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: fix broken packages
+Date: Sat, 19 Mar 2022 06:35:47 +0000
+Message-ID: <162745.c1072953806@nixpkgs.nixlore.dev>
+In-Reply-To: <162745@nixpkgs.nixlore.dev>
+References: <162745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162797
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162745#issuecomment-1072953806
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f055cb1a5883b8b27e37ffb660bc2125aad24976.
+ping @vbgl
