@@ -1,19 +1,17 @@
 From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wob: 0.12 -> 0.13
-Date: Sat, 19 Mar 2022 16:31:02 +0000
-Message-ID: <163055.c1073039660@nixpkgs.nixlore.dev>
-In-Reply-To: <163055@nixpkgs.nixlore.dev>
-References: <163055@nixpkgs.nixlore.dev>
+Subject: Re: Package duplicates xdragon and dragon-drop
+Date: Sat, 19 Mar 2022 16:33:00 +0000
+Message-ID: <162874.c1073039948@nixpkgs.nixlore.dev>
+In-Reply-To: <162874@nixpkgs.nixlore.dev>
+References: <162874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163055#issuecomment-1073039660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162874#issuecomment-1073039948
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I have no preference either. We also ened to close #163058 if we choose to use dragon-drop instead of xdragon.
 
-  1 package built:
-
-- wob
+#162968 is also open (this for dragon-drop)
