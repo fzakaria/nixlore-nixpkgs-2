@@ -1,16 +1,25 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.16 -> 0.9.17
-Date: Sat, 19 Mar 2022 15:38:00 +0000
-Message-ID: <164736.c1073031069@nixpkgs.nixlore.dev>
-In-Reply-To: <164736@nixpkgs.nixlore.dev>
-References: <164736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joycond: don't use dkms hid-nintendo on kernel 5.16 or newer
+Date: Sat, 19 Mar 2022 15:46:17 +0000
+Message-ID: <164869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164736#issuecomment-1073031069
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164869
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Description of changes
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Fixes #163929 (second solution).
+
+###### Things done
+
+Tested Switch Pro Controller on both Linux 5.15 and Linux 5.16.
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164869
+base-commit: 35a74aa665a681b60d68e3d3400fcaa11690ee50
