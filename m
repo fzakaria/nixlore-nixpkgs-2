@@ -1,119 +1,46 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 5.15.27 -> 5.16.15
-Date: Sat, 19 Mar 2022 08:50:51 +0000
-Message-ID: <164823.c1072971189@nixpkgs.nixlore.dev>
-In-Reply-To: <164823@nixpkgs.nixlore.dev>
-References: <164823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tools/package-management/nix: linker flag for nix>=2.4 targeting static mips64el
+Date: Sat, 19 Mar 2022 08:52:28 +0000
+Message-ID: <164835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164823#issuecomment-1072971189
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164835
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 164823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  16 packages marked as broken and skipped:
+This commit adds the linker flag "-melf64ltsmip" to statically-linked    cross-builds of nix>=2.4 targeting mips64el.  Without this linker flag,    statically linked mips64el-linux-musl cross-builds of nix>=2.4 fail    linking libutil:
+```
+     mips64el-unknown-linux-musl-ld: failed to merge target specific data of file src/libutil/xml-writer.o
+     mips64el-unknown-linux-musl-ld: attempt to do relocatable link with elf64-tradlittlemips input and elf32-ntradlittlemips output
+     mips64el-unknown-linux-musl-ld: src/libutil/affinity.o: file class ELFCLASS64 incompatible with ELFCLASS32
+     mips64el-unknown-linux-musl-ld: final link failed: file in wrong format
+```
+###### Things done
 
-- linuxKernel.packages.linux_xanmod.anbox
-- linuxKernel.packages.linux_xanmod.ena
-- linuxKernel.packages.linux_xanmod.ixgbevf
-- linuxKernel.packages.linux_xanmod.mxu11x0
-- linuxKernel.packages.linux_xanmod.ndiswrapper
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
-- linuxKernel.packages.linux_xanmod.openafs_1_9
-- linuxKernel.packages.linux_xanmod.phc-intel
-- linuxKernel.packages.linux_xanmod.r8125
-- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
-- linuxKernel.packages.linux_xanmod.rtl8723bs
-- linuxKernel.packages.linux_xanmod.rtl8812au
-- linuxKernel.packages.linux_xanmod.rtlwifi_new
-- linuxKernel.packages.linux_xanmod.sch_cake
-- linuxKernel.packages.linux_xanmod.tbs
-- linuxKernel.packages.linux_xanmod.xmm7360-pci
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 package failed to build:
-
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
-
-  78 packages built:
-
-- linuxKernel.kernels.linux_xanmod
-- linuxKernel.packages.linux_xanmod.acpi_call
-- linuxKernel.packages.linux_xanmod.akvcam
-- linuxKernel.packages.linux_xanmod.apfs
-- linuxKernel.packages.linux_xanmod.asus-ec-sensors
-- linuxKernel.packages.linux_xanmod.asus-wmi-sensors
-- linuxKernel.packages.linux_xanmod.batman_adv
-- linuxKernel.packages.linux_xanmod.bbswitch
-- linuxKernel.packages.linux_xanmod.broadcom_sta
-- linuxKernel.packages.linux_xanmod.can-isotp
-- linuxKernel.packages.linux_xanmod.chipsec
-- linuxKernel.packages.linux_xanmod.cpupower
-- linuxKernel.packages.linux_xanmod.cryptodev
-- linuxKernel.packages.linux_xanmod.ddcci-driver
-- linuxKernel.packages.linux_xanmod.dddvb
-- linuxKernel.packages.linux_xanmod.digimend
-- linuxKernel.packages.linux_xanmod.dpdk
-- linuxKernel.packages.linux_xanmod.dpdk-kmods
-- linuxKernel.packages.linux_xanmod.evdi
-- linuxKernel.packages.linux_xanmod.facetimehd
-- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
-- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
-- linuxKernel.packages.linux_xanmod.hid-nintendo
-- linuxKernel.packages.linux_xanmod.hyperv-daemons
-- linuxKernel.packages.linux_xanmod.intel-speed-select
-- linuxKernel.packages.linux_xanmod.isgx
-- linuxKernel.packages.linux_xanmod.it87
-- linuxKernel.packages.linux_xanmod.jool
-- linuxKernel.packages.linux_xanmod.kvmfr
-- linuxKernel.packages.linux_xanmod.liquidtux
-- linuxKernel.packages.linux_xanmod.lttng-modules
-- linuxKernel.packages.linux_xanmod.mba6x_bl
-- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
-- linuxKernel.packages.linux_xanmod.mwprocapture
-- linuxKernel.packages.linux_xanmod.netatop
-- linuxKernel.packages.linux_xanmod.nvidia_x11
-- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470
-- linuxKernel.packages.linux_xanmod.nvidiabl
-- linuxKernel.packages.linux_xanmod.openafs
-- linuxKernel.packages.linux_xanmod.openrazer
-- linuxKernel.packages.linux_xanmod.perf
-- linuxKernel.packages.linux_xanmod.ply
-- linuxKernel.packages.linux_xanmod.r8168
-- linuxKernel.packages.linux_xanmod.rr-zen_workaround
-- linuxKernel.packages.linux_xanmod.rtl8189es
-- linuxKernel.packages.linux_xanmod.rtl8192eu
-- linuxKernel.packages.linux_xanmod.rtl8814au
-- linuxKernel.packages.linux_xanmod.rtl8821au
-- linuxKernel.packages.linux_xanmod.rtl8821ce
-- linuxKernel.packages.linux_xanmod.rtl8821cu
-- linuxKernel.packages.linux_xanmod.rtl88x2bu
-- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
-- linuxKernel.packages.linux_xanmod.sysdig
-- linuxKernel.packages.linux_xanmod.system76
-- linuxKernel.packages.linux_xanmod.system76-acpi
-- linuxKernel.packages.linux_xanmod.system76-io
-- linuxKernel.packages.linux_xanmod.systemtap
-- linuxKernel.packages.linux_xanmod.tmon
-- linuxKernel.packages.linux_xanmod.tp_smapi
-- linuxKernel.packages.linux_xanmod.turbostat
-- linuxKernel.packages.linux_xanmod.tuxedo-keyboard
-- linuxKernel.packages.linux_xanmod.usbip
-- linuxKernel.packages.linux_xanmod.v4l2loopback
-- linuxKernel.packages.linux_xanmod.v86d
-- linuxKernel.packages.linux_xanmod.veikk-linux-driver
-- linuxKernel.packages.linux_xanmod.vendor-reset
-- linuxKernel.packages.linux_xanmod.vhba
-- linuxKernel.packages.linux_xanmod.virtio_vmmci
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
-- linuxKernel.packages.linux_xanmod.vmm_clock
-- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy
-- linuxKernel.packages.linux_xanmod.xone
-- linuxKernel.packages.linux_xanmod.xpadneo
-- linuxKernel.packages.linux_xanmod.zenpower
-- linuxKernel.packages.linux_xanmod.zfs (linuxKernel.packages.linux_xanmod.zfsUnstable)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164835
+base-commit: 83e8ce412b4c7561b28acc924bd46a4bd08c2351
