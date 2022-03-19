@@ -1,15 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lime: 5.0.0 -> 5.0.53
-Date: Sat, 19 Mar 2022 15:14:11 +0000
-Message-ID: <149941.merged.1647702851@nixpkgs.nixlore.dev>
-In-Reply-To: <149941@nixpkgs.nixlore.dev>
-References: <149941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: 2.5.4 -> 2.6.1
+Date: Sat, 19 Mar 2022 18:33:51 +0000
+Message-ID: <149876.c1073059435@nixpkgs.nixlore.dev>
+In-Reply-To: <149876@nixpkgs.nixlore.dev>
+References: <149876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149941
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149876#issuecomment-1073059435
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e90179a22cf637a18d25e6197dd80028ef1ae541.
+
+> @rehno-lindeque I see you're updating pytorch in #164712, would it be worth bringing this into your PR?
+
+@austinbutler If I'm not mistaken I think this will be solved by merging #164820 which gets us to cudatoolkit 10.2 independently of the pytorch bump
