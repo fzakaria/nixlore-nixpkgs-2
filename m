@@ -1,15 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] freedv: extend platform support
-Date: Sat, 19 Mar 2022 10:18:03 +0000
-Message-ID: <160153.c1072983316@nixpkgs.nixlore.dev>
+Date: Sat, 19 Mar 2022 11:32:52 +0000
+Message-ID: <160153.merged.1647689572@nixpkgs.nixlore.dev>
 In-Reply-To: <160153@nixpkgs.nixlore.dev>
 References: <160153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160153#issuecomment-1072983316
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160153
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The actually package that does not seem to build is `wxwidgets`. At least there I see the unrecognized options error.
+Merged into master as 9be97b8020e969f2a958521820f82bdc3a0a0036.
