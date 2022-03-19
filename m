@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos services.xserver.displayManager.session: drop type
-Date: Sat, 19 Mar 2022 20:52:06 +0000
-Message-ID: <164895.c1073087621@nixpkgs.nixlore.dev>
-In-Reply-To: <164895@nixpkgs.nixlore.dev>
-References: <164895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-apcupsd-exporter: 0.2.0 -> 0.3.0
+Date: Sat, 19 Mar 2022 20:52:39 +0000
+Message-ID: <164896.rc830526143@nixpkgs.nixlore.dev>
+In-Reply-To: <164896.patch.0f89cfb39574@nixpkgs.nixlore.dev>
+References: <164896@nixpkgs.nixlore.dev> <164896.patch.0f89cfb39574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164895#issuecomment-1073087621
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164896#discussion_r830526143
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_I was impatient with this._
+> diff --git a/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix b/pkgs/servers/monitoring/prometheus/apcupsd-exporter.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> -    sha256 = "0gjj23qdjs7rqimq95rbfw43m4l6g73j840svxjlmpd1vzzz2v2q";
+> +    sha256 = "sha256-c0LsUqpJbmWQmbmSGdEy7Bbk20my6iWNLeqtU5BjYlw=";
+>    };
+>  
+> -  vendorSha256 = "09x8y8pmgfn897hvnk122ry460y12b8a7y5fafri5wn9vxab9r82";
+> +  vendorSha256 = "sha256-bvLwHLviIAGmxYY1O0wFDWAMginEUklicrbjIbbPuUw=";
+>  
+>    doCheck = false;
+
+Any particular reason we're not running the tests? If so, could we annotate that information?
