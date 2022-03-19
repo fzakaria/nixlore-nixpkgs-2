@@ -1,41 +1,52 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nfpm: 2.14.0 -> 2.15.0
-Date: Sat, 19 Mar 2022 03:43:08 +0000
-Message-ID: <164814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nfpm: 2.14.0 -> 2.15.0
+Date: Sat, 19 Mar 2022 03:43:09 +0000
+Message-ID: <164814.patch.c0a92a1ce9b3@nixpkgs.nixlore.dev>
+In-Reply-To: <164814@nixpkgs.nixlore.dev>
+References: <164814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164814/commits/c0a92a1ce9b38513ba12fbb697b841f03a54f7db
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/goreleaser/nfpm/releases/tag/v2.15.0
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164814
-base-commit: f055cb1a5883b8b27e37ffb660bc2125aad24976
+ pkgs/tools/package-management/nfpm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nfpm/default.nix b/pkgs/tools/package-management/nfpm/default.nix
+index dc877ee2d812..8b03779ae7d2 100644
+--- a/pkgs/tools/package-management/nfpm/default.nix
++++ b/pkgs/tools/package-management/nfpm/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "nfpm";
+-  version = "2.14.0";
++  version = "2.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "goreleaser";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-KZeamXMhTX8CbPR66f4ij29GsIvzSbDUZtla+EXPRG4=";
++    sha256 = "sha256-z9jGivdO7LduJuHbyKr4sl8xg+FGVvKwCm+RgVQPxJQ=";
+   };
+ 
+-  vendorSha256 = "sha256-j4ebzVOzlmQwSkP8epDGClT7fhSUtC6uWdcoo+tFbnc=";
++  vendorSha256 = "sha256-guJgLjmB29sOLIzs2+gKNp0WTWC3zS9Sb5DD5IistKY=";
+ 
+   doCheck = false;
+ 
+@@ -20,7 +20,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "A simple deb and rpm packager written in Go";
+     homepage = "https://github.com/goreleaser/nfpm";
+-    maintainers = [ maintainers.marsam ];
+-    license = licenses.mit;
++    maintainers = with maintainers; [ marsam techknowlogick ];
++    license = with licenses; [ mit ];
+   };
+ }
