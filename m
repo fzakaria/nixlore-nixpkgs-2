@@ -1,40 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyaussiebb: 0.0.13 -> 0.0.14
-Date: Sun, 20 Mar 2022 23:03:04 +0000
-Message-ID: <165034.patch.e34c8e485387@nixpkgs.nixlore.dev>
-In-Reply-To: <165034@nixpkgs.nixlore.dev>
-References: <165034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioridwell: 2021.12.2 -> 2022.03.0
+Date: Sun, 20 Mar 2022 23:07:50 +0000
+Message-ID: <165033.c1073368249@nixpkgs.nixlore.dev>
+In-Reply-To: <165033@nixpkgs.nixlore.dev>
+References: <165033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165034/commits/e34c8e48538747821485e317b53dc16ec6872b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165033#issuecomment-1073368249
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyaussiebb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 165033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyaussiebb/default.nix b/pkgs/development/python-modules/pyaussiebb/default.nix
-index 0a88f6b07439..d764e93e3f06 100644
---- a/pkgs/development/python-modules/pyaussiebb/default.nix
-+++ b/pkgs/development/python-modules/pyaussiebb/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyaussiebb";
--  version = "0.0.13";
-+  version = "0.0.14";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "yaleman";
-     repo = "aussiebb";
-     rev = "v${version}";
--    hash = "sha256-8DX7GwSnpiqUO20a6oLMMTkpTUxWTb8LMD4Uk0lyAOY=";
-+    hash = "sha256-Z+xLCKnUnBAH9nm0YR11zx1lyNrIb8BZLFmaZdpnfdw=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- home-assistant-component-tests.ridwell
+- python310Packages.aioridwell
+- python39Packages.aioridwell
