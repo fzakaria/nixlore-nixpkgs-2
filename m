@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: init at 1.13.1
-Date: Fri, 25 Feb 2022 19:59:07 +0000
-Message-ID: <133672.c1051183369@nixpkgs.nixlore.dev>
-In-Reply-To: <133672@nixpkgs.nixlore.dev>
-References: <133672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/libreddit: service hardening and test
+Date: Sun, 20 Mar 2022 08:49:31 +0000
+Message-ID: <133771.c1073201105@nixpkgs.nixlore.dev>
+In-Reply-To: <133771@nixpkgs.nixlore.dev>
+References: <133771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133672#issuecomment-1051183369
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771#issuecomment-1073201105
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras no, I don't have plans to work on it. If anyone wants to continue working on it, feel free to do it, I hope this PR can be used as a starting point
+I have submitted the hardening options to upstream: https://github.com/spikecodes/libreddit/pull/453
