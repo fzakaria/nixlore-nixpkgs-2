@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micropad: init at 3.30.6
-Date: Sun, 20 Mar 2022 19:02:17 +0000
-Message-ID: <164937.rc830659563@nixpkgs.nixlore.dev>
-In-Reply-To: <164937.patch.6d6dfc8fdf04@nixpkgs.nixlore.dev>
-References: <164937@nixpkgs.nixlore.dev> <164937.patch.6d6dfc8fdf04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postman: add darwin packages
+Date: Sun, 20 Mar 2022 19:08:39 +0000
+Message-ID: <164697.rc830660305@nixpkgs.nixlore.dev>
+In-Reply-To: <164697.rc830069912@nixpkgs.nixlore.dev>
+References: <164697@nixpkgs.nixlore.dev> <164697.rc830069912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164937#discussion_r830659563
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164697#discussion_r830660305
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/micropad/default.nix b/pkgs/applications/office/micropad/default.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/development/web/postman/darwin.nix b/pkgs/development/web/postman/darwin.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +      hash = "sha256-aqshYbVrQg6tYtTlO91FGiH7DuueOA0OU5KGCVc7XvI=";
+> +      sha256 = "sha256-EtTf17LS18zC3JMbSoyZGGHuIcwGN3Q15XOhVqeh7C4=";
 > +    };
 > +
-> +    packageJSON = ./package.json;
-> +    yarnLock = ./yarn.lock;
-> +    yarnNix = ./yarn.nix;
-> +
-> +    nativeBuildInputs = [copyDesktopItems makeWrapper] ++ lib.optionals stdenv.isDarwin [desktopToDarwinBundle];
+> +    x86_64-darwin = {
+> +      arch = "64";
+> +      sha256 = "sha256-kTgbqGPgOn5dyjL/IMl3hg2+VUfB+jpPJsqXof8UL+c=";
+> +    };
+> +  }."${stdenvNoCC.hostPlatform.system}";
 
-```suggestion
-    nativeBuildInputs = [ copyDesktopItems makeWrapper ]
-      ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
-```
+@SuperSandro2000 Ah, indeed, the syntax error. Thanks for the explanation👍.
