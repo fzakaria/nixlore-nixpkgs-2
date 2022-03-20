@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.16 -> 0.9.17
-Date: Sun, 20 Mar 2022 18:50:39 +0000
-Message-ID: <164736.merged.1647802239@nixpkgs.nixlore.dev>
-In-Reply-To: <164736@nixpkgs.nixlore.dev>
-References: <164736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add mastodon test
+Date: Sun, 20 Mar 2022 18:52:42 +0000
+Message-ID: <164715.c1073310530@nixpkgs.nixlore.dev>
+In-Reply-To: <164715@nixpkgs.nixlore.dev>
+References: <164715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164736
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164715#issuecomment-1073310530
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a896cbbdf906bf18ab0b0033e29f6aee08670a1.
+Update PR.
