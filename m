@@ -1,12 +1,12 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] chickenEggs.address-info: init at 1.0.5
-Date: Sun, 20 Mar 2022 22:31:18 +0000
-Message-ID: <165023.patch.b756fabd1a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] chickenEggs.feature-test: init at 0.2.0
+Date: Sun, 20 Mar 2022 22:31:19 +0000
+Message-ID: <165023.patch.e31de3239667@nixpkgs.nixlore.dev>
 In-Reply-To: <165023@nixpkgs.nixlore.dev>
 References: <165023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/b756fabd1a12e7454e40a151bbddcb83b888d42f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/e31de323966763d0baf976aaf019589f10bfb82d
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index 8763941e3ff3..1b069a6b4e6f 100644
+index 1b069a6b4e6f..f0bc56c93cfe 100644
 --- a/pkgs/development/compilers/chicken/5/eggs.nix
 +++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -2,6 +2,20 @@
- rec {
-   inherit (pkgs) eggDerivation fetchegg;
+@@ -92,6 +92,20 @@ rec {
+     ];
+   };
  
-+  address-info = eggDerivation {
-+    name = "address-info-1.0.5";
++  feature-test = eggDerivation {
++    name = "feature-test-0.2.0";
 +
 +    src = fetchegg {
-+      name = "address-info";
-+      version = "1.0.5";
-+      sha256 = "1nv87ghfv8szmi2l0rybrgrds6fs5w6jxafqslnzw0mw5sfj6jyk";
++      name = "feature-test";
++      version = "0.2.0";
++      sha256 = "1dxdisv64d8alg6r45cwxf5gmdpcvql1hvlq808lgwphd7kvfpgr";
 +    };
 +
 +    buildInputs = [
-+      srfi-1
++      
 +    ];
 +  };
 +
-   apropos = eggDerivation {
-     name = "apropos-3.6.0";
+   intarweb = eggDerivation {
+     name = "intarweb-2.0.1";
  
