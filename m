@@ -1,17 +1,17 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "blablablerg" <blablablerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: add many new grammars
-Date: Tue, 15 Mar 2022 15:59:41 +0000
-Message-ID: <151146.c1068159103@nixpkgs.nixlore.dev>
-In-Reply-To: <151146@nixpkgs.nixlore.dev>
-References: <151146@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: random crash with "stack smashing detected" in logs
+Date: Sun, 20 Mar 2022 12:01:50 +0000
+Message-ID: <151133.c1073236071@nixpkgs.nixlore.dev>
+In-Reply-To: <151133@nixpkgs.nixlore.dev>
+References: <151133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151146#issuecomment-1068159103
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151133#issuecomment-1073236071
+X-GitHub-Login: blablablerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure what https://github.com/nvim-treesitter/tree-sitter-query is about.
+The stack smashing crash happens quite often to me (couple of times per day).
 
-@SuperSandro2000 It's for [tree-sitter query files](https://tree-sitter.github.io/tree-sitter/using-parsers#pattern-matching-with-queries) (used for defining syntax highlights). (found this PR because I didn't remember upstreaming a package for tree-sitter-pioasm...)
+Edit: since 3.6.0 telegram hasn't crashed on me anymore..
