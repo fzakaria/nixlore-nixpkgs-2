@@ -1,141 +1,41 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: add mastodon test
-Date: Sun, 20 Mar 2022 15:26:55 +0000
-Message-ID: <164715.c1073274827@nixpkgs.nixlore.dev>
-In-Reply-To: <164715@nixpkgs.nixlore.dev>
-References: <164715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vice: add desktop items for all computer model emulators
+Date: Sun, 20 Mar 2022 15:28:41 +0000
+Message-ID: <164984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164715#issuecomment-1073274827
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164984
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen needed help to update build package with 'fetchYarnDeps'.
+###### Description of changes
 
-Draft variant:
-```diff
---- a/pkgs/servers/mastodon/default.nix
-+++ b/pkgs/servers/mastodon/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, fetchpatch, bundlerEnv
- , yarn, callPackage, imagemagick, ffmpeg, file, ruby_3_0, writeShellScript
-+, fetchYarnDeps, fixup_yarn_lock
+This change exposes desktop links for all 8-bit Commodore computer models that the VICE emulator package provides. Currently, only the Commodore 64 is exposed, but recently I'm also quite frequently using the Commodore 128 and SID emulators.
 
-   # Allow building a fork or custom version of Mastodon:
- , pname ? "mastodon"
-@@ -23,6 +24,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
+###### Things done
 
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = "${src}/yarn.lock";
-+    sha256 = "sha256-Z+nFMJcC2f+nDUxa2vPYnNezMLBGXfLdh+xMXPHqYyw=";
-+  };
-+
-   mastodon-gems = bundlerEnv {
-     name = "${pname}-gems-${version}";
-     inherit version;
-@@ -43,55 +49,43 @@ stdenv.mkDerivation rec {
-     '';
-   };
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
--  mastodon-js-modules = mkYarnPackage {
-+  mastodon-modules = stdenv.mkDerivation {
-     pname = "${pname}-modules";
--    yarnNix = dependenciesDir + "/yarn.nix";
--    packageJSON = dependenciesDir + "/package.json";
--    inherit src version;
--  };
--
--  mastodon-assets = stdenv.mkDerivation {
--    pname = "${pname}-assets";
-     inherit src version;
-
--    buildInputs = [
--      mastodon-gems nodejs-slim yarn
--    ];
-+    nativeBuildInputs = [ fixup_yarn_lock mastodon-gems nodejs-slim yarn ];
-
--    # FIXME: "production" would require OTP_SECRET to be set, so we use
--    # development here.
--    RAILS_ENV = "development";
-+    RAILS_ENV = "production";
-+    NODE_ENV = "production";
-
-     buildPhase = ''
--      # Support Mastodon forks which don't call themselves 'mastodon' or which
--      # omit the organization name from package.json.
--      if [ "$(ls ${mastodon-js-modules}/libexec/* | grep node_modules)" ]; then
--          cp -r ${mastodon-js-modules}/libexec/*/node_modules node_modules
--      else
--          cp -r ${mastodon-js-modules}/libexec/*/*/node_modules node_modules
--      fi
--      chmod -R u+w node_modules
--      rake webpacker:compile
--      rails assets:precompile
-+      export HOME=$PWD
-+      fixup_yarn_lock ~/yarn.lock
-+      yarn config --offline set yarn-offline-mirror ${yarnOfflineCache}
-+      yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
-+      patchShebangs ~/node_modules
-+
-+      OTP_SECRET=precompile_placeholder SECRET_KEY_BASE=precompile_placeholder \
-+        rails assets:precompile
-+      yarn cache clean --offline
-+      rm -rf ~/node_modules/.cache
-     '';
-
-     installPhase = ''
-       mkdir -p $out/public
-+      cp -r node_modules $out/node_modules
-       cp -r public/assets $out/public
-       cp -r public/packs $out/public
-     '';
-   };
-
--  passthru.updateScript = callPackage ./update.nix {};
-+  propagatedBuildInputs = [ imagemagick ffmpeg file mastodon-gems.wrappedRuby ];
-+  buildInputs = [ mastodon-gems nodejs-slim ];
-
-   buildPhase = ''
--    if [ "$(ls ${mastodon-js-modules}/libexec/* | grep node_modules)" ]; then
--        ln -s ${mastodon-js-modules}/libexec/*/node_modules node_modules
--    else
--        ln -s ${mastodon-js-modules}/libexec/*/*/node_modules node_modules
--    fi
--    ln -s ${mastodon-assets}/public/assets public/assets
--    ln -s ${mastodon-assets}/public/packs public/packs
-+    ln -s ${mastodon-modules}/node_modules node_modules
-+    ln -s ${mastodon-modules}/public/assets public/assets
-+    ln -s ${mastodon-modules}/public/packs public/packs
-
-     patchShebangs bin/
-     for b in $(ls ${mastodon-gems}/bin/)
-@@ -106,8 +100,6 @@ stdenv.mkDerivation rec {
-     ln -s /tmp tmp
-   '';
-
--  propagatedBuildInputs = [ imagemagick ffmpeg file mastodon-gems.wrappedRuby ];
--
-   installPhase = let
-     run-streaming = writeShellScript "run-streaming.sh" ''
-       # NixOS helper script to consistently use the same NodeJS version the package was built with.
-@@ -119,11 +111,13 @@ stdenv.mkDerivation rec {
-     ln -s ${run-streaming} $out/run-streaming.sh
-   '';
-
-+  passthru.updateScript = callPackage ./update.nix {};
-+
-   meta = with lib; {
-     description = "Self-hosted, globally interconnected microblogging software based on ActivityPub";
-     homepage = "https://joinmastodon.org";
-     license = licenses.agpl3Plus;
-     platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
--    maintainers = with maintainers; [ petabyteboy happy-river erictapen ];
-+    maintainers = with maintainers; [ petabyteboy happy-river erictapen izorkin ];
-   };
- }
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164984
+base-commit: 3d41c5901122c7eff18422567bd3f124fef83563
