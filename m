@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: support running Linux 5.17 on aarch64-darwin
-Date: Sun, 20 Mar 2022 21:33:38 +0000
-Message-ID: <164908.r915152977@nixpkgs.nixlore.dev>
-In-Reply-To: <164908@nixpkgs.nixlore.dev>
-References: <164908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
+Date: Sun, 20 Mar 2022 21:44:33 +0000
+Message-ID: <164943.rc830677302@nixpkgs.nixlore.dev>
+In-Reply-To: <164943@nixpkgs.nixlore.dev>
+References: <164943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164908#pullrequestreview-915152977
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r830677302
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/systemd-initrd.nix b/nixos/tests/systemd-initrd.nix
+> @@ -0,0 +1,11 @@
+> +import ./make-test-python.nix ({ pkgs, ... }: {
 
-Has this patch been applied upstream?  If so, please fetch it from QEMU's git repository, like all the other patches we're backporting.
+Should be added to all-tests.nix.
