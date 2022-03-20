@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hahomematic: 0.37.7 -> 0.38.2
-Date: Sun, 20 Mar 2022 17:59:13 +0000
-Message-ID: <165005.patch.48a6335202c0@nixpkgs.nixlore.dev>
-In-Reply-To: <165005@nixpkgs.nixlore.dev>
-References: <165005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropad: init at 3.30.6
+Date: Sun, 20 Mar 2022 17:59:54 +0000
+Message-ID: <164937.rc830652245@nixpkgs.nixlore.dev>
+In-Reply-To: <164937.patch.6d6dfc8fdf04@nixpkgs.nixlore.dev>
+References: <164937@nixpkgs.nixlore.dev> <164937.patch.6d6dfc8fdf04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165005/commits/48a6335202c09b2b054510edddf6cadcf97d9312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164937#discussion_r830652245
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/micropad/default.nix b/pkgs/applications/office/micropad/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      for icon in $out/share/micropad/build/icons/*.png; do
+> +        mkdir -p "$out/share/icons/hicolor/$(basename $icon .png | sed -e 's/^icon-//')/apps"
+> +        ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png | sed -e 's/^icon-//')/apps/micropad.png"
+> +      done
+> +
+> +      # desktop item
+> +      mkdir -p "$out/share"
+> +      ln -s "${desktopItem}/share/applications" "$out/share/applications"
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 3707391e8e2d..be9be54a79a9 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "0.37.7";
-+  version = "0.38.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-rVtXfoQ/1GAc6ugT/jduoMacCDjrlGagWhK1rYgl/1Q=";
-+    sha256 = "sha256-oyO4+zxyhr2azUdeNfw0WjgN6LFxi3+svJ/B/tUEqjQ=";
-   };
- 
-   propagatedBuildInputs = [
+Please use copyDesktopItems.
