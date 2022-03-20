@@ -1,27 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.4.4 -> 30.0.0
-Date: Sun, 20 Mar 2022 18:54:29 +0000
-Message-ID: <164868.rc830658724@nixpkgs.nixlore.dev>
-In-Reply-To: <164868.rc830654990@nixpkgs.nixlore.dev>
-References: <164868@nixpkgs.nixlore.dev> <164868.rc830654990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropad: init at 3.30.6
+Date: Sun, 20 Mar 2022 19:02:17 +0000
+Message-ID: <164937.rc830659563@nixpkgs.nixlore.dev>
+In-Reply-To: <164937.patch.6d6dfc8fdf04@nixpkgs.nixlore.dev>
+References: <164937@nixpkgs.nixlore.dev> <164937.patch.6d6dfc8fdf04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164868#discussion_r830658724
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164937#discussion_r830659563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -137,24 +140,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/office/micropad/default.nix b/pkgs/applications/office/micropad/default.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> -
-> -    # Install official branding icons
-> +      ./other-licenses/branding/palemoon/official/palemoon.desktop
->      for iconname in default{16,22,24,32,48,256} mozicon128; do
->        n=''${iconname//[^0-9]/}
->        size=$n"x"$n
-> -      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
-> +      install -Dm644 ./other-licenses/branding/palemoon/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
+> +      hash = "sha256-aqshYbVrQg6tYtTlO91FGiH7DuueOA0OU5KGCVc7XvI=";
+> +    };
+> +
+> +    packageJSON = ./package.json;
+> +    yarnLock = ./yarn.lock;
+> +    yarnNix = ./yarn.nix;
+> +
+> +    nativeBuildInputs = [copyDesktopItems makeWrapper] ++ lib.optionals stdenv.isDarwin [desktopToDarwinBundle];
 
-OK then!
+```suggestion
+    nativeBuildInputs = [ copyDesktopItems makeWrapper ]
+      ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
+```
