@@ -1,43 +1,46 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/27] chickenEggs.foreigners: init at 1.5
-Date: Sun, 20 Mar 2022 22:31:20 +0000
-Message-ID: <165023.patch.298a451eb65c@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/27] chickenEggs.socket: init at 0.3.3
+Date: Sun, 20 Mar 2022 22:31:21 +0000
+Message-ID: <165023.patch.5c9f806102ab@nixpkgs.nixlore.dev>
 In-Reply-To: <165023@nixpkgs.nixlore.dev>
 References: <165023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/298a451eb65c006c550589861b62bbed82f28286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/5c9f806102ab6846db36a553e1d8d9798da3a3df
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/chicken/5/eggs.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/compilers/chicken/5/eggs.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index f0bc56c93cfe..36b766ec5a57 100644
+index 36b766ec5a57..39d6a4c8c049 100644
 --- a/pkgs/development/compilers/chicken/5/eggs.nix
 +++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -106,6 +106,20 @@ rec {
+@@ -297,6 +297,23 @@ rec {
      ];
    };
  
-+  foreigners = eggDerivation {
-+    name = "foreigners-1.5";
++  socket = eggDerivation {
++    name = "socket-0.3.3";
 +
 +    src = fetchegg {
-+      name = "foreigners";
-+      version = "1.5";
-+      sha256 = "1mm91y61nlawgb7iqdrkz2fi9sc3fic07f5m1ig541b2hbscfiqy";
++      name = "socket";
++      version = "0.3.3";
++      sha256 = "04wfxrwjizvf1jdpfqp3r7381rp9lscrm3z21ihq2dc2lfzjgrxw";
 +    };
 +
 +    buildInputs = [
-+      matchable
++      srfi-13
++      srfi-18
++      foreigners
++      feature-test
 +    ];
 +  };
 +
-   intarweb = eggDerivation {
-     name = "intarweb-2.0.1";
+   spiffy = eggDerivation {
+     name = "spiffy-6.3";
  
