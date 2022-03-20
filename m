@@ -1,15 +1,15 @@
-From: "jaen" <jaen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot fails when importing a ZFS pool of LVM volumes with `Failed to find executable lvm: No such file or directory`
-Date: Sun, 20 Mar 2022 23:38:13 +0000
-Message-ID: <165032.c1073374437@nixpkgs.nixlore.dev>
-In-Reply-To: <165032@nixpkgs.nixlore.dev>
-References: <165032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyaussiebb: 0.0.13 -> 0.0.14
+Date: Sun, 20 Mar 2022 23:42:19 +0000
+Message-ID: <165034.merged.1647819739@nixpkgs.nixlore.dev>
+In-Reply-To: <165034@nixpkgs.nixlore.dev>
+References: <165034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165032#issuecomment-1073374437
-X-GitHub-Login: jaen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165034
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generation from 04.01.2022 boots without problems, I'll see if I have made any configuration change that's rlevent since, but I don't think I've touched the setup of my pools for a while.
+Merged into master as 1d8f1704bd0aab9cd7359d65d2c881564a96a8ee.
