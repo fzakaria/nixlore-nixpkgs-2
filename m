@@ -1,105 +1,41 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 29.4.4 -> 30.0.0
-Date: Sun, 20 Mar 2022 20:19:23 +0000
-Message-ID: <165016.patch.7f37aaf9e7a8@nixpkgs.nixlore.dev>
-In-Reply-To: <165016@nixpkgs.nixlore.dev>
-References: <165016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: build nodejs modules with fetchYarnDeps
+Date: Sun, 20 Mar 2022 20:25:00 +0000
+Message-ID: <165017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165016/commits/7f37aaf9e7a8b182a8b8869d0cd25daf609d8727
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165017
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab6bd24835713a5b672e10c9f7621c5dd4854a48)
----
- .../networking/browsers/palemoon/default.nix  | 32 ++++++++-----------
- .../networking/browsers/palemoon/mozconfig    |  4 +--
- 2 files changed, 14 insertions(+), 22 deletions(-)
+###### Description of changes
+Build nodejs modules with fetchYarnDeps
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index e33ff3f3ca6e..49dcfe0f9c48 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -6,7 +6,7 @@
- , dbus
- , dbus-glib
- , desktop-file-utils
--, fetchzip
-+, fetchFromGitea
- , ffmpeg
- , fontconfig
- , freetype
-@@ -44,12 +44,15 @@ assert with lib.strings; (
- 
- stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "29.4.4";
--
--  src = fetchzip {
--    name = "${pname}-${version}";
--    url = "http://archive.palemoon.org/source/${pname}-${version}.source.tar.xz";
--    sha256 = "sha256-0R0IJd4rd7NqnxQxkHSx10cNlwECqpKgJnlfYAMx4wc=";
-+  version = "30.0.0";
-+
-+  src = fetchFromGitea {
-+    domain = "repo.palemoon.org";
-+    owner = "MoonchildProductions";
-+    repo = "Pale-Moon";
-+    rev = "${version}_Release";
-+    fetchSubmodules = true;
-+    sha256 = "02qdw8b7hphphc66m3m14r4pmcfiq2c5z4jcscm2nymy18ycb10f";
-   };
- 
-   nativeBuildInputs = [
-@@ -137,24 +140,15 @@ stdenv.mkDerivation rec {
- 
-     ./mach install
- 
--    # Fix missing icon due to wrong WMClass
--    # https://forum.palemoon.org/viewtopic.php?f=3&t=26746&p=214221#p214221
--    substituteInPlace ./palemoon/branding/official/palemoon.desktop \
--      --replace 'StartupWMClass="pale moon"' 'StartupWMClass=Pale moon'
-+    # Install official branding stuff (desktop file & icons)
-     desktop-file-install --dir=$out/share/applications \
--      ./palemoon/branding/official/palemoon.desktop
--
--    # Install official branding icons
-+      ./other-licenses/branding/palemoon/official/palemoon.desktop
-     for iconname in default{16,22,24,32,48,256} mozicon128; do
-       n=''${iconname//[^0-9]/}
-       size=$n"x"$n
--      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
-+      install -Dm644 ./other-licenses/branding/palemoon/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
-     done
- 
--    # Remove unneeded SDK data from installation
--    # https://forum.palemoon.org/viewtopic.php?f=37&t=26796&p=214676#p214729
--    rm -rf $out/{include,share/idl,lib/palemoon-devel-${version}}
--
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/applications/networking/browsers/palemoon/mozconfig b/pkgs/applications/networking/browsers/palemoon/mozconfig
-index 0eab96e58469..c7674d342c25 100644
---- a/pkgs/applications/networking/browsers/palemoon/mozconfig
-+++ b/pkgs/applications/networking/browsers/palemoon/mozconfig
-@@ -12,7 +12,7 @@ _BUILD_64=@build64@
- _GTK_VERSION=@gtkversion@
- 
- # Standard build options for Pale Moon
--ac_add_options --enable-application=palemoon
-+ac_add_options --enable-application=browser
- ac_add_options --enable-optimize="-O2 -w"
- ac_add_options --enable-default-toolkit=cairo-gtk$_GTK_VERSION
- ac_add_options --enable-jemalloc
-@@ -20,8 +20,6 @@ ac_add_options --enable-strip
- ac_add_options --enable-devtools
- ac_add_options --enable-av1
- 
--ac_add_options --disable-eme
--ac_add_options --disable-webrtc
- ac_add_options --disable-gamepad
- ac_add_options --disable-tests
- ac_add_options --disable-debug
+cc @erictapen
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165017
+base-commit: bb17fb80403181d3b1cd59c18b642697b97b06d9
