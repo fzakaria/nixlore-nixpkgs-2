@@ -1,12 +1,12 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] chickenEggs.set: init at 2.2
-Date: Sun, 20 Mar 2022 22:31:01 +0000
-Message-ID: <165023.patch.588e75071859@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] chickenEggs.memory-mapped-files: init at 0.4
+Date: Sun, 20 Mar 2022 22:31:02 +0000
+Message-ID: <165023.patch.bb9bf815fea3@nixpkgs.nixlore.dev>
 In-Reply-To: <165023@nixpkgs.nixlore.dev>
 References: <165023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/588e750718594a97543cf6f41724c18a9b45bc7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/bb9bf815fea322e55d610da704ab2997b5a87659
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index ef9daf6f4b87..43b68de3b288 100644
+index 43b68de3b288..0dea84a5cfe3 100644
 --- a/pkgs/development/compilers/chicken/5/eggs.nix
 +++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -97,6 +97,20 @@ rec {
+@@ -141,6 +141,20 @@ rec {
      ];
    };
  
-+  iset = eggDerivation {
-+    name = "iset-2.2";
++  memory-mapped-files = eggDerivation {
++    name = "memory-mapped-files-0.4";
 +
 +    src = fetchegg {
-+      name = "iset";
-+      version = "2.2";
-+      sha256 = "0yfkcd07cw6xnnqfbbvjy81x0vc54k40vdjp2m7gwxx64is6m3rz";
++      name = "memory-mapped-files";
++      version = "0.4";
++      sha256 = "0by3r18bj9fs0bs9w5czx84vssmr58br3x7pz1m3myb4mns3mpsc";
 +    };
 +
 +    buildInputs = [
@@ -38,6 +38,6 @@ index ef9daf6f4b87..43b68de3b288 100644
 +    ];
 +  };
 +
-   matchable = eggDerivation {
-     name = "matchable-1.1";
+   srfi-1 = eggDerivation {
+     name = "srfi-1-0.5.1";
  
