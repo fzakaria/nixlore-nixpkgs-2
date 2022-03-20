@@ -1,16 +1,20 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F4_?= =?utf-8?q?=E2=86=92_cudatoolkit=5F11=5F6?=
-Date: Sun, 20 Mar 2022 20:58:05 +0000
-Message-ID: <165021.c1073347421@nixpkgs.nixlore.dev>
-In-Reply-To: <165021@nixpkgs.nixlore.dev>
-References: <165021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fixes for mips cross compiling toolchains
+Date: Sun, 20 Mar 2022 21:04:56 +0000
+Message-ID: <165020.rc830673003@nixpkgs.nixlore.dev>
+In-Reply-To: <165020.rc830672051@nixpkgs.nixlore.dev>
+References: <165020@nixpkgs.nixlore.dev> <165020.rc830672051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165021#issuecomment-1073347421
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165020#discussion_r830673003
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -98,20 +98,14 @@ rec {
+>    # can execute on 32bit chip
+>    mips-linux-gnu                = { config = "mips-linux-gnu";                } // platforms.gcc_mips32r2_o32;
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+I fixed this one.
