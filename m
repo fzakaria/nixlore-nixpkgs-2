@@ -1,19 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] CODEOWNERS: add @NixOS/systemd for systemd files
-Date: Sun, 20 Mar 2022 15:08:09 +0000
-Message-ID: <164850.c1073271051@nixpkgs.nixlore.dev>
-In-Reply-To: <164850@nixpkgs.nixlore.dev>
-References: <164850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli-unstable: 6.0.0-2021-01-18 -> 6.0.0-2022-03-18
+Date: Sun, 20 Mar 2022 15:17:33 +0000
+Message-ID: <164750.r915116383@nixpkgs.nixlore.dev>
+In-Reply-To: <164750@nixpkgs.nixlore.dev>
+References: <164750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850#issuecomment-1073271051
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164750#pullrequestreview-915116383
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Only adding `@NixOS/systemd` won't work since the team itself has no write access (and same to `@NixOS/darwin-maintainers`).
+Approved.
 
-Thanks for the suggestion. I incorrectly followed the one existing examples. Another vote for https://github.com/NixOS/nixpkgs/pull/162044 to clean things up and make sure there are no incorrect examples to pull from anymore :+1:
-
-I added the members of systemd as well. I kept the systemd team. I'll remove the systemd team once https://github.com/NixOS/nixpkgs/pull/162044 is merged.
+Reviewed-by: roberth <roberth@users.noreply.github.com>
