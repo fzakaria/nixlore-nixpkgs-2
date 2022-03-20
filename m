@@ -1,44 +1,43 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] chickenEggs.uri-generic: init at 3.2
-Date: Sun, 20 Mar 2022 22:31:12 +0000
-Message-ID: <165023.patch.95d24cad2ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] chickenEggs.utf8: init at 3.6.2
+Date: Sun, 20 Mar 2022 22:31:13 +0000
+Message-ID: <165023.patch.09f4886b37cf@nixpkgs.nixlore.dev>
 In-Reply-To: <165023@nixpkgs.nixlore.dev>
 References: <165023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/95d24cad2ad8c986f7822098848da166c01f7544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/09f4886b37cf356b6f6427571b1cf92080d31304
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/chicken/5/eggs.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/development/compilers/chicken/5/eggs.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index 0530c49d7a48..32f637099cea 100644
+index 32f637099cea..5fb5d75e0d2f 100644
 --- a/pkgs/development/compilers/chicken/5/eggs.nix
 +++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -384,5 +384,21 @@ rec {
+@@ -400,5 +400,20 @@ rec {
      ];
    };
  
-+  uri-generic = eggDerivation {
-+    name = "uri-generic-3.2";
++  utf8 = eggDerivation {
++    name = "utf8-3.6.2";
 +
 +    src = fetchegg {
-+      name = "uri-generic";
-+      version = "3.2";
-+      sha256 = "1lpvnk1mnhmrga149km7ygpy7fkq7z2pvw0mvpx2aql03l8gpdsj";
++      name = "utf8";
++      version = "3.6.2";
++      sha256 = "10wzp3qmwik4gx3hhaqm2n83wza0rllgy57363h5ccv8fga5nnm6";
 +    };
 +
 +    buildInputs = [
-+      matchable
-+      srfi-1
-+      srfi-14
++      srfi-69
++      iset
++      regex
 +    ];
 +  };
-+
  }
  
