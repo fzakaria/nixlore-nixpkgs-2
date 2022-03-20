@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.package-list: only include versions that conform to PVP
-Date: Sun, 20 Mar 2022 10:46:27 +0000
-Message-ID: <164956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.package-list: only include versions that conform to PVP
+Date: Sun, 20 Mar 2022 10:46:28 +0000
+Message-ID: <164956.patch.4e4a88d03a8f@nixpkgs.nixlore.dev>
+In-Reply-To: <164956@nixpkgs.nixlore.dev>
+References: <164956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164956/commits/4e4a88d03a8f4727693580aac837acdca54bd005
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,33 +15,29 @@ Content-Transfer-Encoding: 8bit
 Since this list is intended for Hackage, we need to make sure that only
 packages with versions conforming to the PVP versioning scheme are
 actually included in the CSV or Hackage will reject it.
-
-I've updated the package list on Hackage just now using this and it no longer fails on `d-bus` (which has an `unstable-YYYY-MM-DD` version string)! Targeting `master` since that's where we should update the package list.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164956
-base-commit: 292daa1285c888e110af4d03ce544b9d2963b9aa
+ pkgs/development/haskell-modules/package-list.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/package-list.nix b/pkgs/development/haskell-modules/package-list.nix
+index 64f4be3a7722..688844bcc46c 100644
+--- a/pkgs/development/haskell-modules/package-list.nix
++++ b/pkgs/development/haskell-modules/package-list.nix
+@@ -1,10 +1,16 @@
+ { runCommand, haskellPackages, lib, all-cabal-hashes, writeShellScript }:
+ let
++  # Checks if the version looks like a Haskell PVP version which is the format
++  # Hackage enforces. This will return false if the version strings is empty or
++  # we've overridden the package to ship an unstable version of the package
++  # (sadly there's no good way to show something useful on hackage in this case).
++  isPvpVersion = v: builtins.match "([0-9]+)(\\.[0-9]+)*" v != null;
++
+   pkgLine = name: pkg:
+     let
+       version = pkg.version or "";
+     in
+-    if version != "" then
++    if isPvpVersion version then
+       ''"${name}","${version}","http://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.${name}.x86_64-linux"''
+     else "";
+   all-haskellPackages = builtins.toFile "all-haskellPackages" (lib.concatStringsSep "\n" (lib.filter (x: x != "") (lib.mapAttrsToList pkgLine haskellPackages)));
