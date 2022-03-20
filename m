@@ -1,31 +1,29 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! sonobuoy: 0.56.2 -> 0.56.3
-Date: Sun, 20 Mar 2022 01:13:05 +0000
-Message-ID: <164918.patch.917bf32216c1@nixpkgs.nixlore.dev>
-In-Reply-To: <164918@nixpkgs.nixlore.dev>
-References: <164918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squashfsTools: 4.5 -> 4.5.1
+Date: Sun, 20 Mar 2022 01:16:30 +0000
+Message-ID: <164847.c1073142317@nixpkgs.nixlore.dev>
+In-Reply-To: <164847@nixpkgs.nixlore.dev>
+References: <164847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164918/commits/917bf32216c11accb5c0d897d89808ac7207dafc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164847#issuecomment-1073142317
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/sonobuoy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On macos 10.15:
 
-diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-index 575ad738e37e..f08f403de282 100644
---- a/pkgs/applications/networking/cluster/sonobuoy/default.nix
-+++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- # SHA of ${version} for the tool's help output. Unfortunately this is needed in build flags.
--let rev = "6cf7519717a14c9a3e495fcd4588fa4eb16d2be2";
-+let rev = "1005bee8fff1b8daa30ddbcca717d03384630a71";
- in
- buildGoModule rec {
-   pname = "sonobuoy";
+```
+applying patch /nix/store/w23yliyrq2mg5sqh79rcwhxhnvk01frw-darwin.patch
+patching file squashfs-tools/action.c
+Hunk #2 succeeded at 2419 (offset 1 line).
+patching file squashfs-tools/info.c
+patching file squashfs-tools/mksquashfs.c
+Hunk #3 succeeded at 5084 (offset 54 lines).
+Hunk #4 succeeded at 5823 (offset 54 lines).
+Hunk #5 succeeded at 5864 (offset 54 lines).
+patching file squashfs-tools/read_xattrs.c
+Hunk #1 FAILED at 31.
+1 out of 1 hunk FAILED -- saving rejects to file squashfs-tools/read_xattrs.c.rej
+```
