@@ -1,41 +1,112 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: 2.93.5 -> 3.1.0
-Date: Sun, 20 Mar 2022 15:36:06 +0000
-Message-ID: <164987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: 2.93.5 -> 3.1.0
+Date: Sun, 20 Mar 2022 15:36:07 +0000
+Message-ID: <164987.patch.21ebed3e7bfd@nixpkgs.nixlore.dev>
+In-Reply-To: <164987@nixpkgs.nixlore.dev>
+References: <164987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164987/commits/21ebed3e7bfd1546f946702d12faaa9ece49d69f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-minimal attempt at updating blender to 3.1 since #148550 seems to be somewhat stuck.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+blender 3.1 now requires python 3.10 and zstd to build. also pin
+cudatoolkit to 11 and optix to 7.3 as requested by the blender build
+instructions for 3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164987
-base-commit: 3d41c5901122c7eff18422567bd3f124fef83563
+ pkgs/applications/misc/blender/default.nix | 31 +++++++++++-----------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 31c1d4a19937..a0467b817142 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -1,11 +1,11 @@
+ { config, stdenv, lib, fetchurl, fetchzip, boost, cmake, ffmpeg, gettext, glew
+ , ilmbase, libXi, libX11, libXext, libXrender
+ , libjpeg, libpng, libsamplerate, libsndfile
+-, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python39Packages
++, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python310Packages
+ , openvdb, libXxf86vm, tbb, alembic
+-, zlib, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
++, zlib, zstd, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
+ , jackaudioSupport ? false, libjack2
+-, cudaSupport ? config.cudaSupport or false, cudatoolkit
++, cudaSupport ? config.cudaSupport or false, cudatoolkit_11
+ , colladaSupport ? true, opencollada
+ , spaceNavSupport ? stdenv.isLinux, libspnav
+ , makeWrapper
+@@ -17,30 +17,31 @@
+ 
+ with lib;
+ let
+-  python = python39Packages.python;
++  python = python310Packages.python;
+   optix = fetchzip {
+-    url = "https://developer.download.nvidia.com/redist/optix/v7.0/OptiX-7.0.0-include.zip";
+-    sha256 = "1b3ccd3197anya2bj3psxdrvrpfgiwva5zfv2xmyrl73nb2dvfr7";
++    # url taken from the archlinux blender PKGBUILD
++    url = "https://developer.download.nvidia.com/redist/optix/v7.3/OptiX-7.3.0-Include.zip";
++    sha256 = "0max1j4822mchj0xpz9lqzh91zkmvsn4py0r174cvqfz8z8ykjk8";
+   };
+ 
+ in
+ stdenv.mkDerivation rec {
+   pname = "blender";
+-  version = "2.93.5";
++  version = "3.1.0";
+ 
+   src = fetchurl {
+     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
+-    sha256 = "1fsw8w80h8k5w4zmy659bjlzqyn5i198hi1kbpzfrdn8psxg2bfj";
++    sha256 = "1d0476bzcz86lwdnyjn7hyzkmhfiqh47ls5h09jlbm7v7k9x69hw";
+   };
+ 
+   patches = lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+-  nativeBuildInputs = [ cmake makeWrapper python39Packages.wrapPython llvmPackages.llvm.dev ]
++  nativeBuildInputs = [ cmake makeWrapper python310Packages.wrapPython llvmPackages.llvm.dev ]
+     ++ optionals cudaSupport [ addOpenGLRunpath ];
+   buildInputs =
+     [ boost ffmpeg gettext glew ilmbase
+       freetype libjpeg libpng libsamplerate libsndfile libtiff
+-      opencolorio openexr openimagedenoise openimageio2 openjpeg python zlib fftw jemalloc
++      opencolorio openexr openimagedenoise openimageio2 openjpeg python zlib zstd fftw jemalloc
+       alembic
+       (opensubdiv.override { inherit cudaSupport; })
+       tbb
+@@ -62,10 +63,10 @@ stdenv.mkDerivation rec {
+       llvmPackages.openmp SDL Cocoa CoreGraphics ForceFeedback OpenAL OpenGL
+     ])
+     ++ optional jackaudioSupport libjack2
+-    ++ optional cudaSupport cudatoolkit
++    ++ optional cudaSupport cudatoolkit_11
+     ++ optional colladaSupport opencollada
+     ++ optional spaceNavSupport libspnav;
+-  pythonPath = with python39Packages; [ numpy requests ];
++  pythonPath = with python310Packages; [ numpy requests ];
+ 
+   postPatch = ''
+     # allow usage of dynamically linked embree
+@@ -84,7 +85,7 @@ stdenv.mkDerivation rec {
+         --replace '${"$"}{LIBDIR}/opencollada' \
+                   '${opencollada}' \
+         --replace '${"$"}{PYTHON_LIBPATH}/site-packages/numpy' \
+-                  '${python39Packages.numpy}/${python.sitePackages}/numpy'
++                  '${python310Packages.numpy}/${python.sitePackages}/numpy'
+     '' else ''
+       substituteInPlace extern/clew/src/clew.c --replace '"libOpenCL.so"' '"${ocl-icd}/lib/libOpenCL.so"'
+     '');
+@@ -106,8 +107,8 @@ stdenv.mkDerivation rec {
+       "-DPYTHON_VERSION=${python.pythonVersion}"
+       "-DWITH_PYTHON_INSTALL=OFF"
+       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
+-      "-DPYTHON_NUMPY_PATH=${python39Packages.numpy}/${python.sitePackages}"
+-      "-DPYTHON_NUMPY_INCLUDE_DIRS=${python39Packages.numpy}/${python.sitePackages}/numpy/core/include"
++      "-DPYTHON_NUMPY_PATH=${python310Packages.numpy}/${python.sitePackages}"
++      "-DPYTHON_NUMPY_INCLUDE_DIRS=${python310Packages.numpy}/${python.sitePackages}/numpy/core/include"
+       "-DWITH_PYTHON_INSTALL_REQUESTS=OFF"
+       "-DWITH_OPENVDB=ON"
+       "-DWITH_TBB=ON"
