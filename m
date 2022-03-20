@@ -1,29 +1,24 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] docs: expand explanation of patchShebangs hook
-Date: Sun, 20 Mar 2022 01:57:00 +0000
-Message-ID: <121015.rc830547658@nixpkgs.nixlore.dev>
-In-Reply-To: <121015.rc687548975@nixpkgs.nixlore.dev>
-References: <121015@nixpkgs.nixlore.dev> <121015.rc687548975@nixpkgs.nixlore.dev>
+Date: Sun, 20 Mar 2022 02:00:11 +0000
+Message-ID: <121015.c1073148493@nixpkgs.nixlore.dev>
+In-Reply-To: <121015@nixpkgs.nixlore.dev>
+References: <121015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#discussion_r830547658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#issuecomment-1073148493
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -909,7 +909,35 @@ This runs the strip command on installed binaries and libraries. This removes un
-> [...]
-> +stdenv.mkDerivation {
-> +  # ...
-> +  dontPatchShebangs = true;
-> +  # ...
-> +}
-> +```
-> +
-> +The file [`patch-shebangs.sh`](https://github.com/NixOS/nixpkgs/blob/ca156a66b75999153d746f57a11a19222fd5cdfb/pkgs/build-support/setup-hooks/patch-shebangs.sh) defines the [`patchShebangs`](https://github.com/NixOS/nixpkgs/blob/ca156a66b75999153d746f57a11a19222fd5cdfb/pkgs/build-support/setup-hooks/patch-shebangs.sh#L24) function. It is used to implement [`patchShebangsAuto`](https://github.com/NixOS/nixpkgs/blob/ca156a66b75999153d746f57a11a19222fd5cdfb/pkgs/build-support/setup-hooks/patch-shebangs.sh#L107), the [setup hook](#ssec-setup-hooks) that is registered to run during the [fixup phase](#ssec-fixup-phase) by default.
+I prefer permalinks precisely for the reasons you outlined. As someone who writes docs, the consideration what to do when a link is outdated is most important to me:
 
-> But they would read an outdated version. I think it is better to point to wrong lines than to an old version.
+- for master link, I need to find out when the part of manual containing the link was changed, find Nixpkgs commit which master pointed to at that time, look at the link contents and then find the corresponding new place. And I am not even mentioning how to find if the link is incorrect.
+- for permalink, I can simply compare it with master and when the lines the links point to differ, I can look for the old contents (either in tree or in `git log -p`).
 
-Personally, I would find the wrong link more confusing. Especially, since GitHub shows you the commit date but you have little way of knowing whether the link you clicked points to the place author intended.
+Yes, a new linking scheme such as the one John would resolve this more elegantly. But it is significantly more work than just using the permalink, even though it is essentially the same solution. The main difference is that the new scheme would store the snippet as a part of a link, whereas the permalink scheme stores the snippet in the link target. Yes, the former would allow for more flexibility (e.g. using regexes) but again, I am not sure it is worth the effort.
+
+---
+
+And yes, all of those are at least partially automatable but until we have such automatization, the permalinks make most sense to me, as [mentioned above](https://github.com/NixOS/nixpkgs/pull/121015#discussion_r830547658).
