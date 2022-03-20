@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.prometheus.exporters.gitlab-ci-pipelines: init module
-Date: Sun, 20 Mar 2022 14:25:02 +0000
-Message-ID: <164284.c1073262469@nixpkgs.nixlore.dev>
-In-Reply-To: <164284@nixpkgs.nixlore.dev>
-References: <164284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
+Date: Sun, 20 Mar 2022 14:30:51 +0000
+Message-ID: <164372.rc830625106@nixpkgs.nixlore.dev>
+In-Reply-To: <164372.rc830528338@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev> <164372.rc830528338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164284#issuecomment-1073262469
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r830625106
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26141,6 +26141,8 @@ with pkgs;
+>  
+>    git-review = python3Packages.callPackage ../applications/version-management/git-review { };
+>  
+> +  git-team = callPackage ../applications/version-management/git-and-tools/git-team {};
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/784
+Corrected it. Actually I'm already using nixpkgs-fmt. It's probably a good idea to run it over the whole file and put that in a .git-blame-ignore-revs file
