@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: golly-beta: still needed?
-Date: Sun, 20 Mar 2022 19:56:17 +0000
-Message-ID: <164983.c1073338184@nixpkgs.nixlore.dev>
-In-Reply-To: <164983@nixpkgs.nixlore.dev>
-References: <164983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lambdabot: apply upstream patches for GHC 9.0.2 support
+Date: Sun, 20 Mar 2022 19:59:34 +0000
+Message-ID: <165014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164983#issuecomment-1073338184
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165014
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Is this package still needed? Golly is on version 4.1.
+Tested by building `lambdabot` and running `dice d10` (from the dice plugin) and `yow` (from the fortune plugin) at the prompt.
 
-Hmm indeed probably can be dropped.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165014
+base-commit: f79f6076d700a5b54365fdfbcfc039316951ac1e
