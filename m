@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeWrapper: add `--chdir` and migrate most uses of `--run cd`
-Date: Sun, 20 Mar 2022 18:54:23 +0000
-Message-ID: <164746.r915138773@nixpkgs.nixlore.dev>
-In-Reply-To: <164746@nixpkgs.nixlore.dev>
-References: <164746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 29.4.4 -> 30.0.0
+Date: Sun, 20 Mar 2022 18:54:29 +0000
+Message-ID: <164868.rc830658724@nixpkgs.nixlore.dev>
+In-Reply-To: <164868.rc830654990@nixpkgs.nixlore.dev>
+References: <164868@nixpkgs.nixlore.dev> <164868.rc830654990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164746#pullrequestreview-915138773
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164868#discussion_r830658724
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+> @@ -137,24 +140,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -
+> -    # Install official branding icons
+> +      ./other-licenses/branding/palemoon/official/palemoon.desktop
+>      for iconname in default{16,22,24,32,48,256} mozicon128; do
+>        n=''${iconname//[^0-9]/}
+>        size=$n"x"$n
+> -      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
+> +      install -Dm644 ./other-licenses/branding/palemoon/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+OK then!
