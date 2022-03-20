@@ -1,28 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] docs: expand explanation of patchShebangs hook
-Date: Sat, 19 Mar 2022 16:11:36 +0000
-Message-ID: <121015.c1073036619@nixpkgs.nixlore.dev>
+Date: Sun, 20 Mar 2022 00:27:32 +0000
+Message-ID: <121015.c1073136222@nixpkgs.nixlore.dev>
 In-Reply-To: <121015@nixpkgs.nixlore.dev>
 References: <121015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#issuecomment-1073036619
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#issuecomment-1073136222
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk I would prefer `master`, because the manual should document the version of the code it itself came from! (In general, with monorepos, there is a tendency to hit issues where the mono repo in affect refers to / depends on prior versions of itself, and I think that is no good!)
+> I would prefer master, because the manual should document the version of the code it itself came from!
+> 
+Agreed.
 
-The maintenance burden is very real, however, and I don't want to sweap that under the rug. It's a lot of up-front the work, but I think the answer is doing a (very!) technical solution for this:
+> In general, with monorepos, there is a tendency to hit issues where the mono repo in affect refers to / depends on prior versions of itself
+> 
 
-- The links are written without reference to github or any branch, in a custom URI syntax of our choosing.
-- Next to the docs are snippits of what we expect those links to point to. Maybe they are named with the URI for easy lookup.
 
-As part of the docs build:
-- A linter that can understand those URLs checks that the text snippit matches the URL
-- A pass on the markdown turns our custom URI into a github URL referring to the right branch (`master` for unstable docs, `release-*` for stable docs, etc.)
+Which kind of issues do you mean exactly? I find it hard to imagine if those references are immutable and persistent.
 
-We thus ensure the docs are in sync with no manual auditing effort, and as a bonus make the release process easier (no need to update the URLs, keep them updated with backports, etc.). Bonus, in addition to links we can have the same method for code snippets that render in the docs too!
+> It's a lot of up-front the work
+> 
+Yes, and it sounds conceptually awfully complicated for throwing in a few links to the code.
 
-This is a lot of work, but I think it is *extremely* valuable, as it would allow us to document Nixpkgs with *far, far* more textual references in a way is sustainable with respect to human effort and avoiding the damage of false out of date documentation (arguably worse that no docs at all!)
+One much simpler automation I could agree on would be to compare the contents[1] at the tip of the branch in question to contents behind the permalink, update the link if there was no change, and throw a build error otherwise to force maintainers to check for semantic consistency. I don’t know whether already or how we tell the build which branch we are currently on, though.
+
+In any case this is optional and independent of this change right now. Nonetheless I find it too expensive to be worthwhile, as my impression is that people rather iterate over small parts incrementally, such that we can expect some manual care to be exercised. We can reconsider if someone who actually does the work (or convincingly claims to be prevented to do that work as things are) would significantly benefit from automation.
+
+[1]: Exact contents for line references (usually preferable anyway), existing file for file references. The latter as in „the implementation can be found in `foo.nix`“.
+
+> avoiding the damage of false out of date documentation (arguably worse that no docs at all!)
+> 
+What is the argument here? Some parts of the docs seem to be stale or confusing, and I’m not convinced this is worse than not having them. Disagree on the term damage, since the PR in question appears to me a niche topic. Also see my argument that permalinks stay consistent with prose by default. Semantic code changes would already require prose change. Someone implementing that prose change may as well check how recent the links are and whether they point to something appropriate. Review is also involved in this kind of sanity check.
