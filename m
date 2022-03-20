@@ -1,45 +1,38 @@
-From: "anpandey" <anpandey@users.noreply.github.com>
+From: "Ankit Pandey" <pandeyan@grinnell.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacspeak: Use bundled espeak server instead of espeak-ng
-Date: Sun, 20 Mar 2022 22:50:59 +0000
-Message-ID: <165031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacspeak: Use bundled espeak server instead of espeak-ng
+Date: Sun, 20 Mar 2022 22:51:00 +0000
+Message-ID: <165031.patch.23b44464be36@nixpkgs.nixlore.dev>
+In-Reply-To: <165031@nixpkgs.nixlore.dev>
+References: <165031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165031/commits/23b44464be3648f0a0a00111db85163d8c57dec6
 X-GitHub-Login: anpandey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Emacspeak comes with its own native speech server which is compiled in the derivation but never actually used by emacspeak. Instead emacspeak uses espeak-ng, which echoes every command issued to the server.
+Emacspeak comes with its own native speech server which is compiled in
+the derivation but never actually used by emacspeak. Instead emacspeak
+uses espeak-ng, which echoes every command issued to the server and
+won't shut up about tts sync states.
 
 Fix this by setting DTK_PROGRAM to the bundled espeak server.
-
-Also somewhat related to [this issue](https://issues.guix.gnu.org/42861) in Guix.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165031
-base-commit: 659f0ef7df1c73c5cc50e3de10249e14f3cbcba2
+ .../editors/emacs/elisp-packages/emacspeak/default.nix         | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix b/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
+index 84d724c3518b..54805d43b248 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
+@@ -45,7 +45,8 @@ stdenv.mkDerivation rec {
+     find "$d" \( -type d -or \( -type f -executable \) \) -execdir chmod 755 {} +
+     find "$d" -type f -not -executable -execdir chmod 644 {} +
+     makeWrapper ${emacs}/bin/emacs $out/bin/emacspeak \
+-        --set DTK_PROGRAM "${espeak-ng}/bin/espeak" \
++        --set DTK_PROGRAM "${placeholder "out"}/share/emacs/site-lisp/emacspeak/servers/espeak" \
++        --set TCLLIBPATH "${tclx}/lib" \
+         --add-flags '-l "${placeholder "out"}/share/emacs/site-lisp/emacspeak/lisp/emacspeak-setup.elc"'
+   '';
+ 
