@@ -1,205 +1,45 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lambdabot: apply patch to fix GHC 9 build
-Date: Sun, 20 Mar 2022 19:59:37 +0000
-Message-ID: <165014.patch.832c09114301@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] haskellPackages: move knob patch to configuration-common
+Date: Sun, 20 Mar 2022 19:59:38 +0000
+Message-ID: <165014.patch.f60832c17a9b@nixpkgs.nixlore.dev>
 In-Reply-To: <165014@nixpkgs.nixlore.dev>
 References: <165014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165014/commits/832c091143013150c41d82ecbd17a680607c68e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165014/commits/f60832c17a9bb1b34e1bcb919c6e8e0377b2566c
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  |  7 ++
- .../patches/lambdabot-core-ghc9.patch         | 95 +++++++++++++++++++
- .../lambdabot-novelty-plugins-ghc9.patch      | 58 +++++++++++
- 3 files changed, 160 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/patches/lambdabot-core-ghc9.patch
- create mode 100644 pkgs/development/haskell-modules/patches/lambdabot-novelty-plugins-ghc9.patch
+ pkgs/development/haskell-modules/configuration-common.nix    | 2 ++
+ pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 2 --
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e2b1a7865d54..fe8b4d63f827 100644
+index fe8b4d63f827..a5ff7a997577 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2389,6 +2389,13 @@ self: super: {
-     editedCabalFile = null;
-   }) super.dice);
+@@ -2372,6 +2372,8 @@ self: super: {
+   # https://github.com/kuribas/mfsolve/issues/8
+   mfsolve = dontCheck super.mfsolve;
  
-+  # GHC 9 support https://github.com/lambdabot/lambdabot/pull/204
-+  lambdabot-core = appendPatch ./patches/lambdabot-core-ghc9.patch (overrideCabal (drv: {
-+    revision = null;
-+    editedCabalFile = null;
-+  }) super.lambdabot-core);
-+  lambdabot-novelty-plugins = appendPatch ./patches/lambdabot-novelty-plugins-ghc9.patch super.lambdabot-novelty-plugins;
++  knob = appendPatch ./patches/knob-ghc9.patch super.knob;
 +
-   # Ships a custom cabal-doctest Setup.hs in the release tarball, but the actual
-   # test suite is commented out, so the required dependency is missing naturally.
-   # We need to use a default Setup.hs instead. Current master doesn't exhibit
-diff --git a/pkgs/development/haskell-modules/patches/lambdabot-core-ghc9.patch b/pkgs/development/haskell-modules/patches/lambdabot-core-ghc9.patch
-new file mode 100644
-index 000000000000..87a112b82173
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/lambdabot-core-ghc9.patch
-@@ -0,0 +1,95 @@
-+diff --git a/lambdabot-core.cabal b/lambdabot-core.cabal
-+index 861a28b..87175a3 100644
-+--- a/lambdabot-core.cabal
-++++ b/lambdabot-core.cabal
-+@@ -19,7 +19,7 @@ homepage:               https://wiki.haskell.org/Lambdabot
-+ 
-+ build-type:             Simple
-+ cabal-version:          >= 1.10
-+-tested-with:            GHC == 8.2.2, GHC == 8.4.4, GHC == 8.6.5, GHC == 8.8.4, GHC == 8.10.4
-++tested-with:            GHC == 8.2.2, GHC == 8.4.4, GHC == 8.6.5, GHC == 8.8.4, GHC == 8.10.4, GHC == 9.0.2
-+ 
-+ extra-source-files:     AUTHORS.md
-+                         COMMENTARY.md
-+@@ -89,9 +89,8 @@ library
-+                         network-bsd             >= 2.7 && < 2.9,
-+                         parsec                  >= 3,
-+                         prim-uniq               >= 0.2 && < 0.4,
-+-                        random                  >= 1,
-+-                        random-fu               >= 0.2.6.2,
-+-                        random-source           >= 0.3,
-++                        random                  >= 1.2,
-++                        random-fu               >= 0.3.0.0,
-+                         regex-tdfa              >= 1.1 && < 1.4,
-+                         SafeSemaphore           >= 0.9,
-+                         split                   >= 0.2,
-+diff --git a/src/Lambdabot/Bot.hs b/src/Lambdabot/Bot.hs
-+index 1b0de2e..833fb4c 100644
-+--- a/src/Lambdabot/Bot.hs
-++++ b/src/Lambdabot/Bot.hs
-+@@ -1,6 +1,5 @@
-+ {-# LANGUAGE GADTs #-}
-+ {-# LANGUAGE ScopedTypeVariables #-}
-+-{-# LANGUAGE TemplateHaskell #-}
-+ -- | The guts of lambdabot.
-+ --
-+ -- The LB/Lambdabot monad
-+@@ -37,7 +36,6 @@ import Control.Monad.Error
-+ import Control.Monad.Reader
-+ import Control.Monad.State
-+ import qualified Data.Map as M
-+-import Data.Random.Source
-+ import qualified Data.Set as S
-+ 
-+ ------------------------------------------------------------------------
-+@@ -136,17 +134,3 @@ ircPrivmsg who msg = do
-+ ircPrivmsg' :: Nick -> String -> LB ()
-+ ircPrivmsg' who ""  = ircPrivmsg' who " "
-+ ircPrivmsg' who msg = send $ privmsg who msg
-+-
-+-------------------------------------------------------------------------
-+-
-+-monadRandom [d|
-+-
-+-    instance MonadRandom LB where
-+-        getRandomWord8          = liftIO getRandomWord8
-+-        getRandomWord16         = liftIO getRandomWord16
-+-        getRandomWord32         = liftIO getRandomWord32
-+-        getRandomWord64         = liftIO getRandomWord64
-+-        getRandomDouble         = liftIO getRandomDouble
-+-        getRandomNByteInteger n = liftIO (getRandomNByteInteger n)
-+-
-+- |]
-+diff --git a/src/Lambdabot/Util.hs b/src/Lambdabot/Util.hs
-+index effdf71..259699b 100644
-+--- a/src/Lambdabot/Util.hs
-++++ b/src/Lambdabot/Util.hs
-+@@ -23,14 +23,15 @@ module Lambdabot.Util (
-+         randomSuccessMsg
-+     ) where
-+ 
-++import Control.Concurrent.Lifted
-+ import Control.Monad.Trans
-++import Control.Monad.Trans.Control
-+ import Data.Char
-+ import Data.List
-+ import Data.Random
-+-import Control.Concurrent.Lifted
-+-import Control.Monad.Trans.Control
-+ import Lambdabot.Config
-+ import Lambdabot.Config.Core
-++import System.Random.Stateful (newIOGenM, newStdGen)
-+ 
-+ ------------------------------------------------------------------------
-+ 
-+@@ -63,7 +64,9 @@ listToStr conj (item:items) =
-+ 
-+ -- | Pick a random element of the list.
-+ random :: MonadIO m => [a] -> m a
-+-random = io . sample . randomElement
-++random l = do
-++  g <- newIOGenM =<< newStdGen
-++  sampleFrom g (randomElement l)
-+ 
-+ ------------------------------------------------------------------------
-+ 
-diff --git a/pkgs/development/haskell-modules/patches/lambdabot-novelty-plugins-ghc9.patch b/pkgs/development/haskell-modules/patches/lambdabot-novelty-plugins-ghc9.patch
-new file mode 100644
-index 000000000000..009951f90e07
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/lambdabot-novelty-plugins-ghc9.patch
-@@ -0,0 +1,58 @@
-+diff --git a/lambdabot-novelty-plugins.cabal b/lambdabot-novelty-plugins.cabal
-+index 69c8447..50a35f6 100644
-+--- a/lambdabot-novelty-plugins.cabal
-++++ b/lambdabot-novelty-plugins.cabal
-+@@ -36,7 +36,7 @@ homepage:               https://wiki.haskell.org/Lambdabot
-+ 
-+ build-type:             Simple
-+ cabal-version:          >= 1.10
-+-tested-with:            GHC == 8.2.2, GHC == 8.4.4, GHC == 8.6.5, GHC == 8.8.4, GHC == 8.10.4
-++tested-with:            GHC == 8.2.2, GHC == 8.4.4, GHC == 8.6.5, GHC == 8.8.4, GHC == 8.10.4, GHC == 9.0.2
-+ 
-+ source-repository head
-+   type:                 git
-+@@ -71,7 +71,8 @@ library
-+                         lambdabot-core          >= 5.3 && < 5.4,
-+                         misfortune              >= 0.1,
-+                         process                 >= 1.1,
-+-                        random-fu               >= 0.2.6.2,
-++                        random                  >= 1.2,
-++                        random-fu               >= 0.3.0.0,
-+                         regex-tdfa              >= 1.1,
-+ 
-+                         -- runtime dependencies
-+diff --git a/src/Lambdabot/Plugin/Novelty/Numberwang.hs b/src/Lambdabot/Plugin/Novelty/Numberwang.hs
-+index ae41eb4..8321a14 100644
-+--- a/src/Lambdabot/Plugin/Novelty/Numberwang.hs
-++++ b/src/Lambdabot/Plugin/Novelty/Numberwang.hs
-+@@ -7,7 +7,9 @@ import Control.Monad
-+ import Data.Random
-+ import Data.Random.Distribution.Poisson
-+ import Lambdabot.Plugin
-++import Lambdabot.Util
-+ import Numeric
-++import System.Random.Stateful (newIOGenM, newStdGen)
-+ 
-+ 
-+ data NumberwangState = State
-+@@ -23,7 +25,9 @@ conDist = poisson (32  :: Double)
-+ 
-+ numberwangPlugin :: Module NumberwangState
-+ numberwangPlugin = newModule
-+-    { moduleDefState = sample (State <$> cmdDist <*> conDist)
-++    { moduleDefState = do
-++        g <- newIOGenM =<< newStdGen
-++        sampleFrom g (State <$> cmdDist <*> conDist)
-+     , moduleCmds = return
-+         [ (command "numberwang")
-+             { help = say "@numberwang <number>: Determines if it is Numberwang."
-+@@ -61,7 +65,8 @@ checkNumberwang :: (MonadLBState m, LBState m ~ NumberwangState) =>
-+ checkNumberwang cmd l = withState cmd $ \ n setN nDist -> do
-+     if n <= l
-+         then do
-+-            setN =<< lb (sample nDist)
-++            g <- newIOGenM =<< newStdGen
-++            setN =<< sampleFrom g nDist
-+             return True
-+         else do
-+             setN (n - l)
+   # compatibility with random-fu 0.3 https://github.com/mokus0/misfortune/pull/5
+   misfortune = appendPatch ./patches/misfortune-ghc9.patch (overrideCabal (drv: {
+     revision = null;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 5912b67e5ae0..f36c77d636a7 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -47,8 +47,6 @@ self: super: {
+     Cabal = self.Cabal_3_6_3_0;
+   });
+ 
+-  knob = appendPatch ./patches/knob-ghc9.patch super.knob;
+-
+   # Jailbreaks & Version Updates
+ 
+   # This `doJailbreak` can be removed once the following PR is released to Hackage:
