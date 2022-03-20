@@ -1,17 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] squashfsTools: 4.5 -> 4.5.1
-Date: Sun, 20 Mar 2022 23:56:59 +0000
-Message-ID: <164847.r915169987@nixpkgs.nixlore.dev>
+Date: Sun, 20 Mar 2022 23:57:17 +0000
+Message-ID: <164847.merged.1647820637@nixpkgs.nixlore.dev>
 In-Reply-To: <164847@nixpkgs.nixlore.dev>
 References: <164847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164847#pullrequestreview-915169987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164847
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 76760f593d03cc535bd049a9acc3591cb875146c.
