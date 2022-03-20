@@ -1,45 +1,49 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] systemd-initrd: Fix Environment= and PATH
-Date: Sun, 20 Mar 2022 08:04:09 +0000
-Message-ID: <164943.patch.9828446608cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] systemd-initrd: Test autoResize
+Date: Sun, 20 Mar 2022 08:04:10 +0000
+Message-ID: <164943.patch.243134704201@nixpkgs.nixlore.dev>
 In-Reply-To: <164943@nixpkgs.nixlore.dev>
 References: <164943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943/commits/9828446608cfc3c184ee030fcdf6d2092d22d2fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943/commits/243134704201713c853056f051574d26339e50b6
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/systemd-lib.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/tests/systemd-initrd-simple.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-index 3129fbe7bdb9..75f1d83c2cfd 100644
---- a/nixos/lib/systemd-lib.nix
-+++ b/nixos/lib/systemd-lib.nix
-@@ -295,7 +295,7 @@ in rec {
-     config = mkMerge
-       [ { # Default path for systemd services.  Should be quite minimal.
-           path = mkAfter path;
--          environment.PATH = "${makeBinPath config.path}:${makeSearchPathOutput "bin" "sbin" config.path}";
-+          environment.PATH = mkIf (config.path != []) "${makeBinPath config.path}:${makeSearchPathOutput "bin" "sbin" config.path}";
-         }
-         (mkIf (config.preStart != "")
-           { serviceConfig.ExecStartPre =
-@@ -396,6 +396,13 @@ in rec {
-       text = commonUnitText def +
-         ''
-           [Service]
-+          ${let env = def.environment;
-+            in concatMapStrings (n:
-+              let s = optionalString (env.${n} != null)
-+                "Environment=${builtins.toJSON "${n}=${env.${n}}"}\n";
-+              # systemd max line length is now 1MiB
-+              # https://github.com/systemd/systemd/commit/e6dde451a51dc5aaa7f4d98d39b8fe735f73d2af
-+              in if stringLength s >= 1048576 then throw "The value of the environment variable ‘${n}’ in systemd service ‘${name}.service’ is too long." else s) (attrNames env)}
-           ${attrsToSection def.serviceConfig}
-         '';
-     };
+diff --git a/nixos/tests/systemd-initrd-simple.nix b/nixos/tests/systemd-initrd-simple.nix
+index d0786239b516..4b3f56e472af 100644
+--- a/nixos/tests/systemd-initrd-simple.nix
++++ b/nixos/tests/systemd-initrd-simple.nix
+@@ -1,11 +1,24 @@
+-import ./make-test-python.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ lib, pkgs, ... }: {
+   name = "systemd-initrd-simple";
+ 
+   machine = { pkgs, ... }: {
+     boot.initrd.systemd.enable = true;
++    fileSystems = lib.mkVMOverride {
++      "/".autoResize = true;
++    };
+   };
+ 
+   testScript = ''
+-    machine.wait_for_unit("basic.target")
++    import subprocess
++
++    oldAvail = machine.succeed("df --output=avail / | sed 1d")
++    machine.shutdown()
++
++    subprocess.check_call(["qemu-img", "resize", "vm-state-machine/machine.qcow2", "+1G"])
++
++    machine.start()
++    newAvail = machine.succeed("df --output=avail / | sed 1d")
++
++    assert int(oldAvail) < int(newAvail), "File system did not grow"
+   '';
+ })
