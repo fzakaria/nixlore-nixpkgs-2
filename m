@@ -1,41 +1,83 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [haskell-updates] haskellPackages: stackage Nightly 2022-03-17 -> LTS 19.0
-Date: Sun, 20 Mar 2022 10:16:51 +0000
-Message-ID: <164955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] maintainers/haskell/update-stackage.sh: make solver configurable
+Date: Sun, 20 Mar 2022 10:16:52 +0000
+Message-ID: <164955.patch.22ced213c00d@nixpkgs.nixlore.dev>
+In-Reply-To: <164955@nixpkgs.nixlore.dev>
+References: <164955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164955/commits/22ced213c00d26d3337815221ee5ab1e38f15bff
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Accept either Nightly or LTS as the solver configuration variable in the
+script. The Stackage version is now considered a tuple of solver and
+version, allowing the script to handle updates and switches between
+solvers gracefully.
 
-While I was at it, I made switching the stackage solver much more convenient. Would appreciate a review from @maralorn on the shell code.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested updating Nightly and updating from Nightly to LTS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/164955
-base-commit: e3ab27de78c0f31e725d80811dcb7cf4c0a2c213
+ .../scripts/haskell/update-stackage.sh        | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
+index f3a5fed12ac0..c5f9f19c6fd0 100755
+--- a/maintainers/scripts/haskell/update-stackage.sh
++++ b/maintainers/scripts/haskell/update-stackage.sh
+@@ -3,6 +3,15 @@
+ 
+ set -eu -o pipefail
+ 
++# Stackage solver to use, LTS or Nightly
++# (should be capitalized like the display name)
++SOLVER=Nightly
++readonly SOLVER
++
++toLower() {
++    printf "%s" "$1" | tr '[:upper:]' '[:lower:]'
++}
++
+ tmpfile=$(mktemp "update-stackage.XXXXXXX")
+ # shellcheck disable=SC2064
+ 
+@@ -11,16 +20,16 @@ stackage_config="pkgs/development/haskell-modules/configuration-hackage2nix/stac
+ trap "rm ${tmpfile} ${tmpfile}.new" 0
+ touch "$tmpfile" "$tmpfile.new" # Creating files here so that trap creates no errors.
+ 
+-curl -L -s "https://stackage.org/nightly/cabal.config" >"$tmpfile"
+-old_version=$(grep "# Stackage Nightly" $stackage_config | sed -E 's/.*([0-9]{4}-[0-9]{2}-[0-9]{2}).*/\1/')
+-version=$(sed -rn "s/^--.*http:..(www.)?stackage.org.snapshot.nightly-//p" "$tmpfile")
++curl -L -s "https://stackage.org/$(toLower "$SOLVER")/cabal.config" >"$tmpfile"
++old_version=$(grep '^# Stackage' $stackage_config | sed -e 's/.\+ \([A-Za-z]\+ [0-9.-]\+\)$/\1/g')
++version="$SOLVER $(sed -rn "s/^--.*http:..(www.)?stackage.org.snapshot.$(toLower "$SOLVER")-//p" "$tmpfile")"
+ 
+ if [[ "$old_version" == "$version" ]]; then
+    echo "No new stackage version"
+    exit 0 # Nothing to do
+ fi
+ 
+-echo "Updating Stackage Nightly from $old_version to $version."
++echo "Updating Stackage from $old_version to $version."
+ 
+ # Create a simple yaml version of the file.
+ sed -r \
+@@ -33,7 +42,7 @@ sed -r \
+     < "${tmpfile}" | sort --ignore-case >"${tmpfile}.new"
+ 
+ cat > $stackage_config << EOF
+-# Stackage Nightly $version
++# Stackage $version
+ # This file is auto-generated by
+ # maintainers/scripts/haskell/update-stackage.sh
+ default-package-overrides:
+@@ -51,7 +60,7 @@ sed -r \
+ if [[ "${1:-}" == "--do-commit" ]]; then
+ git add $stackage_config
+ git commit -F - << EOF
+-haskellPackages: stackage-nightly $old_version -> $version
++haskellPackages: stackage $old_version -> $version
+ 
+ This commit has been generated by maintainers/scripts/haskell/update-stackage.sh
+ EOF
