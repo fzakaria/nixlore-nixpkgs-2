@@ -1,12 +1,12 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] chickenEggs.miscmacros: init at 1.0
-Date: Sun, 20 Mar 2022 22:31:03 +0000
-Message-ID: <165023.patch.8c7f1233e617@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/27] chickenEggs.regex: init at 2.0
+Date: Sun, 20 Mar 2022 22:31:04 +0000
+Message-ID: <165023.patch.8d3b68f5183b@nixpkgs.nixlore.dev>
 In-Reply-To: <165023@nixpkgs.nixlore.dev>
 References: <165023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/8c7f1233e617e49d795cf0a08c08bb2355e7822c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/8d3b68f5183b17445b0de1f59064e0ab6008eb8a
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index 0dea84a5cfe3..bab4a4b17ed0 100644
+index bab4a4b17ed0..f5fd43e25bfb 100644
 --- a/pkgs/development/compilers/chicken/5/eggs.nix
 +++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -155,6 +155,20 @@ rec {
+@@ -169,6 +169,20 @@ rec {
      ];
    };
  
-+  miscmacros = eggDerivation {
-+    name = "miscmacros-1.0";
++  regex = eggDerivation {
++    name = "regex-2.0";
 +
 +    src = fetchegg {
-+      name = "miscmacros";
-+      version = "1.0";
-+      sha256 = "0n2ia4ib4f18hcbkm5byph07ncyx61pcpfp2qr5zijf8ykp8nbvr";
++      name = "regex";
++      version = "2.0";
++      sha256 = "0qgqrrdr95yqggw8xyvb693nhizwqvf1fp9cjx9p3z80c4ih8j4j";
 +    };
 +
 +    buildInputs = [
