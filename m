@@ -1,16 +1,28 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tests: add integration tests for terminal emulators
-Date: Fri, 18 Mar 2022 07:20:18 +0000
-Message-ID: <103733.c1072094469@nixpkgs.nixlore.dev>
-In-Reply-To: <103733@nixpkgs.nixlore.dev>
-References: <103733@nixpkgs.nixlore.dev>
+Date: Sun, 20 Mar 2022 03:33:18 +0000
+Message-ID: <103733.rc830553944@nixpkgs.nixlore.dev>
+In-Reply-To: <103733.patch.694862304bf1@nixpkgs.nixlore.dev>
+References: <103733@nixpkgs.nixlore.dev> <103733.patch.694862304bf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733#issuecomment-1072094469
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733#discussion_r830553944
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode/wrapper.nix b/pkgs/applications/terminal-emulators/rxvt-unicode/wrapper.nix
+> @@ -52,6 +53,8 @@ let
+>          '';
+>  
+>          passthru.plugins = plugins;
+> +
+> +        passthru.tests.test = nixosTests.terminal-emulators.urxvt;
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+```suggestion
+        passthru = {
+          plugins = plugins;
+          tests.test = nixosTests.terminal-emulators.urxvt;
+        };
+```
