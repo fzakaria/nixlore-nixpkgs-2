@@ -1,86 +1,54 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vim_configurable: don't rewrap
-Date: Sun, 20 Mar 2022 17:02:26 +0000
-Message-ID: <164994.patch.65a6e2cb0df3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vim_configurable: don't accept arbitrary arguments
+Date: Sun, 20 Mar 2022 17:02:27 +0000
+Message-ID: <164994.patch.0eb92176bf48@nixpkgs.nixlore.dev>
 In-Reply-To: <164994@nixpkgs.nixlore.dev>
 References: <164994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164994/commits/65a6e2cb0df39aafa8d14b1b5e752688d0ba9290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164994/commits/0eb92176bf486dab758ce55c494623f24937e45b
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See discussion at https://github.com/NixOS/nixpkgs/commit/40dea2488fec71f6224944c1b9dae280c2fcc2dc#commitcomment-68982753
-
-Also remove the patchelf call on gvim since it's a symlink now.
+This hides potential errors.
 ---
- .../applications/editors/vim/configurable.nix | 36 ++++---------------
- 1 file changed, 7 insertions(+), 29 deletions(-)
+ pkgs/applications/editors/vim/configurable.nix | 1 -
+ pkgs/top-level/all-packages.nix                | 4 +---
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-index 01561f4c2722..9f17bfa767e7 100644
+index 9f17bfa767e7..b436c5db5b2d 100644
 --- a/pkgs/applications/editors/vim/configurable.nix
 +++ b/pkgs/applications/editors/vim/configurable.nix
-@@ -3,7 +3,7 @@
- , libX11, libXext, libSM, libXpm, libXt, libXaw, libXau, libXmu
- , libICE
- , vimPlugins
--, makeWrapper
-+, makeWrapper, makeBinaryWrapper
- , wrapGAppsHook
- , runtimeShell
+@@ -25,7 +25,6 @@
+ , ximSupport        ? config.vim.xim or true        # less than 15KB, needed for deadkeys
+ , darwinSupport     ? config.vim.darwin or false    # Enable Darwin support
+ , ftNixSupport      ? config.vim.ftNix or true      # Add .nix filetype detection and minimal syntax highlighting support
+-, ...
+ }:
  
-@@ -134,7 +134,9 @@ in stdenv.mkDerivation rec {
-   ++ lib.optional wrapPythonDrv makeWrapper
-   ++ lib.optional nlsSupport gettext
-   ++ lib.optional perlSupport perl
--  ++ lib.optional (guiSupport == "gtk3") wrapGAppsHook
-+  # Make the inner wrapper binary to avoid double wrapping issues with wrapPythonDrv
-+  # (https://github.com/NixOS/nixpkgs/pull/164163)
-+  ++ lib.optional (guiSupport == "gtk3") (wrapGAppsHook.override { makeWrapper = makeBinaryWrapper; })
-   ;
  
-   buildInputs = [
-@@ -177,37 +179,13 @@ in stdenv.mkDerivation rec {
-     patchelf --set-rpath \
-       "$(patchelf --print-rpath $out/bin/vim):${lib.makeLibraryPath buildInputs}" \
-       "$out"/bin/vim
--    if [[ -e "$out"/bin/gvim ]]; then
--      patchelf --set-rpath \
--        "$(patchelf --print-rpath $out/bin/vim):${lib.makeLibraryPath buildInputs}" \
--        "$out"/bin/gvim
--    fi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8e159718ce4..62a8598c8ea9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24717,7 +24717,7 @@ with pkgs;
+   assign-lb-ip = callPackage ../applications/networking/cluster/assign-lb-ip { };
  
-     ln -sfn '${nixosRuntimepath}' "$out"/share/vim/vimrc
--  '' + lib.optionalString wrapPythonDrv ''
-+  '';
-+
-+  postFixup = lib.optionalString wrapPythonDrv ''
-     wrapProgram "$out/bin/vim" --prefix PATH : "${python3}/bin" \
-       --set NIX_PYTHONPATH "${python3}/${python3.sitePackages}"
--  '' + lib.optionalString (guiSupport == "gtk3") ''
--
--    rewrap () {
--      rm -f "$out/bin/$1"
--      echo -e '#!${runtimeShell}\n"'"$out/bin/vim"'" '"$2"' "$@"' > "$out/bin/$1"
--      chmod a+x "$out/bin/$1"
--    }
--
--    rewrap ex -e
--    rewrap view -R
--    rewrap gvim -g
--    rewrap gex -eg
--    rewrap gview -Rg
--    rewrap rvim -Z
--    rewrap rview -RZ
--    rewrap rgvim -gZ
--    rewrap rgview -RgZ
--    rewrap evim    -y
--    rewrap eview   -yR
--    rewrap vimdiff -d
--    rewrap gvimdiff -gd
-   '';
+   astroid = callPackage ../applications/networking/mailreaders/astroid {
+-    vim = vim_configurable.override { features = "normal"; gui = "auto"; };
++    vim = vim_configurable.override { features = "normal"; };
+   };
  
-   dontStrip = true;
+   aucatctl = callPackage ../applications/audio/aucatctl { };
+@@ -29721,8 +29721,6 @@ with pkgs;
+   vim_configurable = vimUtils.makeCustomizable (callPackage ../applications/editors/vim/configurable.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Cocoa Foundation CoreData;
+     inherit (darwin) libobjc;
+-    gtk2 = if stdenv.isDarwin then gtk2-x11 else gtk2;
+-    gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
+   });
+ 
+   vim-darwin = (vim_configurable.override {
