@@ -1,38 +1,41 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qiling: add missing pyyaml dep
-Date: Sun, 20 Mar 2022 16:55:24 +0000
-Message-ID: <164992.patch.2dd7b537edee@nixpkgs.nixlore.dev>
-In-Reply-To: <164992@nixpkgs.nixlore.dev>
-References: <164992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnomeExtensions: auto-update | gnomeExtensions: add GNOME 42 extensions
+Date: Sun, 20 Mar 2022 16:57:17 +0000
+Message-ID: <164993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164992/commits/2dd7b537edeec4ed171967573198b814eaf96078
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164993
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qiling/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/qiling/default.nix b/pkgs/development/python-modules/qiling/default.nix
-index 51c762c81075..6b54409c0af9 100644
---- a/pkgs/development/python-modules/qiling/default.nix
-+++ b/pkgs/development/python-modules/qiling/default.nix
-@@ -9,6 +9,7 @@
- , pefile
- , pyelftools
- , python-registry
-+, pyyaml
- , unicorn
- }:
- 
-@@ -30,6 +31,7 @@ buildPythonPackage rec {
-     pefile
-     pyelftools
-     python-registry
-+    pyyaml
-     unicorn
-   ];
- 
+Added GNOME 42 extensions but they are not set as `gnomeExtensions` default. Since GNOME 42 is not yet part of nixpkgs.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164993
+base-commit: 8cfcf8c9a94872c291c7935cbf286709e0381a54
