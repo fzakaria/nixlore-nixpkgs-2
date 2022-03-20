@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: fix release notes and doc for #158605 changes
-Date: Sun, 20 Mar 2022 08:49:46 +0000
-Message-ID: <163860.merged.1647766186@nixpkgs.nixlore.dev>
-In-Reply-To: <163860@nixpkgs.nixlore.dev>
-References: <163860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] sdboot-builder: fix crash in exception handling
+Date: Sun, 20 Mar 2022 10:23:32 +0000
+Message-ID: <164005.merged.1647771812@nixpkgs.nixlore.dev>
+In-Reply-To: <164005@nixpkgs.nixlore.dev>
+References: <164005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163860
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164005
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b1fde773a18746921e482acbab5b907dbeb8858.
+Merged into release-21.11 as 71c72d612f581877de918f4a4e569338f42ad84f.
