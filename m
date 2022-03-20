@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: added `gnutls` to `extraLibraries` to enable encryption support
-Date: Sun, 20 Mar 2022 17:54:27 +0000
-Message-ID: <164998.c1073301034@nixpkgs.nixlore.dev>
-In-Reply-To: <164998@nixpkgs.nixlore.dev>
-References: <164998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskell.packages.ghc922.llvm-hs-pure: fix build with bytestring 0.11
+Date: Sun, 20 Mar 2022 17:56:01 +0000
+Message-ID: <164970.c1073301290@nixpkgs.nixlore.dev>
+In-Reply-To: <164970@nixpkgs.nixlore.dev>
+References: <164970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164998#issuecomment-1073301034
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164970#issuecomment-1073301290
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Built successfully on my system.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Thank you!
