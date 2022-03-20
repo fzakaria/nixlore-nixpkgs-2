@@ -1,31 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.4.4 -> 30.0.0
-Date: Sun, 20 Mar 2022 18:43:03 +0000
-Message-ID: <164868.rc830657457@nixpkgs.nixlore.dev>
-In-Reply-To: <164868.rc830654990@nixpkgs.nixlore.dev>
-References: <164868@nixpkgs.nixlore.dev> <164868.rc830654990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postman: add darwin packages
+Date: Sun, 20 Mar 2022 18:44:08 +0000
+Message-ID: <164697.rc830657573@nixpkgs.nixlore.dev>
+In-Reply-To: <164697.rc830069912@nixpkgs.nixlore.dev>
+References: <164697@nixpkgs.nixlore.dev> <164697.rc830069912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164868#discussion_r830657457
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164697#discussion_r830657573
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -137,24 +140,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/web/postman/darwin.nix b/pkgs/development/web/postman/darwin.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> -
-> -    # Install official branding icons
-> +      ./other-licenses/branding/palemoon/official/palemoon.desktop
->      for iconname in default{16,22,24,32,48,256} mozicon128; do
->        n=''${iconname//[^0-9]/}
->        size=$n"x"$n
-> -      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
-> +      install -Dm644 ./other-licenses/branding/palemoon/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
+> +      sha256 = "sha256-EtTf17LS18zC3JMbSoyZGGHuIcwGN3Q15XOhVqeh7C4=";
+> +    };
+> +
+> +    x86_64-darwin = {
+> +      arch = "64";
+> +      sha256 = "sha256-kTgbqGPgOn5dyjL/IMl3hg2+VUfB+jpPJsqXof8UL+c=";
+> +    };
+> +  }."${stdenvNoCC.hostPlatform.system}";
 
-All branding ("official", "beta", "unstable" etc) except the MPL2.0-licensed "unofficial" one (which is included for building convenience and intended to be replaced for distribution) has been moved to `other-licenses/branding/palemoon` in this major release.
+> Is meta.platforms not already blocking unsupported systems from building?
 
-The licensing situation itself is unchanged: The branding is (and always have been) under a [non-MPL2.0 license](https://repo.palemoon.org/MoonchildProductions/Pale-Moon/src/branch/master/other-licenses/branding/palemoon/LICENSE) that gives Moonchild Productions exclusive ownership of the branding & "Pale Moon" name. [This post](https://forum.palemoon.org/viewtopic.php?f=24&t=26031) outlines when the official branding may be used for distributed source builds.
-
-tl;dr just the same as always w/r/t permitted compilers, mozconfig settings, use of in-tree libraries, no modifications to defaults etc.
+Yes, but it also needs to eval on other platforms. If this `or` is missing a syntax error would be thrown.
