@@ -1,52 +1,38 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scribe: init at unstable-2022-03-12
-Date: Sun, 20 Mar 2022 22:06:33 +0000
-Message-ID: <165022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scribe: init at unstable-2022-03-12
+Date: Sun, 20 Mar 2022 22:06:34 +0000
+Message-ID: <165022.patch.3f04feb20242@nixpkgs.nixlore.dev>
+In-Reply-To: <165022@nixpkgs.nixlore.dev>
+References: <165022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165022/commits/3f04feb20242d41be8c2d68915278e55891e34c1
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Scribe is an alternative frontend for Medium, focused on privacy.
-
-Homepage: https://scribe.rip/
-
-It is based on the Lucky framework that provides database configuration, but scribe does not use the database.
-
-To run the server, you need to be in a folder containing a symlink to `/nix/store/xxx-scribe-unstable-2022-03-12/public` and a `config/watch.yml` configuration file containing:
-```yaml
-host: 127.0.0.1
-port: 5000
-```
-I might add a NixOS module and test to this PR later.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165022
-base-commit: adb84433920286660e7ca3627b1b090e3fd6e9c6
+ pkgs/servers/scribe/default.nix  |   57 +
+ pkgs/servers/scribe/package.json |   28 +
+ pkgs/servers/scribe/shards.nix   |  152 +
+ pkgs/servers/scribe/yarn.lock    | 6222 +++++++++++++++++++++++++++
+ pkgs/servers/scribe/yarn.nix     | 6781 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |    2 +
+ 6 files changed, 13242 insertions(+)
+ create mode 100644 pkgs/servers/scribe/default.nix
+ create mode 100644 pkgs/servers/scribe/package.json
+ create mode 100644 pkgs/servers/scribe/shards.nix
+ create mode 100644 pkgs/servers/scribe/yarn.lock
+ create mode 100644 pkgs/servers/scribe/yarn.nix
+
+[nixlore: this patch is 599868 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/scribe/default.nix b/pkgs/servers/scribe/default.nix
+diff --git a/pkgs/servers/scribe/package.json b/pkgs/servers/scribe/package.json
+diff --git a/pkgs/servers/scribe/shards.nix b/pkgs/servers/scribe/shards.nix
+diff --git a/pkgs/servers/scribe/yarn.lock b/pkgs/servers/scribe/yarn.lock
+diff --git a/pkgs/servers/scribe/yarn.nix b/pkgs/servers/scribe/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3f04feb20242d41be8c2d68915278e55891e34c1.patch
