@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_pigeonhole: Add/build with managesieve support
-Date: Sun, 20 Mar 2022 13:19:51 +0000
-Message-ID: <164957.c1073250545@nixpkgs.nixlore.dev>
-In-Reply-To: <164957@nixpkgs.nixlore.dev>
-References: <164957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 22.04.1 -> 22.04.2
+Date: Sun, 20 Mar 2022 13:20:22 +0000
+Message-ID: <164964.r915102196@nixpkgs.nixlore.dev>
+In-Reply-To: <164964@nixpkgs.nixlore.dev>
+References: <164964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164957#issuecomment-1073250545
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164964#pullrequestreview-915102196
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm quite sure this isn't necessary, because I already use `protocols = sieve` in dovecot and it works
+Approved.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
