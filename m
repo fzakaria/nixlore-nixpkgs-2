@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-basic-release-checks: recurse into package sets
-Date: Wed, 16 Mar 2022 13:19:21 +0000
-Message-ID: <156870.closed.1647436761@nixpkgs.nixlore.dev>
-In-Reply-To: <156870@nixpkgs.nixlore.dev>
-References: <156870@nixpkgs.nixlore.dev>
+Subject: Re: Package pcmemtest
+Date: Sun, 20 Mar 2022 01:13:09 +0000
+Message-ID: <156884.c1073141884@nixpkgs.nixlore.dev>
+In-Reply-To: <156884@nixpkgs.nixlore.dev>
+References: <156884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156870
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156884#issuecomment-1073141884
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+do we produce install media for non-64-bit stuff?
