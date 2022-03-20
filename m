@@ -1,12 +1,12 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] chickenEggs.sha2: init at 4.0.5
-Date: Sun, 20 Mar 2022 22:31:17 +0000
-Message-ID: <165023.patch.876def9433d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] chickenEggs.address-info: init at 1.0.5
+Date: Sun, 20 Mar 2022 22:31:18 +0000
+Message-ID: <165023.patch.b756fabd1a12@nixpkgs.nixlore.dev>
 In-Reply-To: <165023@nixpkgs.nixlore.dev>
 References: <165023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/876def9433d8ee01d0675f71bb5c38623b25a37a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165023/commits/b756fabd1a12e7454e40a151bbddcb83b888d42f
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/development/compilers/chicken/5/eggs.nix | 14 ++++++++++++++
- pkgs/development/compilers/chicken/5/eggs.scm |  1 +
- 2 files changed, 15 insertions(+)
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index abbcbcfb64ae..8763941e3ff3 100644
+index 8763941e3ff3..1b069a6b4e6f 100644
 --- a/pkgs/development/compilers/chicken/5/eggs.nix
 +++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -241,6 +241,20 @@ rec {
-     ];
-   };
+@@ -2,6 +2,20 @@
+ rec {
+   inherit (pkgs) eggDerivation fetchegg;
  
-+  sha2 = eggDerivation {
-+    name = "sha2-4.0.5";
++  address-info = eggDerivation {
++    name = "address-info-1.0.5";
 +
 +    src = fetchegg {
-+      name = "sha2";
-+      version = "4.0.5";
-+      sha256 = "020yc41gkpg2s48v5n1nnq02dii340yly2y1zsi71bbfbkai2vcs";
++      name = "address-info";
++      version = "1.0.5";
++      sha256 = "1nv87ghfv8szmi2l0rybrgrds6fs5w6jxafqslnzw0mw5sfj6jyk";
 +    };
 +
 +    buildInputs = [
-+      message-digest-primitive
++      srfi-1
 +    ];
 +  };
 +
-   spiffy = eggDerivation {
-     name = "spiffy-6.3";
+   apropos = eggDerivation {
+     name = "apropos-3.6.0";
  
-diff --git a/pkgs/development/compilers/chicken/5/eggs.scm b/pkgs/development/compilers/chicken/5/eggs.scm
-index 807edc303446..fc2db3770a86 100644
---- a/pkgs/development/compilers/chicken/5/eggs.scm
-+++ b/pkgs/development/compilers/chicken/5/eggs.scm
-@@ -4,6 +4,7 @@ matchable
- apropos
- spiffy
- json
-+sha2
- 
- ;; other eggs to include in nixpkgs
- srfi-189
