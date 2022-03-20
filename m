@@ -1,28 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.4.4 -> 30.0.0
-Date: Sun, 20 Mar 2022 18:22:19 +0000
-Message-ID: <164868.rc830654990@nixpkgs.nixlore.dev>
-In-Reply-To: <164868.patch.ab6bd2483571@nixpkgs.nixlore.dev>
-References: <164868@nixpkgs.nixlore.dev> <164868.patch.ab6bd2483571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: add mastodon test
+Date: Sun, 20 Mar 2022 18:22:47 +0000
+Message-ID: <164715.rc830655037@nixpkgs.nixlore.dev>
+In-Reply-To: <164715.patch.43ede7e794f1@nixpkgs.nixlore.dev>
+References: <164715@nixpkgs.nixlore.dev> <164715.patch.43ede7e794f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164868#discussion_r830654990
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164715#discussion_r830655037
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -137,24 +140,15 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/tests/web-apps/mastodon.nix b/nixos/tests/web-apps/mastodon.nix
+> @@ -0,0 +1,173 @@
 > [...]
-> -
-> -    # Install official branding icons
-> +      ./other-licenses/branding/palemoon/official/palemoon.desktop
->      for iconname in default{16,22,24,32,48,256} mozicon128; do
->        n=''${iconname//[^0-9]/}
->        size=$n"x"$n
-> -      install -Dm644 ./palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
-> +      install -Dm644 ./other-licenses/branding/palemoon/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
+> +    echo insecure-intermediate-password > $out/intermediate-password-file
+> +    ${pkgs.step-cli}/bin/step certificate create "Example Root CA" $out/root_ca.crt $out/root_ca.key --password-file=$out/root-password-file --profile root-ca
+> +    ${pkgs.step-cli}/bin/step certificate create "Example Intermediate CA 1" $out/intermediate_ca.crt $out/intermediate_ca.key --password-file=$out/intermediate-password-file --ca-password-file=$out/root-password-file --profile intermediate-ca --ca $out/root_ca.crt --ca-key $out/root_ca.key
+> +  '';
+> +in
+> +{
+> +  name = "mastodon";
+> +  meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
 
-What does `other-licenses` mean here?
-Yes, it is just a directory name, but is there something we should pay attention here?
+Could you add myself to that list? I'd gladly help with it.
+Also feel free to add yourself as maintainer to the mastodon module and package!
