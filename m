@@ -1,92 +1,91 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sfxr-qt: add export test
-Date: Sun, 20 Mar 2022 18:38:25 +0000
-Message-ID: <165009.patch.de3c63390d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sfxr-qt: add nixos test
+Date: Sun, 20 Mar 2022 18:38:26 +0000
+Message-ID: <165009.patch.b9bc59d832be@nixpkgs.nixlore.dev>
 In-Reply-To: <165009@nixpkgs.nixlore.dev>
 References: <165009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165009/commits/de3c63390d271246c5cc774d9c825fd6f6138b82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165009/commits/b9bc59d832bea0bb30c9aff06c18f8e877a4539d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sfxr-qt/default.nix   |  5 ++++
- .../test-export-square-wave/default.nix       |  6 ++++
- .../test-export-square-wave/input.sfxj        | 29 +++++++++++++++++++
- 3 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/audio/sfxr-qt/test-export-square-wave/default.nix
- create mode 100644 pkgs/applications/audio/sfxr-qt/test-export-square-wave/input.sfxj
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/sfxr-qt.nix                     | 32 +++++++++++++++++++++
+ pkgs/applications/audio/sfxr-qt/default.nix |  2 ++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 nixos/tests/sfxr-qt.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b2b35119ce35..168f766ba431 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -468,6 +468,7 @@ in
+   seafile = handleTest ./seafile.nix {};
+   searx = handleTest ./searx.nix {};
+   service-runner = handleTest ./service-runner.nix {};
++  sfxr-qt = handleTest ./sfxr-qt.nix {};
+   shadow = handleTest ./shadow.nix {};
+   shadowsocks = handleTest ./shadowsocks {};
+   shattered-pixel-dungeon = handleTest ./shattered-pixel-dungeon.nix {};
+diff --git a/nixos/tests/sfxr-qt.nix b/nixos/tests/sfxr-qt.nix
+new file mode 100644
+index 000000000000..976b9b11fc66
+--- /dev/null
++++ b/nixos/tests/sfxr-qt.nix
+@@ -0,0 +1,32 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "sfxr-qt";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ fgaz ];
++  };
++
++  machine = { config, pkgs, ... }: {
++    imports = [
++      ./common/x11.nix
++    ];
++
++    services.xserver.enable = true;
++    sound.enable = true;
++    environment.systemPackages = [ pkgs.sfxr-qt ];
++  };
++
++  enableOCR = true;
++
++  testScript =
++    ''
++      machine.wait_for_x()
++      # Add a dummy sound card, or the program won't start
++      machine.execute("modprobe snd-dummy")
++
++      machine.execute("sfxr-qt >&2 &")
++
++      machine.wait_for_window(r"sfxr")
++      machine.sleep(10)
++      machine.wait_for_text("requency")
++      machine.screenshot("screen")
++    '';
++})
 diff --git a/pkgs/applications/audio/sfxr-qt/default.nix b/pkgs/applications/audio/sfxr-qt/default.nix
-index 636a67824c53..f974f9d4d4d8 100644
+index f974f9d4d4d8..0ffd754c0476 100644
 --- a/pkgs/applications/audio/sfxr-qt/default.nix
 +++ b/pkgs/applications/audio/sfxr-qt/default.nix
-@@ -8,6 +8,7 @@
- , qtquickcontrols2
+@@ -9,6 +9,7 @@
  , SDL
  , python3
-+, callPackage
+ , callPackage
++, nixosTests
  }:
  
  mkDerivation rec {
-@@ -41,6 +42,10 @@ mkDerivation rec {
-     SDL
-   ];
+@@ -44,6 +45,7 @@ mkDerivation rec {
  
-+  passthru.tests = {
-+    export-square-wave = callPackage ./test-export-square-wave {};
-+  };
-+
+   passthru.tests = {
+     export-square-wave = callPackage ./test-export-square-wave {};
++    sfxr-qt-starts = nixosTests.sfxr-qt;
+   };
+ 
    meta = with lib; {
-     homepage = "https://github.com/agateau/sfxr-qt";
-     description = "A sound effect generator, QtQuick port of sfxr";
-diff --git a/pkgs/applications/audio/sfxr-qt/test-export-square-wave/default.nix b/pkgs/applications/audio/sfxr-qt/test-export-square-wave/default.nix
-new file mode 100644
-index 000000000000..eea0d0743e6a
---- /dev/null
-+++ b/pkgs/applications/audio/sfxr-qt/test-export-square-wave/default.nix
-@@ -0,0 +1,6 @@
-+{ runCommand, sfxr-qt }:
-+
-+runCommand "sfxr-qt-test-export-square-wave" ''
-+  mkdir $out
-+  ${sfxr-qt}/bin/sfxr-qt --export --output $out/output.wav ${./input.sfxj}
-+''
-diff --git a/pkgs/applications/audio/sfxr-qt/test-export-square-wave/input.sfxj b/pkgs/applications/audio/sfxr-qt/test-export-square-wave/input.sfxj
-new file mode 100644
-index 000000000000..5ffd33b93f97
---- /dev/null
-+++ b/pkgs/applications/audio/sfxr-qt/test-export-square-wave/input.sfxj
-@@ -0,0 +1,29 @@
-+{
-+    "properties": {
-+        "attackTime": 0,
-+        "baseFrequency": 1,
-+        "changeAmount": 0,
-+        "changeSpeed": 0,
-+        "decayTime": 1,
-+        "deltaSlide": 0,
-+        "dutySweep": 0,
-+        "hpFilterCutoff": 0,
-+        "hpFilterCutoffSweep": 0,
-+        "lpFilterCutoff": 1,
-+        "lpFilterCutoffSweep": 0,
-+        "lpFilterResonance": 0,
-+        "minFrequency": 0,
-+        "phaserOffset": 0,
-+        "phaserSweep": 0,
-+        "repeatSpeed": 0,
-+        "slide": 0,
-+        "squareDuty": 0,
-+        "sustainPunch": 0,
-+        "sustainTime": 1,
-+        "vibratoDepth": 0,
-+        "vibratoSpeed": 0,
-+        "volume": 1,
-+        "waveForm": "Square"
-+    },
-+    "version": 1
-+}
