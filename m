@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcluster: 0.6.0 -> 0.7.0
-Date: Sun, 20 Mar 2022 04:45:16 +0000
-Message-ID: <164936.patch.0fec9d3c01bc@nixpkgs.nixlore.dev>
-In-Reply-To: <164936@nixpkgs.nixlore.dev>
-References: <164936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixos-enter: fix resolv.conf error handling and cleanup
+Date: Sun, 20 Mar 2022 04:58:58 +0000
+Message-ID: <164735.c1073168530@nixpkgs.nixlore.dev>
+In-Reply-To: <164735@nixpkgs.nixlore.dev>
+References: <164735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164936/commits/0fec9d3c01bcca8e6cf9a4228f7d920e6b5db72c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164735#issuecomment-1073168530
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/vcluster/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It turns out that the `install: cannot create directory '/mnt/sd/etc/static': File exists` error was not caused by filesystem corruption, like I originally thought. Instead it is caused by a "broken" symlink. On one of my systems, `/mnt/root/etc/static` links to `/nix/store/671pk7vj9s9fvx60hprfcqj9nnir9029-etc/etc`, which exists in `/mnt/root/nix/store` but not in the host's Nix store. Once a new system closure is installed, this error goes away because the closure also exists in the host's store, and therefore the symlink is no longer "broken".
 
-diff --git a/pkgs/applications/networking/cluster/vcluster/default.nix b/pkgs/applications/networking/cluster/vcluster/default.nix
-index 7f1476d7fbf8..18ca0709af57 100644
---- a/pkgs/applications/networking/cluster/vcluster/default.nix
-+++ b/pkgs/applications/networking/cluster/vcluster/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vcluster";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-kY12bsZyDb36KE2dWx6RVYlKTbJh+XFQcBpFXoCLgEM=";
-+    sha256 = "sha256-Yf2ZLhB6yfXySvPajI9mvdcYQPPpKI+LZ6+PMvOS4qo=";
-   };
- 
-   vendorSha256 = null;
+I guess this isn't too much of a problem as long as the error is just ignored, but it is a little annoying.
