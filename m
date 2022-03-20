@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trinsic-cli: 1.3.0 -> 1.4.0
-Date: Sun, 20 Mar 2022 04:11:30 +0000
-Message-ID: <164932.patch.6c7d1af736e3@nixpkgs.nixlore.dev>
-In-Reply-To: <164932@nixpkgs.nixlore.dev>
-References: <164932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.11] perlPackages.NetSSLeay: add macos patch and dep when stdenv.isDarwin
+Date: Sun, 20 Mar 2022 04:12:09 +0000
+Message-ID: <164933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164932/commits/6c7d1af736e31b20ba677c120427a0b1d2ff23ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164933
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trinsic-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To avoid rebuilds from 7c8f58ec412aa5e41ae66ddbeb3d47f4c251168e on other platforms in release-21.11, this PR adds `lib.optional stdenv.isDarwin` to the macOS Monterey specific patch and zlib dependency.
 
-diff --git a/pkgs/tools/admin/trinsic-cli/default.nix b/pkgs/tools/admin/trinsic-cli/default.nix
-index d8e084218d43..d280fac0733b 100644
---- a/pkgs/tools/admin/trinsic-cli/default.nix
-+++ b/pkgs/tools/admin/trinsic-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trinsic-cli";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/trinsic-id/sdk/releases/download/v${version}/trinsic-cli-vendor-${version}.tar.gz";
--    sha256 = "4ec8a02cf7cd31822668e97befe96f0a7a32b1103abfe27c1bff643d3bf16588";
-+    sha256 = "sha256-Dxmjbd1Q2JNeET22Fte7bygd+oH3ZfovRTJh5xforuw=";
-   };
- 
-   cargoVendorDir = "vendor";
+Cc: @risicle (sorry, I merged #164658 without considering this)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/164933
+base-commit: f4b037df8816fe526affd0c26f34dbd6b5a81229
