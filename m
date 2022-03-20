@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrmypdf: 13.4.0 -> 13.4.1
-Date: Sun, 20 Mar 2022 14:07:28 +0000
-Message-ID: <164086.merged.1647785248@nixpkgs.nixlore.dev>
-In-Reply-To: <164086@nixpkgs.nixlore.dev>
-References: <164086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.prometheus.exporters.gitlab-ci-pipelines: init module
+Date: Sun, 20 Mar 2022 14:25:02 +0000
+Message-ID: <164284.c1073262469@nixpkgs.nixlore.dev>
+In-Reply-To: <164284@nixpkgs.nixlore.dev>
+References: <164284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164086
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164284#issuecomment-1073262469
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619466fb132dfb359bcb1b7743b002628543ea42.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/784
