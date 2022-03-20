@@ -1,31 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mitmproxy: re-enable tests on darwin
-Date: Sun, 20 Mar 2022 14:26:39 +0000
-Message-ID: <164978.patch.994137ba1285@nixpkgs.nixlore.dev>
-In-Reply-To: <164978@nixpkgs.nixlore.dev>
-References: <164978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 0.13.0 -> 0.13.2
+Date: Sun, 20 Mar 2022 14:27:15 +0000
+Message-ID: <164919.merged.1647786435@nixpkgs.nixlore.dev>
+In-Reply-To: <164919@nixpkgs.nixlore.dev>
+References: <164919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164978/commits/994137ba12858aa4fa576a31e8a60cd15feee994
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164919
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mitmproxy/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 21a77876d1ac..d56a2b77132c 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -98,8 +98,6 @@ buildPythonPackage rec {
-     requests
-   ];
- 
--  doCheck = !stdenv.isDarwin;
--
-   postPatch = ''
-     # remove dependency constraints
-     sed 's/>=\([0-9]\.\?\)\+\( \?, \?<\([0-9]\.\?\)\+\)\?\( \?, \?!=\([0-9]\.\?\)\+\)\?//' -i setup.py
+Merged into master as 89f100172e44329b3b8db77617de5b5e7adc3744.
