@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.4.6 -> 3.5.0
-Date: Mon, 21 Mar 2022 00:26:25 +0000
-Message-ID: <165036.c1073384024@nixpkgs.nixlore.dev>
-In-Reply-To: <165036@nixpkgs.nixlore.dev>
-References: <165036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.2.13 -> 1.2.14
+Date: Mon, 21 Mar 2022 00:29:34 +0000
+Message-ID: <165012.merged.1647822574@nixpkgs.nixlore.dev>
+In-Reply-To: <165012@nixpkgs.nixlore.dev>
+References: <165012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165036#issuecomment-1073384024
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165012
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocking: https://github.com/mastodon/mastodon/issues/17831
+Merged into master as e73b01f93a6ca0b689865861bc79b25d49961ae2.
