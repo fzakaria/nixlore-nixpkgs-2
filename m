@@ -1,45 +1,83 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mupdf: Refactor desktop item
-Date: Mon, 21 Mar 2022 14:32:50 +0000
-Message-ID: <165117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mupdf: Refactor to use makeDesktopItem and copyDesktopItems
+Date: Mon, 21 Mar 2022 14:32:51 +0000
+Message-ID: <165117.patch.5acd1788394b@nixpkgs.nixlore.dev>
+In-Reply-To: <165117@nixpkgs.nixlore.dev>
+References: <165117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165117/commits/5acd1788394bafe57bdc6611186e9a2e1280ed07
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I refactor the expression to use `makeDesktopItem` and the `copyDesktopItems` hook so we don't have to manually craft and copy the desktop item.
-
-I also improved the desktop item by adding the available icon and appropriate categories and keywords gleaned from the Debian package.
-
-Generation of the desktop item is now conditional on either of the viewer binaries being built, rather than tied to `mupdf-x11`. `mupdf-gl` supercedes the former on Linux and on macOS the desktop item can be used to synthesize an application bundle.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165117
-base-commit: 12e48068a5aa63a3965d9a0c65409c875c5877c4
+ pkgs/applications/misc/mupdf/default.nix | 33 +++++++++++++++---------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 4877051fd982..de4ced3d75f6 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -2,6 +2,8 @@
+ , lib
+ , fetchurl
+ , fetchpatch
++, copyDesktopItems
++, makeDesktopItem
+ , desktopToDarwinBundle
+ , pkg-config
+ , freetype
+@@ -57,7 +59,8 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
+ 
+   nativeBuildInputs =
+-    [ pkg-config ] ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
++    [ pkg-config ] ++ lib.optional (enableGL || enableX11) copyDesktopItems
++                   ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
+ 
+   buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
+     ++ lib.optional stdenv.isDarwin xcbuild
+@@ -77,6 +80,23 @@ stdenv.mkDerivation rec {
+     rm -rf thirdparty/{curl,freetype,glfw,harfbuzz,jbig2dec,libjpeg,openjpeg,zlib}
+   '';
+ 
++  desktopItems = [ (makeDesktopItem {
++                      name = pname;
++                      desktopName = pname;
++                      comment = meta.description;
++                      icon = "mupdf-icon";
++                      exec = "${pname} %f";
++                      terminal = false;
++                      mimeTypes = [ "application/epub+zip"
++                                    "application/oxps"
++                                    "application/pdf"
++                                    "application/vnd.ms-xpsdocument"
++                                    "application/x-cbz"
++                                    "application/x-pdf"
++                                  ];
++                    })
++                 ];
++
+   postInstall = ''
+     mkdir -p "$out/lib/pkgconfig"
+     cat >"$out/lib/pkgconfig/mupdf.pc" <<EOF
+@@ -94,17 +114,6 @@ stdenv.mkDerivation rec {
+     moveToOutput "bin" "$bin"
+   '' + lib.optionalString enableX11 ''
+     ln -s "$bin/bin/mupdf-x11" "$bin/bin/mupdf"
+-    mkdir -p $bin/share/applications
+-    cat > $bin/share/applications/mupdf.desktop <<EOF
+-    [Desktop Entry]
+-    Type=Application
+-    Version=1.0
+-    Name=mupdf
+-    Comment=PDF viewer
+-    Exec=$bin/bin/mupdf-x11 %f
+-    Terminal=false
+-    MimeType=application/pdf;application/x-pdf;application/x-cbz;application/oxps;application/vnd.ms-xpsdocument;application/epub+zip
+-    EOF
+   '';
+ 
+   enableParallelBuilding = true;
