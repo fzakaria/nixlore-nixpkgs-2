@@ -1,27 +1,27 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Mon, 21 Mar 2022 03:10:44 +0000
-Message-ID: <164943.rc830727887@nixpkgs.nixlore.dev>
-In-Reply-To: <164943.rc830600088@nixpkgs.nixlore.dev>
-References: <164943@nixpkgs.nixlore.dev> <164943.rc830600088@nixpkgs.nixlore.dev>
+Date: Mon, 21 Mar 2022 03:11:59 +0000
+Message-ID: <164943.rc830728167@nixpkgs.nixlore.dev>
+In-Reply-To: <164943.rc830719276@nixpkgs.nixlore.dev>
+References: <164943@nixpkgs.nixlore.dev> <164943.rc830719276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r830727887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r830728167
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
-> @@ -0,0 +1,208 @@
+> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+> @@ -0,0 +1,342 @@
 > [...]
-> +    queue: &mut NonRepeatingQueue<Box<Path>>,
-> +) -> Result<(), Error> {
-> +    let mut source = PathBuf::new();
-> +    let mut target = Path::new(root).to_path_buf();
-> +    let mut iter = p.components().peekable();
-> +    while let Some(comp) = iter.next() {
-> +        match comp {
-> +            Component::Prefix(_) => panic!("This tool is not meant for Windows"),
+> +        // mapAttrs' (n: v: nameValuePair "${n}.target"  (targetToUnit        n v)) cfg.targets
+> +        // mapAttrs' (n: v: nameValuePair "${n}.timer"   (timerToUnit         n v)) cfg.timers
+> +        // listToAttrs (map
+> +                     (v: let n = escapeSystemdPath v.where;
+> +                         in nameValuePair "${n}.mount" (mountToUnit n v)) cfg.mounts)
+> +        // listToAttrs (map
+> +                     (v: let n = escapeSystemdPath v.where;
+> +                         in nameValuePair "${n}.automount" (automountToUnit n v)) cfg.automounts);
 
-Is that the best way to ensure a crate isn't built for windows? Honestly it probably doesn't matter considering this is checked into nixpkgs and is very obviously intended only for linux.
+Yea it's not the first time this is repeated in nixos. I suppose I could factor it out into a function. Would that be good?
