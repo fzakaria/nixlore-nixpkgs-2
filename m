@@ -1,18 +1,34 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magma: 2.5.4 -> 2.6.1
-Date: Sat, 19 Mar 2022 18:33:51 +0000
-Message-ID: <149876.c1073059435@nixpkgs.nixlore.dev>
-In-Reply-To: <149876@nixpkgs.nixlore.dev>
-References: <149876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencascade-occt: 7.6.2 -> 7.8.1
+Date: Mon, 21 Mar 2022 09:06:28 +0000
+Message-ID: <149796.c1073656858@nixpkgs.nixlore.dev>
+In-Reply-To: <149796@nixpkgs.nixlore.dev>
+References: <149796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149876#issuecomment-1073059435
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149796#issuecomment-1073656858
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 149796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> @rehno-lindeque I see you're updating pytorch in #164712, would it be worth bringing this into your PR?
+  3 packages failed to build:
 
-@austinbutler If I'm not mistaken I think this will be solved by merging #164820 which gets us to cudatoolkit 10.2 independently of the pytorch bump
+- freecad
+- ifcopenshell (python39Packages.ifcopenshell)
+- python38Packages.ifcopenshell
+
+  10 packages built:
+
+- gmsh
+- kicad-small
+- kicad-unstable-small
+- octavePackages.bim
+- octavePackages.msh
+- opencascade-occt
+- python38Packages.fipy
+- python38Packages.kicad
+- python39Packages.fipy
+- python39Packages.kicad
