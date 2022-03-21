@@ -1,32 +1,43 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/games/katago/default.nix
-Date: Mon, 21 Mar 2022 09:54:35 +0000
-Message-ID: <165090.patch.8819350d8294@nixpkgs.nixlore.dev>
-In-Reply-To: <165090@nixpkgs.nixlore.dev>
-References: <165090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zammad: 5.0.1 -> 5.1.0
+Date: Mon, 21 Mar 2022 10:00:29 +0000
+Message-ID: <165091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165090/commits/8819350d8294fb5391e0118ca8d13df8664355be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165091
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OmnipotentEntity <OmnipotentEntity@gmail.com>
----
- pkgs/games/katago/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
-index cf34857fa94c..3265f3d63382 100644
---- a/pkgs/games/katago/default.nix
-+++ b/pkgs/games/katago/default.nix
-@@ -30,7 +30,7 @@ assert !enableGPU -> (
- stdenv.mkDerivation rec {
-   pname = "katago";
-   version = "1.11.0";
--  githash = "ff49d04ad6bcfa056c63492439a41e2f3bce0847";
-+  githash = "d8d0cd76cf73df08af3d7061a639488ae9494419";
- 
-   src = fetchFromGitHub {
-     owner = "lightvector";
+https://zammad.com/en/releases/5-1
+
+CC: @garbas @Radvendii
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165091
+base-commit: 19d4f7dc485f74109bd66ef74231285ff797a823
