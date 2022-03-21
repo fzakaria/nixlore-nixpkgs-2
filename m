@@ -1,37 +1,41 @@
-From: "Ember 'n0emis' Keske" <git@n0emis.eu>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zammad: 5.0.1 -> 5.1.0
-Date: Mon, 21 Mar 2022 10:00:30 +0000
-Message-ID: <165091.patch.3b7e8f9f7f37@nixpkgs.nixlore.dev>
-In-Reply-To: <165091@nixpkgs.nixlore.dev>
-References: <165091@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.enumerate:_remove_at_111.08.00_(broke?= =?utf-8?q?n_with_OCaml_=E2=89=A5_4.02)?=
+Date: Mon, 21 Mar 2022 10:05:43 +0000
+Message-ID: <165092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165091/commits/3b7e8f9f7f3723964203a88f4e7d84b0588f23c4
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165092
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Description of changes
+
+This removes a legacy package, mostly broken.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/misc/zammad/default.nix        |    6 +-
- .../networking/misc/zammad/gemset.nix         | 2412 ++++++--------
- .../networking/misc/zammad/package.json       |   26 +-
- .../networking/misc/zammad/source.json        |   10 +-
- .../networking/misc/zammad/update.nix         |    2 +
- .../networking/misc/zammad/update.sh          |    4 +-
- .../networking/misc/zammad/yarn.lock          | 2944 ++++++-----------
- .../networking/misc/zammad/yarn.nix           | 2640 +++++----------
- 8 files changed, 2818 insertions(+), 5226 deletions(-)
-
-[nixlore: this patch is 431102 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-diff --git a/pkgs/applications/networking/misc/zammad/gemset.nix b/pkgs/applications/networking/misc/zammad/gemset.nix
-diff --git a/pkgs/applications/networking/misc/zammad/package.json b/pkgs/applications/networking/misc/zammad/package.json
-diff --git a/pkgs/applications/networking/misc/zammad/source.json b/pkgs/applications/networking/misc/zammad/source.json
-diff --git a/pkgs/applications/networking/misc/zammad/update.nix b/pkgs/applications/networking/misc/zammad/update.nix
-diff --git a/pkgs/applications/networking/misc/zammad/update.sh b/pkgs/applications/networking/misc/zammad/update.sh
-diff --git a/pkgs/applications/networking/misc/zammad/yarn.lock b/pkgs/applications/networking/misc/zammad/yarn.lock
-diff --git a/pkgs/applications/networking/misc/zammad/yarn.nix b/pkgs/applications/networking/misc/zammad/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3b7e8f9f7f3723964203a88f4e7d84b0588f23c4.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/165092
+base-commit: 5b874cadbf5059da4975f91bbb5b39543bbd47bf
