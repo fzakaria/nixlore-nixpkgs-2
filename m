@@ -1,21 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make cudatoolkit 11.x and cudnn 8.x the default major versions [WIP]
-Date: Mon, 21 Mar 2022 15:33:17 +0000
-Message-ID: <164820.rc831244265@nixpkgs.nixlore.dev>
-In-Reply-To: <164820.patch.4b3e45eb6735@nixpkgs.nixlore.dev>
-References: <164820@nixpkgs.nixlore.dev> <164820.patch.4b3e45eb6735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: workaround NixOS/nix#6285
+Date: Mon, 21 Mar 2022 15:36:25 +0000
+Message-ID: <164644.c1074052253@nixpkgs.nixlore.dev>
+In-Reply-To: <164644@nixpkgs.nixlore.dev>
+References: <164644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164820#discussion_r831244265
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164644#issuecomment-1074052253
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4621,7 +4621,7 @@ with pkgs;
->      cudnn_8_3_cudatoolkit_11;
->  
->    # TODO(samuela): This is old and should be upgraded to 8.3 at some point.
+It does build for me:
 
-rm comment?
+```
+❯ nix-build -A nixosTests.containers-ip
+/nix/store/391vynhri11j8p6fr4736zid3kp6vml4-vm-test-run-containers-ipv4-ipv6
+```
