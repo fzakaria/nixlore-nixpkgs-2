@@ -1,38 +1,45 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: realsense-viewer
-Date: Mon, 21 Mar 2022 17:46:28 +0000
-Message-ID: <165140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desync: 0.9.0 -> 0.9.2
+Date: Mon, 21 Mar 2022 17:52:46 +0000
+Message-ID: <165141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165140
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165141
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Description of changes
 
-![](https://raw.githubusercontent.com/wiki/IntelRealSense/librealsense/res/realsense-viewer-backup.gif)
+Minor update. Changes include:
 
-Realsense-viewer is an official application for playing around with Intel® RealSense™ depth cameras (D400 series and the SR300).
-We already have [librealsense](https://github.com/NixOS/nixpkgs/blob/nixos-21.11/pkgs/development/libraries/librealsense/default.nix#L72) in nixpkgs, but it does not include all of the official tools:
+- Support for mounting a .caibx backed by a sparse cache
+- A generic "converter" layer to allow encrypted stores
+- Test suite compatibility with Go 1.15
 
-```
-$ ls /nix/store/sgcm8np2ix9vjal8safbwc773b5imwid-librealsense-2.45.0/bin 
-rs-color    rs-distance           rs-fw-update        rs-pose-and-image  rs-save-to-disk
-rs-convert  rs-enumerate-devices  rs-hello-realsense  rs-pose-predict    rs-terminal
-rs-depth    rs-fw-logger          rs-pose             rs-record
-```
+###### Things done
 
-
-**Metadata**
-
-* homepage URL: https://github.com/IntelRealSense/librealsense/tree/master/tools/realsense-viewer
-* source URL: https://github.com/IntelRealSense/librealsense/tree/master/tools/realsense-viewer 
-* license: asl20
-* platforms: unix
-
-@brian-dawn :pray:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/165140
+GitHub: https://github.com/NixOS/nixpkgs/pull/165141
+base-commit: 47363ef04f20560adabc13dddf1bea28afe33dd8
