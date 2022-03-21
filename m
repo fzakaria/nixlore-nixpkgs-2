@@ -1,12 +1,12 @@
 From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librtprocess: 0.11.0 -> 0.12.0
-Date: Mon, 21 Mar 2022 04:20:46 +0000
-Message-ID: <164695.r915241429@nixpkgs.nixlore.dev>
-In-Reply-To: <164695@nixpkgs.nixlore.dev>
-References: <164695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: 3.5.7 -> 3.5.8
+Date: Mon, 21 Mar 2022 04:21:13 +0000
+Message-ID: <165002.r915241546@nixpkgs.nixlore.dev>
+In-Reply-To: <165002@nixpkgs.nixlore.dev>
+References: <165002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164695#pullrequestreview-915241429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165002#pullrequestreview-915241546
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
