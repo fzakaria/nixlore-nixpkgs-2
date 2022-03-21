@@ -1,41 +1,80 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitbucket-cli: remove
-Date: Mon, 21 Mar 2022 20:18:43 +0000
-Message-ID: <165165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitbucket-cli: remove
+Date: Mon, 21 Mar 2022 20:18:44 +0000
+Message-ID: <165165.patch.c13013049eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <165165@nixpkgs.nixlore.dev>
+References: <165165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165165/commits/c13013049eb1b9f2faed3d41740ccdfa049b9be2
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Uses unsupported API and Python 2.
-#165101
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Uses unsupported API and Python 2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165165
-base-commit: 569af342ec4b7767f2cd9afc52bd62e252586d98
+ pkgs/tools/misc/bitbucket-cli/default.nix | 27 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/tools/misc/bitbucket-cli/default.nix
+
+diff --git a/pkgs/tools/misc/bitbucket-cli/default.nix b/pkgs/tools/misc/bitbucket-cli/default.nix
+deleted file mode 100644
+index 4a770b187fe7..000000000000
+--- a/pkgs/tools/misc/bitbucket-cli/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib
+-, python2
+-}:
+-
+-python2.pkgs.buildPythonApplication rec {
+-  pname = "bitbucket-cli";
+-  version = "0.5.1";
+-
+-  src = python2.pkgs.fetchPypi {
+-    inherit pname version;
+-    sha256 = "1xmn73x6jirnwfwcdy380ncmkai9f9dhmld6zin01ypbqwgf50fq";
+-  };
+-
+-  propagatedBuildInputs = with python2.pkgs; [
+-    requests
+-  ];
+-
+-  # No tests
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Bitbucket command line interface";
+-    homepage = "https://bitbucket.org/zhemao/bitbucket-cli";
+-    maintainers = with maintainers; [ refnil ];
+-    license = licenses.bsd2;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b68d1b0b27cd..e47c8fb0ee3d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -100,6 +100,7 @@ mapAliases ({
+   beegfs = throw "beegfs has been removed"; # Added 2019-11-24
+   beret = throw "beret has been removed"; # Added 2021-11-16
+   bin_replace_string = throw "bin_replace_string has been removed: deleted by upstream"; # Added 2022-01-07
++  bitbucket-cli = throw "bitbucket-cli has been removed: abandoned by upstream"; # Added 2022-03-21
+   bitsnbots = throw "bitsnbots has been removed because it was broken and upstream missing"; # Added 2021-08-22
+   blastem = throw "blastem has been removed from nixpkgs as it would still require python2"; # Added 2022-01-01
+   bluezFull = bluez; # Added 2019-12-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca05863803df..d4e86cbb32f5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2299,8 +2299,6 @@ with pkgs;
+ 
+   birdtray = libsForQt5.callPackage ../applications/misc/birdtray { };
+ 
+-  bitbucket-cli = callPackage ../tools/misc/bitbucket-cli { };
+-
+   bitbucket-server-cli = callPackage ../applications/version-management/git-and-tools/bitbucket-server-cli { };
+ 
+   blitz = callPackage ../development/libraries/blitz { };
