@@ -1,19 +1,25 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.17 -> 0.9.18
-Date: Mon, 21 Mar 2022 23:37:34 +0000
-Message-ID: <165143.r916464385@nixpkgs.nixlore.dev>
-In-Reply-To: <165143@nixpkgs.nixlore.dev>
-References: <165143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/klipper: Add Klipper firmware options
+Date: Mon, 21 Mar 2022 23:38:55 +0000
+Message-ID: <165151.rc831625996@nixpkgs.nixlore.dev>
+In-Reply-To: <165151.rc831582908@nixpkgs.nixlore.dev>
+References: <165151@nixpkgs.nixlore.dev> <165151.rc831582908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165143#pullrequestreview-916464385
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165151#discussion_r831625996
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+> @@ -56,7 +55,6 @@ in
+>          default = null;
+>          description = ''
+>            Group account under which Klipper runs.
+> -
+>            If null is specified (default), a temporary user will be created by systemd.
+>          '';
+>        };
 
-So nice; much simpler than previous hack!
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Done
