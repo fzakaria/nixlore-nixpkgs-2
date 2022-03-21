@@ -1,42 +1,34 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] desktopToDarwinBundle: Add X-macOS-Exec and log editing Exec
-Date: Mon, 21 Mar 2022 14:19:03 +0000
-Message-ID: <165112.patch.7ef15c96dc61@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] desktopToDarwinBundle: Change empty directory test
+Date: Mon, 21 Mar 2022 14:19:04 +0000
+Message-ID: <165112.patch.30e8e0a9a3b1@nixpkgs.nixlore.dev>
 In-Reply-To: <165112@nixpkgs.nixlore.dev>
 References: <165112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165112/commits/7ef15c96dc6180295d46efb0a0a4f1dd5b0b687a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165112/commits/30e8e0a9a3b11e06f0aed76e25ae5fdd73f833de
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: milahu <milahu@gmail.com>
+`ls -1 "$iconsdir/"*` listed the source directory for me when the glob
+had no matches. Switching to `-A` circumvents this problem and has the
+added advantage that it cannot run into argument list length limits.
 ---
- .../setup-hooks/desktop-to-darwin-bundle.sh          | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-index 0bc454ecc909..5bd71764c617 100644
+index 5bd71764c617..b1364db06107 100644
 --- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
 +++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-@@ -176,8 +176,16 @@ convertDesktopFile() {
-     local -r file=$1
-     local -r sharePath=$(dirname "$(dirname "$file")")
-     local -r name=$(getDesktopParam "${file}" "^Name")
--    local -r exec=$(getDesktopParam "${file}" "Exec" \
--      | sed -e 's/ %[fFuUick]//g')
-+    local -r macOSExec=$(getDesktopParam "${file}" "X-macOS-Exec")
-+    if [[ "$macOSExec" ]]; then
-+      local -r exec="$macOSExec"
-+    else
-+      local -r execRaw=$(getDesktopParam "${file}" "Exec")
-+      local -r exec="${execRaw// %[fFuUick]}"
-+      if [[ "$exec" != "$execRaw" ]]; then
-+        echo "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
-+      fi
-+    fi
-     local -r iconName=$(getDesktopParam "${file}" "^Icon")
-     local -r squircle=$(getDesktopParam "${file}" "X-macOS-SquircleIcon")
+@@ -163,7 +163,7 @@ convertIconTheme() {
+     }
  
+     iconsdir=$(getIcons "$sharePath" "apps/${iconName}" "$theme")
+-    if [[ -n "$(ls -1 "$iconsdir/"*)" ]]; then
++    if [[ -n "$(ls -A1 "$iconsdir")" ]]; then
+         icnsutil compose --toc "$out/${iconName}.icns" "$iconsdir/"*
+     else
+         echo "Warning: no icons were found. Creating an empty icon for ${iconName}.icns."
