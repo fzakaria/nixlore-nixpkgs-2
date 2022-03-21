@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] streamlink: 3.1.1 -> 3.2.0
-Date: Mon, 21 Mar 2022 21:49:23 +0000
-Message-ID: <162930.r916396681@nixpkgs.nixlore.dev>
-In-Reply-To: <162930@nixpkgs.nixlore.dev>
-References: <162930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] linuxPackages.rtl88x2bu: switch to the new, maintained repo
+Date: Mon, 21 Mar 2022 22:39:14 +0000
+Message-ID: <162864.r916431176@nixpkgs.nixlore.dev>
+In-Reply-To: <162864@nixpkgs.nixlore.dev>
+References: <162864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162930#pullrequestreview-916396681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162864#pullrequestreview-916431176
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,29 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 162930 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 162864 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
 
-- streamlink
-- streamlink-twitch-gui-bin
+- linuxKernel.packages.hardkernel_4_14.rtl88x2bu
+- linuxPackages_hardkernel_latest.rtl88x2bu    19 packages built:
+
+- linuxKernel.packages.linux_4_14.rtl88x2bu
+- linuxPackages_4_14_hardened.rtl88x2bu (linuxKernel.packages.linux_4_14_hardened.rtl88x2bu)
+- linuxKernel.packages.linux_4_19.rtl88x2bu
+- linuxPackages_4_19_hardened.rtl88x2bu (linuxKernel.packages.linux_4_19_hardened.rtl88x2bu)
+- linuxKernel.packages.linux_4_4.rtl88x2bu
+- linuxKernel.packages.linux_4_9.rtl88x2bu
+- linuxPackages.rtl88x2bu (linuxKernel.packages.linux_5_10.rtl88x2bu)
+- linuxPackages_hardened.rtl88x2bu (linuxPackages_5_10_hardened.rtl88x2bu)
+- linuxKernel.packages.linux_5_15.rtl88x2bu
+- linuxPackages_5_15_hardened.rtl88x2bu (linuxKernel.packages.linux_5_15_hardened.rtl88x2bu)
+- linuxPackages_latest.rtl88x2bu (linuxKernel.packages.linux_5_16.rtl88x2bu)
+- linuxKernel.packages.linux_5_4.rtl88x2bu
+- linuxPackages_5_4_hardened.rtl88x2bu (linuxKernel.packages.linux_5_4_hardened.rtl88x2bu)
+- linuxPackages_latest-libre.rtl88x2bu (linuxKernel.packages.linux_latest_libre.rtl88x2bu)
+- linuxPackages-libre.rtl88x2bu (linuxKernel.packages.linux_libre.rtl88x2bu)
+- linuxPackages_lqx.rtl88x2bu (linuxKernel.packages.linux_lqx.rtl88x2bu)
+- linuxPackages_testing_bcachefs.rtl88x2bu (linuxKernel.packages.linux_testing_bcachefs.rtl88x2bu)
+- linuxPackages_xanmod.rtl88x2bu (linuxKernel.packages.linux_xanmod.rtl88x2bu)
+- linuxPackages_zen.rtl88x2bu (linuxKernel.packages.linux_zen.rtl88x2bu)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
