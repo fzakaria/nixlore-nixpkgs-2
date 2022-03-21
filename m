@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocplib-endian: 1.1 -> 1.2
-Date: Mon, 21 Mar 2022 06:25:42 +0000
-Message-ID: <165063.patch.4f7b4fd2befd@nixpkgs.nixlore.dev>
-In-Reply-To: <165063@nixpkgs.nixlore.dev>
-References: <165063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-vaapi-driver: mark as high priority for collisions
+Date: Mon, 21 Mar 2022 06:40:43 +0000
+Message-ID: <165064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165063/commits/4f7b4fd2befdd1720df618ecd6f53e75e05c41b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165064
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocplib-endian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocplib-endian/default.nix b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
-index c0bccbd65a65..5cd42884d5b0 100644
---- a/pkgs/development/ocaml-modules/ocplib-endian/default.nix
-+++ b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
-@@ -1,14 +1,14 @@
- { lib, buildDunePackage, fetchFromGitHub, cppo }:
- 
- buildDunePackage rec {
--  version = "1.1";
-+  version = "1.2";
-   pname = "ocplib-endian";
- 
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
-     repo = "ocplib-endian";
-     rev = version;
--    sha256 = "sha256-zKsSkhlZBXSqPtw+/WN3pwo9plM9rDZfMbGVfosqb10=";
-+    sha256 = "sha256-THTlhOfXAPaqTt1qBkht+D67bw6M175QLvXoUMgjks4=";
-   };
- 
-   useDune2 = true;
+###### Description of changes
+
+Addresses: https://github.com/NixOS/nixpkgs/pull/162660#issuecomment-1073351792
+```
+This is more well maintained that the existing
+`vaapiVdpau` package.
+
+vaapiVdpau: https://cgit.freedesktop.org/vaapi/vdpau-driver
+nvidia-vaapi-driver: https://github.com/elFarto/nvidia-vaapi-driver
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165064
+base-commit: 57fefcdf60c4b8d021db89c4d9920ad5541451ff
