@@ -1,51 +1,107 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nominatim: init at 4.0.1
-Date: Mon, 21 Mar 2022 22:11:36 +0000
-Message-ID: <165183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nominatim: init at 4.0.1
+Date: Mon, 21 Mar 2022 22:11:37 +0000
+Message-ID: <165183.patch.d7e9eb35e20e@nixpkgs.nixlore.dev>
+In-Reply-To: <165183@nixpkgs.nixlore.dev>
+References: <165183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165183/commits/d7e9eb35e20efc5a56a564355e35ac4dbaf5f6d1
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nominatim.org/
-
-Notes:
-- `nominatim serve` requires PHP in the path
-- `nominatim import` requires a Postgres client in the path
-
-Things that would be nice to do in the future:
-
-- Get tests to run in the build
-- Write a NixOS module
-- Wrap it as a postgresqlPackage (though in the latest version of Nominatim this is no longer required)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165183
-base-commit: c453ff3e9ffd898147185bf04080e88535edb51f
+ pkgs/servers/nominatim/default.nix | 68 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/servers/nominatim/default.nix
+
+diff --git a/pkgs/servers/nominatim/default.nix b/pkgs/servers/nominatim/default.nix
+new file mode 100644
+index 000000000000..4b7f9e3e2577
+--- /dev/null
++++ b/pkgs/servers/nominatim/default.nix
+@@ -0,0 +1,68 @@
++{ stdenv, lib, fetchFromGitHub, fetchurl
++, clang-tools, cmake, bzip2, zlib, expat, boost, git, pandoc, gzip
++, postgresql_12
++, python3, python3Packages, php
++}:
++
++let
++  countryGrid = fetchurl {
++    # Nominatim docs mention https://www.nominatim.org/data/country_grid.sql.gz but it's not a very good URL for pinning
++    url = "https://web.archive.org/web/20220323041006/https://nominatim.org/data/country_grid.sql.gz";
++    sha256 = "sha256-/mY5Oq9WF0klXOv0xh0TqEJeMmuM5QQJ2IxANRZd4Ek=";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "nominatim";
++  version = "4.0.1";
++
++  src = fetchFromGitHub {
++    owner = "osm-search";
++    repo = "Nominatim";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "sha256-sKI/KBKveb5kAWJ7y1xw+ZF1thynr402rJhVjkIdFMo=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    clang-tools
++    git
++    pandoc
++    php
++  ];
++
++  buildInputs = [
++    bzip2
++    zlib
++    expat
++    boost
++    python3
++    # python3Packages.pylint  # We don't want to run pylint because the package could break on pylint bumps which is really annoying.
++    # python3Packages.pytest  # disabled since I can't get it to run tests anyway
++    # python3Packages.behave  # disabled since I can't get it to run tests anyway
++    postgresql_12
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pyyaml
++    python-dotenv
++    psycopg2
++    psutil
++    jinja2
++    PyICU
++    datrie
++  ];
++
++  postPatch = ''
++    mkdir -p ./data
++    ln -s ${countryGrid} ./data/country_osm_grid.sql.gz
++  '';
++
++  meta = with lib; {
++    description = "Search engine for OpenStreetMap data";
++    homepage = "https://nominatim.org/";
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.mausch ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60a0e7918868..4334e96dce08 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1103,6 +1103,8 @@ with pkgs;
+ 
+   midimonster = callPackage ../tools/audio/midimonster { };
+ 
++  nominatim = callPackage ../servers/nominatim { };
++
+   pferd = callPackage ../tools/misc/pferd {};
+ 
+   qFlipper = libsForQt515.callPackage ../tools/misc/qflipper { };
