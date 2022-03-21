@@ -1,41 +1,36 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.DevelPatchPerl: 2.04 -> 2.08
-Date: Mon, 21 Mar 2022 05:23:24 +0000
-Message-ID: <165060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.DevelPatchPerl: 2.04 -> 2.08
+Date: Mon, 21 Mar 2022 05:23:25 +0000
+Message-ID: <165060.patch.f8dfc09c35c5@nixpkgs.nixlore.dev>
+In-Reply-To: <165060@nixpkgs.nixlore.dev>
+References: <165060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165060/commits/f8dfc09c35c5d2a0516892f99c56904d4caba01f
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://metacpan.org/release/BINGOS/Devel-PatchPerl-2.08/source/Changes#L5-52
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165060
-base-commit: 57fefcdf60c4b8d021db89c4d9920ad5541451ff
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d106a1897e42..8c14b875ae85 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5996,10 +5996,10 @@ let
+ 
+   DevelPatchPerl = buildPerlPackage {
+     pname = "Devel-PatchPerl";
+-    version = "2.04";
++    version = "2.08";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/B/BI/BINGOS/Devel-PatchPerl-2.04.tar.gz";
+-      sha256 = "1q8xhz2sdlz2266pjl8j9vcixbhcaxsprmvsx56ra998miayc42p";
++      url = "mirror://cpan/authors/id/B/BI/BINGOS/Devel-PatchPerl-2.08.tar.gz";
++      sha256 = "06bl2qqf5mv53l7k81xgynfx99in5fa8yi3ykn7403r62rqfkik9";
+     };
+     propagatedBuildInputs = [ Filepushd ModulePluggable ];
+     meta = {
