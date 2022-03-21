@@ -1,27 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpwquality: 1.4.2 -> 1.4.4
-Date: Mon, 21 Mar 2022 11:21:53 +0000
-Message-ID: <161652.rc830998992@nixpkgs.nixlore.dev>
-In-Reply-To: <161652.rc830892353@nixpkgs.nixlore.dev>
-References: <161652@nixpkgs.nixlore.dev> <161652.rc830892353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] add misskey package and module
+Date: Mon, 21 Mar 2022 13:33:01 +0000
+Message-ID: <161855.rc831110001@nixpkgs.nixlore.dev>
+In-Reply-To: <161855.rc816427268@nixpkgs.nixlore.dev>
+References: <161855@nixpkgs.nixlore.dev> <161855.rc816427268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#discussion_r830998992
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161855#discussion_r831110001
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpwquality/python-binding-prefix.patch b/pkgs/development/libraries/libpwquality/python-binding-prefix.patch
-> @@ -0,0 +1,13 @@
+> diff --git a/nixos/modules/services/networking/misskey.nix b/nixos/modules/services/networking/misskey.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +--- a/python/Makefile.am
-> ++++ b/python/Makefile.am
-> +@@ -14,7 +14,7 @@ all-local:
-> + 	CFLAGS="${CFLAGS} -fno-strict-aliasing" @PYTHONBINARY@ setup.py build --build-base py$(PYTHONREV)
-> + 
-> + install-exec-local:
-> +-	CFLAGS="${CFLAGS} -fno-strict-aliasing" @PYTHONBINARY@ setup.py build --build-base py$(PYTHONREV) install --prefix=${DESTDIR}${prefix}
-> ++	CFLAGS="${CFLAGS} -fno-strict-aliasing" @PYTHONBINARY@ setup.py build --build-base py$(PYTHONREV) install --prefix=${lib}
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX AF_NETLINK";
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = "@system-service";
+> +        UMask = "0077";
 
-Added something based on `librepo`
+Added `TimeOutSec = 60;` which matches the upstream service file
