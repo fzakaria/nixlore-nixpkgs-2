@@ -1,15 +1,31 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make cudatoolkit 11.x and cudnn 8.x the default major versions [WIP]
-Date: Mon, 21 Mar 2022 21:08:16 +0000
-Message-ID: <164820.c1074419735@nixpkgs.nixlore.dev>
-In-Reply-To: <164820@nixpkgs.nixlore.dev>
-References: <164820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] CODEOWNERS: add @NixOS/systemd for systemd files
+Date: Mon, 21 Mar 2022 21:11:12 +0000
+Message-ID: <164850.rc831546073@nixpkgs.nixlore.dev>
+In-Reply-To: <164850.patch.7c44799cd524@nixpkgs.nixlore.dev>
+References: <164850@nixpkgs.nixlore.dev> <164850.patch.7c44799cd524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164820#issuecomment-1074419735
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850#discussion_r831546073
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the current pytorch version. According to my testing cudnn 7.6 with CUDA 10.2 is the latest version combo that I could get to work. But it sounds like upgrading to cudnn 8.3 is useful for the building latest pytorch? @rehno-lindeque Is there any documentation on the pytorch side of things about what versions of cuDNN/CUDA they support?
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -77,6 +77,12 @@
+>  # NixOS integration test driver
+>  /nixos/lib/test-driver  @tfc
+>  
+> +# Systemd
+> +/nixos/modules/boot/systemd.nix      @NixOS/systemd @Kloenk
+> +/nixos/modules/boot/systemd-*.nix    @NixOS/systemd @Kloenk
+
+`/nixos/modules/boot` doesn't exist. 
+
+`systemd-*.nix` needs to be updated as well since the other PR was merged.
+
+```suggestion
+/nixos/modules/system/boot/systemd.nix      @NixOS/systemd @Kloenk
+/nixos/modules/system/boot/systemd    @NixOS/systemd @Kloenk
+```
