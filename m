@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpwquality: 1.4.2 -> 1.4.4
-Date: Mon, 21 Mar 2022 09:13:59 +0000
-Message-ID: <161652.rc830886798@nixpkgs.nixlore.dev>
-In-Reply-To: <161652.patch.4a2da4208aec@nixpkgs.nixlore.dev>
-References: <161652@nixpkgs.nixlore.dev> <161652.patch.4a2da4208aec@nixpkgs.nixlore.dev>
+Date: Mon, 21 Mar 2022 09:16:16 +0000
+Message-ID: <161652.rc830888743@nixpkgs.nixlore.dev>
+In-Reply-To: <161652.rc830886798@nixpkgs.nixlore.dev>
+References: <161652@nixpkgs.nixlore.dev> <161652.rc830886798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#discussion_r830886798
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#discussion_r830888743
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    license = licenses.gpl2Plus;
 
-At a glance it looks like it is dual-licensed under `BSD-3-Clause OR GPL-2.0-or-later`. Since Nixpkgs cannot currently express that, I would go with the less restrictive licence of the pair.
+on most of the rust MIT OR Apache 2 we put it in the comments `/* or */` so I'll do it this way
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/misc/lscolors/default.nix#L20
