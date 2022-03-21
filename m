@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] treewide: replace createFindlibDestdir with equivalent preInstall hook
-Date: Sun, 20 Mar 2022 10:45:14 +0000
-Message-ID: <124504.closed.1647773114@nixpkgs.nixlore.dev>
-In-Reply-To: <124504@nixpkgs.nixlore.dev>
-References: <124504@nixpkgs.nixlore.dev>
+Subject: Re: kernel NULL pointer dereference with 5.11.21+
+Date: Mon, 21 Mar 2022 14:36:49 +0000
+Message-ID: <124403.c1073979546@nixpkgs.nixlore.dev>
+In-Reply-To: <124403@nixpkgs.nixlore.dev>
+References: <124403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124403#issuecomment-1073979546
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing since there were not much activity + I didn't see the issue for a long time because of switching to unstable channel's kernel. Feel free to reopen if you still see this issue.
