@@ -1,41 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.11] ldns: 1.7.1 -> 1.8.1 (security, backport)
-Date: Mon, 21 Mar 2022 15:04:25 +0000
-Message-ID: <165121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ldns: 1.7.1 -> 1.8.0
+Date: Mon, 21 Mar 2022 15:04:26 +0000
+Message-ID: <165121.patch.6d599ace99a7@nixpkgs.nixlore.dev>
+In-Reply-To: <165121@nixpkgs.nixlore.dev>
+References: <165121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165121/commits/6d599ace99a74f67c917cf58b15c4c9520ec63ce
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #160664.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 5677e477d34f45d5c12be2f39f1f5d471762b495)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165121
-base-commit: 8441cb8a1fc71976d46b5e83d833a8b5c4e1c17f
+ pkgs/development/libraries/ldns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ldns/default.nix b/pkgs/development/libraries/ldns/default.nix
+index 5873e707e7cc..c0e3470f9738 100644
+--- a/pkgs/development/libraries/ldns/default.nix
++++ b/pkgs/development/libraries/ldns/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ldns";
+-  version = "1.7.1";
++  version = "1.8.0";
+ 
+   src = fetchurl {
+     url = "https://www.nlnetlabs.nl/downloads/ldns/${pname}-${version}.tar.gz";
+-    sha256 = "0ac242n7996fswq1a3nlh1bbbhrsdwsq4mx7xq8ffq6aplb4rj4a";
++    sha256 = "sha256-glElB2mAMcN5AulByE3so+2tjPeR58MnWi2Z1OU/jPw=";
+   };
+ 
+   postPatch = ''
