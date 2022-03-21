@@ -1,46 +1,43 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron-cash: 4.2.5 -> 4.2.7
-Date: Mon, 21 Mar 2022 15:06:37 +0000
-Message-ID: <165123.patch.b4c266b8e5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <165123@nixpkgs.nixlore.dev>
-References: <165123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apple-sdk: update comment about frameworks version
+Date: Mon, 21 Mar 2022 15:07:04 +0000
+Message-ID: <165124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165123/commits/b4c266b8e5ebc4b17b9313923fd57d08f1f3f7ed
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165124
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electron-cash/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
-index 16f5673bed1b..7fe091cf7732 100644
---- a/pkgs/applications/misc/electron-cash/default.nix
-+++ b/pkgs/applications/misc/electron-cash/default.nix
-@@ -3,13 +3,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "electron-cash";
--  version = "4.2.5";
-+  version = "4.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "Electron-Cash";
-     repo = "Electron-Cash";
-     rev = version;
--    sha256 = "sha256-ALIrNnhpX46xdQdfJdx/9e/QtdyBEgi5xLrbuOBJR7o=";
-+    sha256 = "sha256-m8a3x5fPSrnrCH30MToT3aKtX35nFUbeerR7ubWgOOI=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -40,6 +40,7 @@ python3Packages.buildPythonApplication rec {
-     keepkey
-     btchip
-     hidapi
-+    pyopenssl
-     pyscard
-     pysatochip
-   ];
+The macOS SDK has been upgraded to 10.12 in #56744. This comment is left unchanged in that update, and the update from 10.9 to 10.10 (And to be precise, no one touched it in the last 7 years).
+
+Honestly I don't think this comment is useful since people should just be looking at [the SDK version](https://github.com/NixOS/nixpkgs/blob/da333c9c8202af773365c08ab10c4f2fd0e99a9e/pkgs/os-specific/darwin/apple-sdk/default.nix#L7), and we might as well just drop it.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165124
+base-commit: da333c9c8202af773365c08ab10c4f2fd0e99a9e
