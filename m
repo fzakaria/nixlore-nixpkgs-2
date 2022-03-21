@@ -1,46 +1,74 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.matklad.rust-analyzer: 0.2.834 -> 0.2.975
-Date: Mon, 21 Mar 2022 07:03:47 +0000
-Message-ID: <165067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docs: document Javascript package updates in nixpkgs
+Date: Mon, 21 Mar 2022 07:03:48 +0000
+Message-ID: <165067.patch.b564c1948a39@nixpkgs.nixlore.dev>
+In-Reply-To: <165067@nixpkgs.nixlore.dev>
+References: <165067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165067/commits/b564c1948a39d298ea49ad51493faf1ed9093fe5
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-1. Add an update script for `vscode-extensions.matklad.rust-analyzer`, mostly taken from the deleted parts of https://github.com/NixOS/nixpkgs/pull/150775
-1. Update `vscode-extensions.matklad.rust-analyzer`
-1. Document (hopefully correctly) the Javascript packages in nixpkgs update procedure
-    - Somewhat counting on [Cunningham's Law](https://en.wikipedia.org/wiki/Ward_Cunningham#%22Cunningham's_Law%22) here :stuck_out_tongue: 
-
-Fixes https://github.com/NixOS/nixpkgs/issues/162010.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165067
-base-commit: 75501aff5a660e09fe1328dc8f6b8900fb6c71d3
+ .../javascript.section.md                     | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index bf5742d6855e..817317804923 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -85,7 +85,7 @@ you will still need to commit the modified version of the lock files, but at lea
+ 
+ each tool has an abstraction to just build the node_modules (dependencies) directory. you can always use the stdenv.mkDerivation with the node_modules to build the package (symlink the node_modules directory and then use the package build command). the node_modules abstraction can be also used to build some web framework frontends. For an example of this see how [plausible](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/plausible/default.nix) is built. mkYarnModules to make the derivation containing node_modules. Then when building the frontend you can just symlink the node_modules directory
+ 
+-## javascript packages inside nixpkgs {#javascript-packages-nixpkgs}
++## Javascript packages inside nixpkgs {#javascript-packages-nixpkgs}
+ 
+ The `pkgs/development/node-packages` folder contains a generated collection of
+ [NPM packages](https://npmjs.com/) that can be installed with the Nix package
+@@ -121,12 +121,14 @@ requires `node-gyp-build`, so [we override](https://github.com/NixOS/nixpkgs/blo
+     };
+ ```
+ 
++### Adding and Updating Javascript packages in nixpkgs
++
+ To add a package from NPM to nixpkgs:
+ 
+ 1. Modify `pkgs/development/node-packages/node-packages.json` to add, update
+     or remove package entries to have it included in `nodePackages` and
+     `nodePackages_latest`.
+-2. Run the script: `cd pkgs/development/node-packages && ./generate.sh`.
++2. Run the script: `./pkgs/development/node-packages/generate.sh`.
+ 3. Build your new package to test your changes:
+     `cd /path/to/nixpkgs && nix-build -A nodePackages.<new-or-updated-package>`.
+     To build against the latest stable Current Node.js version (e.g. 14.x):
+@@ -137,6 +139,26 @@ For more information about the generation process, consult the
+ [README.md](https://github.com/svanderburg/node2nix) file of the `node2nix`
+ tool.
+ 
++To update NPM packages in nixpkgs, run the same `generate.sh` script:
++
++```sh
++./pkgs/development/node-packages/generate.sh
++```
++
++#### Git protocol error
++
++Some packages may have Git dependencies from GitHub specified with `git://`.
++GitHub has
++[disabled unecrypted Git connections](https://github.blog/2021-09-01-improving-git-protocol-security-github/#no-more-unauthenticated-git),
++so you may see the following error when running the generate script:
++`The unauthenticated git protocol on port 9418 is no longer supported`.
++
++Use the following Git configuration to resolve the issue:
++
++```sh
++git config --global url."https://github.com/".insteadOf git://github.com/
++```
++
+ ## Tool specific instructions {#javascript-tool-specific}
+ 
+ ### node2nix {#javascript-node2nix}
