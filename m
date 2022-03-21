@@ -1,34 +1,53 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] desktopToDarwinBundle: Change empty directory test
-Date: Mon, 21 Mar 2022 14:19:04 +0000
-Message-ID: <165112.patch.30e8e0a9a3b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] desktopToDarwinBundle: Implement %k Exec field code
+Date: Mon, 21 Mar 2022 14:19:05 +0000
+Message-ID: <165112.patch.4a749a89c453@nixpkgs.nixlore.dev>
 In-Reply-To: <165112@nixpkgs.nixlore.dev>
 References: <165112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165112/commits/30e8e0a9a3b11e06f0aed76e25ae5fdd73f833de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165112/commits/4a749a89c453551e107567cdf5d80165383b537f
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ls -1 "$iconsdir/"*` listed the source directory for me when the glob
-had no matches. Switching to `-A` circumvents this problem and has the
-added advantage that it cannot run into argument list length limits.
 ---
- pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../setup-hooks/desktop-to-darwin-bundle.sh     | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-index 5bd71764c617..b1364db06107 100644
+index b1364db06107..7ce6c5c82b73 100644
 --- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
 +++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-@@ -163,7 +163,7 @@ convertIconTheme() {
-     }
+@@ -171,6 +171,17 @@ convertIconTheme() {
+     fi
+ }
  
-     iconsdir=$(getIcons "$sharePath" "apps/${iconName}" "$theme")
--    if [[ -n "$(ls -1 "$iconsdir/"*)" ]]; then
-+    if [[ -n "$(ls -A1 "$iconsdir")" ]]; then
-         icnsutil compose --toc "$out/${iconName}.icns" "$iconsdir/"*
++processExecFieldCodes() {
++  local -r file=$1
++  local -r execRaw=$(getDesktopParam "${file}" "Exec")
++  local -r execNoK="${execRaw/\%k/${file}}"
++  local -r exec="${execNoK// %[fFuUic]}"
++  if [[ "$exec" != "$execRaw" ]]; then
++    echo 1>&2 "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
++  fi
++  echo "$exec"
++}
++
+ # For a given .desktop file, generate a darwin '.app' bundle for it.
+ convertDesktopFile() {
+     local -r file=$1
+@@ -180,11 +191,7 @@ convertDesktopFile() {
+     if [[ "$macOSExec" ]]; then
+       local -r exec="$macOSExec"
      else
-         echo "Warning: no icons were found. Creating an empty icon for ${iconName}.icns."
+-      local -r execRaw=$(getDesktopParam "${file}" "Exec")
+-      local -r exec="${execRaw// %[fFuUick]}"
+-      if [[ "$exec" != "$execRaw" ]]; then
+-        echo "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
+-      fi
++      local -r exec=$(processExecFieldCodes "${file}")
+     fi
+     local -r iconName=$(getDesktopParam "${file}" "^Icon")
+     local -r squircle=$(getDesktopParam "${file}" "X-macOS-SquircleIcon")
