@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-color-picker: init at 1.3
-Date: Mon, 21 Mar 2022 19:34:02 +0000
-Message-ID: <164845.merged.1647891242@nixpkgs.nixlore.dev>
-In-Reply-To: <164845@nixpkgs.nixlore.dev>
-References: <164845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cameradar: 5.0.1 -> 5.0.2
+Date: Mon, 21 Mar 2022 19:45:07 +0000
+Message-ID: <165044.r916275013@nixpkgs.nixlore.dev>
+In-Reply-To: <165044@nixpkgs.nixlore.dev>
+References: <165044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164845
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165044#pullrequestreview-916275013
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94411d03cc9daa35e7d07724eb7c23c6b0fbd557.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
