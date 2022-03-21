@@ -1,85 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Apply suggestions from code review
-Date: Mon, 21 Mar 2022 14:32:55 +0000
-Message-ID: <165117.patch.965c88134613@nixpkgs.nixlore.dev>
-In-Reply-To: <165117@nixpkgs.nixlore.dev>
-References: <165117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.wasi32.llvmPackages_{13,14}.libcxxabi: drop unappliable patch
+Date: Mon, 21 Mar 2022 14:33:20 +0000
+Message-ID: <165085.c1073974694@nixpkgs.nixlore.dev>
+In-Reply-To: <165085@nixpkgs.nixlore.dev>
+References: <165085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165117/commits/965c88134613dd51fdd132aa38fb0d6fb6cd26bd
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165085#issuecomment-1073974694
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mupdf/default.nix | 49 +++++++++++++-----------
- 1 file changed, 26 insertions(+), 23 deletions(-)
+(cc @matthewbauer who introduced these for LLVM 8 in a4cfd500044617059d0cfbe804c6814151f7c7e4)
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index cc50387a28e1..2ec1ed2ee4cb 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -58,9 +58,9 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
-     ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
- 
--  nativeBuildInputs =
--    [ pkg-config ] ++ lib.optional (enableGL || enableX11) copyDesktopItems
--                   ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
-+  nativeBuildInputs = [ pkg-config ]
-+    ++ lib.optional (enableGL || enableX11) copyDesktopItems
-+    ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
- 
-   buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
-     ++ lib.optional stdenv.isDarwin xcbuild
-@@ -80,26 +80,29 @@ stdenv.mkDerivation rec {
-     rm -rf thirdparty/{curl,freetype,glfw,harfbuzz,jbig2dec,libjpeg,openjpeg,zlib}
-   '';
- 
--  desktopItems = [ (makeDesktopItem {
--                      name = pname;
--                      desktopName = pname;
--                      comment = meta.description;
--                      icon = "mupdf";
--                      exec = "${pname} %f";
--                      terminal = false;
--                      mimeTypes = [ "application/epub+zip"
--                                    "application/oxps"
--                                    "application/pdf"
--                                    "application/vnd.ms-xpsdocument"
--                                    "application/x-cbz"
--                                    "application/x-pdf"
--                                  ];
--                      categories = [ "Graphics" "Viewer" ];
--                      keywords = [ "mupdf" "comic" "document" "ebook" "viewer"
--                                   "cbz" "epub" "fb2" "pdf" "xps"
--                                 ];
--                    })
--                 ];
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      desktopName = pname;
-+      comment = meta.description;
-+      icon = "mupdf";
-+      exec = "${pname} %f";
-+      terminal = false;
-+      mimeTypes = [
-+        "application/epub+zip"
-+        "application/oxps"
-+        "application/pdf"
-+        "application/vnd.ms-xpsdocument"
-+        "application/x-cbz"
-+        "application/x-pdf"
-+      ];
-+      categories = [ "Graphics" "Viewer" ];
-+      keywords = [
-+        "mupdf" "comic" "document" "ebook" "viewer"
-+        "cbz" "epub" "fb2" "pdf" "xps"
-+      ];
-+    })
-+  ];
- 
-   postInstall = ''
-     mkdir -p "$out/lib/pkgconfig"
+Thanks for fixing this!  Boo for copying forward patches without checking they at the very least apply.  I say this without being brave enough to check that I am not partially responsible :wink:.
+
+Before removing them, do we know what they were for?
+
+Fixing their application is easy, they still apply it's just we need to change the paths (something like 3fa78816b647f66e18da4a07b100f598386cd3e2).  So we can fix the build either way, making the question whether this patch is still useful (and perhaps: how far back did it stop being useful? -- removing it from 12 doesn't break the build, for example).
+
+Looking at the patch, it seems its purpose is to stop LLVM from refusing to build on WASI since it's not recognized/blessed, builds succeeding without it make me doubt its utility... 
+
+The changed file doesn't seem to propagate or end up in the outputs, AFAICT.  Maybe if I go back to when it was introduced that'll be clearer.
+
+(There aren't other WASI build configurations we use/support that this might need these patches, right?)
+
+
+---
+
+Mostly LGTM although I'm curious about the patch, but removing it where it it's not needed would be nice but not necessary.
+(if this unbreaks things for you we can clean house in a separate issue :))
