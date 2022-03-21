@@ -1,30 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] thunderbirdPackages: stop passing in gnused_422
-Date: Mon, 21 Mar 2022 19:48:53 +0000
-Message-ID: <165161.patch.df83570b8e03@nixpkgs.nixlore.dev>
-In-Reply-To: <165161@nixpkgs.nixlore.dev>
-References: <165161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [haskell-updates] haskellPackages.large-hashable: 0.1.0.4 -> unstable-2021-11-01
+Date: Mon, 21 Mar 2022 19:52:28 +0000
+Message-ID: <165083.c1074349647@nixpkgs.nixlore.dev>
+In-Reply-To: <165083@nixpkgs.nixlore.dev>
+References: <165083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161/commits/df83570b8e034d8f3e71f2ffb18862705caf4980
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165083#issuecomment-1074349647
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fff8986f109a..6f291cdd88f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29455,7 +29455,6 @@ with pkgs;
-   thunderbirdPackages = recurseIntoAttrs (callPackage ../applications/networking/mailreaders/thunderbird/packages.nix {
-     callPackage = newScope {
-       inherit (rustPackages) cargo rustc;
--      gnused = gnused_422;
-     };
-   });
- 
+Looks good. Builds fine. Thank you very much!
