@@ -1,39 +1,44 @@
-From: "Jonathan Ringer" <jonringer@users.noreply.github.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "openai: add python3Packages.wandb dependency"
-Date: Mon, 21 Mar 2022 19:00:10 +0000
-Message-ID: <165150.patch.5817a56433b2@nixpkgs.nixlore.dev>
-In-Reply-To: <165150@nixpkgs.nixlore.dev>
-References: <165150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] nixos/klipper: Add Klipper firmware options
+Date: Mon, 21 Mar 2022 19:00:51 +0000
+Message-ID: <165151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165150/commits/5817a56433b25df7a7477fe7bdb71c80759c0afb
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165151
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9d237afebb9363882a30505ed81bbbb8a7090cf6.
----
- pkgs/development/python-modules/openai/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Description of changes
+This adds firmware options to the [klipper service](nixos/modules/services/misc/klipper.nix). It is possible to only build the firmware for the microcontroller or even have NixOS flash it automatically. Also, two helper tools are added:
+- `klipper-genconf`: Generates the necessary firmware config. Internally it just calls `make menuconfig`
+- `klipper-flash`: Enables flashing of the built firmware to the microcontroller. For now, this only supports `avr`, `stm32` and `lpc176x` boards. The other boards require additional tools which have to be built as well which fails as `klipper.src` is only readonly. Help would be here appreciated. The other firmwares should™ be supported with the `enableFlashing` option.
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index a8b65ea58944..4fb744826b79 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -9,7 +9,6 @@
- , pandas-stubs
- , requests
- , tqdm
--, wandb
- 
- # Check dependencies
- , pytest-mock
-@@ -36,7 +35,6 @@ buildPythonPackage rec {
-     pandas-stubs
-     requests
-     tqdm
--    wandb
-   ];
- 
-   pythonImportsCheck = [ "openai" ];
+Unfortunately, I miss the required hardware to test all the firmwares.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165151
+base-commit: 2557f81d7db8d82bc2d2937620082028d1793beb
