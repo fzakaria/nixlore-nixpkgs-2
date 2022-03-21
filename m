@@ -1,15 +1,26 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `bottles`: `2022.2.28-trento-1` -> `2022.3.14-trento-3` & add autoupdate
-Date: Mon, 21 Mar 2022 21:37:52 +0000
-Message-ID: <164136.merged.1647898672@nixpkgs.nixlore.dev>
-In-Reply-To: <164136@nixpkgs.nixlore.dev>
-References: <164136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 1password-gui: 8.5.0 -> 8.6.0
+Date: Mon, 21 Mar 2022 21:50:25 +0000
+Message-ID: <164468.rc831572558@nixpkgs.nixlore.dev>
+In-Reply-To: <164468.rc831522064@nixpkgs.nixlore.dev>
+References: <164468@nixpkgs.nixlore.dev> <164468.rc831522064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164136
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164468#discussion_r831572558
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 830a13399aef77729b81943a840c04411e90364f.
+> diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+> @@ -87,7 +97,13 @@ stdenv.mkDerivation rec {
+>          --replace 'Exec=/opt/1Password/${pname}' 'Exec=${pname}'
+> 
+>        # Polkit file
+> -      install -Dm 0644 -t $out/share/polkit-1/actions com.1password.1Password.policy
+> +      if [ ! -z "$POLICY_OWNERS" ]
+> +      then
+> +        mkdir -p $out/share/polkit-1/actions
+> +        eval "cat <<EOF
+
+Done!
