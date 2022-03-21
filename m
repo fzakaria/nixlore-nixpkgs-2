@@ -1,62 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.11] libressl: 3.4.1 -> 3.4.3, libressl_3_2: add patch for CVE-2022-0778
-Date: Mon, 21 Mar 2022 22:27:57 +0000
-Message-ID: <164881.r916423971@nixpkgs.nixlore.dev>
-In-Reply-To: <164881@nixpkgs.nixlore.dev>
-References: <164881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make cudatoolkit 11.x and cudnn 8.x the default major versions [WIP]
+Date: Mon, 21 Mar 2022 22:28:35 +0000
+Message-ID: <164820.c1074483903@nixpkgs.nixlore.dev>
+In-Reply-To: <164820@nixpkgs.nixlore.dev>
+References: <164820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164881#pullrequestreview-916423971
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164820#issuecomment-1074483903
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It looks like CUDA 10.2 was technically already supposed to be the lower bound for pytorch v1.10
 
-LGTM
+https://github.com/pytorch/pytorch/blob/v1.10.0/README.md#from-source
 
-Result of nixpkgs-review pr 164881 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
-
-- timedoctor    2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test    35 packages built:
-
-- acme-client
-- catgirl
-- citra
-- disnix
-- disnixos
-- dydisnix
-- dysnomia
-- foundationdb (foundationdb61)
-- foundationdb51
-- foundationdb52
-- foundationdb60
-- gmid
-- libressl (libressl_3_4)
-- libressl_3_2
-- lispPackages.nyxt
-- mydumper
-- netcat
-- notemap
-- nyxt
-- openntpd (openntpd_nixos)
-- opensmtpd
-- pounce
-- python38Packages.foundationdb51
-- python38Packages.foundationdb52
-- python38Packages.foundationdb60
-- python38Packages.foundationdb61
-- python39Packages.foundationdb51
-- python39Packages.foundationdb52
-- python39Packages.foundationdb60
-- python39Packages.foundationdb61
-- sacc
-- telescope
-- tests.trivial-builders.references
-- twa
-- wasm-pack
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+> * [NVIDIA CUDA](https://developer.nvidia.com/cuda-downloads) 10.2 or above
+> * [NVIDIA cuDNN](https://developer.nvidia.com/cudnn) v7 or above
+> * [Compiler](https://gist.github.com/ax3l/9489132) compatible with CUDA Note: You could refer to the [cuDNN Support Matrix](https://docs.nvidia.com/deeplearning/cudnn/pdf/cuDNN-Support-Matrix.pdf) for cuDNN versions with the various supported CUDA, CUDA driver and NVIDIA hardwares
