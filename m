@@ -1,17 +1,19 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: 1.5.1600 -> 1.5.1615
-Date: Mon, 21 Mar 2022 18:57:30 +0000
-Message-ID: <165147.r916224805@nixpkgs.nixlore.dev>
-In-Reply-To: <165147@nixpkgs.nixlore.dev>
-References: <165147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "openai: add python3Packages.wandb dependency"
+Date: Mon, 21 Mar 2022 19:00:09 +0000
+Message-ID: <165150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165147#pullrequestreview-916224805
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165150
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#161725
 
-Reviewed-by: unclechu <unclechu@users.noreply.github.com>
+Breaks package for darwin users.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165150
+base-commit: 9d237afebb9363882a30505ed81bbbb8a7090cf6
