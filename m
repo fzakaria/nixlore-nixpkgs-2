@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 98 uses incorrect wmclass
-Date: Mon, 21 Mar 2022 13:30:22 +0000
-Message-ID: <165107.c1073900178@nixpkgs.nixlore.dev>
-In-Reply-To: <165107@nixpkgs.nixlore.dev>
-References: <165107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.14.0 -> 0.15.0
+Date: Mon, 21 Mar 2022 13:30:51 +0000
+Message-ID: <165076.c1073900702@nixpkgs.nixlore.dev>
+In-Reply-To: <165076@nixpkgs.nixlore.dev>
+References: <165076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165107#issuecomment-1073900178
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165076#issuecomment-1073900702
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like Arch, which prompted the change, sets `MOZ_APP_REMOTINGNAME` at build time:
+the version for `go.mod` is for "The minimum version of Go required to compile packages in this module."
 
-https://github.com/archlinux/svntogit-packages/blob/f067fdeb7a391dfe955db8b65629d4ef85d6dfbb/trunk/PKGBUILD#L72
+https://go.dev/doc/modules/gomod-ref#go
+
+If this builds on `1.17` they're welcome to use `1.18` to build it in their CI but until they use breaking features such as generics the `go.mod` should really stay at `1.17`
