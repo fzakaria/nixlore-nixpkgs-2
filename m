@@ -1,15 +1,17 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk-bootstrap: disable gtkSupport
-Date: Sun, 20 Mar 2022 13:00:19 +0000
-Message-ID: <162083.closed.1647781219@nixpkgs.nixlore.dev>
-In-Reply-To: <162083@nixpkgs.nixlore.dev>
-References: <162083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio: 2022-02-24T22-12-01Z -> 2022-03-17T06-34-49Z
+Date: Mon, 21 Mar 2022 22:24:58 +0000
+Message-ID: <162207.r916421690@nixpkgs.nixlore.dev>
+In-Reply-To: <162207@nixpkgs.nixlore.dev>
+References: <162207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162083
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162207#pullrequestreview-916421690
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
