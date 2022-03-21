@@ -1,15 +1,21 @@
-From: "robintown" <robintown@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] linux: Enable BPF_UNPRIV_DEFAULT_OFF in 5.15
-Date: Mon, 21 Mar 2022 17:07:19 +0000
-Message-ID: <165122.c1074169906@nixpkgs.nixlore.dev>
-In-Reply-To: <165122@nixpkgs.nixlore.dev>
-References: <165122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_latest: 5.16.14 -> 5.17
+Date: Mon, 21 Mar 2022 17:10:16 +0000
+Message-ID: <165086.r916084012@nixpkgs.nixlore.dev>
+In-Reply-To: <165086@nixpkgs.nixlore.dev>
+References: <165086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165122#issuecomment-1074169906
-X-GitHub-Login: robintown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165086#pullrequestreview-916084012
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apologies, it's added now
+Approved.
+
+Builds and works :3
+
+Booted into NixOS with 5.17; haven't noticed any issues after a bit of usage (programming/building) and gaming (steam/proton).
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
