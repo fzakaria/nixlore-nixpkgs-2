@@ -1,41 +1,100 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_latest: 5.16.14 -> 5.17
-Date: Mon, 21 Mar 2022 09:14:15 +0000
-Message-ID: <165086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_latest: 5.16.14 -> 5.17
+Date: Mon, 21 Mar 2022 09:14:16 +0000
+Message-ID: <165086.patch.6824cfc9a9b1@nixpkgs.nixlore.dev>
+In-Reply-To: <165086@nixpkgs.nixlore.dev>
+References: <165086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165086/commits/6824cfc9a9b10cf4cc3c0b1dcb651439c550dcf3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I'm doing some further work to update some out-of-tree modules, mark others as broken, etc. (see my last few PRs), but will not be blocking this PR for anything out-of-tree.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165086
-base-commit: 8ce16fcf62095c4a0faab25f27dc3698214ad6c6
+ pkgs/os-specific/linux/kernel/linux-5.17.nix | 18 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                   |  2 ++
+ pkgs/top-level/linux-kernels.nix             | 10 +++++++++-
+ 3 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/kernel/linux-5.17.nix
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.17.nix b/pkgs/os-specific/linux/kernel/linux-5.17.nix
+new file mode 100644
+index 000000000000..f05ab1486aba
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/linux-5.17.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPackages, fetchurl, perl, buildLinux, nixosTests, modDirVersionArg ? null, ... } @ args:
++
++with lib;
++
++buildLinux (args // rec {
++  version = "5.17";
++
++  # modDirVersion needs to be x.y.z, will automatically add .0 if needed
++  modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
++
++  # branchVersion needs to be x.y
++  extraMeta.branch = versions.majorMinor version;
++
++  src = fetchurl {
++    url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
++    sha256 = "sha256-VV/vYd3bWRqD1i3QTiUnkvmvS6nvFGg/ZIQORvogsbE=";
++  };
++} // (args.argsOverride or { }))
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1df589661cfe..f27c853d24bd 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -638,6 +638,7 @@ mapAliases ({
+   linuxPackages_5_10 = linuxKernel.packages.linux_5_10;
+   linuxPackages_5_15 = linuxKernel.packages.linux_5_15;
+   linuxPackages_5_16 = linuxKernel.packages.linux_5_16;
++  linuxPackages_5_17 = linuxKernel.packages.linux_5_17;
+   linuxPackages_5_4 = linuxKernel.packages.linux_5_4;
+   linuxPackages_hardkernel_4_14 = linuxKernel.packages.hardkernel_4_14;
+   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
+@@ -655,6 +656,7 @@ mapAliases ({
+   linux_5_10 = linuxKernel.kernels.linux_5_10;
+   linux_5_15 = linuxKernel.kernels.linux_5_15;
+   linux_5_16 = linuxKernel.kernels.linux_5_16;
++  linux_5_17 = linuxKernel.kernels.linux_5_17;
+   linux_5_4 = linuxKernel.kernels.linux_5_4;
+   linux_mptcp_95 = linuxKernel.kernels.linux_mptcp_95;
+   linux_rpi0 = linuxKernel.kernels.linux_rpi1;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index dedb8f015fc4..e73b5ebda1d2 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -166,6 +166,13 @@ in {
+       ];
+     };
+ 
++    linux_5_17 = callPackage ../os-specific/linux/kernel/linux-5.17.nix {
++      kernelPatches = [
++        kernelPatches.bridge_stp_helper
++        kernelPatches.request_key_helper
++      ];
++    };
++
+     linux_testing = let
+       testing = callPackage ../os-specific/linux/kernel/linux-testing.nix {
+         kernelPatches = [
+@@ -485,6 +492,7 @@ in {
+     linux_5_10 = recurseIntoAttrs (packagesFor kernels.linux_5_10);
+     linux_5_15 = recurseIntoAttrs (packagesFor kernels.linux_5_15);
+     linux_5_16 = recurseIntoAttrs (packagesFor kernels.linux_5_16);
++    linux_5_17 = recurseIntoAttrs (packagesFor kernels.linux_5_17);
+   };
+ 
+   rtPackages = {
+@@ -529,7 +537,7 @@ in {
+   packageAliases = {
+     linux_default = if stdenv.hostPlatform.isi686 then packages.linux_5_10 else packages.linux_5_15;
+     # Update this when adding the newest kernel major version!
+-    linux_latest = packages.linux_5_16;
++    linux_latest = packages.linux_5_17;
+     linux_mptcp = packages.linux_mptcp_95;
+     linux_rt_default = packages.linux_rt_5_4;
+     linux_rt_latest = packages.linux_rt_5_10;
