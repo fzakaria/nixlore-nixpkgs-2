@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.46 -> 0.48
-Date: Fri, 18 Mar 2022 15:33:18 +0000
-Message-ID: <159222.closed.1647617598@nixpkgs.nixlore.dev>
-In-Reply-To: <159222@nixpkgs.nixlore.dev>
-References: <159222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunistring: 0.9.10 -> 1.0
+Date: Mon, 21 Mar 2022 09:58:44 +0000
+Message-ID: <159459.c1073703184@nixpkgs.nixlore.dev>
+In-Reply-To: <159459@nixpkgs.nixlore.dev>
+References: <159459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159222
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159459#issuecomment-1073703184
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@reckenrode nixpkgs-review might not work well on mass rebuilds. Maybe try to build some sample packages instead that uses this dependency.
