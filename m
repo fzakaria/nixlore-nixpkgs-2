@@ -1,49 +1,79 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/12]_firefox:_spring_cleaning_=F0=9F=A6=8A?=
-Date: Mon, 21 Mar 2022 19:48:41 +0000
-Message-ID: <165161@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] firefox: unpin autoconf & icu, drop yasm
+Date: Mon, 21 Mar 2022 19:48:42 +0000
+Message-ID: <165161.patch.350f1345a7ae@nixpkgs.nixlore.dev>
+In-Reply-To: <165161@nixpkgs.nixlore.dev>
+References: <165161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161/commits/350f1345a7ae141afdd4bb1eddc2baf67313ef5f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-Lots, best to check the commits one by one, the last one reformats things quite a bit, so the overall diff is a bit noisy.
-
-Tested on x86_64-linux w/ sway/pipewire and everything performs as usual.
-
-Things to test:
-- I enabled the necko wifi scanner, which should improve geolocation support by relying on NetworkManager to provide a list of visible BSSIDs
-  - For some reason geolocation doesn't work at all for me :thinking:
-  - Requested a Mozilla API key for us, not sure if that will pan out in short time
-- Check whether #165107 is fixed (on GNOME?)
-- Other consumers of `common.nix`: Thunderbird & Librewolf
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Let's not be the package that is stuck on arbitrarily old dependency
+versions that should be removed anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165161
-base-commit: d5f325f761e6b07e199e7f1f2906397c5da16947
+ .../networking/browsers/firefox/common.nix    | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 019c623e100a..779cfb92d88b 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -7,11 +7,11 @@
+ { lib, stdenv, pkg-config, pango, perl, python3, zip
+ , libjpeg, zlib, dbus, dbus-glib, bzip2, xorg
+ , freetype, fontconfig, file, nspr, nss
+-, yasm, libGLU, libGL, sqlite, unzip, makeWrapper
++, libGLU, libGL, sqlite, unzip, makeWrapper
+ , hunspell, libevent, libstartup_notification
+ , libvpx
+-, icu70, libpng, glib, pciutils
+-, autoconf213, which, gnused, rustPackages, rustPlatform
++, icu, libpng, glib, pciutils
++, autoconf, which, gnused, rustPackages, rustPlatform
+ , rust-cbindgen, nodejs, nasm, fetchpatch
+ , gnum4
+ , gtk3, wrapGAppsHook
+@@ -157,18 +157,14 @@ buildStdenv.mkDerivation ({
+     gnum4 gtk3 perl zip libjpeg zlib bzip2
+     dbus dbus-glib pango freetype fontconfig xorg.libXi xorg.libXcursor
+     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
+-    xorg.pixman yasm libGLU libGL
++    xorg.pixman libGLU libGL
+     xorg.xorgproto
+     xorg.libXdamage
+     xorg.libXext
+     xorg.libXtst
+-    libevent libstartup_notification /* cairo */
++    libevent libstartup_notification
+     libpng glib
+-    nasm icu70 libvpx
+-    # >= 66 requires nasm for the AV1 lib dav1d
+-    # yasm can potentially be removed in future versions
+-    # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+-    # https://groups.google.com/forum/#!msg/mozilla.dev.platform/o-8levmLU80/SM_zQvfzCQAJ
++    nasm icu libvpx
+     nspr nss
+   ]
+   ++ lib.optional  alsaSupport alsa-lib
+@@ -193,7 +189,7 @@ buildStdenv.mkDerivation ({
+ 
+   nativeBuildInputs =
+     [
+-      autoconf213
++      autoconf
+       cargo
+       gnused
+       llvmPackages.llvm # llvm-objdump
+@@ -220,7 +216,7 @@ buildStdenv.mkDerivation ({
+     rm -f configure
+     rm -f js/src/configure
+     rm -f .mozconfig*
+-    # this will run autoconf213
++    # this will run autoconf
+     configureScript="$(realpath ./mach) configure"
+     export MOZBUILD_STATE_PATH=$(pwd)/mozbuild
+ 
