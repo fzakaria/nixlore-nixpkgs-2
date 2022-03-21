@@ -1,17 +1,15 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make cudatoolkit 11.x and cudnn 8.x the default major versions [WIP]
-Date: Mon, 21 Mar 2022 23:17:41 +0000
-Message-ID: <164820.c1074515981@nixpkgs.nixlore.dev>
-In-Reply-To: <164820@nixpkgs.nixlore.dev>
-References: <164820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cleo: 0.8.1 -> 1.0.0a4
+Date: Mon, 21 Mar 2022 23:46:33 +0000
+Message-ID: <164677.merged.1647906393@nixpkgs.nixlore.dev>
+In-Reply-To: <164677@nixpkgs.nixlore.dev>
+References: <164677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164820#issuecomment-1074515981
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164677
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like nvidia does have a [Download cuDNN v7.6.5 (November 18th, 2019), for CUDA 10.2](https://developer.nvidia.com/rdp/cudnn-archive#a-collapse765-102).
-
-But I'm going to keep pushing on this v8.3 upgrade for now and see if I can figure it out. (Just trying the pytorch 1.10 build against it now myself)
+Merged into master as 35e23aa9dca40519cec9a07e327afa50ed6ae540.
