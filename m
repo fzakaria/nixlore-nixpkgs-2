@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Stop premature warnings, including `nix.settings` migration
-Date: Mon, 21 Mar 2022 13:00:17 +0000
-Message-ID: <163451.rc831076777@nixpkgs.nixlore.dev>
-In-Reply-To: <163451.patch.1eb627c4cf62@nixpkgs.nixlore.dev>
-References: <163451@nixpkgs.nixlore.dev> <163451.patch.1eb627c4cf62@nixpkgs.nixlore.dev>
+Date: Mon, 21 Mar 2022 13:45:53 +0000
+Message-ID: <163451.rc831124021@nixpkgs.nixlore.dev>
+In-Reply-To: <163451.rc831076777@nixpkgs.nixlore.dev>
+References: <163451@nixpkgs.nixlore.dev> <163451.rc831076777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163451#discussion_r831076777
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163451#discussion_r831124021
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +      */
 > +    warnWhenRead ? true
 
-This feels like a kludge to me. While I agree that we should hold nixpkgs to a higher standard it seems that this is bound to have false positive because "intended for reading by user modules" isn't a well defined concept. And if this is going to have false-positives what is the point of this change.
+> 1. It doesn't catch writes
 
-I understand that we don't have a great way to tell where the reader is but maybe this would be better suited by a lint on the nixpkgs repo. But I don't think we have any tools that can reliably statically detect accesses to a particular path.
+It always catches writes, as soon as the old option is unsupported. That's what the `doRename` `warn` parameter does.
 
-But basically since 1. It doesn't catch writes and 2. it will have false positives I'm tempted to prefer that we don't try to be smart here and just don't warn.
+> 2. it will have false positives
+
+This is a good point. I figured read usage is such a rare case that we could keep the old behavior, but we shouldn't, because we'll get it wrong at some point.
+
+> just don't warn
+
+Done.
