@@ -1,17 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitkraken: 8.3.0 -> 8.3.3
-Date: Mon, 21 Mar 2022 18:20:50 +0000
-Message-ID: <162753.c1074259132@nixpkgs.nixlore.dev>
-In-Reply-To: <162753@nixpkgs.nixlore.dev>
-References: <162753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-unwrapped: 1.1.77.643.g3c4c6fc6 -> 1.1.80.699.gc3dac750
+Date: Mon, 21 Mar 2022 20:05:12 +0000
+Message-ID: <162759.merged.1647893112@nixpkgs.nixlore.dev>
+In-Reply-To: <162759@nixpkgs.nixlore.dev>
+References: <162759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162753#issuecomment-1074259132
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162759
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asjur there's a new version `8.3.3`
-
-<https://support.gitkraken.com/release-notes/current>
+Merged into master as cfc6f1cea8c21b8c6a0dbab2ed5480bef5ba0005.
