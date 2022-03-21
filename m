@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luksroot: blockers for 21.05
-Date: Sat, 19 Mar 2022 22:32:09 +0000
-Message-ID: <117449.c1073122430@nixpkgs.nixlore.dev>
-In-Reply-To: <117449@nixpkgs.nixlore.dev>
-References: <117449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
+Date: Mon, 21 Mar 2022 05:39:45 +0000
+Message-ID: <117126.c1073503249@nixpkgs.nixlore.dev>
+In-Reply-To: <117126@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117449#issuecomment-1073122430
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#issuecomment-1073503249
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this issue still relevant? The 21.05 release seems to be released without these PRs merged so I guess we don't need this tracking issue anymore and can keep the PRs?
+cc @erictapen
