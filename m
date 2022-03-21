@@ -1,41 +1,48 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qtpy: 2.0.0 -> 2.0.1
-Date: Mon, 21 Mar 2022 18:23:33 +0000
-Message-ID: <165144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qtpy: 2.0.0 -> 2.0.1
+Date: Mon, 21 Mar 2022 18:23:34 +0000
+Message-ID: <165144.patch.4be3282668a9@nixpkgs.nixlore.dev>
+In-Reply-To: <165144@nixpkgs.nixlore.dev>
+References: <165144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165144/commits/4be3282668a9f5f896c9bdf7aeaa5f82090b033a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump, need this for another bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165144
-base-commit: 47363ef04f20560adabc13dddf1bea28afe33dd8
+ pkgs/development/python-modules/qtpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
+index 5c4984ca3f81..6c574c47e755 100644
+--- a/pkgs/development/python-modules/qtpy/default.nix
++++ b/pkgs/development/python-modules/qtpy/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "QtPy";
+-  version = "2.0.0";
++  version = "2.0.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "777e333df4d711b2ec9743117ab319dadfbd743a5a0eee35923855ca3d35cd9d";
++    sha256 = "13zbhnl2rm30xafwrzfwdb4mjp7gk4s9h2xagbf83pnjzczhgzdd";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "Abstraction layer for PyQt5/PyQt4/PySide2/PySide";
++    description = "Abstraction layer for PyQt5/PyQt6/PySide2/PySide6";
+     homepage = "https://github.com/spyder-ide/qtpy";
+     license = licenses.mit;
+   };
