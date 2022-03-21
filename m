@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-output-monitor: 1.1.2.1 -> 1.1.3.0
-Date: Mon, 21 Mar 2022 22:36:40 +0000
-Message-ID: <165185.patch.46d500e8c9d3@nixpkgs.nixlore.dev>
-In-Reply-To: <165185@nixpkgs.nixlore.dev>
-References: <165185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix cross compilation
+Date: Mon, 21 Mar 2022 22:37:43 +0000
+Message-ID: <165074.c1074489998@nixpkgs.nixlore.dev>
+In-Reply-To: <165074@nixpkgs.nixlore.dev>
+References: <165074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165185/commits/46d500e8c9d373f0c288020b1bcfefc38273f0f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165074#issuecomment-1074489998
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/nix-output-monitor/generated-package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry-picked to master for testing)
 
-diff --git a/pkgs/tools/nix/nix-output-monitor/generated-package.nix b/pkgs/tools/nix/nix-output-monitor/generated-package.nix
-index 9f4d4b5042b7..c95b839b4f63 100644
---- a/pkgs/tools/nix/nix-output-monitor/generated-package.nix
-+++ b/pkgs/tools/nix/nix-output-monitor/generated-package.nix
-@@ -38,10 +38,10 @@
- }:
- mkDerivation {
-   pname = "nix-output-monitor";
--  version = "1.1.2.1";
-+  version = "1.1.3.0";
-   src = fetchzip {
--    url = "https://github.com/maralorn/nix-output-monitor/archive/refs/tags/v1.1.2.1.tar.gz";
--    sha256 = "00jn963jskyqnwvbvn5x0z92x2gv105p5h8m13nlmr90lj4axynx";
-+    url = "https://github.com/maralorn/nix-output-monitor/archive/refs/tags/v1.1.3.0.tar.gz";
-+    sha256 = "085phr84m0b056mj3c09gzcwv7b1wax7nhsg2qscahfz0q8f4ym7";
-   };
-   isLibrary = true;
-   isExecutable = true;
+`pkgsCross.aarch64-multiplatform.nodejs-17_x` on nixos x86_64:
+
+```
+configure: error: argument --dest-cpu: invalid choice: 'aarch64' (choose from 'arm', 'arm64', 'ia32', 'mips', 'mipsel', 'mips64el', 'ppc', 'ppc64', 'x64', 'x86', 'x86_64', 's390x', 'riscv64', 'loong64')
+```
