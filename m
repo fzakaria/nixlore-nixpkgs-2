@@ -1,17 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mips64: have mips64el chips auto-detect abi=n64
-Date: Mon, 21 Mar 2022 01:24:07 +0000
-Message-ID: <161159.c1073402084@nixpkgs.nixlore.dev>
-In-Reply-To: <161159@nixpkgs.nixlore.dev>
-References: <161159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mips64el support
+Date: Mon, 21 Mar 2022 08:44:41 +0000
+Message-ID: <161158.rc830864445@nixpkgs.nixlore.dev>
+In-Reply-To: <161158.rc830671485@nixpkgs.nixlore.dev>
+References: <161158@nixpkgs.nixlore.dev> <161158.rc830671485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161159#issuecomment-1073402084
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#discussion_r830864445
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: Unknown CPU type: mipsisa32r6
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -93,6 +93,26 @@ rec {
+>      config = "mipsel-unknown-linux-gnu";
+>    } // platforms.fuloong2f_n32;
+>  
+> +  # MIPS ABI table transcribed from here: https://wiki.debian.org/Multiarch/Tuples
+> +
+> +  # can execute on 32bit chip
+> +  mips-linux-gnu                = { config = "mips-linux-gnu";                } // platforms.gcc_mips32r2_o32;
 
-This is not expected to evaluate, as explained [here](https://github.com/NixOS/nixpkgs/pull/161158#discussion_r830702923) and [here](https://github.com/NixOS/nixpkgs/pull/161158#discussion_r830704344).
+I don't see the point of having a tuple that cannot be tested in any way. This sounds like deadcode to me. It should have at least a comment stating that it cannot be used yet.
