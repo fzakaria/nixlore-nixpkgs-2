@@ -1,31 +1,46 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/networking/n8n/default.nix
-Date: Mon, 21 Mar 2022 07:02:21 +0000
-Message-ID: <165066.patch.0ef8bc35d4b5@nixpkgs.nixlore.dev>
-In-Reply-To: <165066@nixpkgs.nixlore.dev>
-References: <165066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.matklad.rust-analyzer: 0.2.834 -> 0.2.975
+Date: Mon, 21 Mar 2022 07:03:47 +0000
+Message-ID: <165067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165066/commits/0ef8bc35d4b5fda2d483c84f0d3bc36763241f61
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165067
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/n8n/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
-index b0865df31a41..72b4c7720480 100644
---- a/pkgs/applications/networking/n8n/default.nix
-+++ b/pkgs/applications/networking/n8n/default.nix
-@@ -19,7 +19,7 @@ nodePackages.n8n.override {
-     maintainers = with maintainers; [ freezeboy k900 ];
-     license = {
-       fullName = "Sustainable Use License";
--      url = "https://github.com/n8n-io/n8n/blob/fa7b12c3a3e81b86c76b6490b0d6e4f81115ded8/LICENSE.md";
-+      url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
-       free = false;
-       # only free to redistribute "for non-commercial purposes"
-       redistributable = false;
+1. Add an update script for `vscode-extensions.matklad.rust-analyzer`, mostly taken from the deleted parts of https://github.com/NixOS/nixpkgs/pull/150775
+1. Update `vscode-extensions.matklad.rust-analyzer`
+1. Document (hopefully correctly) the Javascript packages in nixpkgs update procedure
+    - Somewhat counting on [Cunningham's Law](https://en.wikipedia.org/wiki/Ward_Cunningham#%22Cunningham's_Law%22) here :stuck_out_tongue: 
+
+Fixes https://github.com/NixOS/nixpkgs/issues/162010.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165067
+base-commit: 75501aff5a660e09fe1328dc8f6b8900fb6c71d3
