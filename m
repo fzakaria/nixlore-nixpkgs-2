@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ysangkok" <ysangkok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages/boto: enable Python 3.9
-Date: Mon, 21 Mar 2022 12:27:01 +0000
-Message-ID: <164072.c1073831197@nixpkgs.nixlore.dev>
-In-Reply-To: <164072@nixpkgs.nixlore.dev>
-References: <164072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove unnecessary overrides
+Date: Mon, 21 Mar 2022 13:08:09 +0000
+Message-ID: <164529.c1073873932@nixpkgs.nixlore.dev>
+In-Reply-To: <164529@nixpkgs.nixlore.dev>
+References: <164529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164072#issuecomment-1073831197
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164529#issuecomment-1073873932
+X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it owuld be nice to see this upstream.. unfortunately it's been abandoned since 2018
+@sternenseemann I have set `NIX_PATH` accordingly, and it I have errors, it saw them. So I think it loaded the local nixpkgs as intended. But thank you for the tips.
