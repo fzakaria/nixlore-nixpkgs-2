@@ -1,23 +1,29 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use redis.servers
-Date: Sun, 20 Mar 2022 22:07:44 +0000
-Message-ID: <160913.c1073358339@nixpkgs.nixlore.dev>
-In-Reply-To: <160913@nixpkgs.nixlore.dev>
-References: <160913@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: ldns-1.7.1: 2 advisories [7.5]
+Date: Mon, 21 Mar 2022 03:57:11 +0000
+Message-ID: <160664.c1073460100@nixpkgs.nixlore.dev>
+In-Reply-To: <160664@nixpkgs.nixlore.dev>
+References: <160664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160913#issuecomment-1073358339
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160664#issuecomment-1073460100
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just looked into the [Mastodon docs](https://docs.joinmastodon.org/admin/backups/) and to me it looks like losing the Redis db isn't much of a big deal?
+Looks like we should backport/cherry-pick:
 
-> Losing the Redis database is almost harmless: The only irrecoverable data will be the contents of the Sidekiq queues and scheduled retries of previously failed jobs. The home and list feeds are stored in Redis, but can be regenerated with tootctl.
+5677e477d34f45d5c12be2f39f1f5d471762b495
+and
+84c77b4620484c7f524ecc5e1acebec0128de5ed
 
-Considering this, I'd propose we add release notes about the change, but do nothing more about it. We could add @Izorkin [snippet](https://github.com/NixOS/nixpkgs/pull/160913#issuecomment-1052120775) to the release notes. But I'm against adding any migration logic to the module. I'm especially against any new options, as they'd need to be deprecated in the future and that always complicates things.
+Searching, I don't see any fallout from these changes, but that's a weak indicator and I should go to bed :).
 
-> Should change services Redis DB username from `redis` to `mastodon` or `redis-mastodon` ?
+The [ChangeLog](https://github.com/NLnetLabs/ldns/blob/1.8.1/Changelog) for 1.8.1 and 1.8.0 don't mention any cause for concern or incompatibility.
 
-Let's just leave it blank and use the default? [That would be `redis-mastodon`.](https://search.nixos.org/options?channel=unstable&show=services.redis.servers.%3Cname%3E.user&from=0&size=50&sort=relevance&type=packages&query=redis+user)
+I think it's safe to pick these, assuming the build-test works :+1: (just to be sure).
+
+I'm not sure, apologies, the protocol for doing this, does anyone know mind helping with this? (PR to 21.11? bots to do the pick work?).  Otherwise I'll get to it soon after looking around for how that's done or who I bother.
+
+EDIT: found the information.  I tried labeling the first PR but it didn't trigger the bot in the time I waited (not long), and seems better to do the two upgrades together anyway, so just made the PR directly (see below).
