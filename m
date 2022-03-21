@@ -1,17 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: build nodejs modules with fetchYarnDeps
-Date: Mon, 21 Mar 2022 03:46:13 +0000
-Message-ID: <165017.c1073456319@nixpkgs.nixlore.dev>
-In-Reply-To: <165017@nixpkgs.nixlore.dev>
-References: <165017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
+Date: Mon, 21 Mar 2022 03:52:56 +0000
+Message-ID: <164943.rc830739813@nixpkgs.nixlore.dev>
+In-Reply-To: <164943.rc830720539@nixpkgs.nixlore.dev>
+References: <164943@nixpkgs.nixlore.dev> <164943.rc830720539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165017#issuecomment-1073456319
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r830739813
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you squash the two commits into one, or is there a reason for the separation?
+> diff --git a/nixos/tests/systemd-initrd.nix b/nixos/tests/systemd-initrd.nix
+> @@ -0,0 +1,11 @@
+> [...]
+> +  name = "systemd-initrd";
+> +
+> +  machine = { pkgs, ... }: {
+> +    boot.initrd.systemd.enable = true;
+> +  };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("basic.target")
 
-Separated commits to make it easier to view changes.
+I've added such a test
