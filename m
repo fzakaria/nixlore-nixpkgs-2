@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: build nodejs modules with fetchYarnDeps
-Date: Mon, 21 Mar 2022 11:38:35 +0000
-Message-ID: <165017.merged.1647862715@nixpkgs.nixlore.dev>
-In-Reply-To: <165017@nixpkgs.nixlore.dev>
-References: <165017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] CODEOWNERS: add @NixOS/systemd for systemd files
+Date: Mon, 21 Mar 2022 11:49:01 +0000
+Message-ID: <164850.c1073799452@nixpkgs.nixlore.dev>
+In-Reply-To: <164850@nixpkgs.nixlore.dev>
+References: <164850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165017
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850#issuecomment-1073799452
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04efb0c252886f790234e001a0babf5fea1c3c76.
+I added @Mic92 and @Kloenk to the `NixOS/systemd` team, they also are a maintainer of the `systemd` package.
+
+I'd personally prefer if we wouldn't need to manually maintain a list of usernames, it feels quite laborious.
