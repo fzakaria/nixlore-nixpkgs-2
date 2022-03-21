@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-protobuf: 3.19.12 -> 3.19.14
-Date: Mon, 21 Mar 2022 13:09:46 +0000
-Message-ID: <165106.patch.bf3e826d7c25@nixpkgs.nixlore.dev>
-In-Reply-To: <165106@nixpkgs.nixlore.dev>
-References: <165106@nixpkgs.nixlore.dev>
+Subject: Firefox 98 uses incorrect wmclass
+Date: Mon, 21 Mar 2022 13:14:14 +0000
+Message-ID: <165107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165106/commits/bf3e826d7c254331be91cbcc6f719b3b3a953fbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165107
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-protobuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Firefox 98 sets `firefox-default` as wmclass for its windows. This does not match the implicit wmclass of the desktop file (`firefox`), making GNOME dissociate them from the launcher icons.
 
-diff --git a/pkgs/development/python-modules/types-protobuf/default.nix b/pkgs/development/python-modules/types-protobuf/default.nix
-index 1055a91b675d..a4d8d7ccf7b0 100644
---- a/pkgs/development/python-modules/types-protobuf/default.nix
-+++ b/pkgs/development/python-modules/types-protobuf/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-protobuf";
--  version = "3.19.12";
-+  version = "3.19.14";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-sCIkc0dHEhmsvi/mjS82I9eIJS6Z6blzWLerkE0ming=";
-+    sha256 = "sha256-ANWbHgfICPLwPGyouksHcoFYW7KBSKMCDPv37F/H+4Y=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+
+1. Rebuild GNOME session with Firefox 98 (have Firefox pinned in the panel)
+2. Start Firefox
+3. Notice there are two Firefox icons in the panel.
+
+### Expected behavior
+Firefox windows should re-use the launcher icons.
+
+### Additional context
+Looks like `RemotingName=firefox-default` in `${firefox.unwrapped}/lib/firefox/application.ini` might something to do with it (it was `RemotingName=firefox` previously). Likely originating from this bug https://bugzilla.mozilla.org/show_bug.cgi?id=1530052.
+
+### Notify maintainers
+cc @buckley310 @K900 who talked about this on Matrix
+cc @mweinelt who updated it in https://github.com/NixOS/nixpkgs/pull/163197
+
+### Metadata
+
+NixOS unstable 9bc841fec1c0e8b9772afa29f934d2c7ce57da8e
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165107
