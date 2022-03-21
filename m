@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Fix a segfault when undefining a domain
-Date: Mon, 21 Mar 2022 16:45:58 +0000
-Message-ID: <164907.merged.1647881158@nixpkgs.nixlore.dev>
-In-Reply-To: <164907@nixpkgs.nixlore.dev>
-References: <164907@nixpkgs.nixlore.dev>
+Subject: Re: qtwebengine fails to compile on master
+Date: Mon, 21 Mar 2022 16:53:47 +0000
+Message-ID: <164738.c1074155496@nixpkgs.nixlore.dev>
+In-Reply-To: <164738@nixpkgs.nixlore.dev>
+References: <164738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164907
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164738#issuecomment-1074155496
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2562a557abf985e52b4f400060d44a62428c32f.
+Seems to build fine on hydra, apologies about the noise. I'll give it a few less cores next time.
