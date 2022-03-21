@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_rocm.llvm: don't build shared libs
-Date: Mon, 21 Mar 2022 21:35:12 +0000
-Message-ID: <163698.c1074444054@nixpkgs.nixlore.dev>
-In-Reply-To: <163698@nixpkgs.nixlore.dev>
-References: <163698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigi: 3.0.0 -> 3.0.2
+Date: Mon, 21 Mar 2022 21:51:11 +0000
+Message-ID: <163793.r916398081@nixpkgs.nixlore.dev>
+In-Reply-To: <163793@nixpkgs.nixlore.dev>
+References: <163793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163698#issuecomment-1074444054
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163793#pullrequestreview-916398081
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/787
+LGTM
+
+Result of nixpkgs-review pr 163793 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- sigi
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
