@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] treewide: fetchFromGitHub
-Date: Mon, 21 Mar 2022 21:20:09 +0000
-Message-ID: <164248.rc831553039@nixpkgs.nixlore.dev>
-In-Reply-To: <164248.patch.10d595efc191@nixpkgs.nixlore.dev>
-References: <164248@nixpkgs.nixlore.dev> <164248.patch.10d595efc191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `bottles`: `2022.2.28-trento-1` -> `2022.3.14-trento-3` & add autoupdate
+Date: Mon, 21 Mar 2022 21:37:52 +0000
+Message-ID: <164136.merged.1647898672@nixpkgs.nixlore.dev>
+In-Reply-To: <164136@nixpkgs.nixlore.dev>
+References: <164136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164248#discussion_r831553039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164136
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tpmmanager/default.nix b/pkgs/applications/misc/tpmmanager/default.nix
-> @@ -1,13 +1,14 @@
-> [...]
->    pname = "tpmmanager";
->  
-> -  src = fetchgit {
-> -    url = "https://github.com/Sirrix-AG/TPMManager";
-> +  src = fetchFromGitHub {
-> +    owner = "Rohde-Schwarz";
-> +    repo = "TPMManager";
->      rev = "9f989206635a6d2c1342576c90fa73eb239519cd";
-
-```suggestion
-    rev = "v${version}";
-```
+Merged into master as 830a13399aef77729b81943a840c04411e90364f.
