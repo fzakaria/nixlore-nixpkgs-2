@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.matklad.rust-analyzer: 0.2.834 -> 0.2.975
-Date: Mon, 21 Mar 2022 14:58:16 +0000
-Message-ID: <165067.c1074004114@nixpkgs.nixlore.dev>
-In-Reply-To: <165067@nixpkgs.nixlore.dev>
-References: <165067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/kubernetes: disable rbac.*.test
+Date: Mon, 21 Mar 2022 15:00:55 +0000
+Message-ID: <165119.c1074007233@nixpkgs.nixlore.dev>
+In-Reply-To: <165119@nixpkgs.nixlore.dev>
+References: <165119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165067#issuecomment-1074004114
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165119#issuecomment-1074007233
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why those The Lounge plugins failed to build -- mind providing logs?
+Also https://hydra.nixos.org/job/nixos/release-21.11/nixos.tests.kubernetes.rbac-multi-node/all
