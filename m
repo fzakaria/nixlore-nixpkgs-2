@@ -1,103 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] squashfsTools: 4.5 -> 4.5.1
-Date: Mon, 21 Mar 2022 22:01:41 +0000
-Message-ID: <165038.r916405843@nixpkgs.nixlore.dev>
-In-Reply-To: <165038@nixpkgs.nixlore.dev>
-References: <165038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/testing: restrict arguments to makeTest
+Date: Mon, 21 Mar 2022 22:12:09 +0000
+Message-ID: <164660.rc831584965@nixpkgs.nixlore.dev>
+In-Reply-To: <164660.patch.db6e76f5246f@nixpkgs.nixlore.dev>
+References: <164660@nixpkgs.nixlore.dev> <164660.patch.db6e76f5246f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165038#pullrequestreview-916405843
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660#discussion_r831584965
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -33613,7 +33613,7 @@ with pkgs;
+>              then import test
+>              else test;
+>            calledTest = if lib.isFunction loadedTest
+> -            then callPackage loadedTest {}
+> +            then loadedTest { inherit pkgs lib; }
 
-LGTM
-
-Result of nixpkgs-review pr 165038 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages marked as broken and skipped:
-
-- authy
-- blockbench-electron
-- logseq
-- markmind
-- super-productivity
-- timedoctor    1 package blacklisted:
-
-- appimage-run-tests    72 packages built:
-
-- Sylk
-- altair
-- anytype
-- appimage-run
-- appimagekit
-- apple-music-electron
-- beekeeper-studio
-- betterdiscord-installer
-- binwalk (python39Packages.binwalk)
-- buttercup-desktop
-- chrysalis
-- cozy-drive
-- crypto-org-wallet
-- devdocs-desktop
-- diffoscope
-- diffoscopeMinimal
-- distrobuilder
-- electron-mail
-- electronplayer
-- flexoptix-app
-- freetube
-- irccloud
-- jitsi-meet-electron
-- joplin-desktop
-- keeweb
-- lbry
-- ledger-live-desktop
-- lens
-- losslesscut-bin
-- lunar-client
-- lxd
-- marktext
-- mathpix-snipping-tool
-- molotov
-- mycrypto
-- neo4j-desktop
-- notable
-- nuclear
-- octant-desktop
-- p3x-onenote
-- pcloud
-- plexamp
-- python38Packages.binwalk
-- python38Packages.binwalk-full
-- python39Packages.binwalk-full
-- radicle-upstream
-- rambox-pro
-- ripcord
-- saleae-logic-2
-- session-desktop-appimage
-- singularity
-- soulseekqt
-- spotify
-- spotify-unwrapped
-- spotifywm
-- squashfsTools
-- ssb-patchwork
-- standardnotes
-- station
-- termius
-- timeular
-- todoist-electron
-- trezor-suite
-- tusk
-- udocker
-- unityhub
-- via
-- vial
-- wootility
-- ytmdesktop
-- zettlr
-- zulip
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This was supposed to be similar to applying the args in `import ./make-test-python.nix ({ pkgs, ...}: `.
+I've added some commits to fix this and test it properly.
