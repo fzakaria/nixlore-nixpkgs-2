@@ -1,30 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linuxPackages.openafs: mark broken on Linux 5.17
-Date: Mon, 21 Mar 2022 09:21:05 +0000
-Message-ID: <165087.patch.ed211dbed3cc@nixpkgs.nixlore.dev>
-In-Reply-To: <165087@nixpkgs.nixlore.dev>
-References: <165087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] linuxPackages.lttng-modules: 2.13.1 -> 2.13.2
+Date: Mon, 21 Mar 2022 09:22:34 +0000
+Message-ID: <165070.merged.1647854554@nixpkgs.nixlore.dev>
+In-Reply-To: <165070@nixpkgs.nixlore.dev>
+References: <165070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165087/commits/ed211dbed3cc6128f704274c9db734bf9288e725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165070
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/openafs/1.8/module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 02966d2ac70d..53834e5ccc1f 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -70,6 +70,6 @@ stdenv.mkDerivation {
-     license = licenses.ipl10;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ maggesi spacefrogg ];
--    broken = versionOlder kernel.version "3.18" || kernel.isHardened;
-+    broken = kernel.kernelOlder "3.18" || kernel.kernelAtLeast "5.17" || kernel.isHardened;
-   };
- }
+Merged into release-21.11 as 8441cb8a1fc71976d46b5e83d833a8b5c4e1c17f.
