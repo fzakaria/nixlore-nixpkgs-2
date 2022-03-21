@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Mon, 21 Mar 2022 14:27:45 +0000
-Message-ID: <164943.c1073967448@nixpkgs.nixlore.dev>
-In-Reply-To: <164943@nixpkgs.nixlore.dev>
-References: <164943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Enable BPF_UNPRIV_DEFAULT_OFF in 5.15
+Date: Mon, 21 Mar 2022 14:33:33 +0000
+Message-ID: <165043.c1073975059@nixpkgs.nixlore.dev>
+In-Reply-To: <165043@nixpkgs.nixlore.dev>
+References: <165043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#issuecomment-1073967448
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165043#issuecomment-1073975059
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#164016 has been merged, so I've rebased onto its last commit and removed the WIP label from this PR
+@robintown Can you prepare the backport into release-21.11 according to https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#backporting-changes?
