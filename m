@@ -1,40 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.bigarray-compat: 1.0.0 -> 1.1.0
-Date: Mon, 21 Mar 2022 09:35:08 +0000
-Message-ID: <165088.patch.9c8a7b7c773e@nixpkgs.nixlore.dev>
-In-Reply-To: <165088@nixpkgs.nixlore.dev>
-References: <165088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.matklad.rust-analyzer: 0.2.834 -> 0.2.975
+Date: Mon, 21 Mar 2022 09:37:32 +0000
+Message-ID: <165067.c1073683831@nixpkgs.nixlore.dev>
+In-Reply-To: <165067@nixpkgs.nixlore.dev>
+References: <165067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165088/commits/9c8a7b7c773e5886b3c7ac36dd5c9e21989eb29e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165067#issuecomment-1073683831
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/bigarray-compat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 165067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/bigarray-compat/default.nix b/pkgs/development/ocaml-modules/bigarray-compat/default.nix
-index fd690cfdd5b3..be343c444171 100644
---- a/pkgs/development/ocaml-modules/bigarray-compat/default.nix
-+++ b/pkgs/development/ocaml-modules/bigarray-compat/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "bigarray-compat";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   useDune2 = true;
- 
-@@ -12,7 +12,7 @@ buildDunePackage rec {
-     owner = "mirage";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06j1dwlpisxshdd0nab4n4x266gg1s1n8na16lpgw3fvcznwnimz";
-+    sha256 = "sha256-2JVopggK2JuXWEPu8qn12F1jQIJ9OV89XY1rHtUqLkI=";
-   };
- 
-   meta = {
+  1 package marked as broken and skipped:
+
+- hyperspace-cli
+
+  4 packages failed to build:
+
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+
+  52 packages built:
+
+- antennas
+- antora
+- balanceofsatoshis
+- bat-extras.prettybat
+- bitwarden-cli
+- castnow
+- code-server
+- commitlint
+- create-cycle-app
+- cryptpad
+- deltachat-desktop
+- discourse
+- discourseAllPlugins
+- emojione
+- epgstation
+- fast-cli
+- google-clasp
+- grafana-image-renderer
+- gtop
+- image_optim
+- iosevka
+- joplin
+- lumo
+- mastodon-bot
+- odoo
+- pm2
+- postcss-cli
+- pyright
+- redoc-cli
+- reveal-md
+- shepherd
+- shout
+- thelounge
+- uchiwa
+- uppy-companion
+- vimPlugins.coc-eslint
+- vimPlugins.coc-explorer
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-vetur
+- vimPlugins.coc-yaml
+- vimPlugins.markdown-preview-nvim
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
+- wasm-text-gen
+- yaml-language-server
+- zx
