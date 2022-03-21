@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.keepassxc: Add regression test for #163482
-Date: Mon, 21 Mar 2022 11:24:33 +0000
-Message-ID: <163608.merged.1647861873@nixpkgs.nixlore.dev>
-In-Reply-To: <163608@nixpkgs.nixlore.dev>
-References: <163608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos: systemd: split module up into multiple files
+Date: Mon, 21 Mar 2022 12:03:48 +0000
+Message-ID: <164016.r915632137@nixpkgs.nixlore.dev>
+In-Reply-To: <164016@nixpkgs.nixlore.dev>
+References: <164016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163608
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164016#pullrequestreview-915632137
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9046ecff84de91e7ffdeb4e8eeabf6fa34820978.
+Approved.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
