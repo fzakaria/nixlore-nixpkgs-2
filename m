@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] apacheHttpd: 2.4.52 -> 2.4.53
-Date: Mon, 21 Mar 2022 22:00:10 +0000
-Message-ID: <164480.merged.1647900010@nixpkgs.nixlore.dev>
-In-Reply-To: <164480@nixpkgs.nixlore.dev>
-References: <164480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 1password-gui: 8.5.0 -> 8.6.0
+Date: Mon, 21 Mar 2022 23:06:11 +0000
+Message-ID: <164468.merged.1647903971@nixpkgs.nixlore.dev>
+In-Reply-To: <164468@nixpkgs.nixlore.dev>
+References: <164468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164480
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164468
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as ff71169bc42d28631af9ab2e4c8fee9f453ff96e.
+Merged into master as a8f938c15c84df4bef8e920fac71cd876188fa9e.
