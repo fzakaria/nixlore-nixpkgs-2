@@ -1,25 +1,22 @@
-From: "vtuan10" <vtuan10@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/klipper: Add Klipper firmware options
-Date: Mon, 21 Mar 2022 23:38:55 +0000
-Message-ID: <165151.rc831625996@nixpkgs.nixlore.dev>
-In-Reply-To: <165151.rc831582908@nixpkgs.nixlore.dev>
-References: <165151@nixpkgs.nixlore.dev> <165151.rc831582908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpng_apng: drop
+Date: Mon, 21 Mar 2022 23:40:38 +0000
+Message-ID: <165171.rc831626941@nixpkgs.nixlore.dev>
+In-Reply-To: <165171.patch.6324abc93e79@nixpkgs.nixlore.dev>
+References: <165171@nixpkgs.nixlore.dev> <165171.patch.6324abc93e79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165151#discussion_r831625996
-X-GitHub-Login: vtuan10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165171#discussion_r831626941
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
-> @@ -56,7 +55,6 @@ in
->          default = null;
->          description = ''
->            Group account under which Klipper runs.
-> -
->            If null is specified (default), a temporary user will be created by systemd.
->          '';
->        };
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -600,6 +600,7 @@ mapAliases ({
+>    liblrdf = throw "'liblrdf' has been renamed to/replaced by 'lrdf'"; # Converted to throw 2022-02-22
+>    libmsgpack = throw "'libmsgpack' has been renamed to/replaced by 'msgpack'"; # Converted to throw 2022-02-22
+>    libosmpbf = throw "libosmpbf was removed because it is no longer required by osrm-backend";
+> +  libpng_apng = libpng; # Added 2021-03-21
 
-Done
+Please add a warnings as old name being deprecated.
