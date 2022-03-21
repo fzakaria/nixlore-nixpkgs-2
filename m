@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linbox: fatal error: CL/cl.h: No such file or directory
-Date: Sun, 30 Jan 2022 15:45:48 +0000
-Message-ID: <114471.closed.1643557548@nixpkgs.nixlore.dev>
-In-Reply-To: <114471@nixpkgs.nixlore.dev>
-References: <114471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: Add a wants=network-online.target to the target.
+Date: Mon, 21 Mar 2022 18:25:50 +0000
+Message-ID: <114393.merged.1647887150@nixpkgs.nixlore.dev>
+In-Reply-To: <114393@nixpkgs.nixlore.dev>
+References: <114393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114471
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114393
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 4c3c80df545ec5cb26b5480979c3e3f93518cbe5.
