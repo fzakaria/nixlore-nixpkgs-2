@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
-Date: Mon, 21 Mar 2022 17:01:31 +0000
-Message-ID: <117126.rc831338062@nixpkgs.nixlore.dev>
+Date: Mon, 21 Mar 2022 18:34:35 +0000
+Message-ID: <117126.rc831426068@nixpkgs.nixlore.dev>
 In-Reply-To: <117126.rc830990382@nixpkgs.nixlore.dev>
 References: <117126@nixpkgs.nixlore.dev> <117126.rc830990382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r831338062
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r831426068
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    mastodon = handleTestOn ["x86_64-linux" "i686-linux" "aarch64-linux"] ./web-apps/mastodon.nix {};
 > +  mastodon-extdb = handleTestOn ["x86_64-linux" "i686-linux" "aarch64-linux"] ./web-apps/mastodon-extdb.nix {};
 
-Both would be fine for me!
+Now tested this vwriant, ~~the presence of nginx on the server with mastodon is mandatory. I don't see the point of separating nginx in the test.~~
