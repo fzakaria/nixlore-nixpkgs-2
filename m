@@ -1,41 +1,19 @@
-From: "toonn" <toonn@toonn.io>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mupdf: Add Darwin application
-Date: Mon, 21 Mar 2022 14:43:19 +0000
-Message-ID: <165118.patch.5c4f57cc5720@nixpkgs.nixlore.dev>
-In-Reply-To: <165118@nixpkgs.nixlore.dev>
-References: <165118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsCross.wasi32.llvmPackages_{13,14}.libcxxabi: drop unappliable patch
+Date: Mon, 21 Mar 2022 14:46:13 +0000
+Message-ID: <165085.c1073990274@nixpkgs.nixlore.dev>
+In-Reply-To: <165085@nixpkgs.nixlore.dev>
+References: <165085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165118/commits/5c4f57cc5720ca7c4a500d6dc672208fe191564a
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165085#issuecomment-1073990274
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mupdf/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+* Testing llvm 8 (where this was first introduced) on master (`nix-build -A pkgsCross.wasi32.llvmPackages_8.libcxxabi.all`) errors out early complaining about compiler not being able `to compile a simple test program`.  Curious.
+* Testing 9-14 all build successfully without this patch
+* Probably should remove from `git` variant as well (regardless of other versions, if we're unsure), since it's 13+.
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 6471ab49fe0a..7a272e9d491f 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fetchurl
- , fetchpatch
-+, desktopToDarwinBundle
- , pkg-config
- , freetype
- , harfbuzz
-@@ -50,7 +51,9 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
-     ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs =
-+    [ pkg-config ] ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
-+
-   buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
-     ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
-     ++ lib.optionals enableCurl [ curl openssl ]
+Commit dropping all these patches (other than 8, since 1)presumably it fixed something for 8 back when it was introduced and 2)it doesn't build presently so can't test if it's needed for a successful build): f924715b26761385b200116ad590ccfaa537fea3
