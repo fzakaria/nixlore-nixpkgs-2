@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KeePassXC 2.6.6 crashes when opening file chooser (no GSettings schemas)
-Date: Mon, 21 Mar 2022 11:24:35 +0000
-Message-ID: <163482.closed.1647861875@nixpkgs.nixlore.dev>
-In-Reply-To: <163482@nixpkgs.nixlore.dev>
-References: <163482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.2.5 -> 2.3.1
+Date: Mon, 21 Mar 2022 12:44:10 +0000
+Message-ID: <163522.r915678068@nixpkgs.nixlore.dev>
+In-Reply-To: <163522@nixpkgs.nixlore.dev>
+References: <163522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163482
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163522#pullrequestreview-915678068
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
