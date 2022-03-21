@@ -1,19 +1,46 @@
-From: "brian-dawn" <brian-dawn@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: realsense-viewer
-Date: Mon, 21 Mar 2022 19:04:13 +0000
-Message-ID: <165140.c1074302915@nixpkgs.nixlore.dev>
-In-Reply-To: <165140@nixpkgs.nixlore.dev>
-References: <165140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: update youtube.com download throttling patch
+Date: Mon, 21 Mar 2022 19:04:16 +0000
+Message-ID: <165131.c1074303034@nixpkgs.nixlore.dev>
+In-Reply-To: <165131@nixpkgs.nixlore.dev>
+References: <165131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165140#issuecomment-1074302915
-X-GitHub-Login: brian-dawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165131#issuecomment-1074303034
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Result of `nixpkgs-review pr 165131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-About a year ago I spent some time looking at what this would entail. According to my notes we need to add the libraries mesa, gtk3, glfw, and libGLU. Then we just need to turn on the flags BUILD_GRAPHICAL_EXAMPLES and BUILD_GLSL_EXTENSIONS.
+  2 packages marked as broken and skipped:
 
-I don't have much time these days to package it up, but hopefully this is helpful to someone!
+- libsForQt512.audiotube
+- libsForQt514.audiotube
+
+  23 packages built:
+
+- archivebox
+- catt
+- gtk-pipe-viewer
+- haruna
+- haskellPackages.cut-the-crap
+- kodi-cli
+- libsForQt5.audiotube (libsForQt515.audiotube ,plasma5Packages.audiotube)
+- lollypop
+- mkchromecast
+- moodle-dl
+- mopidy-youtube
+- mps-youtube
+- mpvScripts.mpv-playlistmanager
+- persepolis
+- pipe-viewer
+- play-with-mpv
+- python310Packages.pafy
+- python310Packages.youtube-dl
+- python310Packages.youtube-dl-light
+- python39Packages.pafy
+- youtube-dl (python39Packages.youtube-dl)
+- youtube-dl-light (python39Packages.youtube-dl-light)
+- tartube
