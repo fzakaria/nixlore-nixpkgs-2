@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siege: 4.1.1 -> 4.1.2
-Date: Mon, 21 Mar 2022 19:42:49 +0000
-Message-ID: <165155.c1074342492@nixpkgs.nixlore.dev>
-In-Reply-To: <165155@nixpkgs.nixlore.dev>
-References: <165155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 99.0.4844.74 -> 99.0.4844.82
+Date: Mon, 21 Mar 2022 19:43:23 +0000
+Message-ID: <165080.merged.1647891803@nixpkgs.nixlore.dev>
+In-Reply-To: <165080@nixpkgs.nixlore.dev>
+References: <165080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165155#issuecomment-1074342492
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165080
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- siege
+Merged into master as a9834afcfb40196ed056246a54d3de9a3f16882e.
