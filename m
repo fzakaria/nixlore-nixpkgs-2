@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.3.2 -> 1.4.1
-Date: Mon, 21 Mar 2022 21:47:24 +0000
-Message-ID: <165179.patch.181d2fafb54f@nixpkgs.nixlore.dev>
-In-Reply-To: <165179@nixpkgs.nixlore.dev>
-References: <165179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: update grammars
+Date: Mon, 21 Mar 2022 21:47:51 +0000
+Message-ID: <165178.c1074454535@nixpkgs.nixlore.dev>
+In-Reply-To: <165178@nixpkgs.nixlore.dev>
+References: <165178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165179/commits/181d2fafb54f2ea1be91ace8706bfb6e7c1d4b51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165178#issuecomment-1074454535
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 165178` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
-index 014460ab2301..505e9e4ebae9 100644
---- a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
-+++ b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "matrix-synapse-mjolnir-antispam";
--  version = "1.3.2";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "mjolnir";
-     rev = "v${version}";
--    sha256 = "HDfLndiFm9ayCmixuv4MYBbQ76mzCtTS+4UuBRdpP0E=";
-+    sha256 = "sha256-zVb0lD5tYhX2a2MzNVQ8u7rMuQ8yGC/JlodbY4nsqNU=";
-   };
- 
-   sourceRoot = "./source/synapse_antispam";
+  20 packages built:
+
+- tree-sitter-grammars.tree-sitter-clojure
+- tree-sitter-grammars.tree-sitter-cpp
+- tree-sitter-grammars.tree-sitter-cuda
+- tree-sitter-grammars.tree-sitter-dockerfile
+- tree-sitter-grammars.tree-sitter-dot
+- tree-sitter-grammars.tree-sitter-elixir
+- tree-sitter-grammars.tree-sitter-erlang
+- tree-sitter-grammars.tree-sitter-fennel
+- tree-sitter-grammars.tree-sitter-fish
+- tree-sitter-grammars.tree-sitter-haskell
+- tree-sitter-grammars.tree-sitter-java
+- tree-sitter-grammars.tree-sitter-latex
+- tree-sitter-grammars.tree-sitter-markdown
+- tree-sitter-grammars.tree-sitter-nix
+- tree-sitter-grammars.tree-sitter-norg
+- tree-sitter-grammars.tree-sitter-perl
+- tree-sitter-grammars.tree-sitter-prisma
+- tree-sitter-grammars.tree-sitter-rust
+- tree-sitter-grammars.tree-sitter-vim
+- tree-sitter-grammars.tree-sitter-zig
