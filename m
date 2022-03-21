@@ -1,27 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: refactor scripts
-Date: Mon, 21 Mar 2022 09:17:53 +0000
-Message-ID: <163969.rc830890087@nixpkgs.nixlore.dev>
-In-Reply-To: <163969.rc825457723@nixpkgs.nixlore.dev>
-References: <163969@nixpkgs.nixlore.dev> <163969.rc825457723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_rocm.llvm: don't build shared libs
+Date: Mon, 21 Mar 2022 10:16:14 +0000
+Message-ID: <163698.r915505778@nixpkgs.nixlore.dev>
+In-Reply-To: <163698@nixpkgs.nixlore.dev>
+References: <163698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163969#discussion_r830890087
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163698#pullrequestreview-915505778
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-all-providers b/pkgs/applications/networking/cluster/terraform-providers/update-all-providers
-> @@ -5,18 +5,21 @@
-> [...]
-> -echo "Will update providers:"
-> -echo "${providers}"
-> +cat <<EOF
-> +Will update ${#providers[@]} providers:
-> 
-> -for provider in ${providers}; do
-> -  echo "Updating ${provider}"
-> +${providers[@]}
+Approved.
 
-@Mic92 @ is to "splat" an array into individual arguments. To see the difference, https://replit.com/@zimbatm/splat-args?v=1#main.sh
+I have tested that ROCm works after this and that processes can have both OpenGL and ROCm running simultaneously.  This fixes a long-standing bug.
+
+Reviewed-by: athas <athas@users.noreply.github.com>
