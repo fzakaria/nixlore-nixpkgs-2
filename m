@@ -1,25 +1,67 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "williballenthin" <williballenthin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_latest: 5.16.14 -> 5.17
-Date: Mon, 21 Mar 2022 21:57:48 +0000
-Message-ID: <165086.c1074461105@nixpkgs.nixlore.dev>
-In-Reply-To: <165086@nixpkgs.nixlore.dev>
-References: <165086@nixpkgs.nixlore.dev>
+Subject: python3*Packages.unicorn fails to build on aarch64-darwin
+Date: Mon, 21 Mar 2022 21:58:03 +0000
+Message-ID: <165181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165086#issuecomment-1074461105
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165181
+X-GitHub-Login: williballenthin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+### Describe the bug
+The `unicorn` python package fails to build on aarch64-darwin with the error: 
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.11
-git worktree add -d .worktree/backport-165086-to-release-21.11 origin/release-21.11
-cd .worktree/backport-165086-to-release-21.11
-git checkout -b backport-165086-to-release-21.11
-ancref=$(git merge-base 8ce16fcf62095c4a0faab25f27dc3698214ad6c6 6824cfc9a9b10cf4cc3c0b1dcb651439c550dcf3)
-git cherry-pick -x $ancref..6824cfc9a9b10cf4cc3c0b1dcb651439c550dcf3
 ```
+unicorn-2.0.0rc5.post1-py2.py3-none-macosx_10_6_arm64.whl is not a supported wheel on this platform.
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+```console
+❯ nix-shell -p python37Packages.unicorn
+this derivation will be built:
+  /nix/store/5r7v7mnvaazak685x84anb1a49w5ywrr-python3.7-unicorn-2.0.0-rc5.drv
+building '/nix/store/5r7v7mnvaazak685x84anb1a49w5ywrr-python3.7-unicorn-2.0.0-rc5.drv'...
+[...]
+/private/tmp/nix-build-python3.7-unicorn-2.0.0-rc5.drv-0/source/bindings/python/dist /private/tmp/nix-build-python3.7-unicorn-2.0.0-rc5.drv-0/source/bindings/python
+ERROR: unicorn-2.0.0rc5.post1-py2.py3-none-macosx_10_6_arm64.whl is not a supported wheel on this platform.
+error: builder for '/nix/store/5r7v7mnvaazak685x84anb1a49w5ywrr-python3.7-unicorn-2.0.0-rc5.drv' failed with exit code 1;
+       last 10 log lines:
+       > adding 'unicorn-2.0.0rc5.post1.dist-info/METADATA'
+       > adding 'unicorn-2.0.0rc5.post1.dist-info/WHEEL'
+       > adding 'unicorn-2.0.0rc5.post1.dist-info/top_level.txt'
+       > adding 'unicorn-2.0.0rc5.post1.dist-info/RECORD'
+       > removing build/bdist.macosx-10.6-arm64/wheel
+       > Finished executing setuptoolsBuildPhase
+       > installing
+       > Executing pipInstallPhase
+       > /private/tmp/nix-build-python3.7-unicorn-2.0.0-rc5.drv-0/source/bindings/python/dist /private/tmp/nix-build-python3.7-unicorn-2.0.0-rc5.drv-0/source/bindings/python
+       > ERROR: unicorn-2.0.0rc5.post1-py2.py3-none-macosx_10_6_arm64.whl is not a supported wheel on this platform.
+       For full logs, run 'nix log /nix/store/5r7v7mnvaazak685x84anb1a49w5ywrr-python3.7-unicorn-2.0.0-rc5.drv'.
+```
+
+### Expected behavior
+Package builds.
+
+### Notify maintainers
+@bennofs @ris
+
+### Metadata
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.4.0, macOS 12.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(user): `"home-manager, unstable"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165181
