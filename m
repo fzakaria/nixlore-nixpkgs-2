@@ -1,41 +1,75 @@
-From: "mathewprokos" <mathewprokos@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fwup failes to build on aarch64-darwin
-Date: Mon, 21 Mar 2022 20:29:41 +0000
-Message-ID: <165167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.matklad.rust-analyzer: 0.2.834 -> 0.2.975
+Date: Mon, 21 Mar 2022 20:35:11 +0000
+Message-ID: <165067.c1074393251@nixpkgs.nixlore.dev>
+In-Reply-To: <165067@nixpkgs.nixlore.dev>
+References: <165067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165167
-X-GitHub-Login: mathewprokos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165067#issuecomment-1074393251
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-fwup fails to build on aarch64-darwin because mtools fails to build on aarch64-darwin which is a dependency. However mtools is only required for testing fwup and check is disabled on darwin.
+Result of `nixpkgs-review pr 165067` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-On a mac with aarch64 run
-nix-shell -p fwup
+  3 packages marked as broken and skipped:
 
-### Expected behavior
-package builds
+- fast-cli
+- hyperspace-cli
+- odoo
 
+  5 packages failed to build:
 
-### Notify maintainers
-@georgewhewell 
+- lumo
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 20.6.0, macOS 11.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.6.0`
- - channels(mathew.prokos): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+  43 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/165167
+- antennas
+- antora
+- balanceofsatoshis
+- bat-extras.prettybat
+- bitwarden-cli
+- castnow
+- code-server
+- commitlint
+- create-cycle-app
+- cryptpad
+- deltachat-desktop
+- epgstation
+- google-clasp
+- gtop
+- image_optim
+- iosevka
+- joplin
+- mastodon-bot
+- pm2
+- postcss-cli
+- pyright
+- redoc-cli
+- reveal-md
+- shepherd
+- shout
+- thelounge
+- uchiwa
+- uppy-companion
+- vimPlugins.coc-eslint
+- vimPlugins.coc-explorer
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-vetur
+- vimPlugins.coc-yaml
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.vadimcn.vscode-lldb
+- wasm-text-gen
+- yaml-language-server
+- zx
