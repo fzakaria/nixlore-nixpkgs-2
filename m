@@ -1,40 +1,72 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "Armeen Mahdian" <mahdianarmeen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vnc2flv: remove
-Date: Mon, 21 Mar 2022 17:58:02 +0000
-Message-ID: <165142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vnc2flv: remove
+Date: Mon, 21 Mar 2022 17:58:03 +0000
+Message-ID: <165142.patch.af3e1dae6afd@nixpkgs.nixlore.dev>
+In-Reply-To: <165142@nixpkgs.nixlore.dev>
+References: <165142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165142/commits/af3e1dae6afdb5e398734d28ceafb13b71078115
 X-GitHub-Login: armeenm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Remove vnc2flv since it depends on python2 and hasn't been touched in [12 years](https://www.unixuser.org/~euske/python/vnc2flv/#changes).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165142
-base-commit: 47363ef04f20560adabc13dddf1bea28afe33dd8
+ pkgs/tools/video/vnc2flv/default.nix | 20 --------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 1 insertion(+), 22 deletions(-)
+ delete mode 100644 pkgs/tools/video/vnc2flv/default.nix
+
+diff --git a/pkgs/tools/video/vnc2flv/default.nix b/pkgs/tools/video/vnc2flv/default.nix
+deleted file mode 100644
+index f32078f0b8a0..000000000000
+--- a/pkgs/tools/video/vnc2flv/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ lib, fetchurl, python2Packages }:
+-
+-python2Packages.buildPythonApplication rec {
+-  pname = "vnc2flv";
+-  version = "20100207";
+-
+-  src = fetchurl {
+-    url = "mirror://pypi/v/vnc2flv/${pname}-${version}.tar.gz";
+-    sha256 = "14d4nm8yim0bm0nd3wyj7z4zdsg5zk3d9bhhvwdc36x03r8d0sbq";
+-  };
+-
+-  # error: invalid command 'test'
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Tool to record VNC sessions to Flash Video";
+-    homepage = "https://www.unixuser.org/~euske/python/vnc2flv/";
+-    license = lib.licenses.mit;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b68d1b0b27cd..c2ca7b37797c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1266,6 +1266,7 @@ mapAliases ({
+   virtmanager = virt-manager; # Added 2019-10-29
+   virtmanager-qt = virt-manager-qt; # Added 2019-10-29
+   virtviewer = throw "'virtviewer' has been renamed to/replaced by 'virt-viewer'"; # Converted to throw 2022-02-22
++  vnc2flv = throw "vnc2flv has been removed: abandoned by upstream"; # Added 2022-03-21
+   vorbisTools = throw "'vorbisTools' has been renamed to/replaced by 'vorbis-tools'"; # Converted to throw 2022-02-22
+   vtun = throw "vtune has been removed as it's unmaintained upstream"; # Added 2021-10-29
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca05863803df..3af9f7b71371 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10915,8 +10915,6 @@ with pkgs;
+     vkBasalt32 = pkgsi686Linux.vkBasalt;
+   };
+ 
+-  vnc2flv = callPackage ../tools/video/vnc2flv {};
+-
+   vncrec = callPackage ../tools/video/vncrec { };
+ 
+   vo-amrwbenc = callPackage ../development/libraries/vo-amrwbenc { };
