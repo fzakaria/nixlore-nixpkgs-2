@@ -1,27 +1,21 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Mon, 21 Mar 2022 03:25:01 +0000
-Message-ID: <164943.rc830731918@nixpkgs.nixlore.dev>
-In-Reply-To: <164943.rc830599721@nixpkgs.nixlore.dev>
-References: <164943@nixpkgs.nixlore.dev> <164943.rc830599721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2022-03-21
+Date: Mon, 21 Mar 2022 03:32:14 +0000
+Message-ID: <165052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r830731918
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
-> @@ -0,0 +1,208 @@
-> [...]
-> +fn copy_file<P: AsRef<Path> + AsRef<OsStr>, S: AsRef<Path>>(
-> +    source: P,
-> +    target: S,
-> +    queue: &mut NonRepeatingQueue<Box<Path>>,
-> +) -> Result<(), Error> {
-> +    fs::copy(&source, target)?;
-> +
-> +    // If it's not a dynamically linked ELF file, we're done.
+Automatic update of terraform providers.
 
-Sure, why not.
+Created by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+Check that all providers build with `@ofborg build terraform-full`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165052
+base-commit: bb17fb80403181d3b1cd59c18b642697b97b06d9
