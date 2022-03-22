@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.1.0 -> 1.1.1
-Date: Tue, 22 Mar 2022 08:33:02 +0000
-Message-ID: <165197.c1074877807@nixpkgs.nixlore.dev>
-In-Reply-To: <165197@nixpkgs.nixlore.dev>
-References: <165197@nixpkgs.nixlore.dev>
+Subject: Re: bitbucket-cli: remove or use fork
+Date: Tue, 22 Mar 2022 08:34:34 +0000
+Message-ID: <165101.closed.1647938074@nixpkgs.nixlore.dev>
+In-Reply-To: <165101@nixpkgs.nixlore.dev>
+References: <165101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165197#issuecomment-1074877807
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165101
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- buf
+Closed.
