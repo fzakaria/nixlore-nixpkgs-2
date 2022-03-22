@@ -1,15 +1,24 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] pulseaudio: 14.2 -> 15.0, switch to meson, enable tests
-Date: Mon, 21 Mar 2022 12:54:56 +0000
-Message-ID: <160097.c1073860101@nixpkgs.nixlore.dev>
-In-Reply-To: <160097@nixpkgs.nixlore.dev>
-References: <160097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
+Date: Tue, 22 Mar 2022 06:29:38 +0000
+Message-ID: <160343.c1074786853@nixpkgs.nixlore.dev>
+In-Reply-To: <160343@nixpkgs.nixlore.dev>
+References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160097#issuecomment-1073860101
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#issuecomment-1074786853
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can drop `pulseaudio-hsphfpd`. Last I remember is that pulseaudio wasn't allowed to use the code and it became unmaintained. Now I just use pipewire.
+Hi @jtojnar, unsure what causes cairo test failures but I did a new branch from scratch without pending RC and applying patches from this branch as needed by errors and got cairo passing and working.
+
+Currently testing issues mentioned on the project board.
+
+https://github.com/LibreCybernetics/nixpkgs/tree/gnome-42
+
+EDIT:
+
+ - Not experiencing the accesibility submenu not loading on GDM, only 1 icon issue and accesibility options are toggable.
+ - Not experiencing gnome-remote-desktop test failure
