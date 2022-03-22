@@ -1,15 +1,19 @@
-From: "wader" <wader@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fq: 0.0.4 -> 0.0.6
-Date: Tue, 22 Mar 2022 16:27:35 +0000
-Message-ID: <165213.c1075361696@nixpkgs.nixlore.dev>
+Date: Tue, 22 Mar 2022 16:28:34 +0000
+Message-ID: <165213.c1075362876@nixpkgs.nixlore.dev>
 In-Reply-To: <165213@nixpkgs.nixlore.dev>
 References: <165213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165213#issuecomment-1075361696
-X-GitHub-Login: wader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165213#issuecomment-1075362876
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🥳   think `.` should be fine, don't think i will producing additional executables anytime soon :)
+Result of `nixpkgs-review pr 165213` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fq
