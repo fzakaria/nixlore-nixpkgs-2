@@ -1,23 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] CODEOWNERS: add @NixOS/systemd for systemd files
-Date: Tue, 22 Mar 2022 18:25:34 +0000
-Message-ID: <164850.c1075478865@nixpkgs.nixlore.dev>
-In-Reply-To: <164850@nixpkgs.nixlore.dev>
-References: <164850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] perlPackages.NetSSLeay: add macos patch and dep when stdenv.isDarwin
+Date: Tue, 22 Mar 2022 18:26:50 +0000
+Message-ID: <164933.c1075480233@nixpkgs.nixlore.dev>
+In-Reply-To: <164933@nixpkgs.nixlore.dev>
+References: <164933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850#issuecomment-1075478865
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164933#issuecomment-1075480233
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @NixOS/systemd now has write access to nixpkgs. Note that this solution is not scaleable to all the packages, but systemd plays a special role in the project. It would be nice to be able to replace CODEOWNERS to something that userstands nix maintainers.
-> 
-> The nixpkgs-commiters team has lost Write access to the repository, is that related to this change?
-
-@flokli any idea?
-
----
-
-Applied suggested changes
+This will only have the intended effect if merged before all the rebuilds are done.
