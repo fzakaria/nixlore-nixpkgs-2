@@ -1,43 +1,60 @@
-From: "mpoquet" <mpoquet@users.noreply.github.com>
+From: "Millian Poquet" <millian.poquet@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simgrid: 3.30 -> 3.31
-Date: Tue, 22 Mar 2022 13:59:17 +0000
-Message-ID: <165277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simgrid: 3.30 -> 3.31
+Date: Tue, 22 Mar 2022 13:59:18 +0000
+Message-ID: <165277.patch.9ff032c2918a@nixpkgs.nixlore.dev>
+In-Reply-To: <165277@nixpkgs.nixlore.dev>
+References: <165277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165277/commits/9ff032c2918ada79edf6598220ae4a9ff43a3462
 X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Changes
-- Addition of the optional eigen dependency, used by a new simulation model (bmf) that looks very promising to take interference phenomena into account while remaining coarse-grained.
-- Enabled the new dependency by default as I think this is interesting for most users.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested that the library works as expected on [my simulator not in nixpkgs](https://framagit.org/batsim/batsim/)
-- [x] Checked the closure size, that is essentially the same as before + Eigen3 as expected.
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- addition of the optional eigen dependency, used by a new simulation
+  model (bmf) that looks very promising to take interference phenomena
+  into account while remaining coarse-grained.
+- enabled the new dependency by default as I think this is interesting
+  for most users.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165277
-base-commit: 6567abf12201286b94396d97353b3a813207c9b5
+ pkgs/applications/science/misc/simgrid/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
+index 888419fbc86f..4867e6c9ed55 100644
+--- a/pkgs/applications/science/misc/simgrid/default.nix
++++ b/pkgs/applications/science/misc/simgrid/default.nix
+@@ -4,6 +4,7 @@
+ , buildJavaBindings ? false, openjdk
+ , buildPythonBindings ? true, python3Packages
+ , modelCheckingSupport ? false, libunwind, libevent, elfutils # Inside elfutils: libelf and libdw
++, bmfSupport ? true, eigen
+ , minimalBindings ? false
+ , debug ? false
+ , optimize ? (!debug)
+@@ -19,14 +20,14 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "simgrid";
+-  version = "3.30";
++  version = "3.31";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1dg8ywqif20g0fs8dnd6364n080nvwx7f444zcfwqwz6iax61qv1";
++    sha256 = "sha256-K6YkkCMxc2lqxHIwyuLiwcp3m49sqbEtOlwZh4L1YJg=";
+   };
+ 
+   propagatedBuildInputs = [ boost ];
+@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
+     ++ optionals buildJavaBindings [ openjdk ]
+     ++ optionals buildPythonBindings [ python3Packages.pybind11 ]
+     ++ optionals buildDocumentation [ fig2dev ghostscript doxygen ]
++    ++ optionals bmfSupport [ eigen ]
+     ++ optionals modelCheckingSupport [ libunwind libevent elfutils ];
+ 
+   outputs = [ "out" ]
