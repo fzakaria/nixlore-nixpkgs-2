@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] u9fs: fix man page installation location
-Date: Tue, 22 Mar 2022 10:24:53 +0000
-Message-ID: <165250.r916994766@nixpkgs.nixlore.dev>
-In-Reply-To: <165250@nixpkgs.nixlore.dev>
-References: <165250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asyncsleepiq: 1.1.2 -> 1.2.0
+Date: Tue, 22 Mar 2022 10:26:19 +0000
+Message-ID: <165245.r916996579@nixpkgs.nixlore.dev>
+In-Reply-To: <165245@nixpkgs.nixlore.dev>
+References: <165245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165250#pullrequestreview-916994766
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165245#pullrequestreview-916996579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
