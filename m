@@ -1,55 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pysigma-backend-splunk: 0.1.2 -> 0.2.0
-Date: Tue, 22 Mar 2022 08:20:34 +0000
-Message-ID: <165233.patch.8757379f78c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sigma-cli: 0.3.2 -> 0.3.3
+Date: Tue, 22 Mar 2022 08:20:35 +0000
+Message-ID: <165233.patch.934dd07de9d1@nixpkgs.nixlore.dev>
 In-Reply-To: <165233@nixpkgs.nixlore.dev>
 References: <165233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165233/commits/8757379f78c40e119119a815269a8c8fea7c25c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165233/commits/934dd07de9d14c44fb9fa040e231b6b5ce28865e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-backend-splunk/default.nix       | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/security/sigma-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-index 97d5bd84f668..ab757085d1ca 100644
---- a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-@@ -3,13 +3,14 @@
- , fetchFromGitHub
- , poetry-core
- , pysigma
-+, pysigma-pipeline-sysmon
- , pytestCheckHook
- , pythonOlder
- }:
+diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
+index 5a6a3ab9ef54..3d83653cb00f 100644
+--- a/pkgs/tools/security/sigma-cli/default.nix
++++ b/pkgs/tools/security/sigma-cli/default.nix
+@@ -5,14 +5,14 @@
  
- buildPythonPackage rec {
-   pname = "pysigma-backend-splunk";
--  version = "0.1.2";
-+  version = "0.2.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sigma-cli";
+-  version = "0.3.2";
++  version = "0.3.3";
    format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SigmaHQ";
-     repo = "pySigma-backend-splunk";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-jKvGBUO55DtF6bpgEL82XB5Ba+kmqJsCqUdzftcpSJ0=";
-+    hash = "sha256-EP0gcK05hZ5TCOgTePezfEGbW45dGrnnksWyI9Jo9MQ=";
+-    hash = "sha256-We6vJXLIxGe//78pgJFrihFJHl0gRd02I53hoYWcao0=";
++    hash = "sha256-AUAOZrwLNu+Llg8RX4RKm4vAETgpPLKK1mcpl8jxGYE=";
    };
  
-   nativeBuildInputs = [
-@@ -30,6 +31,7 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    pysigma-pipeline-sysmon
-     pytestCheckHook
-   ];
- 
+   nativeBuildInputs = with python3.pkgs; [
