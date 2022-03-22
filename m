@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfn-nag: init at 0.8.9
-Date: Tue, 22 Mar 2022 02:48:49 +0000
-Message-ID: <164816.rc831723706@nixpkgs.nixlore.dev>
-In-Reply-To: <164816.patch.9496786b36c4@nixpkgs.nixlore.dev>
-References: <164816@nixpkgs.nixlore.dev> <164816.patch.9496786b36c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.13.5 -> 0.13.6
+Date: Tue, 22 Mar 2022 02:57:26 +0000
+Message-ID: <164953.r916602334@nixpkgs.nixlore.dev>
+In-Reply-To: <164953@nixpkgs.nixlore.dev>
+References: <164953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164816#discussion_r831723706
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164953#pullrequestreview-916602334
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cfn-nag/default.nix b/pkgs/development/tools/cfn-nag/default.nix
-> @@ -0,0 +1,19 @@
-> +{ lib, bundlerEnv, bundlerUpdateScript, ruby }:
-> +
-> +bundlerEnv {
-> +  name = "cfn-nag-0.8.9";
+Approved.
 
-```suggestion
-  pname = "cfn-nag";
-  version = "0.8.9";
-```
+Reviewed-by: davegallant <davegallant@users.noreply.github.com>
