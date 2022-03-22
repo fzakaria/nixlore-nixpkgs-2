@@ -1,40 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.importlib-metadata: fix cross
-Date: Tue, 22 Mar 2022 10:33:18 +0000
-Message-ID: <165254.patch.d3cd2a2e4727@nixpkgs.nixlore.dev>
-In-Reply-To: <165254@nixpkgs.nixlore.dev>
-References: <165254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zipstream-ng: init at 1.3.4
+Date: Tue, 22 Mar 2022 10:34:36 +0000
+Message-ID: <165249.rc832017739@nixpkgs.nixlore.dev>
+In-Reply-To: <165249.patch.01162a6ccffa@nixpkgs.nixlore.dev>
+References: <165249@nixpkgs.nixlore.dev> <165249.patch.01162a6ccffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165254/commits/d3cd2a2e4727d1b06c93c891e63d8e858dcee011
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165249#discussion_r832017739
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit confused why this dependency is required only when cross
-compiling.
----
- pkgs/development/python-modules/importlib-metadata/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/zipstream-ng/default.nix b/pkgs/development/python-modules/zipstream-ng/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +, fetchFromGitHub
+> +, pytestCheckHook
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "zipstream-ng";
+> +  version = "1.3.4";
+> +
 
-diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-index 5a8ef5957a06..31181d9b1afe 100644
---- a/pkgs/development/python-modules/importlib-metadata/default.nix
-+++ b/pkgs/development/python-modules/importlib-metadata/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, setuptools
- , setuptools-scm
- , typing-extensions
- , toml
-@@ -22,6 +23,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
-+    setuptools # otherwise cross build fails
-     setuptools-scm
-   ];
- 
+No support for [older Python releases](https://github.com/pR0Ps/zipstream-ng/blob/master/setup.py#L39). 
+
+```suggestion
+
+  disabled = pythonOlder "3.7";
+```
+
+My suggestion is to set it to 3.7 as everything else is EOL.
