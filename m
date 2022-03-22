@@ -1,36 +1,47 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] haskellPackages.yi-language: use fetchpatch's `relative` argument
-Date: Tue, 22 Mar 2022 20:56:21 +0000
-Message-ID: <165327.patch.92cb4fc15b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cgal_4: use fetchpatch's `relative` argument
+Date: Tue, 22 Mar 2022 20:56:22 +0000
+Message-ID: <165327.patch.9e7ec276c682@nixpkgs.nixlore.dev>
 In-Reply-To: <165327@nixpkgs.nixlore.dev>
 References: <165327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165327/commits/92cb4fc15b05502e5228a09f47dafac5bbb819d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165327/commits/9e7ec276c6822847cd25a515bff2e1bae6b6a286
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can drop `includes` since there's only one file in that directory.
+The `gcc-12-prereq.patch` patch now includes the entire `CGAL_Core`
+subdirectory, but the patch only fixes warnings so this is fine.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/CGAL/4.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 59e3b34a4e00..25b80f8c25d5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1818,10 +1818,8 @@ self: super: {
-   # Presumably to be removed at the next release
-   yi-language = appendPatch (pkgs.fetchpatch {
-     url = "https://github.com/yi-editor/yi/commit/0d3bcb5ba4c237d57ce33a3dc39b63c56d890765.patch";
--    sha256 = "0r4mzngs0x1akqpajzx7ssa9rax977fvj5ra8d3grfbpx6z0nm01";
--    includes = [ "yi-language.cabal" ];
--    stripLen = 2;
--    extraPrefix = "";
-+    relative = "yi-language";
-+    sha256 = "sha256-AVQLvul3ufxGQyoXud05qauclNanf6kunip0oJ/9lWQ=";
-   }) super.yi-language;
+diff --git a/pkgs/development/libraries/CGAL/4.nix b/pkgs/development/libraries/CGAL/4.nix
+index 7380a85248fe..9c0305ec077d 100644
+--- a/pkgs/development/libraries/CGAL/4.nix
++++ b/pkgs/development/libraries/CGAL/4.nix
+@@ -18,18 +18,14 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       name = "gcc-12-prereq.patch";
+       url = "https://github.com/CGAL/cgal/commit/4581f1b7a8e97d1a136830e64b77cdae3546c4bf.patch";
+-      sha256 = "1gzrvbrwxylv80v0m3j2s1znlysmr69lp3ggagnh38lp6423i6pq";
+-      # Upstream slightly reordered directory structure since.
+-      stripLen = 1;
+-      # Fill patch does not apply: touches too many parts of the source.
+-      includes = [ "include/CGAL/CORE/BigFloatRep.h" ];
++      relative = "CGAL_Core"; # Upstream slightly reordered directory structure since.
++      sha256 = "sha256-4+7mzGSBwAv5RHBQPAecPPKNN/LQBgvYq5mq+fHAteo=";
+     })
+     (fetchpatch {
+       name = "gcc-12.patch";
+       url = "https://github.com/CGAL/cgal/commit/6680a6e6f994b2c5b9f068eb3014d12ee1134d53.patch";
+-      sha256 = "1c0h1lh8zng60yx78qc8wx714b517mil8mac87v6xr21q0b11wk7";
+-      # Upstream slightly reordered directory structure since.
+-      stripLen = 1;
++      relative = "CGAL_Core"; # Upstream slightly reordered directory structure since.
++      sha256 = "sha256-8kxJDT47jXI9kQNFI/ARWl9JBNS4AfU57/D0tYlgW0M=";
+     })
+   ];
  
-   # https://github.com/ghcjs/jsaddle/issues/123
