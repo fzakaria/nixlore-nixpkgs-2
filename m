@@ -1,32 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dns-root-data: replace name with pname&version
-Date: Tue, 22 Mar 2022 13:19:21 +0000
-Message-ID: <165271.patch.e6ab13f00595@nixpkgs.nixlore.dev>
-In-Reply-To: <165271@nixpkgs.nixlore.dev>
-References: <165271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis, qgis-ltr: version bump
+Date: Tue, 22 Mar 2022 13:25:31 +0000
+Message-ID: <165270.r917230242@nixpkgs.nixlore.dev>
+In-Reply-To: <165270@nixpkgs.nixlore.dev>
+References: <165270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165271/commits/e6ab13f00595572b49139ec0a06c5eddade28376
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165270#pullrequestreview-917230242
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/dns-root-data/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/data/misc/dns-root-data/default.nix b/pkgs/data/misc/dns-root-data/default.nix
-index aad1fe61c4bf..e09ff07a9e84 100644
---- a/pkgs/data/misc/dns-root-data/default.nix
-+++ b/pkgs/data/misc/dns-root-data/default.nix
-@@ -19,7 +19,8 @@ let
- in
- 
- stdenv.mkDerivation {
--  name = "dns-root-data-2019-01-11";
-+  pname = "dns-root-data";
-+  version = "2019-01-11";
- 
-   buildCommand = ''
-     mkdir $out
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
