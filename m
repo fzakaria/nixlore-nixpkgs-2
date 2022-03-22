@@ -1,15 +1,19 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python pandoc-xnos
-Date: Tue, 22 Mar 2022 13:35:29 +0000
-Message-ID: <164328.c1075188083@nixpkgs.nixlore.dev>
-In-Reply-To: <164328@nixpkgs.nixlore.dev>
-References: <164328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
+Date: Tue, 22 Mar 2022 15:30:31 +0000
+Message-ID: <164333.c1075328070@nixpkgs.nixlore.dev>
+In-Reply-To: <164333@nixpkgs.nixlore.dev>
+References: <164333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164328#issuecomment-1075188083
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#issuecomment-1075328070
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff Oops, it was spotted in https://github.com/NixOS/nixpkgs/pull/164552 that these filters should probably be packaged as `pythonApplication` (not `pythonPackage`), since they are not intended to use via `import`. I'll make the necessary changes (hopefully this week, quite busy now) and change the respective commits and PR to that effect.
+I am sorry the verification took longer than I expected. I spent my time solving the issue of `CUDAQ[]` returning `False`. It is about a particular situation we have to treat: the NVIDIA libraries provided as `nvidia_x11` and `cudatoolkit` must be on par with the driver used by the system. Or reversely, the driver of the system must be at least able to support the provided libraries. Otherwise, CUDALink will be unusable even if `InstallCUDA[]` shows success.
+
+I do not seem to find a compatibility check of `cudatoolkit`, `nvidia_x11`, and the driver in nixpkgs' tree. Perhaps we should install a new derivation entry in `all-packages` to avoid the user accidentally choosing an unusable combination of such arguments.
+
+Ping @veprbl for insight on this.
