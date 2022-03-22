@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LD_PRELOAD in electron wrapper breaks unwrapped commands called by obsidian.
-Date: Tue, 22 Mar 2022 00:29:33 +0000
-Message-ID: <165148.c1074554908@nixpkgs.nixlore.dev>
-In-Reply-To: <165148@nixpkgs.nixlore.dev>
-References: <165148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpng_apng: drop
+Date: Tue, 22 Mar 2022 00:41:59 +0000
+Message-ID: <165171.rc831668163@nixpkgs.nixlore.dev>
+In-Reply-To: <165171.rc831626941@nixpkgs.nixlore.dev>
+References: <165171@nixpkgs.nixlore.dev> <165171.rc831626941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165148#issuecomment-1074554908
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165171#discussion_r831668163
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just updated, and this also affects electron 16
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -600,6 +600,7 @@ mapAliases ({
+>    liblrdf = throw "'liblrdf' has been renamed to/replaced by 'lrdf'"; # Converted to throw 2022-02-22
+>    libmsgpack = throw "'libmsgpack' has been renamed to/replaced by 'msgpack'"; # Converted to throw 2022-02-22
+>    libosmpbf = throw "libosmpbf was removed because it is no longer required by osrm-backend";
+> +  libpng_apng = libpng; # Added 2021-03-21
+
+Why? This should already prevent people from adding it to nixpkgs, since ofborg evaluates with `allowAliases = false` iirc.
+
+I can turn it into a `throw`, but I'm not sure that's better.
