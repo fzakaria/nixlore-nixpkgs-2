@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] openvpn: 2.5.2 -> 2.5.6, 2.4.11 -> 2.4.12 (security, CVE-2022-0547)
-Date: Tue, 22 Mar 2022 19:17:12 +0000
-Message-ID: <164598.merged.1647976632@nixpkgs.nixlore.dev>
-In-Reply-To: <164598@nixpkgs.nixlore.dev>
-References: <164598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] CODEOWNERS: add @NixOS/systemd for systemd files
+Date: Tue, 22 Mar 2022 19:18:19 +0000
+Message-ID: <164850.c1075536668@nixpkgs.nixlore.dev>
+In-Reply-To: <164850@nixpkgs.nixlore.dev>
+References: <164850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164598
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850#issuecomment-1075536668
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 1a55a8b0daf4d6da3c8422bd1c532bc7c151c4f7.
+> > The nixpkgs-commiters team has lost Write access to the repository, is that related to this change?
+> 
+> @flokli any idea?
+
+This was a mistake and has been reverted since. `nixpkgs-committers` should have commit access again.
