@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hut: init at unstable-2022-03-02
-Date: Tue, 22 Mar 2022 15:55:38 +0000
-Message-ID: <162663.c1075347108@nixpkgs.nixlore.dev>
-In-Reply-To: <162663@nixpkgs.nixlore.dev>
-References: <162663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebot: 4.9.5 -> 4.9.6
+Date: Tue, 22 Mar 2022 17:47:06 +0000
+Message-ID: <163035.merged.1647971226@nixpkgs.nixlore.dev>
+In-Reply-To: <163035@nixpkgs.nixlore.dev>
+References: <163035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162663#issuecomment-1075347108
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163035
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
+Merged into master as 0ce256984a5ccb800e1cb2c841fa25eb28f89292.
