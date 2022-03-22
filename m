@@ -1,45 +1,83 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pxz: use upstream's Makefile
-Date: Tue, 22 Mar 2022 11:42:59 +0000
-Message-ID: <165264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pxz: use upstream's Makefile
+Date: Tue, 22 Mar 2022 11:43:00 +0000
+Message-ID: <165264.patch.ae81891dbe9d@nixpkgs.nixlore.dev>
+In-Reply-To: <165264@nixpkgs.nixlore.dev>
+References: <165264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165264/commits/ae81891dbe9d8284cb59699b0add984ceedb60ba
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Cleanup that I've had sitting around for ages.
-
-Instead of using custom build and install phases, just use upstream's.
-
-At the same time, get rid of a build date in the binary.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165264
-base-commit: 34919ae092e39026dccfd3bb091307c5f5af451e
+ pkgs/tools/compression/pxz/default.nix | 38 ++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/compression/pxz/default.nix b/pkgs/tools/compression/pxz/default.nix
+index 4ea95a3f78ac..eb986bb9af69 100644
+--- a/pkgs/tools/compression/pxz/default.nix
++++ b/pkgs/tools/compression/pxz/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, stdenv, fetchFromGitHub, xz }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, testVersion
++, pxz
++, xz
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pxz";
+@@ -8,24 +14,27 @@ stdenv.mkDerivation rec {
+     owner = "jnovy";
+     repo = "pxz";
+     rev = "124382a6d0832b13b7c091f72264f8f3f463070a";
+-    sha256 = "15mmv832iqsqwigidvwnf0nyivxf0y8m22j2szy4h0xr76x4z21m";
++    hash = "sha256-NYhPujm5A0j810IKUZEHru/oLXCW7xZf5FjjKAbatZY=";
+   };
+ 
+-  buildInputs = [ xz ];
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace '`date +%Y%m%d`' '19700101'
+ 
+-  buildPhase = ''
+-    gcc -o pxz pxz.c -llzma \
+-        -fopenmp -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -O2 \
+-        -DPXZ_BUILD_DATE=\"nixpkgs\" \
+-        -DXZ_BINARY=\"${xz.bin}/bin/xz\" \
+-        -DPXZ_VERSION=\"${version}\"
++    substituteInPlace pxz.c \
++      --replace 'XZ_BINARY "xz"' 'XZ_BINARY "${lib.getBin xz}/bin/xz"'
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin $out/share/man/man1
+-    cp pxz $out/bin
+-    cp pxz.1 $out/share/man/man1
+-  '';
++  buildInputs = [ xz ];
++
++  makeFlags = [
++    "BINDIR=${placeholder "out"}/bin"
++    "MANDIR=${placeholder "out"}/share/man"
++  ];
++
++  passthru.tests.version = testVersion {
++    package = pxz;
++  };
+ 
+   meta = with lib; {
+     homepage = "https://jnovy.fedorapeople.org/pxz/";
+@@ -39,6 +48,7 @@ stdenv.mkDerivation rec {
+       resources to speed up compression time with minimal possible influence
+       on compression ratio
+     '';
++    mainProgram = "pxz";
+     platforms = with platforms; linux;
+   };
+ }
