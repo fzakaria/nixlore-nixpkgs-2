@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Tue, 22 Mar 2022 00:17:34 +0000
-Message-ID: <164712.c1074548609@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: Wordpress new security release available (5.9.2)
+Date: Tue, 22 Mar 2022 00:45:15 +0000
+Message-ID: <164742.c1074563302@nixpkgs.nixlore.dev>
+In-Reply-To: <164742@nixpkgs.nixlore.dev>
+References: <164742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#issuecomment-1074548609
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164742#issuecomment-1074563302
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source build is already on staging. 5446ad857a9aecc5813d2925ecf90b10ad73f013
+Merged
