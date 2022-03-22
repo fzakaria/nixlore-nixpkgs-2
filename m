@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: LD_PRELOAD in electron wrapper breaks unwrapped commands called by obsidian.
-Date: Tue, 22 Mar 2022 13:44:00 +0000
-Message-ID: <165148.closed.1647956640@nixpkgs.nixlore.dev>
+Date: Tue, 22 Mar 2022 13:44:03 +0000
+Message-ID: <165148.reopened.1647956643@nixpkgs.nixlore.dev>
 In-Reply-To: <165148@nixpkgs.nixlore.dev>
 References: <165148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
