@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.manimpango: 0.4.0.post2 -> 0.4.1
-Date: Tue, 22 Mar 2022 11:20:46 +0000
-Message-ID: <165201.c1075046924@nixpkgs.nixlore.dev>
-In-Reply-To: <165201@nixpkgs.nixlore.dev>
-References: <165201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pipewire: unbreak mixed Pulse/Pipewire setups
+Date: Tue, 22 Mar 2022 11:23:52 +0000
+Message-ID: <165231.closed.1647948232@nixpkgs.nixlore.dev>
+In-Reply-To: <165231@nixpkgs.nixlore.dev>
+References: <165231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165201#issuecomment-1075046924
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165231
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Closed without merging.
