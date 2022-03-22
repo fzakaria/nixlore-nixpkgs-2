@@ -1,99 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.manimpango: disable on older Python releases
-Date: Tue, 22 Mar 2022 03:18:16 +0000
-Message-ID: <165201.patch.283acd12292c@nixpkgs.nixlore.dev>
-In-Reply-To: <165201@nixpkgs.nixlore.dev>
-References: <165201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tonelib-gfx: 4.7.0 -> 4.7.5
+Date: Tue, 22 Mar 2022 03:36:10 +0000
+Message-ID: <165202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165201/commits/283acd12292c8905de453cd4971a340a76e9690f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165202
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/manimpango/default.nix     | 50 +++++++++++++++----
- 1 file changed, 39 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/manimpango/default.nix b/pkgs/development/python-modules/manimpango/default.nix
-index f0f8bff52467..f77aa81bbb60 100644
---- a/pkgs/development/python-modules/manimpango/default.nix
-+++ b/pkgs/development/python-modules/manimpango/default.nix
-@@ -1,37 +1,65 @@
--{ stdenv, lib, buildPythonPackage, fetchFromGitHub, python, pkg-config, pango, cython, AppKit, pytestCheckHook }:
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, python
-+, pkg-config
-+, pango
-+, cython
-+, AppKit
-+, pytestCheckHook
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "manimpango";
-   version = "0.4.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ManimCommunity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ourSUYBAFONdupdsjo/PtwRQpXS7HqLxrHj0Ejr/Wdw=";
-+    hash = "sha256-ourSUYBAFONdupdsjo/PtwRQpXS7HqLxrHj0Ejr/Wdw=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.cfg --replace "--cov --no-cov-on-fail" ""
--  '';
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    pango
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    AppKit
-+  ];
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ pango ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
-   propagatedBuildInputs = [
-     cython
-   ];
- 
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov --no-cov-on-fail" ""
-+  '';
-+
-   preBuild = ''
-     ${python.interpreter} setup.py build_ext --inplace
-   '';
- 
--  checkInputs = [ pytestCheckHook ];
--  pythonImportsCheck = [ "manimpango" ];
-+  pythonImportsCheck = [
-+    "manimpango"
-+  ];
- 
-   meta = with lib; {
-+    description = "Binding for Pango";
-     homepage = "https://github.com/ManimCommunity/ManimPango";
-     license = licenses.mit;
--    description = "Binding for Pango";
--    maintainers = [ maintainers.emilytrau ];
-+    maintainers = with maintainers; [ emilytrau ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165202
+base-commit: 85a633de9fb69e1becebe8d69dbf8ad12b06e08d
