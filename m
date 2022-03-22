@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.3.1087 -> 1.10.3.1093
-Date: Tue, 22 Mar 2022 02:19:32 +0000
-Message-ID: <165199.patch.3c8312dfef1d@nixpkgs.nixlore.dev>
-In-Reply-To: <165199@nixpkgs.nixlore.dev>
-References: <165199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: wrap pipewire-pulse with pulseaudio
+Date: Tue, 22 Mar 2022 02:25:05 +0000
+Message-ID: <165125.c1074650829@nixpkgs.nixlore.dev>
+In-Reply-To: <165125@nixpkgs.nixlore.dev>
+References: <165125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165199/commits/3c8312dfef1de740c3fd5d6c54d85991faa7ad6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165125#issuecomment-1074650829
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Pulseaudio applications don't work without this change on my machine. `pipewire-pulse` outputs the following errors:
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 09774f7fb6d5..890440971a84 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.10.3.1087";
-+  version = "1.10.3.1093";
- 
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "sha256-prOzVHrcbabKXP4Q4Dfx/eiKePlINyu1mO9NCFnaPpQ=";
-+    sha256 = "sha256-H6cMwsgWAjsg1YRtm0X/FA3Gjy1yEidsgkFE32Xgdso=";
-   };
- 
-   nativeBuildInputs = [
+```
+pipewire-pulse[1413]: execvp error 'pactl': No such file or directory
+pipewire-pulse[1413]: failed to create context: No such file or directory
+```
+
+The second one seems to be the critical one, and it goes away after adding this to my configuration (which I think is essentially the same as the patch presented here):
+
+```
+systemd.user.services.pipewire-pulse.path = [ pkgs.pulseaudio ];
+```
