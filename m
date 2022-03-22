@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ifd3f" <ifd3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesseract: 3.05.00 -> 5.3.0
-Date: Wed, 26 Jan 2022 04:50:39 +0000
-Message-ID: <105571.c1021858514@nixpkgs.nixlore.dev>
-In-Reply-To: <105571@nixpkgs.nixlore.dev>
-References: <105571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: Add VMs support
+Date: Tue, 22 Mar 2022 20:30:55 +0000
+Message-ID: <105651.c1075608919@nixpkgs.nixlore.dev>
+In-Reply-To: <105651@nixpkgs.nixlore.dev>
+References: <105651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105571#issuecomment-1021858514
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105651#issuecomment-1075608919
+X-GitHub-Login: ifd3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 no not yet. Here is the issue tracking this https://github.com/ryantm/nixpkgs-update/issues/126
+What's the status on this? I know it's marked as stale, but I'd be happy to see this feature merged. If needed, I'd be interested in contributing as well.
