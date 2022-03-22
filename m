@@ -1,42 +1,211 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gofumpt: 0.3.0 -> 0.3.1
-Date: Tue, 22 Mar 2022 06:39:07 +0000
-Message-ID: <165217.patch.51f266661a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <165217@nixpkgs.nixlore.dev>
-References: <165217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 2.3.6 -> 2.3.9
+Date: Tue, 22 Mar 2022 06:42:06 +0000
+Message-ID: <165211.c1074793750@nixpkgs.nixlore.dev>
+In-Reply-To: <165211@nixpkgs.nixlore.dev>
+References: <165211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165217/commits/51f266661a8a3edc9c172844758e90ae3098bc8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165211#issuecomment-1074793750
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gofumpt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 165211` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
-index 2c3922964948..9c8f5e20b7e5 100644
---- a/pkgs/development/tools/gofumpt/default.nix
-+++ b/pkgs/development/tools/gofumpt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gofumpt";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-S6IF/MtNCkhPHHdaQJyT78j2z4xdf4z/xLfXDmCWR2Y=";
-+    sha256 = "sha256-uXRYVLFDyRZ83mth8Fh+MG9fNv2lUfE3BTljM9v9rjI=";
-   };
- 
--  vendorSha256 = "sha256-LhiCxpjySEezhcgICfgD+mABd1QXyZn3uI1Fj+eWiyo=";
-+  vendorSha256 = "sha256-Il1E1yOejLEdKRRMqelGeJbHRjx4qFymf7N98BEdFzg=";
- 
-   doCheck = false;
- 
+  8 packages marked as broken and skipped:
+
+- gnvim
+- keepassxc
+- mkvtoolnix
+- mkvtoolnix-cli
+- neovim-qt
+- tshark
+- warzone2100
+- wireshark
+
+  5 packages failed to build:
+
+- ddar
+- gollum
+- mailcatcher
+- styx
+- vpsfree-client
+
+  174 packages built:
+
+- _3llo
+- actionlint
+- anystyle-cli
+- asciidoctor
+- asciidoctor-with-extensions
+- atinout
+- automirror
+- bat-extras.batgrep
+- bitbucket-server-cli
+- blogc
+- brakeman
+- bundix
+- bundler
+- bundler-audit
+- bupstash
+- cabal2nix
+- cadre
+- cargo-update
+- cbor-diag
+- ccache
+- ccacheStdenv
+- ccacheWrapper
+- cddl
+- cewl
+- chefdk
+- cocoapods
+- cocoapods-beta
+- colorls
+- compactor
+- compass
+- corundum
+- cpcfs
+- crate2nix
+- credslayer
+- crystal2nix
+- cucumber
+- danger-gitlab
+- dep2nix
+- docker-sync
+- doing
+- drake
+- ejson
+- elixir_ls
+- elm-github-install
+- esh
+- fastlane
+- flock
+- fluentd
+- foreman
+- fpm
+- geteltorito
+- git-fame
+- git-lfs
+- github-backup
+- github-changelog-generator
+- gitlab-triage
+- go2nix
+- haste-client
+- hfinger
+- hiera-eyaml
+- homesick
+- html-proofer
+- httplz
+- hue-cli
+- ipcalc
+- iruby
+- jazzy
+- jekyll
+- jsduck
+- jsonnet
+- kramdown-asciidoc
+- krane
+- licensee
+- lolcat
+- lvmsync
+- maphosts
+- matter-compiler
+- mdcat
+- mdl
+- metasploit
+- mikutter
+- mpdcron
+- mruby
+- neovim
+- neovim-remote
+- neuron-notes
+- newsboat
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update-source
+- nux
+- nvfetcher
+- one_gadget
+- overcommit
+- papertrail
+- pgsync
+- pistol
+- plausible
+- pleroma
+- prefetch-yarn-deps
+- procodile
+- pru
+- pry
+- pt
+- puppet-bolt
+- puppet-lint
+- pws
+- python310Packages.pyshark
+- python39Packages.pyshark
+- r10k
+- rake
+- reckon
+- redis-dump
+- reposurgeon
+- riemann-dash
+- riemann-tools
+- ripgrep
+- ripgrep-all
+- rnp
+- ronn
+- roundup
+- ruby-zoom
+- rubyPackages.atk
+- rubyPackages.gdk_pixbuf2
+- rubyPackages.gtk2
+- rubyPackages.sassc
+- rubyPackages_3_0.atk
+- rubyPackages_3_0.gdk_pixbuf2
+- rubyPackages_3_0.gtk2
+- rubyPackages_3_0.sassc
+- rubyPackages_3_1.atk
+- rubyPackages_3_1.gdk_pixbuf2
+- rubyPackages_3_1.gtk2
+- rubyPackages_3_1.sassc
+- rufo
+- sass
+- scss-lint
+- sensu
+- shopify-cli
+- showoff
+- spacevim
+- sqlint
+- t
+- tapview
+- taskjuggler
+- td
+- teamocil
+- termshark
+- terraform-landscape
+- terraforming
+- timetrap
+- timewarrior
+- travis
+- tree-from-tags
+- twurl
+- uniscribe
+- update-nix-fetchgit
+- vagrant
+- vgo2nix
+- vimPlugins.command-t
+- vimgolf
+- vscode-extensions.asciidoctor.asciidoctor-vscode
+- vulnix
+- watson-ruby
+- wayback_machine_downloader
+- webcat
+- weechat
+- weechat-unwrapped
+- wpscan
+- xcode-install
+- xcpretty
+- yadm
+- yarn2nix
+- zsteg
