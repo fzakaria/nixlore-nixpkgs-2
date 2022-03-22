@@ -1,22 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfn-nag: init at 0.8.9
-Date: Tue, 22 Mar 2022 12:48:09 +0000
-Message-ID: <164816.rc832133761@nixpkgs.nixlore.dev>
-In-Reply-To: <164816.rc831723706@nixpkgs.nixlore.dev>
-References: <164816@nixpkgs.nixlore.dev> <164816.rc831723706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-03-15 -> 2022-03-22
+Date: Tue, 22 Mar 2022 13:06:46 +0000
+Message-ID: <164606.c1075156182@nixpkgs.nixlore.dev>
+In-Reply-To: <164606@nixpkgs.nixlore.dev>
+References: <164606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164816#discussion_r832133761
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164606#issuecomment-1075156182
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cfn-nag/default.nix b/pkgs/development/tools/cfn-nag/default.nix
-> @@ -0,0 +1,19 @@
-> +{ lib, bundlerEnv, bundlerUpdateScript, ruby }:
-> +
-> +bundlerEnv {
-> +  name = "cfn-nag-0.8.9";
-
-Done
+I don't know why it still puts internal-error label, but since it hasn't been marged yet and there's a new version of exploitdb released, I'll bump up version and push it to this PR.
