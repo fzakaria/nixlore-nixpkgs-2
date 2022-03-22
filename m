@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 14.8.2 -> 14.9.0
-Date: Tue, 22 Mar 2022 18:37:32 +0000
-Message-ID: <165282.merged.1647974252@nixpkgs.nixlore.dev>
-In-Reply-To: <165282@nixpkgs.nixlore.dev>
-References: <165282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyscope: 1.1.0 -> 1.2.2
+Date: Tue, 22 Mar 2022 18:38:41 +0000
+Message-ID: <165093.merged.1647974321@nixpkgs.nixlore.dev>
+In-Reply-To: <165093@nixpkgs.nixlore.dev>
+References: <165093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165282
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165093
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 374d861cd3d054ebc81ab0d3fb5bf79fed67daf4.
+Merged into master as f8f5522e9d6bf01a598effc6f50ab856bc81a2a4.
