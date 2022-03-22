@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
-Date: Mon, 21 Mar 2022 20:32:40 +0000
-Message-ID: <131475.rc831518491@nixpkgs.nixlore.dev>
-In-Reply-To: <131475.rc831501656@nixpkgs.nixlore.dev>
-References: <131475@nixpkgs.nixlore.dev> <131475.rc831501656@nixpkgs.nixlore.dev>
+Subject: Re: Rendering issues with anki/anki-bin
+Date: Tue, 22 Mar 2022 08:17:11 +0000
+Message-ID: <131063.c1074863741@nixpkgs.nixlore.dev>
+In-Reply-To: <131063@nixpkgs.nixlore.dev>
+References: <131063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#discussion_r831518491
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131063#issuecomment-1074863741
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +
-> +  nodeDependencies = (evccNodePackages.shell.override (old: {
-> +    inherit src;
-> +  })).nodeDependencies;
-> +in
-> +buildGoModule rec {
-> +  pname = "evcc";
-> +  version = "";
-
-Can't comment on the line but ``src = ../../../../../../../../../tmp/tmp.TDkejGx5wj;`` in nodePackages also looks weird.
+It seems to be resolved now :).
+At least for me it works.
