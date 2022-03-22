@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey: use the same LLVM as rustc
-Date: Tue, 22 Mar 2022 18:45:06 +0000
-Message-ID: <165307.c1075506196@nixpkgs.nixlore.dev>
-In-Reply-To: <165307@nixpkgs.nixlore.dev>
-References: <165307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.54.0 -> 1.55.0
+Date: Tue, 22 Mar 2022 18:45:28 +0000
+Message-ID: <165296.r917715674@nixpkgs.nixlore.dev>
+In-Reply-To: <165296@nixpkgs.nixlore.dev>
+References: <165296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165307#issuecomment-1075506196
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165296#pullrequestreview-917715674
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 good point.  I've updated the PR and made the same change to spidermonkey_91.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
