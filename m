@@ -1,37 +1,32 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Tue, 22 Mar 2022 11:04:22 +0000
-Message-ID: <164943.rc832044407@nixpkgs.nixlore.dev>
-In-Reply-To: <164943.rc831184901@nixpkgs.nixlore.dev>
-References: <164943@nixpkgs.nixlore.dev> <164943.rc831184901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lambdabot: apply upstream patches for GHC 9.0.2 support
+Date: Tue, 22 Mar 2022 11:12:46 +0000
+Message-ID: <165014.rc832051198@nixpkgs.nixlore.dev>
+In-Reply-To: <165014.patch.9b2781de3544@nixpkgs.nixlore.dev>
+References: <165014@nixpkgs.nixlore.dev> <165014.patch.9b2781de3544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r832044407
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165014#discussion_r832051198
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -0,0 +1,366 @@
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2372,6 +2372,27 @@ self: super: {
 > [...]
-> +      '';
-> +    };
-> +    suppressedUnits = mkOption {
-> +      default = [ ];
-> +      type = types.listOf types.str;
-> +      example = [ "systemd-backlight@.service" ];
-> +      description = ''
-> +        A list of units to suppress when generating system systemd configuration directory. This has
+> +    revision = "0";
+> +    editedCabalFile = "sha256-17uKoAt7bCG3XB2iwi8udOyuci+go/gH1XbxmM3dPoc=";
+> +  }) super.misfortune);
+> +
+> +  # GHC 9 support https://github.com/lambdabot/dice/pull/2
+> +  dice = appendPatch ./patches/dice-ghc9.patch (overrideCabal (drv: {
+> +    revision = "0";
+> +    editedCabalFile = "sha256-Ydw9YiNZ8V0naHjfYhE1m5P7M45wZQu4iTZ5ycf4X4c=";
 
-What about something like:
+To get the original cabal file.
+
+```suggestion
+    revision = null;
+    editedCabalFile = null;
 ```
-      description = ''
-        A list of units to skip when generating system systemd configuration directory. This has
-        priority over upstream units, <option>boot.initrdsystemd.units</option>, and
-        <option>boot.initrdsystemd.additionalUpstreamSystemUnits</option>. The main purpose of this is to
-        prevent a upstream systemd unit from being added to the initrd with any modifications made to it
-        by other NixOS modules.
-      '';
-```
-(also the options in the descriptions were wrong, it's not `systemd.services`)
