@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _1password: 1.12.2 -> 2.0.0
-Date: Tue, 22 Mar 2022 20:09:39 +0000
-Message-ID: <165321.c1075591161@nixpkgs.nixlore.dev>
-In-Reply-To: <165321@nixpkgs.nixlore.dev>
-References: <165321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.12.0 -> 1.12.1
+Date: Tue, 22 Mar 2022 20:10:27 +0000
+Message-ID: <165290.merged.1647979827@nixpkgs.nixlore.dev>
+In-Reply-To: <165290@nixpkgs.nixlore.dev>
+References: <165290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165321#issuecomment-1075591161
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165290
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165321` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- _1password
+Merged into master as c29c8895f322ec554eba7d83a0d8b29b32600d01.
