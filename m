@@ -1,23 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pipewire: unbreak mixed Pulse/Pipewire setups
-Date: Tue, 22 Mar 2022 08:30:01 +0000
-Message-ID: <165231.rc831891213@nixpkgs.nixlore.dev>
-In-Reply-To: <165231.rc831889188@nixpkgs.nixlore.dev>
-References: <165231@nixpkgs.nixlore.dev> <165231.rc831889188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.1.0 -> 1.1.1
+Date: Tue, 22 Mar 2022 08:33:02 +0000
+Message-ID: <165197.c1074877807@nixpkgs.nixlore.dev>
+In-Reply-To: <165197@nixpkgs.nixlore.dev>
+References: <165197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165231#discussion_r831891213
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165197#issuecomment-1074877807
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-> @@ -39,6 +39,8 @@ let
->      pipewire = recursiveUpdate (if useSessionManager then defaults.pipewire else defaults.minimal) cfg.config.pipewire;
->      pipewire-pulse = recursiveUpdate defaults.pipewire-pulse cfg.config.pipewire-pulse;
->    };
-> +
-> +  usedForAudio = cfg.pulse.enable or cfg.alsa.enable or cfg.jack.enable;
+Result of `nixpkgs-review pr 165197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed.
+  1 package built:
+
+- buf
