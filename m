@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asyncsleepiq: 1.1.2 -> 1.2.0
-Date: Tue, 22 Mar 2022 10:26:19 +0000
-Message-ID: <165245.r916996579@nixpkgs.nixlore.dev>
-In-Reply-To: <165245@nixpkgs.nixlore.dev>
-References: <165245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktlint: 0.45.0 -> 0.45.1
+Date: Tue, 22 Mar 2022 10:29:05 +0000
+Message-ID: <165243.r917000283@nixpkgs.nixlore.dev>
+In-Reply-To: <165243@nixpkgs.nixlore.dev>
+References: <165243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165245#pullrequestreview-916996579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165243#pullrequestreview-917000283
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
