@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.10.0 -> 2.11.0
-Date: Tue, 22 Mar 2022 07:41:53 +0000
-Message-ID: <165219.merged.1647934913@nixpkgs.nixlore.dev>
-In-Reply-To: <165219@nixpkgs.nixlore.dev>
-References: <165219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 1.2.92 -> 1.2.93
+Date: Tue, 22 Mar 2022 07:42:10 +0000
+Message-ID: <165193.r916777426@nixpkgs.nixlore.dev>
+In-Reply-To: <165193@nixpkgs.nixlore.dev>
+References: <165193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165193#pullrequestreview-916777426
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c92e6ac0b48116b153751e5d030a4f1115269aa.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
