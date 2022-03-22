@@ -1,39 +1,70 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] qwt: 6.1 -> 6.2
-Date: Tue, 22 Mar 2022 21:29:10 +0000
-Message-ID: <165335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libsForQt5.qwt6_1: init at 6.1.6
+Date: Tue, 22 Mar 2022 21:29:11 +0000
+Message-ID: <165335.patch.45134bb91269@nixpkgs.nixlore.dev>
+In-Reply-To: <165335@nixpkgs.nixlore.dev>
+References: <165335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165335/commits/45134bb912698266b3b86da012b30d7c328220a4
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165335
-base-commit: a34c788e30fffdbc808e4706bcf50b625af2686a
+ pkgs/development/libraries/qwt/6_1.nix | 31 ++++++++++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix        |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/qwt/6_1.nix
+
+diff --git a/pkgs/development/libraries/qwt/6_1.nix b/pkgs/development/libraries/qwt/6_1.nix
+new file mode 100644
+index 000000000000..4e3a179e7520
+--- /dev/null
++++ b/pkgs/development/libraries/qwt/6_1.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchurl, qtbase, qtsvg, qttools, qmake }:
++
++stdenv.mkDerivation rec {
++  pname = "qwt";
++  version = "6.1.6";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/qwt/qwt-${version}.tar.bz2";
++    sha256 = "sha256-mUYNMcEV7kEXsBddiF9HwsWQ14QgbwmBXcBY++Xt4fY=";
++  };
++
++  propagatedBuildInputs = [ qtbase qtsvg qttools ];
++  nativeBuildInputs = [ qmake ];
++
++  postPatch = ''
++    sed -e "s|QWT_INSTALL_PREFIX.*=.*|QWT_INSTALL_PREFIX = $out|g" -i qwtconfig.pri
++  '';
++
++  qmakeFlags = [ "-after doc.path=$out/share/doc/qwt-${version}" ];
++
++  dontWrapQtApps = true;
++
++  meta = with lib; {
++    description = "Qt widgets for technical applications";
++    homepage = "http://qwt.sourceforge.net/";
++    # LGPL 2.1 plus a few exceptions (more liberal)
++    license = licenses.qwt;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.bjornfor ];
++  };
++}
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index bab473bd8a0c..ce748d6334a8 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -212,6 +212,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
+ 
+   qwt = callPackage ../development/libraries/qwt/6.nix { };
+ 
++  qwt6_1 = callPackage ../development/libraries/qwt/6_1.nix { };
++
+   soqt = callPackage ../development/libraries/soqt { };
+ 
+   telepathy = callPackage ../development/libraries/telepathy/qt { };
