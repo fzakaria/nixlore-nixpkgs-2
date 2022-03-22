@@ -1,48 +1,31 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.11] yt-dlp: 2022.1.21 -> 2022.3.8.2
+Subject: [PATCH 3/3] geos: add willcohen to maintainers
 Date: Tue, 22 Mar 2022 20:06:35 +0000
-Message-ID: <165319.c1075588608@nixpkgs.nixlore.dev>
-In-Reply-To: <165319@nixpkgs.nixlore.dev>
-References: <165319@nixpkgs.nixlore.dev>
+Message-ID: <165322.patch.6a3cd2f6d718@nixpkgs.nixlore.dev>
+In-Reply-To: <165322@nixpkgs.nixlore.dev>
+References: <165322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165319#issuecomment-1075588608
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165322/commits/6a3cd2f6d718c27aa5dc28917a007633386dd574
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/development/libraries/geos/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  30 packages built:
-
-- botamusique
-- celluloid
-- curseradio
-- gtk-pipe-viewer
-- haruna
-- hydrus
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jftui
-- minitube
-- mpc-qt
-- mpv
-- pipe-viewer
-- plex-media-player
-- plex-mpv-shim
-- python38Packages.mpv
-- python38Packages.tubeup
-- python38Packages.yt-dlp
-- python38Packages.yt-dlp-light
-- python39Packages.mpv
-- python39Packages.tubeup
-- yt-dlp (python39Packages.yt-dlp)
-- yt-dlp-light (python39Packages.yt-dlp-light)
-- qimgv
-- sharedown
-- somafm-cli
-- sublime-music
-- tartube-yt-dlp
-- ytcc
-- ytfzf
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index fe698d86a85f..c067a705d0bf 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -24,5 +24,8 @@ stdenv.mkDerivation rec {
+     description = "C++ port of the Java Topology Suite (JTS)";
+     homepage = "https://trac.osgeo.org/geos";
+     license = licenses.lgpl21Only;
++    maintainers = with lib.maintainers; [
++      willcohen
++    ];
+   };
+ }
