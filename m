@@ -1,26 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: add pgo support
-Date: Tue, 22 Mar 2022 14:35:55 +0000
-Message-ID: <164646.rc832267714@nixpkgs.nixlore.dev>
-In-Reply-To: <164646.patch.51b0b802f6ce@nixpkgs.nixlore.dev>
-References: <164646@nixpkgs.nixlore.dev> <164646.patch.51b0b802f6ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
+Date: Tue, 22 Mar 2022 14:39:35 +0000
+Message-ID: <164712.rc832272285@nixpkgs.nixlore.dev>
+In-Reply-To: <164712.r917371352@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev> <164712.r917371352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r832267714
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r832272285
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -164,6 +166,20 @@ buildStdenv.mkDerivation ({
+> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+> @@ -30,8 +30,7 @@
+>    isPy3k, pythonOlder }:
 >  
->    inherit src unpackPhase meta;
->  
-> +  # add profiling and a second configure phase if we build with pgo
+>  # assert that everything needed for cuda is present and that the correct cuda versions are used
+> -assert !cudaSupport || (let majorIs = lib.versions.major cudatoolkit.version;
+> -                        in majorIs == "9" || majorIs == "10" || majorIs == "11");
+> +assert !cudaSupport || lib.versionAtLeast cudatoolkit.version "10.2.0";
 
-Why separate phases rather than splitting the build in two?
-
-We need a regular firefox build anyways because pgo will never be reproducible. 
-
-We could then use the unoptimised firefox to execute `profilingPhase` in a separate profiling derivation and then use that derivation's output to build Firefox again. Would that introduce a lot of complexity?
+It is an assertion of pytorch derivation, not pytorch-bin. I don't think it's necessary to put it back.
