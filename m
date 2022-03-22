@@ -1,21 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
-Date: Tue, 22 Mar 2022 16:48:02 +0000
-Message-ID: <152113.c1075384123@nixpkgs.nixlore.dev>
-In-Reply-To: <152113@nixpkgs.nixlore.dev>
-References: <152113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-s3-plugin-for-pytorch: init at 0.0.1-38284c8
+Date: Tue, 22 Mar 2022 19:09:12 +0000
+Message-ID: <152465.c1075528248@nixpkgs.nixlore.dev>
+In-Reply-To: <152465@nixpkgs.nixlore.dev>
+References: <152465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1075384123
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152465#issuecomment-1075528248
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This makes me think you've passed resolve through to ALSA, which is not capable of multiplexing
+Amazon deprecated this in favour of torchdata
 
-How would I do otherwise? And what makes Resolve special when other applications work as expected?
-
-I'd imagined that Pipewire is doing all of the plumbing and applications are using various APIs including ALSA as a client interface to Pipewire. If there is a link that I can read to understand modern audio on Linux I would love a reference :)
-
-(Amazing: I've been using Linux for over 20 years, and I've written an Intel HD audio driver from scratch once upon a time, but I'm _completely_ baffled about what's going on with sound on my Linux machines these days!)
+> Note: As of March 18th, 2022, we're deprecating this plugin. The S3 IO is being upstreamed into torchdata package (https://github.com/pytorch/data/pull/165). Please support and comment for the new S3 IO datapipes.
