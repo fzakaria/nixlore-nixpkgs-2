@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.11.1 -> 0.11.2
-Date: Tue, 22 Mar 2022 08:56:56 +0000
-Message-ID: <165234.r916863118@nixpkgs.nixlore.dev>
-In-Reply-To: <165234@nixpkgs.nixlore.dev>
-References: <165234@nixpkgs.nixlore.dev>
+Subject: Re: LD_PRELOAD in electron wrapper breaks unwrapped commands called by obsidian.
+Date: Tue, 22 Mar 2022 09:01:28 +0000
+Message-ID: <165148.c1074903141@nixpkgs.nixlore.dev>
+In-Reply-To: <165148@nixpkgs.nixlore.dev>
+References: <165148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165234#pullrequestreview-916863118
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165148#issuecomment-1074903141
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+We could consider prepending `git` to `PATH` in the derivation (the start script in the output).
