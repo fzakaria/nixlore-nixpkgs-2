@@ -1,25 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit-pink: init at 1.3.0
-Date: Tue, 22 Mar 2022 15:01:33 +0000
-Message-ID: <165273.rc832301102@nixpkgs.nixlore.dev>
-In-Reply-To: <165273.rc832261616@nixpkgs.nixlore.dev>
-References: <165273@nixpkgs.nixlore.dev> <165273.rc832261616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ansible-later: init at 2.0.6
+Date: Tue, 22 Mar 2022 15:06:35 +0000
+Message-ID: <165287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165273#discussion_r832301102
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165287
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/cgit/default.nix b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
-> @@ -1,11 +1,6 @@
-> -{ lib, stdenv, fetchurl, openssl, zlib, asciidoc, libxml2, libxslt
-> -, docbook_xsl, pkg-config, luajit
-> -, coreutils, gnused, groff, docutils
-> -, gzip, bzip2, lzip, xz, zstd
-> -, python, wrapPython, pygments, markdown
-> -}:
-> +{ lib, fetchurl, callPackage, luajit }:
+###### Description of changes
 
-That was my problem as well (and fetchurl, although we could just pass through all the arguments).  I don't like those packages (like Rust) that have to repeat all the callPackage arguments…
+Init new python module for linting Ansible roles. Depends on https://github.com/NixOS/nixpkgs/pull/165283 and https://github.com/NixOS/nixpkgs/pull/165286
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165287
+base-commit: e26ee0aa917fc6e4ea6a198dec6e188606155857
