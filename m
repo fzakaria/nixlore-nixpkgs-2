@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] openvpn: 2.5.2 -> 2.5.6, 2.4.11 -> 2.4.12 (security, CVE-2022-0547)
-Date: Tue, 22 Mar 2022 18:24:45 +0000
-Message-ID: <164598.c1075477999@nixpkgs.nixlore.dev>
-In-Reply-To: <164598@nixpkgs.nixlore.dev>
-References: <164598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] CODEOWNERS: add @NixOS/systemd for systemd files
+Date: Tue, 22 Mar 2022 18:24:50 +0000
+Message-ID: <164850.rc832494673@nixpkgs.nixlore.dev>
+In-Reply-To: <164850.rc831546968@nixpkgs.nixlore.dev>
+References: <164850@nixpkgs.nixlore.dev> <164850.rc831546968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164598#issuecomment-1075477999
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164850#discussion_r832494673
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup.
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -77,6 +77,12 @@
+>  # NixOS integration test driver
+>  /nixos/lib/test-driver  @tfc
+>  
+> +# Systemd
+> +/nixos/modules/boot/systemd.nix      @NixOS/systemd @Kloenk
+> +/nixos/modules/boot/systemd-*.nix    @NixOS/systemd @Kloenk
+> +/nixos/lib/systemd-*.nix             @NixOS/systemd @Kloenk
+> +/pkgs/os-specific/linux/systemd      @NixOS/systemd @Kloenk
+
+Done :+1:
