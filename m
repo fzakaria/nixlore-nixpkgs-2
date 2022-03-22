@@ -1,55 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] home-assistant: 2022.3.5 -> 2022.3.6
-Date: Tue, 22 Mar 2022 15:37:37 +0000
-Message-ID: <165293.patch.01bcf1b1a0b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.metar: patch flaky test
+Date: Tue, 22 Mar 2022 15:37:38 +0000
+Message-ID: <165293.patch.d1ba752c47a3@nixpkgs.nixlore.dev>
 In-Reply-To: <165293@nixpkgs.nixlore.dev>
 References: <165293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165293/commits/01bcf1b1a0b93279ff326a34913302c971718837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165293/commits/d1ba752c47a3d4fae73ac58582c5b5e29ae32ea9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2022.3.6
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/metar/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 7f765eb9fd8d..53d1cb6b836d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/python-modules/metar/default.nix b/pkgs/development/python-modules/metar/default.nix
+index 4a7bf9edc5ae..2c518561b999 100644
+--- a/pkgs/development/python-modules/metar/default.nix
++++ b/pkgs/development/python-modules/metar/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ }:
  
- {
--  version = "2022.3.5";
-+  version = "2022.3.6";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 9e7fc76e4e3f..94899c7a81f8 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -164,7 +164,7 @@ let
-   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2022.3.5";
-+  hassVersion = "2022.3.6";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -182,7 +182,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    hash = "sha256-VXE2zQH/HHhogo5qjneC0zlo9892wgGN1qd3ZFKfyqw=";
-+    hash = "sha256-Cw3OLUDHkbGsxY3gQaAXcfoKeh5udODS8vVlT0Qta9Y=";
+@@ -15,6 +16,14 @@ buildPythonPackage rec {
+     sha256 = "sha256-pl2NWRfFCYyM2qvBt4Ic3wgbGkYZvAO6pX2Set8zYW8=";
    };
  
-   # leave this in, so users don't have to constantly update their downstream patch handling
++  patches = [
++    (fetchpatch {
++      # Fix flapping test; https://github.com/python-metar/python-metar/issues/161
++      url = "https://github.com/python-metar/python-metar/commit/716fa76682e6c2936643d1cf62e3d302ef29aedd.patch";
++      hash = "sha256-y82NN+KDryOiH+eG+2ycXCO9lqQLsah4+YpGn6lM2As=";
++    })
++  ];
++
+   checkInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "metar" ];
