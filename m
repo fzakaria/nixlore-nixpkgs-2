@@ -1,71 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.arpeggio: 1.10.2 -> 2.0.0, add SuperSandro2000 as maintainer
-Date: Tue, 22 Mar 2022 00:52:44 +0000
-Message-ID: <165190.patch.01ed018d6de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.parver: drop version constraint on arpeggio, add SuperSandro200 as maintainer
+Date: Tue, 22 Mar 2022 00:52:45 +0000
+Message-ID: <165190.patch.fab200cb0afe@nixpkgs.nixlore.dev>
 In-Reply-To: <165190@nixpkgs.nixlore.dev>
 References: <165190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165190/commits/01ed018d6de1a729b3d2ed2b245850c6c1b3f2a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165190/commits/fab200cb0afee7933f1937d01772232c26838732
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arpeggio/default.nix       | 32 +++++++++----------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+ .../python-modules/parver/default.nix         | 28 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arpeggio/default.nix b/pkgs/development/python-modules/arpeggio/default.nix
-index 5ad433413ce7..d3d320785293 100644
---- a/pkgs/development/python-modules/arpeggio/default.nix
-+++ b/pkgs/development/python-modules/arpeggio/default.nix
-@@ -1,34 +1,32 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/parver/default.nix b/pkgs/development/python-modules/parver/default.nix
+index 268e90020100..878b2746758c 100644
+--- a/pkgs/development/python-modules/parver/default.nix
++++ b/pkgs/development/python-modules/parver/default.nix
+@@ -3,7 +3,7 @@
  , fetchPypi
--, glibcLocales
--, pytest-runner
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
--  pname = "Arpeggio";
--  version = "1.10.2";
-+  pname = "arpeggio";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "bfe349f252f82f82d84cb886f1d5081d1a31451e6045275e9f90b65d0daa06f1";
-+    pname = "Arpeggio";
-+    inherit version;
-+    sha256 = "sha256-1rA4OQGbuKaHhfkpLuajaxlU64S5JbhKa4peHibT7T0=";
+ , six
+ , attrs
+-, pytest
++, pytestCheckHook
+ , hypothesis
+ , pretend
+ , arpeggio
+@@ -18,11 +18,27 @@ buildPythonPackage rec {
+     sha256 = "c902e0653bcce927cc156a7fd9b3a51924cbce3bf3d0bfd49fc282bfd0c5dfd3";
    };
  
--  # Shall not be needed for next release
--  LC_ALL = "en_US.UTF-8";
--  buildInputs = [ glibcLocales ];
--
--  nativeBuildInputs = [ pytest-runner ];
+-  propagatedBuildInputs = [ six attrs arpeggio ];
+-  checkInputs = [ pytest hypothesis pretend ];
 +  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "pytest-runner" ""
++    substituteInPlace setup.py \
++      --replace "arpeggio ~= 1.7" "arpeggio"
 +  '';
  
-   checkInputs = [ pytestCheckHook ];
- 
--  disabledTests = [ "test_examples" "test_issue_22" ];
--
--  dontUseSetuptoolsCheck = true;
-+  pythonImportsCheck = [ "arpeggio" ];
- 
 -  meta = {
--    description = "Packrat parser interpreter";
+-    description = "parver allows parsing and manipulation of PEP 440 version numbers.";
 -    license = lib.licenses.mit;
++  propagatedBuildInputs = [
++    six
++    attrs
++    arpeggio
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    hypothesis
++    pretend
++  ];
++
 +  meta = with lib; {
-+    description = "Recursive descent parser with memoization based on PEG grammars (aka Packrat parser)";
-+    homepage = "https://github.com/textX/Arpeggio";
++    description = "Allows parsing and manipulation of PEP 440 version numbers";
++    homepage = "https://github.com/RazerM/parver";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
    };
