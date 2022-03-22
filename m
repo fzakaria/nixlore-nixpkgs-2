@@ -1,42 +1,54 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isso: 0.12.5 -> 0.12.6.1
-Date: Tue, 22 Mar 2022 15:06:52 +0000
-Message-ID: <165288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isso: 0.12.5 -> 0.12.6.1
+Date: Tue, 22 Mar 2022 15:06:53 +0000
+Message-ID: <165288.patch.de096b7c8331@nixpkgs.nixlore.dev>
+In-Reply-To: <165288@nixpkgs.nixlore.dev>
+References: <165288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165288/commits/de096b7c8331acfea75f4d97717e25a1cd03c721
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/posativ/isso/releases/tag/0.12.6
-https://github.com/posativ/isso/releases/tag/0.12.6.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165288
-base-commit: 29a988f9781aa746d5afa4a4d3029e22490bb757
+ pkgs/servers/isso/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/isso/default.nix b/pkgs/servers/isso/default.nix
+index f02fc8df3b1b..a7f48861487a 100644
+--- a/pkgs/servers/isso/default.nix
++++ b/pkgs/servers/isso/default.nix
+@@ -16,13 +16,13 @@ in
+ with python3Packages; buildPythonApplication rec {
+ 
+   pname = "isso";
+-  version = "0.12.5";
++  version = "0.12.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "posativ";
+     repo = pname;
+     rev = version;
+-    sha256 = "12ccfba2kwbfm9h4zhlxrcigi98akbdm4qi89iglr4z53ygzpay5";
++    sha256 = "sha256-b2iJmOOsaI4lqJ5//jmHflXRx4yFDaAoKZixXoWIyZg=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -47,10 +47,13 @@ with python3Packages; buildPythonApplication rec {
+     make js
+   '';
+ 
+-  checkInputs = [ nose ];
++  checkInputs = [
++    pytest
++    pytest-cov
++  ];
+ 
+   checkPhase = ''
+-    ${python.interpreter} setup.py nosetests
++    pytest
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) isso; };
