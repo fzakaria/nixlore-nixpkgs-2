@@ -1,24 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.importlib-metadata: fix cross
-Date: Tue, 22 Mar 2022 15:40:42 +0000
-Message-ID: <165254.rc832349752@nixpkgs.nixlore.dev>
-In-Reply-To: <165254.patch.d3cd2a2e4727@nixpkgs.nixlore.dev>
-References: <165254@nixpkgs.nixlore.dev> <165254.patch.d3cd2a2e4727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zipstream-ng: init at 1.3.4
+Date: Tue, 22 Mar 2022 15:43:15 +0000
+Message-ID: <165249.r917490251@nixpkgs.nixlore.dev>
+In-Reply-To: <165249@nixpkgs.nixlore.dev>
+References: <165249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165254#discussion_r832349752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165249#pullrequestreview-917490251
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
-> @@ -22,6 +23,7 @@ buildPythonPackage rec {
->    };
->  
->    nativeBuildInputs = [
-> +    setuptools
+Approved.
 
-do you mind adding a comment.
+LGTM
 
-We could also probably add this master if you did a `hostPlatform != targetPlatform` test
+Result of nixpkgs-review pr 165249 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.zipstream-ng
+- python39Packages.zipstream-ng
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
