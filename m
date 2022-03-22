@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: file 'REPEAT' was not found in the Nix search path
-Date: Tue, 22 Mar 2022 13:21:11 +0000
-Message-ID: <163374.reopened.1647955271@nixpkgs.nixlore.dev>
-In-Reply-To: <163374@nixpkgs.nixlore.dev>
-References: <163374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abuild: 3.7.0 -> 3.9.0
+Date: Tue, 22 Mar 2022 13:23:21 +0000
+Message-ID: <163248.c1075175069@nixpkgs.nixlore.dev>
+In-Reply-To: <163248@nixpkgs.nixlore.dev>
+References: <163248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163374
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163248#issuecomment-1075175069
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thank you both for the contribution!
