@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/testing: restrict arguments to makeTest
-Date: Tue, 22 Mar 2022 12:06:18 +0000
-Message-ID: <164660.c1075093957@nixpkgs.nixlore.dev>
-In-Reply-To: <164660@nixpkgs.nixlore.dev>
-References: <164660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: support running Linux 5.17 on aarch64-darwin
+Date: Tue, 22 Mar 2022 12:13:09 +0000
+Message-ID: <164908.c1075099982@nixpkgs.nixlore.dev>
+In-Reply-To: <164908@nixpkgs.nixlore.dev>
+References: <164908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660#issuecomment-1075093957
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164908#issuecomment-1075099982
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The chromium package wasn't buildable.
-
-@ofborg test caddy ceph-multi-node cri-o
+Just have two separate `fetchpatch`es.  e.g. all the stuff for virtfs in Darwin was actually one huge series upstream, but we've broken it out into separate `fetchpatch`es here.
