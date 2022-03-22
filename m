@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 0.38.2 -> 0.38.4
-Date: Tue, 22 Mar 2022 03:11:19 +0000
-Message-ID: <165200.patch.a5fddb932438@nixpkgs.nixlore.dev>
-In-Reply-To: <165200@nixpkgs.nixlore.dev>
-References: <165200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/12]_firefox:_spring_cleaning_=F0=9F=A6=8A?=
+Date: Tue, 22 Mar 2022 03:14:37 +0000
+Message-ID: <165161.c1074681221@nixpkgs.nixlore.dev>
+In-Reply-To: <165161@nixpkgs.nixlore.dev>
+References: <165161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165200/commits/a5fddb932438dd2f4d65b7bc07dc637751bd84d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161#issuecomment-1074681221
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/85a633de9fb69e1becebe8d69dbf8ad12b06e08d/pkgs/applications/networking/browsers/firefox-bin/default.nix#L191
+has to be updated
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index be9be54a79a9..8bde06767844 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -14,7 +14,7 @@
+```diff
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 50cc5718290..a71cb84a05c 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -188,7 +188,7 @@ stdenv.mkDerivation {
+       ln -s ${policiesJson} "$out/lib/firefox-bin-${version}/distribution/policies.json";
+     '';
  
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "0.38.2";
-+  version = "0.38.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oyO4+zxyhr2azUdeNfw0WjgN6LFxi3+svJ/B/tUEqjQ=";
-+    sha256 = "sha256-WvcQTaYlKTOYbYwH/FbNTMoHdUhesYeeNYP8RDgQms4=";
-   };
- 
-   propagatedBuildInputs = [
+-  passthru.applicationName = "firefox";
++  passthru.binaryName = "firefox";
+   passthru.libName = "firefox-bin-${version}";
+   passthru.execdir = "/bin";
+   passthru.ffmpegSupport = true;
+```
