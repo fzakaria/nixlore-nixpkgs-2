@@ -1,31 +1,15 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: imagemagick is missing ghostscript dependency: sh: gs: command not found
-Date: Tue, 15 Mar 2022 23:43:31 +0000
-Message-ID: <138638.c1068569761@nixpkgs.nixlore.dev>
-In-Reply-To: <138638@nixpkgs.nixlore.dev>
-References: <138638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: Delegate permissions to parent dataset if target is missing
+Date: Tue, 22 Mar 2022 02:34:41 +0000
+Message-ID: <138742.c1074662832@nixpkgs.nixlore.dev>
+In-Reply-To: <138742@nixpkgs.nixlore.dev>
+References: <138742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138638#issuecomment-1068569761
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138742#issuecomment-1074662832
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran across this myself. #16454 suggests `imagemagickBig` and indeed it appears that this is [precisely](https://github.com/NixOS/nixpkgs/blob/81f5b97a326b597e523dd3490d1af50400e4d001/pkgs/top-level/all-packages.nix#L26769-L26771) the purpose of that package:
-
-```
-imagemagick = lowPrio (imagemagickBig.override {
-  ghostscript = null;
-});
-```
-
-```console
-$ nix-shell --packages 'imagemagick' --run 'convert example.{pdf,png}'
-sh: line 1: gs: command not found
-convert: FailedToExecuteCommand `'gs' […]
-convert: no images defined `example.png' @ error/convert.c/ConvertImageCommand/3325.
-
-$ nix-shell --packages 'imagemagickBig' --run 'convert example.{pdf,png}' && ls *.png
-example.png
-```
+This breaks if you try to sync an entire pool, because `builtins.dirOf` returns `.`, which ZFS doesn't like. I think this can be fixed by only delegating to the target's parent, rather than both the source and the target. You can't target a pool root, so the target will always have a parent.
