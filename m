@@ -1,15 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fq: 0.0.4 -> 0.0.6
-Date: Tue, 22 Mar 2022 20:19:34 +0000
-Message-ID: <165213.merged.1647980374@nixpkgs.nixlore.dev>
-In-Reply-To: <165213@nixpkgs.nixlore.dev>
-References: <165213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pubnub: 6.1.0 -> 6.2.0
+Date: Tue, 22 Mar 2022 20:20:04 +0000
+Message-ID: <165306.r917834415@nixpkgs.nixlore.dev>
+In-Reply-To: <165306@nixpkgs.nixlore.dev>
+References: <165306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165213
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165306#pullrequestreview-917834415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 905a97c0d2f7d8e144e6d05d2c25ef9bad50993f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
