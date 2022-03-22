@@ -1,19 +1,15 @@
 From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pandoc-include: init at 1.2.0
-Date: Tue, 22 Mar 2022 13:30:49 +0000
-Message-ID: <164552.c1075182908@nixpkgs.nixlore.dev>
-In-Reply-To: <164552@nixpkgs.nixlore.dev>
-References: <164552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add python pandoc-xnos
+Date: Tue, 22 Mar 2022 13:35:29 +0000
+Message-ID: <164328.c1075188083@nixpkgs.nixlore.dev>
+In-Reply-To: <164328@nixpkgs.nixlore.dev>
+References: <164328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164552#issuecomment-1075182908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164328#issuecomment-1075188083
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this should be considered an application, i.e. not intended to be imported and used in a python program. If so, you should use `buildPythonApplication` instead and move the definition to `pkgs/top-level/all-packages.nix`.
->
-
-@rnhmjoj Thanks, it appears you are right... That means I'll also have to modify that for the other pandoc filters I PR'd.
-Will look into it asap (hopefully this week still)
+@fabaff Oops, it was spotted in https://github.com/NixOS/nixpkgs/pull/164552 that these filters should probably be packaged as `pythonApplication` (not `pythonPackage`), since they are not intended to use via `import`. I'll make the necessary changes (hopefully this week, quite busy now) and change the respective commits and PR to that effect.
