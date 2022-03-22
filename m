@@ -1,24 +1,15 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-cpp: fix use with CMake and clean up
-Date: Tue, 22 Mar 2022 11:36:11 +0000
-Message-ID: <165263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: 0.8.0 -> 0.8.1
+Date: Tue, 22 Mar 2022 11:36:12 +0000
+Message-ID: <165206.merged.1647948972@nixpkgs.nixlore.dev>
+In-Reply-To: <165206@nixpkgs.nixlore.dev>
+References: <165206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165263
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165206
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation did not properly propagate it's
-dependency on civetweb, causing dependent CMake
-derivations not to find it. So just move it to
-propagatedBuildInputs instead of messing with
-the cmakeFlags.
-
-Also, split off "dev" so we don't carry around
-the headers as a runtime dependency.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/165263
-base-commit: cd1ada789b36c21b252c52ce822f64040073b85f
+Merged into master as 2040fc90e088eb4b92d8b3e7f98f7cc31e24267b.
