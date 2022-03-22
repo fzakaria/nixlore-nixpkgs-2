@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isso: 0.12.5 -> 0.12.6.1
-Date: Tue, 22 Mar 2022 21:51:55 +0000
-Message-ID: <165288.c1075678786@nixpkgs.nixlore.dev>
-In-Reply-To: <165288@nixpkgs.nixlore.dev>
-References: <165288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.2.0 -> 7.0.0
+Date: Tue, 22 Mar 2022 21:55:23 +0000
+Message-ID: <165291.c1075681177@nixpkgs.nixlore.dev>
+In-Reply-To: <165291@nixpkgs.nixlore.dev>
+References: <165291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165288#issuecomment-1075678786
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165291#issuecomment-1075681177
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- isso
+Got it. Looks like the simplest plan will be to just delete the clipboard support -- the commit doesn't seem to revert very cleanly once we hit 7.0-rc. I'll try to get a patch taking that out in the next few days.
