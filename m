@@ -1,33 +1,41 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/klipper: Add Klipper firmware options
-Date: Tue, 22 Mar 2022 09:53:16 +0000
-Message-ID: <165151.rc831978145@nixpkgs.nixlore.dev>
-In-Reply-To: <165151.rc831559882@nixpkgs.nixlore.dev>
-References: <165151@nixpkgs.nixlore.dev> <165151.rc831559882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.36.2 -> 0.36.6
+Date: Tue, 22 Mar 2022 09:56:46 +0000
+Message-ID: <165247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165151#discussion_r831978145
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165247
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/klipper/klipper-firmware.nix b/pkgs/servers/klipper/klipper-firmware.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    "KCONFIG_CONFIG=${firmwareConfig}"
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    cp ./.config $out/config
-> +    cp -r out/* $out
-> +  '' + lib.optionalString (flashDevice != null) "make FLASH_DEVICE=${toString flashDevice} OUT=$out/ KCONFIG_CONFIG=$out/config flash";
+###### Description of changes
 
-Nix builds should never cause side-effects: They only take build inputs and put files in designated output paths in `/nix/store`. Only the user can cause side-effects, such as by running the activation script in a NixOS system profile thereby making the config actually take effect. Until the configuration is activated, it's entirely "static" and doesn't affect the operation of the running system. What you have here doesn't work in a normal sandboxed setup, and builds don't always happen on the host connected to the printer (e.g., with deployment tools like NixOps and Colmena).
+Bump terragrunt to `0.36.6`
 
-If it's difficult to separate the flash routine for those tricky arches, then we shouldn't do it at all at the moment. Let's get `klipper-flash` in first, and maybe send patches upstream to make things better. A big warning doesn't make it acceptable - It's inconsistent with how Nix works.
+###### Things done
 
-> Should I create an additional oneshot systemd unit for flashing? That would just start and then would have the same effect as "uncontrollably" flashing on Nix build.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Services don't get started unless you add `wantedBy = [ "multi-user.target" ];` or otherwise insert dependencies from other units.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165247
+base-commit: 5dbd4b2b27e24eaed6a79603875493b15b999d4b
