@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _1password: 1.12.2 -> 2.0.0
-Date: Tue, 22 Mar 2022 20:24:50 +0000
-Message-ID: <165321.c1075603800@nixpkgs.nixlore.dev>
-In-Reply-To: <165321@nixpkgs.nixlore.dev>
-References: <165321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.2.0 -> 7.0.0
+Date: Tue, 22 Mar 2022 20:25:19 +0000
+Message-ID: <165291.c1075604204@nixpkgs.nixlore.dev>
+In-Reply-To: <165291@nixpkgs.nixlore.dev>
+References: <165291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165321#issuecomment-1075603800
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165291#issuecomment-1075604204
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- _1password
+This builds for me on darwin aarch64 if the guest agent related parts are disabled (`--enable-guest-agent` and the installation of `qemu-ga`)
