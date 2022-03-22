@@ -1,15 +1,26 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: fix error when share/glib-2.0/schemas is a link
-Date: Tue, 22 Mar 2022 17:57:02 +0000
-Message-ID: <164420.merged.1647971822@nixpkgs.nixlore.dev>
-In-Reply-To: <164420@nixpkgs.nixlore.dev>
-References: <164420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
+Date: Tue, 22 Mar 2022 18:25:56 +0000
+Message-ID: <164333.rc832495674@nixpkgs.nixlore.dev>
+In-Reply-To: <164333.patch.a581d4b3a09e@nixpkgs.nixlore.dev>
+References: <164333@nixpkgs.nixlore.dev> <164333.patch.a581d4b3a09e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164420
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r832495674
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6396adbdfa8cef5d59025d855e5872facd2c6ea8.
+> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+> @@ -103,6 +119,9 @@ in stdenv.mkDerivation {
+>      "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
+>      # Fix xkeyboard config path for Qt
+>      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
+> +  ] ++ lib.optionals cudaSupport [
+> +    "--set CUDA_PATH ${cudaEnv}"
+> +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
+
+Is there a reason not to just get this from `/run/opengl-driver/`? Creating a dependency on nvidia_x11 means that users can't bring their own NVIDIA driver. This could cause hiccups when the stable driver doesn't work on their system, either bc it's too old (V100/A100 models) or too new (legacy cards).
+
+I'm also not sure how this will work on non-NixOS machines.
