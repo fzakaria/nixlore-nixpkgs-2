@@ -1,15 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Tue, 22 Mar 2022 16:48:11 +0000
-Message-ID: <164333.c1075384231@nixpkgs.nixlore.dev>
-In-Reply-To: <164333@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.buildDunePackage: add support for dune 3 (w/ related additions & updates)
+Date: Tue, 22 Mar 2022 17:07:07 +0000
+Message-ID: <164455.c1075402407@nixpkgs.nixlore.dev>
+In-Reply-To: <164455@nixpkgs.nixlore.dev>
+References: <164455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#issuecomment-1075384231
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164455#issuecomment-1075402407
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that given only the present changes does not guarantee a working installation. So some kind of check is necessary.
+ping @sternenseemann, in case he’s interested & did not notice.
