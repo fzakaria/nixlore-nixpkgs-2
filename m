@@ -1,15 +1,19 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Tue, 22 Mar 2022 19:00:29 +0000
-Message-ID: <164712.c1075520753@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.41.6 -> 0.42.2
+Date: Tue, 22 Mar 2022 19:09:09 +0000
+Message-ID: <164614.c1075528209@nixpkgs.nixlore.dev>
+In-Reply-To: <164614@nixpkgs.nixlore.dev>
+References: <164614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#issuecomment-1075520753
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164614#issuecomment-1075528209
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added torchvision-bin and torchaudio-bin. Happy to clean up these commits or submit separate PRs, whichever is preferred
+Result of `nixpkgs-review pr 164614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- syft
