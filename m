@@ -1,15 +1,22 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "jpathy" <jpathy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hicolor-icon-theme: replace name with pname&version
-Date: Tue, 22 Mar 2022 17:39:57 +0000
-Message-ID: <165275.c1075433153@nixpkgs.nixlore.dev>
-In-Reply-To: <165275@nixpkgs.nixlore.dev>
-References: <165275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networking.greTunnels: Add ttl option
+Date: Tue, 22 Mar 2022 17:40:27 +0000
+Message-ID: <165285.rc832453443@nixpkgs.nixlore.dev>
+In-Reply-To: <165285.rc832421928@nixpkgs.nixlore.dev>
+References: <165285@nixpkgs.nixlore.dev> <165285.rc832421928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165275#issuecomment-1075433153
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165285#discussion_r832453443
+X-GitHub-Login: jpathy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same, but did not when applying this change on `master`-branch.
+> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+> @@ -535,6 +535,7 @@ let
+>          createGreDevice = n: v: nameValuePair "${n}-netdev"
+>            (let
+>              deps = deviceDependency v.dev;
+> +            ttlarg = if (builtins.substring 0 3 v.type) == "ip6" then "hoplimit" else "ttl";
+
+Done.
