@@ -1,21 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchpatch: add `relative`
-Date: Tue, 22 Mar 2022 23:17:12 +0000
-Message-ID: <165327.r917993616@nixpkgs.nixlore.dev>
-In-Reply-To: <165327@nixpkgs.nixlore.dev>
-References: <165327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] plasma-systemmonitor: add required dependencies
+Date: Tue, 22 Mar 2022 23:20:21 +0000
+Message-ID: <165340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165327#pullrequestreview-917993616
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165340
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.11`, triggered by a label in #165333.
 
-I have invalidated a 6 interesting looking hashes for different fetchpatches all over nixpkgs, with and without stripLen. They all seemed fine.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-I think this change is really nice. But because this is a rather central piece of infrastructure I would prefer to have another pair of eyes on this.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165340
+base-commit: 707131a51e3d1a1e378c2bf97c4b92347966df7a
