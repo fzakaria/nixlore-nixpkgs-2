@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycurl: 7.45.0 -> 7.45.1
-Date: Tue, 22 Mar 2022 05:44:33 +0000
-Message-ID: <164149.merged.1647927873@nixpkgs.nixlore.dev>
-In-Reply-To: <164149@nixpkgs.nixlore.dev>
-References: <164149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add BarinovMaxim
+Date: Tue, 22 Mar 2022 06:27:48 +0000
+Message-ID: <164121.c1074785891@nixpkgs.nixlore.dev>
+In-Reply-To: <164121@nixpkgs.nixlore.dev>
+References: <164121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164149
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164121#issuecomment-1074785891
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b298022911429c518b85fcab8d73d061bae5428.
+ping @SuperSandro2000
