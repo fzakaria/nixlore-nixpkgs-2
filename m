@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libthreadar: 1.3.5 -> 1.4.0
-Date: Tue, 22 Mar 2022 10:33:58 +0000
-Message-ID: <164403.c1075003301@nixpkgs.nixlore.dev>
-In-Reply-To: <164403@nixpkgs.nixlore.dev>
-References: <164403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.gcc: fix build
+Date: Tue, 22 Mar 2022 10:52:37 +0000
+Message-ID: <164273.merged.1647946357@nixpkgs.nixlore.dev>
+In-Reply-To: <164273@nixpkgs.nixlore.dev>
+References: <164273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164403#issuecomment-1075003301
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164273
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bobby285271
+Merged into master as cb040db7ab06db02e9e6544b574ec232c61eceeb.
