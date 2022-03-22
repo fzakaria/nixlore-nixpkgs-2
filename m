@@ -1,17 +1,20 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] perlPackages.NetSSLeay: add macos patch and dep when stdenv.isDarwin
-Date: Tue, 22 Mar 2022 21:52:02 +0000
-Message-ID: <164933.c1075678855@nixpkgs.nixlore.dev>
-In-Reply-To: <164933@nixpkgs.nixlore.dev>
-References: <164933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
+Date: Tue, 22 Mar 2022 23:56:45 +0000
+Message-ID: <164712.r918021576@nixpkgs.nixlore.dev>
+In-Reply-To: <164712@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164933#issuecomment-1075678855
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#pullrequestreview-918021576
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will only have the intended effect if merged before all the rebuilds are done.
+Approved.
 
-Yes it's a bit late for it now.
+LGTM!  
+(I prefer to commit cleanup because these depend on pytorch-bin.)
+
+Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>
