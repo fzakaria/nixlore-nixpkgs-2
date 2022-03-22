@@ -1,41 +1,36 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hoogleLocal: build database locally
-Date: Tue, 22 Mar 2022 21:50:24 +0000
-Message-ID: <165337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hoogleLocal: build database locally
+Date: Tue, 22 Mar 2022 21:50:25 +0000
+Message-ID: <165337.patch.7f08e0ca6d02@nixpkgs.nixlore.dev>
+In-Reply-To: <165337@nixpkgs.nixlore.dev>
+References: <165337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165337/commits/7f08e0ca6d029a0b54ba124f01da8731af68a74e
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This gets the hoogle database to being built locally, which speeds up remote builder situation for hoogle databases.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165337
-base-commit: 9dd3e78f7e4368f96e14deff3d6b2c254831acdd
+ pkgs/development/haskell-modules/hoogle.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/hoogle.nix b/pkgs/development/haskell-modules/hoogle.nix
+index 0b3f71995c99..8518a5391de7 100644
+--- a/pkgs/development/haskell-modules/hoogle.nix
++++ b/pkgs/development/haskell-modules/hoogle.nix
+@@ -46,6 +46,13 @@ buildPackages.stdenv.mkDerivation {
+   name = "hoogle-with-packages";
+   buildInputs = [ghc hoogle];
+ 
++  # compiling databases takes less time than copying the results
++  # between machines.
++  preferLocalBuild = true;
++  # Plus, you need a complete database for each possible combination
++  # of dependencies, caching them does not make sense.
++  allowSubstitutes = false;
++
+   inherit docPackages;
+ 
+   passAsFile = ["buildCommand"];
