@@ -1,27 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit-pink: init at 1.3.0
-Date: Tue, 22 Mar 2022 14:30:56 +0000
-Message-ID: <165273.rc832261616@nixpkgs.nixlore.dev>
-In-Reply-To: <165273.patch.deab83e11674@nixpkgs.nixlore.dev>
-References: <165273@nixpkgs.nixlore.dev> <165273.patch.deab83e11674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xanmod-kernels: add STABLE and EDGE variants
+Date: Tue, 22 Mar 2022 14:38:01 +0000
+Message-ID: <165257.c1075264693@nixpkgs.nixlore.dev>
+In-Reply-To: <165257@nixpkgs.nixlore.dev>
+References: <165257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165273#discussion_r832261616
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165257#issuecomment-1075264693
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/cgit/default.nix b/pkgs/applications/version-management/git-and-tools/cgit/default.nix
-> @@ -1,11 +1,6 @@
-> -{ lib, stdenv, fetchurl, openssl, zlib, asciidoc, libxml2, libxslt
-> -, docbook_xsl, pkg-config, luajit
-> -, coreutils, gnused, groff, docutils
-> -, gzip, bzip2, lzip, xz, zstd
-> -, python, wrapPython, pygments, markdown
-> -}:
-> +{ lib, fetchurl, callPackage, luajit }:
+Tested `linux_xanmod_latest`
 
-A problem of this approach is that we loose overrideability of all arguments of `common.nix`. Ideally we just `import` `common.nix` in these files, so the `callPackage` in `all-packages.nix` will see the arguments of `common.nix`, not the ones in `default.nix` / `pink.nix`.
+![image](https://user-images.githubusercontent.com/20619776/159507147-f2e11cf9-3a4a-4ee9-9c26-c2765469fea8.png)
 
-This should be easy to do, I'm just not sure how to best inject the extra `luajit` dependency.
+Tested `linux_xanmod`
+
+![image](https://user-images.githubusercontent.com/20619776/159508303-b64acbd9-3420-4078-a625-02661ae767cf.png)
