@@ -1,17 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LD_PRELOAD in electron wrapper breaks unwrapped commands called by obsidian.
-Date: Tue, 22 Mar 2022 10:21:53 +0000
-Message-ID: <165148.c1074991393@nixpkgs.nixlore.dev>
-In-Reply-To: <165148@nixpkgs.nixlore.dev>
-References: <165148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvesync: 1.4.3 -> 2.0.0
+Date: Tue, 22 Mar 2022 10:21:56 +0000
+Message-ID: <165235.c1074991468@nixpkgs.nixlore.dev>
+In-Reply-To: <165235@nixpkgs.nixlore.dev>
+References: <165235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165148#issuecomment-1074991393
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165235#issuecomment-1074991468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could consider prepending `git` to `PATH` in the derivation (the start script in the output).
+Result of `nixpkgs-review pr 165235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@pbsds can you guesstimate how many percent of obsidian users have obsidian-git plugin installed?
+  3 packages built:
+
+- home-assistant-component-tests.vesync
+- python310Packages.pyvesync
+- python39Packages.pyvesync
