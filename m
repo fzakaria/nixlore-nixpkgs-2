@@ -1,22 +1,19 @@
-From: "jpathy" <jpathy@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networking.greTunnels: Add ttl option
-Date: Tue, 22 Mar 2022 18:57:28 +0000
-Message-ID: <165285.rc832523905@nixpkgs.nixlore.dev>
-In-Reply-To: <165285.rc832422944@nixpkgs.nixlore.dev>
-References: <165285@nixpkgs.nixlore.dev> <165285.rc832422944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnomeExtensions:_41_=E2=86=92_42?=
+Date: Tue, 22 Mar 2022 18:59:02 +0000
+Message-ID: <165313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165285#discussion_r832523905
-X-GitHub-Login: jpathy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165313
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -514,12 +514,14 @@ let
->                    local = "192.168.2.1";
->                    remote = "192.168.2.2";
->                    dev = "eth2";
-> +                  ttl = 225;
+###### Description of changes
 
-Done.
+Don't mind me, I haven't set up my git for pushing directly to `nixpkgs` branches in fear of accidentally pushing to master …
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165313
+base-commit: d0f4387b4d86f7b95c85d8baada2e22d05d39eb0
