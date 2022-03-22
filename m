@@ -1,19 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-hcl: init
-Date: Tue, 22 Mar 2022 10:11:05 +0000
-Message-ID: <162766.r916976380@nixpkgs.nixlore.dev>
-In-Reply-To: <162766@nixpkgs.nixlore.dev>
-References: <162766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hut: init at unstable-2022-03-02
+Date: Tue, 22 Mar 2022 15:45:15 +0000
+Message-ID: <162663.c1075343661@nixpkgs.nixlore.dev>
+In-Reply-To: <162663@nixpkgs.nixlore.dev>
+References: <162663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162766#pullrequestreview-916976380
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162663#issuecomment-1075343661
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think awaiting_merger needs to be set by marvin
 
-I've just tried it with `neovim`/`nvim-treesitter` via an overlay, works great. Should be good to merge.
+/marvin opt-in
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+/status needs_merger
