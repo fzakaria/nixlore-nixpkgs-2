@@ -1,19 +1,19 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koreader: 2022.02 -> 2022.03
-Date: Tue, 22 Mar 2022 07:35:50 +0000
-Message-ID: <165094.r916770904@nixpkgs.nixlore.dev>
-In-Reply-To: <165094@nixpkgs.nixlore.dev>
-References: <165094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ibm-watson: 5.3.1 -> 6.0.0
+Date: Tue, 22 Mar 2022 07:38:26 +0000
+Message-ID: <165215.r916773109@nixpkgs.nixlore.dev>
+In-Reply-To: <165215@nixpkgs.nixlore.dev>
+References: <165215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165094#pullrequestreview-916770904
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165215#pullrequestreview-916773109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Opened  a pdf. It worked.
+Change looks good to me.
 
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
