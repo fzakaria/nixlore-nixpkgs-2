@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.13.2 -> 0.13.3
-Date: Tue, 22 Mar 2022 19:30:01 +0000
-Message-ID: <165304.merged.1647977401@nixpkgs.nixlore.dev>
-In-Reply-To: <165304@nixpkgs.nixlore.dev>
-References: <165304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey: use the same LLVM as rustc
+Date: Tue, 22 Mar 2022 19:31:26 +0000
+Message-ID: <165307.rc832552163@nixpkgs.nixlore.dev>
+In-Reply-To: <165307.rc832522749@nixpkgs.nixlore.dev>
+References: <165307@nixpkgs.nixlore.dev> <165307.rc832522749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165304
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165307#discussion_r832552163
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b80ef5f981afaf24c10d684863d739e357388ec5.
+> diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
+> @@ -52,7 +51,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [
+>      autoconf213
+>      cargo
+> -    llvmPackages_12.llvm # for llvm-objdump
+> +    rustc.llvm # for llvm-objdump
+
+Great catch!  What confusing naming.  Fixed.
