@@ -1,41 +1,106 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "Thomas Boerger" <thomas@webhippie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ansible-doctor: init at 1.2.1
-Date: Tue, 22 Mar 2022 15:10:08 +0000
-Message-ID: <165289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ansible-doctor: init at 1.2.1
+Date: Tue, 22 Mar 2022 15:10:09 +0000
+Message-ID: <165289.patch.1e14d4272565@nixpkgs.nixlore.dev>
+In-Reply-To: <165289@nixpkgs.nixlore.dev>
+References: <165289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165289/commits/1e14d4272565221b904a5024731f9727d73091e3
 X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init new python module for generating documentation of Ansible roles. Depends on https://github.com/NixOS/nixpkgs/pull/165283 and https://github.com/NixOS/nixpkgs/pull/165286
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165289
-base-commit: a77efe85da21d31b87edb22e6892988b6fbde444
+ .../python-modules/ansible-doctor/default.nix | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ansible-doctor/default.nix
+
+diff --git a/pkgs/development/python-modules/ansible-doctor/default.nix b/pkgs/development/python-modules/ansible-doctor/default.nix
+new file mode 100644
+index 000000000000..57cde3d7d146
+--- /dev/null
++++ b/pkgs/development/python-modules/ansible-doctor/default.nix
+@@ -0,0 +1,67 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++
++# pythonPackages
++, appdirs
++, colorama
++, environs
++, jinja2
++, jsonschema
++, pathspec
++, poetry-core
++, python-json-logger
++, ruamel-yaml
++}:
++
++buildPythonPackage rec {
++  pname = "ansible-doctor";
++  version = "1.2.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "thegeeklab";
++    repo = "ansible-doctor";
++    rev = "v${version}";
++    sha256 = "sha256-2Jaf7asU4c7kw9v9dUYDL4/M2Y/2qhMM3m0jqYiobUI=";
++  };
++
++  postInstall = ''
++    rm $out/lib/python*/site-packages/LICENSE
++  '';
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'environs = "9.5.0"' 'environs = "*"' \
++      --replace 'jsonschema = "4.4.0"' 'jsonschema = "*"' \
++      --replace '"ruamel.yaml" = "0.17.21"' '"ruamel.yaml" = "*"'
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    jinja2
++    colorama
++    python-json-logger
++    pathspec
++    environs
++    jsonschema
++    appdirs
++    ruamel-yaml
++    anyconfig
++    nested-lookup
++  ];
++
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "ansibledoctor" ];
++
++  meta = with lib; {
++    description = "Annotation based documentation for your Ansible roles";
++    homepage = "https://github.com/thegeeklab/ansible-doctor";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ tboerger ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dfeb7f84f6aa..c4ca041feaa0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -520,6 +520,8 @@ in {
+ 
+   ansible-core = callPackage ../development/python-modules/ansible/core.nix { };
+ 
++  ansible-doctor = callPackage ../development/python-modules/ansible-doctor { };
++
+   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
+ 
+   ansible-lint = callPackage ../development/python-modules/ansible-lint { };
