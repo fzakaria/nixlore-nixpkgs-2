@@ -1,34 +1,55 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Tue, 22 Mar 2022 19:17:28 +0000
-Message-ID: <164333.rc832541149@nixpkgs.nixlore.dev>
-In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: remove ncurses flag
+Date: Tue, 22 Mar 2022 22:56:26 +0000
+Message-ID: <164524.rc832693891@nixpkgs.nixlore.dev>
+In-Reply-To: <164524.patch.37ddcc687c06@nixpkgs.nixlore.dev>
+References: <164524@nixpkgs.nixlore.dev> <164524.patch.37ddcc687c06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r832541149
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164524#discussion_r832693891
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -103,6 +119,9 @@ in stdenv.mkDerivation {
->      "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
->      # Fix xkeyboard config path for Qt
->      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
-> +  ] ++ lib.optionals cudaSupport [
-> +    "--set CUDA_PATH ${cudaEnv}"
-> +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -282,7 +282,7 @@ in with passthru; stdenv.mkDerivation {
+>  
+>    CPPFLAGS = concatStringsSep " " (map (p: "-I${getDev p}/include") buildInputs);
+>    LDFLAGS = concatStringsSep " " (map (p: "-L${getLib p}/lib") buildInputs);
+> -  LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"} ${optionalString (ncurses != null) "-lncurses"}";
+> +  LIBS = "${optionalString (!stdenv.isDarwin) "-lcrypt"}";
 
->Is there a reason not to just get this from `/run/opengl-driver/`?
+Crazy idea: we may even get rid of the entire line.
 
-I'd imagine that should work fine on NixOS, yes.
+```suggestion
+```
 
-> Creating a dependency on nvidia_x11 means that users can't bring their own NVIDIA driver. This could cause hiccups when the stable driver doesn't work on their system, either bc it's too old (V100/A100 models) or too new (legacy cards).
+Original:
+```console
+$ nix-build -A python39
+$ ./result/bin/python3.9-config --libs
+ -lpthread -ldl -lcrypt -lncurses -lutil -lm -lm
+```
 
-Unless I'm mistaken, this will accept any of the nvidia_x11* packages, not just the stable version.
+with ncurses removed:
+```console
+$ nix-build -A python39
+$ ./result/bin/python3.9-config --libs
+ -lpthread -ldl -lcrypt -lutil -lm -lm
+```
 
->I'm also not sure how this will work on non-NixOS machines.
+with ncurses and crypt removed:
+```console
+$ nix-build -A python39
+$ ./result/bin/python3.9-config --libs
+ -lcrypt -lpthread -ldl  -lutil -lm -lm
+```
 
-I'm hoping that If the provided nvidia_x11 package version matches the installed driver, everything will work out, but I don't currently have a machine to test this theory with.
+This is the same as Debian 11 produces:
+
+```console
+$ sudo apt install python3-dev
+$ python3-config --libs
+ -lcrypt -lpthread -ldl  -lutil -lm -lm
+```
