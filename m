@@ -1,41 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.importlib-metadata: fix cross
-Date: Tue, 22 Mar 2022 10:33:17 +0000
-Message-ID: <165254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.importlib-metadata: fix cross
+Date: Tue, 22 Mar 2022 10:33:18 +0000
+Message-ID: <165254.patch.d3cd2a2e4727@nixpkgs.nixlore.dev>
+In-Reply-To: <165254@nixpkgs.nixlore.dev>
+References: <165254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165254/commits/d3cd2a2e4727d1b06c93c891e63d8e858dcee011
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I'm a bit confused why this dependency is required only when cross compiling.  If anybody who knows more about Python has any ideas, I'm all ears.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I'm a bit confused why this dependency is required only when cross
+compiling.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165254
-base-commit: 9d35f2cd19ca78c6d6d0dcf290e6f2837630d6a1
+ pkgs/development/python-modules/importlib-metadata/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/importlib-metadata/default.nix b/pkgs/development/python-modules/importlib-metadata/default.nix
+index 5a8ef5957a06..31181d9b1afe 100644
+--- a/pkgs/development/python-modules/importlib-metadata/default.nix
++++ b/pkgs/development/python-modules/importlib-metadata/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, setuptools
+ , setuptools-scm
+ , typing-extensions
+ , toml
+@@ -22,6 +23,7 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [
++    setuptools # otherwise cross build fails
+     setuptools-scm
+   ];
+ 
