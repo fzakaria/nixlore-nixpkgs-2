@@ -1,38 +1,19 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ko: 0.11.1 -> 0.11.2
-Date: Tue, 22 Mar 2022 08:26:47 +0000
-Message-ID: <165234.patch.87909ae9c349@nixpkgs.nixlore.dev>
-In-Reply-To: <165234@nixpkgs.nixlore.dev>
-References: <165234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-kasa: 0.4.1 -> 0.4.2
+Date: Tue, 22 Mar 2022 08:27:25 +0000
+Message-ID: <165230.r916825996@nixpkgs.nixlore.dev>
+In-Reply-To: <165230@nixpkgs.nixlore.dev>
+References: <165230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165234/commits/87909ae9c3499b4a504516524b472fd12cc22c4f
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165230#pullrequestreview-916825996
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ko/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
-index ca187dea93da..f7add96fbad9 100644
---- a/pkgs/development/tools/ko/default.nix
-+++ b/pkgs/development/tools/ko/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "ko";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-VtPry8sF+W46gc2lI3uiE4wqilo1WhH+940QKPZ5cyI=";
-+    sha256 = "sha256-BwK49dSt3D2BrYvluDOBYIH5qEt59HC1hssHl1D2Heg=";
-   };
-   vendorSha256 = null;
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
