@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-systemmonitor: add required dependencies
-Date: Tue, 22 Mar 2022 23:15:48 +0000
-Message-ID: <165333.merged.1647990948@nixpkgs.nixlore.dev>
-In-Reply-To: <165333@nixpkgs.nixlore.dev>
-References: <165333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchpatch: add `relative`
+Date: Tue, 22 Mar 2022 23:17:12 +0000
+Message-ID: <165327.r917993616@nixpkgs.nixlore.dev>
+In-Reply-To: <165327@nixpkgs.nixlore.dev>
+References: <165327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165333
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165327#pullrequestreview-917993616
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffae3b2360c0bca64e58e677a834b66f6fe44da0.
+Approved.
+
+I have invalidated a 6 interesting looking hashes for different fetchpatches all over nixpkgs, with and without stripLen. They all seemed fine.
+
+I think this change is really nice. But because this is a rather central piece of infrastructure I would prefer to have another pair of eyes on this.
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
