@@ -1,34 +1,25 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] u9fs: use install(1) for copying files
-Date: Tue, 22 Mar 2022 10:09:42 +0000
-Message-ID: <165250.patch.41da552ec8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <165250@nixpkgs.nixlore.dev>
-References: <165250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pipewire: unbreak mixed Pulse/Pipewire setups
+Date: Tue, 22 Mar 2022 10:12:36 +0000
+Message-ID: <165231.rc831996717@nixpkgs.nixlore.dev>
+In-Reply-To: <165231.patch.435a5b675be2@nixpkgs.nixlore.dev>
+References: <165231@nixpkgs.nixlore.dev> <165231.patch.435a5b675be2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165250/commits/41da552ec8cd4586de24f9568d2b04ab21cff623
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165231#discussion_r831996717
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/u9fs/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
+> @@ -33,6 +35,12 @@ in
+>      ];
+>  
+>      environment.systemPackages = [ cfg.package ];
+> +
+> +    environment.etc.wireplumber."main.lua.d"."80-nixos.lua".text = if !pwUsedForAudio then ''
 
-diff --git a/pkgs/servers/u9fs/default.nix b/pkgs/servers/u9fs/default.nix
-index 69e3c4d1fe4c..b99bf43b5822 100644
---- a/pkgs/servers/u9fs/default.nix
-+++ b/pkgs/servers/u9fs/default.nix
-@@ -11,9 +11,8 @@ stdenv.mkDerivation {
-   };
- 
-   installPhase = ''
--      mkdir -p $out/bin $out/share/man/man4
--      cp u9fs.man $out/share/man/man4/u9fs.4
--      cp u9fs $out/bin
-+      install -Dm644 u9fs.man "$out/share/man/man4/u9fs.4"
-+      install -Dm755 u9fs -t "$out/bin"
-     '';
- 
-   meta = with lib; {
+```suggestion
+    environment.etc."wireplumber/main.lua.d/80-nixos.lua".text = if !pwUsedForAudio then ''
+```
