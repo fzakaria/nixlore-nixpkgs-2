@@ -1,41 +1,130 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] nixos/tests/quorum: fix by syncing from master, format with alejandra
-Date: Tue, 22 Mar 2022 07:58:23 +0000
-Message-ID: <165225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/quorum: fix by syncing from master, format with alejandra
+Date: Tue, 22 Mar 2022 07:58:24 +0000
+Message-ID: <165225.patch.dfaf1d954139@nixpkgs.nixlore.dev>
+In-Reply-To: <165225@nixpkgs.nixlore.dev>
+References: <165225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165225/commits/dfaf1d954139111eb56d3ee5010dc74abe43bfa3
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Test was broken (hanging) builds had to wait for it to timeout.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165225
-base-commit: 31aa631dbc496500efd2507baaed39626f6650f2
+ nixos/tests/quorum.nix | 72 ++++++++++++++++++++++++++----------------
+ 1 file changed, 45 insertions(+), 27 deletions(-)
+
+diff --git a/nixos/tests/quorum.nix b/nixos/tests/quorum.nix
+index 498b55ace7af..bf0e17f41e98 100644
+--- a/nixos/tests/quorum.nix
++++ b/nixos/tests/quorum.nix
+@@ -1,15 +1,38 @@
+-import ./make-test-python.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({pkgs, ...}: let
++  keystore = {
++    address = "9377bc3936de934c497e22917b81aa8774ac3bb0";
++    crypto = {
++      cipher = "aes-128-ctr";
++      ciphertext = "ad8341d8ef225650403fd366c955f41095e438dd966a3c84b3d406818c1e366c";
++      cipherparams = {
++        iv = "2a09f7a72fd6dff7c43150ff437e6ac2";
++      };
++      kdf = "scrypt";
++      kdfparams = {
++        dklen = 32;
++        n = 262144;
++        p = 1;
++        r = 8;
++        salt = "d1a153845bb80cd6274c87c5bac8ac09fdfac5ff131a6f41b5ed319667f12027";
++      };
++      mac = "a9621ad88fa1d042acca6fc2fcd711f7e05bfbadea3f30f379235570c8e270d3";
++    };
++    id = "89e847a3-1527-42f6-a321-77de0a14ce02";
++    version = 3;
++  };
++  keystore-file = pkgs.writeText "keystore-file" (builtins.toJSON keystore);
++in {
+   name = "quorum";
+   meta = with pkgs.lib.maintainers; {
+-    maintainers = [ mmahut ];
++    maintainers = [mmahut];
+   };
+ 
+   nodes = {
+-    machine = { ... }: {
++    machine = {...}: {
+       services.quorum = {
+         enable = true;
+         permissioned = false;
+-        staticNodes = [ "enode://dd333ec28f0a8910c92eb4d336461eea1c20803eed9cf2c056557f986e720f8e693605bba2f4e8f289b1162e5ac7c80c914c7178130711e393ca76abc1d92f57@0.0.0.0:30303?discport=0" ];
++        staticNodes = ["enode://dd333ec28f0a8910c92eb4d336461eea1c20803eed9cf2c056557f986e720f8e693605bba2f4e8f289b1162e5ac7c80c914c7178130711e393ca76abc1d92f57@0.0.0.0:30303?discport=0"];
+         genesis = {
+           alloc = {
+             "189d23d201b03ae1cf9113672df29a5d672aefa3" = {
+@@ -33,8 +56,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+             byzantiumBlock = 1;
+             chainId = 10;
+             eip150Block = 1;
+-            eip150Hash =
+-              "0x0000000000000000000000000000000000000000000000000000000000000000";
++            eip150Hash = "0x0000000000000000000000000000000000000000000000000000000000000000";
+             eip155Block = 1;
+             eip158Block = 1;
+             isQuorum = true;
+@@ -43,37 +65,33 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+               policy = 0;
+             };
+           };
+-        difficulty = "0x1";
+-        extraData =
+-          "0x0000000000000000000000000000000000000000000000000000000000000000f8aff869944c1ccd426833b9782729a212c857f2f03b7b4c0d94189d23d201b03ae1cf9113672df29a5d672aefa39444b07d2c28b8ed8f02b45bd84ac7d9051b3349e694c1056df7c02b6f1a353052eaf0533cc7cb743b52947ae555d0f6faad7930434abdaac2274fd86ab516b8410000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0";
+-        gasLimit = "0xe0000000";
+-        gasUsed = "0x0";
+-        mixHash =
+-          "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365";
+-        nonce = "0x0";
+-        number = "0x0";
+-        parentHash =
+-          "0x0000000000000000000000000000000000000000000000000000000000000000";
+-        timestamp = "0x5cffc201";
++          difficulty = "0x1";
++          extraData = "0x0000000000000000000000000000000000000000000000000000000000000000f8aff869944c1ccd426833b9782729a212c857f2f03b7b4c0d94189d23d201b03ae1cf9113672df29a5d672aefa39444b07d2c28b8ed8f02b45bd84ac7d9051b3349e694c1056df7c02b6f1a353052eaf0533cc7cb743b52947ae555d0f6faad7930434abdaac2274fd86ab516b8410000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0";
++          gasLimit = "0xe0000000";
++          gasUsed = "0x0";
++          mixHash = "0x63746963616c2062797a616e74696e65206661756c7420746f6c6572616e6365";
++          nonce = "0x0";
++          number = "0x0";
++          parentHash = "0x0000000000000000000000000000000000000000000000000000000000000000";
++          timestamp = "0x5cffc201";
++        };
+       };
+-     };
+     };
+   };
+ 
+   testScript = ''
+     start_all()
+-    machine.wait_until_succeeds("mkdir -p /var/lib/quorum/keystore")
+-    machine.wait_until_succeeds(
+-        'echo \{\\"address\\":\\"9377bc3936de934c497e22917b81aa8774ac3bb0\\",\\"crypto\\":\{\\"cipher\\":\\"aes-128-ctr\\",\\"ciphertext\\":\\"ad8341d8ef225650403fd366c955f41095e438dd966a3c84b3d406818c1e366c\\",\\"cipherparams\\":\{\\"iv\\":\\"2a09f7a72fd6dff7c43150ff437e6ac2\\"\},\\"kdf\\":\\"scrypt\\",\\"kdfparams\\":\{\\"dklen\\":32,\\"n\\":262144,\\"p\\":1,\\"r\\":8,\\"salt\\":\\"d1a153845bb80cd6274c87c5bac8ac09fdfac5ff131a6f41b5ed319667f12027\\"\},\\"mac\\":\\"a9621ad88fa1d042acca6fc2fcd711f7e05bfbadea3f30f379235570c8e270d3\\"\},\\"id\\":\\"89e847a3-1527-42f6-a321-77de0a14ce02\\",\\"version\\":3\}\\" > /var/lib/quorum/keystore/UTC--2020-03-23T11-08-34.144812212Z--9377bc3936de934c497e22917b81aa8774ac3bb0'
++    machine.succeed("mkdir -p /var/lib/quorum/keystore")
++    machine.succeed(
++        'cp ${keystore-file} /var/lib/quorum/keystore/UTC--2020-03-23T11-08-34.144812212Z--${keystore.address}'
+     )
+-    machine.wait_until_succeeds(
++    machine.succeed(
+         "echo fe2725c4e8f7617764b845e8d939a65c664e7956eb47ed7d934573f16488efc1 > /var/lib/quorum/nodekey"
+     )
+-    machine.wait_until_succeeds("systemctl restart quorum")
++    machine.succeed("rm -f /var/lib/quorum/static-nodes.json")
++    machine.succeed("systemctl restart quorum")
+     machine.wait_for_unit("quorum.service")
+     machine.sleep(15)
+-    machine.wait_until_succeeds(
+-        'geth attach /var/lib/quorum/geth.ipc --exec "eth.accounts" | grep 0x9377bc3936de934c497e22917b81aa8774ac3bb0'
+-    )
++    machine.succeed('geth attach /var/lib/quorum/geth.ipc --exec "eth.accounts" | grep ${keystore.address}')
+   '';
+ })
