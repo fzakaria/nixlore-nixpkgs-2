@@ -1,57 +1,95 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gdm: add banner option
-Date: Tue, 22 Mar 2022 16:48:22 +0000
-Message-ID: <165298.patch.67c5103f409f@nixpkgs.nixlore.dev>
-In-Reply-To: <165298@nixpkgs.nixlore.dev>
-References: <165298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
+Date: Tue, 22 Mar 2022 16:52:34 +0000
+Message-ID: <165297.c1075387801@nixpkgs.nixlore.dev>
+In-Reply-To: <165297@nixpkgs.nixlore.dev>
+References: <165297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165298/commits/67c5103f409f244ec9de2a21e8094aeea96e0b4e
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165297#issuecomment-1075387801
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This exposes the banner message option in GDM. Some computing
-environments have compliance requirements which include displaying a
-message to the user before logon.
----
- .../services/x11/display-managers/gdm.nix      | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Result of `nixpkgs-review pr 165297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index e6923bcbb56c..400e5601dc59 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -97,6 +97,19 @@ in
-         type = types.bool;
-       };
- 
-+      banner = mkOption {
-+        type = types.nullOr types.lines;
-+        default = null;
-+        example = ''
-+          foo
-+          bar
-+          baz
-+        '';
-+        description = lib.mdDoc ''
-+          Optional message to display on the login screen.
-+        '';
-+      };
-+
-       settings = mkOption {
-         type = settingsFormat.type;
-         default = { };
-@@ -238,6 +251,11 @@ in
-         sleep-inactive-ac-timeout = lib.gvariant.mkInt32 0;
-         sleep-inactive-battery-timeout = lib.gvariant.mkInt32 0;
-       };
-+    }] ++ lib.optionals (cfg.gdm.banner != null) [{
-+      settings."org/gnome/login-screen" = {
-+        banner-message-enable = true;
-+        banner-message-text = cfg.gdm.banner;
-+      };
-     }] ++ [ "${gdm}/share/gdm/greeter-dconf-defaults" ];
- 
-     # Use AutomaticLogin if delay is zero, because it's immediate.
+  2 packages marked as broken and skipped:
+
+- clfswm
+- ncbi_tools
+
+  1 package failed to build:
+
+- mucommander
+
+  68 packages built:
+
+- OVMF
+- OVMFFull
+- alpine-make-vm-image
+- arc-icon-theme
+- bfg-repo-cleaner
+- brise
+- bsdgames
+- charliecloud
+- cloud-init
+- cloud-utils
+- docker
+- docker-gc
+- docker-proxy
+- faba-icon-theme
+- faba-mono-icons
+- fcitx-engines.rime
+- fityk
+- fn-cli
+- fricas
+- frostwire
+- git-secret
+- gnome.gnome-boxes
+- gosmore
+- gvisor
+- gvisor-containerd-shim
+- isabelle
+- jameica
+- lighthouse
+- magnetophonDSP.faustCompressors
+- miscfiles
+- moka-icon-theme
+- nvidia-docker
+- out-of-tree
+- p2pvc
+- pdfpc
+- pipework
+- python310Packages.jupyter-repo2docker
+- python39Packages.jupyter-repo2docker
+- qemu-utils
+- qmetro
+- quickemu
+- rtl-ais
+- rxvt-unicode
+- rxvt-unicode-emoji
+- scilab-bin
+- sdrplay
+- shared_desktop_ontologies
+- sleepyhead
+- slmenu
+- soapysdrplay
+- soundmodem
+- stdmanpages
+- taffybar
+- tango-icon-theme
+- termonad
+- tlaps
+- tmuxPlugins.urlview
+- tuhi
+- urlview
+- virt-viewer
+- vmware-horizon-client
+- xcircuit
+- xfce.xfce4-icon-theme
+- xmonad-with-packages
+- xmr-stak
+- xournal
+- z3_4_4_0
+- zscroll
