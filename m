@@ -1,21 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchpatch: add `relative`
-Date: Tue, 22 Mar 2022 23:05:44 +0000
-Message-ID: <165327.c1075735711@nixpkgs.nixlore.dev>
-In-Reply-To: <165327@nixpkgs.nixlore.dev>
-References: <165327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-systemmonitor: add required dependencies
+Date: Tue, 22 Mar 2022 23:15:48 +0000
+Message-ID: <165333.merged.1647990948@nixpkgs.nixlore.dev>
+In-Reply-To: <165333@nixpkgs.nixlore.dev>
+References: <165333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165327#issuecomment-1075735711
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165333
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Well, and lsdiff -p1 but that doesn't do anything if there are no includes.)
-
-> -p given without -i or -x; guessing that you meant --strip instead.
-
-:facepalm:
-
-Fixed now.
+Merged into master as ffae3b2360c0bca64e58e677a834b66f6fe44da0.
