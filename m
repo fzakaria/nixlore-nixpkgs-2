@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pubnub: 6.1.0 -> 6.2.0
-Date: Tue, 22 Mar 2022 20:20:10 +0000
-Message-ID: <165306.merged.1647980410@nixpkgs.nixlore.dev>
-In-Reply-To: <165306@nixpkgs.nixlore.dev>
-References: <165306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use log instead of echo, always print to stderr
+Date: Tue, 22 Mar 2022 20:20:30 +0000
+Message-ID: <165318.c1075600073@nixpkgs.nixlore.dev>
+In-Reply-To: <165318@nixpkgs.nixlore.dev>
+References: <165318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165306
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165318#issuecomment-1075600073
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5addd1781715d8106d3589fbde2adb91055333e7.
+https://github.com/NixOS/nixpkgs/pull/147272
