@@ -1,70 +1,137 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libsForQt5.qwt6_1: init at 6.1.6
-Date: Tue, 22 Mar 2022 21:29:11 +0000
-Message-ID: <165335.patch.45134bb91269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libsForQt5.qwt: 6.1.6 -> 6.2.0
+Date: Tue, 22 Mar 2022 21:29:12 +0000
+Message-ID: <165335.patch.f405c5987407@nixpkgs.nixlore.dev>
 In-Reply-To: <165335@nixpkgs.nixlore.dev>
 References: <165335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165335/commits/45134bb912698266b3b86da012b30d7c328220a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165335/commits/f405c5987407fda41903c5d6ff311fdad7430ef8
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qwt/6_1.nix | 31 ++++++++++++++++++++++++++
- pkgs/top-level/qt5-packages.nix        |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/qwt/6_1.nix
+ pkgs/applications/networking/linssid/default.nix         | 6 +++---
+ pkgs/applications/radio/pothos/default.nix               | 4 ++--
+ pkgs/applications/science/electronics/caneda/default.nix | 4 ++--
+ pkgs/development/libraries/qwt/6.nix                     | 4 ++--
+ pkgs/tools/audio/opl3bankeditor/common.nix               | 6 +++---
+ 5 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/qwt/6_1.nix b/pkgs/development/libraries/qwt/6_1.nix
-new file mode 100644
-index 000000000000..4e3a179e7520
---- /dev/null
-+++ b/pkgs/development/libraries/qwt/6_1.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchurl, qtbase, qtsvg, qttools, qmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qwt";
-+  version = "6.1.6";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/qwt/qwt-${version}.tar.bz2";
-+    sha256 = "sha256-mUYNMcEV7kEXsBddiF9HwsWQ14QgbwmBXcBY++Xt4fY=";
-+  };
-+
-+  propagatedBuildInputs = [ qtbase qtsvg qttools ];
-+  nativeBuildInputs = [ qmake ];
-+
-+  postPatch = ''
-+    sed -e "s|QWT_INSTALL_PREFIX.*=.*|QWT_INSTALL_PREFIX = $out|g" -i qwtconfig.pri
-+  '';
-+
-+  qmakeFlags = [ "-after doc.path=$out/share/doc/qwt-${version}" ];
-+
-+  dontWrapQtApps = true;
-+
-+  meta = with lib; {
-+    description = "Qt widgets for technical applications";
-+    homepage = "http://qwt.sourceforge.net/";
-+    # LGPL 2.1 plus a few exceptions (more liberal)
-+    license = licenses.qwt;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.bjornfor ];
-+  };
-+}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index bab473bd8a0c..ce748d6334a8 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -212,6 +212,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
+diff --git a/pkgs/applications/networking/linssid/default.nix b/pkgs/applications/networking/linssid/default.nix
+index 090f53cffb62..72128a5ef95c 100644
+--- a/pkgs/applications/networking/linssid/default.nix
++++ b/pkgs/applications/networking/linssid/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, qtbase, qtsvg, qmake, pkg-config, boost, wirelesstools, iw, qwt, wrapQtAppsHook }:
++{ lib, stdenv, fetchurl, qtbase, qtsvg, qmake, pkg-config, boost, wirelesstools, iw, qwt6_1, wrapQtAppsHook }:
  
-   qwt = callPackage ../development/libraries/qwt/6.nix { };
+ stdenv.mkDerivation rec {
+   pname = "linssid";
+@@ -10,12 +10,12 @@ stdenv.mkDerivation rec {
+   };
  
-+  qwt6_1 = callPackage ../development/libraries/qwt/6_1.nix { };
-+
-   soqt = callPackage ../development/libraries/soqt { };
+   nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook ];
+-  buildInputs = [ qtbase qtsvg boost qwt ];
++  buildInputs = [ qtbase qtsvg boost qwt6_1 ];
  
-   telepathy = callPackage ../development/libraries/telepathy/qt { };
+   patches = [ ./0001-unbundled-qwt.patch ];
+ 
+   postPatch = ''
+-    sed -e "s|/usr/include/qt5.*$|& ${qwt}/include|" -i linssid-app/linssid-app.pro
++    sed -e "s|/usr/include/qt5.*$|& ${qwt6_1}/include|" -i linssid-app/linssid-app.pro
+     sed -e "s|/usr/include/|/nonexistent/|g" -i linssid-app/*.pro
+     sed -e 's|^LIBS .*= .*libboost_regex.a|LIBS += -lboost_regex|' \
+         -e "s|/usr|$out|g" \
+diff --git a/pkgs/applications/radio/pothos/default.nix b/pkgs/applications/radio/pothos/default.nix
+index 817013dbf3ec..1b36b36829a0 100644
+--- a/pkgs/applications/radio/pothos/default.nix
++++ b/pkgs/applications/radio/pothos/default.nix
+@@ -9,7 +9,7 @@
+ , poco
+ , qtbase
+ , qtsvg
+-, libsForQt5
++, qwt6_1
+ , nlohmann_json
+ , soapysdr-with-plugins
+ , portaudio
+@@ -38,7 +38,7 @@ mkDerivation rec {
+   nativeBuildInputs = [ cmake pkg-config doxygen wrapQtAppsHook ];
+ 
+   buildInputs = [
+-    pcre poco qtbase qtsvg libsForQt5.qwt nlohmann_json
++    pcre poco qtbase qtsvg qwt6_1 nlohmann_json
+     soapysdr-with-plugins portaudio alsa-lib muparserx python3
+   ];
+ 
+diff --git a/pkgs/applications/science/electronics/caneda/default.nix b/pkgs/applications/science/electronics/caneda/default.nix
+index 6a9a491af1ee..1adac4832a13 100644
+--- a/pkgs/applications/science/electronics/caneda/default.nix
++++ b/pkgs/applications/science/electronics/caneda/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, qtbase, qttools, qtsvg, qwt }:
++{ mkDerivation, lib, fetchFromGitHub, cmake, qtbase, qttools, qtsvg, qwt6_1}:
+ 
+ mkDerivation rec {
+   pname = "caneda";
+@@ -12,7 +12,7 @@ mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ qtbase qttools qtsvg qwt ];
++  buildInputs = [ qtbase qttools qtsvg qwt6_1 ];
+ 
+   meta = {
+     description = "Open source EDA software focused on easy of use and portability";
+diff --git a/pkgs/development/libraries/qwt/6.nix b/pkgs/development/libraries/qwt/6.nix
+index a9fa29ba4d4f..dbf3b1abef45 100644
+--- a/pkgs/development/libraries/qwt/6.nix
++++ b/pkgs/development/libraries/qwt/6.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qwt";
+-  version = "6.1.6";
++  version = "6.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qwt/qwt-${version}.tar.bz2";
+-    sha256 = "sha256-mUYNMcEV7kEXsBddiF9HwsWQ14QgbwmBXcBY++Xt4fY=";
++    sha256 = "sha256-kZT2UTlV0P1zAPZxWBdQZEYBl6urGpL6EnpnpLC3FTA=";
+   };
+ 
+   propagatedBuildInputs = [ qtbase qtsvg qttools ];
+diff --git a/pkgs/tools/audio/opl3bankeditor/common.nix b/pkgs/tools/audio/opl3bankeditor/common.nix
+index 04f4d3aae5ab..982b8f8349f3 100644
+--- a/pkgs/tools/audio/opl3bankeditor/common.nix
++++ b/pkgs/tools/audio/opl3bankeditor/common.nix
+@@ -9,7 +9,7 @@
+ , pkg-config
+ , qttools
+ , qtbase
+-, qwt
++, qwt6_1
+ , rtaudio
+ , rtmidi
+ }:
+@@ -43,7 +43,7 @@ mkDerivation rec {
+ 
+   buildInputs = [
+     qtbase
+-    qwt
++    qwt6_1
+     rtaudio
+     rtmidi
+   ];
+@@ -52,7 +52,7 @@ mkDerivation rec {
+     mkdir $out/{bin,Applications}
+     mv "${binname}.app" $out/Applications/
+ 
+-    install_name_tool -change {,${qwt}/lib/}libqwt.6.dylib "$out/Applications/${binname}.app/Contents/MacOS/${binname}"
++    install_name_tool -change {,${qwt6_1}/lib/}libqwt.6.dylib "$out/Applications/${binname}.app/Contents/MacOS/${binname}"
+ 
+     ln -s "$out/Applications/${binname}.app/Contents/MacOS/${binname}" $out/bin/${mainProgram}
+   '';
