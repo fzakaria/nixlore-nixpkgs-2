@@ -1,40 +1,72 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "xfnw" <xfnw@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] justify: init at unstable-2022-03-19
-Date: Tue, 22 Mar 2022 01:51:35 +0000
-Message-ID: <165195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] justify: init at unstable-2022-03-19
+Date: Tue, 22 Mar 2022 01:51:36 +0000
+Message-ID: <165195.patch.9980495d9c92@nixpkgs.nixlore.dev>
+In-Reply-To: <165195@nixpkgs.nixlore.dev>
+References: <165195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165195/commits/9980495d9c9200f6db587d10c56357cfe5528152
 X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-add package justify
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165195
-base-commit: 4a9175555c03944423decbe28ae1f25d030c50db
+ pkgs/tools/text/justify/default.nix | 33 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/text/justify/default.nix
+
+diff --git a/pkgs/tools/text/justify/default.nix b/pkgs/tools/text/justify/default.nix
+new file mode 100644
+index 000000000000..1e18e22db8e2
+--- /dev/null
++++ b/pkgs/tools/text/justify/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "justify";
++  version = "unstable-2022-03-19";
++
++  src = fetchFromGitea {
++    domain = "tildegit.org";
++    owner = "jns";
++    repo = "justify";
++    rev = "0d397c20ed921c8e091bf18e548d174e15810e62";
++    sha256 = "sha256-406OhJt2Ila/LIhfqJXhbFqFxJJiRyMVI4/VK8Y43kc=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  installPhase = ''
++    install -D justify $out/bin/justify
++  '';
++
++  meta = with lib; {
++    homepage = "https://tildegit.org/jns/justify";
++    description = "Simple text alignment tool that supports left/right/center/fill justify alignment";
++    license = licenses.gpl3Only;
++    platforms = platforms.unix;
++    mainProgram = "justify";
++    maintainers = with maintainers; [ xfnw ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40ea0a4f8bbe..92fd758b94c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7022,6 +7022,8 @@ with pkgs;
+ 
+   jupyter-kernel = callPackage ../applications/editors/jupyter/kernel.nix { };
+ 
++  justify = callPackage ../tools/text/justify { };
++
+   jwhois = callPackage ../tools/networking/jwhois { };
+ 
+   k2pdfopt = callPackage ../applications/misc/k2pdfopt { };
