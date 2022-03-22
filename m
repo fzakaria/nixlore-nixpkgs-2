@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amass: 3.17.1 -> 3.18.2
-Date: Tue, 22 Mar 2022 00:55:38 +0000
-Message-ID: <165191.patch.50c32e180649@nixpkgs.nixlore.dev>
-In-Reply-To: <165191@nixpkgs.nixlore.dev>
-References: <165191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Add Reverse Prime Sync
+Date: Tue, 22 Mar 2022 00:56:53 +0000
+Message-ID: <165188.rc831679486@nixpkgs.nixlore.dev>
+In-Reply-To: <165188.patch.458c1628ee0a@nixpkgs.nixlore.dev>
+References: <165188@nixpkgs.nixlore.dev> <165188.patch.458c1628ee0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165191/commits/50c32e180649a98b013f78741b083a996deb848b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165188#discussion_r831679486
+X-GitHub-Login: GoogleBot42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/amass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -249,35 +316,31 @@ in
+> [...]
+> -          BusID "${pCfg.nvidiaBusId}"
+> -          ${optionalString syncCfg.allowExternalGpu "Option \"AllowExternalGpus\""}
+> -          ${optionalString cfg.powerManagement.finegrained "Option \"NVreg_DynamicPowerManagement=0x02\""}
+> -        '';
+> -      screenSection =
+> -        ''
+> -          Option "RandRRotation" "on"
+> -          ${optionalString syncCfg.enable "Option \"AllowEmptyInitialConfiguration\""}
 
-diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index 867943783ba2..cb0f52915606 100644
---- a/pkgs/tools/networking/amass/default.nix
-+++ b/pkgs/tools/networking/amass/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "amass";
--  version = "3.17.1";
-+  version = "3.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "OWASP";
-     repo = "Amass";
-     rev = "v${version}";
--    sha256 = "sha256-AFy0Ob6caU3yGC9s5Til5sYZ3A4qiEeU96OfeMlR/Q4=";
-+    sha256 = "sha256-2HE+hzvEbM+68x3YJq8rIMCKAld9MLrCEuHBA4uuetI=";
-   };
- 
--  vendorSha256 = "sha256-6qfHoP7TOmRZLIiijRfQxyct+486TXQ18cdH8pdhwmQ=";
-+  vendorSha256 = "sha256-hYrv5z+9JY7gXkC4xQvko7qhwBtzywUy0TMqrlgqXb0=";
- 
-   outputs = [ "out" "wordlists" ];
- 
+This option is already on by default
