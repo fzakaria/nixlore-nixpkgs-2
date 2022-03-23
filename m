@@ -1,19 +1,26 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "rbreslow" <rbreslow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.34.4 -> 0.34.6
-Date: Wed, 23 Mar 2022 18:11:33 +0000
-Message-ID: <165480.c1076661296@nixpkgs.nixlore.dev>
-In-Reply-To: <165480@nixpkgs.nixlore.dev>
-References: <165480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
+Date: Wed, 23 Mar 2022 18:11:37 +0000
+Message-ID: <165477.rc833580611@nixpkgs.nixlore.dev>
+In-Reply-To: <165477.patch.d1c3fea7ecbe@nixpkgs.nixlore.dev>
+References: <165477@nixpkgs.nixlore.dev> <165477.patch.d1c3fea7ecbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165480#issuecomment-1076661296
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#discussion_r833580611
+X-GitHub-Login: rbreslow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/biology/dcm2niix/default.nix b/pkgs/applications/science/biology/dcm2niix/default.nix
+> @@ -17,7 +24,23 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ cmake git ];
+> -  buildInputs = [ libyamlcpp ];
+> +  buildInputs =
+> +    lib.optional batchVersion [ libyamlcpp ]
 
-  1 package built:
+This library is only used if you enable batch processing support:
 
-- grype
+https://github.com/rordenlab/dcm2niix/blob/003f0d19f1e57b0129c9dcf3e653f51ca3559028/SuperBuild/SuperBuild.cmake#L88-L107.
