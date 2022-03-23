@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] isabelle: Add option to install the linter
-Date: Wed, 23 Mar 2022 03:14:01 +0000
-Message-ID: <159997.rc832809272@nixpkgs.nixlore.dev>
-In-Reply-To: <159997.patch.0391279c2479@nixpkgs.nixlore.dev>
-References: <159997@nixpkgs.nixlore.dev> <159997.patch.0391279c2479@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 13:27:17 +0000
+Message-ID: <159997.rc833265580@nixpkgs.nixlore.dev>
+In-Reply-To: <159997.rc832809272@nixpkgs.nixlore.dev>
+References: <159997@nixpkgs.nixlore.dev> <159997.rc832809272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159997#discussion_r832809272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159997#discussion_r833265580
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    patchShebangs .
 
-Please be more specific.
+This was leftover from trying to get this working at all. I removed it completely now
