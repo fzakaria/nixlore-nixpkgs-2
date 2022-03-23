@@ -1,15 +1,20 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hoogleLocal: build database locally
-Date: Wed, 23 Mar 2022 12:31:42 +0000
-Message-ID: <165337.c1076322612@nixpkgs.nixlore.dev>
-In-Reply-To: <165337@nixpkgs.nixlore.dev>
-References: <165337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hahomematic: 0.38.4 -> 0.38.5
+Date: Wed, 23 Mar 2022 12:39:01 +0000
+Message-ID: <165441.c1076328950@nixpkgs.nixlore.dev>
+In-Reply-To: <165441@nixpkgs.nixlore.dev>
+References: <165441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165337#issuecomment-1076322612
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165441#issuecomment-1076328950
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tbh on my internet connection downloading 51M is a lot faster than 12s …
+Result of `nixpkgs-review pr 165441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.hahomematic
+- python39Packages.hahomematic
