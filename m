@@ -1,52 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.can: unstable-2022-01-11 -> 4.0.0
-Date: Wed, 23 Mar 2022 14:05:04 +0000
-Message-ID: <165452.patch.2d50b18e6f0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.pytools: fix build
+Date: Wed, 23 Mar 2022 14:05:05 +0000
+Message-ID: <165452.patch.546a8a0c25c1@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/2d50b18e6f0a9189090e2031735b1352990bcb39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/546a8a0c25c1c1ee1f5f85f7b8a8dd1ad0028adf
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/can/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/pytools/default.nix        | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/can/default.nix b/pkgs/development/python-modules/can/default.nix
-index a68d73e1242c..18077ce78cc8 100644
---- a/pkgs/development/python-modules/can/default.nix
-+++ b/pkgs/development/python-modules/can/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
+index 61201be9f04c..f4710872cbe8 100644
+--- a/pkgs/development/python-modules/pytools/default.nix
++++ b/pkgs/development/python-modules/pytools/default.nix
+@@ -3,10 +3,9 @@
+ , fetchPypi
+ , pythonOlder
+ , decorator
+-, appdirs
+-, six
+ , numpy
+-, pytest
++, platformdirs
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "python-can";
--  version = "unstable-2022-01-11";
-+  version = "4.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "hardbyte";
-     repo = pname;
--    rev = "2e24af08326ecd69fba9f02fed7b9c26f233c92b";
--    hash = "sha256-ZP5qtbjDtBZ2uT9DOSvSnfHyTlirr0oCEXhiLO1ydz0=";
-+    rev = version;
-+    hash = "sha256-/z7zBfVbO7x4UtzWOXolH2YrtYWgsvRLObWwz8sqOEc=";
+@@ -19,18 +18,21 @@ buildPythonPackage rec {
+     sha256 = "sha256-GXqs9uH11gxxW5JDh5Kst3Aq7Vnrv7FH+oTtp4DlT+4=";
    };
  
+-  checkInputs = [ pytest ];
+-
    propagatedBuildInputs = [
-@@ -56,6 +56,9 @@ buildPythonPackage rec {
-     # Tests require access socket
-     "BasicTestUdpMulticastBusIPv4"
-     "BasicTestUdpMulticastBusIPv6"
-+    # pytest.approx is not supported in a boolean context (since pytest7)
-+    "test_pack_unpack"
-+    "test_receive"
+     decorator
+-    appdirs
+-    six
+     numpy
++    platformdirs
++  ];
++
++  checkInputs = [
++    pytestCheckHook
    ];
  
-   preCheck = ''
+-  checkPhase = ''
+-    py.test -k 'not test_persistent_dict'
+-  '';
++  pythonImportsCheck = [
++    "pytools"
++    "pytools.batchjob"
++    "pytools.lex"
++  ];
+ 
+   meta = {
+     homepage = "https://github.com/inducer/pytools/";
