@@ -1,39 +1,43 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [21.11] tzdata: 2021c -> 2022a
-Date: Wed, 23 Mar 2022 15:21:40 +0000
-Message-ID: <165454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tzdata: 2021c -> 2021e (#151446)
+Date: Wed, 23 Mar 2022 15:21:41 +0000
+Message-ID: <165454.patch.a111a49a5ac9@nixpkgs.nixlore.dev>
+In-Reply-To: <165454@nixpkgs.nixlore.dev>
+References: <165454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165454/commits/a111a49a5ac98ec8cf2e5ba932d14c822c405fee
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Backport of #164567 and #151446
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f394545b13bebc617d01c774996d1622e5891ade)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165454
-base-commit: fd0c8c871b4e4f81705b86cd3b74fa47941de1dd
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index fddd1aec61ac..52662b190a74 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2021c";
++  version = "2021e";
+ 
+   srcs =
+     [ (fetchurl {
+         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-        sha256 = "0himprzx3ahxkmg4rvp8n5lqry76qzc65j6sfq151hqirg4d3wdl";
++        sha256 = "1cdjdcxl0s9xf0dg1z64kh7llm80byxqlzrkkjzcdlyh6yvl5v07";
+       })
+       (fetchurl {
+         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-        sha256 = "01fsa661vzdij46z286pa8q07cppqz29sr2pf0qqldqpldbb6km3";
++        sha256 = "0x8pcfmjvxk29yfh8bklchv2f0vpl4yih0gc4wyx292l78wncijq";
+       })
+     ];
+ 
