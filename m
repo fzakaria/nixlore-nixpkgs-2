@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anyconfig: init at 0.12.0
-Date: Wed, 23 Mar 2022 02:12:31 +0000
-Message-ID: <165283.rc832776946@nixpkgs.nixlore.dev>
-In-Reply-To: <165283.patch.151e1ba03e34@nixpkgs.nixlore.dev>
-References: <165283@nixpkgs.nixlore.dev> <165283.patch.151e1ba03e34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] _1password: 1.12.2 -> 2.0.0
+Date: Wed, 23 Mar 2022 02:14:57 +0000
+Message-ID: <165321.rc832778286@nixpkgs.nixlore.dev>
+In-Reply-To: <165321.patch.47417621a5a5@nixpkgs.nixlore.dev>
+References: <165321@nixpkgs.nixlore.dev> <165321.patch.47417621a5a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165283#discussion_r832776946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165321#discussion_r832778286
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anyconfig/default.nix b/pkgs/development/python-modules/anyconfig/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+> @@ -1,28 +1,27 @@
 > [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-MJHXZ1dAaG+t6FdVU38qfGzO+oZZxbtWF04C3tdLltU=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    setuptools
-> +  ];
-> +
+> +  inherit version;
+> +  src = rec {
+> +    aarch64-linux = fetch "linux_arm64" "sha256-NhCs68on8LzoeOmM5eP8LwmFaVWz6aghqtHzfUlACiA=" "zip";
+> +    i686-linux = fetch "linux_386" "sha256-vCxgEBq4YVfljq2zUpvBdZUbIiam4z64P1m9OMWq1f4=" "zip";
+> +    x86_64-linux = fetch "linux_amd64" "sha256-CDwrJ5ksXf9kwHobw4jvRUi1hLQzq4/yRlk+kHPN7UE=" "zip";
+> +    aarch64-darwin = fetch "apple_universal" "sha256-DC9hdzRjQ9iNjbe6PfRpMXzDeInq4rYSAa2nDHQMTRo=" "pkg";
+> +    x86_64-darwin = aarch64-darwin;
+> +  }.${stdenv.hostPlatform.system};
 
-Missing imports check and test execution.
+Missing or throw unsupported platform.
