@@ -1,58 +1,43 @@
-From: "linj" <linj.dev@outlook.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wireguard: fix dependencies on network-related targets
-Date: Wed, 23 Mar 2022 17:20:41 +0000
-Message-ID: <165474.patch.0c795a8127db@nixpkgs.nixlore.dev>
-In-Reply-To: <165474@nixpkgs.nixlore.dev>
-References: <165474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oras: init at 0.12.0
+Date: Wed, 23 Mar 2022 17:25:52 +0000
+Message-ID: <165475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165474/commits/0c795a8127dbed56a0accd5466f6c7ffb80638d7
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165475
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wireguard-${name}.service only sets up interfaces and doesn't need to
-connect to the Internet.
+###### Description of changes
 
-See sections of these three network-related targets in systemd
-manuals[1][2] for more information.
+Package oras cli for nixpkgs
 
-Also, remove the redundant multi-user.target in peer units.
+This tool is now the go-to tool for grabbing the trivy db for an airgapped system and OCI based storage for other stuff is growing: signing and provenance with cosign etc, package storage with brew, etc
 
-Fixes #142152
+###### Things done
 
-[1]: https://www.freedesktop.org/software/systemd/man/systemd.special.html
-[2]: https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/wireguard.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 7cd44b2f8a0a..a3c3c245f1d7 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -301,8 +301,9 @@ let
-       {
-         description = "WireGuard Peer - ${interfaceName} - ${peer.publicKey}";
-         requires = [ "wireguard-${interfaceName}.service" ];
--        after = [ "wireguard-${interfaceName}.service" ];
--        wantedBy = [ "multi-user.target" "wireguard-${interfaceName}.service" ];
-+        wants = [ "network-online.target" ];
-+        after = [ "wireguard-${interfaceName}.service" "network-online.target" ];
-+        wantedBy = [ "wireguard-${interfaceName}.service" ];
-         environment.DEVICE = interfaceName;
-         environment.WG_ENDPOINT_RESOLUTION_RETRIES = "infinity";
-         path = with pkgs; [ iproute2 wireguard-tools ];
-@@ -379,8 +380,9 @@ let
-     nameValuePair "wireguard-${name}"
-       {
-         description = "WireGuard Tunnel - ${name}";
--        requires = [ "network-online.target" ];
--        after = [ "network.target" "network-online.target" ];
-+        after = [ "network-pre.target" ];
-+        wants = [ "network.target" ];
-+        before = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-         environment.DEVICE = name;
-         path = with pkgs; [ kmod iproute2 wireguard-tools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/165475
+base-commit: 3bcfdb0e15c3a7f1959bd05b04fa8b292b010662
