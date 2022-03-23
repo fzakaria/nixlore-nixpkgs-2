@@ -1,43 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.commoncode: relax intbitset constraint
-Date: Wed, 23 Mar 2022 14:04:57 +0000
-Message-ID: <165452.patch.9554c3721f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.dask: 2022.02.0 -> 2022.02.1
+Date: Wed, 23 Mar 2022 14:04:58 +0000
+Message-ID: <165452.patch.0cee23629e31@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/9554c3721f8a6a4bc51882ee116d46f9bf04c517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/0cee23629e31fa32e6503df4d137d8dc1dbd4992
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/commoncode/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/dask/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
-index 7a2416728c8e..ff642c8930e5 100644
---- a/pkgs/development/python-modules/commoncode/default.nix
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 7af0eca747e8..ffdca65a606a 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -22,7 +22,7 @@
+ 
  buildPythonPackage rec {
-   pname = "commoncode";
-   version = "30.0.0";
--  format = "setuptools";
-+  format = "pyproject";
+   pname = "dask";
+-  version = "2022.02.0";
++  version = "2022.02.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -29,6 +29,11 @@ buildPythonPackage rec {
-     sha256 = "sha256-6SeU4u6pfDuGCgCYAO5fdbWBxW9XN3WvM8j6DwUlFwM=";
+   disabled = pythonOlder "3.7";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-tDqpIS8j6a16YbJak+P1GkCEZvJyheWV5vkUrkhScRY=";
++    hash = "sha256-A8ktvfpow/QKAEEt9SUnkTqYFJCrV1mgnuDIP3gdyrE=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "intbitset >= 2.3.0, < 3.0" "intbitset >= 2.3.0"
-+  '';
-+
-   dontConfigure = true;
- 
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
