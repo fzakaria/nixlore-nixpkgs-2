@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/unifi-video: add deprecation warning for openFirewall
-Date: Wed, 23 Mar 2022 08:28:12 +0000
-Message-ID: <164377.r918374235@nixpkgs.nixlore.dev>
-In-Reply-To: <164377@nixpkgs.nixlore.dev>
-References: <164377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde/plasma5: 5.24.0 -> 5.24.3
+Date: Wed, 23 Mar 2022 10:19:25 +0000
+Message-ID: <164384.c1076194932@nixpkgs.nixlore.dev>
+In-Reply-To: <164384@nixpkgs.nixlore.dev>
+References: <164384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164377#pullrequestreview-918374235
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164384#issuecomment-1076194932
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-it doesn't quite follow the example: renaming the option should be done with mkRenamedOption to get a warning about the renaming instead of a build error, and a changelog entry for this change in behaviour is also warranted.
+Looks safe, let's get it in there.
