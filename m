@@ -1,29 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] desktopToDarwinBundle: Patch Exec field codes
-Date: Wed, 23 Mar 2022 22:15:37 +0000
-Message-ID: <165112.rc833766015@nixpkgs.nixlore.dev>
-In-Reply-To: <165112.patch.261b73652131@nixpkgs.nixlore.dev>
-References: <165112@nixpkgs.nixlore.dev> <165112.patch.261b73652131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lychee: 0.8.2 -> 0.9.0
+Date: Wed, 23 Mar 2022 22:18:34 +0000
+Message-ID: <165493.r919519174@nixpkgs.nixlore.dev>
+In-Reply-To: <165493@nixpkgs.nixlore.dev>
+References: <165493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165112#discussion_r833766015
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165493#pullrequestreview-919519174
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-> @@ -150,7 +150,16 @@ convertDesktopFile() {
-> [...]
-> +      local -r exec="$macOSExec"
-> +    else
-> +      local -r execRaw=$(getDesktopParam "${file}" "Exec")
-> +      local -r exec="${execRaw// %[fFuUick]}"
-> +      if [[ "$exec" != "$execRaw" ]]; then
-> +        echo "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
-> +      fi
-> +    fi
+Approved.
 
-Rather than strips these out, would it make more sense to implement these script according to the spec?
-
-In particular, `%i`, `%c`, and `%k` should be pretty straight forward translations. `%i`/`%u` and `%I`/`%U` seem like they could be replaced by `"$1"` and `"$@"` respectively, but I don’t know whether that would be the right approach on macOS.
+Reviewed-by: tuxinaut <tuxinaut@users.noreply.github.com>
