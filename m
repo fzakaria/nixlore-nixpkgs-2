@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Wed, 23 Mar 2022 18:50:30 +0000
-Message-ID: <164333.rc833614999@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 18:51:21 +0000
+Message-ID: <164333.rc833615773@nixpkgs.nixlore.dev>
 In-Reply-To: <164333.rc833569936@nixpkgs.nixlore.dev>
 References: <164333@nixpkgs.nixlore.dev> <164333.rc833569936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833614999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833615773
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cudatoolkit.lib
 > +    (nvidia_x11.override { libsOnly = true; })
 
-Not if you use `addOpenGLRunpath`. See the comments in this thread: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r832495674.
+User-level derivations should not depend on kernel drivers like nvidia_x11.
