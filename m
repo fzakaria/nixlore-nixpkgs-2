@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.302 -> 0.0.306
-Date: Wed, 23 Mar 2022 06:38:07 +0000
-Message-ID: <164969.merged.1648017487@nixpkgs.nixlore.dev>
-In-Reply-To: <164969@nixpkgs.nixlore.dev>
-References: <164969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndio: install systemd service
+Date: Wed, 23 Mar 2022 06:38:33 +0000
+Message-ID: <165040.rc832896804@nixpkgs.nixlore.dev>
+In-Reply-To: <165040.patch.e3c0eb7171a8@nixpkgs.nixlore.dev>
+References: <165040@nixpkgs.nixlore.dev> <165040.patch.e3c0eb7171a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165040#discussion_r832896804
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cd3fd092711683c1a0f533cca088a818488e3b1.
+> diff --git a/pkgs/misc/sndio/default.nix b/pkgs/misc/sndio/default.nix
+> @@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+>    buildInputs = lib.optional stdenv.hostPlatform.isLinux alsa-lib;
+>  
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux "install -Dm644 contrib/sndiod.service $out/lib/systemd/system/sndiod.service";
+
+```suggestion
+  postInstall = ''
+    install -Dm644 contrib/sndiod.service $out/lib/systemd/system/sndiod.service
+  '';
+```
+There is no harm having that file on darwin, too.
