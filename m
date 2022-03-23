@@ -1,32 +1,57 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python39Packages.urwid: update homepage, remove old meta.repositories.git
-Date: Wed, 23 Mar 2022 08:35:55 +0000
-Message-ID: <165409.patch.e0969b44bf7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.urwid: specify license
+Date: Wed, 23 Mar 2022 08:35:56 +0000
+Message-ID: <165409.patch.c1538169de92@nixpkgs.nixlore.dev>
 In-Reply-To: <165409@nixpkgs.nixlore.dev>
 References: <165409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165409/commits/e0969b44bf7ea4be5b6dae5cf9cca29747794a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165409/commits/c1538169de920b76750b4b118d81eb89c2c52294
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/urwid/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../development/python-modules/urwid/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
-index 7dcc56d9f6e8..dc46993af478 100644
+index dc46993af478..3df7f6703a79 100644
 --- a/pkgs/development/python-modules/urwid/default.nix
 +++ b/pkgs/development/python-modules/urwid/default.nix
-@@ -21,8 +21,7 @@ buildPythonPackage rec {
+@@ -1,8 +1,16 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k, isPy27, glibcLocales }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, isPy27
++, glibcLocales
++}:
+ 
+ buildPythonPackage rec {
+   pname = "urwid";
+   version = "2.1.2";
++  format = "setuptools";
++
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+@@ -17,12 +25,14 @@ buildPythonPackage rec {
+   # tests which assert on strings don't decode results correctly
+   doCheck = isPy3k;
+ 
+-  pythonImportsCheck = [ "urwid" ];
++  pythonImportsCheck = [
++    "urwid"
++  ];
  
    meta = with lib; {
      description = "A full-featured console (xterm et al.) user interface library";
--    homepage = "https://excess.org/urwid";
--    repositories.git = "git://github.com/wardi/urwid.git";
-+    homepage = "https://urwid.org/";
-     license = licenses.lgpl21;
+     homepage = "https://urwid.org/";
+-    license = licenses.lgpl21;
++    license = licenses.lgpl21Plus;
      maintainers = with maintainers; [ ];
    };
+ }
