@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Wed, 23 Mar 2022 22:00:19 +0000
-Message-ID: <164333.rc833757521@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 22:02:17 +0000
+Message-ID: <164333.rc833758650@nixpkgs.nixlore.dev>
 In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
 References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833757521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833758650
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--set CUDA_PATH ${cudaEnv}"
 > +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
 
-`addOpenGLRunpath` simply adds /run/opengl-driver/ to the RUNPATH of libraries/binaries. If for some reason you require /run/opengl-driver/ in `CUDA_PATH`, you should do so manually. The `nvidia_x11` driver should never be used as an input to user-level derivations.
+Also note that CUDA != Nvidia driver, so I would be surprised if Mathematica actually looks for driver libraries in `CUDA_PATH`.
