@@ -1,31 +1,35 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-brother-mfcl2750dw: fix download url
-Date: Wed, 23 Mar 2022 23:41:45 +0000
-Message-ID: <165530.patch.057a4d3abf49@nixpkgs.nixlore.dev>
-In-Reply-To: <165530@nixpkgs.nixlore.dev>
-References: <165530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/terminal-emulators: fix nonexistant `stdenv.lib` in maintainers
+Date: Wed, 23 Mar 2022 23:49:49 +0000
+Message-ID: <165435.c1076926216@nixpkgs.nixlore.dev>
+In-Reply-To: <165435@nixpkgs.nixlore.dev>
+References: <165435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165530/commits/057a4d3abf49a5bdc0c13a0ba17c003f39656f20
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165435#issuecomment-1076926216
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/mfcl2750dw/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+before:
+```
+$ nix  eval -f nixpkgs nixosTests.terminal-emulators.kitty.meta.maintainers
+error: attribute 'lib' missing
 
-diff --git a/pkgs/misc/cups/drivers/mfcl2750dw/default.nix b/pkgs/misc/cups/drivers/mfcl2750dw/default.nix
-index 269546aca1a6..f51a5e74666c 100644
---- a/pkgs/misc/cups/drivers/mfcl2750dw/default.nix
-+++ b/pkgs/misc/cups/drivers/mfcl2750dw/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   dontUnpack = true;
- 
-   src = fetchurl {
--    url = "https://download.brother.com/welcome/dlf103566/mfcl2750dwpdrv-${version}.i386.deb";
-+    url = "https://download.brother.com/welcome/dlf103530/mfcl2750dwpdrv-${version}.i386.deb";
-     hash = "sha256-3uDwzLQTF8r1tsGZ7ChGhk4ryQmVsZYdUaj9eFaC0jc=";
-   };
- 
+       at /Users/rhys/code/nixpkgs/nixos/tests/terminal-emulators.nix:115:15:
+
+          114|   name = "terminal-emulator-${name}";
+          115|   meta = with pkgs.stdenv.lib.maintainers; {
+             |               ^
+          116|     maintainers = [ jjjollyjim ];
+(use '--show-trace' to show detailed location information)
+```
+
+after:
+```
+$ nix  eval -f nixpkgs nixosTests.terminal-emulators.kitty.meta.maintainers
+[ { email = "jamie@kwiius.com"; github = "JJJollyjim"; githubId = 691552; name = "Jamie McClymont"; } ]
+```
+
+LGTM
