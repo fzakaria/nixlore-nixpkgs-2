@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.pycurl: remove unused nose, update meta
-Date: Wed, 23 Mar 2022 09:31:02 +0000
-Message-ID: <165412.c1076146697@nixpkgs.nixlore.dev>
-In-Reply-To: <165412@nixpkgs.nixlore.dev>
-References: <165412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.twisted: don't overwrite patchPhase, fix path to tests, update homepage
+Date: Wed, 23 Mar 2022 09:31:10 +0000
+Message-ID: <165414.c1076146833@nixpkgs.nixlore.dev>
+In-Reply-To: <165414@nixpkgs.nixlore.dev>
+References: <165414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165412#issuecomment-1076146697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165414#issuecomment-1076146833
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
