@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] srsran: init at 21.10
-Date: Wed, 23 Mar 2022 16:44:37 +0000
-Message-ID: <164167.c1076558552@nixpkgs.nixlore.dev>
-In-Reply-To: <164167@nixpkgs.nixlore.dev>
-References: <164167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
+Date: Wed, 23 Mar 2022 17:58:44 +0000
+Message-ID: <164333.rc833569936@nixpkgs.nixlore.dev>
+In-Reply-To: <164333.patch.a581d4b3a09e@nixpkgs.nixlore.dev>
+References: <164333@nixpkgs.nixlore.dev> <164333.patch.a581d4b3a09e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164167#issuecomment-1076558552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833569936
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+> @@ -35,9 +35,27 @@
+> [...]
+> +, cudatoolkit ? null
+>  }:
+>  
+>  let
+> +  cudaDeps = [
+> +    cudatoolkit
+> +    cudatoolkit.lib
+> +    (nvidia_x11.override { libsOnly = true; })
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/790
+```suggestion
+```
