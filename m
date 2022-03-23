@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: init at unstable-2022-03-31
-Date: Tue, 22 Mar 2022 15:49:12 +0000
-Message-ID: <162082.rc832356525@nixpkgs.nixlore.dev>
-In-Reply-To: <162082.rc820148661@nixpkgs.nixlore.dev>
-References: <162082@nixpkgs.nixlore.dev> <162082.rc820148661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell: pkgsStatic fixes
+Date: Wed, 23 Mar 2022 00:52:53 +0000
+Message-ID: <162374.c1075796368@nixpkgs.nixlore.dev>
+In-Reply-To: <162374@nixpkgs.nixlore.dev>
+References: <162374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r832356525
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162374#issuecomment-1075796368
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +}:
-> +
-> +buildGoModule {
-> +  pname = "bloat";
-> +  version = "unstable-2022-02-11";
-> +
-> +  src = fetchgit {
-> +    url = "git://git.freesoftwareextremist.com/bloat";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-what do you mean "writing"? to what?
+https://discourse.nixos.org/t/statically-linking-haskell-fails-to-link-libffi/18317/2
