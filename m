@@ -1,27 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireplumber:_0.4.8_=E2=86=92_0.4.9?=
-Date: Wed, 23 Mar 2022 06:22:34 +0000
-Message-ID: <165305.rc832888474@nixpkgs.nixlore.dev>
-In-Reply-To: <165305.rc832764895@nixpkgs.nixlore.dev>
-References: <165305@nixpkgs.nixlore.dev> <165305.rc832764895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.pint-pandas: init at 0.2
+Date: Wed, 23 Mar 2022 06:24:33 +0000
+Message-ID: <165138.c1075966025@nixpkgs.nixlore.dev>
+In-Reply-To: <165138@nixpkgs.nixlore.dev>
+References: <165138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165305#discussion_r832888474
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165138#issuecomment-1075966025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-> @@ -36,19 +36,9 @@ stdenv.mkDerivation rec {
-> [...]
-> +    sha256 = "sha256-U92ozuEUFJA416qKnalVowJuBjLRdORHfhmznGf1IFU=";
->    };
->  
-> -  patches = [
-> -    # backport a patch to fix hangs in some applications
-> -    # ref: https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/213
-> -    # FIXME: drop this in 0.4.9
-> -    (fetchpatch {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Fixed.
+Result of `nixpkgs-review pr 165138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python310Packages.pint-pandas
+- python39Packages.pint-pandas
