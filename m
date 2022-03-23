@@ -1,41 +1,73 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "stehessel" <stephan@stehessel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocm: init at 0.1.62
-Date: Wed, 23 Mar 2022 18:54:30 +0000
-Message-ID: <165483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocm: init at 0.1.62
+Date: Wed, 23 Mar 2022 18:54:31 +0000
+Message-ID: <165483.patch.72b0f265d4a6@nixpkgs.nixlore.dev>
+In-Reply-To: <165483@nixpkgs.nixlore.dev>
+References: <165483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165483/commits/72b0f265d4a6f0b184ccf1da67ac2dac6e38ea5d
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is a CLI tool to access the Red Hat OpenShift Cluster Manager API.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165483
-base-commit: f770dd06271a211d533b0013e9de7022efd8ba19
+ .../networking/cluster/ocm/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/ocm/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/ocm/default.nix b/pkgs/applications/networking/cluster/ocm/default.nix
+new file mode 100644
+index 000000000000..458d08a5dfed
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/ocm/default.nix
+@@ -0,0 +1,33 @@
++{ lib, buildGoModule, fetchFromGitHub, testVersion, ocm }:
++
++buildGoModule rec {
++  pname = "ocm";
++  version = "0.1.62";
++
++  src = fetchFromGitHub {
++    owner = "openshift-online";
++    repo = "ocm-cli";
++    rev = "v${version}";
++    sha256 = "0kv0zcx6wdlyid37ygzg05xyyk77ybd2qcdgbswjv6crcjh1xdrd";
++  };
++
++  vendorSha256 = "sha256-nXUrbF9mcHy8G7c+ktQixBmmf6x066gpuaZ0eUsJQwc=";
++
++  # Tests expect the binary to be located in the root directory.
++  preCheck = ''
++    cp $GOPATH/bin/ocm ocm
++  '';
++
++  passthru.tests.version = testVersion {
++    package = ocm;
++    command = "ocm version";
++  };
++
++  meta = with lib; {
++    description = "CLI for the Red Hat OpenShift Cluster Manager";
++    license = licenses.asl20;
++    homepage = "https://github.com/openshift-online/ocm-cli";
++    maintainers = with maintainers; [ stehessel ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5ee3327e03c..406873d9453f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27904,6 +27904,8 @@ with pkgs;
+ 
+   ocenaudio = callPackage ../applications/audio/ocenaudio { };
+ 
++  ocm = callPackage ../applications/networking/cluster/ocm { };
++
+   odo = callPackage ../applications/networking/cluster/odo { };
+ 
+   onlyoffice-bin = callPackage ../applications/office/onlyoffice-bin { };
