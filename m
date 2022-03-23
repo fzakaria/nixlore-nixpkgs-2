@@ -1,45 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[gnome]_gnome.aisleriot:_3.22.20_=E2=86=92_3.22.21?=
-Date: Wed, 23 Mar 2022 14:02:25 +0000
-Message-ID: <165451@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gnome.aisleriot:_3.22.20_=E2=86=92_3.22.21?=
+Date: Wed, 23 Mar 2022 14:02:26 +0000
+Message-ID: <165451.patch.279469f8c9dd@nixpkgs.nixlore.dev>
+In-Reply-To: <165451@nixpkgs.nixlore.dev>
+References: <165451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165451/commits/279469f8c9dd82694275265bcc78146176f66f4c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix build with meson 0.61, use guile_3_0 because https://r.ryantm.com/log/updatescript/gnome.aisleriot/2022-03-15.log
-
-There is some change on the gnome branch so I am also targeting the gnome branch.
-
-https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.20...3.22.21
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (with meson 0.62.0)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165451
-base-commit: f06af0456ebbcfb5ff9eefdaf2a2cfd08b355403
+ pkgs/desktops/gnome/games/aisleriot/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
+index 50c50c8d43fa..5a7446862bdc 100644
+--- a/pkgs/desktops/gnome/games/aisleriot/default.nix
++++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , fetchFromGitLab
+ , nix-update-script
+ , pkg-config
+@@ -9,7 +10,7 @@
+ , librsvg
+ , libxml2
+ , desktop-file-utils
+-, guile
++, guile_3_0
+ , libcanberra-gtk3
+ , ninja
+ , appstream-glib
+@@ -18,14 +19,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aisleriot";
+-  version = "3.22.20";
++  version = "3.22.21";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-5xFwlhT9qjtvNDQ8kfGd2BeK2KcJDzpfsEC8z4Ei3ns=";
++    sha256 = "sha256-dpzuePxSoJcwUlj314r5G9A8aF1Yz49r+DxNTfA8/Ks=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gtk3
+     librsvg
+-    guile
++    guile_3_0
+     libcanberra-gtk3
+   ];
+ 
