@@ -1,27 +1,23 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxwidgets: fix building 3.1 on darwin
-Date: Wed, 23 Mar 2022 07:55:25 +0000
-Message-ID: <163335.rc832956271@nixpkgs.nixlore.dev>
-In-Reply-To: <163335.rc832779623@nixpkgs.nixlore.dev>
-References: <163335@nixpkgs.nixlore.dev> <163335.rc832779623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bzip2: add symlink libbz2.so.1.0
+Date: Wed, 23 Mar 2022 08:04:38 +0000
+Message-ID: <163217.rc832964003@nixpkgs.nixlore.dev>
+In-Reply-To: <163217.rc832931992@nixpkgs.nixlore.dev>
+References: <163217@nixpkgs.nixlore.dev> <163217.rc832931992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163335#discussion_r832956271
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163217#discussion_r832964003
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK31.nix b/pkgs/development/libraries/wxwidgets/wxGTK31.nix
-> @@ -17,20 +17,21 @@
-> [...]
->  , unicode ? true
-> -, withGtk2 ? true
-> +, withGtk2 ? (!stdenv.isDarwin)
->  , withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
-> -, withWebKit ? false, webkitgtk
-> +, withWebKit ? stdenv.isDarwin
-> +, webkitgtk
->  , darwin
+> diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+> @@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  postInstall = ''
+> +    ln -s libbz2.so.1.0.* $out/lib/libbz2.so.1.0
 
-Gladly! I just took the existing style and was wondering why it's only having darwin.
+I didn't know that, but I wouldn't mind even an absolute symlink.
