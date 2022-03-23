@@ -1,39 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.regex: 2022.3.2 -> 2022.3.15
-Date: Wed, 23 Mar 2022 15:56:21 +0000
-Message-ID: <165464.patch.1be45287bded@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pycep-parser: 0.3.2 -> 0.3.3
+Date: Wed, 23 Mar 2022 15:56:22 +0000
+Message-ID: <165464.patch.d4ec9dd553e5@nixpkgs.nixlore.dev>
 In-Reply-To: <165464@nixpkgs.nixlore.dev>
 References: <165464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165464/commits/1be45287bdedb40f3d070733dc5975f64341c9c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165464/commits/d4ec9dd553e5ba2277f3aea2c5e54d23023b2544
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/regex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pycep-parser/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index 512a7162f0e3..829dd9e7e6a1 100644
---- a/pkgs/development/python-modules/regex/default.nix
-+++ b/pkgs/development/python-modules/regex/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/pycep-parser/default.nix b/pkgs/development/python-modules/pycep-parser/default.nix
+index d76f72630a6b..46a0a360bdc2 100644
+--- a/pkgs/development/python-modules/pycep-parser/default.nix
++++ b/pkgs/development/python-modules/pycep-parser/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "regex";
--  version = "2022.3.2";
-+  version = "2022.3.15";
-   format = "setuptools";
+   pname = "pycep-parser";
+-  version = "0.3.2";
++  version = "0.3.3";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-eeWvH/JYvA/gvdb2m8SuM5NaiY48vvu8zyLoiif6BTs=";
-+    hash = "sha256-Cnt1zHu0zAM0OABT5GccVg4xJyydLVpsS46a4sm9D4I=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "gruebel";
+     repo = "pycep";
+     rev = version;
+-    hash = "sha256-ud26xJQWdu7wtv75/K16HSSw0MvaSr3H1hDZBPjSzYE=";
++    hash = "sha256-7WnAP2NU923fBN1wy44OAiLA1UxKkM8jc/rLHwutAas=";
    };
  
-   checkPhase = ''
+   nativeBuildInputs = [
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'version = "0.3.2-alpha.4"' 'version = "${version}"' \
++      --replace 'version = "0.3.3-alpha.4"' 'version = "${version}"' \
+       --replace 'regex = "^2022.3.2"' 'regex = "*"'
+   '';
+ 
