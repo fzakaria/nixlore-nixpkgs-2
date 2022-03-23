@@ -1,56 +1,40 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: add wrapGAppsHook
-Date: Wed, 23 Mar 2022 12:07:46 +0000
-Message-ID: <165440.patch.df6c3d06c127@nixpkgs.nixlore.dev>
-In-Reply-To: <165440@nixpkgs.nixlore.dev>
-References: <165440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hahomematic: 0.38.4 -> 0.38.5
+Date: Wed, 23 Mar 2022 12:21:22 +0000
+Message-ID: <165441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165440/commits/df6c3d06c1273820e75d49f427c1c5677211fcde
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165441
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes using the file chooser on non-NixOS:
+###### Description of changes
+https://github.com/danielperna84/hahomematic/releases/tag/0.38.5
 
-  (wireshark:28052): GLib-GIO-ERROR **: 12:10:03.798: Settings schema 'org.gtk.Settings.FileChooser' does not contain a key named 'show-type-column'
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/sniffers/wireshark/default.nix         | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index b667c7671bdc..192d214e1c9d 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, pkg-config, pcre, perl, flex, bison, gettext, libpcap, libnl, c-ares
- , gnutls, libgcrypt, libgpg-error, geoip, openssl, lua5, python3, libcap, glib
--, libssh, nghttp2, zlib, cmake, makeWrapper
-+, libssh, nghttp2, zlib, cmake, makeWrapper, wrapGAppsHook
- , withQt ? true, qt5 ? null
- , ApplicationServices, SystemConfiguration, gmp
- , asciidoctor
-@@ -34,7 +34,8 @@ in stdenv.mkDerivation {
-   # Avoid referencing -dev paths because of debug assertions.
-   NIX_CFLAGS_COMPILE = [ "-DQT_NO_DEBUG" ];
- 
--  nativeBuildInputs = [ asciidoctor bison cmake flex makeWrapper pkg-config ] ++ optional withQt qt5.wrapQtAppsHook;
-+  nativeBuildInputs = [ asciidoctor bison cmake flex makeWrapper pkg-config ]
-+    ++ optionals withQt [ qt5.wrapQtAppsHook wrapGAppsHook ];
- 
-   buildInputs = [
-     gettext pcre perl libpcap lua5 libssh nghttp2 openssl libgcrypt
-@@ -85,6 +86,12 @@ in stdenv.mkDerivation {
- 
-   dontFixCmake = true;
- 
-+  # Prevent double-wrapping, inject wrapper args manually instead.
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   shellHook = ''
-     # to be able to run the resulting binary
-     export WIRESHARK_RUN_FROM_BUILD_DIRECTORY=1
+GitHub: https://github.com/NixOS/nixpkgs/pull/165441
+base-commit: e9aa17c9f09ef2049bb33067f0e0a456b12a2b66
