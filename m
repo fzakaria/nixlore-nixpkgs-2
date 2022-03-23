@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.tornado: enable tests, add SuperSandro2000 as maintainer
-Date: Wed, 23 Mar 2022 09:31:39 +0000
-Message-ID: <165408.c1076147391@nixpkgs.nixlore.dev>
-In-Reply-To: <165408@nixpkgs.nixlore.dev>
-References: <165408@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python39Packages.sortedcontainers:_enable_tests?= =?utf-8?q?,_replace_SuperSandro2=E2=80=A6?=
+Date: Wed, 23 Mar 2022 09:31:46 +0000
+Message-ID: <165407.c1076147526@nixpkgs.nixlore.dev>
+In-Reply-To: <165407@nixpkgs.nixlore.dev>
+References: <165407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165408#issuecomment-1076147391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165407#issuecomment-1076147526
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
