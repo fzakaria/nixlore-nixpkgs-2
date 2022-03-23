@@ -1,47 +1,40 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_gnomeExtensions:_41_=E2=86=92_42_updates?=
-Date: Wed, 23 Mar 2022 16:21:56 +0000
-Message-ID: <165469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_gnomeExtensions.gsconnect:_53_=E2=86=92_50?=
+Date: Wed, 23 Mar 2022 16:21:57 +0000
+Message-ID: <165469.patch.33a2ef20605f@nixpkgs.nixlore.dev>
+In-Reply-To: <165469@nixpkgs.nixlore.dev>
+References: <165469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165469/commits/33a2ef20605f1f2546f6df74621a02c3dcb96f1c
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- GSConnect v50 works for 42 (v51, v52, v53 are for previous versions of gnome)
-- Freon has an unreleased snapshot with 42 support
-- Several extensions are updated via script.
-
-Only tested GSConnect and Freon
-
-/cc @jtojnar targeting #160343
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165469
-base-commit: b9eab51eed6fb41c85bcda2d6241f151735c853a
+ pkgs/desktops/gnome/extensions/gsconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+index 0b72d35bda7b..5f915a4b5af8 100644
+--- a/pkgs/desktops/gnome/extensions/gsconnect/default.nix
++++ b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+@@ -19,7 +19,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-gsconnect";
+-  version = "53";
++  version = "50";
+ 
+   outputs = [ "out" "installedTests" ];
+ 
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     owner = "GSConnect";
+     repo = "gnome-shell-extension-gsconnect";
+     rev = "v${version}";
+-    sha256 = "sha256-u14OVv3iyQbLEmqLgMdEUD2iC4nsYVCOr4ua66T3TBk=";
++    hash = "sha256-uUpdjBsVeS99AYDpGlXP9fMqGxWj+XfVubNoGJs76G0=";
+   };
+ 
+   patches = [
