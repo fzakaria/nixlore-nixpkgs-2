@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] separateDebugInfo: Use --strip-unneeded
-Date: Wed, 23 Mar 2022 19:13:46 +0000
-Message-ID: <160259.c1076726182@nixpkgs.nixlore.dev>
-In-Reply-To: <160259@nixpkgs.nixlore.dev>
-References: <160259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projecteur: init at 0.9.2
+Date: Wed, 23 Mar 2022 19:17:38 +0000
+Message-ID: <160366.c1076729347@nixpkgs.nixlore.dev>
+In-Reply-To: <160366@nixpkgs.nixlore.dev>
+References: <160366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160259#issuecomment-1076726182
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160366#issuecomment-1076729347
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, how should the tests look like in case of separate debug into? Looks like elfutils just tries to get a symbolised backtrace out of crashes binary and expects libc symbols from there. From what I understand `debug` output is not pulled in by default.
+Result of `nixpkgs-review pr 160366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What is the correct way to pull it in in libc-agnostic way? AFAIU `glibc.debug` import sounds like a very narrow way to do it (does not work for `musl` alternative), `stdenv.libc.debug` seems to single out libcs without separate debug output.
+  1 package built:
+
+- projecteur
