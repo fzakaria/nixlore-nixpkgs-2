@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greybird: 3.22.15 -> 3.23.0
-Date: Wed, 23 Mar 2022 20:54:56 +0000
-Message-ID: <165468.closed.1648068896@nixpkgs.nixlore.dev>
-In-Reply-To: <165468@nixpkgs.nixlore.dev>
-References: <165468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sense-energy: 0.10.2 -> 0.10.3
+Date: Wed, 23 Mar 2022 21:00:23 +0000
+Message-ID: <165489.merged.1648069223@nixpkgs.nixlore.dev>
+In-Reply-To: <165489@nixpkgs.nixlore.dev>
+References: <165489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165468
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165489
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1d08ea2bd83abef174fb43cbfb8a856b8ef2ce26.
