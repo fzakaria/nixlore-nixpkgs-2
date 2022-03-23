@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[gnome]_gnome.aisleriot:_3.22.20_=E2=86=92_3.22?= =?utf-8?q?.21?=
-Date: Wed, 23 Mar 2022 14:06:18 +0000
-Message-ID: <165451.r918837860@nixpkgs.nixlore.dev>
-In-Reply-To: <165451@nixpkgs.nixlore.dev>
-References: <165451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: wrap pipewire-pulse with pulseaudio
+Date: Wed, 23 Mar 2022 14:08:44 +0000
+Message-ID: <165125.c1076419385@nixpkgs.nixlore.dev>
+In-Reply-To: <165125@nixpkgs.nixlore.dev>
+References: <165125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165451#pullrequestreview-918837860
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165125#issuecomment-1076419385
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+That's a good question. Perhaps you ran `systemctl --user enable pipewire-pulse` manually at some point? You could try looking at log messages to see what happened at `Oct  4 16:19`.
