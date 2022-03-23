@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-theme: 20211018 -> 20220223
-Date: Wed, 23 Mar 2022 04:06:24 +0000
-Message-ID: <165216.c1075893234@nixpkgs.nixlore.dev>
-In-Reply-To: <165216@nixpkgs.nixlore.dev>
-References: <165216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pxz: use upstream's Makefile
+Date: Wed, 23 Mar 2022 04:09:00 +0000
+Message-ID: <165264.c1075894285@nixpkgs.nixlore.dev>
+In-Reply-To: <165264@nixpkgs.nixlore.dev>
+References: <165264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165216#issuecomment-1075893234
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165264#issuecomment-1075894285
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Random guess: It has something to do with the custom install file https://github.com/jnsh/arc-theme/blob/master/meson/install-file.py#L36-L40 because it only fails when using remote builder, not when adding ``--builders ""``.
+> This is sort of out-of scope for this PR, but what's the use of pxz, nowadays? xz has had support for parallel compression for years.
+
+I have a few scripts that are using it. I didn't know that xz supported parallel ops, so at least in my case it would be a matter of changing those scripts.
