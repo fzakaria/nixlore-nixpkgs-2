@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: 2.0.2 -> 2.1.3
-Date: Wed, 23 Mar 2022 16:05:11 +0000
-Message-ID: <165120.merged.1648051511@nixpkgs.nixlore.dev>
-In-Reply-To: <165120@nixpkgs.nixlore.dev>
-References: <165120@nixpkgs.nixlore.dev>
+Subject: Re: Getting hundreds of PR notifications daily
+Date: Wed, 23 Mar 2022 16:05:15 +0000
+Message-ID: <165461.c1076515628@nixpkgs.nixlore.dev>
+In-Reply-To: <165461@nixpkgs.nixlore.dev>
+References: <165461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165120
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165461#issuecomment-1076515628
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49c656c8bbb2797d542c99b354ef5c6c0f7f7f52.
+https://discourse.nixos.org/t/incident-some-custom-notifications-for-nixpkgs-have-been-lost/18306/5
