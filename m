@@ -1,43 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiohue: 4.3.0 -> 4.4.1
-Date: Wed, 23 Mar 2022 21:02:33 +0000
-Message-ID: <165506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohue: 4.3.0 -> 4.4.1
+Date: Wed, 23 Mar 2022 21:02:34 +0000
+Message-ID: <165506.patch.1925a0588b41@nixpkgs.nixlore.dev>
+In-Reply-To: <165506@nixpkgs.nixlore.dev>
+References: <165506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165506/commits/1925a0588b418dc96719cd78f0aaf1e8fac6dbc4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/home-assistant-libs/aiohue/releases/tag/4.4.1
-https://github.com/home-assistant-libs/aiohue/releases/tag/4.4.0
-
-Enable tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165506
-base-commit: 1d08ea2bd83abef174fb43cbfb8a856b8ef2ce26
+ .../python-modules/aiohue/default.nix         | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index 5862a7e65a6e..40620cb13f4e 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -1,35 +1,46 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+ , aiohttp
+ , asyncio-throttle
++, awesomeversion
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiohue";
+-  version = "4.3.0";
++  version = "4.4.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-PslmDeG/o9WAOc0FhidUNaISrlXa3rba3UEuvPVN/+A=";
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = pname;
++    rev = version;
++    hash = "sha256-zXjfPd40yYyAuuW4CmaGRvJuORyQJa+6CFQaO6RQPZo=";
+   };
+ 
+   propagatedBuildInputs = [
++    awesomeversion
+     aiohttp
+     asyncio-throttle
+   ];
+ 
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   pythonImportsCheck = [
+     "aiohue"
+     "aiohue.discovery"
+   ];
+ 
+-  # Project has no tests
+-  doCheck = false;
++  disabledTestPaths = [
++    # File are prefixed with test_
++    "examples/"
++  ];
+ 
+   meta = with lib; {
+     description = "Python package to talk to Philips Hue";
