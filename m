@@ -1,15 +1,15 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonraker: unstable-2021-12-05 -> unstable-2022-03-10
-Date: Wed, 23 Mar 2022 06:03:20 +0000
-Message-ID: <163796.closed.1648015400@nixpkgs.nixlore.dev>
-In-Reply-To: <163796@nixpkgs.nixlore.dev>
-References: <163796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/earlyoom: bring the module up to date
+Date: Wed, 23 Mar 2022 10:29:27 +0000
+Message-ID: <163663.c1076204537@nixpkgs.nixlore.dev>
+In-Reply-To: <163663@nixpkgs.nixlore.dev>
+References: <163663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163796
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163663#issuecomment-1076204537
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build earlyoom.passthru.tests
