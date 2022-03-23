@@ -1,19 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Wed, 23 Mar 2022 22:15:19 +0000
-Message-ID: <164712.r919516828@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: add pgo support
+Date: Wed, 23 Mar 2022 22:17:57 +0000
+Message-ID: <164646.rc833767253@nixpkgs.nixlore.dev>
+In-Reply-To: <164646.rc832267714@nixpkgs.nixlore.dev>
+References: <164646@nixpkgs.nixlore.dev> <164646.rc832267714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#pullrequestreview-919516828
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r833767253
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -164,6 +166,20 @@ buildStdenv.mkDerivation ({
+>  
+>    inherit src unpackPhase meta;
+>  
+> +  # add profiling and a second configure phase if we build with pgo
 
-Ok LGTM! I'll go ahead and merge tomorrow unless anyone objects
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Nah, I don't think firefox has been reproducible for a long time now. It's just that it's impossible to be reproducible with PGO while it should be possible without.
