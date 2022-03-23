@@ -1,15 +1,22 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: wrap pipewire-pulse with pulseaudio
-Date: Wed, 23 Mar 2022 02:43:23 +0000
-Message-ID: <165125.c1075857491@nixpkgs.nixlore.dev>
-In-Reply-To: <165125@nixpkgs.nixlore.dev>
-References: <165125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ablog: init at 0.10.23
+Date: Wed, 23 Mar 2022 02:44:26 +0000
+Message-ID: <165187.rc832796207@nixpkgs.nixlore.dev>
+In-Reply-To: <165187.patch.e68446288efd@nixpkgs.nixlore.dev>
+References: <165187@nixpkgs.nixlore.dev> <165187.patch.e68446288efd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165125#issuecomment-1075857491
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165187#discussion_r832796207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fact that your log message does not include the string `pw.conf` is a bit suspicious. Is there any chance systemd left a stale symlink in `~/.config/systemd/user` (as in #115492 or #145556) and you're actually running an old version of PipeWire? The `pw.conf` topic logger was introduced in PipeWire 0.3.38 (https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/52bd80aaa45c8b72699e9d1faca640de8d7564b2), which is why I'm asking.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14171,4 +14171,10 @@
+>      github = "nigelgbanks";
+>      githubId = 487373;
+>    };
+> +  rgrinberg = {
+
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
