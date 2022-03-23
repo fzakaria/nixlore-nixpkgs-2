@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Wed, 23 Mar 2022 18:45:20 +0000
-Message-ID: <164712.rc833610339@nixpkgs.nixlore.dev>
-In-Reply-To: <164712.rc832836916@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev> <164712.rc832836916@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 18:46:53 +0000
+Message-ID: <164712.rc833611628@nixpkgs.nixlore.dev>
+In-Reply-To: <164712.r919281314@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev> <164712.r919281314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r833610339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r833611628
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/coqui-trainer/conqui-trainer.patch b/pkgs/development/python-modules/coqui-trainer/conqui-trainer.patch
 > @@ -0,0 +1,24 @@
-> [...]
-> +@@ -1,6 +1,6 @@
-> + import traceback
-> + 
-> +-from tensorboardX import SummaryWriter
-> ++from torch.utils.tensorboard import SummaryWriter
-> + 
-> + from trainer.logging.base_dash_logger import BaseDashboardLogger
-> +
+> +diff --git a/requirements.txt b/requirements.txt
 
-Now that we have that PR open let's use `fetchpatch` here.
+Like @mweinelt, I generally prefer sed/substituteInPlace/etc instead of checked-in patch files. Patch files are much harder to update once a new version comes around. Using sed/substituteInPlace usually has a longer shelf-life.
+
+But more importantly this patch file is no longer necessary since we can `fetchpatch` the upstream PR https://github.com/coqui-ai/Trainer/pull/21.
