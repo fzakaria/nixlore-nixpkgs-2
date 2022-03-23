@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] separateDebugInfo: Use --strip-unneeded
-Date: Wed, 23 Mar 2022 19:21:35 +0000
-Message-ID: <160259.c1076732403@nixpkgs.nixlore.dev>
-In-Reply-To: <160259@nixpkgs.nixlore.dev>
-References: <160259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pipewire: 0.3.45 -> 0.3.48
+Date: Wed, 23 Mar 2022 21:44:44 +0000
+Message-ID: <160482.rc833748241@nixpkgs.nixlore.dev>
+In-Reply-To: <160482.rc827182135@nixpkgs.nixlore.dev>
+References: <160482@nixpkgs.nixlore.dev> <160482.rc827182135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160259#issuecomment-1076732403
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160482#discussion_r833748241
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect you rarely need to pull it _into a build_.  For real-life usage it might be most practical to use [`dwarffs`](https://github.com/edolstra/dwarffs).
+> diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
+> @@ -37,6 +39,61 @@
+> [...]
+> -  "context.exec": [],
+> -  "stream.properties": {}
+> +  "context.exec": [
+> +    {
+> +      "path": "pactl",
+> +      "args": "load-module module-always-sink"
+> +    }
+> +  ],
+
+Either way, #165125 addresses this.
