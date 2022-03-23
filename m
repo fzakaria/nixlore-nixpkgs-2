@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: wrap pipewire-pulse with pulseaudio
-Date: Wed, 23 Mar 2022 14:08:44 +0000
-Message-ID: <165125.c1076419385@nixpkgs.nixlore.dev>
-In-Reply-To: <165125@nixpkgs.nixlore.dev>
-References: <165125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.10 -> 0.9.11
+Date: Wed, 23 Mar 2022 14:14:22 +0000
+Message-ID: <165390.merged.1648044862@nixpkgs.nixlore.dev>
+In-Reply-To: <165390@nixpkgs.nixlore.dev>
+References: <165390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165125#issuecomment-1076419385
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165390
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a good question. Perhaps you ran `systemctl --user enable pipewire-pulse` manually at some point? You could try looking at log messages to see what happened at `Oct  4 16:19`.
+Merged into master as bd87ad0cd05b816c06573343b4f8d78a0610082d.
