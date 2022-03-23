@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mypy-boto3-builder: 7.3.0 -> 7.4.1
-Date: Wed, 23 Mar 2022 01:02:59 +0000
-Message-ID: <165348.patch.f8a02df9ebb1@nixpkgs.nixlore.dev>
-In-Reply-To: <165348@nixpkgs.nixlore.dev>
-References: <165348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torchvision-bin: 0.11.1 -> 0.12.0
+Date: Wed, 23 Mar 2022 01:06:02 +0000
+Message-ID: <165284.rc832750728@nixpkgs.nixlore.dev>
+In-Reply-To: <165284.patch.a63a37ee49fe@nixpkgs.nixlore.dev>
+References: <165284@nixpkgs.nixlore.dev> <165284.patch.a63a37ee49fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165348/commits/f8a02df9ebb13722aecdeac23953eca74e10265c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165284#discussion_r832750728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mypy-boto3-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+> @@ -25,7 +26,7 @@ in buildPythonPackage {
+>  
+>    src = fetchurl srcs."${stdenv.system}-${pyVerNoDot}" or unsupported;
+>  
+> -  disabled = !(isPy37 || isPy38 || isPy39);
+> +  disabled = !(isPy37 || isPy38 || isPy39 || isPy310);
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-index b224d40ee0bc..cabbdaad35e6 100644
---- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-builder";
--  version = "7.3.0";
-+  version = "7.4.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "vemel";
-     repo = "mypy_boto3_builder";
-     rev = version;
--    hash = "sha256-X/dPO2p6GmnyJwcVPOmyo9zYda2uYfBAkuKTeX0Bt0Q=";
-+    hash = "sha256-7sl6S1/bQceVP6i/3KMYqsrOxNBvpBZUKdpOrnlhYNk=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  disabled = pythonOlder "3.7 || pythonAtLeast "3.10";
+```
