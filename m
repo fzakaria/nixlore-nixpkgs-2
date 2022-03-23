@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: 2021e -> 2022a
-Date: Wed, 23 Mar 2022 01:53:16 +0000
-Message-ID: <164567.merged.1648000396@nixpkgs.nixlore.dev>
-In-Reply-To: <164567@nixpkgs.nixlore.dev>
-References: <164567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: add pgo support
+Date: Wed, 23 Mar 2022 01:56:18 +0000
+Message-ID: <164646.rc832770523@nixpkgs.nixlore.dev>
+In-Reply-To: <164646.rc832760105@nixpkgs.nixlore.dev>
+References: <164646@nixpkgs.nixlore.dev> <164646.rc832760105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164567
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r832770523
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2b39f2d4bc143951210c17f297142cbb6da5dfa9.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -228,6 +248,25 @@ buildStdenv.mkDerivation ({
+>      # RBox WASM Sandboxing
+>      export WASM_CC=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}cc
+>      export WASM_CXX=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}c++
+> + '') + (lib.optionalString pgoSupport ''
+
+Indeed these are not required, removed.
