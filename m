@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpwquality: 1.4.2 -> 1.4.4
-Date: Wed, 23 Mar 2022 08:24:18 +0000
-Message-ID: <161652.rc832979855@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 09:55:43 +0000
+Message-ID: <161652.rc833065678@nixpkgs.nixlore.dev>
 In-Reply-To: <161652.rc832805000@nixpkgs.nixlore.dev>
 References: <161652@nixpkgs.nixlore.dev> <161652.rc832805000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#discussion_r832979855
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#discussion_r833065678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    (p: p.override { enablePython = true; inherit python; })
 > +    (p: p.py)
 
-It's doing what the others are doing and none of those have comments
+Hmmm... I think it would be easier to understand if we just passed in enablePython and then set meta inside the package with lib.optional.
