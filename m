@@ -1,35 +1,32 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocrmypdf: relax pdfminer version requirements
-Date: Wed, 23 Mar 2022 05:46:44 +0000
-Message-ID: <165382.patch.5d10edd2605e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pdfx: relax pdfminer version requirements
+Date: Wed, 23 Mar 2022 05:46:45 +0000
+Message-ID: <165382.patch.c2c93f7fcaf2@nixpkgs.nixlore.dev>
 In-Reply-To: <165382@nixpkgs.nixlore.dev>
 References: <165382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382/commits/5d10edd2605e8e09e882888183176ad9daaa5961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382/commits/c2c93f7fcaf2626ee9d20e0ea56803972b8f8cbc
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ocrmypdf/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pdfx/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index a268f34cc71a..fe5211802807 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -80,6 +80,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+diff --git a/pkgs/development/python-modules/pdfx/default.nix b/pkgs/development/python-modules/pdfx/default.nix
+index 3b63e67fddec..25efc4418bf9 100644
+--- a/pkgs/development/python-modules/pdfx/default.nix
++++ b/pkgs/development/python-modules/pdfx/default.nix
+@@ -13,7 +13,8 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    # https://github.com/ocrmypdf/OCRmyPDF/issues/933
-+    substituteInPlace setup.cfg \
-+      --replace "pdfminer.six!=20200720,>=20191110,<=20211012" "pdfminer.six!=20200720,>=20191110,<=20220319"
-+  '';
-+
-   pythonImportsCheck = [
-     "ocrmypdf"
-   ];
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "chardet==4.0.0" "chardet"
++      --replace "chardet==4.0.0" "chardet" \
++      --replace "pdfminer.six==20201018" "pdfminer.six"
+   '';
+ 
+   propagatedBuildInputs = [ pdfminer chardet ];
