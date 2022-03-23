@@ -1,43 +1,32 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "Nikola Knezevic" <nikola.knezevic@imc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freedv: mark as broken on darwin
-Date: Wed, 23 Mar 2022 09:53:14 +0000
-Message-ID: <165424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freedv: mark as broken on darwin
+Date: Wed, 23 Mar 2022 09:53:15 +0000
+Message-ID: <165424.patch.11d3d16afa5c@nixpkgs.nixlore.dev>
+In-Reply-To: <165424@nixpkgs.nixlore.dev>
+References: <165424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165424/commits/11d3d16afa5c70ba755fd85d2c1ca2a41fa46d74
 X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 freedv doesn't build on darwin, due to missing dependencies. Building it
 on darwin is an elaborate process, judging by it's `build_osx.sh`
 script, that requires fetching some additional dependencies.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165424
-base-commit: a42d192031e6fd65f9bbe46ce6d35cf33730454d
+ pkgs/applications/radio/freedv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+index 8d97c8bbedbc..bbf40a44c2a7 100644
+--- a/pkgs/applications/radio/freedv/default.nix
++++ b/pkgs/applications/radio/freedv/default.nix
+@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21;
+     maintainers = with maintainers; [ mvs ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;  # see https://github.com/NixOS/nixpkgs/issues/165422
+   };
+ }
