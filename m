@@ -1,71 +1,78 @@
 From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tinygltf: init at 2.5.0
-Date: Wed, 23 Mar 2022 00:54:33 +0000
-Message-ID: <165346.patch.781ea695cfcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] draco: 1.5.0 -> 1.5.2
+Date: Wed, 23 Mar 2022 00:54:34 +0000
+Message-ID: <165346.patch.a8cff2064948@nixpkgs.nixlore.dev>
 In-Reply-To: <165346@nixpkgs.nixlore.dev>
 References: <165346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165346/commits/781ea695cfccde24d71d4076765efed4c55ac846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165346/commits/a8cff2064948d6c474fa4a5a6c06b2ccc3362463
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/tinygltf/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/libraries/tinygltf/default.nix
+ pkgs/development/libraries/draco/default.nix | 23 +++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tinygltf/default.nix b/pkgs/development/libraries/tinygltf/default.nix
-new file mode 100644
-index 000000000000..af9938e3b8a6
---- /dev/null
-+++ b/pkgs/development/libraries/tinygltf/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
+diff --git a/pkgs/development/libraries/draco/default.nix b/pkgs/development/libraries/draco/default.nix
+index ecbd12521263..d35e9a229a56 100644
+--- a/pkgs/development/libraries/draco/default.nix
++++ b/pkgs/development/libraries/draco/default.nix
+@@ -1,35 +1,52 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
 +, nix-update-script
-+, cmake
-+}:
+ , cmake
+ , python3
++, gtest
+ , withAnimation ? true
+ , withTranscoder ? true
++, eigen
++, ghc_filesystem
++, tinygltf
+ }:
+ 
+ let
+   cmakeBool = b: if b then "ON" else "OFF";
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.5.0";
++  version = "1.5.2";
+   pname = "draco";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "draco";
+     rev = version;
+-    hash = "sha256-BoJg2lZBPVVm6Nc0XK8QSISpe+B8tpgRg9PFncN4+fY=";
++    sha256 = "sha256-o6KQJFrnxx2kz6g3vXk1w435OmaJhAJjzsKM/gmVJ2M=";
+     fetchSubmodules = true;
+   };
+ 
++  buildInputs = [ gtest ]
++    ++ lib.optionals withTranscoder [ eigen ghc_filesystem tinygltf ];
 +
-+stdenv.mkDerivation rec {
-+  version = "2.5.0";
-+  pname = "tinygltf";
-+
-+  src = fetchFromGitHub {
-+    owner = "syoyo";
-+    repo = "tinygltf";
-+    rev = "v${version}";
-+    sha256 = "sha256-Pw4iNJs0bKALVPFBYUJe5/WjHxdffungCKfJFJEpDas=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
+   nativeBuildInputs = [ cmake python3 ];
+ 
+   cmakeFlags = [
+     "-DDRACO_ANIMATION_ENCODING=${cmakeBool withAnimation}"
+-    "-DDRACO_TRANSCODER_SUPPORTED=${cmakeBool withTranscoder}"
++    "-DDRACO_GOOGLETEST_PATH=${gtest}"
+     "-DBUILD_SHARED_LIBS=${cmakeBool true}"
++    "-DDRACO_TRANSCODER_SUPPORTED=${cmakeBool withTranscoder}"
++  ] ++ lib.optionals withTranscoder [
++    "-DDRACO_EIGEN_PATH=${eigen}/include/eigen3"
++    "-DDRACO_FILESYSTEM_PATH=${ghc_filesystem}"
++    "-DDRACO_TINYGLTF_PATH=${tinygltf}"
+   ];
+ 
 +  passthru.updateScript = nix-update-script {
 +    attrPath = pname;
 +  };
 +
-+  meta = with lib; {
-+    description = "Header only C++11 tiny glTF 2.0 library";
-+    homepage = "https://github.com/syoyo/tinygltf";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jansol ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e8e159718ce4..6a53d2026d76 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10522,6 +10522,8 @@ with pkgs;
- 
-   tinyfecvpn = callPackage ../tools/networking/tinyfecvpn { };
- 
-+  tinygltf = callPackage ../development/libraries/tinygltf { };
-+
-   tinyobjloader = callPackage ../development/libraries/tinyobjloader { };
- 
-   tinyprog = callPackage ../development/embedded/fpga/tinyprog { };
+   meta = with lib; {
+     description = "Library for compressing and decompressing 3D geometric meshes and point clouds";
+     homepage = "https://google.github.io/draco/";
