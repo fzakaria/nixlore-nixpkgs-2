@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "jduan-highnote" <jduan-highnote@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: fix dependencies on network-related targets
-Date: Wed, 23 Mar 2022 17:30:47 +0000
-Message-ID: <165474.c1076611199@nixpkgs.nixlore.dev>
-In-Reply-To: <165474@nixpkgs.nixlore.dev>
-References: <165474@nixpkgs.nixlore.dev>
+Subject: Re: Getting hundreds of PR notifications daily
+Date: Wed, 23 Mar 2022 17:30:49 +0000
+Message-ID: <165461.c1076611242@nixpkgs.nixlore.dev>
+In-Reply-To: <165461@nixpkgs.nixlore.dev>
+References: <165461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165474#issuecomment-1076611199
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165461#issuecomment-1076611242
+X-GitHub-Login: jduan-highnote
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Thanks. I'll monitor the discourse discussion.
