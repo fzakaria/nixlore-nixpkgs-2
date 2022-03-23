@@ -1,28 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_firefox:_spring_cleaning_=F0=9F=A6=8A?=
-Date: Wed, 23 Mar 2022 01:39:34 +0000
-Message-ID: <165161.rc832764123@nixpkgs.nixlore.dev>
-In-Reply-To: <165161.rc832760677@nixpkgs.nixlore.dev>
-References: <165161@nixpkgs.nixlore.dev> <165161.rc832760677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireplumber:_0.4.8_=E2=86=92_0.4.9?=
+Date: Wed, 23 Mar 2022 01:41:41 +0000
+Message-ID: <165305.rc832764895@nixpkgs.nixlore.dev>
+In-Reply-To: <165305.patch.f8990c1bd615@nixpkgs.nixlore.dev>
+References: <165305@nixpkgs.nixlore.dev> <165305.patch.f8990c1bd615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161#discussion_r832764123
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165305#discussion_r832764895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -7,11 +7,11 @@
+> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+> @@ -36,19 +36,9 @@ stdenv.mkDerivation rec {
 > [...]
->  , libjpeg, zlib, dbus, dbus-glib, bzip2, xorg
->  , freetype, fontconfig, file, nspr, nss
-> -, yasm, libGLU, libGL, sqlite, unzip, makeWrapper
-> +, libGLU, libGL, sqlite, unzip, makeWrapper
->  , hunspell, libevent, libstartup_notification
->  , libvpx
-> -, icu70, libpng, glib, pciutils
-> -, autoconf213, which, gnused, rustPackages, rustPlatform
+> +    sha256 = "sha256-U92ozuEUFJA416qKnalVowJuBjLRdORHfhmznGf1IFU=";
+>    };
+>  
+> -  patches = [
+> -    # backport a patch to fix hangs in some applications
+> -    # ref: https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/213
+> -    # FIXME: drop this in 0.4.9
+> -    (fetchpatch {
 
-Spidermonkey 78 no, 91 maybe. Feel free to take a stab at it.
-Palemoon I tried and it failed miserably because of unhandled cmdline args.
+Please remove the unused fetchpatch from inputs.
