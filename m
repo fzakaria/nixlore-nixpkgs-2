@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Wed, 23 Mar 2022 05:20:50 +0000
-Message-ID: <164712.rc832857887@nixpkgs.nixlore.dev>
-In-Reply-To: <164712.rc832837630@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev> <164712.rc832837630@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 05:21:21 +0000
+Message-ID: <164712.rc832858110@nixpkgs.nixlore.dev>
+In-Reply-To: <164712.rc832836916@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev> <164712.rc832836916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r832857887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r832858110
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/tts/tts.patch b/pkgs/tools/audio/tts/tts.patch
-> @@ -0,0 +1,12 @@
+> diff --git a/pkgs/development/python-modules/coqui-trainer/conqui-trainer.patch b/pkgs/development/python-modules/coqui-trainer/conqui-trainer.patch
+> @@ -0,0 +1,24 @@
 > [...]
-> +index e3871874..3e3a881f 100644
-> +--- a/requirements.txt
-> ++++ b/requirements.txt
-> +@@ -21,7 +21,6 @@ umap-learn==0.5.1
-> + pandas
-> + # deps for training
-> + matplotlib
-> +-tensorboardX
+> +@@ -1,6 +1,6 @@
+> + import traceback
+> + 
+> +-from tensorboardX import SummaryWriter
+> ++from torch.utils.tensorboard import SummaryWriter
+> + 
+> + from trainer.logging.base_dash_logger import BaseDashboardLogger
+> +
 
-https://github.com/coqui-ai/TTS/issues/1433
+Thank you!
