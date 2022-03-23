@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: 1.37.4 -> 1.37.5
-Date: Wed, 23 Mar 2022 03:53:13 +0000
-Message-ID: <165208.merged.1648007593@nixpkgs.nixlore.dev>
-In-Reply-To: <165208@nixpkgs.nixlore.dev>
-References: <165208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonelib-metal: init at 1.1.0
+Date: Wed, 23 Mar 2022 03:53:59 +0000
+Message-ID: <165207.rc832824464@nixpkgs.nixlore.dev>
+In-Reply-To: <165207.patch.12200d74572e@nixpkgs.nixlore.dev>
+References: <165207@nixpkgs.nixlore.dev> <165207.patch.12200d74572e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165207#discussion_r832824464
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abe471a5d52ac35f8391d5db3f5f0b8784aef95.
+> diff --git a/pkgs/applications/audio/tonelib-metal/default.nix b/pkgs/applications/audio/tonelib-metal/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "tonelib-metal";
+> +  version = "1.1.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://www.tonelib.net/download/220218/ToneLib-Metal-amd64.deb";
+
+Is there a better URL which contains the version?
