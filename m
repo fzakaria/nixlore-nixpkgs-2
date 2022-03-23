@@ -1,13 +1,13 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
-Date: Wed, 23 Mar 2022 12:07:37 +0000
-Message-ID: <164372.rc833181750@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 12:16:47 +0000
+Message-ID: <164372.rc833189155@nixpkgs.nixlore.dev>
 In-Reply-To: <164372.rc832895917@nixpkgs.nixlore.dev>
 References: <164372@nixpkgs.nixlore.dev> <164372.rc832895917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r833181750
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r833189155
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description =
 > +      "Command line interface for managing and enhancing git commit messages with co-authors";
 
-updated
+Sandro can be very picky :P
