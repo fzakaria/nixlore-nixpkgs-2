@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python39Packages.sortedcontainers:_enable_tests?= =?utf-8?q?,_replace_SuperSandro2=E2=80=A6?=
-Date: Wed, 23 Mar 2022 09:31:46 +0000
-Message-ID: <165407.c1076147526@nixpkgs.nixlore.dev>
-In-Reply-To: <165407@nixpkgs.nixlore.dev>
-References: <165407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.zstandard: add pythonImportsCheck
+Date: Wed, 23 Mar 2022 09:32:36 +0000
+Message-ID: <165417.r918459127@nixpkgs.nixlore.dev>
+In-Reply-To: <165417@nixpkgs.nixlore.dev>
+References: <165417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165407#issuecomment-1076147526
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165417#pullrequestreview-918459127
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
