@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icingaweb2: 2.9.6 -> 2.10.0
-Date: Wed, 23 Mar 2022 16:25:36 +0000
-Message-ID: <165439.merged.1648052736@nixpkgs.nixlore.dev>
-In-Reply-To: <165439@nixpkgs.nixlore.dev>
-References: <165439@nixpkgs.nixlore.dev>
+Subject: Re: Getting hundreds of PR notifications daily
+Date: Wed, 23 Mar 2022 16:34:05 +0000
+Message-ID: <165461.closed.1648053245@nixpkgs.nixlore.dev>
+In-Reply-To: <165461@nixpkgs.nixlore.dev>
+References: <165461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165439
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165461
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa4dd0bf106a3532ee619ab1bd013a37b2eea9a9.
+Closed.
