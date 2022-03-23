@@ -1,15 +1,22 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] aws-client-vpn: init at 1.0.0
-Date: Sun, 06 Mar 2022 17:23:58 +0000
-Message-ID: <128262.c1060003246@nixpkgs.nixlore.dev>
-In-Reply-To: <128262@nixpkgs.nixlore.dev>
-References: <128262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: preserve top-level package.json resolutions field in workspace
+Date: Wed, 23 Mar 2022 00:01:00 +0000
+Message-ID: <128119.rc832725973@nixpkgs.nixlore.dev>
+In-Reply-To: <128119.patch.9801e6e53dc3@nixpkgs.nixlore.dev>
+References: <128119@nixpkgs.nixlore.dev> <128119.patch.9801e6e53dc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128262#issuecomment-1060003246
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128119#discussion_r832725973
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a flake for the updated wrapper from https://github.com/samm-git/aws-vpn-client/pull/16 -> [here](https://github.com/ymatsiuk/awsvpnclient)
+> diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+> @@ -170,6 +171,8 @@ in rec {
+>  
+>      packageGlobs = package.workspaces;
+>  
+> +    packageResolutions = package.resolutions;
+
+Does this not cause trouble when there is no `resolutions` field?
