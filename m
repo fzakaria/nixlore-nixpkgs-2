@@ -1,39 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.pyasn1: add pythonImportsCheck, fix license, update homepage, add SuperSandro2000 as maintainer
-Date: Wed, 23 Mar 2022 07:57:15 +0000
-Message-ID: <165403.patch.458b29255f22@nixpkgs.nixlore.dev>
-In-Reply-To: <165403@nixpkgs.nixlore.dev>
-References: <165403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfig: Install icons and fix desktop file
+Date: Wed, 23 Mar 2022 08:01:16 +0000
+Message-ID: <165317.rc832960871@nixpkgs.nixlore.dev>
+In-Reply-To: <165317.rc832793778@nixpkgs.nixlore.dev>
+References: <165317@nixpkgs.nixlore.dev> <165317.rc832793778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165403/commits/458b29255f22a4f32e0c10ddba63e595d11a9f5a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165317#discussion_r832960871
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyasn1/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/graphics/xfig/default.nix b/pkgs/applications/graphics/xfig/default.nix
+> @@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
+>  
+>    postPatch = ''
+>      sed -i 's:"fig2dev":"${fig2dev}/bin/fig2dev":' src/main.c
+> +    sed -i 's:/usr/bin/:'$out'/bin/:' xfig.desktop
 
-diff --git a/pkgs/development/python-modules/pyasn1/default.nix b/pkgs/development/python-modules/pyasn1/default.nix
-index a0037d646835..a3dbc7396b0d 100644
---- a/pkgs/development/python-modules/pyasn1/default.nix
-+++ b/pkgs/development/python-modules/pyasn1/default.nix
-@@ -9,10 +9,12 @@ buildPythonPackage rec {
-     sha256 = "aef77c9fb94a3ac588e87841208bdec464471d9871bd5050a287cc9a475cd0ba";
-   };
- 
-+  pythonImportsCheck = [ "pyasn1" ];
-+
-   meta = with lib; {
--    description = "ASN.1 tools for Python";
--    homepage = "http://pyasn1.sourceforge.net/";
--    license = "mBSD";
--    platforms = platforms.unix;  # arbitrary choice
-+    description = "Generic ASN.1 library for Python";
-+    homepage = "https://github.com/etingof/pyasn1";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+I'll look into that.
