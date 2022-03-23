@@ -1,24 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: add pgo support
-Date: Wed, 23 Mar 2022 14:00:57 +0000
-Message-ID: <164646.rc833304332@nixpkgs.nixlore.dev>
-In-Reply-To: <164646.rc832267714@nixpkgs.nixlore.dev>
-References: <164646@nixpkgs.nixlore.dev> <164646.rc832267714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
+Date: Wed, 23 Mar 2022 14:04:28 +0000
+Message-ID: <164712.rc833308312@nixpkgs.nixlore.dev>
+In-Reply-To: <164712.rc832837630@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev> <164712.rc832837630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r833304332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r833308312
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -164,6 +166,20 @@ buildStdenv.mkDerivation ({
->  
->    inherit src unpackPhase meta;
->  
-> +  # add profiling and a second configure phase if we build with pgo
+> diff --git a/pkgs/tools/audio/tts/tts.patch b/pkgs/tools/audio/tts/tts.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index e3871874..3e3a881f 100644
+> +--- a/requirements.txt
+> ++++ b/requirements.txt
+> +@@ -21,7 +21,6 @@ umap-learn==0.5.1
+> + pandas
+> + # deps for training
+> + matplotlib
+> +-tensorboardX
 
-> Wouldn't it be better if we just took the regular firefox, generated profdata with it and then fed that profdata to the firefox drv again to build firefox-pgo?
-
-No, that wouldn't work, because the first pass firefox isn't a standard build, but one that features instrumentation for profile generation.
+Can you please fixup that commit and squash it into the previous one?
