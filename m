@@ -1,56 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netavark: 1.0.1 -> 1.0.2
-Date: Wed, 23 Mar 2022 21:51:00 +0000
-Message-ID: <165516.patch.2bb0b778200b@nixpkgs.nixlore.dev>
-In-Reply-To: <165516@nixpkgs.nixlore.dev>
-References: <165516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/1password-gui: init at 8.6.0
+Date: Wed, 23 Mar 2022 21:52:12 +0000
+Message-ID: <165479.r919499377@nixpkgs.nixlore.dev>
+In-Reply-To: <165479@nixpkgs.nixlore.dev>
+References: <165479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165516/commits/2bb0b778200b68fede35fcfc9025584a14d6758e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165479#pullrequestreview-919499377
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/netavark/releases/tag/v1.0.2
----
- pkgs/tools/networking/netavark/default.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/networking/netavark/default.nix b/pkgs/tools/networking/netavark/default.nix
-index 34e60b25e32b..3116644eb68b 100644
---- a/pkgs/tools/networking/netavark/default.nix
-+++ b/pkgs/tools/networking/netavark/default.nix
-@@ -7,29 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "netavark";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-r9NoPDFCqmzESxlovs91j0OyunGDmfWJXN+U1f0w2QQ=";
-+    sha256 = "sha256-2ElEhKit/XysRsUw+dg7SnhDl+Zf+FJb5pIYpq1ALNs=";
-   };
- 
--  cargoHash = "sha256-/N9oKzcAwaxI2BbeoYZ2quN+Z3UO67ecpogK2SRG9Dw=";
--
--  preBuild = ''
--    substituteInPlace Cargo.toml \
--      --replace 'build = "build.rs"' ""
--
--    rm build.rs
--
--    export \
--      VERGEN_BUILD_SEMVER="${version}" \
--      VERGEN_BUILD_TIMESTAMP="$SOURCE_DATE_EPOCH" \
--      VERGEN_GIT_SHA="${src.rev}" \
--      VERGEN_RUSTC_HOST_TRIPLE=""
--  '';
-+  cargoHash = "sha256-w3qz4ygjIvn+Rxd1JEVO6Ax08leuuJvC4Bk7VygbBh4=";
- 
-   nativeBuildInputs = [ installShellFiles mandown ];
- 
+I believe this needs to be added to `nixos/modules/module-list.nix`
