@@ -1,54 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python39Packages.cryptography: remove darwin from inputs
-Date: Wed, 23 Mar 2022 05:46:16 +0000
-Message-ID: <165381.patch.ece9e8200f3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python39Packages.cryptography: switch to pytestCheckHook
+Date: Wed, 23 Mar 2022 05:46:17 +0000
+Message-ID: <165381.patch.de6171a4414d@nixpkgs.nixlore.dev>
 In-Reply-To: <165381@nixpkgs.nixlore.dev>
 References: <165381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165381/commits/ece9e8200f3cb85921d8d63289389c0d7dd33ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165381/commits/de6171a4414d1103855a6b1bced6daca11429443
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cryptography/default.nix | 5 +++--
- pkgs/top-level/python-packages.nix                       | 1 +
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/cryptography/default.nix   | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index b63566d7dedc..b15120937f7a 100644
+index b15120937f7a..197d66daa0ba 100644
 --- a/pkgs/development/python-modules/cryptography/default.nix
 +++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -5,7 +5,7 @@
- , setuptools-rust
- , openssl
- , cryptography_vectors
--, darwin
-+, Security
- , packaging
+@@ -10,7 +10,7 @@
  , six
  , isPyPy
-@@ -47,7 +47,8 @@ buildPythonPackage rec {
-   ] ++ (with rustPlatform; [ rust.cargo rust.rustc ]);
+ , cffi
+-, pytest
++, pytestCheckHook
+ , pytest-subtests
+ , pretend
+ , libiconv
+@@ -61,24 +61,20 @@ buildPythonPackage rec {
+     hypothesis
+     iso8601
+     pretend
+-    pytest
++    pytestCheckHook
+     pytest-subtests
+     pytz
+   ];
  
-   buildInputs = [ openssl ]
--             ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security libiconv ];
-+    ++ lib.optionals stdenv.isDarwin [ Security libiconv ];
-+
-   propagatedBuildInputs = [
-     packaging
-     six
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0f4a3a9fba58..64d5821793ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1917,6 +1917,7 @@ in {
+-  pytestFlags = lib.concatStringsSep " " ([
++  pytestFlagsArray = [
+     "--disable-pytest-warnings"
+-  ] ++
+-    lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+-      # aarch64-darwin forbids W+X memory, but this tests depends on it:
+-      # * https://cffi.readthedocs.io/en/latest/using.html#callbacks
+-      "--ignore=tests/hazmat/backends/test_openssl_memleak.py"
+-    ]
+-  );
++  ];
  
-   cryptography = callPackage ../development/python-modules/cryptography {
-     inherit (pkgs.darwin) libiconv;
-+    inherit (pkgs.darwin.apple_sdk.frameworks) Security;
-   };
+-  checkPhase = ''
+-    py.test ${pytestFlags} tests
+-  '';
++  disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++    # aarch64-darwin forbids W+X memory, but this tests depends on it:
++    # * https://cffi.readthedocs.io/en/latest/using.html#callbacks
++    "--ignore=tests/hazmat/backends/test_openssl_memleak.py"
++  ];
  
-   cryptography_vectors = callPackage ../development/python-modules/cryptography/vectors.nix { };
+   meta = with lib; {
+     description = "A package which provides cryptographic recipes and primitives";
