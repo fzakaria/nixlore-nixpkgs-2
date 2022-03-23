@@ -1,30 +1,24 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] justify: init at unstable-2022-03-19
-Date: Wed, 23 Mar 2022 23:58:31 +0000
-Message-ID: <165195.rc833811985@nixpkgs.nixlore.dev>
-In-Reply-To: <165195.patch.9980495d9c92@nixpkgs.nixlore.dev>
-References: <165195@nixpkgs.nixlore.dev> <165195.patch.9980495d9c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/syncplay: Add server password support
+Date: Wed, 23 Mar 2022 23:59:00 +0000
+Message-ID: <165532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165195#discussion_r833811985
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165532
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/justify/default.nix b/pkgs/tools/text/justify/default.nix
-> @@ -0,0 +1,27 @@
-> +{lib, stdenv, fetchFromGitea, cmake}:
+###### Description of changes
 
-I think this would look a bit nicer
-```suggestion
-{ lib
-, stdenv
-, fetchFromGitea
-, cmake
-}:
-```
-Or if you prefer the shorter version
-```suggestion
-{ lib, stdenv, fetchFromGitea, cmake }:
-```
+Allows setting a server password. Ping @abbradar @ashkitten @Enzime 
+
+###### Things done
+
+- [x] Tested that not setting a password still works
+- [x] Tested that when a password is set, it's required to connect to the server
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165532
+base-commit: 9720a6b48ef3835b948223f1f487ddcba8f67645
