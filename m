@@ -1,39 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.stone: drop pytest-runner
-Date: Wed, 23 Mar 2022 08:20:47 +0000
-Message-ID: <165406.patch.140f2baeaf03@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python310Packages.osc-lib: disable broken tests
+Date: Wed, 23 Mar 2022 08:20:48 +0000
+Message-ID: <165406.patch.a0d59d618aea@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/140f2baeaf03402e884234f77a85c2a74168a17f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/a0d59d618aea75eb1e36c0cf962ec1efd8f27cff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stone/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/osc-lib/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/stone/default.nix b/pkgs/development/python-modules/stone/default.nix
-index f5a4f8a5a35c..55f74b58fb52 100644
---- a/pkgs/development/python-modules/stone/default.nix
-+++ b/pkgs/development/python-modules/stone/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , mock
- , ply
--, pytest-runner
- , pytestCheckHook
- , six
- }:
-@@ -24,8 +23,6 @@ buildPythonPackage rec {
-     sed -i '/pytest-runner/d' setup.py
+diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
+index 95c5e5d6a328..c218f0d7ae0a 100644
+--- a/pkgs/development/python-modules/osc-lib/default.nix
++++ b/pkgs/development/python-modules/osc-lib/default.nix
+@@ -38,7 +38,13 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
+-    stestr run
++    # tests parse cli output which slightly changed
++    stestr run -e <(echo "
++      osc_lib.tests.utils.test_tags.TestTagHelps.test_add_tag_filtering_option_to_parser
++      osc_lib.tests.utils.test_tags.TestTagHelps.test_add_tag_option_to_parser_for_create
++      osc_lib.tests.utils.test_tags.TestTagHelps.test_add_tag_option_to_parser_for_set
++      osc_lib.tests.utils.test_tags.TestTagHelps.test_add_tag_option_to_parser_for_unset
++    ")
    '';
  
--  nativeBuildInputs = [ pytest-runner ];
--
-   propagatedBuildInputs = [ ply six ];
- 
-   checkInputs = [ pytestCheckHook mock ];
+   pythonImportsCheck = [ "osc_lib" ];
