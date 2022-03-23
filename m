@@ -1,30 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] awscli2: prune dependency substitution for cryptography
-Date: Wed, 23 Mar 2022 14:03:57 +0000
-Message-ID: <165452.patch.5377b75a5215@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.deepdiff: 5.6.0 -> 5.7.0
+Date: Wed, 23 Mar 2022 14:03:58 +0000
+Message-ID: <165452.patch.98d4760be86d@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/5377b75a52156cf3cc94cb0fa3e8237ef76a0856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/98d4760be86d775e8c9665b2446d9080f3a7a381
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Relaxes the ordered-set constraint.
 ---
- pkgs/tools/admin/awscli2/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/deepdiff/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 2be7a261ba82..16c547dbeba6 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -69,7 +69,6 @@ with py.pkgs; buildPythonApplication rec {
+diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
+index 67f5347e1e7e..2601eedc2fa2 100644
+--- a/pkgs/development/python-modules/deepdiff/default.nix
++++ b/pkgs/development/python-modules/deepdiff/default.nix
+@@ -12,18 +12,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "deepdiff";
+-  version = "5.6.0";
++  version = "5.7.0";
+   format = "setuptools";
+ 
+   # pypi source does not contain all fixtures required for tests
+   src = fetchFromGitHub {
+     owner = "seperman";
+     repo = "deepdiff";
+-    rev = version;
+-    sha256 = "sha256-ysaIeVefsTX7ZubOXaEzeS1kMyBp4/w3SHNFxsGVhzY=";
++    # 5.7.0 release not tagged https://github.com/seperman/deepdiff/issues/300
++    rev = "f2ffdb83b2993f4f0bb7e854620f0acd0bf6339e";
++    hash = "sha256-0UBx7sH2iMrLVl5FtHNTwoecLHi8GbInn75G3FSg4gk=";
+   };
+ 
    postPatch = ''
-     substituteInPlace setup.cfg \
-       --replace "colorama>=0.2.5,<0.4.4" "colorama" \
--      --replace "cryptography>=3.3.2,<3.4.0" "cryptography" \
-       --replace "docutils>=0.10,<0.16" "docutils" \
-       --replace "ruamel.yaml>=0.15.0,<0.16.0" "ruamel.yaml" \
-       --replace "wcwidth<0.2.0" "wcwidth" \
++    substituteInPlace requirements.txt \
++      --replace "ordered-set==4.0.2" "ordered-set"
+     substituteInPlace tests/test_command.py \
+       --replace '/tmp/' "$TMPDIR/"
+   '';
