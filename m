@@ -1,19 +1,18 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftctl: 0.24.0 -> 0.25.0
-Date: Wed, 23 Mar 2022 15:33:19 +0000
-Message-ID: <165455.c1076492655@nixpkgs.nixlore.dev>
-In-Reply-To: <165455@nixpkgs.nixlore.dev>
-References: <165455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.11] firefox{,-bin}: 98.0.1 -> 98.0.2
+Date: Wed, 23 Mar 2022 15:36:43 +0000
+Message-ID: <165377.c1076495090@nixpkgs.nixlore.dev>
+In-Reply-To: <165377@nixpkgs.nixlore.dev>
+References: <165377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165455#issuecomment-1076492655
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165377#issuecomment-1076495090
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM. running nixos 21.11 and ran
+`nix run nixpkgs/adcc6f5d61d171b3eadb0b946f38f4b09b00c450#firefox`
 
-  1 package built:
-
-- driftctl
+Browsed a few sites and watched a youtube video.
