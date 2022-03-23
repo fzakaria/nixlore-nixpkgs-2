@@ -1,74 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fakeredis: 1.7.0 -> 1.7.1
-Date: Wed, 23 Mar 2022 21:18:14 +0000
-Message-ID: <165508.patch.7beb112d2307@nixpkgs.nixlore.dev>
-In-Reply-To: <165508@nixpkgs.nixlore.dev>
-References: <165508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hexdino: 0.1.0 -> 0.1.1
+Date: Wed, 23 Mar 2022 21:19:25 +0000
+Message-ID: <165509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165508/commits/7beb112d2307cbf0b582836f8cffce12559e50a4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165509
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fakeredis/default.nix      | 23 ++-----------------
- 1 file changed, 2 insertions(+), 21 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index 3127ac0dcdbf..5860a959afcd 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -3,7 +3,6 @@
- , async_generator
- , buildPythonPackage
- , fetchPypi
--, fetchpatch
- , hypothesis
- , lupa
- , pytest-asyncio
-@@ -17,29 +16,16 @@
- 
- buildPythonPackage rec {
-   pname = "fakeredis";
--  version = "1.7.0";
--
-+  version = "1.7.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-yb0S5DAzbL0+GJ+uDpHrmZl7k+dtv91u1n+jUtxoTHE=";
-+    hash = "sha256-fCxLobQuCnUzfFS3d78GcQVrRWllDj/5J+S5s4WvyOw=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # redis 4.1.0 compatibility
--      # https://github.com/jamesls/fakeredis/pull/324
--      url = "https://github.com/jamesls/fakeredis/commit/8ef8dc6dacc9baf571d66a25ffbf0fadd7c70f78.patch";
--      sha256 = "sha256:03xlqmwq8nkzisrjk7y51j2jd6qdin8nbj5n9hc4wjabbvlgx4qr";
--      excludes = [
--        "setup.cfg"
--      ];
--    })
--  ];
--
-   propagatedBuildInputs = [
-     aioredis
-     lupa
-@@ -60,11 +46,6 @@ buildPythonPackage rec {
-     "fakeredis"
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "redis<4.1.0" "redis"
--  '';
--
-   meta = with lib; {
-     description = "Fake implementation of Redis API";
-     homepage = "https://github.com/jamesls/fakeredis";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165509
+base-commit: 1d08ea2bd83abef174fb43cbfb8a856b8ef2ce26
