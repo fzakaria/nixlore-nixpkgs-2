@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: init at unstable-2022-03-31
-Date: Wed, 23 Mar 2022 10:03:46 +0000
-Message-ID: <162082.rc833073398@nixpkgs.nixlore.dev>
-In-Reply-To: <162082.rc832803696@nixpkgs.nixlore.dev>
-References: <162082@nixpkgs.nixlore.dev> <162082.rc832803696@nixpkgs.nixlore.dev>
+Subject: Re: networking.interfaces.<name>.ipv4.routes makes network-addresses-<name>.service fail on boot
+Date: Wed, 23 Mar 2022 10:29:57 +0000
+Message-ID: <162260.c1076204976@nixpkgs.nixlore.dev>
+In-Reply-To: <162260@nixpkgs.nixlore.dev>
+References: <162260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162082#discussion_r833073398
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162260#issuecomment-1076204976
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    longDescription = ''
-> +      A lightweight web client for Pleroma and Mastodon.
-> +      Does not require JavaScript to display text, images, audio and videos.
-> +    '';
-> +    homepage = "https://bloat.freesoftwareextremist.com";
-> +    downloadPage = "https://git.freesoftwareextremist.com/bloat/";
-> +    license = licenses.cc0;
-> +    platforms = platforms.all;
-
-Done
+I can't judge if there is something to do here then. Maybe this should be documented or checked for in the service then? Maybe someone with more network stuff experience has a second opinion?
