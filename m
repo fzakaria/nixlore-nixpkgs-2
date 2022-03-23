@@ -1,29 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.pyvcf: mark as broken
-Date: Wed, 23 Mar 2022 08:20:21 +0000
-Message-ID: <165406.patch.01d4b19c6b02@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.ftfy: disable failing tests
+Date: Wed, 23 Mar 2022 08:20:22 +0000
+Message-ID: <165406.patch.c9c62eec8159@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/01d4b19c6b020c4e038d1fa6c7e6f9fa3a367a29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/c9c62eec8159fdc27565147dc538afe8953833c5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvcf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/ftfy/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyvcf/default.nix b/pkgs/development/python-modules/pyvcf/default.nix
-index 7c513617754f..919477298b15 100644
---- a/pkgs/development/python-modules/pyvcf/default.nix
-+++ b/pkgs/development/python-modules/pyvcf/default.nix
-@@ -28,5 +28,6 @@ buildPythonPackage rec {
-       vcf will attempt to parse the content of each record based on the data
-       types specified in the meta-information lines
-     '';
-+    broken = true; # uses the 2to3 feature, that got removed in setuptools 0.58
-   };
- }
+diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
+index 8bd25bea7c6f..d214cb4f0a43 100644
+--- a/pkgs/development/python-modules/ftfy/default.nix
++++ b/pkgs/development/python-modules/ftfy/default.nix
+@@ -29,6 +29,12 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
+ 
++  disabledTestPaths = [
++    # Calls poetry and fails to match output exactly
++    "tests/test_cli.py"
++  ];
++
++
+   meta = with lib; {
+     description = "Given Unicode text, make its representation consistent and possibly less broken";
+     homepage = "https://github.com/LuminosoInsight/python-ftfy";
