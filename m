@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Wed, 23 Mar 2022 00:52:53 +0000
-Message-ID: <160733.c1075796379@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cryptomator: 1.5.15 -> 1.6.7
+Date: Wed, 23 Mar 2022 06:47:28 +0000
+Message-ID: <160628.rc832901618@nixpkgs.nixlore.dev>
+In-Reply-To: <160628.patch.a2c06170a3c2@nixpkgs.nixlore.dev>
+References: <160628@nixpkgs.nixlore.dev> <160628.patch.a2c06170a3c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1075796379
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160628#discussion_r832901618
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/java/jffi/default.nix b/pkgs/development/libraries/java/jffi/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ jdk ant texinfo pkg-config ];
+> +  buildInputs = [ libffi ] ;
+> +
+> +  buildPhase = ''
+> +    # The pkg-config script in the build.xml doesn't work propery
+> +    # set the lib path manually to work around this.
+> +    export LIBFFI_LIBS="${libffi}/lib/libffi.so"
 
-https://discourse.nixos.org/t/statically-linking-haskell-fails-to-link-libffi/18317/2
+Shouldn't we fix it rather than setting always the env?
