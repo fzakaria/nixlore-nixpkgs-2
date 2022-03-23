@@ -1,39 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] shadow: 4.8.1 -> 4.8.11
-Date: Wed, 23 Mar 2022 08:21:24 +0000
-Message-ID: <165406.patch.8d35d7e2bf15@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] curl: 7.81.0 -> 7.82.0
+Date: Wed, 23 Mar 2022 08:21:25 +0000
+Message-ID: <165406.patch.a4bb1d210d0d@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/8d35d7e2bf15511da2207c8b667604e64aad9efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/a4bb1d210d0d5f58feea1872321f56a7b186793a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/shadow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index 2e4ae1649ea8..5537f9f6aacb 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -19,13 +19,13 @@ in
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index bfd48893165c..c032ba61c123 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -54,14 +54,14 @@ assert zstdSupport -> zstd != null;
  
  stdenv.mkDerivation rec {
-   pname = "shadow";
--  version = "4.8.1";
-+  version = "4.11.1";
+   pname = "curl";
+-  version = "7.81.0";
++  version = "7.82.0";
  
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = "shadow";
--    rev = version;
--    sha256 = "13407r6qwss00504qy740jghb2dzd561la7dhp47rg8w3g8jarpn";
-+    rev = "v${version}";
-+    sha256 = "sha256-PxLX5V0t18JftT5wT41krNv18Ew7Kz3MfZkOi/80ODA=";
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/${pname}-${version}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] pname}-${version}/${pname}-${version}.tar.bz2"
+     ];
+-    sha256 = "sha256-Hno41wGOwGDx8W34OYVPCInpThIsTPpdOjfC3Fbx4lg=";
++    sha256 = "sha256-RtmgQAozQI/ZkncLBKRKdDSzA28ugImsKLV1c9WdNx8=";
    };
  
-   buildInputs = lib.optional (pam != null && stdenv.isLinux) pam;
+   patches = [
