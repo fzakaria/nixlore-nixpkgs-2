@@ -1,44 +1,46 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pythonPackages.cryptography*: remove primeos from maintainers
-Date: Wed, 23 Mar 2022 05:46:20 +0000
-Message-ID: <165381.patch.95d7a7bbf1df@nixpkgs.nixlore.dev>
-In-Reply-To: <165381@nixpkgs.nixlore.dev>
-References: <165381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pdfminer: fix missing package version
+Date: Wed, 23 Mar 2022 05:46:42 +0000
+Message-ID: <165382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165381/commits/95d7a7bbf1dfb56b701c46d169866aab751d7116
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on his request
----
- pkgs/development/python-modules/cryptography/default.nix | 2 +-
- pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 1f2ce722d79a..54a1d1832304 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -87,6 +87,6 @@ buildPythonPackage rec {
-     changelog = "https://cryptography.io/en/latest/changelog/#v"
-       + replaceStrings [ "." ] [ "-" ] version;
-     license = with licenses; [ asl20 bsd3 psfl ];
--    maintainers = with maintainers; [ primeos SuperSandro2000 ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index 194ad9885613..cb7162a88799 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -18,6 +18,6 @@ buildPythonPackage rec {
-     homepage = "https://cryptography.io/en/latest/development/test-vectors/";
-     # Source: https://github.com/pyca/cryptography/tree/master/vectors;
-     license = with licenses; [ asl20 bsd3 ];
--    maintainers = with maintainers; [ primeos SuperSandro2000 ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+1. The new version of `pdfminer` doesn't include the actual version in the repo any more, and the tests don't appear to be included in the PyPi package, so the version ends up detected as `VERSION`.
+2. Fix dependencies broken by https://github.com/NixOS/nixpkgs/pull/164911
+
+```
+Requirement already satisfied: pdfminer.six in /nix/store/rvmigdjvg6bvjbdzq23waw4mz4f5hrnc-python3.9-pdfminer_six-20220319/lib/python3.9/site-packages (from ocrmypdf==13.4.1) (-VERSION-)
+```
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165382
+base-commit: 3bcfdb0e15c3a7f1959bd05b04fa8b292b010662
