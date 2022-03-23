@@ -1,17 +1,27 @@
-From: "Pascal-Vtx" <Pascal-Vtx@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graylog : the system group graylog is not created by the nixos module
-Date: Wed, 23 Mar 2022 12:40:18 +0000
-Message-ID: <163571.c1076330402@nixpkgs.nixlore.dev>
-In-Reply-To: <163571@nixpkgs.nixlore.dev>
-References: <163571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gasp: init at 0.6.1
+Date: Wed, 23 Mar 2022 15:18:47 +0000
+Message-ID: <163633.rc833393571@nixpkgs.nixlore.dev>
+In-Reply-To: <163633.rc824488224@nixpkgs.nixlore.dev>
+References: <163633@nixpkgs.nixlore.dev> <163633.rc824488224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163571#issuecomment-1076330402
-X-GitHub-Login: Pascal-Vtx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163633#discussion_r833393571
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks good to me. Would you mind opening a PR?
+> diff --git a/pkgs/development/python-modules/gasp/default.nix b/pkgs/development/python-modules/gasp/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-3h90H+E0pvDtpT/eQUsLjnnFholbxxk7K66exB6W3vo=";
+> +  };
+> +
+> +  format = "pyproject";
+> +
+> +  doCheck = false;
 
-Is there anything more to do ? Seems that the PR is awaiting approval
+I'm looking into it.
