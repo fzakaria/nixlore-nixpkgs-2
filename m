@@ -1,31 +1,42 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.adblock: update cargoSha
-Date: Wed, 23 Mar 2022 08:20:25 +0000
-Message-ID: <165406.patch.6d39611743bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.datatable: reduce test suite to small subset
+Date: Wed, 23 Mar 2022 08:20:26 +0000
+Message-ID: <165406.patch.eee94912383a@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/6d39611743bc2c3b140508e48cab175a4da07887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/eee94912383a09d4b678fe9cc3c2d30bf29c6644
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+test suite is very cpu intensive
 ---
- pkgs/development/python-modules/adblock/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/python-modules/datatable/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
-index c8ae5cc1c4d4..3655c7456e58 100644
---- a/pkgs/development/python-modules/adblock/default.nix
-+++ b/pkgs/development/python-modules/adblock/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-x0mcykHWhheD2ycELcfR1ZQ/6WfFQzY+L/LmMipP4Rc=";
-+    hash = "sha256-JI/C+Woi/dJWUGUum8daecjFWiQgxY6BFYZ5MpTcRvU=";
-   };
+diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+index 9008270fc79e..004e47a60b5c 100644
+--- a/pkgs/development/python-modules/datatable/default.nix
++++ b/pkgs/development/python-modules/datatable/default.nix
+@@ -44,15 +44,9 @@ buildPythonPackage rec {
+   LLVM = llvm;
+   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-isystem ${lib.getDev libcxx}/include/c++/v1";
  
-   nativeBuildInputs = [
+-  pytestFlagsArray = let
+-    # ini file (not included in tarball) required to change python_files setting,
+-    pytestIni = writeText "pytest.ini" ''
+-      [pytest]
+-      python_files = test_*.py test-*.py
+-    '';
+-  in [
+-    "-c ${pytestIni}"
+-  ];
++  # test suite is very cpu intensive, only run small subset to ensure package is working as expected
++  pytestFlagsArray = [ "tests/test-sets.py" ];
++
+   disabledTests = [
+     # skip tests which are irrelevant to our installation or use way too much memory
+     "test_xfunction_paths"
