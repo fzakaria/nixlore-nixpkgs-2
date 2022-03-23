@@ -1,43 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.doit: add toml dependency
-Date: Wed, 23 Mar 2022 14:05:00 +0000
-Message-ID: <165452.patch.b1ff4fbad943@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.pooch: use pyproject format
+Date: Wed, 23 Mar 2022 14:05:01 +0000
+Message-ID: <165452.patch.204c75581f56@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/b1ff4fbad943342b891231912693caf327f71044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/204c75581f563f00d6e82b4a2006ec689cbecd81
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/doit/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pooch/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/doit/default.nix b/pkgs/development/python-modules/doit/default.nix
-index c7c66fceaa7c..95b7adc474af 100644
---- a/pkgs/development/python-modules/doit/default.nix
-+++ b/pkgs/development/python-modules/doit/default.nix
-@@ -8,6 +8,7 @@
- , cloudpickle
- , pyinotify
- , macfsevents
-+, toml
- }:
- 
+diff --git a/pkgs/development/python-modules/pooch/default.nix b/pkgs/development/python-modules/pooch/default.nix
+index 3ea5b0ef3b47..238e6ad62230 100644
+--- a/pkgs/development/python-modules/pooch/default.nix
++++ b/pkgs/development/python-modules/pooch/default.nix
+@@ -12,6 +12,7 @@
  buildPythonPackage rec {
-@@ -21,8 +22,10 @@ buildPythonPackage rec {
-     sha256 = "sha256-OIER+Kals7RGIM7rKH0FhZJ8hdDW0/h5DTT7tFwM9sM=";
-   };
+   pname = "pooch";
+   version = "1.6.0";
++  format = "pyproject";
+   disabled = isPy27;
  
--  propagatedBuildInputs = [ cloudpickle ]
--    ++ lib.optional stdenv.isLinux pyinotify
-+  propagatedBuildInputs = [
-+    cloudpickle
-+    toml
-+  ] ++ lib.optional stdenv.isLinux pyinotify
-     ++ lib.optional stdenv.isDarwin macfsevents;
- 
-   # hangs on darwin
+   src = fetchPypi {
