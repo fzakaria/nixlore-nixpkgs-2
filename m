@@ -1,27 +1,21 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Wed, 23 Mar 2022 13:03:27 +0000
-Message-ID: <164712.rc833236545@nixpkgs.nixlore.dev>
-In-Reply-To: <164712.rc832837630@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev> <164712.rc832837630@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 13:31:15 +0000
+Message-ID: <164712.r918780464@nixpkgs.nixlore.dev>
+In-Reply-To: <164712@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#discussion_r833236545
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#pullrequestreview-918780464
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/tts/tts.patch b/pkgs/tools/audio/tts/tts.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index e3871874..3e3a881f 100644
-> +--- a/requirements.txt
-> ++++ b/requirements.txt
-> +@@ -21,7 +21,6 @@ umap-learn==0.5.1
-> + pandas
-> + # deps for training
-> + matplotlib
-> +-tensorboardX
+Approved.
 
-Applied this (and removed the patch)
+Keeping multiple versions may just put off the problem.
+We may need more than one version for another reason.
+I'm not sure if we should manage the set of packages or follow conda or anything else.
+
+Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>
