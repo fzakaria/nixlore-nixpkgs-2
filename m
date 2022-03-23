@@ -1,72 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.flask-compress: fix build, enable tests
-Date: Wed, 23 Mar 2022 14:04:56 +0000
-Message-ID: <165452.patch.d5631f003801@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.commoncode: relax intbitset constraint
+Date: Wed, 23 Mar 2022 14:04:57 +0000
+Message-ID: <165452.patch.9554c3721f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/d5631f0038010f2c016c56454e0d028674e09ad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/9554c3721f8a6a4bc51882ee116d46f9bf04c517
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-compress/default.nix | 30 +++++++++++++++----
- 1 file changed, 24 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/commoncode/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flask-compress/default.nix b/pkgs/development/python-modules/flask-compress/default.nix
-index 11aea3ce69c3..26e5feca03e3 100644
---- a/pkgs/development/python-modules/flask-compress/default.nix
-+++ b/pkgs/development/python-modules/flask-compress/default.nix
-@@ -1,25 +1,43 @@
--{ lib, fetchPypi, buildPythonPackage, flask
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, setuptools-scm
-+, flask
- , brotli
-+, pytestCheckHook
- }:
- 
+diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
+index 7a2416728c8e..ff642c8930e5 100644
+--- a/pkgs/development/python-modules/commoncode/default.nix
++++ b/pkgs/development/python-modules/commoncode/default.nix
+@@ -20,7 +20,7 @@
  buildPythonPackage rec {
-   version = "1.11";
-   pname = "Flask-Compress";
+   pname = "commoncode";
+   version = "30.0.0";
+-  format = "setuptools";
 +  format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-9WnzLERtayXKjjR9UAOgUxgR73MmeABbADb8HJ6xwhw=";
+   disabled = pythonOlder "3.6";
+ 
+@@ -29,6 +29,11 @@ buildPythonPackage rec {
+     sha256 = "sha256-6SeU4u6pfDuGCgCYAO5fdbWBxW9XN3WvM8j6DwUlFwM=";
    };
  
--  postPatch = ''
--    sed -i -e 's/use_scm_version=.*/version="${version}",/' setup.py
--  '';
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [ flask brotli ];
-+  propagatedBuildInputs = [
-+    flask
-+    brotli
-+  ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "intbitset >= 2.3.0, < 3.0" "intbitset >= 2.3.0"
++  '';
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "flask_compress"
-+  ];
+   dontConfigure = true;
  
-   meta = with lib; {
-     description = "Compress responses in your Flask app with gzip";
--    homepage = "https://libwilliam.github.io/flask-compress/";
-+    homepage = "https://github.com/colour-science/flask-compress";
-+    changelog = "https://github.com/colour-science/flask-compress/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-   };
- }
+   nativeBuildInputs = [
