@@ -1,24 +1,17 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Wed, 23 Mar 2022 15:22:47 +0000
-Message-ID: <164333.rc833397997@nixpkgs.nixlore.dev>
-In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srsran: init at 21.10
+Date: Wed, 23 Mar 2022 16:44:37 +0000
+Message-ID: <164167.c1076558552@nixpkgs.nixlore.dev>
+In-Reply-To: <164167@nixpkgs.nixlore.dev>
+References: <164167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833397997
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164167#issuecomment-1076558552
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -103,6 +119,9 @@ in stdenv.mkDerivation {
->      "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
->      # Fix xkeyboard config path for Qt
->      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
-> +  ] ++ lib.optionals cudaSupport [
-> +    "--set CUDA_PATH ${cudaEnv}"
-> +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`addOpenGLRunpath` can't remove nvidia_x11 as a dependency for `cudaEnv`/`CUDA_PATH`, so it's not of much use here.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/790
