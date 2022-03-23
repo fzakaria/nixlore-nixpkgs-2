@@ -1,35 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.joblib: disable flaky test
-Date: Wed, 23 Mar 2022 08:21:05 +0000
-Message-ID: <165406.patch.b1ce3a653ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.pgspecial: disable test that requires postgres instance
+Date: Wed, 23 Mar 2022 08:21:06 +0000
+Message-ID: <165406.patch.49151eb21487@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/b1ce3a653ef028914cfb22d70e89c18907140a53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/49151eb21487d156a0e44fd941dd09a1aafb39e5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/joblib/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/pgspecial/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index 80ce4de2b9fe..ad7db290d67e 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -29,11 +29,9 @@ buildPythonPackage rec {
-   disabledTests = [
-     "test_disk_used" # test_disk_used is broken: https://github.com/joblib/joblib/issues/57
-     "test_parallel_call_cached_function_defined_in_jupyter" # jupyter not available during tests
-+    "test_nested_parallel_warnings" # tests is flaky under load
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_dispatch_multiprocessing" # test_dispatch_multiprocessing is broken only on Darwin.
--  ] ++ lib.optionals (pythonAtLeast "3.10") [
--    # expected warning doesn't trigger in 3.10
--    "test_nested_parallel_warnings"
+diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
+index 8eec0190fe54..e7b4e62ab575 100644
+--- a/pkgs/development/python-modules/pgspecial/default.nix
++++ b/pkgs/development/python-modules/pgspecial/default.nix
+@@ -28,6 +28,11 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
++  disabledTests = [
++    # requires a postgresql server
++    "test_slash_dp_pattern_schema"
++  ];
++
    meta = with lib; {
+     description = "Meta-commands handler for Postgres Database";
+     homepage = "https://pypi.python.org/pypi/pgspecial";
