@@ -1,34 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.pytest-cid: relax pytest constraint
-Date: Wed, 23 Mar 2022 08:20:59 +0000
-Message-ID: <165406.patch.6b052fee2f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.tensorboardx: disable caffe2 tests
+Date: Wed, 23 Mar 2022 08:21:00 +0000
+Message-ID: <165406.patch.76f186423cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/6b052fee2f14f196cea7cfa0ffbf66d857720bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/76f186423cf770c8684fa920e1db0567538c4f93
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We don't have that dependency packaged.
 ---
- pkgs/development/python-modules/pytest-cid/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/tensorboardx/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-cid/default.nix b/pkgs/development/python-modules/pytest-cid/default.nix
-index c1c918c4d60c..767d300f7dd9 100644
---- a/pkgs/development/python-modules/pytest-cid/default.nix
-+++ b/pkgs/development/python-modules/pytest-cid/default.nix
-@@ -20,6 +20,11 @@ buildPythonPackage rec {
-     sha256 = "sha256-H2RtMGYWukowTTfqZSx+hikxzkqw1v5bA4AfZfiVl8U=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "pytest >= 5.0, < 7.0" "pytest >= 5.0"
-+  '';
-+
-   propagatedBuildInputs = [
-     py-cid
+diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
+index 2dc421e3c8a0..7aa29f34baa5 100644
+--- a/pkgs/development/python-modules/tensorboardx/default.nix
++++ b/pkgs/development/python-modules/tensorboardx/default.nix
+@@ -70,6 +70,8 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # we are not interested in linting errors
+     "tests/test_lint.py"
++    # missing caffe2 dependency
++    "tests/test_caffe2.py"
    ];
+ 
+   meta = with lib; {
