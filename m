@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dask-yarn: init at 0.9
-Date: Wed, 23 Mar 2022 04:37:35 +0000
-Message-ID: <165226.rc832840040@nixpkgs.nixlore.dev>
-In-Reply-To: <165226.rc832811859@nixpkgs.nixlore.dev>
-References: <165226@nixpkgs.nixlore.dev> <165226.rc832811859@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 04:38:15 +0000
+Message-ID: <165226.rc832840263@nixpkgs.nixlore.dev>
+In-Reply-To: <165226.rc832812031@nixpkgs.nixlore.dev>
+References: <165226@nixpkgs.nixlore.dev> <165226.rc832812031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r832840040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r832840263
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/skein/skeinjar.nix b/pkgs/development/python-modules/skein/skeinjar.nix
 > @@ -1,21 +1,19 @@
 > [...]
-> -  '';
-> +  dontUnpack = true;
-> +  dontBuild = true;
+> -  skeinRepo = callPackage ./skeinrepo.nix { inherit src version; };
+> -in
+>  stdenv.mkDerivation rec {
+>    pname = "skein.jar";
+> +  inherit version;
 >  
->    installPhase = ''
-> -    # Making sure skein.jar exists skips the maven build in setup.py
-> -    mv java/target/skein-*.jar $out
-> +    ${unzip}/bin/unzip ${src}
+> -  inherit version src;
+> +  src = fetchurl {
 
-More a style thing. I don't think there is a difference.
+fetchPypi can also download wheels.
