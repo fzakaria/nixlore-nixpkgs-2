@@ -1,24 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Wed, 23 Mar 2022 00:58:25 +0000
-Message-ID: <164333.rc832748028@nixpkgs.nixlore.dev>
-In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 01:26:47 +0000
+Message-ID: <164333.rc832759003@nixpkgs.nixlore.dev>
+In-Reply-To: <164333.patch.a581d4b3a09e@nixpkgs.nixlore.dev>
+References: <164333@nixpkgs.nixlore.dev> <164333.patch.a581d4b3a09e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r832748028
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r832759003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -103,6 +119,9 @@ in stdenv.mkDerivation {
->      "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
->      # Fix xkeyboard config path for Qt
->      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
-> +  ] ++ lib.optionals cudaSupport [
-> +    "--set CUDA_PATH ${cudaEnv}"
-> +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
+> @@ -35,9 +35,25 @@
+>  , xorg
+>  , zlib
+>  , lang ? "en"
+> +, cudaSupport ? false
+> +, nvidia_x11 ? null
+> +, cudatoolkit ? null
 
-Yeah this is why `addOpenGLRunpath` is the recommended way of linking with the Nvidia driver. User-mode libraries like `cudatoolkit`, `cudnn`, `cutensor`, etc we link in normally.
+```suggestion
+, nvidia_x11
+, cudatoolkit
+```
