@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] proj: 8.2.1 -> 9.0.0
-Date: Wed, 23 Mar 2022 01:20:46 +0000
-Message-ID: <164879.rc832756530@nixpkgs.nixlore.dev>
-In-Reply-To: <164879.patch.0cf88814bdcd@nixpkgs.nixlore.dev>
-References: <164879@nixpkgs.nixlore.dev> <164879.patch.0cf88814bdcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
+Date: Wed, 23 Mar 2022 01:20:50 +0000
+Message-ID: <164712.c1075810729@nixpkgs.nixlore.dev>
+In-Reply-To: <164712@nixpkgs.nixlore.dev>
+References: <164712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164879#discussion_r832756530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#issuecomment-1075810729
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-> @@ -36,6 +36,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +          install_name_tool -add_rpath $(pwd)/lib $file
-> +  '' + lib.optionalString stdenv.isLinux ''
-> +       if ! [[ "$file" = ./bin/invgeod ]]
-> +        then
-> +          patchelf --set-rpath "$(patchelf --print-rpath $file):$(pwd)/lib" $file
-> +  '' + ''
-> +        fi
-> +      done
-
-```suggestion
-      fi
-    done
+I'm getting the following build error with `tts`:
+```
+error: builder for '/nix/store/8vxqcqan43nks5xy8m4rdx6846r0d4vd-tts-0.6.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > The conflict is caused by:
+       >     tts 0.6.1 depends on torch>=1.7
+       >     coqui-trainer 0.0.5 depends on torch>=1.7
+       >     torchaudio 0.11.0+cu113 depends on torch==1.11.0
+       >
+       > To fix this you could try to:
+       > 1. loosen the range of package versions you've specified
+       > 2. remove package versions to allow pip attempt to solve the dependency conflict
+       >
+       > ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/user_guide/#fixing-conflicting-dependencies
 ```
