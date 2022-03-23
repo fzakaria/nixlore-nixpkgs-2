@@ -1,20 +1,24 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] proj: 8.2.1 -> 9.0.0
-Date: Wed, 23 Mar 2022 19:06:43 +0000
-Message-ID: <164879.c1076719560@nixpkgs.nixlore.dev>
-In-Reply-To: <164879@nixpkgs.nixlore.dev>
-References: <164879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: add pgo support
+Date: Wed, 23 Mar 2022 20:30:18 +0000
+Message-ID: <164646.rc833695526@nixpkgs.nixlore.dev>
+In-Reply-To: <164646.rc832267714@nixpkgs.nixlore.dev>
+References: <164646@nixpkgs.nixlore.dev> <164646.rc832267714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164879#issuecomment-1076719560
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r833695526
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first glance, it's totally unclear to me what could be causing that.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -164,6 +166,20 @@ buildStdenv.mkDerivation ({
+>  
+>    inherit src unpackPhase meta;
+>  
+> +  # add profiling and a second configure phase if we build with pgo
 
-If you change https://github.com/NixOS/nixpkgs/pull/164879/files#diff-ea61b58bcec284bd8187f4720c507ae458ff8dd6d67ea3ddd08b9f73d16d3e94R42 to only exclude `invgeod` and not `proj`, does it work then? 
+As it is we're not reproducible anyway. Not sure if this is only due to the debug output.
 
-The only reason I suggest that is that the failing test leads with:
-`Running /tmp/nix-build-proj-9.0.0.drv-0/source/test/cli/test83 using /tmp/nix-build-proj-9.0.0.drv-0/source/build/bin/proj:`. Perhaps only intel needs proj to be excluded, but M1 needs the rpath fixed there to not crash?
+> error: derivation '/nix/store/a8h51kq58v2qn7jaki9iw28b05xk5x97-firefox-unwrapped-98.0.2.drv' may not be deterministic: output '/nix/store/5pyd9j5ag49cayg9rgdicmm1sgsknzxd-firefox-unwrapped-98.0.2-debug' differs
