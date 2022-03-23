@@ -1,30 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpwquality: 1.4.2 -> 1.4.4
-Date: Wed, 23 Mar 2022 03:02:40 +0000
-Message-ID: <161652.rc832805123@nixpkgs.nixlore.dev>
-In-Reply-To: <161652.patch.4a2da4208aec@nixpkgs.nixlore.dev>
-References: <161652@nixpkgs.nixlore.dev> <161652.patch.4a2da4208aec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/CODEOWNERS: remove non-committer users/teams
+Date: Wed, 23 Mar 2022 04:39:38 +0000
+Message-ID: <162044.r918175739@nixpkgs.nixlore.dev>
+In-Reply-To: <162044@nixpkgs.nixlore.dev>
+References: <162044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#discussion_r832805123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162044#pullrequestreview-918175739
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpwquality/default.nix b/pkgs/development/libraries/libpwquality/default.nix
-> @@ -1,36 +1,57 @@
-> [...]
->  
-> -  patches = lib.optional stdenv.hostPlatform.isStatic [
-> -    (fetchpatch {
-> -      name = "static-build.patch";
-> -      url = "https://github.com/libpwquality/libpwquality/pull/40.patch";
-> -      sha256 = "1ypccq437wxwgddd98cvd330jfm7jscdlzlyxgy05g6yzrr68xyk";
-> -    })
-> +  patches = lib.optionals enablePython [
+Approved.
 
-```suggestion
-  patches = [
-```
-lets prevent bit rot
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
