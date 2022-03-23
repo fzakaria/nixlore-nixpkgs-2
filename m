@@ -1,36 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.zopfli: 0.1.9 -> 0.2.0
-Date: Wed, 23 Mar 2022 14:03:33 +0000
-Message-ID: <165452.patch.6df25afd5db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.mongoengine: relax pymongo deps
+Date: Wed, 23 Mar 2022 14:03:34 +0000
+Message-ID: <165452.patch.3dcd2cd375e5@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/6df25afd5db94597444d637217b3cffcd52f6e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/3dcd2cd375e50d6d921aa41a620af31f46187396
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zopfli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mongoengine/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
-index d7e9cf507f03..1bc880456b6e 100644
---- a/pkgs/development/python-modules/zopfli/default.nix
-+++ b/pkgs/development/python-modules/zopfli/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/mongoengine/default.nix b/pkgs/development/python-modules/mongoengine/default.nix
+index b282332188bc..269ebf2ef3cf 100644
+--- a/pkgs/development/python-modules/mongoengine/default.nix
++++ b/pkgs/development/python-modules/mongoengine/default.nix
+@@ -36,12 +36,15 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "zopfli";
--  version = "0.1.9";
-+  version = "0.2.0";
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "coverage==4.2" "coverage"
++      --replace "coverage==4.2" "coverage" \
++      --replace "pymongo>=3.4,<=4.0" "pymongo"
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "78de3cc08a8efaa8013d61528907d91ac4d6cc014ffd8a41cc10ee75e9e60d7b";
-+    sha256 = "sha256-x9PzVcSR84TkNNsuYmheq269pmuWTonhdUuxFLLTjOo=";
-     extension = "zip";
-   };
+   # tests require mongodb running in background
+   doCheck = false;
  
++  pythonImportsCheck = [ "mongoengine" ];
++
+   meta = with lib; {
+     description = "MongoEngine is a Python Object-Document Mapper for working with MongoDB";
+     homepage = "http://mongoengine.org/";
