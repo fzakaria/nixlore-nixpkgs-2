@@ -1,27 +1,17 @@
-From: "armeenm" <armeenm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Wed, 23 Mar 2022 18:09:26 +0000
-Message-ID: <164333.rc833578767@nixpkgs.nixlore.dev>
-In-Reply-To: <164333.rc833569936@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev> <164333.rc833569936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish: 7.0.2 -> 7.1.0
+Date: Wed, 23 Mar 2022 18:43:12 +0000
+Message-ID: <164526.c1076694374@nixpkgs.nixlore.dev>
+In-Reply-To: <164526@nixpkgs.nixlore.dev>
+References: <164526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r833578767
-X-GitHub-Login: armeenm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164526#issuecomment-1076694374
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -35,9 +35,27 @@
-> [...]
-> +, cudatoolkit ? null
->  }:
->  
->  let
-> +  cudaDeps = [
-> +    cudatoolkit
-> +    cudatoolkit.lib
-> +    (nvidia_x11.override { libsOnly = true; })
+This is a common problem with almost all passthru'd `nixosTests`, and I've been advised to just go with it rather than trying to solve it with funny tricks.
 
-This breaks CUDALink.
+FWIW I've found the most straightforward way of achieving it to be using `lib.fix`.
