@@ -1,36 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.sqlalchemy: 1.4.31 -> 1.4.32
-Date: Wed, 23 Mar 2022 14:04:29 +0000
-Message-ID: <165452.patch.e58cb73878dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.aionotify: patch away loop kwarg in wait_for call
+Date: Wed, 23 Mar 2022 14:04:30 +0000
+Message-ID: <165452.patch.5bf915475ec6@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/e58cb73878dcccff2655b9fae0fe4c9ec4fd4275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/5bf915475ec616eb7dbe6dcab195cf8fe8622d40
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes python3.10 compat
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aionotify/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 1d6406c5db13..d379fc929428 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/aionotify/default.nix b/pkgs/development/python-modules/aionotify/default.nix
+index e653f4cca74e..13ae51d25227 100644
+--- a/pkgs/development/python-modules/aionotify/default.nix
++++ b/pkgs/development/python-modules/aionotify/default.nix
+@@ -18,6 +18,11 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.31";
-+  version = "1.4.32";
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-WCtZ0eV4CkR6raIrRh5QtASp3AV2jaHYc2itgZBGhBg=";
-+    sha256 = "sha256-b90txZMdqrd4wrZbA99q5oN24CijCY62JNCQnZmYhbw=";
-   };
- 
-   propagatedBuildInputs = [
++  preCheck = ''
++    substituteInPlace tests/test_usage.py \
++      --replace "asyncio.wait_for(task, timeout, loop=self.loop)" "asyncio.wait_for(task, timeout)"
++  '';
++
+   checkInputs = [
+     asynctest
+   ];
