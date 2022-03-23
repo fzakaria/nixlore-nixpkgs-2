@@ -1,47 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.certifi: disable on python older 3.5, add SuperSandro2000 as maintainer
-Date: Wed, 23 Mar 2022 04:58:48 +0000
-Message-ID: <165372.patch.80e7ea13fcaf@nixpkgs.nixlore.dev>
-In-Reply-To: <165372@nixpkgs.nixlore.dev>
-References: <165372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.click: add SuperSandro2000 as maintainer
+Date: Wed, 23 Mar 2022 05:03:23 +0000
+Message-ID: <165373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165372/commits/80e7ea13fcaf5cfd59de5be5f586a7e1db71cbe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165373
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certifi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 68a0ca42986e..bc361806d87a 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, isPy27
-+, pythonOlder
- , fetchFromGitHub
- , pytestCheckHook
- }:
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-   pname = "certifi";
-   version = "2021.10.08";
- 
--  disabled = isPy27;
-+  disabled = pythonOlder "3.5";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -28,6 +28,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/certifi/python-certifi";
-     description = "Python package for providing Mozilla's CA Bundle";
-     license = licenses.isc;
--    maintainers = with maintainers; [ koral ];
-+    maintainers = with maintainers; [ koral SuperSandro2000 ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165373
+base-commit: 0eee4c8e38d5e16702e279599a5bd1d1188cc485
