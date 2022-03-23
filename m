@@ -1,56 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.bsblan: fix build
-Date: Wed, 23 Mar 2022 08:20:45 +0000
-Message-ID: <165406.patch.29a0b8d913d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.superqt: fix build
+Date: Wed, 23 Mar 2022 08:20:46 +0000
+Message-ID: <165406.patch.302bddeb3b65@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/29a0b8d913d45399d9e85e34d592f286a065814c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/302bddeb3b65386eb3a1e0c2a438ac1066e5b7f5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bsblan/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/superqt/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bsblan/default.nix b/pkgs/development/python-modules/bsblan/default.nix
-index 2bf4c63df8ea..ed13a3a3a7ba 100644
---- a/pkgs/development/python-modules/bsblan/default.nix
-+++ b/pkgs/development/python-modules/bsblan/default.nix
-@@ -5,6 +5,8 @@
- , aresponses
- , coverage
- , mypy
-+, poetry-core
-+, pydantic
- , pytest-asyncio
- , pytest-cov
- , pytest-mock
-@@ -18,7 +20,7 @@
- buildPythonPackage rec {
-   pname = "bsblan";
-   version = "0.5.5";
--  format = "setuptools";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -29,10 +31,15 @@ buildPythonPackage rec {
-     sha256 = "sha256-kq4cML7D9XC/QRPjGfaWcs0H78OOc2IXGua7qJpWYOQ=";
-   };
- 
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
+diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
+index 717ac97fdcd6..af600f623423 100644
+--- a/pkgs/development/python-modules/superqt/default.nix
++++ b/pkgs/development/python-modules/superqt/default.nix
+@@ -3,12 +3,16 @@
+ , fetchFromGitHub
+ , setuptools-scm
+ , pyqt5
++, qtpy
+ , typing-extensions
+ , pytest
+ , pytestCheckHook
+-}: buildPythonPackage rec {
++}:
 +
-   propagatedBuildInputs = [
-     aiohttp
-     attrs
-     cattrs
-+    pydantic
-     yarl
-   ];
- 
++buildPythonPackage rec {
+   pname = "superqt";
+   version = "0.3.1";
++
+   src = fetchFromGitHub {
+     owner = "napari";
+     repo = pname;
+@@ -17,7 +21,7 @@
+   };
+   format = "pyproject";
+   nativeBuildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [ pyqt5 typing-extensions ];
++  propagatedBuildInputs = [ pyqt5 qtpy typing-extensions ];
+   checkInputs = [ pytestCheckHook pytest ];
+   doCheck = false; # Segfaults...
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
