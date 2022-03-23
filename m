@@ -1,38 +1,15 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icingaweb2: 2.9.6 -> 2.10.0
-Date: Wed, 23 Mar 2022 11:53:39 +0000
-Message-ID: <165439.patch.7b9f479a897b@nixpkgs.nixlore.dev>
-In-Reply-To: <165439@nixpkgs.nixlore.dev>
-References: <165439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuastro: init at 0.17
+Date: Wed, 23 Mar 2022 12:04:04 +0000
+Message-ID: <165368.merged.1648037044@nixpkgs.nixlore.dev>
+In-Reply-To: <165368@nixpkgs.nixlore.dev>
+References: <165368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165439/commits/7b9f479a897b31dc51250e610a425cb9d4ee7559
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165368
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/icingaweb2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
-index 4a6adb2b024a..75282ad15c4f 100644
---- a/pkgs/servers/icingaweb2/default.nix
-+++ b/pkgs/servers/icingaweb2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "icingaweb2";
--  version = "2.9.6";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Icinga";
-     repo = "icingaweb2";
-     rev = "v${version}";
--    sha256 = "sha256:1kcn1kkhm8fkwhjqmpysd2hvnrvh6bka8r67yq8d58m117l9wnpq";
-+    sha256 = "sha256:0fhhq6mzpwj3dh6w583n4sngshf15dm8zgbli5cacy7jkzmsz0wn";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 3095b436555fd1cc50e58b1629019a026e23bcaa.
