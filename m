@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/resolvconf: allow disabling
-Date: Wed, 23 Mar 2022 08:49:01 +0000
-Message-ID: <162996.r918401129@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 09:23:04 +0000
+Message-ID: <162996.c1076137742@nixpkgs.nixlore.dev>
 In-Reply-To: <162996@nixpkgs.nixlore.dev>
 References: <162996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162996#pullrequestreview-918401129
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162996#issuecomment-1076137742
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+LGTM but I think this warrants a changelog entry
