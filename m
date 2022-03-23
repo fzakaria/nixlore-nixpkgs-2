@@ -1,21 +1,15 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] davinci-resolve: init at 17.4.3
-Date: Tue, 22 Mar 2022 21:10:14 +0000
-Message-ID: <152113.c1075642604@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 08:18:15 +0000
+Message-ID: <152113.c1076068433@nixpkgs.nixlore.dev>
 In-Reply-To: <152113@nixpkgs.nixlore.dev>
 References: <152113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1075642604
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152113#issuecomment-1076068433
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have successfully activated Resolve Studio now.
-> 
-> The problem is that Resolve tries to create its license file in the Nix store, which is owned by root and read-only, and this operation fails. I am not sure what a good solution is? I did a nasty workaround of `chown` and `chmod` directly on the Resolve store path.
-> 
-> Since the license activation is stored in the Nix store (and not in `$HOME/.local/share/DavinciResolve` with the rest of the state) I am concerned that I might have to re-activate every time I run the Nix derivation. The license only entitled me to two activations. We will see...
-
-This should be solvable by using `extraBwrapArgs` and a `wrapProgram` invocation (to `mkdir -p` them before launch) as I mention in my review above -- since DaVinci Resolve is launched in a bubblewrap chroot and not actually in the Nix store location, if you just change the bubblewrap invocation to bind writable locations to the right places it should work properly and not be erased on update.
+The problem of `$HOME` is that it forbids multi-users installation I guess no? Also, if davinci is enabling the key while installing the software, `$HOME` won't be defined I guess as this is in a sandbox (if the activation is done when starting the software it should not be a problem). By the way, is it fine to link arbitrary folders in the nix store (when packaging proprietary softwares without using BuildFhs for instance), like `/var/log/myprogram` for databases or log files?
