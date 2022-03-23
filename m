@@ -1,27 +1,15 @@
-From: "rbreslow" <rbreslow@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flywheel-cli: init at 16.2.0
-Date: Wed, 23 Mar 2022 15:44:42 +0000
-Message-ID: <165458.rc833425579@nixpkgs.nixlore.dev>
-In-Reply-To: <165458.patch.603e9d7b6483@nixpkgs.nixlore.dev>
-References: <165458@nixpkgs.nixlore.dev> <165458.patch.603e9d7b6483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 250.3 -> 250.4
+Date: Wed, 23 Mar 2022 15:45:04 +0000
+Message-ID: <165411.c1076501147@nixpkgs.nixlore.dev>
+In-Reply-To: <165411@nixpkgs.nixlore.dev>
+References: <165411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165458#discussion_r833425579
-X-GitHub-Login: rbreslow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165411#issuecomment-1076501147
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/flywheel-cli/default.nix b/pkgs/applications/science/biology/flywheel-cli/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, stdenv
-> +, fetchurl
-> +, unzip
-> +}:
-> +
-> +let
-> +  inherit (stdenv.targetPlatform) system;
-> +  throwSystem = throw "Unsupported system: ${system}";
-
-I saw a few packages using this pattern, like [Slack](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/slack/default.nix).
+I can't really test this right now, as `elfutils` (dependency of systemd) doesn't build in staging (and staging-next): https://github.com/NixOS/nixpkgs/pull/160259#issuecomment-1076434566
