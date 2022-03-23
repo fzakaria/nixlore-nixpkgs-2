@@ -1,40 +1,19 @@
-From: "Yaya" <mak@nyantec.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 22.2.5 -> 22.2.6, 23.0.2 -> 23.0.3
-Date: Wed, 23 Mar 2022 09:38:40 +0000
-Message-ID: <165420.patch.f57866239802@nixpkgs.nixlore.dev>
-In-Reply-To: <165420@nixpkgs.nixlore.dev>
-References: <165420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python39Packages.asgiref:_3.4.1_->_3.5.0,_add_S?= =?utf-8?q?uperSandro2000_as_main=E2=80=A6?=
+Date: Wed, 23 Mar 2022 09:39:38 +0000
+Message-ID: <165365.r918469541@nixpkgs.nixlore.dev>
+In-Reply-To: <165365@nixpkgs.nixlore.dev>
+References: <165365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165420/commits/f57866239802e4f666f6672c0a19c238fc4e50e7
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165365#pullrequestreview-918469541
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index d9a4465a10a4..92e8d6ff5d21 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -46,13 +46,13 @@ in {
-   '';
- 
-   nextcloud22 = generic {
--    version = "22.2.5";
--    sha256 = "sha256-gb5N0u5tu4/nI2xIpjXwm2hiSDCrBhIDyN6gKGOsdS8=";
-+    version = "22.2.6";
-+    sha256 = "0f1d0f0cb000c51b11886be25a8adce478846c3233572fcf28b44c5d4036e235";
-   };
- 
-   nextcloud23 = generic {
--    version = "23.0.2";
--    sha256 = "sha256-ngJGLTjqq2RX/KgHe9Rv54w6qtRC6RpuEuMvp9UbxO4=";
-+    version = "23.0.3";
-+    sha256 = "39401d400fab02a84a175ea6e995b8ed4110fbaea48c876230b4f09755a62986";
-   };
-   # tip: get she sha with:
-   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
