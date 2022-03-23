@@ -1,15 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pdfminer: fix missing package version
-Date: Wed, 23 Mar 2022 06:40:50 +0000
-Message-ID: <165382.c1075978711@nixpkgs.nixlore.dev>
-In-Reply-To: <165382@nixpkgs.nixlore.dev>
-References: <165382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_n8n:_0.168.1_=E2=86=92_0.169.0?=
+Date: Wed, 23 Mar 2022 06:40:57 +0000
+Message-ID: <165066.rc832898135@nixpkgs.nixlore.dev>
+In-Reply-To: <165066.patch.0ef8bc35d4b5@nixpkgs.nixlore.dev>
+References: <165066@nixpkgs.nixlore.dev> <165066.patch.0ef8bc35d4b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382#issuecomment-1075978711
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165066#discussion_r832898135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a couple more fixes, leaving `nixpkgs-review` on overnight. We'll see if anything else is needed.
+> diff --git a/pkgs/applications/networking/n8n/default.nix b/pkgs/applications/networking/n8n/default.nix
+> @@ -17,6 +17,12 @@ nodePackages.n8n.override {
+>    meta = with lib; {
+>      description = "Free and open fair-code licensed node based Workflow Automation Tool";
+>      maintainers = with maintainers; [ freezeboy k900 ];
+> -    license = licenses.asl20;
+> +    license = {
+> +      fullName = "Sustainable Use License";
+> +      url = "https://github.com/n8n-io/n8n/blob/fa7b12c3a3e81b86c76b6490b0d6e4f81115ded8/LICENSE.md";
+
+```suggestion
+      url = "https://github.com/n8n-io/n8n/blob/master/LICENSE.md";
+```
