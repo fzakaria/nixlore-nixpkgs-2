@@ -1,29 +1,25 @@
 From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
-Date: Wed, 23 Mar 2022 11:53:36 +0000
-Message-ID: <164372.rc833170494@nixpkgs.nixlore.dev>
-In-Reply-To: <164372.rc832896403@nixpkgs.nixlore.dev>
-References: <164372@nixpkgs.nixlore.dev> <164372.rc832896403@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 12:00:42 +0000
+Message-ID: <164372.c1076295083@nixpkgs.nixlore.dev>
+In-Reply-To: <164372@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r833170494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#issuecomment-1076295083
 X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    go run main.go --generate-man-page > $out/${pname}.1
-> +    installManPage $out/${pname}.1
-> +
-> +    # Currently only bash completions are provided
-> +    go run main.go completion bash > $out/${pname}.bash
-> +    installShellCompletion --bash --name ${pname}.bash $out/${pname}.bash
+> Test failure on `x86_64-darwin`?
+> 
+> @ofborg build git-team
 
-You probably also meant rm line 22, right? Otherwise it doesn't make sense to me.
-Anyway, because the other suggestion regarding manpage installation fails already, this would make the post install section inconsistent. 
-I'd rather stay with the current way and optimize on that later.
+The tests are successful under my x86_64-darwin machine. 
+I can't reproduce ofborgs results.
+Feels like a false positive. I'm already using the pkg under darwin for a few days and it works as expected.
+
+Gonna check back with the maintainer of git-team, but I'd call for merging at this point.
+If it really is an issue - I'd rather address this in a new PR. 
+@zowoq
