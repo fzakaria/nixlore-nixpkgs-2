@@ -1,17 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: 1.22.4 -> 1.23.0
-Date: Wed, 23 Mar 2022 01:49:24 +0000
-Message-ID: <165343.r918077718@nixpkgs.nixlore.dev>
-In-Reply-To: <165343@nixpkgs.nixlore.dev>
-References: <165343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grass: 7.8.6 -> 8.0.1
+Date: Wed, 23 Mar 2022 01:49:55 +0000
+Message-ID: <165324.rc832768281@nixpkgs.nixlore.dev>
+In-Reply-To: <165324.patch.699a5dd47085@nixpkgs.nixlore.dev>
+References: <165324@nixpkgs.nixlore.dev> <165324.patch.699a5dd47085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165343#pullrequestreview-918077718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165324#discussion_r832768281
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -117,6 +93,9 @@ stdenv.mkDerivation rec {
+>      description = "GIS software suite used for geospatial data management and analysis, image processing, graphics and maps production, spatial modeling, and visualization";
+>      license = lib.licenses.gpl2Plus;
+>      platforms = lib.platforms.all;
+> -    maintainers = with lib.maintainers; [mpickering];
+> +    maintainers = with lib.maintainers; [
+> +      mpickering
+> +      willcohen
+> +    ];
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    maintainers = with lib.maintainers; [ mpickering willcohen ];
+```
