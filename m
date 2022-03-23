@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: allow disabling
-Date: Wed, 23 Mar 2022 09:23:04 +0000
-Message-ID: <162996.c1076137742@nixpkgs.nixlore.dev>
-In-Reply-To: <162996@nixpkgs.nixlore.dev>
-References: <162996@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: cfn-nag (Gem)
+Date: Wed, 23 Mar 2022 12:34:54 +0000
+Message-ID: <162708.closed.1648038894@nixpkgs.nixlore.dev>
+In-Reply-To: <162708@nixpkgs.nixlore.dev>
+References: <162708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162996#issuecomment-1076137742
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162708
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM but I think this warrants a changelog entry
+Closed.
