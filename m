@@ -1,42 +1,39 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] tzdata: 2021e -> 2022a
-Date: Wed, 23 Mar 2022 08:21:42 +0000
-Message-ID: <165406.patch.1dad933e1858@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] buildGoModule: fix vendor conditional, set GOPROXY unconditionally
+Date: Wed, 23 Mar 2022 08:21:43 +0000
+Message-ID: <165406.patch.b6aa99a8d2a1@nixpkgs.nixlore.dev>
 In-Reply-To: <165406@nixpkgs.nixlore.dev>
 References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/1dad933e185863504075ae2a73a75af26a0a198f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406/commits/b6aa99a8d2a1eadecb13c4e1887489c4850cfb09
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+with sandboxing disabled this could still access the network
 ---
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/go-modules/generic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 78c93b05033e..b149f448da72 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index ace8b820ee23..f986d164ee8c 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -153,13 +153,13 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2021e";
-+  version = "2022a";
- 
-   srcs =
-     [ (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--        sha256 = "1cdjdcxl0s9xf0dg1z64kh7llm80byxqlzrkkjzcdlyh6yvl5v07";
-+        sha256 = "0r0nhwpk9nyxj5kkvjy58nr5d85568m04dcb69c4y3zmykczyzzg";
-       })
-       (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--        sha256 = "0x8pcfmjvxk29yfh8bklchv2f0vpl4yih0gc4wyx292l78wncijq";
-+        sha256 = "1iysv8fdkm79k8wh8jizmjmq075q4qjhk090vxjy57my6dz5wmzq";
-       })
-     ];
- 
+       export GOCACHE=$TMPDIR/go-cache
+       export GOPATH="$TMPDIR/go"
++      export GOPROXY=off
+       export GOSUMDB=off
+       cd "$modRoot"
+-    '' + lib.optionalString (go-modules != "") ''
++    '' + lib.optionalString (vendorSha256 != null) ''
+       ${if proxyVendor then ''
+         export GOPROXY=file://${go-modules}
+       '' else ''
+-        export GOPROXY=off
+         rm -rf vendor
+         cp -r --reflink=auto ${go-modules} vendor
+       ''}
