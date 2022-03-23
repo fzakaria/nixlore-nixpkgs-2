@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bzip2: add symlink libbz2.so.1.0
-Date: Wed, 23 Mar 2022 08:04:38 +0000
-Message-ID: <163217.rc832964003@nixpkgs.nixlore.dev>
-In-Reply-To: <163217.rc832931992@nixpkgs.nixlore.dev>
-References: <163217@nixpkgs.nixlore.dev> <163217.rc832931992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxwidgets: fix building 3.1 on darwin
+Date: Wed, 23 Mar 2022 10:31:24 +0000
+Message-ID: <163335.merged.1648031484@nixpkgs.nixlore.dev>
+In-Reply-To: <163335@nixpkgs.nixlore.dev>
+References: <163335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163217#discussion_r832964003
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-> @@ -44,6 +44,10 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> +  postInstall = ''
-> +    ln -s libbz2.so.1.0.* $out/lib/libbz2.so.1.0
-
-I didn't know that, but I wouldn't mind even an absolute symlink.
+Merged into master as 55b85b13561945f6c8fcb84995b0f76762cf3362.
