@@ -1,60 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gtk 3 wxGTX 3.1 programs POEdit, Kicad, and QGIS fail assertion '(withWebKit -> (stdenv).isDarwin)'
-Date: Wed, 23 Mar 2022 13:08:44 +0000
-Message-ID: <165444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glade: fix build with meson 0.61
+Date: Wed, 23 Mar 2022 13:08:48 +0000
+Message-ID: <165445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165444
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165445
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The pull request #163335 introduced a regression where certain wxGTK 3.1 applications fail the assertion `'(withWebKit -> (stdenv).isDarwin)'`. In particular the following packages seem to be affected:
+###### Description of changes
 
-- `poedit`
-- `kicad`, `kicad-small`, `kicad-unstable`, `kicad-unstable-small`
+Not part of GNOME 42 PR and no new release so far.
 
+Patch taken from open-for-two-month-but-still-not-merged PR https://gitlab.gnome.org/GNOME/glade/-/merge_requests/117
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. in a nix repl, `:lf github:NixOS/nixpkgs/55b85b13561945f6c8fcb84995b0f76762cf3362`
-2. try to evaluate the expression `outputs.legacyPackages.x86_64-linux.poedit`
+###### Things done
 
-### Expected behavior
-Something similar to 
-
-```
-«derivation /nix/store/152ybxsvldg9fpfbfik65j7l2vb6n4mv-poedit-3.0.1.drv»
-```
-
-### Actual behavior
-```
-nix-repl> outputs.legacyPackages.x86_64-linux.poedit        
-error: assertion '(withWebKit -> (stdenv).isDarwin)' failed
-
-       at /nix/store/z19plswfzbjzmv2pdh2bvp69rgq5h23m-source/pkgs/development/libraries/wxwidgets/wxGTK31.nix:35:1:
-
-           34|
-           35| assert withWebKit -> stdenv.isDarwin;
-             | ^
-           36|
-[27.8 MiB DL]«derivation 
-```
-
-### Notify maintainers
-@AndersonTorres @tfmoraes @knl
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.29, NixOS, 22.05 (Quokka)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.7.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux (with meson 0.62.0 <- not typo)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/165444
+GitHub: https://github.com/NixOS/nixpkgs/pull/165445
+base-commit: effc36166922854cc83a3e139fda14904260ba02
