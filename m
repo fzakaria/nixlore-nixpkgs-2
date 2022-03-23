@@ -1,23 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torchvision-bin: 0.11.1 -> 0.12.0
-Date: Wed, 23 Mar 2022 07:49:11 +0000
-Message-ID: <165284.rc832951077@nixpkgs.nixlore.dev>
-In-Reply-To: <165284.rc832750728@nixpkgs.nixlore.dev>
-References: <165284@nixpkgs.nixlore.dev> <165284.rc832750728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jadx: 1.3.3 -> 1.3.4
+Date: Wed, 23 Mar 2022 07:52:01 +0000
+Message-ID: <165095.merged.1648021921@nixpkgs.nixlore.dev>
+In-Reply-To: <165095@nixpkgs.nixlore.dev>
+References: <165095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165284#discussion_r832951077
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
-> @@ -25,7 +26,7 @@ in buildPythonPackage {
->  
->    src = fetchurl srcs."${stdenv.system}-${pyVerNoDot}" or unsupported;
->  
-> -  disabled = !(isPy37 || isPy38 || isPy39);
-> +  disabled = !(isPy37 || isPy38 || isPy39 || isPy310);
-
-I also find the list of supported versions to be a bit more readable personally.
+Merged into master as 5c97ef1a5f1e90379b415346cb08a951cb6f38db.
