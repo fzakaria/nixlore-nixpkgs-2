@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.zope.exceptions: 4.4 -> 4.5
-Date: Wed, 23 Mar 2022 14:03:32 +0000
-Message-ID: <165452.patch.89fc3ff8d9ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.zopfli: 0.1.9 -> 0.2.0
+Date: Wed, 23 Mar 2022 14:03:33 +0000
+Message-ID: <165452.patch.6df25afd5db9@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/89fc3ff8d9ef9dd65bb37d97ac2f6d103454ecc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/6df25afd5db94597444d637217b3cffcd52f6e01
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zope_exceptions/default.nix | 4 ++--
+ pkgs/development/python-modules/zopfli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_exceptions/default.nix b/pkgs/development/python-modules/zope_exceptions/default.nix
-index 0586227c61c5..fb1eb07154a0 100644
---- a/pkgs/development/python-modules/zope_exceptions/default.nix
-+++ b/pkgs/development/python-modules/zope_exceptions/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
+index d7e9cf507f03..1bc880456b6e 100644
+--- a/pkgs/development/python-modules/zopfli/default.nix
++++ b/pkgs/development/python-modules/zopfli/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "zope.exceptions";
--  version = "4.4";
-+  version = "4.5";
+   pname = "zopfli";
+-  version = "0.1.9";
++  version = "0.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0d72886b1bb8af4c346a117a540f28ab122577f5e3a105a261be72cd15776fda";
-+    sha256 = "sha256-TjW7oEiJxdEU3KpVKXQl1fM/YYqF7323Ehs7dxEAeE4=";
+-    sha256 = "78de3cc08a8efaa8013d61528907d91ac4d6cc014ffd8a41cc10ee75e9e60d7b";
++    sha256 = "sha256-x9PzVcSR84TkNNsuYmheq269pmuWTonhdUuxFLLTjOo=";
+     extension = "zip";
    };
  
-   propagatedBuildInputs = [ zope_interface ];
