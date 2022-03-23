@@ -1,30 +1,17 @@
-From: "nyakase" <nyakase@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] saladbind: init at 1.7.4
-Date: Wed, 23 Mar 2022 14:51:16 +0000
-Message-ID: <165359.rc833362241@nixpkgs.nixlore.dev>
-In-Reply-To: <165359.patch.ea11c137dbad@nixpkgs.nixlore.dev>
-References: <165359@nixpkgs.nixlore.dev> <165359.patch.ea11c137dbad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next 2022-03-23
+Date: Wed, 23 Mar 2022 14:53:04 +0000
+Message-ID: <165406.c1076464498@nixpkgs.nixlore.dev>
+In-Reply-To: <165406@nixpkgs.nixlore.dev>
+References: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165359#discussion_r833362241
-X-GitHub-Login: nyakase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406#issuecomment-1076464498
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/saladbind/default.nix b/pkgs/applications/misc/saladbind/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  srcAndDependencies = nodePackages.package.override rec {
-> +    inherit src;
-> +  };
-> +
-> +  meta = with lib; {
-> +    name = pname;
-> +    version = version;
-> +    description = "SaladBind is third party integration for Salad";
+> But it would still be nice to have more people test it.
 
-Just your friendly co-creator of the software joining in...
-```suggestion
-    description = "SaladBind is a third party integration for Salad";
-```
+Tested and working on my main computer. (Only some extensions not working due to lack of upstream support)
