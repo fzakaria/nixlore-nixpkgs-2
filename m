@@ -1,30 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: add pgo support
-Date: Wed, 23 Mar 2022 01:25:16 +0000
-Message-ID: <164646.rc832758403@nixpkgs.nixlore.dev>
-In-Reply-To: <164646.rc832267714@nixpkgs.nixlore.dev>
-References: <164646@nixpkgs.nixlore.dev> <164646.rc832267714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] brscan5: 1.2.7-0 -> 1.2.9.0
+Date: Wed, 23 Mar 2022 01:25:40 +0000
+Message-ID: <164903.rc832758575@nixpkgs.nixlore.dev>
+In-Reply-To: <164903.patch.981cabb1a020@nixpkgs.nixlore.dev>
+References: <164903@nixpkgs.nixlore.dev> <164903.patch.981cabb1a020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r832758403
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164903#discussion_r832758575
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -164,6 +166,20 @@ buildStdenv.mkDerivation ({
->  
->    inherit src unpackPhase meta;
->  
-> +  # add profiling and a second configure phase if we build with pgo
+> diff --git a/pkgs/applications/graphics/sane/backends/brscan5/default.nix b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
+> @@ -9,15 +9,15 @@ let
+> [...]
+> +      sha256 = "ac23c9a435818955e7882ab06380adf346203ff4e45f384b40e84b8b29642f07";
+>      };
+>      "x86_64-linux" = fetchurl {
+>        url = "https://download.brother.com/welcome/dlf104033/${pname}-${version}.amd64.deb";
+> -      sha256 = "867bd88ab0d90f8e9391dc8127385095127e533cb6bd2d5d13449df602b165ae";
+> +      sha256 = "4ec23ff4b457323ae778e871a0f1abcc1848ea105af17850b57f7dcaddcfd96d";
+>      };
+>    }."${stdenv.hostPlatform.system}";
 
-For a regular firefox build you can just set `pgoSupport = false`, the change is quite clean in that regard. This was also the easiest way to implement this change as it reuses most everything and is itself reusable by other consumers.
-
-> Would that introduce a lot of complexity?
-
-Yes, needless complexity as everything is hidden behind the `pgoSupport` flag.
-
-> We need a regular firefox build anyways because pgo will never be reproducible.
-
-You're saying we should stick with a slower browser for reproducibility.'s sake, this make me sad and I don't know how to even respond. Why does `firefox-bin`´get a free pass? How can we ever catch up here?
+```suggestion
+  }."${stdenv.hostPlatform.system}" or throw "Unsupported system: ${stdenv.system}";
+```
