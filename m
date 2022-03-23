@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez: 5.63 -> 5.64
-Date: Wed, 23 Mar 2022 16:09:21 +0000
-Message-ID: <165466.patch.2a120a03bf57@nixpkgs.nixlore.dev>
-In-Reply-To: <165466@nixpkgs.nixlore.dev>
-References: <165466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dask-yarn: init at 0.9
+Date: Wed, 23 Mar 2022 16:11:53 +0000
+Message-ID: <165226.rc833457531@nixpkgs.nixlore.dev>
+In-Reply-To: <165226.rc832812031@nixpkgs.nixlore.dev>
+References: <165226@nixpkgs.nixlore.dev> <165226.rc832812031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165466/commits/2a120a03bf57bd4595eaf082bd4f2c07817b37f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r833457531
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/bluez/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/skein/skeinjar.nix b/pkgs/development/python-modules/skein/skeinjar.nix
+> @@ -1,21 +1,19 @@
+> [...]
+> -  skeinRepo = callPackage ./skeinrepo.nix { inherit src version; };
+> -in
+>  stdenv.mkDerivation rec {
+>    pname = "skein.jar";
+> +  inherit version;
+>  
+> -  inherit version src;
+> +  src = fetchurl {
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index fb75b99f03d9..a151b0237eb4 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -22,11 +22,11 @@
-   ];
- in stdenv.mkDerivation rec {
-   pname = "bluez";
--  version = "5.63";
-+  version = "5.64";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
--    sha256 = "sha256-k0nhHoFguz1yCDXScSUNinQk02kPUonm22/gfMZsbXY=";
-+    sha256 = "sha256-rkN+ZbazBwwZi8WwEJ/pzeueqjhzgOIHL53mX+ih3jQ=";
-   };
- 
-   buildInputs = [
+I see... Updated.
