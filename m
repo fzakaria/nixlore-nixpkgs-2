@@ -1,31 +1,26 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.flask: update homepage
-Date: Wed, 23 Mar 2022 05:58:49 +0000
-Message-ID: <165385.patch.b5908fb2681d@nixpkgs.nixlore.dev>
-In-Reply-To: <165385@nixpkgs.nixlore.dev>
-References: <165385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.arpeggio: 1.10.2 -> 2.0.0
+Date: Wed, 23 Mar 2022 06:00:30 +0000
+Message-ID: <165190.c1075949384@nixpkgs.nixlore.dev>
+In-Reply-To: <165190@nixpkgs.nixlore.dev>
+References: <165190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165385/commits/b5908fb2681deeab457c51b6413cef0a72770c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165190#issuecomment-1075949384
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index cf1079166b08..6c05367b3d47 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "http://flask.pocoo.org/";
-+    homepage = "https://flask.palletsprojects.com/";
-     description = "The Python micro framework for building web applications";
-     longDescription = ''
-       Flask is a lightweight WSGI web application framework. It is
+Result of `nixpkgs-review pr 165190` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages built:
+
+- mitmproxy (python39Packages.mitmproxy)
+- python310Packages.arpeggio
+- python310Packages.mitmproxy
+- python310Packages.parver
+- python39Packages.arpeggio
+- python39Packages.parver
