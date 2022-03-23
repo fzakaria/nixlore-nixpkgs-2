@@ -1,15 +1,15 @@
-From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Wed, 23 Mar 2022 03:00:21 +0000
-Message-ID: <164712.c1075864698@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmtcp: 2021-03-01 -> 2022-02-28
+Date: Wed, 23 Mar 2022 03:07:51 +0000
+Message-ID: <164763.merged.1648004871@nixpkgs.nixlore.dev>
+In-Reply-To: <164763@nixpkgs.nixlore.dev>
+References: <164763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#issuecomment-1075864698
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164763
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rehno-lindeque/nixpkgs/pull/1/files
+Merged into master as a4219ba87177226c9a87210f49856bfdcdf27656.
