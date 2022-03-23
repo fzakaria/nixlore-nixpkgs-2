@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-protobuf: 3.19.12 -> 3.19.14
-Date: Wed, 23 Mar 2022 06:50:45 +0000
-Message-ID: <165106.merged.1648018245@nixpkgs.nixlore.dev>
-In-Reply-To: <165106@nixpkgs.nixlore.dev>
-References: <165106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioairzone: 0.1.0 -> 0.1.2
+Date: Wed, 23 Mar 2022 06:50:55 +0000
+Message-ID: <165108.merged.1648018255@nixpkgs.nixlore.dev>
+In-Reply-To: <165108@nixpkgs.nixlore.dev>
+References: <165108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165108
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85a5fea1c0aeba7c1b18fc9a2803627322d262dc.
+Merged into master as 6df3ab8a4dd422f25bcc176e19beb64da84a11b1.
