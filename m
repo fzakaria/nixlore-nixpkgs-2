@@ -1,79 +1,106 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/moonraker: Grant polkit permissions for system-level operations
-Date: Wed, 23 Mar 2022 06:02:48 +0000
-Message-ID: <165386.patch.0527ccaca796@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/moonraker: init
+Date: Wed, 23 Mar 2022 06:02:49 +0000
+Message-ID: <165386.patch.b1431381d0f4@nixpkgs.nixlore.dev>
 In-Reply-To: <165386@nixpkgs.nixlore.dev>
 References: <165386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165386/commits/0527ccaca79691e9f8782ec049597e5a7004ae49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165386/commits/b1431381d0f43804dc340cd891679345a2fe7a3e
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/moonraker.nix | 37 +++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/moonraker.nix          | 45 ++++++++++++++++++++++++++++++
+ pkgs/servers/moonraker/default.nix |  7 +++--
+ 3 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/moonraker.nix
 
-diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
-index 195aedb5f861..b75227effa04 100644
---- a/nixos/modules/services/misc/moonraker.nix
-+++ b/nixos/modules/services/misc/moonraker.nix
-@@ -79,6 +79,19 @@ in {
-           for supported values.
-         '';
-       };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 423a6bd1e4a6..96b3327952dd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -307,6 +307,7 @@ in
+   molly-brown = handleTest ./molly-brown.nix {};
+   mongodb = handleTest ./mongodb.nix {};
+   moodle = handleTest ./moodle.nix {};
++  moonraker = handleTest ./moonraker.nix {};
+   morty = handleTest ./morty.nix {};
+   mosquitto = handleTest ./mosquitto.nix {};
+   moosefs = handleTest ./moosefs.nix {};
+diff --git a/nixos/tests/moonraker.nix b/nixos/tests/moonraker.nix
+new file mode 100644
+index 000000000000..b0a93a4a608b
+--- /dev/null
++++ b/nixos/tests/moonraker.nix
+@@ -0,0 +1,45 @@
++import ./make-test-python.nix ({ pkgs, ...} : {
++  name = "moonraker";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ zhaofengli ];
++  };
 +
-+      allowSystemControl = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to allow Moonraker to perform system-level operations.
++  nodes = {
++    printer = { config, pkgs, ... }: {
++      security.polkit.enable = true;
 +
-+          Moonraker exposes APIs to perform system-level operations, such as
-+          reboot, shutdown, and management of systemd units. See the
-+          <link xlink:href="https://moonraker.readthedocs.io/en/latest/web_api/#machine-commands">documentation</link>
-+          for details on what clients are able to do.
-+        '';
++      services.moonraker = {
++        enable = true;
++        allowSystemControl = true;
++
++        settings = {
++          authorization = {
++            trusted_clients = [ "127.0.0.0/8" "::1/128" ];
++          };
++        };
 +      };
-     };
-   };
- 
-@@ -86,6 +99,13 @@ in {
-     warnings = optional (cfg.settings ? update_manager)
-       ''Enabling update_manager is not supported on NixOS and will lead to non-removable warnings in some clients.'';
- 
-+    assertions = [
-+      {
-+        assertion = cfg.allowSystemControl -> config.security.polkit.enable;
-+        message = "services.moonraker.allowSystemControl requires polkit to be enabled (security.polkit.enable).";
-+      }
-+    ];
 +
-     users.users = optionalAttrs (cfg.user == "moonraker") {
-       moonraker = {
-         group = cfg.group;
-@@ -137,5 +157,22 @@ in {
-         User = cfg.user;
-       };
-     };
++      services.klipper = {
++        enable = true;
 +
-+    security.polkit.extraConfig = lib.optionalString cfg.allowSystemControl ''
-+      // nixos/moonraker: Allow Moonraker to perform system-level operations
-+      //
-+      // This was enabled via services.moonraker.allowSystemControl.
-+      polkit.addRule(function(action, subject) {
-+        if ((action.id == "org.freedesktop.systemd1.manage-units" ||
-+             action.id == "org.freedesktop.login1.power-off" ||
-+             action.id == "org.freedesktop.login1.power-off-multiple-sessions" ||
-+             action.id == "org.freedesktop.login1.reboot" ||
-+             action.id == "org.freedesktop.login1.reboot-multiple-sessions" ||
-+             action.id.startsWith("org.freedesktop.packagekit.")) &&
-+             subject.user == "${cfg.user}") {
-+          return polkit.Result.YES;
-+        }
-+      });
-+    '';
-   };
- }
++        user = "moonraker";
++        group = "moonraker";
++
++        # No mcu configured so won't even enter `ready` state
++        settings = {};
++      };
++    };
++  };
++
++  testScript = ''
++    printer.start()
++
++    printer.wait_for_unit("klipper.service")
++    printer.wait_for_unit("moonraker.service")
++    printer.wait_until_succeeds("curl http://localhost:7125/printer/info | grep -v 'Not Found' >&2", timeout=30)
++
++    with subtest("Check that we can perform system-level operations"):
++        printer.succeed("curl -X POST http://localhost:7125/machine/services/stop?service=klipper | grep ok >&2")
++        printer.wait_until_succeeds("systemctl --no-pager show klipper.service | grep ActiveState=inactive", timeout=10)
++  '';
++})
+diff --git a/pkgs/servers/moonraker/default.nix b/pkgs/servers/moonraker/default.nix
+index a7cde887ffda..2350cd18042a 100644
+--- a/pkgs/servers/moonraker/default.nix
++++ b/pkgs/servers/moonraker/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, python3, makeWrapper, unstableGitUpdater }:
++{ lib, stdenvNoCC, fetchFromGitHub, python3, makeWrapper, unstableGitUpdater, nixosTests }:
+ 
+ let
+   pythonEnv = python3.withPackages (packages: with packages; [
+@@ -39,7 +39,10 @@ in stdenvNoCC.mkDerivation rec {
+       --add-flags "$out/lib/moonraker/moonraker.py"
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { url = meta.homepage; };
++  passthru = {
++    updateScript = unstableGitUpdater { url = meta.homepage; };
++    tests.moonraker = nixosTests.moonraker;
++  };
+ 
+   meta = with lib; {
+     description = "API web server for Klipper";
