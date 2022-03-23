@@ -1,13 +1,13 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yarn2nix: preserve top-level package.json resolutions field in workspace
-Date: Wed, 23 Mar 2022 00:11:07 +0000
-Message-ID: <128119.rc832730038@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 00:51:54 +0000
+Message-ID: <128119.rc832745486@nixpkgs.nixlore.dev>
 In-Reply-To: <128119.rc832725973@nixpkgs.nixlore.dev>
 References: <128119@nixpkgs.nixlore.dev> <128119.rc832725973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128119#discussion_r832730038
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128119#discussion_r832745486
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    packageResolutions = package.resolutions;
 
-Hm good point. It would serialize to `null` in the resultant JSON, which yarn/npm may or may not handle correctly. I switched it to default to an empty attribute set.
+Not sure how serialization matters here, what gets serialized to `null`? If the attribute doesn't exist, Nix would've thrown an error.
