@@ -1,81 +1,80 @@
 From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] contexttimer: init at unstable-2019-03-30
-Date: Wed, 23 Mar 2022 18:55:04 +0000
-Message-ID: <165484.patch.13dc1f09adae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pyrevolve: init at 2.2
+Date: Wed, 23 Mar 2022 18:55:05 +0000
+Message-ID: <165484.patch.fa6e7039b7c7@nixpkgs.nixlore.dev>
 In-Reply-To: <165484@nixpkgs.nixlore.dev>
 References: <165484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484/commits/13dc1f09adae5b33e8997e1d2263c49e80e5d001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484/commits/fa6e7039b7c7bf9832ab6dbd7a40ce2a2c314d9c
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/contexttimer/default.nix   | 42 +++++++++++++++++++
+ .../python-modules/pyrevolve/default.nix      | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/contexttimer/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrevolve/default.nix
 
-diff --git a/pkgs/development/python-modules/contexttimer/default.nix b/pkgs/development/python-modules/contexttimer/default.nix
+diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
 new file mode 100644
-index 000000000000..02aeec5bfcc3
+index 000000000000..418d30a810c4
 --- /dev/null
-+++ b/pkgs/development/python-modules/contexttimer/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/pyrevolve/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, mock
-+, fetchpatch
-+, python
++, contexttimer
++, versioneer
++, cython
++, numpy
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "contexttimer";
-+  version = "unstable-2019-03-30";
++  pname = "pyrevolve";
++  version = "2.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "brouberol";
-+    repo = "contexttimer";
-+    rev = "a866f420ed4c10f29abf252c58b11f9db6706100";
-+    sha256 = "sha256-Fc1vK1KSZWgBPtBf5dVydF6dLHEGAOslWMV0FLRdj8w=";
++    owner = "devitocodes";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-5a4zvyf2vfz8aI6vFMI2vxekYrcUi/YuPFvZnUOx+Zs=";
 +  };
 +
-+  patches = [
-+  # https://github.com/brouberol/contexttimer/pull/16
-+    (fetchpatch {
-+      url = "https://github.com/brouberol/contexttimer/commit/dd65871f3f25a523a47a74f2f5306c57048592b0.patch";
-+      hash = "sha256-vNBuFXvuvb6hWPzg4W4iyKbd4N+vofhxsKydEkc25E4=";
-+    })
-+  ];
++  nativeBuildInputs = [ versioneer cython ];
++  propagatedBuildInputs = [ contexttimer ];
 +
-+  pythonImportCheck = [ "contexttimer" ];
-+
-+  checkInputs = [ mock ];
-+
++  checkInputs = [ pytest numpy ];
++  # Using approach bellow bcs the tests fail with the pytestCheckHook, throwing the following error
++  # ImportError: cannot import name 'crevolve' from partially initialized module 'pyrevolve'
++  # (most likely due to a circular import)
 +  checkPhase = ''
-+    ${python.interpreter} -m unittest tests/test_timer.py
++    pytest
 +  '';
 +
++  pythonImportsCheck = [ "pyrevolve" ];
++
 +  meta = with lib; {
-+    homepage = "https://github.com/brouberol/contexttimer";
-+    description = "A timer as a context manager";
-+    license = licenses.gpl3Only;
++    homepage = "https://github.com/devitocodes/pyrevolve";
++    description = "Python library to manage checkpointing for adjoints";
++    license = licenses.epl10;
 +    maintainers = with maintainers; [ atila ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6dab521dbe7c..184685a90480 100644
+index 184685a90480..4cf3394323cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1867,6 +1867,8 @@ in {
+@@ -6349,6 +6349,8 @@ in {
  
-   contextvars = callPackage ../development/python-modules/contextvars { };
+   pypoolstation = callPackage ../development/python-modules/pypoolstation { };
  
-+  contexttimer = callPackage ../development/python-modules/contexttimer { };
++  pyrevolve = callPackage ../development/python-modules/pyrevolve { };
 +
-   convertdate = callPackage ../development/python-modules/convertdate { };
+   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };
  
-   cookiecutter = callPackage ../development/python-modules/cookiecutter { };
+   pyrogram = callPackage ../development/python-modules/pyrogram { };
