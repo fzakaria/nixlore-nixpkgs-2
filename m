@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] firefox: add pgo support
-Date: Wed, 23 Mar 2022 15:50:35 +0000
-Message-ID: <164646.rc833432363@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 15:53:45 +0000
+Message-ID: <164646.rc833436199@nixpkgs.nixlore.dev>
 In-Reply-To: <164646.rc833404627@nixpkgs.nixlore.dev>
 References: <164646@nixpkgs.nixlore.dev> <164646.rc833404627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r833432363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r833436199
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  #   https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
 > -  ++ lib.optional ltoSupport "--enable-lto=cross" # Cross-language LTO.
 
-The issue looked related to the elf-hack, so I moved it one down. It is still there.
+Ah, the comment at the end of the line. Sure thing! Restored.
