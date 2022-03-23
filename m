@@ -1,31 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.brotlicffi: fix typo
-Date: Wed, 23 Mar 2022 08:36:20 +0000
-Message-ID: <165410.patch.0aae37d6d9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <165410@nixpkgs.nixlore.dev>
-References: <165410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pdfminer: fix missing package version
+Date: Wed, 23 Mar 2022 08:36:43 +0000
+Message-ID: <165382.c1076087289@nixpkgs.nixlore.dev>
+In-Reply-To: <165382@nixpkgs.nixlore.dev>
+References: <165382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165410/commits/0aae37d6d9bb5353a863e3bfacbfd62553c7b9c3
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382#issuecomment-1076087289
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/brotlicffi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 165382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/brotlicffi/default.nix b/pkgs/development/python-modules/brotlicffi/default.nix
-index f78598b751a6..5e0600d343a8 100644
---- a/pkgs/development/python-modules/brotlicffi/default.nix
-+++ b/pkgs/development/python-modules/brotlicffi/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     export USE_SHARED_BROTLI=1
-   '';
- 
--  # Test data is not available, only when using libbortli git checkout
-+  # Test data is not available, only when using libbrotli git checkout
-   doCheck = false;
- 
-   pythonImportsCheck = [ "brotlicffi" ];
+  1 package marked as broken and skipped:
+
+- invoice2data
+
+  3 packages failed to build:
+
+- diffoscope
+- python310Packages.scancode-toolkit
+- setzer
+
+  18 packages built:
+
+- kmymoney
+- ocrmypdf (python39Packages.ocrmypdf)
+- paperless-ng
+- pdfminer (python39Packages.pdfminer)
+- python310Packages.extractcode
+- python310Packages.ocrmypdf
+- python310Packages.pdfminer
+- python310Packages.pdfx
+- python310Packages.typecode
+- python310Packages.weboob
+- python310Packages.woob
+- python39Packages.extractcode
+- python39Packages.pdfx
+- python39Packages.scancode-toolkit
+- python39Packages.typecode
+- python39Packages.weboob
+- python39Packages.woob
+- visidata
