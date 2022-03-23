@@ -1,19 +1,40 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qwt: 6.1 -> 6.2
-Date: Wed, 23 Mar 2022 19:56:13 +0000
-Message-ID: <165335.c1076761758@nixpkgs.nixlore.dev>
-In-Reply-To: <165335@nixpkgs.nixlore.dev>
-References: <165335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.motionblinds: 0.6.1 -> 0.6.2
+Date: Wed, 23 Mar 2022 19:59:54 +0000
+Message-ID: <165495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165335#issuecomment-1076761758
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165495
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be reasonable to consider renaming 'qwt' on `top-level/all-packages.nix` to be `qwt5`, and moving it to `5.nix`, to help discourage usage of that in favor of the `libsForQt` versions?
+###### Description of changes
+https://github.com/starkillerOG/motion-blinds/releases/tag/0.6.2
 
-Edit: upon further review, I think I'd go further and remove `qwt/qwt5` entirely -- I can't find any derivations that actually use it in favor of `libsForQt`, though `qwt6_qt4` is still used once or twice. 
+###### Things done
 
-With that in mind, I will make sure that nothing breaks, and try removing the version 5 `default.nix`, remove that from `all-packages.nix`, and then rename 6.2's `6.nix` to `default.nix`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165495
+base-commit: c984213d12225fa5feb640136872da56d2e8f702
