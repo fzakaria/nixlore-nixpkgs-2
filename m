@@ -1,39 +1,46 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexdino: 0.1.0 -> 0.1.1
-Date: Wed, 23 Mar 2022 21:19:25 +0000
-Message-ID: <165509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexdino: 0.1.0 -> 0.1.1
+Date: Wed, 23 Mar 2022 21:19:26 +0000
+Message-ID: <165509.patch.9e0b2d72883a@nixpkgs.nixlore.dev>
+In-Reply-To: <165509@nixpkgs.nixlore.dev>
+References: <165509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165509/commits/9e0b2d72883a8c6cab10570c5442549cb5915063
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165509
-base-commit: 1d08ea2bd83abef174fb43cbfb8a856b8ef2ce26
+ pkgs/applications/editors/hexdino/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/hexdino/default.nix b/pkgs/applications/editors/hexdino/default.nix
+index 82119ae91d18..424295b12c98 100644
+--- a/pkgs/applications/editors/hexdino/default.nix
++++ b/pkgs/applications/editors/hexdino/default.nix
+@@ -1,17 +1,17 @@
+ { lib, fetchFromGitHub, rustPlatform, ncurses }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "hexdino";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Luz";
+-    repo = "hexdino";
+-    rev = "de5b5d7042129f57e0ab36416a06476126bce389";
+-    sha256 = "11mz07735gxqfamjcjjmxya6swlvr1p77sgd377zjcmd6z54gwyf";
++    repo = pname;
++    rev = version;
++    sha256 = "1n8gizawx8h58hpyyqivp7vwy7yhn6scipl5rrbvkpnav8qpmk1r";
+   };
+ 
+-  cargoSha256 = "1hpndmpk1zlfvb4r95m13yvnsbjkwgw4pb9ala2d5yzfp38225nm";
++  cargoSha256 = "01869b1d7gbsprcxxj7h9z16pvnzb02j2hywh97gfq5x96gnmkz3";
+ 
+   buildInputs = [ ncurses ];
+ 
