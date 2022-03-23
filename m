@@ -1,45 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.metar: patch flaky test
-Date: Wed, 23 Mar 2022 14:04:16 +0000
-Message-ID: <165452.patch.ac3b97e4fbb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.zeep: apply patch to fix pytest-httpx testcase
+Date: Wed, 23 Mar 2022 14:04:17 +0000
+Message-ID: <165452.patch.7e491988f3c1@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/ac3b97e4fbb80ddb7c041293bda1ce04a64152be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/7e491988f3c1b9a04812a5b9afbcd6e2c2d3ac21
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/metar/default.nix | 9 +++++++++
+ pkgs/development/python-modules/zeep/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/metar/default.nix b/pkgs/development/python-modules/metar/default.nix
-index 4a7bf9edc5ae..2c518561b999 100644
---- a/pkgs/development/python-modules/metar/default.nix
-+++ b/pkgs/development/python-modules/metar/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/zeep/default.nix b/pkgs/development/python-modules/zeep/default.nix
+index 1b3e0c5fcdf0..83ee3f37f7e4 100644
+--- a/pkgs/development/python-modules/zeep/default.nix
++++ b/pkgs/development/python-modules/zeep/default.nix
+@@ -6,6 +6,7 @@
+ , cached-property
+ , defusedxml
  , fetchFromGitHub
 +, fetchpatch
- , pytestCheckHook
- }:
- 
-@@ -15,6 +16,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-pl2NWRfFCYyM2qvBt4Ic3wgbGkYZvAO6pX2Set8zYW8=";
+ , freezegun
+ , httpx
+ , isodate
+@@ -38,6 +39,14 @@ buildPythonPackage rec {
+     sha256 = "sha256-fJLr2LJpbNQTl183R56G7sJILfm04R39qpJxLogQLoo=";
    };
  
 +  patches = [
 +    (fetchpatch {
-+      # Fix flapping test; https://github.com/python-metar/python-metar/issues/161
-+      url = "https://github.com/python-metar/python-metar/commit/716fa76682e6c2936643d1cf62e3d302ef29aedd.patch";
-+      hash = "sha256-y82NN+KDryOiH+eG+2ycXCO9lqQLsah4+YpGn6lM2As=";
++      # fixes pytest_httpx test case; https://github.com/mvantellingen/python-zeep/pull/1293
++      url = "https://github.com/mvantellingen/python-zeep/commit/2907848185adcb4e6d8c093db6c617c64cb8c8bf.patch";
++      hash = "sha256-hpksgMfrBLvYtI1QIs1aHBtFq7C1PWpnAj8BW5ak1/4=";
 +    })
 +  ];
 +
-   checkInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "metar" ];
+   propagatedBuildInputs = [
+     attrs
+     cached-property
