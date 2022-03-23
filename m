@@ -1,46 +1,21 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pdfminer: fix missing package version
-Date: Wed, 23 Mar 2022 10:04:43 +0000
-Message-ID: <165382.c1076178799@nixpkgs.nixlore.dev>
-In-Reply-To: <165382@nixpkgs.nixlore.dev>
-References: <165382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: nixos-rebuild test suite
+Date: Wed, 23 Mar 2022 10:07:44 +0000
+Message-ID: <165426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382#issuecomment-1076178799
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165426
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165382` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I’d like to change nixos-rebuild to python at one point, because the complexity of the shell script has gone out of bounds, and there is no good way of refactoring bash scripts in a rigorous way.
 
-  1 package marked as broken and skipped:
+The first step towards that is building a strong test suite which captures many (if not most) of the current branching.
 
-- invoice2data
+The strategy here is to instrument nixos-rebuild to print json-strings, which can be read by the test suite and matched on.
 
-  4 packages failed to build:
-
-- diffoscope
-- python310Packages.ocrmypdf
-- python310Packages.scancode-toolkit
-- setzer
-
-  17 packages built:
-
-- kmymoney
-- ocrmypdf (python39Packages.ocrmypdf)
-- paperless-ng
-- pdfminer (python39Packages.pdfminer)
-- python310Packages.extractcode
-- python310Packages.pdfminer
-- python310Packages.pdfx
-- python310Packages.typecode
-- python310Packages.weboob
-- python310Packages.woob
-- python39Packages.extractcode
-- python39Packages.pdfx
-- python39Packages.scancode-toolkit
-- python39Packages.typecode
-- python39Packages.weboob
-- python39Packages.woob
-- visidata
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165426
+base-commit: a42d192031e6fd65f9bbe46ce6d35cf33730454d
