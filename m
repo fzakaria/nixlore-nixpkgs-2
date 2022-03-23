@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tiatracker: init at 1.3
-Date: Wed, 23 Mar 2022 10:31:34 +0000
-Message-ID: <158645.c1076206433@nixpkgs.nixlore.dev>
-In-Reply-To: <158645@nixpkgs.nixlore.dev>
-References: <158645@nixpkgs.nixlore.dev>
+Date: Wed, 23 Mar 2022 10:45:11 +0000
+Message-ID: <158645.rc833112899@nixpkgs.nixlore.dev>
+In-Reply-To: <158645.patch.35c11a3190c6@nixpkgs.nixlore.dev>
+References: <158645@nixpkgs.nixlore.dev> <158645.patch.35c11a3190c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158645#issuecomment-1076206433
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158645#discussion_r833112899
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/tiatracker/default.nix b/pkgs/applications/audio/tiatracker/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    cp -r songs $out/share/tiatracker/songs
+> +    install -Dm644 data/TIATracker_manual.pdf $out/share/doc/tiatracker/TIATracker_manual.pdf
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    inherit description;
+> +    inherit (src.meta) homepage;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/471
+```suggestion
+    homepage = "https://bitbucket.org/kylearan/tiatracker";
+```
