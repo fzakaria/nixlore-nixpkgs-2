@@ -1,43 +1,80 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "florian on nixos (Florian Brandes)" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octoprint: fix build due to black
-Date: Wed, 23 Mar 2022 06:38:51 +0000
-Message-ID: <165389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octoprint: fix build due to black
+Date: Wed, 23 Mar 2022 06:38:52 +0000
+Message-ID: <165389.patch.6eb2adefdab8@nixpkgs.nixlore.dev>
+In-Reply-To: <165389@nixpkgs.nixlore.dev>
+References: <165389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165389/commits/6eb2adefdab848ea1d4b45ed53a181b54bbd475a
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a quick fix for the build error described in #165323
-
 Signed-off-by: florian on nixos (Florian Brandes) <florian.brandes@posteo.de>
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165389
-base-commit: a42d192031e6fd65f9bbe46ce6d35cf33730454d
+ pkgs/applications/misc/octoprint/default.nix | 43 +++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index eda78c54a10e..4dc6f8763189 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -34,6 +34,47 @@ let
+         (mkOverride "markdown" "3.1.1" "2e50876bcdd74517e7b71f3e7a76102050edec255b3983403f1a63e7c8a41e7a")
+         (mkOverride "markupsafe" "1.1.1" "29872e92839765e546828bb7754a68c418d927cd064fd4708fab9fe9c8bb116b")
+ 
++        # black uses hash, not sha256 identifier. Newer black version requires newer click version
++        (
++          self: super: {
++            black = super.black.overridePythonAttrs (oldAttrs: rec {
++              version = "21.12b0";
++              src = oldAttrs.src.override {
++                inherit version;
++                hash = "sha256-d7gPaTpWni5SeVhFljTxjfmwuiYluk4MLV2lvkLm8rM=";
++              };
++              doCheck = false;
++            });
++          }
++        )
++
++        # tests need network
++        (
++          self: super: {
++            curio = super.curio.overridePythonAttrs (oldAttrs: rec {
++              disabledTests = [
++                "test_timeout"
++                "test_ssl_outgoing"
++              ];
++            });
++          }
++        )
++
++        # tests need network
++        (
++          self: super: {
++            trio = super.trio.overridePythonAttrs (oldAttrs: rec {
++              disabledTests = [
++                "test_local_address_real"
++              ];
++              disabledTestPaths = [
++                "trio/tests/test_exports.py"
++                "trio/tests/test_socket.py"
++              ];
++            });
++          }
++        )
++
+         # Requires flask<2, cannot mkOverride because tests need to be disabled
+         (
+           self: super: {
+@@ -400,7 +441,7 @@ let
+                 homepage = "https://octoprint.org/";
+                 description = "The snappy web interface for your 3D printer";
+                 license = licenses.agpl3Only;
+-                maintainers = with maintainers; [ abbradar gebner WhittlesJr ];
++                maintainers = with maintainers; [ abbradar gebner WhittlesJr gador ];
+               };
+             };
+           }
