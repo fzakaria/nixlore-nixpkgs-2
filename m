@@ -1,15 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pdfminer: fix missing package version
-Date: Wed, 23 Mar 2022 06:08:10 +0000
-Message-ID: <165382.c1075954797@nixpkgs.nixlore.dev>
-In-Reply-To: <165382@nixpkgs.nixlore.dev>
-References: <165382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireplumber:_0.4.8_=E2=86=92_0.4.9?=
+Date: Wed, 23 Mar 2022 06:22:34 +0000
+Message-ID: <165305.rc832888474@nixpkgs.nixlore.dev>
+In-Reply-To: <165305.rc832764895@nixpkgs.nixlore.dev>
+References: <165305@nixpkgs.nixlore.dev> <165305.rc832764895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165382#issuecomment-1075954797
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165305#discussion_r832888474
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually it looks like a few other packages were broken for the same reason, so hold off on merging. Can't convert to a draft.
+> diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+> @@ -36,19 +36,9 @@ stdenv.mkDerivation rec {
+> [...]
+> +    sha256 = "sha256-U92ozuEUFJA416qKnalVowJuBjLRdORHfhmznGf1IFU=";
+>    };
+>  
+> -  patches = [
+> -    # backport a patch to fix hangs in some applications
+> -    # ref: https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/213
+> -    # FIXME: drop this in 0.4.9
+> -    (fetchpatch {
+
+Fixed.
