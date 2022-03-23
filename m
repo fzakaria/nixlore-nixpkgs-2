@@ -1,28 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Wed, 23 Mar 2022 02:07:46 +0000
-Message-ID: <165303.rc832775189@nixpkgs.nixlore.dev>
-In-Reply-To: <165303.patch.e0476d93fe71@nixpkgs.nixlore.dev>
-References: <165303@nixpkgs.nixlore.dev> <165303.patch.e0476d93fe71@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-later: init at 2.0.6
+Date: Wed, 23 Mar 2022 02:10:53 +0000
+Message-ID: <165287.rc832776318@nixpkgs.nixlore.dev>
+In-Reply-To: <165287.patch.272b9436babf@nixpkgs.nixlore.dev>
+References: <165287@nixpkgs.nixlore.dev> <165287.patch.272b9436babf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165303#discussion_r832775189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165287#discussion_r832776318
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -42,9 +42,9 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
->      make loader/wine64-preloader NIX_LDFLAGS="" NIX_LDFLAGS_${stdenv.cc.suffixSalt}=""
->    '';
->  }) // rec {
-> -  inherit src;
-> +  inherit version src;
->  
-> -  name = if supportFlags.waylandSupport then "${prevName}-wayland" else prevName;
-> +  pname = if supportFlags.waylandSupport then "${prevName}-wayland" else prevName;
+> diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Another best practice scanner for Ansible roles and playbooks";
+> +    homepage = "https://github.com/thegeeklab/ansible-later";
+> +    license = lib.licenses.mit;
+> +    maintainers = with maintainers; [
+> +      tboerger
+> +    ];
 
 ```suggestion
-  pname = prevName + lib.optionalString supportFlags.waylandSupport "wayland";
+    maintainers = with maintainers; [ tboerger ];
 ```
