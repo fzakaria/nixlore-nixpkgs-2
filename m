@@ -1,30 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.ciscoconfparse: propagate toml
-Date: Wed, 23 Mar 2022 14:05:08 +0000
-Message-ID: <165452.patch.b28dbebec226@nixpkgs.nixlore.dev>
-In-Reply-To: <165452@nixpkgs.nixlore.dev>
-References: <165452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[gnome]_gnome.aisleriot:_3.22.20_=E2=86=92_3.22?= =?utf-8?q?.21?=
+Date: Wed, 23 Mar 2022 14:06:18 +0000
+Message-ID: <165451.r918837860@nixpkgs.nixlore.dev>
+In-Reply-To: <165451@nixpkgs.nixlore.dev>
+References: <165451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/b28dbebec226837f85b275d19f957fa0142a872f
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165451#pullrequestreview-918837860
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ciscoconfparse/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/ciscoconfparse/default.nix b/pkgs/development/python-modules/ciscoconfparse/default.nix
-index e6db689a45c5..49b36a5c6582 100644
---- a/pkgs/development/python-modules/ciscoconfparse/default.nix
-+++ b/pkgs/development/python-modules/ciscoconfparse/default.nix
-@@ -33,6 +33,7 @@ buildPythonPackage rec {
-     passlib
-     dnspython
-     loguru
-+    toml
-   ];
- 
-   checkInputs = [
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
