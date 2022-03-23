@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.mitmproxy: remove unused dependencies
-Date: Wed, 23 Mar 2022 18:47:00 +0000
-Message-ID: <165430.c1076697784@nixpkgs.nixlore.dev>
-In-Reply-To: <165430@nixpkgs.nixlore.dev>
-References: <165430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.9.4 -> 1.10.0
+Date: Wed, 23 Mar 2022 18:47:08 +0000
+Message-ID: <165467.r919285106@nixpkgs.nixlore.dev>
+In-Reply-To: <165467@nixpkgs.nixlore.dev>
+References: <165467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165430#issuecomment-1076697784
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165467#pullrequestreview-919285106
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:eyes: aarch64-darwin build
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
