@@ -1,23 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update and fix Linphone
-Date: Sat, 19 Mar 2022 06:37:14 +0000
-Message-ID: <157178.rc830448080@nixpkgs.nixlore.dev>
-In-Reply-To: <157178.patch.bafc9b9ff83d@nixpkgs.nixlore.dev>
-References: <157178@nixpkgs.nixlore.dev> <157178.patch.bafc9b9ff83d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mullvad: init at 2022.1
+Date: Wed, 23 Mar 2022 06:13:33 +0000
+Message-ID: <157207.rc832883880@nixpkgs.nixlore.dev>
+In-Reply-To: <157207.patch.71c8b3039c03@nixpkgs.nixlore.dev>
+References: <157207@nixpkgs.nixlore.dev> <157207.patch.71c8b3039c03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157178#discussion_r830448080
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r832883880
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
-> @@ -7,7 +7,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "belcard";
-> -  version = "5.0.55";
-> +  version = "5.0.66";
+> diff --git a/pkgs/applications/networking/mullvad/libwg.nix b/pkgs/applications/networking/mullvad/libwg.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  vendorSha256 = "qvymWCdJ+GY90W/Fpdp+r1+mTq6O4LyN2Yw/PjKdFm0=";
+> +
+> +  # XXX: hack to make the ar archive go to the correct place
+> +  # This is necessary because passing `-o ...` to `ldflags` does not work
+> +  # (this doesn't get communicated everywhere in the chain, apparently, so
+> +  # `go` complains that it can't find an `a.out` file).
+> +  GOBIN = "${placeholder "out"}/lib";
+> +  ldflags = [ "-buildmode=c-archive" ];
 
-Shouldn't there be a mtching hash bump?
+```suggestion
+  ldflags = [ "-s" "-w" "-buildmode=c-archive" ];
+```
