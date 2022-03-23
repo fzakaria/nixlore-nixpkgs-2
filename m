@@ -1,19 +1,21 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wireplumber:_0.4.8_=E2=86=92_0.4.9?=
-Date: Wed, 23 Mar 2022 08:18:16 +0000
-Message-ID: <165305.r918361689@nixpkgs.nixlore.dev>
-In-Reply-To: <165305@nixpkgs.nixlore.dev>
-References: <165305@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next 2022-03-23
+Date: Wed, 23 Mar 2022 08:20:19 +0000
+Message-ID: <165406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165305#pullrequestreview-918361689
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165406
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+constitutents: https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next
 
-Works smoothly, it even fixed some issues with profiles automatically switching when they shouldn't.
+Previous staging-next: https://github.com/NixOS/nixpkgs/pull/161366
 
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165406
+base-commit: 0c7c76fa9e2f5c7b446c1182c79eabac08588392
