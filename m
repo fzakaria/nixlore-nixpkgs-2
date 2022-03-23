@@ -1,41 +1,78 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jimtcl: 0.79 -> 0.81
-Date: Wed, 23 Mar 2022 13:26:22 +0000
-Message-ID: <165448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jimtcl: 0.79 -> 0.81
+Date: Wed, 23 Mar 2022 13:26:23 +0000
+Message-ID: <165448.patch.4bb5799ce922@nixpkgs.nixlore.dev>
+In-Reply-To: <165448@nixpkgs.nixlore.dev>
+References: <165448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165448/commits/4bb5799ce9223b1a941ea082073c05aa5a05f2ae
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/msteveb/jimtcl/tags
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165448
-base-commit: effc36166922854cc83a3e139fda14904260ba02
+ .../interpreters/jimtcl/default.nix           | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/interpreters/jimtcl/default.nix b/pkgs/development/interpreters/jimtcl/default.nix
+index 78b9e40b6470..6a196e6d694f 100644
+--- a/pkgs/development/interpreters/jimtcl/default.nix
++++ b/pkgs/development/interpreters/jimtcl/default.nix
+@@ -1,20 +1,30 @@
+-{ lib, stdenv, fetchFromGitHub, sqlite, readline, asciidoc, SDL, SDL_gfx }:
++{ lib
++, stdenv
++, fetchFromGitHub
+ 
+-let
+-  makeSDLFlags = map (p: "-I${lib.getDev p}/include/SDL");
++, asciidoc
++, pkg-config
++, inetutils
+ 
+-in stdenv.mkDerivation rec {
++, sqlite
++, readline
++, SDL
++, SDL_gfx
++}:
++
++stdenv.mkDerivation rec {
+   pname = "jimtcl";
+-  version = "0.79";
++  version = "0.81";
+ 
+   src = fetchFromGitHub {
+     owner = "msteveb";
+     repo = "jimtcl";
+     rev = version;
+-    sha256 = "1k88hz0v3bi19xdvlp0i9nsx38imzwpjh632w7326zwbv2wldf0h";
++    sha256 = "sha256-OpM9y7fQ+18qxl3/5wUCrNA9qiCdA0vTHqLYSw2lvJs=";
+   };
+ 
+   nativeBuildInputs = [
++    pkg-config
+     asciidoc
+   ];
+ 
+@@ -35,8 +45,6 @@ in stdenv.mkDerivation rec {
+     "--ipv6"
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = toString (makeSDLFlags [ SDL SDL_gfx ]);
+-
+   enableParallelBuilding = true;
+ 
+   doCheck = true;
+@@ -45,6 +53,9 @@ in stdenv.mkDerivation rec {
+     rm tests/exec2.test
+   '';
+ 
++  # test posix-1.6 needs the "hostname" command
++  checkInputs = [ inetutils ];
++
+   postInstall = ''
+     ln -sr $out/lib/libjim.so.${version} $out/lib/libjim.so
+   '';
