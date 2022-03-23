@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rbreslow" <rbreslow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: 4.2 -> 4.2.1
-Date: Wed, 23 Mar 2022 15:40:30 +0000
-Message-ID: <165460.patch.336602768a96@nixpkgs.nixlore.dev>
-In-Reply-To: <165460@nixpkgs.nixlore.dev>
-References: <165460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flywheel-cli: init at 16.2.0
+Date: Wed, 23 Mar 2022 15:44:11 +0000
+Message-ID: <165458.rc833424836@nixpkgs.nixlore.dev>
+In-Reply-To: <165458.patch.603e9d7b6483@nixpkgs.nixlore.dev>
+References: <165458@nixpkgs.nixlore.dev> <165458.patch.603e9d7b6483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165460/commits/336602768a96b540c58bb581719875af8d7d9a57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165458#discussion_r833424836
+X-GitHub-Login: rbreslow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/biology/flywheel-cli/default.nix b/pkgs/applications/science/biology/flywheel-cli/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    x86_64-darwin = "sha256-OIyEu3Hsobui9s5+T9nC10SxMw0MhgmTA4SN9Ridyzo=";
+> +    x86_64-linux = "sha256-SxBjRd95hoh2zwX6IDnkZnTWVduQafPHvnWw8qTuM78=";
+> +  }.${system} or throwSystem;
+> +
+> +  src = fetchurl {
+> +    url = "https://storage.googleapis.com/flywheel-dist/cli/${version}/fw-${os}_amd64-${version}.zip";
+> +    inherit sha256;
+> +  };
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-index 7b527139e919..6f438a106ffb 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "4.2";
-+  version = "4.2.1";
- 
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "sha256-hIIEVj5sM/NdhBiwerFvyIXqj0R8EvcxwM6UZ0CE428=";
-+    sha256 = "sha256-kkpb8tLuj4QO+TBW2yNDugS4c6dCQ9Lddv6Z8NS0uio=";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
+I tried to compile the Flywheel CLI from scratch, utilizing the `Makefile` included with the project. I ran into a bunch of issues (e.g., the project depends on an EOL version of Go, it's a Go + Python project), spent a day trying to get things to work, and decided to take the path of least resistance by using `fetchurl` on their prebuilt binary.
+
+The consequence is we're limited to `x86_64-darwin` and `x86-64-linux`.
