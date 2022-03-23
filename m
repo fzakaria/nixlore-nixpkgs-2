@@ -1,39 +1,53 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aardvark-dns, netavark: 1.0.1 -> 1.0.2
-Date: Wed, 23 Mar 2022 21:50:58 +0000
-Message-ID: <165516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aardvark-dns: 1.0.1 -> 1.0.2
+Date: Wed, 23 Mar 2022 21:50:59 +0000
+Message-ID: <165516.patch.50a78924dbe2@nixpkgs.nixlore.dev>
+In-Reply-To: <165516@nixpkgs.nixlore.dev>
+References: <165516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165516/commits/50a78924dbe23bd3d20e194e1ec4342b5e8545c8
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/containers/aardvark-dns/releases/tag/v1.0.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165516
-base-commit: 1d08ea2bd83abef174fb43cbfb8a856b8ef2ce26
+ pkgs/tools/networking/aardvark-dns/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/networking/aardvark-dns/default.nix b/pkgs/tools/networking/aardvark-dns/default.nix
+index 5d49842237f2..412b3e0349c0 100644
+--- a/pkgs/tools/networking/aardvark-dns/default.nix
++++ b/pkgs/tools/networking/aardvark-dns/default.nix
+@@ -5,26 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "aardvark-dns";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-6O/7GoGH0xNbTfIFeD5VLrifNFpHcxxG0bdq/YQb3Ew=";
++    sha256 = "sha256-d4YSCVZkNung4frgAeP46E9Ptpnu9y0HwmPRADo4t0U=";
+   };
+ 
+-  cargoHash = "sha256-YdHIyCJ00MKH8PL0osOqQIMwaws3+cOUwvhvA8mOp84=";
+-
+-  preBuild = ''
+-    rm build.rs
+-
+-    export \
+-      VERGEN_BUILD_SEMVER="${version}" \
+-      VERGEN_BUILD_TIMESTAMP="$SOURCE_DATE_EPOCH" \
+-      VERGEN_GIT_SHA="${src.rev}" \
+-      VERGEN_RUSTC_HOST_TRIPLE=""
+-  '';
++  cargoHash = "sha256-fu7ZopS55IzzeO7uzLx1wVHQ8A1Ff+9f7FagoZPerxk=";
+ 
+   meta = with lib; {
+     description = "Authoritative dns server for A/AAAA container records";
