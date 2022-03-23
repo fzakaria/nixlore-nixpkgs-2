@@ -1,39 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] essentia-extractor: fix eval on darwin
-Date: Wed, 23 Mar 2022 01:25:34 +0000
-Message-ID: <165352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] essentia-extractor: fix eval on darwin
+Date: Wed, 23 Mar 2022 01:25:35 +0000
+Message-ID: <165352.patch.b7639c40d1f2@nixpkgs.nixlore.dev>
+In-Reply-To: <165352@nixpkgs.nixlore.dev>
+References: <165352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165352/commits/b7639c40d1f249a4961a663d768a2a55e1a052d6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165352
-base-commit: e760d3b61e2092c589d9b7509e431357b0913eef
+ pkgs/tools/audio/essentia-extractor/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/audio/essentia-extractor/default.nix b/pkgs/tools/audio/essentia-extractor/default.nix
+index 63ebbb0ffc0b..4fbdd02e4404 100644
+--- a/pkgs/tools/audio/essentia-extractor/default.nix
++++ b/pkgs/tools/audio/essentia-extractor/default.nix
+@@ -6,22 +6,20 @@ let
+   };
+ 
+   sha_table = {
+-    "x86_64-linux" =
+-      "d9902aadac4f442992877945da2a6fe8d6ea6b0de314ca8ac0c28dc5f253f7d8";
+-    "i686-linux" =
+-      "46deb0a053b4910c4e68737a7b6556ff5360260c8f86652f91a0130445f5c949";
++    "x86_64-linux" = "d9902aadac4f442992877945da2a6fe8d6ea6b0de314ca8ac0c28dc5f253f7d8";
++    "i686-linux" = "46deb0a053b4910c4e68737a7b6556ff5360260c8f86652f91a0130445f5c949";
+   };
+ 
+-  arch = arch_table.${stdenv.system};
+-  sha = sha_table.${stdenv.system};
++  throwSystem = throw "Unsupported system: ${stdenv.system}";
++  arch = arch_table.${stdenv.system} or throwSystem;
+ in
+ stdenv.mkDerivation rec {
+   pname = "essentia-extractor";
+   version = "2.1_beta2";
+ 
+   src = fetchurl {
+-    url = "ftp://ftp.acousticbrainz.org/pub/acousticbrainz/essentia-extractor-v${version}-${arch}.tar.gz";
+-    sha256 = sha;
++    url = "https://ftp.acousticbrainz.org/pub/acousticbrainz/essentia-extractor-v${version}-${arch}.tar.gz";
++    sha256 = sha_table.${stdenv.system} or throwSystem;
+   };
+ 
+   unpackPhase = "unpackFile $src ; export sourceRoot=.";
