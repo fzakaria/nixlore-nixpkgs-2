@@ -1,80 +1,139 @@
 From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pyrevolve: init at 2.2
-Date: Wed, 23 Mar 2022 18:55:05 +0000
-Message-ID: <165484.patch.fa6e7039b7c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] devito: init at unstable-2022-04-22
+Date: Wed, 23 Mar 2022 18:55:06 +0000
+Message-ID: <165484.patch.8fe808d10a12@nixpkgs.nixlore.dev>
 In-Reply-To: <165484@nixpkgs.nixlore.dev>
 References: <165484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484/commits/fa6e7039b7c7bf9832ab6dbd7a40ce2a2c314d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484/commits/8fe808d10a1239af59ede2281d38e2bf31934ec6
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyrevolve/default.nix      | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyrevolve/default.nix
+ .../python-modules/devito/default.nix         | 100 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/development/python-modules/devito/default.nix
 
-diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
+diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
 new file mode 100644
-index 000000000000..418d30a810c4
+index 000000000000..0953cbf9ec75
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyrevolve/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/devito/default.nix
+@@ -0,0 +1,100 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, contexttimer
-+, versioneer
-+, cython
-+, numpy
-+, pytest
++, anytree
++, nbval
++, sympy
++, scipy
++, cached-property
++, psutil
++, py-cpuinfo
++, cgen
++, click
++, multidict
++, distributed
++, pyrevolve
++, codepy
++, pytestCheckHook
++, matplotlib
++, pytest-xdist
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyrevolve";
-+  version = "2.2";
++  pname = "devito";
++  version = "unstable-2022-04-22";
 +
 +  src = fetchFromGitHub {
 +    owner = "devitocodes";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-5a4zvyf2vfz8aI6vFMI2vxekYrcUi/YuPFvZnUOx+Zs=";
++    repo = "devito";
++    rev = "7cb52eded4038c1a0ee92cfd04d3412c48f2fb7c";
++    sha256 = "sha256-QdQRCGmXaubPPnmyJo2ha0mW5P1akRZhXZVW2TNM5yY=";
 +  };
 +
-+  nativeBuildInputs = [ versioneer cython ];
-+  propagatedBuildInputs = [ contexttimer ];
++  postPatch = ''
++    # Removing unecessary dependencies
++    sed -e "s/flake8.*//g" \
++        -e "s/codecov.*//g" \
++        -e "s/pytest.*//g" \
++        -e "s/pytest-runner.*//g" \
++        -e "s/pytest-cov.*//g" \
++        -i requirements.txt
 +
-+  checkInputs = [ pytest numpy ];
-+  # Using approach bellow bcs the tests fail with the pytestCheckHook, throwing the following error
-+  # ImportError: cannot import name 'crevolve' from partially initialized module 'pyrevolve'
-+  # (most likely due to a circular import)
-+  checkPhase = ''
-+    pytest
++    # Relaxing dependencies requirements
++    sed -e "s/>.*//g" \
++        -e "s/<.*//g" \
++        -i requirements.txt
 +  '';
 +
-+  pythonImportsCheck = [ "pyrevolve" ];
++  checkInputs = [ pytestCheckHook pytest-xdist matplotlib ];
++
++  # I've had to disable the following tests since they fail while using nix-build, but they do pass
++  # outside the build. They mostly related to the usage of MPI in a sandboxed environment.
++  disabledTests = [
++    "test_assign_parallel"
++    "test_gs_parallel"
++    "test_if_parallel"
++    "test_if_halo_mpi"
++    "test_cache_blocking_structure_distributed"
++    "test_mpi"
++    "test_codegen_quality0"
++    "test_new_distributor"
++    "test_subdomainset_mpi"
++    "test_init_omp_env_w_mpi"
++    "test_mpi_nocomms"
++  ];
++
++  disabledTestPaths = [
++    "tests/test_pickle.py"
++    "tests/test_benchmark.py"
++    "tests/test_mpi.py"
++    "tests/test_autotuner.py"
++    "tests/test_data.py"
++    "tests/test_dse.py"
++    "tests/test_gradient.py"
++  ];
++
++  propagatedBuildInputs = [
++    anytree
++    cached-property
++    cgen
++    click
++    codepy
++    distributed
++    nbval
++    multidict
++    psutil
++    py-cpuinfo
++    pyrevolve
++    scipy
++    sympy
++  ];
++
++  pythonImportsCheck = [ "devito" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/devitocodes/pyrevolve";
-+    description = "Python library to manage checkpointing for adjoints";
-+    license = licenses.epl10;
++    homepage = "https://www.devitoproject.org/";
++    description = "Code generation framework for automated finite difference computation";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ atila ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 184685a90480..4cf3394323cd 100644
+index 4cf3394323cd..9d3c7ffdf6c1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6349,6 +6349,8 @@ in {
+@@ -2181,6 +2181,8 @@ in {
  
-   pypoolstation = callPackage ../development/python-modules/pypoolstation { };
+   detect-secrets = callPackage ../development/python-modules/detect-secrets { };
  
-+  pyrevolve = callPackage ../development/python-modules/pyrevolve { };
++  devito = callPackage ../development/python-modules/devito { };
 +
-   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };
+   devolo-home-control-api = callPackage ../development/python-modules/devolo-home-control-api { };
  
-   pyrogram = callPackage ../development/python-modules/pyrogram { };
+   devolo-plc-api = callPackage ../development/python-modules/devolo-plc-api { };
