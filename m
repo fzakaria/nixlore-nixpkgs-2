@@ -1,40 +1,80 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnused_422: drop
-Date: Wed, 23 Mar 2022 23:05:02 +0000
-Message-ID: <165526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnused_422: drop
+Date: Wed, 23 Mar 2022 23:05:03 +0000
+Message-ID: <165526.patch.9f69ce405973@nixpkgs.nixlore.dev>
+In-Reply-To: <165526@nixpkgs.nixlore.dev>
+References: <165526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165526/commits/9f69ce405973ba32f07f1607aa3aa83b6adc2192
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 this version was re-introduced in cb70a594cbf6cc097d9ac57d3b036d2418452006
 should not be needed anymore
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165526
-base-commit: c662a1154e57451301d7c09a136329dd67b272a1
+ pkgs/tools/text/gnused/422.nix  | 35 ---------------------------------
+ pkgs/top-level/all-packages.nix |  6 +-----
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/tools/text/gnused/422.nix
+
+diff --git a/pkgs/tools/text/gnused/422.nix b/pkgs/tools/text/gnused/422.nix
+deleted file mode 100644
+index 15e57e319019..000000000000
+--- a/pkgs/tools/text/gnused/422.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchurl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "gnused";
+-  version = "4.2.2";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/sed/sed-${version}.tar.bz2";
+-    sha256 = "f048d1838da284c8bc9753e4506b85a1e0cc1ea8999d36f6995bcb9460cddbd7";
+-  };
+-
+-  configureFlags = lib.optional stdenv.hostPlatform.isMinGW "ac_cv_func__set_invalid_parameter_handler=no";
+-
+-  outputs = [ "out" "info" ];
+-
+-  meta = {
+-    homepage = "https://www.gnu.org/software/sed/";
+-    description = "GNU sed, a batch stream editor";
+-
+-    longDescription = ''
+-      Sed (stream editor) isn't really a true text editor or text
+-      processor.  Instead, it is used to filter text, i.e., it takes
+-      text input and performs some operation (or set of operations) on
+-      it and outputs the modified text.  Sed is typically used for
+-      extracting part of a file using pattern matching or substituting
+-      multiple occurrences of a string within a file.
+-    '';
+-
+-    license = lib.licenses.gpl3Plus;
+-
+-    platforms = lib.platforms.all;
+-    maintainers = [ ];
+-    mainProgram = "sed";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 705900fdbd0e..6d33af2b17ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6164,11 +6164,7 @@ with pkgs;
+ 
+   gnu-pw-mgr = callPackage ../tools/security/gnu-pw-mgr { };
+ 
+-  gnused = if !stdenv.hostPlatform.isWindows
+-    then callPackage ../tools/text/gnused { } # broken on Windows
+-    else gnused_422;
+-  # This is an easy work-around for [:space:] problems.
+-  gnused_422 = callPackage ../tools/text/gnused/422.nix { };
++  gnused = callPackage ../tools/text/gnused { };
+ 
+   gnutar = callPackage ../tools/archivers/gnutar { };
+ 
