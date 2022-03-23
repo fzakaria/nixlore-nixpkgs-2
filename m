@@ -1,138 +1,123 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.tomli: 1.2.2 -> 2.0.1
-Date: Wed, 23 Mar 2022 14:03:59 +0000
-Message-ID: <165452.patch.f4328208135a@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.hatchling: init at 0.18.0
+Date: Wed, 23 Mar 2022 14:04:00 +0000
+Message-ID: <165452.patch.ba276cf1e604@nixpkgs.nixlore.dev>
 In-Reply-To: <165452@nixpkgs.nixlore.dev>
 References: <165452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/f4328208135ae44533b3f69a5dce571c7e850447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165452/commits/ba276cf1e6045782813048441df763d4d26ad31d
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hukkin/tomli/blob/2.0.1/CHANGELOG.md#201
 ---
- .../python-modules/tomli/default.nix          | 29 ++++++-------------
- .../fix-backwards-compatibility-load.patch    | 21 --------------
- .../python-modules/tomli/tests.nix            | 21 --------------
- 3 files changed, 9 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/development/python-modules/tomli/fix-backwards-compatibility-load.patch
- delete mode 100644 pkgs/development/python-modules/tomli/tests.nix
+ .../python-modules/hatchling/default.nix      | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hatchling/default.nix
 
-diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
-index 551655eebf0d..c9c9cb46b2c7 100644
---- a/pkgs/development/python-modules/tomli/default.nix
-+++ b/pkgs/development/python-modules/tomli/default.nix
-@@ -3,6 +3,7 @@
- , callPackage
- , fetchFromGitHub
- , flit-core
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+new file mode 100644
+index 000000000000..b656c64baf91
+--- /dev/null
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -0,0 +1,84 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++
++# runtime
++, editables
++, importlib-metadata # < 3.8
++, packaging
++, pathspec
++, pluggy
++, tomli
++
++# tests
++, build
 +, python
- 
- # important downstream dependencies
- , flit
-@@ -13,40 +14,28 @@
- 
- buildPythonPackage rec {
-   pname = "tomli";
--  version = "1.2.2";
-+  version = "2.0.1";
-   format = "pyproject";
- 
--  outputs = [
--    "out"
--    "testsout"
--  ];
--
-   src = fetchFromGitHub {
-     owner = "hukkin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-oDjpNzWxTaCC1+WyBKrkR6kp90ZomcZQfyW+xKddDoM=";
-+    sha256 = "sha256-v0ZMrHIIaGeORwD4JiBeLthmnKZODK5odZVL0SY4etA=";
-   };
- 
--  patches = [
--    # required for mypy
--    ./fix-backwards-compatibility-load.patch
--  ];
--
-   nativeBuildInputs = [ flit-core ];
- 
--  postInstall = ''
--    mkdir $testsout
--    cp -R benchmark/ pyproject.toml tests/ $testsout/
--  '';
--
-   pythonImportsCheck = [ "tomli" ];
- 
--  # check in passthru.tests.pytest to escape infinite recursion with setuptools-scm
--  doCheck = false;
++, requests
++, toml
++, virtualenv
++}:
++
++let
++  pname = "hatchling";
++  version = "0.18.0";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "ofek";
++    repo = "hatch";
++    rev = "${pname}-v${version}";
++    hash = "sha256-kCaEAM0cY1yQcuHfvnaLs3smN9MKATjrrQTXpCfGmWc=";
++  };
++
++  prePatch = ''
++    cd backend
++  '';
++
++  # listed in backend/src/hatchling/ouroboros.py
++  propagatedBuildInputs = [
++    editables
++    packaging
++    pathspec
++    pluggy
++    tomli
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  pythonImportsCheck = [
++    "hatchling"
++  ];
++
++  # tries to fetch packages from the internet
++  doCheck = false;
++
++  # listed in /backend/tests/downstream/requirements.txt
++  checkInputs = [
++    build
++    packaging
++    requests
++    toml
++    virtualenv
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
 +  checkPhase = ''
 +    runHook preCheck
-+    ${python.interpreter} -m unittest discover
++    ${python.interpreter} tests/downstream/integrate.py
 +    runHook postCheck
 +  '';
++
++  meta = with lib; {
++    description = "Modern, extensible Python build backend";
++    homepage = "https://ofek.dev/hatch/latest/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c502b6751b27..96ee3476ea31 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3692,6 +3692,8 @@ in {
  
-   passthru.tests = {
--    pytest = callPackage ./tests.nix { };
-+    # test downstream dependencies
-     inherit flit black mypy setuptools-scm;
-   };
+   hatasmota = callPackage ../development/python-modules/hatasmota { };
  
-diff --git a/pkgs/development/python-modules/tomli/fix-backwards-compatibility-load.patch b/pkgs/development/python-modules/tomli/fix-backwards-compatibility-load.patch
-deleted file mode 100644
-index edfc2f383495..000000000000
---- a/pkgs/development/python-modules/tomli/fix-backwards-compatibility-load.patch
-+++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/tomli/_parser.py b/tomli/_parser.py
--index 89e81c3..6fb1bfd 100644
----- a/tomli/_parser.py
--+++ b/tomli/_parser.py
--@@ -1,6 +1,6 @@
-- import string
-- from types import MappingProxyType
---from typing import Any, BinaryIO, Dict, FrozenSet, Iterable, NamedTuple, Optional, Tuple
--+from typing import IO, Union, Any, BinaryIO, Dict, FrozenSet, Iterable, NamedTuple, Optional, Tuple
-- import warnings
-- 
-- from tomli._re import (
--@@ -48,7 +48,7 @@ class TOMLDecodeError(ValueError):
--     """An error raised if a document is not valid TOML."""
-- 
-- 
---def load(fp: BinaryIO, *, parse_float: ParseFloat = float) -> Dict[str, Any]:
--+def load(fp: Union[IO, BinaryIO], *, parse_float: ParseFloat = float) -> Dict[str, Any]:
--     """Parse TOML from a binary file object."""
--     s_bytes = fp.read()
--     try:
-diff --git a/pkgs/development/python-modules/tomli/tests.nix b/pkgs/development/python-modules/tomli/tests.nix
-deleted file mode 100644
-index 5d3d67dbd128..000000000000
---- a/pkgs/development/python-modules/tomli/tests.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ buildPythonPackage
--, tomli
--, pytestCheckHook
--, python-dateutil
--}:
--
--buildPythonPackage rec {
--  pname = "tomli-tests";
--  inherit (tomli) version;
--
--  src = tomli.testsout;
--
--  dontBuild = true;
--  dontInstall = true;
--
--  checkInputs = [
--    pytestCheckHook
--    python-dateutil
--    tomli
--  ];
--}
++  hatchling = callPackage ../development/python-modules/hatchling { };
++
+   haversine = callPackage ../development/python-modules/haversine { };
+ 
+   hawkauthlib = callPackage ../development/python-modules/hawkauthlib { };
