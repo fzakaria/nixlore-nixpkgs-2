@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBCDrivers.redshift: init at 1.4.49.1000
-Date: Thu, 24 Mar 2022 15:02:38 +0000
-Message-ID: <156831.c1077727602@nixpkgs.nixlore.dev>
-In-Reply-To: <156831@nixpkgs.nixlore.dev>
-References: <156831@nixpkgs.nixlore.dev>
+Subject: Re: Package pcmemtest
+Date: Thu, 24 Mar 2022 21:23:30 +0000
+Message-ID: <156884.c1078373662@nixpkgs.nixlore.dev>
+In-Reply-To: <156884@nixpkgs.nixlore.dev>
+References: <156884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156831#issuecomment-1077727602
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156884#issuecomment-1078373662
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@evils do you have any interest in finishing this up and/or sending the PR for the package? Or I can leave your commit in there attributed to you at least?
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+This works well enough and I've been on the free-software koolaid again lately so I'd like to see this through if you don't have a burning desire to. :) thanks again for the derivation.
