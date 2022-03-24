@@ -1,27 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Document `_module.args`
-Date: Thu, 24 Mar 2022 13:34:28 +0000
-Message-ID: <165540.rc834312834@nixpkgs.nixlore.dev>
-In-Reply-To: <165540.rc834147893@nixpkgs.nixlore.dev>
-References: <165540@nixpkgs.nixlore.dev> <165540.rc834147893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: cleanup old throw aliases
+Date: Thu, 24 Mar 2022 14:03:16 +0000
+Message-ID: <165550.rc834343336@nixpkgs.nixlore.dev>
+In-Reply-To: <165550.rc834062887@nixpkgs.nixlore.dev>
+References: <165550@nixpkgs.nixlore.dev> <165550.rc834062887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165540#discussion_r834312834
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165550#discussion_r834343336
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -153,8 +154,74 @@ rec {
-> [...]
-> +            '';
-> +            # TODO: Change the type of this option to a submodule with a
-> +            # freeformType, so that individual arguments can be documented
-> +            # separately
-> +            description = ''
-> +              Additional arguments passed to each module in addition to ones
-> +              like <literal>lib</literal>, <literal>config</literal>,
-> +              <literal>pkgs</literal>, <literal>modulesPath</literal> for
+> diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+> @@ -169,8 +169,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+>    xfce4_power_manager = xfce4-power-manager;
+>    xfce4_appfinder = xfce4-appfinder;
+>    xfce4_dev_tools = xfce4-dev-tools;
+> -  xfce4mixer = xfce4-mixer;
+> -  xfce4mixer_pulse = xfce4-mixer-pulse;
 
-I just dropped the `for nixpkgs`. This sentence specifically says "ones like ...", which indicates that it's just an example of some arguments the reader might be familiar with. I think this should be fine
+Yes, they did throw since they pointed to a throw alias
