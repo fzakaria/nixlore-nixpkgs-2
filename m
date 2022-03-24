@@ -1,33 +1,50 @@
-From: "Ashe" <Ashe@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa: Device select Vulkan layer appears to be missing
-Date: Thu, 24 Mar 2022 19:59:54 +0000
-Message-ID: <165616.c1078088908@nixpkgs.nixlore.dev>
-In-Reply-To: <165616@nixpkgs.nixlore.dev>
-References: <165616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stage-2-init: Clean up legacy commands
+Date: Thu, 24 Mar 2022 20:01:10 +0000
+Message-ID: <165684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165616#issuecomment-1078088908
-X-GitHub-Login: Ashe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165684
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So for convenience here's my `configuration.nix` file so you can see what I had: https://github.com/Ashe/dotfiles/blob/c06cdaaebec0666c0cfc74c6d94dda61616f27d0/system/configuration.nix
+###### Description of changes
 
-As for `vulkaninfo` I get this error:
-```
-~
-❯ nix-shell -p vulkan-tools.out --run vulkaninfo
-ERROR: [Loader Message] Code 0 : /nix/store/s88zdqxzw3x3ppxrz1n8b2qpaniz36v4-mesa-21.3.7-drivers/lib/libvulkan_intel.so: undefined symbol: wl_proxy_marshal_flags
-ERROR: [Loader Message] Code 0 : /nix/store/s88zdqxzw3x3ppxrz1n8b2qpaniz36v4-mesa-21.3.7-drivers/lib/libvulkan_radeon.so: undefined symbol: wl_proxy_marshal_flags
-ERROR: [Loader Message] Code 0 : /nix/store/s88zdqxzw3x3ppxrz1n8b2qpaniz36v4-mesa-21.3.7-drivers/lib/libvulkan_lvp.so: undefined symbol: wl_proxy_marshal_flags
-Cannot create Vulkan instance.
-This problem is often caused by a faulty installation of the Vulkan driver or attempting to use a GPU that does not support Vulkan.
-ERROR at /build/source/vulkaninfo/vulkaninfo.h:687:vkCreateInstance failed with ERROR_INCOMPATIBLE_DRIVER
-```
+- `/etc/fstab` is not needed at all, meaning that we don't have to create `/etc` either because it's already being done by the `etc` activation snippet
+- Get rid of `usbfs` which is deprecated and not mounted on modern USB-capable hardware afaic
+- Don't call `hwclock` since that seems to be done by systemd already
+- The regression test proves that everything still works when the `mkswap` is removed
+- Don't create `/bin` and `/home` since the `binsh` and `etc` activation snippets already do this
+- Use `systemd-tmpfiles` for:
+  - Creation of `/etc/nixos`, `/nix/var` `/run/lock`, `/var/db`
+  - Removal of `/etc/mtab*`, `/etc/{group,passwd,shadow}.lock`, `/nix/var/nix/gcroots/tmp`, `/nix/var/nix/temproots` **on boot**
+  - Linking `/etc/mtab` to `/proc/mounts`, `/var/lock` to `/run/lock`, `/nix/var/nix/gcroots/booted-system` to `/run/booted-system`
+  - `/var/log`, `/var/lib`, `/tmp`, `/var/run` are already created by the default systemd tmpfiles rules
 
-Prior to the comment I linked, it was pointed out that I was using `amdvlk` and not `radv` and so I switched. I read the manual and saw that 
+###### Things done
 
-> Adding the amdvlk package to [hardware.opengl.extraPackages](https://nixos.org/manual/nixos/unstable/options.html#opt-hardware.opengl.extraPackages) makes `amdvlk` the default driver and hides `radv` and `lavapipe` from the device list
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → `simple`, `systemd`
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-and so I figured removing `amdvlk` from my configuration would tell my system to use `radv` instead, but it seems that that also means that I'm opening myself up to using `lavapipe` as well, have I done something wrong?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165684
+base-commit: 5fbddc8d5888d7029dfa70b86d44a5e8d075b760
