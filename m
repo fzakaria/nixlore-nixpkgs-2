@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authoscope: 0.8.0 -> 0.8.1
-Date: Thu, 24 Mar 2022 09:03:36 +0000
-Message-ID: <165584.patch.f96f3416bc58@nixpkgs.nixlore.dev>
-In-Reply-To: <165584@nixpkgs.nixlore.dev>
-References: <165584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pika-backup: fix build with meson 0.61
+Date: Thu, 24 Mar 2022 09:05:50 +0000
+Message-ID: <165580.c1077395129@nixpkgs.nixlore.dev>
+In-Reply-To: <165580@nixpkgs.nixlore.dev>
+References: <165580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165584/commits/f96f3416bc58e9a8e72055fda65e480a1e808da4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165580#issuecomment-1077395129
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/authoscope/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://logs.nix.ci/?key=nixos/nixpkgs.165580&attempt_id=be810ee1-078f-4504-b53d-33a8832c38ed
 
-diff --git a/pkgs/tools/security/authoscope/default.nix b/pkgs/tools/security/authoscope/default.nix
-index eafd5ebb7d2f..f21df67035e4 100644
---- a/pkgs/tools/security/authoscope/default.nix
-+++ b/pkgs/tools/security/authoscope/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "authoscope";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11ci38m6d3lj4f0g7cl3dqf10kfk258k2k92phd2nav1my4i90pf";
-+    sha256 = "sha256-SKgb/N249s0+Rb59moBT/MeFb4zAAElCMQJto0diyUk=";
-   };
- 
--  cargoSha256 = "13x7i52i3k88vkfvk2smy2aqfg3na4317scvw7ali1rv545nbxds";
-+  cargoSha256 = "sha256-rSHuKy86iJNLAKSVcb7fn7A/cc75EOc97jGI14EaC6k=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+darwin failure is not related. package is missing meta.platforms and zbus v1.9.1 is linux-specific
+https://docs.rs/zbus/1.9.1/zbus/index.html#fnref1
+https://gitlab.gnome.org/World/pika-backup/-/blob/v0.3.5/Cargo.lock#L1943
