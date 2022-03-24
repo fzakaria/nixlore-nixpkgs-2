@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] Linux 4.4 removal
-Date: Thu, 24 Mar 2022 22:53:10 +0000
-Message-ID: <164569.merged.1648162390@nixpkgs.nixlore.dev>
-In-Reply-To: <164569@nixpkgs.nixlore.dev>
-References: <164569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vim wrapper improvements
+Date: Thu, 24 Mar 2022 23:13:25 +0000
+Message-ID: <164994.rc834806147@nixpkgs.nixlore.dev>
+In-Reply-To: <164994.rc833945104@nixpkgs.nixlore.dev>
+References: <164994@nixpkgs.nixlore.dev> <164994.rc833945104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164569
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164994#discussion_r834806147
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as aca8c45191e4ff0836ef7c8bddcaf07e0ddec953.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+> @@ -404,64 +405,81 @@ rec {
+> [...]
+> +          paths = [ (lib.lowPrio vim) bin ];
+> +        });
+>  
+>      override = f: makeCustomizable (vim.override f);
+>      overrideAttrs = f: makeCustomizable (vim.overrideAttrs f);
+>    };
+>  
+> +  vimWithRC = throw "vimWithRC is deprecated, please use vim.customize instead";
+
+Added release notes.
