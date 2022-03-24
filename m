@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma: 0.4.2 -> 0.4.3
-Date: Thu, 24 Mar 2022 12:23:47 +0000
-Message-ID: <165604.patch.3236b56223ff@nixpkgs.nixlore.dev>
-In-Reply-To: <165604@nixpkgs.nixlore.dev>
-References: <165604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efm-langserver: 0.0.41 -> 0.0.42
+Date: Thu, 24 Mar 2022 12:30:32 +0000
+Message-ID: <165603.r920191506@nixpkgs.nixlore.dev>
+In-Reply-To: <165603@nixpkgs.nixlore.dev>
+References: <165603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165604/commits/3236b56223ff2d1e8f5312e7b2656fde26da161a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165603#pullrequestreview-920191506
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysigma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index be35230dbd6b..cd3e9ed88595 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma";
--  version = "0.4.2";
-+  version = "0.4.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma";
-     rev = "v${version}";
--    hash = "sha256-0k6m86RQoP4QTuxmCWBpxiGqaJt3alOLS5BAuOFwdb4=";
-+    hash = "sha256-NE6XmylUc3MeDRMOJo51jtb6J0Vi9tDT6tbYBepDsvw=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
