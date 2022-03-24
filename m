@@ -1,39 +1,95 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/46] ocamlPackages.duff: 0.4 -> 0.5
-Date: Thu, 24 Mar 2022 17:37:12 +0000
-Message-ID: <165661.patch.c6fa31b6ea2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/46] ocamlPackages.functoria: 3.1.1 -> 4.1.1
+Date: Thu, 24 Mar 2022 17:37:13 +0000
+Message-ID: <165661.patch.75ea005e19f5@nixpkgs.nixlore.dev>
 In-Reply-To: <165661@nixpkgs.nixlore.dev>
 References: <165661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/c6fa31b6ea2e7b33d8174594ff62fcf6583bb984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/75ea005e19f5efc35c5f00f8727b891b5d44da90
 X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/duff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/functoria/default.nix       | 24 ++++++++-----------
+ .../ocaml-modules/functoria/runtime.nix       | 15 ++++++++----
+ 2 files changed, 20 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/duff/default.nix b/pkgs/development/ocaml-modules/duff/default.nix
-index a57f8564d9e1..9309d39b87f6 100644
---- a/pkgs/development/ocaml-modules/duff/default.nix
-+++ b/pkgs/development/ocaml-modules/duff/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
+index 4f1083203997..6c0978ee37be 100644
+--- a/pkgs/development/ocaml-modules/functoria/default.nix
++++ b/pkgs/development/ocaml-modules/functoria/default.nix
+@@ -1,29 +1,25 @@
+-{ lib, fetchurl, buildDunePackage, alcotest, cmdliner
+-, rresult, astring, fmt, ocamlgraph, logs, bos, fpath, ptime
++{ lib, buildDunePackage, alcotest, cmdliner
++, rresult, astring, fmt, logs, bos, fpath, ptime, emile
++, uri, functoria-runtime
+ }:
  
- buildDunePackage rec {
-   pname = "duff";
--  version = "0.4";
-+  version = "0.5";
+-buildDunePackage rec {
++buildDunePackage {
+   pname   = "functoria";
+-  version = "3.1.1";
++  inherit (functoria-runtime) version src;
  
-   useDune2 = true;
+-  useDune2 = true;
++  duneVersion = "3";
  
-   src = fetchurl {
--    url = "https://github.com/mirage/duff/releases/download/v${version}/duff-v${version}.tbz";
--    sha256 = "4795e8344a2c2562e0ef6c44ab742334b5cd807637354715889741b20a461da4";
-+    url = "https://github.com/mirage/duff/releases/download/v${version}/duff-${version}.tbz";
-+    sha256 = "sha256-0eqpfPWNOHYjkcjXRnZUTUFF0/L9E+TNoOqKCETN5hI=";
+-  minimumOCamlVersion = "4.04";
++  minimumOCamlVersion = "4.08";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+-    sha256 = "0bihxbq16zwsi7frk4b8wz8993mvy2ym3n6288jhv0n0gb7c2f7m";
+-  };
+ 
+-  propagatedBuildInputs = [ cmdliner rresult astring fmt ocamlgraph logs bos fpath ptime ];
+-  checkInputs = [ alcotest ];
++  propagatedBuildInputs = [ cmdliner rresult astring fmt logs bos fpath ptime uri emile ];
++  checkInputs = [ alcotest functoria-runtime ];
+ 
+   doCheck = true;
+ 
+   meta = with lib; {
+     description = "A DSL to organize functor applications";
+-    homepage    = "https://github.com/mirage/functoria";
+-    license     = licenses.isc;
+     maintainers = [ maintainers.vbgl ];
++    inherit (functoria-runtime.meta) homepage license;
    };
+ }
+diff --git a/pkgs/development/ocaml-modules/functoria/runtime.nix b/pkgs/development/ocaml-modules/functoria/runtime.nix
+index 2ba13ce87389..d08561701331 100644
+--- a/pkgs/development/ocaml-modules/functoria/runtime.nix
++++ b/pkgs/development/ocaml-modules/functoria/runtime.nix
+@@ -1,17 +1,22 @@
+-{ lib, buildDunePackage, functoria, cmdliner, fmt, alcotest }:
++{ lib, fetchurl, buildDunePackage, cmdliner, fmt, alcotest }:
  
-   propagatedBuildInputs = [ stdlib-shims bigarray-compat fmt ];
+-buildDunePackage {
++buildDunePackage rec {
+   pname = "functoria-runtime";
++  version = "4.1.1";
+ 
+-  inherit (functoria) version useDune2 src;
++  src = fetchurl {
++    url = "https://github.com/mirage/mirage/releases/download/v${version}/mirage-${version}.tbz";
++    sha256 = "sha256-Os5Mj9MybpWg8rfrerB7HZ82433hsAZsrifTa0/FhxU=";
++  };
+ 
+   propagatedBuildInputs = [ cmdliner fmt ];
+-  checkInputs = [ alcotest functoria];
++  checkInputs = [ alcotest ];
+   doCheck = true;
+ 
+   meta = with lib; {
+-    inherit (functoria.meta) homepage license;
+     description = "Runtime support library for functoria-generated code";
++    homepage    = "https://github.com/mirage/mirage";
++    license     = licenses.isc;
+     maintainers = [ maintainers.sternenseemann ];
+   };
+ }
