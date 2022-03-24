@@ -1,21 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: autoPatchelfHook / fixDarwinDylibNames only on Linux / Darwin
-Date: Thu, 24 Mar 2022 18:01:28 +0000
-Message-ID: <163924.c1077895443@nixpkgs.nixlore.dev>
-In-Reply-To: <163924@nixpkgs.nixlore.dev>
-References: <163924@nixpkgs.nixlore.dev>
+Subject: Re: graylog : the system group graylog is not created by the nixos module
+Date: Thu, 24 Mar 2022 20:13:55 +0000
+Message-ID: <163571.closed.1648152835@nixpkgs.nixlore.dev>
+In-Reply-To: <163571@nixpkgs.nixlore.dev>
+References: <163571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163924#issuecomment-1077895443
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163571
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have some logs for these? I can sadly only test x86_64-darwin.
-
-Result of `nixpkgs-review pr 163924` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- libcxx
+Closed.
