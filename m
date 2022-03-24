@@ -1,41 +1,35 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xh: install manpages, docs
-Date: Thu, 24 Mar 2022 20:56:36 +0000
-Message-ID: <165696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xh: install manpages, docs
+Date: Thu, 24 Mar 2022 20:56:37 +0000
+Message-ID: <165696.patch.eb7d3b1ddd0f@nixpkgs.nixlore.dev>
+In-Reply-To: <165696@nixpkgs.nixlore.dev>
+References: <165696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165696/commits/eb7d3b1ddd0f66b508747615df1251b5add43435
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-* Install manpages (actually one manpage, xhs is symlink)
-* Install README and CHANGELOG to `share/doc`. This is what [upstream's deb package does](https://github.com/ducaale/xh/blob/v0.15.0/Cargo.toml#L81-L82).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This corresponds to what the upstream's deb package contains
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165696
-base-commit: f338d0737c08196cd7e2930b5cb0a906e76b47c5
+ pkgs/tools/networking/xh/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/networking/xh/default.nix b/pkgs/tools/networking/xh/default.nix
+index 2a5708c8d052..13f470c327a0 100644
+--- a/pkgs/tools/networking/xh/default.nix
++++ b/pkgs/tools/networking/xh/default.nix
+@@ -38,6 +38,11 @@ rustPlatform.buildRustPackage rec {
+       --fish completions/xh.fish \
+       --zsh completions/_xh
+ 
++    installManPage doc/xh.1
++    ln -s $out/share/man/man1/xh.1 $out/share/man/man1/xhs.1
++
++    install -m444 -Dt $out/share/doc/xh README.md CHANGELOG.md
++
+     # https://github.com/ducaale/xh#xh-and-xhs
+     ln -s $out/bin/xh $out/bin/xhs
+   '';
