@@ -1,35 +1,43 @@
-From: "Willi Ballenthin" <willi.ballenthin@gmail.com>
+From: "williballenthin" <williballenthin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unicorn: fix build on aarch64-darwin
-Date: Thu, 24 Mar 2022 19:31:41 +0000
-Message-ID: <165680.patch.f318d3b5605a@nixpkgs.nixlore.dev>
-In-Reply-To: <165680@nixpkgs.nixlore.dev>
-References: <165680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.capstone: fix build on aarch64-darwin
+Date: Thu, 24 Mar 2022 19:32:24 +0000
+Message-ID: <165681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165680/commits/f318d3b5605aaed8b2ee8ba645656fc4f65cfd41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165681
 X-GitHub-Login: williballenthin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #165181
----
- pkgs/development/python-modules/unicorn/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+closes #165679
 
-diff --git a/pkgs/development/python-modules/unicorn/default.nix b/pkgs/development/python-modules/unicorn/default.nix
-index 1f2876bdc693..8a568a47c0e4 100644
---- a/pkgs/development/python-modules/unicorn/default.nix
-+++ b/pkgs/development/python-modules/unicorn/default.nix
-@@ -20,7 +20,10 @@ buildPythonPackage rec {
-   '';
- 
-   # needed on non-x86 linux
--  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ];
-+  setupPyBuildFlags = lib.optionals stdenv.isLinux [ "--plat-name" "linux" ]
-+                   # aarch64 only available from MacOS SDK 11 onwards, so fix the version tag.
-+                   # otherwise, bdist_wheel may detect "macosx_10_6_arm64" which doesn't make sense.
-+                   ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ "--plat-name" "macosx_11_0" ];
- 
-   propagatedBuildInputs = [
-     setuptools
+###### Description of changes
+
+fixes build on python package capstone on aarch64-darwin due to incorrect MacOS SDK tag being chosen.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165681
+base-commit: f76dd8bd24b3e3017980afa63fa07f9162f681d7
