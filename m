@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joker: 0.18.0 -> 1.0.0
+Subject: [PATCH 1/1] opera: 84.0.4316.31 -> 84.0.4316.42
 Date: Thu, 24 Mar 2022 16:52:33 +0000
-Message-ID: <165646.patch.b0a6341bb7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <165646@nixpkgs.nixlore.dev>
-References: <165646@nixpkgs.nixlore.dev>
+Message-ID: <165647.patch.86779b82ab5e@nixpkgs.nixlore.dev>
+In-Reply-To: <165647@nixpkgs.nixlore.dev>
+References: <165647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165646/commits/b0a6341bb7ba2205d1de1c4cd99ac3272b36a16d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165647/commits/86779b82ab5ed615e22a941352f4e215b293d4fd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/joker/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index 141bda75fa88..ae408f5fec5e 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index bd7d42777f5d..7c37531263fb 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -50,11 +50,11 @@ let
+ in stdenv.mkDerivation rec {
  
- buildGoModule rec {
-   pname = "joker";
--  version = "0.18.0";
-+  version = "1.0.0";
+   pname = "opera";
+-  version = "84.0.4316.31";
++  version = "84.0.4316.42";
  
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "candid82";
-     repo = "joker";
--    sha256 = "sha256-Iia4sl8lRTpek5aZvQW/yy+TnMq5KNJH+pBnksqL/G0=";
-+    sha256 = "sha256-SlkhxALJwrZ/DOuBbqjb+wHEfT5mhd3lSD6E0geFP4Y=";
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    sha256 = "sha256-ypSnarhtJNQn3yOtydjmf6WmHAYbOfMg3xatCxTfIMY=";
++    sha256 = "sha256-ZjVuw30YfHQ69BVxPvIde6VuOcqtnXrGwhZpA26vLpw=";
    };
  
-   vendorSha256 = "sha256-AYoespfzFLP/jIIxbw5K653wc7sSfLY8K7di8GZ64wA=";
+   unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
