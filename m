@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pipewire: 0.3.45 -> 0.3.48
-Date: Wed, 23 Mar 2022 21:44:44 +0000
-Message-ID: <160482.rc833748241@nixpkgs.nixlore.dev>
+Date: Thu, 24 Mar 2022 02:25:53 +0000
+Message-ID: <160482.rc833863602@nixpkgs.nixlore.dev>
 In-Reply-To: <160482.rc827182135@nixpkgs.nixlore.dev>
 References: <160482@nixpkgs.nixlore.dev> <160482.rc827182135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160482#discussion_r833748241
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160482#discussion_r833863602
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    }
 > +  ],
 
-Either way, #165125 addresses this.
+Yeah, sorry, the error turned out to be a different issue caused by stale symlinks.
