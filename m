@@ -1,34 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: allow booting VM with the custom kernel
-Date: Thu, 24 Mar 2022 16:17:45 +0000
-Message-ID: <165583.rc834490948@nixpkgs.nixlore.dev>
-In-Reply-To: <165583.patch.6af3e61632c6@nixpkgs.nixlore.dev>
-References: <165583@nixpkgs.nixlore.dev> <165583.patch.6af3e61632c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrus: 477 -> 478
+Date: Thu, 24 Mar 2022 16:25:50 +0000
+Message-ID: <165643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165583#discussion_r834490948
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165643
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -854,7 +854,7 @@ in
->          "-device virtio-gpu-pci" "-device usb-ehci,id=usb0" "-device usb-kbd" "-device usb-tablet"
->        ])
->        (mkIf (!cfg.useBootLoader) [
-> -        "-kernel ${config.system.build.toplevel}/kernel"
-> +        "-kernel \${QEMU_KERNEL_${config.system.name}:-${config.system.build.toplevel}/kernel}"
+###### Description of changes
 
- - Let's make clear that this isn't qemu behavior.
- - Make sure we don't break on `-` or other funny characters.
+Weekly update of hydrus,
+Backported due to hydrus not supporting big leaps of upgrades and to maintain api compatability with the Public Tag Repository
 
-```suggestion
-        "-kernel \${NIXPKGS_QEMU_KERNEL_${config.system.name}:-${config.system.build.toplevel}/kernel}"
-```
+###### Things done
 
-Maybe add something like this?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-lib.strings.sanitizeEnvironmentVariableName = lib.strings.stringAsChars (x: if builtins.match "[a-zA-Z0-9_]" x != null then x else "_")
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165643
+base-commit: 6af081ad335ae73b41217d2c5b3bdf0acc30aaa5
