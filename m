@@ -1,70 +1,41 @@
-From: "Hollow Man" <hollowman@opensuse.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-pdf: init at 0.1.2
-Date: Thu, 24 Mar 2022 07:32:27 +0000
-Message-ID: <165572.patch.54f4ad8cdb31@nixpkgs.nixlore.dev>
-In-Reply-To: <165572@nixpkgs.nixlore.dev>
-References: <165572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 1.4.3 -> 1.4.4
+Date: Thu, 24 Mar 2022 07:32:31 +0000
+Message-ID: <165573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165572/commits/54f4ad8cdb310acf0c43a3a49930768ea4705616
-X-GitHub-Login: HollowMan6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165573
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Hollow Man <hollowman@opensuse.org>
----
- pkgs/tools/text/mdbook-pdf/default.nix | 28 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  4 ++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/text/mdbook-pdf/default.nix
+https://github.com/containers/crun/releases/tag/1.4.4
 
-diff --git a/pkgs/tools/text/mdbook-pdf/default.nix b/pkgs/tools/text/mdbook-pdf/default.nix
-new file mode 100644
-index 000000000000..8c21f50b1d7e
---- /dev/null
-+++ b/pkgs/tools/text/mdbook-pdf/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenv, fetchCrate, rustPlatform, pkg-config, openssl, CoreServices }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "mdbook-pdf";
-+  version = "0.1.2";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "1ibmn8x9kyfd058hsyah2ggyzpahzf2w2qjn6rs9qv8mr3bvc0pv";
-+  };
-+
-+  cargoSha256 = "0k47a5yqnjjc599vgk39ijy6fm62rr8xarvz37g0c7fx9cljhihz";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ CoreServices ];
-+
-+  # No test.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A backend for mdBook written in Rust for generating PDF";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ hollowman6 ];
-+    homepage = "https://github.com/HollowMan6/mdbook-pdf";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 705900fdbd0e..ff88a54f290f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7375,6 +7375,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
-+  mdbook-pdf = callPackage ../tools/text/mdbook-pdf {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
-+
-   mdbook-plantuml = callPackage ../tools/text/mdbook-plantuml {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165573
+base-commit: e9aa17c9f09ef2049bb33067f0e0a456b12a2b66
