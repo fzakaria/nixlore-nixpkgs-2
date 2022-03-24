@@ -1,82 +1,66 @@
-From: "5aaee9" <5aaee9@users.noreply.github.com>
+From: "5aaee9" <jiduye@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] teleport: fix exec srv command not found
-Date: Thu, 24 Mar 2022 09:56:54 +0000
-Message-ID: <165588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] teleport: fix exec srv command not found
+Date: Thu, 24 Mar 2022 09:56:55 +0000
+Message-ID: <165588.patch.26532a327943@nixpkgs.nixlore.dev>
+In-Reply-To: <165588@nixpkgs.nixlore.dev>
+References: <165588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165588/commits/26532a327943401cb34da0d4d8965fee1aa4b8dd
 X-GitHub-Login: 5aaee9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Exec commands using teleport will result command not found because it's hardcoded PATH env.
-
-This patch add `/run/current-system/sw/bin` to default run path
-
-Before Patch
-```bash
-ssh root@somehost.teleport -- whoami
-fish: Unknown command: mktemp
-/nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/share/fish/functions/psub.fish (line 1):
-mktemp $tmpdir/.psub.XXXXXXXXXX
-^
-in command substitution
-	called on line 37 of file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/share/fish/functions/psub.fish
-in function 'psub'
-	called on line 1 of file -
-in command substitution
-	called on line 1 of file -
-from sourcing file -
-	called on line 12 of file /etc/fish/config.fish
-from sourcing file /etc/fish/config.fish
-	called on line 43 of file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
-from sourcing file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
-	called during startup
-/nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/share/fish/functions/psub.fish (line 37): Unknown command
-        set filename (mktemp $tmpdir/.psub.XXXXXXXXXX)
-                     ^
-in function 'psub'
-	called on line 1 of file -
-in command substitution
-	called on line 1 of file -
-from sourcing file -
-	called on line 12 of file /etc/fish/config.fish
-from sourcing file /etc/fish/config.fish
-	called on line 43 of file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
-from sourcing file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
-	called during startup
-fish: Unknown command: whoami
-```
-After this patch
-```
-ssh root@somehost.teleport -- whoami
-root
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165588
-base-commit: 7ba956b497b851fc8e247be731b176328f292a91
+ .../0001-fix-add-nix-path-to-exec-env.patch   | 28 +++++++++++++++++++
+ pkgs/servers/teleport/default.nix             |  1 +
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/teleport/0001-fix-add-nix-path-to-exec-env.patch
+
+diff --git a/pkgs/servers/teleport/0001-fix-add-nix-path-to-exec-env.patch b/pkgs/servers/teleport/0001-fix-add-nix-path-to-exec-env.patch
+new file mode 100644
+index 000000000000..ca14bd1672ef
+--- /dev/null
++++ b/pkgs/servers/teleport/0001-fix-add-nix-path-to-exec-env.patch
+@@ -0,0 +1,28 @@
++From e3651ca79c0edb66c04e0d3381f3b0b6f76d37d2 Mon Sep 17 00:00:00 2001
++From: 5aaee9 <jiduye@gmail.com>
++Date: Thu, 24 Mar 2022 17:34:38 +0800
++Subject: [PATCH] fix: add nix path to exec env
++
++---
++ lib/srv/exec.go | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/lib/srv/exec.go b/lib/srv/exec.go
++index 253fbafef..815a2e1e0 100644
++--- a/lib/srv/exec.go
+++++ b/lib/srv/exec.go
++@@ -41,9 +41,9 @@ import (
++ )
++ 
++ const (
++-	defaultPath          = "/bin:/usr/bin:/usr/local/bin:/sbin"
+++	defaultPath          = "/bin:/usr/bin:/usr/local/bin:/sbin:/run/current-system/sw/bin"
++ 	defaultEnvPath       = "PATH=" + defaultPath
++-	defaultRootPath      = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+++	defaultRootPath      = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin"
++ 	defaultEnvRootPath   = "PATH=" + defaultRootPath
++ 	defaultTerm          = "xterm"
++ 	defaultLoginDefsPath = "/etc/login.defs"
++-- 
++2.32.0 (Apple Git-132)
++
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index ac57cc51339f..9f1348fff19f 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -60,6 +60,7 @@ buildGoModule rec {
+     ./tsh.patch
+     # https://github.com/NixOS/nixpkgs/issues/132652
+     ./test.patch
++    ./0001-fix-add-nix-path-to-exec-env.patch
+   ];
+ 
+   # Reduce closure size for client machines
