@@ -1,48 +1,37 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 29.4.4 -> 29.4.5
-Date: Thu, 24 Mar 2022 21:29:04 +0000
-Message-ID: <165703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 29.4.4 -> 29.4.5
+Date: Thu, 24 Mar 2022 21:29:05 +0000
+Message-ID: <165703.patch.e0b1208a35b1@nixpkgs.nixlore.dev>
+In-Reply-To: <165703@nixpkgs.nixlore.dev>
+References: <165703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165703/commits/e0b1208a35b1ca609703b463cd11c27454fe2ac0
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> Fixed several application crash scenarios. DiD
-> Fixed a number of thread locking/mutex issues. DiD
-> Fixed a leak of content types due to inconsistent error reporting. (CVE-2022-22760)
-> Fixed an issue with iframe sandboxing not being properly applied. (CVE-2022-22759)
-> Fixed a potential leak of bookmarks from the exported bookmarks file if it included a malicious bookmarklet.
-> Fixed an issue with drag-and-drop. (CVE-2022-22756)
-> Fixed a potential crash due to truncated WAV files.
-> Fixed a memory safety issue with XSLT. (CVE-2022-26485)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165703
-base-commit: 6a1cb83b419afb4e3f5ed92cabe56f2d9f514d9f
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index e33ff3f3ca6e..0a0a7f341c06 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -44,12 +44,12 @@ assert with lib.strings; (
+ 
+ stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "29.4.4";
++  version = "29.4.5";
+ 
+   src = fetchzip {
+     name = "${pname}-${version}";
+     url = "http://archive.palemoon.org/source/${pname}-${version}.source.tar.xz";
+-    sha256 = "sha256-0R0IJd4rd7NqnxQxkHSx10cNlwECqpKgJnlfYAMx4wc=";
++    sha256 = "sha256-ls4uhfFaiFHkmAVbwwBenm71sNm6Tql2tMpzk9D2b5Y=";
+   };
+ 
+   nativeBuildInputs = [
