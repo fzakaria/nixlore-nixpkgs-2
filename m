@@ -1,46 +1,28 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "barinov274" <barinov274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sound-juicer: fix build with meson 0.61
-Date: Thu, 24 Mar 2022 06:31:25 +0000
-Message-ID: <165566.patch.bd9d63f76732@nixpkgs.nixlore.dev>
-In-Reply-To: <165566@nixpkgs.nixlore.dev>
-References: <165566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unigine-heaven: init at 4.0
+Date: Thu, 24 Mar 2022 06:48:34 +0000
+Message-ID: <165567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165566/commits/bd9d63f767324a845bb1e711462d231ef9571138
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165567
+X-GitHub-Login: barinov274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sound-juicer/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/sound-juicer/default.nix b/pkgs/applications/audio/sound-juicer/default.nix
-index c03b48c436bf..f162dcd045d8 100644
---- a/pkgs/applications/audio/sound-juicer/default.nix
-+++ b/pkgs/applications/audio/sound-juicer/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -28,6 +29,15 @@ stdenv.mkDerivation rec {
-     sha256 = "08d5d81rz9sj3m5paw8fwbgxmhlbr7bcjdzpmzj832qvg8smydxf";
-   };
- 
-+  patches = [
-+    # Fix build with meson 0.61
-+    # data/meson.build:2:5: ERROR: Function does not take positional arguments.
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/sound-juicer/-/commit/9f97ca1faca396099f52264a9729aa355f8d122e.patch";
-+      sha256 = "8JllVSQgI7KiBI5WP6QtXRiggYuD89NSJJp1hP4Dbao=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+I want to add a new package. It's Unigine Heaven benchmarking GPU tool.
+
+###### Motivation for this change
+I want to add a new package. It's Unigine Heaven benchmarking GPU tool. People will be able to install this benchmarking tool on nixos.
+
+###### Things done
+unigine_heaven.nix downloads the program from official site and unpacks it. Then applies autopatchelfhook and creates an executable file in $out/bin to add to environment
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165567
+base-commit: 7e0a1f2eec0ec1d16ae4f004c90a14d08647c559
