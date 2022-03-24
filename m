@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ramirez7" <ramirez7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Thu, 24 Mar 2022 17:28:28 +0000
-Message-ID: <164943.rc834558471@nixpkgs.nixlore.dev>
-In-Reply-To: <164943.rc833221929@nixpkgs.nixlore.dev>
-References: <164943@nixpkgs.nixlore.dev> <164943.rc833221929@nixpkgs.nixlore.dev>
+Subject: Re: sfxr and sfxr-qt segfault when the gui is run
+Date: Thu, 24 Mar 2022 17:43:04 +0000
+Message-ID: <165010.c1077878891@nixpkgs.nixlore.dev>
+In-Reply-To: <165010@nixpkgs.nixlore.dev>
+References: <165010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r834558471
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165010#issuecomment-1077878891
+X-GitHub-Login: ramirez7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -0,0 +1,379 @@
-> [...]
-> +      # we isolate for switch-root. Use a dummy package so that
-> +      # generateUnits will generate drop-ins instead of unit files.
-> +      packages = [(pkgs.runCommand "dummy" {} ''
-> +        mkdir -p $out/etc/systemd/system
-> +        touch $out/etc/systemd/system/systemd-{makefs,growfs}@.service
-> +      '')];
-> +      services."systemd-makefs@".unitConfig.IgnoreOnIsolate = true;
-> +      services."systemd-growfs@".unitConfig.IgnoreOnIsolate = true;
-
-There is a comment, and I'm not sure what this has to do with #165649?
+@fgaz FYI I ran into this recently after bumping `sfxr-qt` as well. [Deleting `~/.cache/sfxr-qt` fixed the issue.](https://github.com/NixOS/nixpkgs/issues/127324#issuecomment-905900258) Must be some sort of Qt caching? I'm not too familiar with Qt.
