@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyspnego: 0.3.1 -> 0.4.0
-Date: Thu, 24 Mar 2022 09:15:11 +0000
-Message-ID: <160440.closed.1648113311@nixpkgs.nixlore.dev>
-In-Reply-To: <160440@nixpkgs.nixlore.dev>
-References: <160440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
+Date: Thu, 24 Mar 2022 13:45:33 +0000
+Message-ID: <160343.rc834324021@nixpkgs.nixlore.dev>
+In-Reply-To: <160343@nixpkgs.nixlore.dev>
+References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160440
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#discussion_r834324021
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+> @@ -41,11 +41,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "shotwell";
+> -  version = "0.30.14";
+> +  version = "0.31.3";
+
+Looks like we are reverting #141605, shall we update the versionPolicy (update script) again?
