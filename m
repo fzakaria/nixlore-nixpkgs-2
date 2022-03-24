@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnused_422: drop
-Date: Thu, 24 Mar 2022 12:40:21 +0000
-Message-ID: <165526.merged.1648125621@nixpkgs.nixlore.dev>
-In-Reply-To: <165526@nixpkgs.nixlore.dev>
-References: <165526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: wrap pipewire-pulse with pulseaudio
+Date: Thu, 24 Mar 2022 12:44:41 +0000
+Message-ID: <165125.c1077588892@nixpkgs.nixlore.dev>
+In-Reply-To: <165125@nixpkgs.nixlore.dev>
+References: <165125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165526
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165125#issuecomment-1077588892
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42778c739f41df8ce9ed26648190241f28a54c2c.
+I mean the library provided by the `libpulseaudio` package is already contained in the `pulseaudio` package, no? So there is no point in having it twice in pipewire. While you are right that the disk space question is likely negligible, it still does still ever so slightly add to the closure size. But more importantly it makes maintaining the pipewire package more confusing to have two almost-but-not-quite identical dependencies.
