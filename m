@@ -1,51 +1,49 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lfimg: init at 87b1f6b
-Date: Thu, 24 Mar 2022 15:10:59 +0000
-Message-ID: <165544.rc834419211@nixpkgs.nixlore.dev>
-In-Reply-To: <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
-References: <165544@nixpkgs.nixlore.dev> <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: 20211018 -> 20220223
+Date: Thu, 24 Mar 2022 15:20:57 +0000
+Message-ID: <165216.c1077747874@nixpkgs.nixlore.dev>
+In-Reply-To: <165216@nixpkgs.nixlore.dev>
+References: <165216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544#discussion_r834419211
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165216#issuecomment-1077747874
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lfimg/default.nix b/pkgs/tools/misc/lfimg/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  dontBuild = true;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm755 lfrun $out/bin/lfrun
+Build sandbox does not have `/usr/bin/env` or `python3`, you need to patch the script:
 
-You'll want to provide and patch `cleaner` and `preview` too.
-
-I'd put `cleaner` and `preview` in `$out/usr/share/lfimg/` rather than `$out/bin`
-
-you might also want to add 
-
-`$out/usr/share/lfimg/lfrc` with these contents:
-
+```patch
+diff --git a/pkgs/data/themes/arc/default.nix b/pkgs/data/themes/arc/default.nix
+index ae3c333ab27..78c1bb2cfef 100644
+--- a/pkgs/data/themes/arc/default.nix
++++ b/pkgs/data/themes/arc/default.nix
+@@ -3,6 +3,7 @@
+ , sassc
+ , meson
+ , ninja
++, python3
+ , pkg-config
+ , gtk3
+ , glib
+@@ -34,6 +35,7 @@ stdenv.mkDerivation rec {
+     inkscape
+     gtk3
+     glib # for glib-compile-resources
++    python3
+   ];
+ 
+   propagatedUserEnvPkgs = [
+@@ -41,6 +43,10 @@ stdenv.mkDerivation rec {
+     gtk-engine-murrine
+   ];
+ 
++  postPatch = ''
++    patchShebangs meson/install-file.py
++  '';
++
+   preBuild = ''
+     # Shut up inkscape's warnings about creating profile directory
+     export HOME="$NIX_BUILD_ROOT"
 ```
-set previewer $out/usr/share/lfimg/preview
-set cleaner $out/usr/share/lfimg/cleaner
-```
-
-but with the literal path of $out so:
-
-```
-echo "set previewer $out/usr/share/lfimg/preview" > "$out/usr/share/lfimg/lfrc"
-echo "set cleaner $out/usr/share/lfimg/cleaner" >> "$out/usr/share/lfimg/lfrc"
-```
-
-Maybe put in the description there's some extra installation steps they might need to do
-
----
-
-I looked for a way to set that config via the cli or env vars. Although `lf` seems to add together multiple configurations. We could patch lf to also look at our `$out/usr/share/lfimg/lfrc` config :thinking:
