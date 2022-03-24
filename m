@@ -1,72 +1,41 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "janisz" <janisz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GraalVM builds broken for x86_64-darwin on unstable
-Date: Thu, 24 Mar 2022 18:39:11 +0000
-Message-ID: <165670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube-linter: 0.2.5 -> 0.2.6
+Date: Thu, 24 Mar 2022 18:44:39 +0000
+Message-ID: <165671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165670
-X-GitHub-Login: whentze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165671
+X-GitHub-Login: janisz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-On current nixpkgs unstable, GraalVM 11 and 17 both fail to build for darwin.
-Since this is a build dependency of several other packages like `babashka` and `clj-kondo`, these are also broken.
+https://github.com/stackrox/kube-linter/releases/tag/0.2.6
 
-We have bisected nixpkgs and found that the regression was likely introduced in https://github.com/NixOS/nixpkgs/pull/149731
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be a Mac
-2. `nix-build -A graalvm11-ce https://github.com/nixos/nixpkgs/tarball/12e48068a5aa63a3965d9a0c65409c875c5877c4`
-
-### Expected behavior
-The build should succeed
-
-### Screenshots
-Error message from the build:
-```
-patching script interpreter paths in /nix/store/mh8g4k1azqa8xx6mnlcfknckdhaybx1i-graalvm11-ce-lib
-Traceback (most recent call last):
-  File "/nix/store/0jzc88szm7fsjrhzs7jbcj4ini24sj9f-auto-patchelf.py", line 322, in <module>
-    with open_elf(interpreter_path) as interpreter:
-  File "/nix/store/3j4k5ja8zpr7v5xiyfgjwjb8qnl4iycv-python3-3.9.10/lib/python3.9/contextlib.py", line 119, in __enter__
-    return next(self.gen)
-  File "/nix/store/0jzc88szm7fsjrhzs7jbcj4ini24sj9f-auto-patchelf.py", line 26, in open_elf
-    yield ELFFile(stream)
-  File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/elf/elffile.py", line 73, in __init__
-    self._identify_file()
-  File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/elf/elffile.py", line 482, in _identify_file
-    elf_assert(magic == b'\x7fELF', 'Magic number does not match')
-  File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/common/utils.py", line 77, in elf_assert
-    _assert_with_exception(cond, msg, ELFError)
-  File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/common/utils.py", line 114, in _assert_with_exception
-    raise exception_type(msg)
-elftools.common.exceptions.ELFError: Magic number does not match
-```
-### Additional context
-
-The builds are failing on Hydra too:
-
-https://hydra.nixos.org/job/nixpkgs/trunk/graalvm11-ce.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/graalvm17-ce.x86_64-darwin
-
-#163924 Looks like it may be related to this.
-
-### Notify maintainers
-Author of #149731:
-@layus
-
-GraalVM package maintainers:
-@bandresen
-@volth
-@hlolli
-@glittershark
-@babariviere
-@ericdallo
-@thiagokokada
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/165670
+GitHub: https://github.com/NixOS/nixpkgs/pull/165671
+base-commit: 12e48068a5aa63a3965d9a0c65409c875c5877c4
