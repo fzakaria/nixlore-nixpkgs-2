@@ -1,41 +1,72 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lfimg: init at 87b1f6b
-Date: Thu, 24 Mar 2022 02:11:32 +0000
-Message-ID: <165544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] epub-thumbnailer: init at 486111b
+Date: Thu, 24 Mar 2022 02:11:33 +0000
+Message-ID: <165544.patch.e3b94d297724@nixpkgs.nixlore.dev>
+In-Reply-To: <165544@nixpkgs.nixlore.dev>
+References: <165544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544/commits/e3b94d297724ad2341c7ba6a3812ebb4899d5e95
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a script to enable image preview for the file manager lf, using ueberzug. Hope it helps other people.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165544
-base-commit: d6e2e39a6e5998e4ad4cbd9d422835b365dfa763
+ .../graphics/epub-thumbnailer/default.nix     | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/graphics/epub-thumbnailer/default.nix
+
+diff --git a/pkgs/tools/graphics/epub-thumbnailer/default.nix b/pkgs/tools/graphics/epub-thumbnailer/default.nix
+new file mode 100644
+index 000000000000..d4ff88126e41
+--- /dev/null
++++ b/pkgs/tools/graphics/epub-thumbnailer/default.nix
+@@ -0,0 +1,33 @@
++{ lib, python3Packages, fetchFromGitHub }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "epub-thumbnailer";
++  version = "486111b";
++
++  src = fetchFromGitHub {
++    owner = "marianosimone";
++    repo = pname;
++    rev = version;
++    sha256 = "0mv0zd74g4xfi2pvl8k0z6qvf1987lwk47ia8cyr51capk95p4rp";
++  };
++
++  dontBuild = true;
++  doCheck = false;
++
++  propagatedBuildInputs = with python3Packages; [ pillow ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 src/epub-thumbnailer.py $out/bin/epub-thumbnailer
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/marianosimone/epub-thumbnailer";
++    description = "Script to extract the cover of an epub book and create a thumbnail for it";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ atila ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 705900fdbd0e..bc1e42fefb73 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5056,6 +5056,8 @@ with pkgs;
+ 
+   epubcheck = callPackage ../tools/text/epubcheck { };
+ 
++  epub-thumbnailer = callPackage ../tools/graphics/epub-thumbnailer { };
++
+   luckybackup = libsForQt5.callPackage ../tools/backup/luckybackup {
+     ssh = openssh;
+   };
