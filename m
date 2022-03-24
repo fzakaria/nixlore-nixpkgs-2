@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mullvad: init at 2022.1
-Date: Thu, 24 Mar 2022 04:18:52 +0000
-Message-ID: <157207.rc833902123@nixpkgs.nixlore.dev>
+Date: Thu, 24 Mar 2022 05:17:24 +0000
+Message-ID: <157207.rc833922855@nixpkgs.nixlore.dev>
 In-Reply-To: <157207.rc832883880@nixpkgs.nixlore.dev>
 References: <157207@nixpkgs.nixlore.dev> <157207.rc832883880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r833902123
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r833922855
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  GOBIN = "${placeholder "out"}/lib";
 > +  ldflags = [ "-buildmode=c-archive" ];
 
-Any reason why that's not a default in Nixpkgs (or is it, but only when ldflags is unset)?
+@zowoq do you happen to know why?
