@@ -1,18 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "pjjw" <pjjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxc-container: create `/sbin` to link init
-Date: Mon, 14 Mar 2022 14:02:25 +0000
-Message-ID: <152818.r908838353@nixpkgs.nixlore.dev>
-In-Reply-To: <152818@nixpkgs.nixlore.dev>
-References: <152818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_rpi: 1.20210805 -> 1.20211029, raspberrypifw: 1.20210805 -> 1.20211029
+Date: Thu, 24 Mar 2022 02:53:10 +0000
+Message-ID: <152964.closed.1648090390@nixpkgs.nixlore.dev>
+In-Reply-To: <152964@nixpkgs.nixlore.dev>
+References: <152964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152818#pullrequestreview-908838353
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152964
+X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This looks fine, thanks!
-Could you change the commit message to something starting with `nixos/lxc-container: ` so other people can easily see which area it touches? I'll merge it then.
+Closed without merging.
