@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.robotframework: 4.1.3 -> 5.0
-Date: Thu, 24 Mar 2022 19:17:15 +0000
-Message-ID: <165678.patch.26c29cd34613@nixpkgs.nixlore.dev>
-In-Reply-To: <165678@nixpkgs.nixlore.dev>
-References: <165678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.3 -> 0.4.1
+Date: Thu, 24 Mar 2022 19:19:04 +0000
+Message-ID: <165600.rc834647929@nixpkgs.nixlore.dev>
+In-Reply-To: <165600.patch.b4a661a46740@nixpkgs.nixlore.dev>
+References: <165600@nixpkgs.nixlore.dev> <165600.patch.b4a661a46740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165678/commits/26c29cd346131eb49042f08c1798b31df4852e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r834647929
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/robotframework/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -8,22 +8,32 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config zig ];
+>  
+> -  buildInputs = [ curl SDL2 SDL2_gfx SDL2_image SDL2_ttf ];
+> +  buildInputs = [
+> +    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf # linked libraries
+> +    jq ncurses inconsolata-nerdfont # scripts' dependencies
 
-diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
-index b0b363d8ca2c..a0c805c66a46 100644
---- a/pkgs/development/python-modules/robotframework/default.nix
-+++ b/pkgs/development/python-modules/robotframework/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "robotframework";
--  version = "4.1.3";
-+  version = "5.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0j71awmfkwk7prz82kr1zbcl3nrih3396sshrygnqlrdjmgivd3p";
-+    sha256 = "sha256-AblBSkTCUrYlX4M35IHUIw7j2PGzALbGXpApiJgZlWE=";
-   };
- 
-   checkInputs = [ jsonschema ];
+I guess it will not work, just check `result/bin/mepo_dl.sh`, there is no `jq` in PATH. We need to wrap scripts with proper PATH.
