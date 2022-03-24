@@ -1,41 +1,85 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnome.gnome-dictionary: fix build with meson 0.61
-Date: Thu, 24 Mar 2022 05:13:27 +0000
-Message-ID: <165558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnome.gnome-dictionary: format with nixpkgs-fmt
+Date: Thu, 24 Mar 2022 05:13:28 +0000
+Message-ID: <165558.patch.311545660d76@nixpkgs.nixlore.dev>
+In-Reply-To: <165558@nixpkgs.nixlore.dev>
+References: <165558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165558/commits/311545660d769b39b52180da1d75d8db6cb6ae7d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Not part of GNOME 42 PR and has no new release.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (with meson 0.62)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Should not cause any rebuilds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165558
-base-commit: a5b7902c323c066cfbe6f91140a066597acefa8f
+ .../gnome/core/gnome-dictionary/default.nix   | 49 ++++++++++++++++---
+ 1 file changed, 41 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-dictionary/default.nix b/pkgs/desktops/gnome/core/gnome-dictionary/default.nix
+index a399c4e85377..bac41b0eaf61 100644
+--- a/pkgs/desktops/gnome/core/gnome-dictionary/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-dictionary/default.nix
+@@ -1,6 +1,23 @@
+-{ lib, stdenv, fetchurl, meson, ninja, pkg-config, desktop-file-utils, appstream-glib, libxslt
+-, libxml2, gettext, itstool, wrapGAppsHook, docbook_xsl, docbook_xml_dtd_43
+-, gnome, gtk3, glib, gsettings-desktop-schemas }:
++{ stdenv
++, lib
++, fetchurl
++, meson
++, ninja
++, pkg-config
++, desktop-file-utils
++, appstream-glib
++, libxslt
++, libxml2
++, gettext
++, itstool
++, wrapGAppsHook
++, docbook_xsl
++, docbook_xml_dtd_43
++, gnome
++, gtk3
++, glib
++, gsettings-desktop-schemas
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-dictionary";
+@@ -11,13 +28,29 @@ stdenv.mkDerivation rec {
+     sha256 = "1d8dhcfys788vv27v34i3s3x3jdvdi2kqn2a5p8c937a9hm0qr9f";
+   };
+ 
+-  doCheck = true;
+-
+   nativeBuildInputs = [
+-    meson ninja pkg-config wrapGAppsHook libxml2 gettext itstool
+-    desktop-file-utils appstream-glib libxslt docbook_xsl docbook_xml_dtd_43
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++    libxml2
++    gettext
++    itstool
++    desktop-file-utils
++    appstream-glib
++    libxslt
++    docbook_xsl
++    docbook_xml_dtd_43
++  ];
++
++  buildInputs = [
++    gtk3
++    glib
++    gsettings-desktop-schemas
++    gnome.adwaita-icon-theme
+   ];
+-  buildInputs = [ gtk3 glib gsettings-desktop-schemas gnome.adwaita-icon-theme ];
++
++  doCheck = true;
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
