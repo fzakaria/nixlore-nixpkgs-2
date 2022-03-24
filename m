@@ -1,73 +1,92 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/46] ocamlPackages.data-encoding: 0.4.0 -> 0.5.3
-Date: Thu, 24 Mar 2022 17:37:28 +0000
-Message-ID: <165661.patch.4e4e596718bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/46] ligo: 0.36.0 -> 0.43.0
+Date: Thu, 24 Mar 2022 17:37:29 +0000
+Message-ID: <165661.patch.aef644a59486@nixpkgs.nixlore.dev>
 In-Reply-To: <165661@nixpkgs.nixlore.dev>
 References: <165661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/4e4e596718bbc1384fa35a18241ff6e6b7b251b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/aef644a59486a4d6ba196842b8995d52d4110811
 X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/data-encoding/default.nix     | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/ligo/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/data-encoding/default.nix b/pkgs/development/ocaml-modules/data-encoding/default.nix
-index f7036d38d388..461a1bb37672 100644
---- a/pkgs/development/ocaml-modules/data-encoding/default.nix
-+++ b/pkgs/development/ocaml-modules/data-encoding/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , fetchFromGitLab
- , buildDunePackage
-+, ocaml
- , ezjsonm
- , zarith
- , hex
-@@ -8,19 +9,20 @@
- , json-data-encoding-bson
- , alcotest
- , crowbar
-+, either
-+, zarith_stubs_js
- }:
+diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+index 36ec5bba2e20..4fce8c0bdc51 100644
+--- a/pkgs/development/compilers/ligo/default.nix
++++ b/pkgs/development/compilers/ligo/default.nix
+@@ -7,25 +7,24 @@
  
--buildDunePackage {
-+buildDunePackage rec {
-   pname = "data-encoding";
--  version = "0.4.0";
-+  version = "0.5.3";
- 
+ coq.ocamlPackages.buildDunePackage rec {
+   pname = "ligo";
+-  version = "0.36.0";
++  version = "0.43.0";
    src = fetchFromGitLab {
-     owner = "nomadic-labs";
--    repo = "data-encoding";
--    rev = "v0.4";
--    sha256 = "1f88l9azpfk730hps5v6zlg4yyyyhj1gl27qy3cbbkzjc82d2rhx";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-HMNpjh5x7vU/kXQNRjJtOvShEENoNuxjNNPBJfm+Rhg=";
+     owner = "ligolang";
+     repo = "ligo";
+     rev = version;
+-    sha256 = "0zx8ai79ha3npm3aybzgisil27v9i052cqdllfri0fsc67dig78b";
++    sha256 = "sha256-HnfVrfypav9UxXJ9cuD1DF7vUFUiAc4nkApoLIgLsWA=";
+     fetchSubmodules = true;
    };
--  useDune2 = true;
  
-   propagatedBuildInputs = [
+   # The build picks this up for ligo --version
+   LIGO_VERSION = version;
+ 
+-  useDune2 = true;
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+     git
+     coq
++    coq.ocamlPackages.crunch
+     coq.ocamlPackages.menhir
+     coq.ocamlPackages.ocaml-recovery-parser
+   ];
+@@ -46,6 +45,7 @@ coq.ocamlPackages.buildDunePackage rec {
+     yojson
+     getopt
+     core
++    crunch
+     pprint
+     linenoise
+ 
+@@ -56,11 +56,13 @@ coq.ocamlPackages.buildDunePackage rec {
+ 
+     # vendored tezos' deps
+     ctypes
++    ctypes_stubs_js
++    dune-configurator
+     hacl-star
+     hacl-star-raw
+     lwt-canceler
+     ipaddr
+-    bls12-381-unix
++    bls12-381
+     bls12-381-legacy
+     ptime
+     mtime
+@@ -74,6 +76,8 @@ coq.ocamlPackages.buildDunePackage rec {
+     irmin-pack
      ezjsonm
-@@ -28,6 +30,8 @@ buildDunePackage {
-     hex
-     json-data-encoding
-     json-data-encoding-bson
-+    either
+     data-encoding
++    pure-splitmix
 +    zarith_stubs_js
    ];
  
    checkInputs = [
-@@ -42,5 +46,6 @@ buildDunePackage {
-     description = "Library of JSON and binary encoding combinators";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ulrikstrid ];
-+    inherit (ocaml.meta) platforms;
+@@ -88,7 +92,7 @@ coq.ocamlPackages.buildDunePackage rec {
+     downloadPage = "https://ligolang.org/docs/intro/installation";
+     description = "A friendly Smart Contract Language for Tezos";
+     license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
++    platforms = coq.ocaml.meta.platforms;
+     maintainers = with maintainers; [ ulrikstrid ];
    };
  }
