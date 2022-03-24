@@ -1,15 +1,21 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gasp: init at 0.6.1
-Date: Thu, 24 Mar 2022 13:02:22 +0000
-Message-ID: <163633.c1077603868@nixpkgs.nixlore.dev>
-In-Reply-To: <163633@nixpkgs.nixlore.dev>
-References: <163633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: autoPatchelfHook / fixDarwinDylibNames only on Linux / Darwin
+Date: Thu, 24 Mar 2022 18:01:28 +0000
+Message-ID: <163924.c1077895443@nixpkgs.nixlore.dev>
+In-Reply-To: <163924@nixpkgs.nixlore.dev>
+References: <163924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163633#issuecomment-1077603868
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163924#issuecomment-1077895443
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #165607.
+Do you have some logs for these? I can sadly only test x86_64-darwin.
+
+Result of `nixpkgs-review pr 163924` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libcxx
