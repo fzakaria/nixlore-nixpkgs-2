@@ -1,81 +1,68 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundfont-generaluser: init at 1.471
-Date: Thu, 24 Mar 2022 11:33:11 +0000
-Message-ID: <165597.patch.2bc1cd1ac468@nixpkgs.nixlore.dev>
-In-Reply-To: <165597@nixpkgs.nixlore.dev>
-References: <165597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apostrophe: 2.5 -> 2.6.1
+Date: Thu, 24 Mar 2022 11:36:29 +0000
+Message-ID: <165598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165597/commits/2bc1cd1ac4683f02d5fe47c47b6b9c944665d10e
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165598
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses.nix                             |  5 ++++
- pkgs/data/soundfonts/generaluser/default.nix | 25 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 3 files changed, 32 insertions(+)
- create mode 100644 pkgs/data/soundfonts/generaluser/default.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index b9310ef6c5b8..b530500741bb 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -389,6 +389,11 @@ in mkLicense lset) ({
-     free = false;
-   };
- 
-+  generaluser = {
-+    fullName = "GeneralUser GS License v2.0";
-+    url = "http://www.schristiancollins.com/generaluser.php"; # license included in sources
-+  };
-+
-   gpl1Only = {
-     spdxId = "GPL-1.0-only";
-     fullName = "GNU General Public License v1.0 only";
-diff --git a/pkgs/data/soundfonts/generaluser/default.nix b/pkgs/data/soundfonts/generaluser/default.nix
-new file mode 100644
-index 000000000000..5191199e6471
---- /dev/null
-+++ b/pkgs/data/soundfonts/generaluser/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchzip }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "generaluser";
-+  version = "1.471";
-+
-+  # we can't use fetchurl since stdenv does not handle unpacking *.zip's by default.
-+  src = fetchzip {
-+    # Linked on http://www.schristiancollins.com/generaluser.php:
-+    url = "https://www.dropbox.com/s/4x27l49kxcwamp5/GeneralUser_GS_${version}.zip";
-+    sha256 = "sha256-lwUlWubXiVZ8fijKuNF54YQjT0uigjNAbjKaNjmC51s=";
-+  };
-+
-+  installPhase = ''
-+    install -Dm644 GeneralUser*.sf2 $out/share/soundfonts/GeneralUser-GS.sf2
-+  '';
-+
-+  meta = with lib; {
-+    description = "a SoundFont bank featuring 259 instrument presets and 11 drum kits";
-+    homepage = "http://www.schristiancollins.com/generaluser.php";
-+    license = licenses.generaluser;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ ckie ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 705900fdbd0e..6d823dbcd41a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24305,6 +24305,8 @@ with pkgs;
- 
-   soundfont-fluid = callPackage ../data/soundfonts/fluid { };
- 
-+  soundfont-generaluser = callPackage ../data/soundfonts/generaluser { };
-+
-   soundfont-ydp-grand = callPackage ../data/soundfonts/ydp-grand { };
- 
-   spdx-license-list-data = callPackage ../data/misc/spdx-license-list-data { };
+###### Description of changes
+
+Not part of GNOME 42 PR.
+
+upstream changes
+---
+
+https://gitlab.gnome.org/World/apostrophe/-/compare/v2.5...v2.6.1
+https://gitlab.gnome.org/World/apostrophe/-/blob/v2.6.1/NEWS
+
+> Bugfixes:
+> - A small bug in 2.6 which didn't allow to save files
+>
+> Features:
+> - Implemented multiwindow support
+> - Save window state on exit
+> - Ported to libhandy
+> - Improved the overall UI
+> - New animations
+> - Follow the Dark Mode global preference
+> - Add an "automatic" color mode
+> - Improve the High Contrast styles
+> - Improve inline preview markup
+
+---
+
+The motivation is apostrophe 2.5 does not build with meson 0.61 (in staging-next), and we need [this commit](https://gitlab.gnome.org/World/apostrophe/-/commit/a714d5f3c35f8ef8442615ed551c5bc2edb05cba).
+```
+data/meson.build:4:0: ERROR: Function does not take positional arguments.
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (with and without meson 0.61)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165598
+base-commit: 9cc05394bca0f49c0d727ad1b529170872bebae7
