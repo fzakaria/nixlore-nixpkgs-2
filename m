@@ -1,41 +1,50 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome.gnome-notes: fix build with meson 0.61
-Date: Thu, 24 Mar 2022 06:18:01 +0000
-Message-ID: <165564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.gnome-notes: fix build with meson 0.61
+Date: Thu, 24 Mar 2022 06:18:02 +0000
+Message-ID: <165564.patch.749258f858b9@nixpkgs.nixlore.dev>
+In-Reply-To: <165564@nixpkgs.nixlore.dev>
+References: <165564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165564/commits/749258f858b99ef07092daaf3e092109d5dfdf17
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Not bumped in GNOME 42 PR. Has no release so far.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (with meson 0.61.3)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165564
-base-commit: 7e0a1f2eec0ec1d16ae4f004c90a14d08647c559
+ pkgs/desktops/gnome/apps/gnome-notes/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/apps/gnome-notes/default.nix b/pkgs/desktops/gnome/apps/gnome-notes/default.nix
+index 6af206069e29..0ecd1e2ef6fd 100644
+--- a/pkgs/desktops/gnome/apps/gnome-notes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-notes/default.nix
+@@ -1,8 +1,10 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , meson
+ , ninja
+ , gettext
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , wrapGAppsHook
+ , itstool
+@@ -32,6 +34,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1gvvb2klkzbmyzwkjgmscdiqcl8lyz9b0rxb4igjz079csq6z805";
+   };
+ 
++  patches = [
++    # Fix build with meson 0.61
++    # data/appdata/meson.build:3:5: ERROR: Function does not take positional arguments.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gnome-notes/-/commit/994af76ce5144062d55d141129bf6bf5fab002ee.patch";
++      sha256 = "sha256-z7dPOLZzaqvdqUIDy6+V3dKossRbG0EDjBu2oJCF6b4=";
++    })
++  ];
++
+   doCheck = true;
+ 
+   postPatch = ''
