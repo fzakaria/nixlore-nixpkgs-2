@@ -1,28 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "lrewega" <lrewega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: networkd - applying links requires restart systemd-udev-trigger.service
-Date: Thu, 24 Mar 2022 23:38:45 +0000
-Message-ID: <165714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.1.1 -> 1.3.0
+Date: Thu, 24 Mar 2022 23:44:06 +0000
+Message-ID: <165713.r921014342@nixpkgs.nixlore.dev>
+In-Reply-To: <165713@nixpkgs.nixlore.dev>
+References: <165713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165714
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165713#pullrequestreview-921014342
+X-GitHub-Login: lrewega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-Oof, just lost some time to this.
-
-1. Switched to networkd.
-2. Add link to rename interface.
-3. Debug for an hour, even though it was right.
-
-On a whim I just started restarting everything I could find. Restarting `systemd-udevd` didn't do it, but restarting `systemd-udev-trigger.service` did.
-
-Maybe we could do that automatically?
-
-This is on latest nixos-unstable: `commit 1ec61dd4167f04be8d05c45780818826132eea0d (nixos/nixos-unstable)`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/165714
+Reviewed-by: lrewega <lrewega@users.noreply.github.com>
