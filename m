@@ -1,41 +1,46 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sound-juicer: fix build with meson 0.61
-Date: Thu, 24 Mar 2022 06:31:24 +0000
-Message-ID: <165566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sound-juicer: fix build with meson 0.61
+Date: Thu, 24 Mar 2022 06:31:25 +0000
+Message-ID: <165566.patch.bd9d63f76732@nixpkgs.nixlore.dev>
+In-Reply-To: <165566@nixpkgs.nixlore.dev>
+References: <165566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165566/commits/bd9d63f767324a845bb1e711462d231ef9571138
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-No new release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (with meson 0.61.3)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165566
-base-commit: 7e0a1f2eec0ec1d16ae4f004c90a14d08647c559
+ pkgs/applications/audio/sound-juicer/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/audio/sound-juicer/default.nix b/pkgs/applications/audio/sound-juicer/default.nix
+index c03b48c436bf..f162dcd045d8 100644
+--- a/pkgs/applications/audio/sound-juicer/default.nix
++++ b/pkgs/applications/audio/sound-juicer/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -28,6 +29,15 @@ stdenv.mkDerivation rec {
+     sha256 = "08d5d81rz9sj3m5paw8fwbgxmhlbr7bcjdzpmzj832qvg8smydxf";
+   };
+ 
++  patches = [
++    # Fix build with meson 0.61
++    # data/meson.build:2:5: ERROR: Function does not take positional arguments.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/sound-juicer/-/commit/9f97ca1faca396099f52264a9729aa355f8d122e.patch";
++      sha256 = "8JllVSQgI7KiBI5WP6QtXRiggYuD89NSJJp1hP4Dbao=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
