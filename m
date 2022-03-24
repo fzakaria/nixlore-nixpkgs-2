@@ -1,27 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] pulseaudio: 14.2 -> 15.0, switch to meson, enable tests
-Date: Thu, 24 Mar 2022 06:41:44 +0000
-Message-ID: <160097.rc833965955@nixpkgs.nixlore.dev>
-In-Reply-To: <160097.rc833944335@nixpkgs.nixlore.dev>
-References: <160097@nixpkgs.nixlore.dev> <160097.rc833944335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add support for Apple M1
+Date: Thu, 24 Mar 2022 07:26:51 +0000
+Message-ID: <160115.c1077317090@nixpkgs.nixlore.dev>
+In-Reply-To: <160115@nixpkgs.nixlore.dev>
+References: <160115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160097#discussion_r833965955
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160115#issuecomment-1077317090
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -62,53 +69,47 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-Dsysconfdir=/etc"
-> +    "-Dsysconfdir_install=${placeholder "out"}/etc"
-> +    "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
-> +  ]
-> +    ++ lib.optional (stdenv.isLinux && useSystemd) "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
-> +    ;
->  
->    enableParallelBuilding = true;
+@steinybot 
 
-removed
+I noticed now I need to download all IDEs and calculate the hashes. But the original Perl scripts do not.
+After digging in .pl script, I found a link can get the hash directly.
+
+https://download.jetbrains.com/cpp/CLion-2021.3.4.tar.gz.sha256
+
+So please prefetch all hashes instead of re download all IDEs...?
