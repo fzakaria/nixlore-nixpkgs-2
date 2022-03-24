@@ -1,15 +1,16 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profiles/all-hardware.nix: add reset-raspberry for USB on RPi 4
-Date: Wed, 16 Mar 2022 16:08:12 +0000
-Message-ID: <143885.c1069301316@nixpkgs.nixlore.dev>
-In-Reply-To: <143885@nixpkgs.nixlore.dev>
-References: <143885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: Disallow output changes in installCheck
+Date: Thu, 24 Mar 2022 20:43:26 +0000
+Message-ID: <143862.c1078244918@nixpkgs.nixlore.dev>
+In-Reply-To: <143862@nixpkgs.nixlore.dev>
+References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143885#issuecomment-1069301316
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1078244918
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping. Does anything else required for this?
+/marvin opt-in
+/status needs_reviewer
