@@ -1,15 +1,17 @@
-From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pytorch-bin: 1.10.0 -> 1.11.0
-Date: Thu, 24 Mar 2022 15:57:50 +0000
-Message-ID: <164712.c1077783910@nixpkgs.nixlore.dev>
-In-Reply-To: <164712@nixpkgs.nixlore.dev>
-References: <164712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/testing: restrict arguments to makeTest
+Date: Thu, 24 Mar 2022 16:01:40 +0000
+Message-ID: <164660.r920509420@nixpkgs.nixlore.dev>
+In-Reply-To: <164660@nixpkgs.nixlore.dev>
+References: <164660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164712#issuecomment-1077783910
-X-GitHub-Login: rehno-lindeque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164660#pullrequestreview-920509420
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all the help!
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
