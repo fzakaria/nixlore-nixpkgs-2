@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa: Device select Vulkan layer appears to be missing
-Date: Thu, 24 Mar 2022 20:37:50 +0000
-Message-ID: <165616.c1078230079@nixpkgs.nixlore.dev>
-In-Reply-To: <165616@nixpkgs.nixlore.dev>
-References: <165616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqb: 2.0.5 -> 2.0.6
+Date: Thu, 24 Mar 2022 20:39:55 +0000
+Message-ID: <165675.merged.1648154395@nixpkgs.nixlore.dev>
+In-Reply-To: <165675@nixpkgs.nixlore.dev>
+References: <165675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165616#issuecomment-1078230079
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165675
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned, if you happen to mix versions too far away between /run/opengl-driver (i.e. commit from the OS) and the running package using the driver, you may get into similar trouble.
+Merged into master as 42e1e12468b13013f45673603ea3992e7592e53f.
