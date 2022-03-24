@@ -1,12 +1,12 @@
 From: "juboba" <juboba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-direnv: 1.6.0 -> 1.6.1
-Date: Thu, 24 Mar 2022 03:25:59 +0000
-Message-ID: <165527.r919667455@nixpkgs.nixlore.dev>
-In-Reply-To: <165527@nixpkgs.nixlore.dev>
-References: <165527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.67 -> 0.68
+Date: Thu, 24 Mar 2022 03:26:20 +0000
+Message-ID: <165539.r919667600@nixpkgs.nixlore.dev>
+In-Reply-To: <165539@nixpkgs.nixlore.dev>
+References: <165539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165527#pullrequestreview-919667455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165539#pullrequestreview-919667600
 X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
