@@ -1,43 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygame: fix build
-Date: Thu, 24 Mar 2022 16:13:21 +0000
-Message-ID: <165607.r920526334@nixpkgs.nixlore.dev>
-In-Reply-To: <165607@nixpkgs.nixlore.dev>
-References: <165607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: allow booting VM with the custom kernel
+Date: Thu, 24 Mar 2022 16:17:45 +0000
+Message-ID: <165583.rc834490948@nixpkgs.nixlore.dev>
+In-Reply-To: <165583.patch.6af3e61632c6@nixpkgs.nixlore.dev>
+References: <165583@nixpkgs.nixlore.dev> <165583.patch.6af3e61632c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165607#pullrequestreview-920526334
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165583#discussion_r834490948
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -854,7 +854,7 @@ in
+>          "-device virtio-gpu-pci" "-device usb-ehci,id=usb0" "-device usb-kbd" "-device usb-tablet"
+>        ])
+>        (mkIf (!cfg.useBootLoader) [
+> -        "-kernel ${config.system.build.toplevel}/kernel"
+> +        "-kernel \${QEMU_KERNEL_${config.system.name}:-${config.system.build.toplevel}/kernel}"
 
-LGTM
+ - Let's make clear that this isn't qemu behavior.
+ - Make sure we don't break on `-` or other funny characters.
 
-Result of nixpkgs-review pr 165607 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+```suggestion
+        "-kernel \${NIXPKGS_QEMU_KERNEL_${config.system.name}:-${config.system.build.toplevel}/kernel}"
+```
 
-- python39Packages.rl-coach    19 packages built:
+Maybe add something like this?
 
-- _20kly
-- brutalmaze
-- endgame-singularity
-- frescobaldi
-- gnome.aisleriot
-- pysolfc
-- python310Packages.pyautogui
-- python310Packages.pygame
-- python310Packages.pygame-gui
-- python310Packages.pygetwindow
-- python310Packages.pyrect
-- python310Packages.pytmx
-- python39Packages.pyautogui
-- python39Packages.pygame
-- python39Packages.pygame-gui
-- python39Packages.pygetwindow
-- python39Packages.pyrect
-- python39Packages.pytmx
-- video2midi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```nix
+lib.strings.sanitizeEnvironmentVariableName = lib.strings.stringAsChars (x: if builtins.match "[a-zA-Z0-9_]" x != null then x else "_")
+```
