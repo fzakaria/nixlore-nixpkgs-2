@@ -1,431 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.msgpack: switch to pytestCheckHook, add missing dependency, add SuperSandro2000 as maintainer
-Date: Thu, 24 Mar 2022 15:07:03 +0000
-Message-ID: <165399.c1077732437@nixpkgs.nixlore.dev>
-In-Reply-To: <165399@nixpkgs.nixlore.dev>
-References: <165399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lfimg: init at 87b1f6b
+Date: Thu, 24 Mar 2022 15:10:59 +0000
+Message-ID: <165544.rc834419211@nixpkgs.nixlore.dev>
+In-Reply-To: <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
+References: <165544@nixpkgs.nixlore.dev> <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165399#issuecomment-1077732437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544#discussion_r834419211
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/lfimg/default.nix b/pkgs/tools/misc/lfimg/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  dontBuild = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 lfrun $out/bin/lfrun
 
-  13 packages marked as broken and skipped:
+You'll want to provide and patch `cleaner` and `preview` too.
 
-- pepper
-- python310Packages.dask-xgboost
-- python310Packages.hug
-- python310Packages.pymatgen-lammps
-- python310Packages.statmake
-- python310Packages.tvdb_api
-- python39Packages.dask-xgboost
-- python39Packages.hug
-- python39Packages.pymatgen-lammps
-- python39Packages.rl-coach
-- python39Packages.tvdb_api
-- tvnamer
-- wapiti
+I'd put `cleaner` and `preview` in `$out/usr/share/lfimg/` rather than `$out/bin`
 
-  44 packages failed to build:
+you might also want to add 
 
-- apache-airflow (python39Packages.apache-airflow)
-- moz-phab
-- octoprint
-- powerdns-admin
-- python310Packages.apache-airflow
-- python310Packages.aplpy
-- python310Packages.asdf
-- python310Packages.bravado-core
-- python310Packages.buildbot
-- python310Packages.buildbot-full
-- python310Packages.buildbot-ui
-- python310Packages.caffe
-- python310Packages.dask-image
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupyterlab_server
-- python310Packages.jupytext
-- python310Packages.mailman
-- python310Packages.mailman-hyperkitty
-- python310Packages.mapbox
-- python310Packages.napari
-- python310Packages.openapi-core
-- python310Packages.pims
-- python310Packages.python-heatclient
-- python310Packages.python-manilaclient
-- python310Packages.python-openstackclient
-- python310Packages.scikit-bio
-- python310Packages.spectral-cube
-- python310Packages.sunpy
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.bravado-core
-- python39Packages.elegy
-- python39Packages.flax
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab-lsp
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.openapi-core
-- python39Packages.spectral-cube
-- python39Packages.sunpy
-- python39Packages.treex
+`$out/usr/share/lfimg/lfrc` with these contents:
 
-  350 packages built:
+```
+set previewer $out/usr/share/lfimg/preview
+set cleaner $out/usr/share/lfimg/cleaner
+```
 
-- alerta-server
-- appdaemon
-- appthreat-depscan
-- awslimitchecker
-- borgbackup
-- borgmatic
-- buildbot (python39Packages.buildbot)
-- buildbot-full (python39Packages.buildbot-full)
-- buildbot-ui (python39Packages.buildbot-ui)
-- calibre
-- cmake-language-server
-- commitizen
-- cryptop
-- cura
-- cwltool
-- etebase-server (python310Packages.etebase-server ,python39Packages.etebase-server)
-- etesync-dav
-- expliot
-- gnome-keysign
-- gns3-gui
-- gns3-server
-- gnvim
-- grab-site
-- home-assistant-component-tests.airnow
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.bsblan
-- home-assistant-component-tests.eafm
-- home-assistant-component-tests.environment_canada
-- home-assistant-component-tests.flunearyou
-- home-assistant-component-tests.github
-- home-assistant-component-tests.influxdb
-- home-assistant-component-tests.iqvia
-- home-assistant-component-tests.modern_forms
-- home-assistant-component-tests.onboarding
-- home-assistant-component-tests.openuv
-- home-assistant-component-tests.overkiz
-- home-assistant-component-tests.prosegur
-- home-assistant-component-tests.radio_browser
-- home-assistant-component-tests.roku
-- home-assistant-component-tests.sentry
-- home-assistant-component-tests.simplisafe
-- home-assistant-component-tests.tesla_wall_connector
-- home-assistant-component-tests.toon
-- home-assistant-component-tests.velbus
-- home-assistant-component-tests.wled
-- home-assistant-component-tests.yale_smart_alarm
-- intensity-normalization (python39Packages.intensity-normalization)
-- ioccheck
-- magic-wormhole (python39Packages.magic-wormhole)
-- mailman
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- mitmproxy (python39Packages.mitmproxy)
-- mnamer
-- moodle-dl
-- napari (python39Packages.napari)
-- neovim-qt
-- neovim-remote
-- nvimpager
-- onionshare
-- onionshare-gui
-- openstackclient (python39Packages.python-openstackclient)
-- paperless-ng
-- pgadmin4
-- pika-backup
-- poetry2conda (python39Packages.poetry2conda)
-- pylode
-- python310Packages.Pyro4
-- python310Packages.aioambient
-- python310Packages.aiocache
-- python310Packages.aioeafm
-- python310Packages.aiogithubapi
-- python310Packages.aiohttp-apispec
-- python310Packages.aiomodernforms
-- python310Packages.appthreat-vulnerability-db
-- python310Packages.aria2p
-- python310Packages.autobahn
-- python310Packages.backoff
-- python310Packages.batchgenerators
-- python310Packages.bsblan
-- python310Packages.cachecontrol
-- python310Packages.cachy
-- python310Packages.can
-- python310Packages.canopen
-- python310Packages.castepxbin
-- python310Packages.cattrs
-- python310Packages.celery
-- python310Packages.censys
-- python310Packages.channels
-- python310Packages.channels-redis
-- python310Packages.cirq
-- python310Packages.cirq-rigetti
-- python310Packages.daphne
-- python310Packages.dask-gateway
-- python310Packages.dask-jobqueue
-- python310Packages.dask-mpi
-- python310Packages.distributed
-- python310Packages.django-raster
-- python310Packages.django-redis
-- python310Packages.djmail
-- python310Packages.env-canada
-- python310Packages.etebase
-- python310Packages.falcon
-- python310Packages.flask-socketio
-- python310Packages.flower
-- python310Packages.fluent-logger
-- python310Packages.geocachingapi
-- python310Packages.glymur
-- python310Packages.handout
-- python310Packages.hypothesis-auto
-- python310Packages.image-match
-- python310Packages.imagecorruptions
-- python310Packages.imageio
-- python310Packages.imgaug
-- python310Packages.influxdb
-- python310Packages.influxgraph
-- python310Packages.intensity-normalization
-- python310Packages.jedi-language-server
-- python310Packages.kombu
-- python310Packages.labgrid
-- python310Packages.magic-wormhole
-- python310Packages.magic-wormhole-mailbox-server
-- python310Packages.mitmproxy
-- python310Packages.monty
-- python310Packages.moviepy
-- python310Packages.msgpack
-- python310Packages.msgpack-numpy
-- python310Packages.napari-console
-- python310Packages.napari-svg
-- python310Packages.numcodecs
-- python310Packages.oslo-log
-- python310Packages.oslo-serialization
-- python310Packages.pipenv-poetry-migrate
-- python310Packages.poetry
-- python310Packages.poetry2conda
-- python310Packages.pyairnow
-- python310Packages.pyflunearyou
-- python310Packages.pyiqvia
-- python310Packages.pymatgen
-- python310Packages.pynvim
-- python310Packages.pyopenuv
-- python310Packages.pyoverkiz
-- python310Packages.pyprosegur
-- python310Packages.pyquil
-- python310Packages.pyregion
-- python310Packages.pysnow
-- python310Packages.pysychonaut
-- python310Packages.pytenable
-- python310Packages.pytest-astropy
-- python310Packages.pytest-astropy-header
-- python310Packages.python-box
-- python310Packages.python-cinderclient
-- python310Packages.python-keystoneclient
-- python310Packages.python-novaclient
-- python310Packages.python-socketio
-- python310Packages.python-swiftclient
-- python310Packages.radios
-- python310Packages.reproject
-- python310Packages.requests-cache
-- python310Packages.restfly
-- python310Packages.rokuecp
-- python310Packages.rpcq
-- python310Packages.runway-python
-- python310Packages.schema-salad
-- python310Packages.scikitimage
-- python310Packages.simplisafe-python
-- python310Packages.slicedimage
-- python310Packages.streamz
-- python310Packages.sumo
-- python310Packages.tago
-- python310Packages.tempest
-- python310Packages.tesla-wall-connector
-- python310Packages.teslajsonpy
-- python310Packages.tifffile
-- python310Packages.toonapi
-- python310Packages.typed-settings
-- python310Packages.velbus-aio
-- python310Packages.versionfinder
-- python310Packages.webargs
-- python310Packages.wled
-- python310Packages.wordfreq
-- python310Packages.yalesmartalarmclient
-- python310Packages.zarr
-- python310Packages.zerorpc
-- python39Packages.Pyro4
-- python39Packages.aioambient
-- python39Packages.aiocache
-- python39Packages.aioeafm
-- python39Packages.aiogithubapi
-- python39Packages.aiohttp-apispec
-- python39Packages.aiomodernforms
-- python39Packages.appthreat-vulnerability-db
-- python39Packages.aria2p
-- python39Packages.arviz
-- python39Packages.autobahn
-- python39Packages.backoff
-- python39Packages.batchgenerators
-- python39Packages.boxx
-- python39Packages.bpycv
-- python39Packages.bsblan
-- python39Packages.cachecontrol
-- python39Packages.cachy
-- python39Packages.caffe
-- python39Packages.can
-- python39Packages.canopen
-- python39Packages.castepxbin
-- python39Packages.cattrs
-- python39Packages.celery
-- python39Packages.censys
-- python39Packages.channels
-- python39Packages.channels-redis
-- python39Packages.cirq
-- python39Packages.cirq-rigetti
-- python39Packages.daphne
-- python39Packages.dask-gateway
-- python39Packages.dask-image
-- python39Packages.dask-jobqueue
-- python39Packages.dask-ml
-- python39Packages.dask-mpi
-- python39Packages.datashader
-- python39Packages.distributed
-- python39Packages.django-raster
-- python39Packages.django-redis
-- python39Packages.django-rq
-- python39Packages.djmail
-- python39Packages.env-canada
-- python39Packages.etebase
-- python39Packages.falcon
-- python39Packages.flask-socketio
-- python39Packages.flower
-- python39Packages.fluent-logger
-- python39Packages.geocachingapi
-- python39Packages.glymur
-- python39Packages.handout
-- python39Packages.hypothesis-auto
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.imageio
-- python39Packages.imgaug
-- python39Packages.influxdb
-- python39Packages.influxgraph
-- python39Packages.intake
-- python39Packages.jedi-language-server
-- python39Packages.kombu
-- python39Packages.labgrid
-- python39Packages.magic-wormhole-mailbox-server
-- python39Packages.mailman
-- python39Packages.mailman-hyperkitty
-- python39Packages.mapbox
-- python39Packages.mask-rcnn
-- python39Packages.monty
-- python39Packages.moviepy
-- python39Packages.msgpack
-- python39Packages.msgpack-numpy
-- python39Packages.napari-console
-- python39Packages.napari-svg
-- python39Packages.numcodecs
-- python39Packages.oslo-log
-- python39Packages.oslo-serialization
-- python39Packages.pims
-- python39Packages.pipenv-poetry-migrate
-- python39Packages.poetry
-- python39Packages.pyairnow
-- python39Packages.pyflunearyou
-- python39Packages.pyiqvia
-- python39Packages.pymatgen
-- python39Packages.pymc3
-- python39Packages.pynvim
-- python39Packages.pyopenuv
-- python39Packages.pyoverkiz
-- python39Packages.pyprosegur
-- python39Packages.pyquil
-- python39Packages.pyregion
-- python39Packages.pysnow
-- python39Packages.pysychonaut
-- python39Packages.pytenable
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.python-box
-- python39Packages.python-cinderclient
-- python39Packages.python-heatclient
-- python39Packages.python-keystoneclient
-- python39Packages.python-manilaclient
-- python39Packages.python-novaclient
-- python39Packages.python-socketio
-- swiftclient (python39Packages.python-swiftclient)
-- python39Packages.radios
-- python39Packages.reproject
-- python39Packages.requests-cache
-- python39Packages.restfly
-- python39Packages.rokuecp
-- python39Packages.rpcq
-- python39Packages.runway-python
-- python39Packages.schema-salad
-- python39Packages.scikit-bio
-- python39Packages.scikitimage
-- python39Packages.sentry-sdk
-- python39Packages.simplisafe-python
-- python39Packages.slicedimage
-- python39Packages.spacy
-- python39Packages.spacy-loggers
-- python39Packages.spacy-transformers
-- python39Packages.statmake
-- python39Packages.streamz
-- python39Packages.stumpy
-- python39Packages.stytra
-- python39Packages.sumo
-- python39Packages.tago
-- python39Packages.tempest
-- python39Packages.tensorflow-datasets
-- python39Packages.tesla-wall-connector
-- python39Packages.teslajsonpy
-- python39Packages.test-tube
-- python39Packages.textacy
-- python39Packages.tifffile
-- python39Packages.toonapi
-- python39Packages.typed-settings
-- python39Packages.velbus-aio
-- python39Packages.versionfinder
-- python39Packages.wandb
-- python39Packages.webargs
-- python39Packages.wled
-- python39Packages.wordfreq
-- python39Packages.yalesmartalarmclient
-- python39Packages.zarr
-- python39Packages.zcs
-- python39Packages.zerorpc
-- salt
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-- tahoe-lafs
-- tartube
-- tartube-yt-dlp
-- tebreak
-- termpdfpy
-- theharvester
-- tribler
-- vimPlugins.sved
-- vorta
-- zeronet
+but with the literal path of $out so:
+
+```
+echo "set previewer $out/usr/share/lfimg/preview" > "$out/usr/share/lfimg/lfrc"
+echo "set cleaner $out/usr/share/lfimg/cleaner" >> "$out/usr/share/lfimg/lfrc"
+```
+
+Maybe put in the description there's some extra installation steps they might need to do
+
+---
+
+I looked for a way to set that config via the cli or env vars. Although `lf` seems to add together multiple configurations. We could patch lf to also look at our `$out/usr/share/lfimg/lfrc` config :thinking:
