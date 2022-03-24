@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pipewire: unbreak mixed Pulse/Pipewire setups
-Date: Thu, 24 Mar 2022 17:38:18 +0000
-Message-ID: <165231.rc834567217@nixpkgs.nixlore.dev>
-In-Reply-To: <165231.rc834559708@nixpkgs.nixlore.dev>
-References: <165231@nixpkgs.nixlore.dev> <165231.rc834559708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lfimg: init at 87b1f6b
+Date: Thu, 24 Mar 2022 17:43:50 +0000
+Message-ID: <165544.rc834571855@nixpkgs.nixlore.dev>
+In-Reply-To: <165544.rc834419211@nixpkgs.nixlore.dev>
+References: <165544@nixpkgs.nixlore.dev> <165544.rc834419211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165231#discussion_r834567217
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544#discussion_r834571855
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-> @@ -152,13 +162,18 @@ in {
+> diff --git a/pkgs/tools/misc/lfimg/default.nix b/pkgs/tools/misc/lfimg/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
->          assertion = cfg.jack.enable -> !config.services.jack.jackd.enable;
->          message = "PipeWire based JACK emulation doesn't use the JACK service. This option requires `services.jack.jackd.enable` to be set to false";
->        }
-> +      {
-> +        # JACK intentionally not checked, as PW-on-JACK setups are a thing that some people may want
-> +        assertion = (cfg.alsa.enable || cfg.pulse.enable) -> cfg.audio.enable;
-> +        message = "Using PipeWire's ALSA/PulseAudio compatibility layers requires running PipeWire as the sound server. Set `services.pipewire.audio.enable` to true.";
-> +      }
+> +  dontBuild = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 lfrun $out/bin/lfrun
 
-Actually, this is fine, because this is gated on `mkIf cfg.enable` already.
+Thx for the review again @06kellyjac ! The fact is that it is working even without the patched preview and cleaner, but only with the chafa backend, I could not use ueberzug. I tested both on wayland and x11. I dont think it is necessary to have a patched preview and cleaner since they both should probably have access to the same PATH as the patched lfrun.
