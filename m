@@ -1,40 +1,29 @@
-From: "fabius" <fabius@users.noreply.github.com>
+From: =?utf-8?q?Fabian_Deifu=C3=9F?= <deifussfabian@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] popeye: allow to build on darwin
-Date: Thu, 24 Mar 2022 23:16:06 +0000
-Message-ID: <165711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] popeye: allow to build on darwin
+Date: Thu, 24 Mar 2022 23:16:07 +0000
+Message-ID: <165711.patch.4a9109ff20fe@nixpkgs.nixlore.dev>
+In-Reply-To: <165711@nixpkgs.nixlore.dev>
+References: <165711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165711/commits/4a9109ff20fed1331f5b609c0bd7aee18544fed8
 X-GitHub-Login: fabius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Allow popeye to be built on darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165711
-base-commit: 6a74aa0a1372c93571ce3c0ce4e23daf05df019e
+ pkgs/applications/networking/cluster/popeye/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/popeye/default.nix b/pkgs/applications/networking/cluster/popeye/default.nix
+index e70856ef9d90..25fa2c4adc55 100644
+--- a/pkgs/applications/networking/cluster/popeye/default.nix
++++ b/pkgs/applications/networking/cluster/popeye/default.nix
+@@ -32,6 +32,5 @@ buildGoModule rec {
+     changelog = "https://github.com/derailed/popeye/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = [ maintainers.bryanasdev000 ];
+-    platforms = platforms.linux;
+   };
+ }
