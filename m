@@ -1,37 +1,41 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mullvad: init at 2022.1
-Date: Thu, 24 Mar 2022 03:48:30 +0000
-Message-ID: <157207.rc833892362@nixpkgs.nixlore.dev>
-In-Reply-To: <157207.rc832885594@nixpkgs.nixlore.dev>
-References: <157207@nixpkgs.nixlore.dev> <157207.rc832885594@nixpkgs.nixlore.dev>
+Date: Thu, 24 Mar 2022 04:11:01 +0000
+Message-ID: <157207.rc833899658@nixpkgs.nixlore.dev>
+In-Reply-To: <157207.rc832883880@nixpkgs.nixlore.dev>
+References: <157207@nixpkgs.nixlore.dev> <157207.rc832883880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r833892362
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r833899658
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/applications/networking/mullvad/libwg.nix b/pkgs/applications/networking/mullvad/libwg.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +        mv "$out/bin/$bin" "$out/bin/mullvad-$bin"
-> +      done
-> +    '' +
-> +    # Put distributed assets in-place -- specifically, the
-> +    # bootstrap-address-cache is necessary; otherwise, the user will have to run
-> +    # the `address_cache` binary and move the contents into place at
-> +    # /var/cache/mullvad-vpn/api-ip-address.txt manually. It is unknown at this
-> +    # time whether the `ca.crt` is also necessary.
+> +  vendorSha256 = "qvymWCdJ+GY90W/Fpdp+r1+mTq6O4LyN2Yw/PjKdFm0=";
+> +
+> +  # XXX: hack to make the ar archive go to the correct place
+> +  # This is necessary because passing `-o ...` to `ldflags` does not work
+> +  # (this doesn't get communicated everywhere in the chain, apparently, so
+> +  # `go` complains that it can't find an `a.out` file).
+> +  GOBIN = "${placeholder "out"}/lib";
+> +  ldflags = [ "-buildmode=c-archive" ];
 
-OpenVPN doesn't even work with this right now... It seems like they require using their fork of OpenVPN... Sighhhhhhh.
+https://stackoverflow.com/questions/22267189/what-does-the-w-flag-mean-when-passed-in-via-the-ldflags-option-to-the-go-comman
 
-https://github.com/mullvad/openvpn/tree/mullvad-patches
+> You will get the smallest binaries if you compile with -ldflags '-w -s'.
+>
+> The -w turns off DWARF debugging information: you will not be able to use gdb on the binary to look at specific functions or set breakpoints or get stack traces, because all the metadata gdb needs will not be included. You will also not be able to use other tools that depend on the information, like pprof profiling.
+>
+> The -s turns off generation of the Go symbol table: you will not be able to use go tool nm to list the symbols in the binary. strip -s is like passing -s to -ldflags but it doesn't strip quite as much. go tool nm might still work after strip -s. I am not completely sure.
+>
+> None of these — not -ldflags -w, not -ldflags -s, not strip -s — should affect the execution of the actual program. They only affect whether you can debug or analyze the program with other tools.
 
-Trying to use OpenVPN with this fails:
-```
-2022-03-23 20:23:15 PLUGIN_INIT: plugin /home/vin/workspace/vcs/nixpkgs/master/test-dir/libtalpid_openvpn_plugin.so expressed interest in unsupported plugin types: [want=0x00009005, have=0x00007fff]
-```
-where `0x00009005` == `0b1001000000000101`, which has the `1 << 15`th bit set (which is invalid in "normal" OpenVPN: https://github.com/OpenVPN/openvpn/blob/2612125d7cf5e3c8687a3fab8fba61670ac12f35/include/openvpn-plugin.h.in#L131, but implemented in their patchset: https://github.com/mullvad/openvpn/blob/b45b090c81e7b4f2dc938642af7a1e12f699f5c5/include/openvpn-plugin.h.in#L134).
+https://pkg.go.dev/cmd/link
 
-...I really don't want to package their patchset for OpenVPN...
+
+lets add the explanation of them to
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/go.section.md#ldflags-var-go-ldflags
