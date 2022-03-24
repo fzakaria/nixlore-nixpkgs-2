@@ -1,12 +1,12 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Thu, 24 Mar 2022 15:25:52 +0000
-Message-ID: <164943.rc834436178@nixpkgs.nixlore.dev>
+Date: Thu, 24 Mar 2022 15:29:35 +0000
+Message-ID: <164943.rc834440470@nixpkgs.nixlore.dev>
 In-Reply-To: <164943.rc833221929@nixpkgs.nixlore.dev>
 References: <164943@nixpkgs.nixlore.dev> <164943.rc833221929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r834436178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r834440470
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      services."systemd-makefs@".unitConfig.IgnoreOnIsolate = true;
 > +      services."systemd-growfs@".unitConfig.IgnoreOnIsolate = true;
 
-And `initrd-switch-root.service` isn't failing. It works fine (if it didn't, we wouldn't reach stage 2); the `Received SIGTERM` message is from the `journald` service.
+Ah, something creates a `/run/systemd/generator/sysroot.mount.requires` directory with a symlink to the makefs unit.
+
+EDIT: Here it is: https://github.com/systemd/systemd/blob/main/src/shared/generator.c#L493
