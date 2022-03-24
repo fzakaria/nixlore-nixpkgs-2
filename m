@@ -1,47 +1,82 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "5aaee9" <5aaee9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 20.10.13 -> 20.10.14
-Date: Thu, 24 Mar 2022 09:55:07 +0000
-Message-ID: <165587.patch.ae79018c44e9@nixpkgs.nixlore.dev>
-In-Reply-To: <165587@nixpkgs.nixlore.dev>
-References: <165587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] teleport: fix exec srv command not found
+Date: Thu, 24 Mar 2022 09:56:54 +0000
+Message-ID: <165588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165587/commits/ae79018c44e9023602a619a4179a8ce30c72b48b
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165588
+X-GitHub-Login: 5aaee9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.docker.com/engine/release-notes/#201014
----
- pkgs/applications/virtualization/docker/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 87bb16ab8339..ef9050f47d96 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -243,19 +243,19 @@ rec {
-   # Get revisions from
-   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
-   docker_20_10 = callPackage dockerGen rec {
--    version = "20.10.13";
-+    version = "20.10.14";
-     rev = "v${version}";
-     sha256 = "sha256-eDwgqFx4io++SMOjhxMxVzqzcOgOnv6Xe/qmmPCvZts=";
-     moby-src = fetchFromGitHub {
-       owner = "moby";
-       repo = "moby";
-       rev = "v${version}";
--      sha256 = "sha256-ajceIdMM8yAa+bvTjRwZ/zF7yTLF2LhGmbrweWni7hM=";
-+      sha256 = "sha256-I5oxpFLH789I2Sb29OXDaM4fCbQT/KvPq0DYcAVp0aI=";
-     };
-     runcRev = "v1.0.3";
-     runcSha256 = "sha256-Tl/JKbIpao+FCjngPzaVkxse50zo3XQ9Mg/AdkblMcI=";
--    containerdRev = "v1.5.10";
--    containerdSha256 = "sha256-ee0dwWSGedo08omKOmZtW5qQ1J5M9Mm+kZHq7a+zyT4=";
-+    containerdRev = "v1.5.11";
-+    containerdSha256 = "sha256-YzFtv6DIjImSK0SywxhZrEeEmCnHTceAi3pfwnPubKg=";
-     tiniRev = "v0.19.0";
-     tiniSha256 = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-   };
+Exec commands using teleport will result command not found because it's hardcoded PATH env.
+
+This patch add `/run/current-system/sw/bin` to default run path
+
+Before Patch
+```bash
+ssh root@somehost.teleport -- whoami
+fish: Unknown command: mktemp
+/nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/share/fish/functions/psub.fish (line 1):
+mktemp $tmpdir/.psub.XXXXXXXXXX
+^
+in command substitution
+	called on line 37 of file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/share/fish/functions/psub.fish
+in function 'psub'
+	called on line 1 of file -
+in command substitution
+	called on line 1 of file -
+from sourcing file -
+	called on line 12 of file /etc/fish/config.fish
+from sourcing file /etc/fish/config.fish
+	called on line 43 of file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
+from sourcing file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
+	called during startup
+/nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/share/fish/functions/psub.fish (line 37): Unknown command
+        set filename (mktemp $tmpdir/.psub.XXXXXXXXXX)
+                     ^
+in function 'psub'
+	called on line 1 of file -
+in command substitution
+	called on line 1 of file -
+from sourcing file -
+	called on line 12 of file /etc/fish/config.fish
+from sourcing file /etc/fish/config.fish
+	called on line 43 of file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
+from sourcing file /nix/store/yyxfq3pmbp5i4dk143p4m517avri3fhk-fish-3.4.0/etc/fish/config.fish
+	called during startup
+fish: Unknown command: whoami
+```
+After this patch
+```
+ssh root@somehost.teleport -- whoami
+root
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165588
+base-commit: 7ba956b497b851fc8e247be731b176328f292a91
