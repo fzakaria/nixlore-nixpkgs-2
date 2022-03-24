@@ -1,15 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.143.1 -> 0.143.3
-Date: Thu, 24 Mar 2022 18:51:50 +0000
-Message-ID: <165633.c1077942558@nixpkgs.nixlore.dev>
-In-Reply-To: <165633@nixpkgs.nixlore.dev>
-References: <165633@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hygen
+Date: Thu, 24 Mar 2022 18:53:10 +0000
+Message-ID: <165640.c1077943736@nixpkgs.nixlore.dev>
+In-Reply-To: <165640@nixpkgs.nixlore.dev>
+References: <165640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165633#issuecomment-1077942558
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165640#issuecomment-1077943736
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build helmfile
+> Is it enough to include the package here? https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-packages.json
+
+Yes, I'm running the generation script now. ~~PR coming in 1-2 hours(hopefully)~~ Actually adding it to #163585.
