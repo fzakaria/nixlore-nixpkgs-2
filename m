@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.40.0 -> 0.41.0
-Date: Thu, 24 Mar 2022 13:32:42 +0000
-Message-ID: <165615.patch.0fa1c64e327d@nixpkgs.nixlore.dev>
-In-Reply-To: <165615@nixpkgs.nixlore.dev>
-References: <165615@nixpkgs.nixlore.dev>
+Subject: Mesa: Device select Vulkan layer appears to be missing
+Date: Thu, 24 Mar 2022 13:33:51 +0000
+Message-ID: <165616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165615/commits/0fa1c64e327dd503e0defc5b1bd83fe4ca32032e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165616
+X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/frp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Someone analysed my steam system info when I was asking for help with issues with Elden Ring in https://github.com/ValveSoftware/Proton/issues/5613#issuecomment-1076358061. I don't know much about what this means, but I thought I'd raise it as it seems important:
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index e7d2752a94fa..1423230ad470 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-W+88Fq9oYDBLCNp+6rc9jACJzky7FCZg/xLDowGGdm0=";
-+    sha256 = "sha256-JutR1yrxbwhfcw6qTh493yVeo7KzLl83himPTX8FJlA=";
-   };
- 
--  vendorSha256 = "sha256-iBjMFOERWQ1aPn+2gEoI9og2ov2LlBVV1sLAZlvqZPM=";
-+  vendorSha256 = "sha256-HOfcVPrJ6TBrhToqYN2CJ0i3re95awrIxQk2Mm8x3DU=";
- 
-   doCheck = false;
- 
+> Hello, looking at your current system information, Mesa's device select vulkan layer appears to be missing. While DXVK and VKD3D-Proton may deal with that, you may unexpectedly end up using lavapipe (Mesa's CPU based Vulkan render pipeline) instead of your GPU. This is something to ask your distro's package maintainer for Mesa about.
+
+### Notify maintainers
+@primeos 
+@vcunat 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+~
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.15, NixOS, 22.05 (Quokka)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20211001_4f49615`
+ - channels(root): `"home-manager, nixos-21.11pre321644.5e2018f7b38"`
+ - channels(ashe): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+```
+
+### Steam System Info
+Gist can be found [here](https://gist.github.com/Ashe/2f5335744a3f1ede192524d4fd3f100b) (it's too big to directly paste here).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165616
