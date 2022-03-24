@@ -1,96 +1,41 @@
-From: =?utf-8?q?=C3=81tila_Saraiva?= <atilasaraiva@gmail.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lfimg: init at 87b1f6b
-Date: Thu, 24 Mar 2022 02:11:34 +0000
-Message-ID: <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
-In-Reply-To: <165544@nixpkgs.nixlore.dev>
-References: <165544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.16.4 -> 1.16.5
+Date: Thu, 24 Mar 2022 02:33:30 +0000
+Message-ID: <165545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544/commits/40717afe604693439afb64fdbb674ff557602f4a
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165545
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lfimg/default.nix | 57 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/tools/misc/lfimg/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/lfimg/default.nix b/pkgs/tools/misc/lfimg/default.nix
-new file mode 100644
-index 000000000000..75d207141d43
---- /dev/null
-+++ b/pkgs/tools/misc/lfimg/default.nix
-@@ -0,0 +1,57 @@
-+{ stdenvNoCC
-+, lib
-+, fetchFromGitHub
-+, ueberzug
-+, lf
-+, makeWrapper
-+, ffmpegthumbnailer
-+, imagemagick
-+, wkhtmltopdf
-+, epub-thumbnailer
-+, poppler_utils
-+, chafa
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "lfimg";
-+  version = "87b1f6b";
-+
-+  src = fetchFromGitHub {
-+    owner = "cirala";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0ykjhvl3yd8mwaf1vpz6wa0zph7ahn5pw88dk8vy62wm0d6aajgg";
-+  };
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 lfrun $out/bin/lfrun
-+
-+    wrapProgram $out/bin/lfrun \
-+        --prefix PATH : ${lib.makeBinPath [
-+            ueberzug
-+            lf
-+            ffmpegthumbnailer
-+            imagemagick
-+            wkhtmltopdf
-+            epub-thumbnailer
-+            poppler_utils
-+            chafa
-+          ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/cirala/lfimg";
-+    description = "Image preview support for lf (list files) using Überzug";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ atila ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc1e42fefb73..3e35c94d2258 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7198,6 +7198,8 @@ with pkgs;
- 
-   lf = callPackage ../tools/misc/lf {};
- 
-+  lfimg = callPackage ../tools/misc/lfimg { };
-+
-   lha = callPackage ../tools/archivers/lha { };
- 
-   lhasa = callPackage ../tools/compression/lhasa {};
+https://github.com/go-gitea/gitea/releases/tag/v1.16.5
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165545
+base-commit: cc8750c8ce9b3759020ec385c7d473a4889c2218
