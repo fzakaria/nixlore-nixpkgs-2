@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.convertdate: disable on older Python releases
-Date: Thu, 24 Mar 2022 09:45:05 +0000
-Message-ID: <165498.c1077432584@nixpkgs.nixlore.dev>
-In-Reply-To: <165498@nixpkgs.nixlore.dev>
-References: <165498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushell: 0.44.0 -> 0.60.0
+Date: Thu, 24 Mar 2022 10:02:47 +0000
+Message-ID: <165473.c1077449560@nixpkgs.nixlore.dev>
+In-Reply-To: <165473@nixpkgs.nixlore.dev>
+References: <165473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165498#issuecomment-1077432584
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165473#issuecomment-1077449560
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a problem, but I see no reason for detour via `staging`.
+It seems cargo's `strip` option was stabilized in Rust 1.59: https://blog.rust-lang.org/2022/02/24/Rust-1.59.0.html#creating-stripped-binaries
+
+The log @markus1189 posted shows that cargo 1.58 is (still) being used, so it makes sense that it fails.
