@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyudev: depend on udev instead of systemd
-Date: Thu, 24 Mar 2022 09:35:21 +0000
-Message-ID: <161012.c1077423150@nixpkgs.nixlore.dev>
-In-Reply-To: <161012@nixpkgs.nixlore.dev>
-References: <161012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kauth: make polkit dependency optional
+Date: Thu, 24 Mar 2022 14:50:47 +0000
+Message-ID: <160954.r920397457@nixpkgs.nixlore.dev>
+In-Reply-To: <160954@nixpkgs.nixlore.dev>
+References: <160954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161012#issuecomment-1077423150
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160954#pullrequestreview-920397457
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
