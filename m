@@ -1,37 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lfimg: init at 87b1f6b
-Date: Thu, 24 Mar 2022 14:43:47 +0000
-Message-ID: <165544.rc834388108@nixpkgs.nixlore.dev>
-In-Reply-To: <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
-References: <165544@nixpkgs.nixlore.dev> <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discourse: 2.9.0.beta1 -> 2.9.0.beta3
+Date: Thu, 24 Mar 2022 14:51:36 +0000
+Message-ID: <165481.r920398791@nixpkgs.nixlore.dev>
+In-Reply-To: <165481@nixpkgs.nixlore.dev>
+References: <165481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544#discussion_r834388108
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165481#pullrequestreview-920398791
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lfimg/default.nix b/pkgs/tools/misc/lfimg/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +        --prefix PATH : ${lib.makeBinPath [
-> +          ueberzug
-> +          lf
-> +          ffmpegthumbnailer
-> +          imagemagick
-> +          wkhtmltopdf
-> +          epub-thumbnailer
-> +          poppler
+Approved.
 
-```suggestion
-            ueberzug
-            lf
-            ffmpegthumbnailer
-            imagemagick
-            wkhtmltopdf
-            epub-thumbnailer
-            poppler
-```
+Wow, I'm surprised how simple you were able to make the yarn/ember building! It seems to work great for me.
 
-This should be indented a bit more
+Probably we should also update the plugins, but that can be a separate PR.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
