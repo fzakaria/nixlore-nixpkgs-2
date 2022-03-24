@@ -1,68 +1,47 @@
-From: "Peter Romfeld" <peter.romfeld.hk@gmail.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubent: init at 0.5.1
-Date: Thu, 24 Mar 2022 08:28:04 +0000
-Message-ID: <165579.patch.edd6f77fff69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubent: init at 0.5.1
+Date: Thu, 24 Mar 2022 08:35:01 +0000
+Message-ID: <165579.c1077368666@nixpkgs.nixlore.dev>
 In-Reply-To: <165579@nixpkgs.nixlore.dev>
 References: <165579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165579/commits/edd6f77fff690b866458a2a9cbc8289e5ad38179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165579#issuecomment-1077368666
 X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubent/default.nix     | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubent/default.nix
+example output with actually authenticated to k8s cluster:
+```
+[nix][k8s-context]⋊> kubent
+10:32AM INF >>> Kube No Trouble `kubent` <<<
+10:32AM INF version v0.5.1 (git sha dev)
+10:32AM INF Initializing collectors and retrieving data
+10:32AM INF Target K8s version is 1.21.7
+10:33AM INF Retrieved 97 resources from collector name=Cluster
+10:33AM INF Retrieved 0 resources from collector name="Helm v2"
+10:33AM INF Retrieved 172 resources from collector name="Helm v3"
+10:33AM INF Loaded ruleset name=custom.rego.tmpl
+10:33AM INF Loaded ruleset name=deprecated-1-16.rego
+10:33AM INF Loaded ruleset name=deprecated-1-22.rego
+10:33AM INF Loaded ruleset name=deprecated-1-25.rego
+__________________________________________________________________________________________
+>>> Deprecated APIs removed in 1.22 <<<
+------------------------------------------------------------------------------------------
+KIND                           NAMESPACE     NAME                               API_VERSION                            REPLACE_WITH (SINCE)
+MutatingWebhookConfiguration   <undefined>   aks-node-mutating-webhook          admissionregistration.k8s.io/v1beta1   admissionregistration.k8s.io/v1 (1.16.0)
+MutatingWebhookConfiguration   <undefined>   aks-webhook-admission-controller   admissionregistration.k8s.io/v1beta1   admissionregistration.k8s.io/v1 (1.16.0)
 
-diff --git a/pkgs/applications/networking/cluster/kubent/default.nix b/pkgs/applications/networking/cluster/kubent/default.nix
-new file mode 100644
-index 000000000000..79c0fdf2186a
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubent/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "kubent";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "doitintl";
-+    repo = "kube-no-trouble";
-+    rev = "${version}";
-+    sha256 = "0pwb9g1hhfqn3rl87fg6sf07m7aviadljb05bbnd241hhlcyslv6";
-+  };
-+
-+  vendorSha256 = "1z4cvk936l7011fbimsgpw89yqzyikw9jb4184l37mnj9hl5wpcp";
-+
-+  ldflags = [
-+    "-w" "-s"
-+    "-X main.version=v${version}"
-+  ];
-+
-+  subPackages = [ "cmd/kubent" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/doitintl/kube-no-trouble";
-+    description = "Easily check your cluster for use of deprecated APIs";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ peterromfeldhk ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 705900fdbd0e..e8d13e462632 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27109,6 +27109,8 @@ with pkgs;
- 
-   kubemqctl = callPackage ../applications/networking/cluster/kubemqctl { };
- 
-+  kubent = callPackage ../applications/networking/cluster/kubent { };
-+
-   kubeseal = callPackage ../applications/networking/cluster/kubeseal { };
- 
-   kubernix = callPackage ../applications/networking/cluster/kubernix { };
+__________________________________________________________________________________________
+>>> Deprecated APIs removed in 1.25 <<<
+------------------------------------------------------------------------------------------
+KIND                  NAMESPACE             NAME                                           API_VERSION      REPLACE_WITH (SINCE)
+PodDisruptionBudget   kube-system           coredns-pdb                                    policy/v1beta1   policy/v1 (1.21.0)
+PodSecurityPolicy     prometheus-operator   prometheus-operator-alertmanager               policy/v1beta1   <removed> (1.21.0)
+PodSecurityPolicy     prometheus-operator   prometheus-operator-kube-state-metrics         policy/v1beta1   <removed> (1.21.0)
+PodSecurityPolicy     prometheus-operator   prometheus-operator-operator                   policy/v1beta1   <removed> (1.21.0)
+PodSecurityPolicy     prometheus-operator   prometheus-operator-prometheus                 policy/v1beta1   <removed> (1.21.0)
+PodSecurityPolicy     prometheus-operator   prometheus-operator-prometheus-node-exporter   policy/v1beta1   <removed> (1.21.0)
+
+```
