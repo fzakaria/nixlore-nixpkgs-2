@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-linter: 0.2.5 -> 0.2.6
-Date: Thu, 24 Mar 2022 23:38:05 +0000
-Message-ID: <165671.merged.1648165085@nixpkgs.nixlore.dev>
-In-Reply-To: <165671@nixpkgs.nixlore.dev>
-References: <165671@nixpkgs.nixlore.dev>
+Subject: networkd - applying links requires restart systemd-udev-trigger.service
+Date: Thu, 24 Mar 2022 23:38:45 +0000
+Message-ID: <165714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165671
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165714
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01584a85b7d30f097b1752240c9f10139a8e08fa.
+### Describe the bug
+
+Oof, just lost some time to this.
+
+1. Switched to networkd.
+2. Add link to rename interface.
+3. Debug for an hour, even though it was right.
+
+On a whim I just started restarting everything I could find. Restarting `systemd-udevd` didn't do it, but restarting `systemd-udev-trigger.service` did.
+
+Maybe we could do that automatically?
+
+This is on latest nixos-unstable: `commit 1ec61dd4167f04be8d05c45780818826132eea0d (nixos/nixos-unstable)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165714
