@@ -1,23 +1,27 @@
-From: "jnsh" <jnsh@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-theme: 20211018 -> 20220223
-Date: Thu, 24 Mar 2022 15:41:09 +0000
-Message-ID: <165216.c1077768788@nixpkgs.nixlore.dev>
-In-Reply-To: <165216@nixpkgs.nixlore.dev>
-References: <165216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lfimg: init at 87b1f6b
+Date: Thu, 24 Mar 2022 16:02:31 +0000
+Message-ID: <165544.rc834475759@nixpkgs.nixlore.dev>
+In-Reply-To: <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
+References: <165544@nixpkgs.nixlore.dev> <165544.patch.40717afe6046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165216#issuecomment-1077768788
-X-GitHub-Login: jnsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165544#discussion_r834475759
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Build sandbox does not have `/usr/bin/env` or `python3`, you need to patch the script:
-> > 
-> > 
-> > I may be missing something about your build system, but wouldn't `python3` be already present in the build environment as a dependency for `meson`?
-> 
-> I guess it has to do with the build-system isolation nix does but I can't explain it well like others here can ✌🏻
+> diff --git a/pkgs/tools/misc/lfimg/default.nix b/pkgs/tools/misc/lfimg/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +, wkhtmltopdf
+> +, epub-thumbnailer
+> +, poppler
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "lfimg";
+> +  version = "87b1f6b";
 
-I see. The nix build system seems quite intriguing from what I've learned so far. Makes me want to try it out some time :)
-Happy to hear the build issue was solved as well
+Can you change these from commit sha to `unstable-0000-00-00` (fill in the commit date) and use a full sha for the rev
