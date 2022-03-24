@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-runner: 2.1.2 -> 2.1.3
-Date: Thu, 24 Mar 2022 07:13:12 +0000
-Message-ID: <165511.merged.1648105992@nixpkgs.nixlore.dev>
-In-Reply-To: <165511@nixpkgs.nixlore.dev>
-References: <165511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aardvark-dns, netavark: 1.0.1 -> 1.0.2
+Date: Thu, 24 Mar 2022 07:32:44 +0000
+Message-ID: <165516.merged.1648107164@nixpkgs.nixlore.dev>
+In-Reply-To: <165516@nixpkgs.nixlore.dev>
+References: <165516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165511
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165516
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9aa17c9f09ef2049bb33067f0e0a456b12a2b66.
+Merged into master as 5f7799415a25cc47c1fbaa61298aab964d8b8b0a.
