@@ -1,41 +1,86 @@
-From: "pjjw" <pjjw@users.noreply.github.com>
+From: "peter woodman" <peter@shortbus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-node-exporter: fix build on darwin
-Date: Thu, 24 Mar 2022 02:50:26 +0000
-Message-ID: <165546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-node-exporter: fix build on darwin
+Date: Thu, 24 Mar 2022 02:50:27 +0000
+Message-ID: <165546.patch.286ec79e653a@nixpkgs.nixlore.dev>
+In-Reply-To: <165546@nixpkgs.nixlore.dev>
+References: <165546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165546/commits/286ec79e653a37f6c179823645ceaf42b5789701
 X-GitHub-Login: pjjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this adds a small patch to fix node_exporter on darwin. code was written that works with the commercial macos SDK but not against ours due to slightly different includes, seemingly.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165546
-base-commit: cc8750c8ce9b3759020ec385c7d473a4889c2218
+ .../monitoring/prometheus/node-exporter.nix     | 12 +++++++++++-
+ .../node-exporter/node-exporter-darwin.patch    | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  4 +++-
+ 3 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch
+
+diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+index 7d40e919773d..0da2bb604a0b 100644
+--- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+@@ -1,4 +1,7 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++{ lib, stdenv, buildGoModule, fetchFromGitHub, nixosTests
++  # darwin
++  , CoreFoundation, IOKit
++}:
+ 
+ buildGoModule rec {
+   pname = "node_exporter";
+@@ -17,6 +20,13 @@ buildGoModule rec {
+   # FIXME: tests fail due to read-only nix store
+   doCheck = false;
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [ CoreFoundation IOKit ];
++  # upstream currently doesn't work with the version of the macOS SDK
++  # we're building against in nix-darwin without a patch.
++  # this patch has been submitted upstream at https://github.com/prometheus/node_exporter/pull/2327
++  # and only needs to be carried until it lands in a new release.
++  patches = lib.optionals stdenv.isDarwin [ ./node-exporter/node-exporter-darwin.patch ];
++
+   excludedPackages = [ "docs/node-mixin" ];
+ 
+   ldflags = [
+diff --git a/pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch b/pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch
+new file mode 100644
+index 000000000000..8077bbc47511
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch
+@@ -0,0 +1,17 @@
++diff --git a/collector/powersupplyclass_darwin.go b/collector/powersupplyclass_darwin.go
++index a070f64..01d7f18 100644
++--- a/collector/powersupplyclass_darwin.go
+++++ b/collector/powersupplyclass_darwin.go
++@@ -18,9 +18,11 @@ package collector
++ 
++ /*
++ #cgo LDFLAGS: -framework IOKit -framework CoreFoundation
+++#include <CoreFoundation/CFNumber.h>
+++#include <CoreFoundation/CFRunLoop.h>
+++#include <CoreFoundation/CFString.h>
++ #include <IOKit/ps/IOPowerSources.h>
++ #include <IOKit/ps/IOPSKeys.h>
++-#include <CoreFoundation/CFArray.h>
++ 
++ // values collected from IOKit Power Source APIs
++ // Functions documentation available at
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 705900fdbd0e..81f2d0462a51 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22004,7 +22004,9 @@ with pkgs;
+   prometheus-nextcloud-exporter = callPackage ../servers/monitoring/prometheus/nextcloud-exporter.nix { };
+   prometheus-nginx-exporter = callPackage ../servers/monitoring/prometheus/nginx-exporter.nix { };
+   prometheus-nginxlog-exporter = callPackage ../servers/monitoring/prometheus/nginxlog-exporter.nix { };
+-  prometheus-node-exporter = callPackage ../servers/monitoring/prometheus/node-exporter.nix { };
++  prometheus-node-exporter = callPackage ../servers/monitoring/prometheus/node-exporter.nix {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
++  };
+   prometheus-openldap-exporter = callPackage ../servers/monitoring/prometheus/openldap-exporter.nix { };
+   prometheus-openvpn-exporter = callPackage ../servers/monitoring/prometheus/openvpn-exporter.nix { };
+   prometheus-pihole-exporter = callPackage ../servers/monitoring/prometheus/pihole-exporter.nix {  };
