@@ -1,30 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.4.6 -> 3.5.0
-Date: Thu, 24 Mar 2022 10:18:51 +0000
-Message-ID: <165036.c1077464433@nixpkgs.nixlore.dev>
-In-Reply-To: <165036@nixpkgs.nixlore.dev>
-References: <165036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
+Date: Thu, 24 Mar 2022 11:18:59 +0000
+Message-ID: <164943.rc834196298@nixpkgs.nixlore.dev>
+In-Reply-To: <164943.patch.b7c62b8238db@nixpkgs.nixlore.dev>
+References: <164943@nixpkgs.nixlore.dev> <164943.patch.b7c62b8238db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165036#issuecomment-1077464433
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r834196298
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index dbcac234cc2..362268e38e5 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -12,6 +12,8 @@ let
-     RAILS_ENV = "production";
-     NODE_ENV = "production";
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -382,6 +391,22 @@ in rec {
+>          '';
+>      };
+>  
+> +  initrdServiceToUnit = name: def:
 
-+    LD_PRELOAD = "${pkgs.jemalloc}/lib/libjemalloc.so";
-+
-     # mastodon-web concurrency.
-     WEB_CONCURRENCY = toString cfg.webProcesses;
-     MAX_THREADS = toString cfg.webThreads;
+This only differs from the `serviceToUnit` definition above in not setting the `X-ReloadIfChanged/X-RestartIfChanged` fields, no? Is there any harm in having these fields around?
 
-```
+ - If there is, could the `initrdServiceToUnit` be a function moved to `nixos/modules/system/boot/systemd/initrd.nix`?
+ - If there is not, could we just use `serviceToUnit` there?
