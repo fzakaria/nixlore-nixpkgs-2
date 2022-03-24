@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] initrd: Opt-in bare bones systemd-based initrd
-Date: Thu, 24 Mar 2022 18:25:03 +0000
-Message-ID: <164943.rc834605854@nixpkgs.nixlore.dev>
+Date: Thu, 24 Mar 2022 18:26:09 +0000
+Message-ID: <164943.rc834606692@nixpkgs.nixlore.dev>
 In-Reply-To: <164943.rc834591738@nixpkgs.nixlore.dev>
 References: <164943@nixpkgs.nixlore.dev> <164943.rc834591738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r834605854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164943#discussion_r834606692
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        { object = "${cfg.package.util-linux}/bin/mount"; }
 
-switching from `util-linux` to busybox actually increases size:
-```
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 0e73e02066d..e3239f03665 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -305,9 +305,9 @@ in {
-         # TODO: Limit this to the bare necessities
-         { object = "${cfg.package}/lib"; }
- 
--        { object = "${cfg.package.util-linux}/bin/mount"; }
--        { object = "${cfg.package.util-linux}/bin/umount"; }
--        { object = "${cfg.package.util-linux}/bin/sulogin"; }
-+        { object = "${pkgs.busybox}/bin/mount"; }
-+        { object = "${pkgs.busybox}/bin/umount"; }
-+        { object = "${pkgs.busybox}/bin/sulogin"; }
- 
-         {
-           object = builtins.toFile "system.conf" ''
-```
+I assume this is because busybox contains a lot of tools, all shipped in the same binary.
 
-Total initrd will be 12M (vs 9.9M before)
+We'd need to replace some more other tools, which might possibly cause breakage. Not sure if it's worth the effort.
