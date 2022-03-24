@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jql: 3.1.2 -> 3.1.3
-Date: Thu, 24 Mar 2022 20:43:29 +0000
-Message-ID: <165561.merged.1648154609@nixpkgs.nixlore.dev>
-In-Reply-To: <165561@nixpkgs.nixlore.dev>
-References: <165561@nixpkgs.nixlore.dev>
+Subject: Re: GraalVM builds broken for x86_64-darwin on unstable
+Date: Thu, 24 Mar 2022 20:47:14 +0000
+Message-ID: <165670.c1078255286@nixpkgs.nixlore.dev>
+In-Reply-To: <165670@nixpkgs.nixlore.dev>
+References: <165670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165561
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165670#issuecomment-1078255286
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 988b4edd42592049484ad937bb5ca6edd21253a7.
+#163924 should already fix this, so I don't think we need to do anything.
