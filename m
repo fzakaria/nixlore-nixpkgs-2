@@ -1,60 +1,53 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/46] ocamlPackages.awa: 0.0.5 -> 0.1.0
-Date: Thu, 24 Mar 2022 17:37:07 +0000
-Message-ID: <165661.patch.eee0e75af00c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/46] ocamlPackages.bigstringaf: 0.7.0 -> 0.9.0
+Date: Thu, 24 Mar 2022 17:37:08 +0000
+Message-ID: <165661.patch.1a29e80b0641@nixpkgs.nixlore.dev>
 In-Reply-To: <165661@nixpkgs.nixlore.dev>
 References: <165661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/eee0e75af00cce8fb142e702e3c46bda8abb642f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/1a29e80b064120789c61836bc90dfa4eebb8a276
 X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/awa/default.nix | 4 ++--
- pkgs/development/ocaml-modules/awa/mirage.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../development/ocaml-modules/bigstringaf/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
-index 9795b24350c9..af6194399d1e 100644
---- a/pkgs/development/ocaml-modules/awa/default.nix
-+++ b/pkgs/development/ocaml-modules/awa/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
+index e8d36526d228..a190b3259689 100644
+--- a/pkgs/development/ocaml-modules/bigstringaf/default.nix
++++ b/pkgs/development/ocaml-modules/bigstringaf/default.nix
+@@ -2,17 +2,15 @@
  
  buildDunePackage rec {
-   pname = "awa";
--  version = "0.0.5";
-+  version = "0.1.0";
+   pname = "bigstringaf";
+-  version = "0.7.0";
++  version = "0.9.0";
  
-   minimumOCamlVersion = "4.07";
-   useDune2 = true;
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.03";
++  minimumOCamlVersion = "4.08";
  
-   src = fetchurl {
-     url = "https://github.com/mirage/awa-ssh/releases/download/v${version}/awa-${version}.tbz";
--    sha256 = "14hqzmikp3hlynhs0wnwj2491106if183swsl7ldk4215a0b7ms4";
-+    sha256 = "sha256-aPnFDp52oYVHr/56lFw0gtVJ0KvHawyM5FGtpHPOVY8=";
+   src = fetchFromGitHub {
+     owner = "inhabitedtype";
+     repo = pname;
+     rev = version;
+-    sha256 = "1q1sqxzdnlrpl95ccrhl7lwy3zswgd9rbn19ildclh0lyi2vazbj";
++    sha256 = "sha256-HXPjnE56auy2MI6HV2XuBX/VeqsO50HFzTul17lKEqE=";
    };
  
-   nativeBuildInputs = [ ppx_cstruct ];
-diff --git a/pkgs/development/ocaml-modules/awa/mirage.nix b/pkgs/development/ocaml-modules/awa/mirage.nix
-index 4f9b425f8a01..da6386873b78 100644
---- a/pkgs/development/ocaml-modules/awa/mirage.nix
-+++ b/pkgs/development/ocaml-modules/awa/mirage.nix
-@@ -1,5 +1,5 @@
- { buildDunePackage, awa
--, cstruct, mtime, lwt, mirage-flow, mirage-clock, logs
-+, cstruct, mtime, lwt, mirage-flow, mirage-clock, mirage-time, logs
- }:
+   # This currently fails with dune
+@@ -20,8 +18,7 @@ buildDunePackage rec {
  
- buildDunePackage {
-@@ -8,7 +8,7 @@ buildDunePackage {
-   inherit (awa) version src useDune2;
+   nativeBuildInputs = [ pkg-config ];
+   checkInputs = [ alcotest ];
+-  propagatedBuildInputs = [ bigarray-compat ];
+-  doCheck = lib.versionAtLeast ocaml.version "4.05";
++  doCheck = true;
  
-   propagatedBuildInputs = [
--    awa cstruct mtime lwt mirage-flow mirage-clock logs
-+    awa cstruct mtime lwt mirage-flow mirage-clock mirage-time logs
-   ];
- 
-   inherit (awa) meta;
+   meta = {
+     description = "Bigstring intrinsics and fast blits based on memcpy/memmove";
