@@ -1,38 +1,29 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tcpip: 7.0.1 -> 7.1.0
-Date: Thu, 24 Mar 2022 18:58:02 +0000
-Message-ID: <165674.patch.09a0a444bca8@nixpkgs.nixlore.dev>
-In-Reply-To: <165674@nixpkgs.nixlore.dev>
-References: <165674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxwidgets: fix build
+Date: Thu, 24 Mar 2022 18:59:56 +0000
+Message-ID: <165630.c1077949365@nixpkgs.nixlore.dev>
+In-Reply-To: <165630@nixpkgs.nixlore.dev>
+References: <165630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165674/commits/09a0a444bca858c82bf54b6adecd3de89f0c146e
-X-GitHub-Login: StridBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165630#issuecomment-1077949365
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tcpip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 165630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
-index ad12cb42d5e9..bcabb6a3626f 100644
---- a/pkgs/development/ocaml-modules/tcpip/default.nix
-+++ b/pkgs/development/ocaml-modules/tcpip/default.nix
-@@ -13,13 +13,13 @@
- 
- buildDunePackage rec {
-   pname = "tcpip";
--  version = "7.0.1";
-+  version = "7.1.0";
- 
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
--    sha256 = "0gqj2s9sk3a7f4yavx423a569fvxsrgm0wg58biiv16v37xjaymp";
-+    sha256 = "sha256-4nd2OVZa4w22I4bgglnS8lrNfjTk40PL5n6Oh6n+osw=";
-   };
- 
-   nativeBuildInputs = [
+  11 packages built:
+
+- grass
+- kicad-small
+- kicad-unstable-small
+- playonlinux
+- poedit
+- python310Packages.kicad
+- python310Packages.wxPython_4_1
+- python39Packages.kicad
+- python39Packages.wxPython_4_1
+- qgis
+- qgis-ltr
