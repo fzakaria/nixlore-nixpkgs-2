@@ -1,160 +1,41 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stage-2-init: Clean up legacy commands
-Date: Thu, 24 Mar 2022 20:01:11 +0000
-Message-ID: <165684.patch.452102db8fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <165684@nixpkgs.nixlore.dev>
-References: <165684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 1.6.1 -> 1.7.0
+Date: Thu, 24 Mar 2022 20:02:47 +0000
+Message-ID: <165685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165684/commits/452102db8fe678aea06eb6904895ec2e4f842c4b
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165685
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can perform most of the mkdir/ln/rm using systemd-tmpfiles
-instead which cleans up the script.
+https://github.com/containers/skopeo/releases/tag/v1.7.0
 
-/bin and /home are created by their activation script snippets
+###### Description of changes
 
-usbfs is deprecated and unused.
+###### Things done
 
-hwclock seems to be automatically executed by systemd on startup.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The mkswap to prevent hibernation cycles seems to be executed by systemd
-as well since the provided regression tests succeeds.
 ---
- nixos/modules/system/boot/stage-2-init.sh     | 53 +------------------
- .../modules/system/boot/systemd/tmpfiles.nix  | 17 ++++++
- nixos/tests/hibernate.nix                     |  5 ++
- 3 files changed, 23 insertions(+), 52 deletions(-)
-
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index a90f58042d2d..1713efb06c22 100755
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -12,10 +12,6 @@ for o in $(</proc/cmdline); do
-             # Show each command.
-             set -x
-             ;;
--        resume=*)
--            set -- $(IFS==; echo $o)
--            resumeDevice=$2
--            ;;
-     esac
- done
- 
-@@ -72,46 +68,12 @@ if [ -n "@readOnlyStore@" ]; then
- fi
- 
- 
--# Provide a /etc/mtab.
--install -m 0755 -d /etc
--test -e /etc/fstab || touch /etc/fstab # to shut up mount
--rm -f /etc/mtab* # not that we care about stale locks
--ln -s /proc/mounts /etc/mtab
--
--
--# More special file systems, initialise required directories.
--[ -e /proc/bus/usb ] && mount -t usbfs usbfs /proc/bus/usb # UML doesn't have USB by default
--install -m 01777 -d /tmp
--install -m 0755 -d /var/{log,lib,db} /nix/var /etc/nixos/ \
--    /run/lock /home /bin # for the /bin/sh symlink
--
--
--# Miscellaneous boot time cleanup.
--rm -rf /var/run /var/lock
--rm -f /etc/{group,passwd,shadow}.lock
--
--
--# Also get rid of temporary GC roots.
--rm -rf /nix/var/nix/gcroots/tmp /nix/var/nix/temproots
--
--
--# For backwards compatibility, symlink /var/run to /run, and /var/lock
--# to /run/lock.
--ln -s /run /var/run
--ln -s /run/lock /var/lock
--
--
--# Clear the resume device.
--if test -n "$resumeDevice"; then
--    mkswap "$resumeDevice" || echo 'Failed to clear saved image.'
--fi
--
--
- # Use /etc/resolv.conf supplied by systemd-nspawn, if applicable.
- if [ -n "@useHostResolvConf@" ] && [ -e /etc/resolv.conf ]; then
-     resolvconf -m 1000 -a host </etc/resolv.conf
- fi
- 
-+
- # Log the script output to /dev/kmsg or /run/log/stage-2-init.log.
- # Only at this point are all the necessary prerequisites ready for these commands.
- exec {logOutFd}>&1 {logErrFd}>&2
-@@ -133,22 +95,9 @@ echo "running activation script..."
- $systemConfig/activate
- 
- 
--# Restore the system time from the hardware clock.  We do this after
--# running the activation script to be sure that /etc/localtime points
--# at the current time zone.
--if [ -e /dev/rtc ]; then
--    hwclock --hctosys
--fi
--
--
- # Record the boot configuration.
- ln -sfn "$systemConfig" /run/booted-system
- 
--# Prevent the booted system from being garbage-collected. If it weren't
--# a gcroot, if we were running a different kernel, switched system,
--# and garbage collected all, we could not load kernel modules anymore.
--ln -sfn /run/booted-system /nix/var/nix/gcroots/booted-system
--
- 
- # Run any user-specified commands.
- @shell@ @postBootCommands@
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index 57d44c8591ed..edbe59965560 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -100,5 +100,22 @@ in
-         '';
-       })
-     ];
-+
-+    systemd.tmpfiles.rules = [
-+      "d  /etc/nixos                         0755 root root - -"
-+      "d  /nix/var                           0755 root root - -"
-+      "L+ /nix/var/nix/gcroots/booted-system 0755 root root - /run/booted-system"
-+      "d  /run/lock                          0755 root root - -"
-+      "d  /var/db                            0755 root root - -"
-+      "L  /etc/mtab                          -    -    -    - ../proc/mounts"
-+      "L  /var/lock                          -    -    -    - ../run/lock"
-+      # Boot-time cleanup
-+      "R! /etc/group.lock                    -    -    -    - -"
-+      "R! /etc/passwd.lock                   -    -    -    - -"
-+      "R! /etc/shadow.lock                   -    -    -    - -"
-+      "R! /etc/mtab*                         -    -    -    - -"
-+      "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
-+      "R! /nix/var/nix/temproots             -    -    -    - -"
-+    ];
-   };
- }
-diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
-index 3880f1649bd3..032ac6527bc7 100644
---- a/nixos/tests/hibernate.nix
-+++ b/nixos/tests/hibernate.nix
-@@ -117,6 +117,11 @@ in makeTest {
-       resume = create_named_machine("resume")
-       resume.start()
-       resume.succeed("grep 'not persisted to disk' /run/test/suspended")
-+
-+      # Ensure we don't restore from hibernation when booting again
-+      resume.crash()
-+      resume.wait_for_unit("default.target")
-+      resume.fail("grep 'not persisted to disk' /run/test/suspended")
-     '';
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/165685
+base-commit: b4f94f8d087d45d081eebde0f68fea7f79372ac7
