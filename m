@@ -1,36 +1,43 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocamlformat-rpc-lib: 0.19.0 -> 0.21.0
-Date: Thu, 24 Mar 2022 17:12:38 +0000
-Message-ID: <165654.patch.4612fe49d092@nixpkgs.nixlore.dev>
-In-Reply-To: <165654@nixpkgs.nixlore.dev>
-References: <165654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.reorder-python-imports: init at 3.0.1
+Date: Thu, 24 Mar 2022 17:14:11 +0000
+Message-ID: <165655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165654/commits/4612fe49d0923487dc5b402bc90be24decd33110
-X-GitHub-Login: StridBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165655
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/ocamlformat-rpc-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+depends on #165653 to build.
 
-diff --git a/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix b/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
-index 9a1d26f21f0c..95046e670adc 100644
---- a/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlformat-rpc-lib/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "ocamlformat-rpc-lib";
--  version = "0.19.0";
-+  version = "0.21.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/ocamlformat-${version}.tbz";
--    sha256 = "sha256-YvxGqujwpKM85/jXcm1xCb/2Fepvy1DRSC8h0g7lD0Y=";
-+    sha256 = "sha256-KhgX9rxYH/DM6fCqloe4l7AnJuKrdXSe6Y1XY3BXMy0=";
-   };
- 
-   minimumOCamlVersion = "4.08";
+Signed-off-by: florian on nixos (Florian Brandes) <florian.brandes@posteo.de>
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165655
+base-commit: 836171e89a50c9b80c3b342d32c1bc165a211409
