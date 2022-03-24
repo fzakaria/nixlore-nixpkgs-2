@@ -1,53 +1,55 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/46] ocamlPackages.bigstringaf: 0.7.0 -> 0.9.0
-Date: Thu, 24 Mar 2022 17:37:08 +0000
-Message-ID: <165661.patch.1a29e80b0641@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/46] ocamlPackages.crowbar: 0.2 -> 0.2.1
+Date: Thu, 24 Mar 2022 17:37:09 +0000
+Message-ID: <165661.patch.d5bbac93fcb8@nixpkgs.nixlore.dev>
 In-Reply-To: <165661@nixpkgs.nixlore.dev>
 References: <165661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/1a29e80b064120789c61836bc90dfa4eebb8a276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165661/commits/d5bbac93fcb8507f08712e6d7d25918e3ebe98bc
 X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/bigstringaf/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/crowbar/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/bigstringaf/default.nix b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-index e8d36526d228..a190b3259689 100644
---- a/pkgs/development/ocaml-modules/bigstringaf/default.nix
-+++ b/pkgs/development/ocaml-modules/bigstringaf/default.nix
-@@ -2,17 +2,15 @@
+diff --git a/pkgs/development/ocaml-modules/crowbar/default.nix b/pkgs/development/ocaml-modules/crowbar/default.nix
+index 3557c22bc144..383a7ec50991 100644
+--- a/pkgs/development/ocaml-modules/crowbar/default.nix
++++ b/pkgs/development/ocaml-modules/crowbar/default.nix
+@@ -1,28 +1,23 @@
+-{ lib, stdenv, buildDunePackage, fetchFromGitHub, ocplib-endian, cmdliner, afl-persistent
++{ lib, stdenv, buildDunePackage, fetchFromGitHub, ocplib-endian, cmdliner_1_1, afl-persistent
+ , calendar, fpath, pprint, uutf, uunf, uucp }:
  
  buildDunePackage rec {
-   pname = "bigstringaf";
--  version = "0.7.0";
-+  version = "0.9.0";
- 
--  useDune2 = true;
+   pname = "crowbar";
+-  version = "0.2";
 -
--  minimumOCamlVersion = "4.03";
-+  minimumOCamlVersion = "4.08";
+-  useDune2 = true;
++  version = "0.2.1";
  
    src = fetchFromGitHub {
-     owner = "inhabitedtype";
-     repo = pname;
-     rev = version;
--    sha256 = "1q1sqxzdnlrpl95ccrhl7lwy3zswgd9rbn19ildclh0lyi2vazbj";
-+    sha256 = "sha256-HXPjnE56auy2MI6HV2XuBX/VeqsO50HFzTul17lKEqE=";
+     owner  = "stedolan";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "0wjfc9irvirfkic32ivvj6qb7r838w08b0d3vmngigbjpjyc9b14";
++    sha256 = "sha256-0jjwiOZ9Ut+dv5Iw4xNvf396WTehT1VClxY9VHicw4U=";
    };
  
-   # This currently fails with dune
-@@ -20,8 +18,7 @@ buildDunePackage rec {
+   minimalOCamlVersion = "4.08";
  
-   nativeBuildInputs = [ pkg-config ];
-   checkInputs = [ alcotest ];
--  propagatedBuildInputs = [ bigarray-compat ];
--  doCheck = lib.versionAtLeast ocaml.version "4.05";
-+  doCheck = true;
+-  # Fix tests with pprint ≥ 20220103
+-  patches = [ ./pprint.patch ];
+-
+   # disable xmldiff tests, so we don't need to package unmaintained and legacy pkgs
+   postPatch = "rm -rf examples/xmldiff";
  
-   meta = {
-     description = "Bigstring intrinsics and fast blits based on memcpy/memmove";
+-  propagatedBuildInputs = [ ocplib-endian cmdliner afl-persistent ];
++  propagatedBuildInputs = [ ocplib-endian cmdliner_1_1 afl-persistent ];
+   checkInputs = [ calendar fpath pprint uutf uunf uucp ];
+   # uunf is broken on aarch64
+   doCheck = !stdenv.isAarch64;
