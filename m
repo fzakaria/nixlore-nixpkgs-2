@@ -1,17 +1,25 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: add pgo support
-Date: Fri, 25 Mar 2022 12:48:16 +0000
-Message-ID: <164646.r921596670@nixpkgs.nixlore.dev>
-In-Reply-To: <164646@nixpkgs.nixlore.dev>
-References: <164646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlclock: init at 1.0.1
+Date: Fri, 25 Mar 2022 13:30:51 +0000
+Message-ID: <164973.rc835271807@nixpkgs.nixlore.dev>
+In-Reply-To: <164973.patch.664aae266284@nixpkgs.nixlore.dev>
+References: <164973@nixpkgs.nixlore.dev> <164973.patch.664aae266284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#pullrequestreview-921596670
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164973#discussion_r835271807
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/wlclock/default.nix b/pkgs/applications/misc/wlclock/default.nix
+> @@ -0,0 +1,46 @@
+> +{ pkgs
+> +, stdenv
+> +, lib
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+```suggestion
+{ lib
+, stdenv
+```
+`pkgs` isn't used and lib should always be first
