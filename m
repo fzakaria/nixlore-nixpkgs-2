@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "noghartt" <noghartt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/podman: Add zfs to wrapper if enabled
-Date: Fri, 25 Mar 2022 02:41:34 +0000
-Message-ID: <165725.c1078598507@nixpkgs.nixlore.dev>
-In-Reply-To: <165725@nixpkgs.nixlore.dev>
-References: <165725@nixpkgs.nixlore.dev>
+Subject: Re: obsidian and dwarf-fortress-packages.themes.obsidian have conflicting names
+Date: Fri, 25 Mar 2022 02:45:18 +0000
+Message-ID: <165559.c1078599885@nixpkgs.nixlore.dev>
+In-Reply-To: <165559@nixpkgs.nixlore.dev>
+References: <165559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165725#issuecomment-1078598507
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165559#issuecomment-1078599885
+X-GitHub-Login: noghartt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `podman` use outside this module `zfs` would need to be added there anyway so it should be done in the `podman` module and not here.
++1 to rename the Dwarf Fortress theme.
