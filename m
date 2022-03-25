@@ -1,32 +1,32 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] scim-for-keycloak: fix mvnHash
-Date: Fri, 25 Mar 2022 18:05:44 +0000
-Message-ID: <165776.patch.8cfcb22ad0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] keycloak: fix a missing newline when using plugins
+Date: Fri, 25 Mar 2022 18:05:45 +0000
+Message-ID: <165776.patch.715164683b13@nixpkgs.nixlore.dev>
 In-Reply-To: <165776@nixpkgs.nixlore.dev>
 References: <165776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165776/commits/8cfcb22ad0b1a7407a0edc118071cfd947617965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165776/commits/715164683b133d16b5e0d300fd48914196b87cbb
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6bf2168e2b9be5731e49037bcbbfc7944934e720)
+(cherry picked from commit d6f50a5c8ec3ed386531011027a56908829f7124)
 ---
- pkgs/servers/keycloak/scim-for-keycloak/default.nix | 2 +-
+ nixos/modules/services/web-apps/keycloak.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/keycloak/scim-for-keycloak/default.nix b/pkgs/servers/keycloak/scim-for-keycloak/default.nix
-index b2fa2accdec0..1ef06061326e 100644
---- a/pkgs/servers/keycloak/scim-for-keycloak/default.nix
-+++ b/pkgs/servers/keycloak/scim-for-keycloak/default.nix
-@@ -16,7 +16,7 @@ javaPackages.mavenfod rec {
-     sha256 = "K34c7xISjEETI3jFkRLdZ0C8pZHTWtPtrrIzwC76Tv0=";
-   };
- 
--  mvnHash = "sha256-L1i9Fn9l6Xun6usvqiDLtMkMscQMEcqgaWXV3OUKrwQ=";
-+  mvnHash = "sha256-kDYhXTEOAWH/dcRJalKtbwBpoxcD1aX9eqcRKs6ewbE=";
- 
-   nativeBuildInputs = [
-     maven
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index 9510f2424554..b6045a01fcf3 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -809,7 +809,7 @@ in
+               export JAVA_OPTS=-Djboss.server.config.user.dir=/run/keycloak/configuration
+               add-user-keycloak.sh -u admin -p '${cfg.initialAdminPassword}'
+             ''
+-            + lib.optionalString (cfg.plugins != []) (lib.concatStringsSep "\n" (map (pl: "install_plugin ${lib.escapeShellArg pl}") cfg.plugins))
++            + lib.optionalString (cfg.plugins != []) (lib.concatStringsSep "\n" (map (pl: "install_plugin ${lib.escapeShellArg pl}") cfg.plugins)) + "\n"
+             + optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
+               pushd /run/keycloak/ssl/
+               cat "$CREDENTIALS_DIRECTORY/ssl_cert" <(echo) \
