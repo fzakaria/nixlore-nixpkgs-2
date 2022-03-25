@@ -1,47 +1,33 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 2.3.1 -> 2.3.2
-Date: Fri, 25 Mar 2022 21:39:56 +0000
-Message-ID: <165791.patch.ddf58f2d5506@nixpkgs.nixlore.dev>
-In-Reply-To: <165791@nixpkgs.nixlore.dev>
-References: <165791@nixpkgs.nixlore.dev>
+Subject: Release Schedule for 22.05
+Date: Fri, 25 Mar 2022 21:45:58 +0000
+Message-ID: <165792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165791/commits/ddf58f2d55066fd29510933a63f4c2ad8e5aa6d3
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165792
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argocd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is a GitHub issue now to make it editable which is not the case on [Discourse](https://discourse.nixos.org/t/lets-have-a-great-22-05-release-cycle/18357).
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index 042249d547fd..211c2ce211eb 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "2.3.1";
-+  version = "2.3.2";
-   tag = "v${version}";
-   # Update commit to match the tag above
-   # TODO make updadeScript
--  commit = "b65c1699fa2a2daa031483a3890e6911eac69068";
-+  commit = "ecc2af9dcaa12975e654cde8cbbeaffbb315f75c";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = tag;
--    sha256 = "sha256-YijhJz7m5wy8kR9V6IHSNYjiWh7H2ph6il9nMsrePOE=";
-+    sha256 = "sha256-n+C4l4U3cDU+fgCnGWOYLdyjknw7n/xPEtC1i8AaU4o=";
-   };
- 
--  vendorSha256 = "sha256-uA9sOMuVHKRRhSGoLyoKcUYU6NxtprVUITvVC+tot1g=";
-+  vendorSha256 = "sha256-Km+1o6yuuxJs+DNTQ/XVTUFurD5gM5ohwDc7MwJuu5s=";
- 
-   # Set target as ./cmd per release-cli
-   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L222
+|| Date | Branches Affected | Events |
+|-| --- | --- | --- |
+|:heavy_check_mark:| April, 03 | - | Ask ecosystems for desired changes, in "Feature Freeze" |
+|:heavy_check_mark:| April, 17 | `staging-next`, `staging` | Restrict breaking changes to Release Critical Packages |
+|:heavy_check_mark:| May, 01 | `staging-next`, `staging` | Restrict all breaking changes: allow only non-breaking updates and Desktop Manager changes |
+|:heavy_check_mark:| May, 07 | `master` | (Day before ZHF) merge `staging-next` into `master`, prep for ZHF |
+|:heavy_check_mark:| May, 08 | `master` | Begin ZHF, Focus on minimizing regressions in PRs targeting `master` |
+|:heavy_check_mark:| May, 15 | `master` | Merge first `staging-next` fixes into `master`; begin second `staging-next` cycle |
+|:heavy_check_mark:| May, 15 | `staging` | Unrestrict all breaking changes; new changes will not be present in `master` before branch-off |
+|:heavy_check_mark:| May, 22 | `master` | Merge second `staging-next` fix cycle |
+|:heavy_check_mark:| May, 22 | `staging-next` | Unrestrict all breaking changes; new changes will not be present in `master` before branch-off |
+|:heavy_check_mark:| May, 22 | `master`, `22.05` | Perform Branch-off, create release channels, create new beta / unstable tags |
+|:heavy_check_mark:| May, 22 | `master`, `22.05` | ZHF transitions to "backporting" workflow |
+|:heavy_check_mark:| May, 22 | `22.05` | Prepare for release, finish remaining issues |
+|:heavy_check_mark:| May, 30 | `22.05` | Release! Also, ZHF ends |
+|:heavy_check_mark:| June, 30 | - | Release Retrospective Meeting |
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165792
