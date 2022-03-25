@@ -1,48 +1,57 @@
-From: "Jamie McClymont" <jamie@kwiius.com>
+From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Delenk?= <lotte@chir.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] bcachefs: update maintainers
-Date: Fri, 25 Mar 2022 21:22:54 +0000
-Message-ID: <165790.patch.f3663942a3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] linux_testing_bcachefs: 2022-03-09 -> 2022-03-21
+Date: Fri, 25 Mar 2022 21:22:55 +0000
+Message-ID: <165790.patch.565f3667d27b@nixpkgs.nixlore.dev>
 In-Reply-To: <165790@nixpkgs.nixlore.dev>
 References: <165790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165790/commits/f3663942a3b46b947d7d6aa7b64720fc339c496c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165790/commits/565f3667d27b87947ccc238f6a82e74b57cb0b92
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As requested in https://github.com/NixOS/nixpkgs/pull/163433#issuecomment-1066169644
+This should fix a bug causing kernel panics when your fs has snapshots
+enabled. See:
+https://lore.kernel.org/all/bc622d24-9fad-7b3-22cb-da4bf2dd32d@ewheeler.net/T/
 
-(cherry picked from commit 3b01bd6249cf90bfd7048003e8f2f9e98371c00d)
+This patch also bumps the kernel version to 5.16, as bcachefs is devel-
+oping against that now.
+
+(cherry picked from commit 158789753f6d8ba7a55a83c79674e9667069a13e)
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 2 +-
- pkgs/tools/filesystems/bcachefs-tools/default.nix        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ pkgs/top-level/linux-kernels.nix                         | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index e396e9205bde..63d47dd8a384 100644
+index 63d47dd8a384..e86f6fced569 100644
 --- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
 +++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -16,7 +16,7 @@
+@@ -1,9 +1,9 @@
+ { lib
+ , fetchpatch
+ , kernel
+-, date ? "2022-03-09"
+-, commit ? "2280551cebc1735f74eef75d650dd5e175461657"
+-, diffHash ? "1mrrydidbapdq0fs0vpqhs88k6ghdrvmjpk2zi7xlwj7j32h0nwp"
++, date ? "2022-03-21"
++, commit ? "c38b7167aa5f3b1b91dcc93ade57f30e95064590"
++, diffHash ? "04lgwnng7p2rlz9sxn74n22750kh524xwfws3agqs12pcrvfsm0j"
+ , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
+ , argsOverride ? {}
+ , ...
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 5b08d523052f..3a0c6d84d1c2 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -179,7 +179,7 @@ in {
+        else testing;
  
-     extraMeta = {
-       branch = "master";
--      maintainers = with lib.maintainers; [ davidak chiiruno ];
-+      maintainers = with lib.maintainers; [ davidak Madouura ];
-     };
-   } // argsOverride;
+     linux_testing_bcachefs = callPackage ../os-specific/linux/kernel/linux-testing-bcachefs.nix rec {
+-      kernel = linux_5_15;
++      kernel = linux_5_16;
+       kernelPatches = kernel.kernelPatches;
+    };
  
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index c1d26202877a..aa049682b834 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation {
-     description = "Tool for managing bcachefs filesystems";
-     homepage = "https://bcachefs.org/";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ davidak chiiruno ];
-+    maintainers = with maintainers; [ davidak Madouura ];
-     platforms = platforms.linux;
-   };
- }
