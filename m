@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-mgmt-containerservice: 17.0.0 -> 18.0.0
-Date: Fri, 25 Mar 2022 11:57:13 +0000
-Message-ID: <165754.patch.c08900703de5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.azure-mgmt-containerservice: disable on older Python releases
+Date: Fri, 25 Mar 2022 11:57:14 +0000
+Message-ID: <165754.patch.1abf65b16905@nixpkgs.nixlore.dev>
 In-Reply-To: <165754@nixpkgs.nixlore.dev>
 References: <165754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165754/commits/c08900703de57dbe9e551e2dedaf3b8d292559da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165754/commits/1abf65b169051381ef1f131b947fc12de46571cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-containerservice/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index 57fe4655aeec..b8f8f4934213 100644
+index b8f8f4934213..00e24a2d9f18 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -11,12 +11,12 @@
+@@ -6,12 +6,15 @@
+ , azure-common
+ , azure-mgmt-core
+ , azure-mgmt-nspkg
+-, isPy3k
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "azure-mgmt-containerservice";
--  version = "17.0.0";
-+  version = "18.0.0";
+   version = "18.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-oUbWdZryabCCg/gTujchT7p1nS7IDoU5W9MQ4ekJYH8=";
-+    sha256 = "sha256-b4AwcnSp6JOtG8VaBbUN7d/NIhHN2TPnyjzCUVhMOzg=";
-   };
+@@ -24,14 +27,14 @@ buildPythonPackage rec {
+     msrestazure
+     azure-common
+     azure-mgmt-core
+-  ] ++ lib.optionals (!isPy3k) [
+-    azure-mgmt-nspkg
+   ];
  
-   propagatedBuildInputs = [
+   # has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "azure.mgmt.containerservice" ];
++  pythonImportsCheck = [
++    "azure.mgmt.containerservice"
++  ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Container Service Management Client Library";
