@@ -1,17 +1,15 @@
-From: "lrewega" <lrewega@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.1.1 -> 1.3.0
-Date: Fri, 25 Mar 2022 18:30:58 +0000
-Message-ID: <165713.r922010884@nixpkgs.nixlore.dev>
-In-Reply-To: <165713@nixpkgs.nixlore.dev>
-References: <165713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unicorn: fix build on aarch64-darwin
+Date: Fri, 25 Mar 2022 18:51:23 +0000
+Message-ID: <165680.merged.1648234283@nixpkgs.nixlore.dev>
+In-Reply-To: <165680@nixpkgs.nixlore.dev>
+References: <165680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165713#pullrequestreview-922010884
-X-GitHub-Login: lrewega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165680
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lrewega <lrewega@users.noreply.github.com>
+Merged into master as 15becbf574c240debd4a71b6e3f7fcf95b89c4b8.
