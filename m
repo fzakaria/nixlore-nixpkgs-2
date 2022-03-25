@@ -1,30 +1,29 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmmp: remove meta.repositories
-Date: Fri, 25 Mar 2022 03:41:06 +0000
-Message-ID: <165734.patch.62883c1a5f6d@nixpkgs.nixlore.dev>
-In-Reply-To: <165734@nixpkgs.nixlore.dev>
-References: <165734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-bootstrap-tools-cross: fix typo which prevents hydra eval
+Date: Fri, 25 Mar 2022 03:41:17 +0000
+Message-ID: <165733.c1078623067@nixpkgs.nixlore.dev>
+In-Reply-To: <165733@nixpkgs.nixlore.dev>
+References: <165733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165734/commits/62883c1a5f6d78bad19e958437927a60d70ce8a2
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165733#issuecomment-1078623067
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missed this
----
- pkgs/applications/audio/qmmp/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+@Ericson2314, please take a look at this when you get a chance.  You are familiar with the background here.
 
-diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-index 460b97479c6c..bed02f77e7b2 100644
---- a/pkgs/applications/audio/qmmp/default.nix
-+++ b/pkgs/applications/audio/qmmp/default.nix
-@@ -58,6 +58,5 @@ mkDerivation rec {
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
--    repositories.svn = "https://svn.code.sf.net/p/qmmp-dev/code";
-   };
- }
+Also, can anybody explain to me how to reproduce exactly what expression Hydra is evaluating [here](https://hydra.nixos.org/eval/1750828?filter=mips&compare=1750620&full=#tabs-inputs)?  It isn't simply
+
+```
+nix-build pkgs/top-level/release-cross.nix
+```
+
+since that evaluates to an attrset, not a derivation (so the command above does nothing).  Clearly there is much more "input" to this job than is shown on the webpage; at minimum you need
+
+```
+nix-build pkgs/top-level/release-cross.nix -A bootstrapTools.mips64el-linux-gnuabi64
+```
+
+plus you need to pass a value for `supportedSystems` to avoid the `abort` on line 212.  Where is Hydra getting these values from?
