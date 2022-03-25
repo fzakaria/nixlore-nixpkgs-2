@@ -1,15 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ellmau" <ellmau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: configuration-common.nix add imports at top of file
-Date: Fri, 25 Mar 2022 08:54:18 +0000
-Message-ID: <165668.c1078794897@nixpkgs.nixlore.dev>
-In-Reply-To: <165668@nixpkgs.nixlore.dev>
-References: <165668@nixpkgs.nixlore.dev>
+Subject: KeePassXC version 2.6.6 -> 2.7.0
+Date: Fri, 25 Mar 2022 09:14:26 +0000
+Message-ID: <165747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165668#issuecomment-1078794897
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165747
+X-GitHub-Login: ellmau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Too bad `with` kills static scope checking, but I don't think we want to repeat everything :shrug:
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: keepassxc
+
+current version: 2.6.6
+desired version: 2.7.0
+
+###### Notify maintainers
+
+maintainers: @jonafato @turion
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165747
