@@ -1,17 +1,46 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PulseAudio doesn't start because of malloc assertion failure after 21.11 update
-Date: Fri, 25 Mar 2022 21:28:02 +0000
-Message-ID: <165418.c1079447830@nixpkgs.nixlore.dev>
-In-Reply-To: <165418@nixpkgs.nixlore.dev>
-References: <165418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pipewire: unbreak mixed Pulse/Pipewire setups
+Date: Fri, 25 Mar 2022 22:42:55 +0000
+Message-ID: <165231.c1079495246@nixpkgs.nixlore.dev>
+In-Reply-To: <165231@nixpkgs.nixlore.dev>
+References: <165231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165418#issuecomment-1079447830
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165231#issuecomment-1079495246
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, for what its worth. I made a vm with kde and pulseaudio and I experience no such issue. ~Are you using a desktop environment or are you using a wm only?~ (this is likely an irrelevant question)
+The latest commit gives me an error message:
+```
+error: The option `environment.etc.wireplumber/main.lua.d/80-nixos.lua.source' is used but not defined.
+(use '--show-trace' to show detailed location information)
+```
 
-I could propose a quick sanity check. If you create a new user, does the issue translate there as well?
+My config:
+``` 
+  disabledModules = [
+    "services/desktops/pipewire/pipewire.nix"
+    "services/desktops/pipewire/wireplumber.nix"
+    "services/desktops/pipewire/pipewire-media-session.nix"
+  ];
+
+  imports = [
+    "${the-unplumbening}/nixos/modules/services/desktops/pipewire/pipewire.nix"
+    "${the-unplumbening}/nixos/modules/services/desktops/pipewire/wireplumber.nix"
+    "${the-unplumbening}/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix"
+  ];
+
+
+  # Enable sound.
+  sound.enable = true;
+  hardware.pulseaudio.enable = false;
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+
+```
