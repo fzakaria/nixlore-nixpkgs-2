@@ -1,21 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing_bcachefs: Bump patch version
-Date: Fri, 25 Mar 2022 19:27:50 +0000
-Message-ID: <165763.r922062172@nixpkgs.nixlore.dev>
-In-Reply-To: <165763@nixpkgs.nixlore.dev>
-References: <165763@nixpkgs.nixlore.dev>
+Subject: Re: GraalVM builds broken for x86_64-darwin on unstable
+Date: Fri, 25 Mar 2022 19:28:15 +0000
+Message-ID: <165670.c1079368362@nixpkgs.nixlore.dev>
+In-Reply-To: <165670@nixpkgs.nixlore.dev>
+References: <165670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165763#pullrequestreview-922062172
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165670#issuecomment-1079368362
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> However, strange that this seems to be affecting only M1 and not Intel Macs. I will take a look but can't promise anything since I only have access to a Intel one.
 
-Change looks good
+Wait, is that true?
 
-Builds, tests successful
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+The machine that we reproduced this on happened to be a M1 mac running Nix in x86_64 emulation, but nothing I've seen so far indicated that Intel macs wouldn't be affected.
