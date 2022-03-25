@@ -1,63 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.unionFind: init at 20220122
-Date: Fri, 25 Mar 2022 17:50:54 +0000
-Message-ID: <165775.patch.4ed24522f2e1@nixpkgs.nixlore.dev>
-In-Reply-To: <165775@nixpkgs.nixlore.dev>
-References: <165775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.1.1 -> 1.3.0
+Date: Fri, 25 Mar 2022 17:56:12 +0000
+Message-ID: <165713.c1079267789@nixpkgs.nixlore.dev>
+In-Reply-To: <165713@nixpkgs.nixlore.dev>
+References: <165713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165775/commits/4ed24522f2e13dedb0d08815840c41d46a9623a5
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165713#issuecomment-1079267789
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/unionFind/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/unionFind/default.nix
+Ahh, you work on buf nice.
 
-diff --git a/pkgs/development/ocaml-modules/unionFind/default.nix b/pkgs/development/ocaml-modules/unionFind/default.nix
-new file mode 100644
-index 000000000000..aa1d5e82362b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/unionFind/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchFromGitLab, buildDunePackage }:
-+
-+buildDunePackage rec {
-+  pname = "unionFind";
-+  version = "20220122";
-+
-+  useDune2 = true;
-+  minimalOCamlVersion = "4.05";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.inria.fr";
-+    owner = "fpottier";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256:0hdh56rbg8vfjd61q09cbmh8l5wmry5ykivg7gsm0v5ckkb3531r";
-+  };
-+
-+  meta = {
-+    description = "Implementations of the union-find data structure";
-+    license = lib.licenses.lgpl2Only;
-+    inherit (src.meta) homepage;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5c45168524f7..053e8173191c 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1410,6 +1410,8 @@ let
- 
-     stdint = callPackage ../development/ocaml-modules/stdint { };
- 
-+    unionFind = callPackage ../development/ocaml-modules/unionFind { };
-+
-     unstrctrd = callPackage ../development/ocaml-modules/unstrctrd { };
- 
-     uucd = callPackage ../development/ocaml-modules/uucd { };
+Can you squash to one commit `buf: 1.1.1 -> 1.2.1`
+
+---
+
+Feel free to add yourself as a maintainer for buf if you'd like. And if you regularly sign your commits you can add that to the `maintainers/maintainers-list.nix`. Details are in a comment at the top of the doc
