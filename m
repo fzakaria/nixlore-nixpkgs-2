@@ -1,15 +1,15 @@
-From: "madonius" <madonius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing documentation for boot.initrd.extraUtilsCommands
-Date: Tue, 22 Mar 2022 14:32:30 +0000
-Message-ID: <107641.c1075258688@nixpkgs.nixlore.dev>
-In-Reply-To: <107641@nixpkgs.nixlore.dev>
-References: <107641@nixpkgs.nixlore.dev>
+Subject: Re: libuv fails to build on certain systems
+Date: Fri, 25 Mar 2022 09:18:53 +0000
+Message-ID: <107657.c1078814361@nixpkgs.nixlore.dev>
+In-Reply-To: <107657@nixpkgs.nixlore.dev>
+References: <107657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107641#issuecomment-1075258688
-X-GitHub-Login: madonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107657#issuecomment-1078814361
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+I found another assertion in the test repeatedly failing on Hydra, so I disabled it in 173de4efbf4a475175beb0ae9b93a760efcf264a
