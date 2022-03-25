@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airshipper: add libGL to get gfx debug output
-Date: Fri, 25 Mar 2022 11:30:11 +0000
-Message-ID: <165071.merged.1648207811@nixpkgs.nixlore.dev>
-In-Reply-To: <165071@nixpkgs.nixlore.dev>
-References: <165071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: nixos-rebuild test suite
+Date: Fri, 25 Mar 2022 11:32:50 +0000
+Message-ID: <165426.c1078932447@nixpkgs.nixlore.dev>
+In-Reply-To: <165426@nixpkgs.nixlore.dev>
+References: <165426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165071
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165426#issuecomment-1078932447
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d2df0f499865996db4a8b1819b20afd37d2e7bc.
+> Did you see `nixos/tests/switch-test.nix`?
+
+No, but we can add it to the vm tests in nixos-rebuild
