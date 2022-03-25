@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "opeik" <opeik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlc: 1.12 -> 1.13
-Date: Fri, 25 Mar 2022 02:07:14 +0000
-Message-ID: <165723.patch.d888261a7d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <165723@nixpkgs.nixlore.dev>
-References: <165723@nixpkgs.nixlore.dev>
+Subject: Re: obsidian and dwarf-fortress-packages.themes.obsidian have conflicting names
+Date: Fri, 25 Mar 2022 02:21:20 +0000
+Message-ID: <165559.c1078589554@nixpkgs.nixlore.dev>
+In-Reply-To: <165559@nixpkgs.nixlore.dev>
+References: <165559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165723/commits/d888261a7d9b47700ca74cca106dfe9c0733a1bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165559#issuecomment-1078589554
+X-GitHub-Login: opeik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/wlc/default.nix b/pkgs/tools/misc/wlc/default.nix
-index 2bac81fd3ca0..2e76719012e8 100644
---- a/pkgs/tools/misc/wlc/default.nix
-+++ b/pkgs/tools/misc/wlc/default.nix
-@@ -6,11 +6,11 @@ with python3.pkgs;
- 
- buildPythonPackage rec {
-   pname = "wlc";
--  version = "1.12";
-+  version = "1.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256:01c1qxq6dxvpn8rgpbqs4iw5daa0rmlgygb3xhhfj7xpqv1v84ir";
-+    sha256 = "sha256-MZ6avuMNT5HIIXW7ezukAJeO70o+SrgJnBnGjNy4tYE=";
-   };
- 
-   propagatedBuildInputs = [
+I think renaming the dwarf fortress theme would be sensible 😅
