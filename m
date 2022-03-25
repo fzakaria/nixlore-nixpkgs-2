@@ -1,15 +1,15 @@
-From: "janfrode" <janfrode@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `perlPackages.XMLLibXSLT` fails on M1 Mac
-Date: Fri, 25 Mar 2022 08:42:56 +0000
-Message-ID: <162390.c1078786809@nixpkgs.nixlore.dev>
-In-Reply-To: <162390@nixpkgs.nixlore.dev>
-References: <162390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/remove-old-aliases.py: ignore lines which have 'preserve, reason:' in them
+Date: Fri, 25 Mar 2022 18:28:27 +0000
+Message-ID: <162511.c1079292247@nixpkgs.nixlore.dev>
+In-Reply-To: <162511@nixpkgs.nixlore.dev>
+References: <162511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162390#issuecomment-1078786809
-X-GitHub-Login: janfrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162511#issuecomment-1079292247
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a trivial failure (can't find -lz), but unfortunately I have no idea how to fix nix builds..
+i'll investigate moving the alias list to json or some other format
