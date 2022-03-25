@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crystal builder supports only github and cannot handle pre-releases
-Date: Fri, 25 Mar 2022 09:24:30 +0000
-Message-ID: <165748.c1078818893@nixpkgs.nixlore.dev>
-In-Reply-To: <165748@nixpkgs.nixlore.dev>
-References: <165748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.3 -> 0.4.1
+Date: Fri, 25 Mar 2022 09:29:39 +0000
+Message-ID: <165600.rc835096125@nixpkgs.nixlore.dev>
+In-Reply-To: <165600.rc834647929@nixpkgs.nixlore.dev>
+References: <165600@nixpkgs.nixlore.dev> <165600.rc834647929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165748#issuecomment-1078818893
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r835096125
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be fixing this shortly. Cc: @NixOS/crystal-lang
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -8,22 +8,32 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config zig ];
+>  
+> -  buildInputs = [ curl SDL2 SDL2_gfx SDL2_image SDL2_ttf ];
+> +  buildInputs = [
+> +    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf # linked libraries
+> +    jq ncurses inconsolata-nerdfont # scripts' dependencies
+
+I added program dependencies to propagatedBuildInputs.  It sounds wrong but it works.
