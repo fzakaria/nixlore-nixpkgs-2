@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "janfrode" <janfrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/remove-old-aliases.py: ignore lines which have 'preserve, reason:' in them
-Date: Fri, 25 Mar 2022 18:28:37 +0000
-Message-ID: <162511.merged.1648232917@nixpkgs.nixlore.dev>
-In-Reply-To: <162511@nixpkgs.nixlore.dev>
-References: <162511@nixpkgs.nixlore.dev>
+Subject: Re: `perlPackages.XMLLibXSLT` fails on M1 Mac
+Date: Fri, 25 Mar 2022 20:49:36 +0000
+Message-ID: <162390.c1079423831@nixpkgs.nixlore.dev>
+In-Reply-To: <162390@nixpkgs.nixlore.dev>
+References: <162390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162511
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162390#issuecomment-1079423831
+X-GitHub-Login: janfrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4152377b668f2161f1b6c546c4f2f22aaf24e775.
+As a workaround, I switched to nixpkgs-unstable, and there I can build the full texlive.combined.scheme-full:
+
+```
+nix-channel --add https://nixos.org/channels/nixpkgs-unstable
+nix-channel --update
+nix-shell -p texlive.combined.scheme-full
+```
