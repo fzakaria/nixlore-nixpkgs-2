@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mips64el support
-Date: Fri, 25 Mar 2022 05:08:50 +0000
-Message-ID: <161158.c1078660144@nixpkgs.nixlore.dev>
-In-Reply-To: <161158@nixpkgs.nixlore.dev>
-References: <161158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synaesthesia: init at 2.4
+Date: Fri, 25 Mar 2022 16:42:25 +0000
+Message-ID: <161545.merged.1648226545@nixpkgs.nixlore.dev>
+In-Reply-To: <161545@nixpkgs.nixlore.dev>
+References: <161545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161158#issuecomment-1078660144
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161545
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think he meant in the future
-
-Ok, can you answer [this](https://github.com/NixOS/nixpkgs/pull/165733#issuecomment-1078625187) then?
-
-I rely on this "who uses this declaration" mechanism in all the other programming languages I code in (Haskell, ML, Rust, Coq, C/C++... and even in Verilog and Java) in order to avoid making mistakes like the one I made here (I'm assuming that @Artturin is referring to the mistake in this PR that #165733 fixes).  To make sure I don't make a mistake like this again I need to know how to get the compiler to find all uses of a declaration, but I don't know how to do that in nixlang.
+Merged into master as d96a67d15672df117e1ba56aa98c74176d747f66.
