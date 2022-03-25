@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
-Date: Fri, 25 Mar 2022 20:23:20 +0000
-Message-ID: <160343.c1079406690@nixpkgs.nixlore.dev>
-In-Reply-To: <160343@nixpkgs.nixlore.dev>
-References: <160343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installer/cd-dvd/iso-image: add syslinuxTheme config option
+Date: Fri, 25 Mar 2022 20:37:21 +0000
+Message-ID: <160178.merged.1648240641@nixpkgs.nixlore.dev>
+In-Reply-To: <160178@nixpkgs.nixlore.dev>
+References: <160178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#issuecomment-1079406690
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160178
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the jobset to include `*-darwin`.  Above I haven't even noticed confirmation that glib builds there.
+Merged into master as 206e030ce23c1623b7f45993eb11c67e4ef94a1e.
