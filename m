@@ -1,23 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: replace defunct git://github.com urls with https://
-Date: Fri, 25 Mar 2022 13:08:16 +0000
-Message-ID: <165691.c1079011300@nixpkgs.nixlore.dev>
-In-Reply-To: <165691@nixpkgs.nixlore.dev>
-References: <165691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.1.3 -> 2.1.4
+Date: Fri, 25 Mar 2022 13:13:01 +0000
+Message-ID: <165698.r921624830@nixpkgs.nixlore.dev>
+In-Reply-To: <165698@nixpkgs.nixlore.dev>
+References: <165698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165691#issuecomment-1079011300
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165698#pullrequestreview-921624830
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucc wrote:
-> For matrix-appservice-discord the ./generate.sh script failes because
-> upstreams specifies some dependencies with git://giithub.com links. @pacien
-> are you involved in the upstream and can easily fix that?
+Approved.
 
-Upstream PR: https://github.com/Half-Shot/matrix-appservice-discord/pull/777
-
-This however is very unlikely to get merged soon, as the project has been
-inactive for quite a while.
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
