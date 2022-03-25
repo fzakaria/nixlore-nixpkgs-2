@@ -1,17 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] calamares: fix calamares modules, add nixos modules, and add new iso
-Date: Wed, 23 Mar 2022 17:12:27 +0000
-Message-ID: <161788.c1076590269@nixpkgs.nixlore.dev>
-In-Reply-To: <161788@nixpkgs.nixlore.dev>
-References: <161788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpwquality: 1.4.2 -> 1.4.4
+Date: Fri, 25 Mar 2022 14:29:50 +0000
+Message-ID: <161652.c1079083871@nixpkgs.nixlore.dev>
+In-Reply-To: <161652@nixpkgs.nixlore.dev>
+References: <161652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161788#issuecomment-1076590269
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161652#issuecomment-1079083871
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream had a new release including the new log display: https://github.com/calamares/calamares/releases/tag/v3.2.54
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Did you find time to work on the other suggestions?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/472
