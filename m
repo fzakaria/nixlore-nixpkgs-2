@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Fri, 25 Mar 2022 11:49:52 +0000
-Message-ID: <160733.c1078954122@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: seafile-server-8.0.8: 1 advisory [5.9]
+Date: Fri, 25 Mar 2022 14:01:58 +0000
+Message-ID: <160710.c1079057638@nixpkgs.nixlore.dev>
+In-Reply-To: <160710@nixpkgs.nixlore.dev>
+References: <160710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1078954122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160710#issuecomment-1079057638
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/call-for-contributions-we-are-updating-to-ghc-9-0-2/17844/2
+I think the CVE is inaccurate. Closing.
