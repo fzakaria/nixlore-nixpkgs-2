@@ -1,93 +1,53 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haguichi: init at 1.4.5
-Date: Fri, 25 Mar 2022 19:35:17 +0000
-Message-ID: <165780.patch.6872544c1bec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/haguichi: init
+Date: Fri, 25 Mar 2022 19:35:18 +0000
+Message-ID: <165780.patch.9497f081a103@nixpkgs.nixlore.dev>
 In-Reply-To: <165780@nixpkgs.nixlore.dev>
 References: <165780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165780/commits/6872544c1becda21a6c878aed8d1c3384c8ec10b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165780/commits/9497f081a1031632fee9c915941736b33b111b45
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/haguichi/default.nix | 54 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/tools/networking/haguichi/default.nix
+ nixos/modules/module-list.nix       |  1 +
+ nixos/modules/programs/haguichi.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 nixos/modules/programs/haguichi.nix
 
-diff --git a/pkgs/tools/networking/haguichi/default.nix b/pkgs/tools/networking/haguichi/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 132416d865f4..e8d00b12a4a1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -165,6 +165,7 @@
+   ./programs/gpaste.nix
+   ./programs/gnupg.nix
+   ./programs/gphoto2.nix
++  ./programs/haguichi.nix
+   ./programs/hamster.nix
+   ./programs/htop.nix
+   ./programs/iftop.nix
+diff --git a/nixos/modules/programs/haguichi.nix b/nixos/modules/programs/haguichi.nix
 new file mode 100644
-index 000000000000..34ba1da28e4a
+index 000000000000..4f48551cf1da
 --- /dev/null
-+++ b/pkgs/tools/networking/haguichi/default.nix
-@@ -0,0 +1,54 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, vala
-+, wrapGAppsHook
-+, desktop-file-utils
-+, glib
-+, gtk3
-+}:
++++ b/nixos/modules/programs/haguichi.nix
+@@ -0,0 +1,15 @@
++{ lib, pkgs, config, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "haguichi";
-+  version = "1.4.5";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "ztefn";
-+    repo = "haguichi";
-+    rev = version;
-+    sha256 = "1kgjl9g9lyg00cfx4x28s4xyqsqk5057xv6k2cj6ckg9lkxaixvc";
++{
++  options.programs.haguichi = {
++    enable = mkEnableOption "Haguichi, a Linux GUI frontend to the proprietary LogMeIn Hamachi";
 +  };
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    vala
-+    wrapGAppsHook
-+    desktop-file-utils # for update-desktop-database
-+    glib # for glib-compile-resources
-+    gtk3 # for gtk-update-icon-cache
-+  ];
++  config = mkIf config.programs.haguichi.enable {
++    environment.systemPackages = with pkgs; [ haguichi ];
 +
-+  buildInputs = [
-+    glib
-+    gtk3
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs meson_post_install.py
-+  '';
-+
-+  meta = with lib; {
-+    description = "Graphical frontend for Hamachi on Linux";
-+    homepage = "https://haguichi.net/";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ OPNA2608 ];
++    services.logmein-hamachi.enable = true;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98e3c19b45ec..1bf5beffd4f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6725,6 +6725,8 @@ with pkgs;
- 
-   pxz = callPackage ../tools/compression/pxz { };
- 
-+  haguichi = callPackage ../tools/networking/haguichi { };
-+
-   hans = callPackage ../tools/networking/hans { };
- 
-   h2 = callPackage ../servers/h2 { };
