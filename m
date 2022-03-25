@@ -1,17 +1,21 @@
-From: "lrewega" <lrewega@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.1.1 -> 1.3.0
-Date: Fri, 25 Mar 2022 18:09:31 +0000
-Message-ID: <165713.r921990708@nixpkgs.nixlore.dev>
-In-Reply-To: <165713@nixpkgs.nixlore.dev>
-References: <165713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-bootstrap-tools-cross: fix typo which prevents hydra eval
+Date: Fri, 25 Mar 2022 18:09:48 +0000
+Message-ID: <165733.c1079277881@nixpkgs.nixlore.dev>
+In-Reply-To: <165733@nixpkgs.nixlore.dev>
+References: <165733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165713#pullrequestreview-921990708
-X-GitHub-Login: lrewega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165733#issuecomment-1079277881
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > @ofborg eval
+> 
+> (success)
+> 
+> Weird. Nothing changed between the two evaluations.
 
-Reviewed-by: lrewega <lrewega@users.noreply.github.com>
+i fixed the eval issue in a another pr
