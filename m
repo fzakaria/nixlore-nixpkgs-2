@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llvmPackages_14.openmp: unbreak
-Date: Fri, 25 Mar 2022 17:33:15 +0000
-Message-ID: <163868.c1079250383@nixpkgs.nixlore.dev>
-In-Reply-To: <163868@nixpkgs.nixlore.dev>
-References: <163868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-tour: refactor, add desktop entry, 0.0.1 -> unstable-2022-01-03
+Date: Fri, 25 Mar 2022 19:13:17 +0000
+Message-ID: <163575.c1079354668@nixpkgs.nixlore.dev>
+In-Reply-To: <163575@nixpkgs.nixlore.dev>
+References: <163575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163868#issuecomment-1079250383
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163575#issuecomment-1079354668
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also note I did save the original backports in `split-prefix-*`. I should probably put 13's in there for safe keeping, and 14's once it is fixed up.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/473
