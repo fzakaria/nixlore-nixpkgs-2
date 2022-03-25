@@ -1,19 +1,20 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy-bin: 1.0.56 -> 1.0.72
-Date: Wed, 23 Mar 2022 08:09:54 +0000
-Message-ID: <158365.c1076060274@nixpkgs.nixlore.dev>
-In-Reply-To: <158365@nixpkgs.nixlore.dev>
-References: <158365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/pam: add pwquality
+Date: Fri, 25 Mar 2022 15:51:42 +0000
+Message-ID: <158513.c1079161662@nixpkgs.nixlore.dev>
+In-Reply-To: <158513@nixpkgs.nixlore.dev>
+References: <158513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158365#issuecomment-1076060274
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158513#issuecomment-1079161662
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+new libpwquality with pam (from https://github.com/NixOS/nixpkgs/pull/161652) now merged so rebased. I'll undraft this now
 
-  1 package built:
+I'm thinking maybe the pwquality config should be moved from `security.pam.pwquality` just to `security.pwquality` ?
+Or maybe we keep it specific if we can force the pam module to just use the config generated for it and not read `/etc/security/pwquality.conf` ?
 
-- ventoy-bin
+open to thoughts here
