@@ -1,41 +1,79 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sslmate-agent: init at 1.99.11
-Date: Fri, 25 Mar 2022 21:00:30 +0000
-Message-ID: <165788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sslmate-agent: init at 1.99.11
+Date: Fri, 25 Mar 2022 21:00:31 +0000
+Message-ID: <165788.patch.e994ca8597bf@nixpkgs.nixlore.dev>
+In-Reply-To: <165788@nixpkgs.nixlore.dev>
+References: <165788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165788/commits/e994ca8597bf837b249347f1f575718f55f95dbe
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Contains a module to use the agent
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165788
-base-commit: cc78fc8165564e9b82c6e9d3283f24da0c4fd25e
+ .../tools/sslmate-agent/default.nix           | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/tools/sslmate-agent/default.nix
+
+diff --git a/pkgs/development/tools/sslmate-agent/default.nix b/pkgs/development/tools/sslmate-agent/default.nix
+new file mode 100644
+index 000000000000..ecbaeb816f00
+--- /dev/null
++++ b/pkgs/development/tools/sslmate-agent/default.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "sslmate-agent";
++  version = "1.99.11";
++
++  src = fetchurl {
++    url = "https://packages.sslmate.com/debian/pool/sslmate2/s/sslmate-client/${pname}_${version}-1_amd64.deb";
++    sha256 = "sha256-LBiZI0pGAFWnvTigEhtkhHq4FGdbYiMzjLheMuP0YTU=";
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++  ];
++
++  unpackCmd = ''
++    dpkg-deb -x ${src} ./sslmate-agent-${pname}
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # Not moving etc because it only contains init.rd setttings
++    mv usr $out
++    mv lib $out
++
++    substituteInPlace $out/lib/systemd/system/sslmate-agent.service \
++      --replace "/usr/s" "$out/"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Daemon for managing SSL/TLS certificates on a server";
++    homepage = "https://sslmate.com/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ wolfangaukang ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40672ae4dd5b..45f5097c165e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10229,6 +10229,8 @@ with pkgs;
+ 
+   sslmate = callPackage ../development/tools/sslmate { };
+ 
++  sslmate-agent = callPackage ../development/tools/sslmate-agent { };
++
+   sshoogr = callPackage ../tools/networking/sshoogr { };
+ 
+   ssmtp = callPackage ../tools/networking/ssmtp { };
