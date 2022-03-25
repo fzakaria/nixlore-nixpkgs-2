@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: nixos-rebuild test suite
-Date: Fri, 25 Mar 2022 11:34:02 +0000
-Message-ID: <165426.c1078933312@nixpkgs.nixlore.dev>
-In-Reply-To: <165426@nixpkgs.nixlore.dev>
-References: <165426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_gnomeExtensions:_41_=E2=86=92_42_updates?=
+Date: Fri, 25 Mar 2022 11:42:42 +0000
+Message-ID: <165469.c1078945961@nixpkgs.nixlore.dev>
+In-Reply-To: <165469@nixpkgs.nixlore.dev>
+References: <165469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165426#issuecomment-1078933312
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165469#issuecomment-1078945961
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As in these tests should stub out the actual activation, only go through evaluation if necessary.
+I will try to test freon once I have some time (in the coming days). Not sure I can get any meaningful readings from the "sensors" in a VM, but at least any hard errors should be obvious.
+
+Might also try to re-package using the JSON mechanism.
