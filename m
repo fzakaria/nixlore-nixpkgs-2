@@ -1,15 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkd - applying links requires restart systemd-udev-trigger.service
-Date: Thu, 24 Mar 2022 23:59:27 +0000
-Message-ID: <165714.c1078516040@nixpkgs.nixlore.dev>
-In-Reply-To: <165714@nixpkgs.nixlore.dev>
-References: <165714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: configuration-common.nix add imports at top of file
+Date: Fri, 25 Mar 2022 00:06:03 +0000
+Message-ID: <165668.r921023987@nixpkgs.nixlore.dev>
+In-Reply-To: <165668@nixpkgs.nixlore.dev>
+References: <165668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165714#issuecomment-1078516040
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165668#pullrequestreview-921023987
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, even worse, it seems I have to keep doing this if I unplug/replug the device, even with the link already in place and having been visible to systemd/udev.
+Approved.
+
+This seems reasonable, and is quite in-line with the existing `with haskellLib;` at the top of the file as well.
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
