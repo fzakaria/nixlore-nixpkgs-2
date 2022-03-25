@@ -1,34 +1,17 @@
-From: "ellmau" <ellmau@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KeePassXC version 2.6.6 -> 2.7.0
-Date: Fri, 25 Mar 2022 09:14:26 +0000
-Message-ID: <165747@nixpkgs.nixlore.dev>
+Subject: Re: Mesa-git
+Date: Fri, 25 Mar 2022 09:16:02 +0000
+Message-ID: <165636.c1078812004@nixpkgs.nixlore.dev>
+In-Reply-To: <165636@nixpkgs.nixlore.dev>
+References: <165636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165747
-X-GitHub-Login: ellmau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165636#issuecomment-1078812004
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+`VK_ICD_FILENAMES` would have to be defined for every program you want to run with the newer driver, yes. You could set it in your .profile or `environment.variables`, but there can be situations where something indiscriminately clears its environment.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: keepassxc
-
-current version: 2.6.6
-desired version: 2.7.0
-
-###### Notify maintainers
-
-maintainers: @jonafato @turion
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/165747
+The `hardware.opengl.package{, 32}` solution involves either overriding the mesa package or defining a completely custom package in an overlay. The override can be done "in place" as shown in [this comment](https://github.com/NixOS/nixpkgs/issues/165636#issuecomment-1078591619) so that is probably the "simplest" option here.
