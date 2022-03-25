@@ -1,41 +1,47 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argocd: 2.3.1 -> 2.3.2
-Date: Fri, 25 Mar 2022 21:39:55 +0000
-Message-ID: <165791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argocd: 2.3.1 -> 2.3.2
+Date: Fri, 25 Mar 2022 21:39:56 +0000
+Message-ID: <165791.patch.ddf58f2d5506@nixpkgs.nixlore.dev>
+In-Reply-To: <165791@nixpkgs.nixlore.dev>
+References: <165791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165791/commits/ddf58f2d55066fd29510933a63f4c2ad8e5aa6d3
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump version.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165791
-base-commit: 6d33b26fd1c51f309b3bad8113893f4c7814d335
+ pkgs/applications/networking/cluster/argocd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+index 042249d547fd..211c2ce211eb 100644
+--- a/pkgs/applications/networking/cluster/argocd/default.nix
++++ b/pkgs/applications/networking/cluster/argocd/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "argocd";
+-  version = "2.3.1";
++  version = "2.3.2";
+   tag = "v${version}";
+   # Update commit to match the tag above
+   # TODO make updadeScript
+-  commit = "b65c1699fa2a2daa031483a3890e6911eac69068";
++  commit = "ecc2af9dcaa12975e654cde8cbbeaffbb315f75c";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo-cd";
+     rev = tag;
+-    sha256 = "sha256-YijhJz7m5wy8kR9V6IHSNYjiWh7H2ph6il9nMsrePOE=";
++    sha256 = "sha256-n+C4l4U3cDU+fgCnGWOYLdyjknw7n/xPEtC1i8AaU4o=";
+   };
+ 
+-  vendorSha256 = "sha256-uA9sOMuVHKRRhSGoLyoKcUYU6NxtprVUITvVC+tot1g=";
++  vendorSha256 = "sha256-Km+1o6yuuxJs+DNTQ/XVTUFurD5gM5ohwDc7MwJuu5s=";
+ 
+   # Set target as ./cmd per release-cli
+   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L222
