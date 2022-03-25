@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: cleanup closure
-Date: Thu, 24 Mar 2022 22:22:58 +0000
-Message-ID: <164165.c1078438009@nixpkgs.nixlore.dev>
-In-Reply-To: <164165@nixpkgs.nixlore.dev>
-References: <164165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starship: 1.3.0 -> 1.5.4
+Date: Fri, 25 Mar 2022 05:21:31 +0000
+Message-ID: <164345.c1078666057@nixpkgs.nixlore.dev>
+In-Reply-To: <164345@nixpkgs.nixlore.dev>
+References: <164345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164165#issuecomment-1078438009
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164345#issuecomment-1078666057
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a blocker?
+Please bump to https://github.com/starship/starship/releases/tag/v1.5.4 next time you update.
