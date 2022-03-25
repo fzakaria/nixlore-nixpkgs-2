@@ -1,46 +1,48 @@
 From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos/bcachefs: re-enable encryption in test
-Date: Fri, 25 Mar 2022 21:22:53 +0000
-Message-ID: <165790.patch.165da06e3daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] bcachefs: update maintainers
+Date: Fri, 25 Mar 2022 21:22:54 +0000
+Message-ID: <165790.patch.f3663942a3b4@nixpkgs.nixlore.dev>
 In-Reply-To: <165790@nixpkgs.nixlore.dev>
 References: <165790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165790/commits/165da06e3daa5abd74264042aa6cde26e48d98b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165790/commits/f3663942a3b46b947d7d6aa7b64720fc339c496c
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ee9b84ec5e0367f24fd144d778490d093471d7d)
----
- nixos/tests/bcachefs.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+As requested in https://github.com/NixOS/nixpkgs/pull/163433#issuecomment-1066169644
 
-diff --git a/nixos/tests/bcachefs.nix b/nixos/tests/bcachefs.nix
-index 211195586ed9..44997a746879 100644
---- a/nixos/tests/bcachefs.nix
-+++ b/nixos/tests/bcachefs.nix
-@@ -6,7 +6,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     virtualisation.emptyDiskImages = [ 4096 ];
-     networking.hostId = "deadbeef";
-     boot.supportedFilesystems = [ "bcachefs" ];
--    environment.systemPackages = with pkgs; [ parted ];
-+    environment.systemPackages = with pkgs; [ parted keyutils ];
-   };
+(cherry picked from commit 3b01bd6249cf90bfd7048003e8f2f9e98371c00d)
+---
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 2 +-
+ pkgs/tools/filesystems/bcachefs-tools/default.nix        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index e396e9205bde..63d47dd8a384 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -16,7 +16,7 @@
  
-   testScript = ''
-@@ -20,10 +20,9 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         "parted --script /dev/vdb mklabel msdos",
-         "parted --script /dev/vdb -- mkpart primary 1024M 50% mkpart primary 50% -1s",
-         "udevadm settle",
--        # Due to #32279, we cannot use encryption for this test yet
--        # "echo password | bcachefs format --encrypted --metadata_replicas 2 --label vtest /dev/vdb1 /dev/vdb2",
--        # "echo password | bcachefs unlock /dev/vdb1",
--        "bcachefs format --metadata_replicas 2 --label vtest /dev/vdb1 /dev/vdb2",
-+        "keyctl link @u @s",
-+        "echo password | bcachefs format --encrypted --metadata_replicas 2 --label vtest /dev/vdb1 /dev/vdb2",
-+        "echo password | bcachefs unlock /dev/vdb1",
-         "mount -t bcachefs /dev/vdb1:/dev/vdb2 /tmp/mnt",
-         "udevadm settle",
-         "bcachefs fs usage /tmp/mnt",
+     extraMeta = {
+       branch = "master";
+-      maintainers = with lib.maintainers; [ davidak chiiruno ];
++      maintainers = with lib.maintainers; [ davidak Madouura ];
+     };
+   } // argsOverride;
+ 
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index c1d26202877a..aa049682b834 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation {
+     description = "Tool for managing bcachefs filesystems";
+     homepage = "https://bcachefs.org/";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ davidak chiiruno ];
++    maintainers = with maintainers; [ davidak Madouura ];
+     platforms = platforms.linux;
+   };
+ }
