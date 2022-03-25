@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lrewega" <lrewega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing_bcachefs: Bump patch version
-Date: Fri, 25 Mar 2022 18:29:00 +0000
-Message-ID: <165763.c1079292706@nixpkgs.nixlore.dev>
-In-Reply-To: <165763@nixpkgs.nixlore.dev>
-References: <165763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.1.1 -> 1.3.0
+Date: Fri, 25 Mar 2022 18:30:58 +0000
+Message-ID: <165713.r922010884@nixpkgs.nixlore.dev>
+In-Reply-To: <165713@nixpkgs.nixlore.dev>
+References: <165713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165763#issuecomment-1079292706
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165713#pullrequestreview-922010884
+X-GitHub-Login: lrewega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reworded both commits
+Approved.
+
+Reviewed-by: lrewega <lrewega@users.noreply.github.com>
