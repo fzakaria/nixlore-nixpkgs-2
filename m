@@ -1,52 +1,62 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal: remove pointless reference to crystal.lib
-Date: Fri, 25 Mar 2022 16:04:04 +0000
-Message-ID: <165766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal: remove pointless reference to crystal.lib
+Date: Fri, 25 Mar 2022 16:04:05 +0000
+Message-ID: <165766.patch.ba70ac137159@nixpkgs.nixlore.dev>
+In-Reply-To: <165766@nixpkgs.nixlore.dev>
+References: <165766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165766/commits/ba70ac13715900e0eb8f2f895369b9d0add5359e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We were bringing llvm into the closure of every crystal application.
-
-Using `ameba` as an example:
-```
- - before: 463746936
- - after:   43593448
-```
-So yeah...
-
-Cc: @NixOS/crystal-lang
-
-Once nix-review is done and all OK, I want this to go into stable too.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165766
-base-commit: ad15abe7ffbc68ba8a41fdb9270c31b75e2e7fd8
+ .../compilers/crystal/build-package.nix       | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
+index a44eaeb369b6..1bdc8989cf1d 100644
+--- a/pkgs/development/compilers/crystal/build-package.nix
++++ b/pkgs/development/compilers/crystal/build-package.nix
+@@ -1,4 +1,15 @@
+-{ stdenv, lib, crystal, shards, git, pkg-config, which, linkFarm, fetchFromGitHub, installShellFiles }:
++{ stdenv
++, lib
++, crystal
++, shards
++, git
++, pkg-config
++, which
++, linkFarm
++, fetchFromGitHub
++, installShellFiles
++, removeReferencesTo
++}:
+ 
+ {
+   # Some projects do not include a lock file, so you can pass one
+@@ -60,7 +71,13 @@ stdenv.mkDerivation (mkDerivationArgs // {
+   buildInputs = args.buildInputs or [ ] ++ [ crystal ]
+     ++ lib.optional (format != "crystal") shards;
+ 
+-  nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [ git installShellFiles pkg-config which ];
++  nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
++    git
++    installShellFiles
++    removeReferencesTo
++    pkg-config
++    which
++  ];
+ 
+   buildPhase = args.buildPhase or (lib.concatStringsSep "\n" ([
+     "runHook preBuild"
+@@ -102,6 +119,7 @@ stdenv.mkDerivation (mkDerivationArgs // {
+       installManPage man/*.?
+     fi
+   '') ++ [
++    "remove-references-to -t ${lib.getLib crystal} $out/bin/*"
+     "runHook postInstall"
+   ]));
+ 
