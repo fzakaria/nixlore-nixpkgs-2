@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-geoip: 202203170039 -> 202203240042
-Date: Fri, 25 Mar 2022 02:36:29 +0000
-Message-ID: <165721.r921117964@nixpkgs.nixlore.dev>
-In-Reply-To: <165721@nixpkgs.nixlore.dev>
-References: <165721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 16.5.1 -> 17.2.1
+Date: Fri, 25 Mar 2022 02:36:47 +0000
+Message-ID: <165669.merged.1648175807@nixpkgs.nixlore.dev>
+In-Reply-To: <165669@nixpkgs.nixlore.dev>
+References: <165669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165721#pullrequestreview-921117964
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165669
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 036976edfe621f345a7371626fcb99ce380a3dce.
