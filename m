@@ -1,50 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Delenk?= <lotte@chir.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_testing_bcachefs: Bump patch version
-Date: Fri, 25 Mar 2022 15:27:53 +0000
-Message-ID: <165763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_testing_bcachefs: 2022-03-09 -> 2022-03-21
+Date: Fri, 25 Mar 2022 15:27:54 +0000
+Message-ID: <165763.patch.158789753f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <165763@nixpkgs.nixlore.dev>
+References: <165763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165763/commits/158789753f6d8ba7a55a83c79674e9667069a13e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, bcachefs in nixpkgs can panic in certain cases, when the file system has subvolumes (or snapshots, which are based on subvolumes).
-
-In particular, I have found that installing nixos caused this panic to happen reliably.
-
-More information about the panic in question:
+This should fix a bug causing kernel panics when your fs has snapshots
+enabled. See:
 https://lore.kernel.org/all/bc622d24-9fad-7b3-22cb-da4bf2dd32d@ewheeler.net/T/
 
-This issue has already been fixed upstream
-
-###### Description of changes
-
-- The version of the linux_testing_bcachefs package was bumped to the latest revision when I created this patch (c38b7167aa5f3b1b91dcc93ade57f30e95064590)
-- linux_testing_bcachefs is based on 5.16 now, as upstream moved to that branch
-- As per the comment in pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix, bcachefs-tools was updated to the latest version as well.
-
-Reading through the commit titles, it appears that the new changes are mostly various bugfixes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable: Installed and booted a NixOS system with the new patch version
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch also bumps the kernel version to 5.16, as bcachefs is devel-
+oping against that now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165763
-base-commit: f76dd8bd24b3e3017980afa63fa07f9162f681d7
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ pkgs/top-level/linux-kernels.nix                         | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 63d47dd8a384..e86f6fced569 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,9 +1,9 @@
+ { lib
+ , fetchpatch
+ , kernel
+-, date ? "2022-03-09"
+-, commit ? "2280551cebc1735f74eef75d650dd5e175461657"
+-, diffHash ? "1mrrydidbapdq0fs0vpqhs88k6ghdrvmjpk2zi7xlwj7j32h0nwp"
++, date ? "2022-03-21"
++, commit ? "c38b7167aa5f3b1b91dcc93ade57f30e95064590"
++, diffHash ? "04lgwnng7p2rlz9sxn74n22750kh524xwfws3agqs12pcrvfsm0j"
+ , kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
+ , argsOverride ? {}
+ , ...
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index e73b5ebda1d2..bd7bacf30004 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -186,7 +186,7 @@ in {
+        else testing;
+ 
+     linux_testing_bcachefs = callPackage ../os-specific/linux/kernel/linux-testing-bcachefs.nix rec {
+-      kernel = linux_5_15;
++      kernel = linux_5_16;
+       kernelPatches = kernel.kernelPatches;
+    };
+ 
