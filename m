@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-bootstrap-tools-cross: fix typo which prevents hydra eval
-Date: Fri, 25 Mar 2022 03:47:21 +0000
-Message-ID: <165733.c1078625187@nixpkgs.nixlore.dev>
-In-Reply-To: <165733@nixpkgs.nixlore.dev>
-References: <165733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] almanah: fix build with meson 0.61
+Date: Fri, 25 Mar 2022 03:49:37 +0000
+Message-ID: <165731.c1078625950@nixpkgs.nixlore.dev>
+In-Reply-To: <165731@nixpkgs.nixlore.dev>
+References: <165731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165733#issuecomment-1078625187
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165731#issuecomment-1078625950
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other question: in nixlang, how exactly does one go about figuring out all the places in a codebase that reference a given identifier?
-
-In Haskell, ML, Rust, and even C/C++ I'm accustomed to simply deleting a declaration and then recompiling to figure out "what uses this declaration?"  The compiler will tell me all the places where it is used by producing a compilation error for each of those places.
-
-How do I do this in nixlang?
+Oh... I think ofborg-eval-check-meta fails due to https://github.com/NixOS/nixpkgs/commit/33cce15e42e4086ea26b5fc026a2de3ca2e07f29, #165734 should fix this
