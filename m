@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: rollback #165178 for Nix
-Date: Sat, 26 Mar 2022 14:29:57 +0000
-Message-ID: <165722.merged.1648304997@nixpkgs.nixlore.dev>
-In-Reply-To: <165722@nixpkgs.nixlore.dev>
-References: <165722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 477 -> 478
+Date: Sat, 26 Mar 2022 14:31:07 +0000
+Message-ID: <165643.merged.1648305067@nixpkgs.nixlore.dev>
+In-Reply-To: <165643@nixpkgs.nixlore.dev>
+References: <165643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165722
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165643
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af253a5b90368f8b0e71cd0635a2b3912ba31e9d.
+Merged into master as 8325c4b9100b3ac55b035920901cf8bb4d88ba68.
