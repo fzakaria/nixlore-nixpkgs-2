@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfig: Install icons and fix desktop file
-Date: Sat, 26 Mar 2022 19:39:28 +0000
-Message-ID: <165317.merged.1648323568@nixpkgs.nixlore.dev>
-In-Reply-To: <165317@nixpkgs.nixlore.dev>
-References: <165317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 98.0b5 -> 99.0b6
+Date: Sat, 26 Mar 2022 20:11:44 +0000
+Message-ID: <165152.r922352878@nixpkgs.nixlore.dev>
+In-Reply-To: <165152@nixpkgs.nixlore.dev>
+References: <165152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165317
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165152#pullrequestreview-922352878
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31747079c1af384b099f4fd7149252b9d201da80.
+Approved.
+
+LGTM
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
