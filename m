@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotify-desktop: 1.2.0 -> 1.3.1
-Date: Sat, 26 Mar 2022 23:08:59 +0000
-Message-ID: <165890.patch.b84f13964d35@nixpkgs.nixlore.dev>
-In-Reply-To: <165890@nixpkgs.nixlore.dev>
-References: <165890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeplane: 1.9.5 -> 1.9.14
+Date: Sat, 26 Mar 2022 23:10:30 +0000
+Message-ID: <165769.merged.1648336230@nixpkgs.nixlore.dev>
+In-Reply-To: <165769@nixpkgs.nixlore.dev>
+References: <165769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165890/commits/b84f13964d35651fb7bde47ba4b0088f98f8b6e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165769
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gotify-desktop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/gotify-desktop/default.nix b/pkgs/tools/misc/gotify-desktop/default.nix
-index 1da729c706d4..e34afda94241 100644
---- a/pkgs/tools/misc/gotify-desktop/default.nix
-+++ b/pkgs/tools/misc/gotify-desktop/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gotify-desktop";
--  version = "1.2.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "desbma";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-QQpZeXFv8BqFOQ+7ANWmtsgNlMakAL2ML4rlG2cFZJE=";
-+    sha256 = "sha256-EDLOSxmODC7OzVSZJxwKNnFA2yh+QKE8aXmYJ+Dnv40=";
-   };
- 
--  cargoSha256 = "sha256-zcSAsI/yGGJer7SPKDKZ6NQ3UgTdBcDighS6VTNITMo=";
-+  cargoSha256 = "sha256-opSXndOjdmYG5DJ3CDUHWhN6O7AQp4Cleldzq1Hfr1o=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Merged into master as d4ac7d201d4c7f0c8e269da06b308edbeaccc017.
