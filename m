@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkSSLCert: 2.22.0 -> 2.23.0
-Date: Sat, 26 Mar 2022 10:51:06 +0000
-Message-ID: <165831.patch.a89197a11d85@nixpkgs.nixlore.dev>
-In-Reply-To: <165831@nixpkgs.nixlore.dev>
-References: <165831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.11] Linux kernels 2022-03-19
+Date: Sat, 26 Mar 2022 10:52:36 +0000
+Message-ID: <165716.merged.1648291956@nixpkgs.nixlore.dev>
+In-Reply-To: <165716@nixpkgs.nixlore.dev>
+References: <165716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165831/commits/a89197a11d852870fb174d2c2975c4b4e4b83c1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165716
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-index 966040428382..b55b47cd7afd 100644
---- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.22.0";
-+  version = "2.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     rev = "v${version}";
--    sha256 = "sha256-ytnaygAVKppyyUnxfMlwf9GvHzt8SN5I+b2FTcyaM/4=";
-+    sha256 = "sha256-RGl6Fgm9FVaZQMWHl93RwHvrScz69VgbIyDBqMh3PVo=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-21.11 as 2c3e3fdc81f35d2b9836ba214d107ea64f350fcb.
