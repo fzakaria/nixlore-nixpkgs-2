@@ -1,32 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: build fuse2fs and add output for fuse2fs
-Date: Sat, 26 Mar 2022 14:54:09 +0000
-Message-ID: <163882.rc835773405@nixpkgs.nixlore.dev>
-In-Reply-To: <163882@nixpkgs.nixlore.dev>
-References: <163882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gasp: init at 0.6.1
+Date: Sat, 26 Mar 2022 16:03:14 +0000
+Message-ID: <163633.rc835780392@nixpkgs.nixlore.dev>
+In-Reply-To: <163633.rc824488224@nixpkgs.nixlore.dev>
+References: <163633@nixpkgs.nixlore.dev> <163633.rc824488224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163882#discussion_r835773405
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163633#discussion_r835780392
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4968,6 +4968,8 @@ with pkgs;
->  
->    e2fsprogs = callPackage ../tools/filesystems/e2fsprogs { };
->  
-> +  fuse2fs = if stdenv.isLinux then e2fsprogs.fuse2fs else null;
+> diff --git a/pkgs/development/python-modules/gasp/default.nix b/pkgs/development/python-modules/gasp/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-3h90H+E0pvDtpT/eQUsLjnnFholbxxk7K66exB6W3vo=";
+> +  };
+> +
+> +  format = "pyproject";
+> +
+> +  doCheck = false;
 
-Ofborg does not like that...
-
-```
-nix-env failed:
-warning: ignoring the user-specified setting 'restrict-eval', because it is a restricted setting and you are not a trusted user
-error: while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/.gc-of-borg-outpaths.nix:47:12, called from undefined position:
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/top-level/release-lib.nix:123:6, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/lib/attrsets.nix:414:43:
-while evaluating 'hydraJob' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/lib/customisation.nix:171:14, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/top-level/release-lib.nix:123:14:
-while evaluating the attribute 'name' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/lib/customisation.nix:176:24:
-value is null while a set was expected, at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/lib/customisation.nix:176:10
-```
+The tests directory is not included with `fetchPyPi`, therefore the tests cannot be run. Any solutions(using `fetchFromGitea` `fetchgit`, etc)?
