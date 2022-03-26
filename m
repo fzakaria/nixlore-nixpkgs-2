@@ -1,21 +1,23 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.44.0 -> 0.49.0, pony-corral: 0.5.4 -> 0.5.7
-Date: Fri, 25 Mar 2022 21:22:14 +0000
-Message-ID: <162934.r922150922@nixpkgs.nixlore.dev>
-In-Reply-To: <162934@nixpkgs.nixlore.dev>
-References: <162934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: 2022.1 -> 2022.2
+Date: Sat, 26 Mar 2022 10:10:17 +0000
+Message-ID: <162897.c1079654988@nixpkgs.nixlore.dev>
+In-Reply-To: <162897@nixpkgs.nixlore.dev>
+References: <162897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162934#pullrequestreview-922150922
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162897#issuecomment-1079654988
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Test failures `-2+1` compared to [previous update](https://github.com/NixOS/nixpkgs/pull/160866#issuecomment-1046002385):
 
-The version bump from 0.44.0 to 0.49.0 looks perfect.
+```
+SUMMARY: total=123; passed=121; skipped=0; failed=2; user=573.9s; system=224.6s; maxrss=108556
+FAIL: libostree/test-cli-extensions.sh.test (Child process exited with code 1)
+FAIL: libostree/test-basic-bare-split-xattrs.sh.test (Child process exited with code 2)
+```
 
-Can you add to this PR an update to corral as it needs to be updated in-sync with ponyc.
-
-Thanks
+Though the two fixed tests appear to have been fixed on master. `basic-bare-split-xattrs` is a new test, opened https://github.com/ostreedev/ostree/issues/2574.
