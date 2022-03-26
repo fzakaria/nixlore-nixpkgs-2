@@ -1,27 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cppcheck: 2.7 -> 2.7.3
-Date: Sat, 26 Mar 2022 13:44:29 +0000
-Message-ID: <165421.rc835766670@nixpkgs.nixlore.dev>
-In-Reply-To: <165421.rc835766148@nixpkgs.nixlore.dev>
-References: <165421@nixpkgs.nixlore.dev> <165421.rc835766148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python39Packages.cryptography: switch to pytestCheckHook, little cleanup, add SuperSandro2000 as maintainer
+Date: Sat, 26 Mar 2022 13:54:46 +0000
+Message-ID: <165381.c1079699258@nixpkgs.nixlore.dev>
+In-Reply-To: <165381@nixpkgs.nixlore.dev>
+References: <165381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165421#discussion_r835766670
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165381#issuecomment-1079699258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
-> @@ -1,15 +1,19 @@
-> [...]
-> +    repo = "cppcheck";
-> +    rev = version;
-> +    sha256 = "0bwk89nkq67nphplb24daxvg75pv9bgh0kcqr2samhpzmjpvzxm5";
->    };
->  
-> -  buildInputs = [ pcre ] ++ lib.optionals withZ3 [ z3 ];
-> +  buildInputs = [ pcre
-> +    (python3.withPackages (ps: [ps.pygments]))
+> Would you mind actively maintaining this package? Then I'd remove myself as maintainer (I've been planning to do that for a while now but it's an important and security-critical package that shouldn't be unmaintained).
 
-Ok no, having dug a bit, no it doesn't and I see why you did it this way.
+Na, no problem. Do you have anything else you want to hand over?
