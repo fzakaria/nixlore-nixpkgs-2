@@ -1,21 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PulseAudio doesn't start because of malloc assertion failure after 21.11 update
-Date: Sat, 26 Mar 2022 10:59:55 +0000
-Message-ID: <165418.c1079662227@nixpkgs.nixlore.dev>
-In-Reply-To: <165418@nixpkgs.nixlore.dev>
-References: <165418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.setuptools-rust: 1.1.2 -> 1.2.0
+Date: Sat, 26 Mar 2022 11:02:48 +0000
+Message-ID: <165431.merged.1648292568@nixpkgs.nixlore.dev>
+In-Reply-To: <165431@nixpkgs.nixlore.dev>
+References: <165431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165418#issuecomment-1079662227
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165431
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hqurve Thank you! The following (or a subset of it; the daemon-reload was probably unnecessary) fixed my system:
-
-```
-mv ~/.config/pulse{,.old}
-systemctl --user daemon-reload
-systemctl --user restart pulseaudio
-```
+Merged into staging as 97c8ded4e4dc7cade66e469e74e1aaf6115ad5fe.
