@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fleimgruber" <fleimgruber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/terminal-emulators: fix nonexistant `stdenv.lib` in maintainers
-Date: Sat, 26 Mar 2022 11:33:12 +0000
-Message-ID: <165435.merged.1648294392@nixpkgs.nixlore.dev>
-In-Reply-To: <165435@nixpkgs.nixlore.dev>
-References: <165435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alda: 2.0.6 -> 2.2.0
+Date: Sat, 26 Mar 2022 11:41:15 +0000
+Message-ID: <165182.c1079668438@nixpkgs.nixlore.dev>
+In-Reply-To: <165182@nixpkgs.nixlore.dev>
+References: <165182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165182#issuecomment-1079668438
+X-GitHub-Login: fleimgruber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 112a390c025b1d49056284b23c0b7d035b128bbf.
+Thanks, will do!
