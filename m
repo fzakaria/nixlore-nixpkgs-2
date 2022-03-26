@@ -1,25 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Sat, 26 Mar 2022 12:32:13 +0000
-Message-ID: <164333.rc835759814@nixpkgs.nixlore.dev>
-In-Reply-To: <164333.rc832759003@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev> <164333.rc832759003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-team: init at 1.7.0
+Date: Sat, 26 Mar 2022 12:32:29 +0000
+Message-ID: <164372.rc835759847@nixpkgs.nixlore.dev>
+In-Reply-To: <164372.rc832896403@nixpkgs.nixlore.dev>
+References: <164372@nixpkgs.nixlore.dev> <164372.rc832896403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835759814
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164372#discussion_r835759847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -35,9 +35,25 @@
->  , xorg
->  , zlib
->  , lang ? "en"
-> +, cudaSupport ? false
-> +, nvidia_x11 ? null
-> +, cudatoolkit ? null
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    go run main.go --generate-man-page > $out/${pname}.1
+> +    installManPage $out/${pname}.1
+> +
+> +    # Currently only bash completions are provided
+> +    go run main.go completion bash > $out/${pname}.bash
+> +    installShellCompletion --bash --name ${pname}.bash $out/${pname}.bash
 
-https://github.com/NixOS/nixpkgs/blob/e2f381b2f1879ad6d68be5a9e9e6e3288529bfaf/pkgs/applications/misc/blender/default.nix#L8
-https://github.com/NixOS/nixpkgs/search?q=config.cudasupport
+`$out` is basically what later will be the package contents. If you place temporary files there and leave them then will end up in the final package.
