@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Sat, 26 Mar 2022 20:58:36 +0000
-Message-ID: <164333.rc835811247@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 21:02:32 +0000
+Message-ID: <164333.rc835811655@nixpkgs.nixlore.dev>
 In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
 References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835811247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835811655
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,15 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--set CUDA_PATH ${cudaEnv}"
 > +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
 
-If _all_ else fails, you might try
-```nix
-  cudaEnv = buildEnv {
-     name = "mathematica-cuda";
-     paths = [ cudatoolkit cudatoolkit.lib "/run/opengl-driver/" ];
-     pathsToLink = [ "/bin" "/include" "/lib" ];
-     postBuild = ''
-       ln -s $out/lib $out/lib64
-     '';
-   };
-```
-or something along those lines.
+Also it would be good to open an issue upstream asking how to set custom CUDA and driver locations. They ought to either have a way to accomplish this or acknowledge it as a bug.
