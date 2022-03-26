@@ -1,29 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu.plugins: init at 6.2.0
-Date: Sat, 26 Mar 2022 14:16:06 +0000
-Message-ID: <165762.c1079703197@nixpkgs.nixlore.dev>
-In-Reply-To: <165762@nixpkgs.nixlore.dev>
-References: <165762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose_2: 2.3.3 -> 2.3.4
+Date: Sat, 26 Mar 2022 14:16:07 +0000
+Message-ID: <165841.merged.1648304167@nixpkgs.nixlore.dev>
+In-Reply-To: <165841@nixpkgs.nixlore.dev>
+References: <165841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165762#issuecomment-1079703197
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15:
-
-```
-builder for '/nix/store/ajrkvkfwqw6z4nkww2m5c3yxcbx1jwr6-qemu-6.2.0.drv' failed with exit code 2; last 10 log lines:
-  [6737/6738] Linking target tests/qtest/test-x86-cpuid-compat
-  [6738/6738] Linking target tests/qtest/rtas-test
-  /nix/store/8588rrhd0g7r3k7rf2x22m0l0ffg4xkk-ninja-1.10.2/bin/ninja  build.ninja && touch build.ninja.stamp
-  ninja: no work to do.
-  /nix/store/5sr2zsj8gm3a7jigjl0biqs62rsik5jv-meson-0.60.3/bin/meson introspect --targets --tests --benchmarks | /nix/store/3j4k5ja8zpr7v5xiyfgjwjb8qnl4iycv-python3-3.9.10/bin/python3 -B scripts/mtest2make.py > Makefile.mtest
-    BUILD   example plugins
-  ld: unknown option: -soname
-  clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-  make[1]: *** [Makefile:39: libexeclog.so] Error 1
-  make: *** [Makefile:173: plugins] Error 2
-```
+Merged into master as 57451367cfb206c05e3ef3640c5ef27fa5c977b6.
