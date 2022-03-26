@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.1.0 -> 1.1.1
-Date: Sat, 26 Mar 2022 05:57:07 +0000
-Message-ID: <165750.merged.1648274227@nixpkgs.nixlore.dev>
-In-Reply-To: <165750@nixpkgs.nixlore.dev>
-References: <165750@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_[staging]_linux.stdenv:_gcc=5F10_=E2=86=92_gcc?= =?utf-8?q?=5F11?=
+Date: Sat, 26 Mar 2022 06:18:27 +0000
+Message-ID: <165732.c1079618176@nixpkgs.nixlore.dev>
+In-Reply-To: <165732@nixpkgs.nixlore.dev>
+References: <165732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165750
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165732#issuecomment-1079618176
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44624e5bd9b5602ae403b8adeadf5f04cb5e9d2f.
+Oh, this was quite fast.  I'd expect that most of porting work [would be C++ stuff](https://gcc.gnu.org/gcc-11/porting_to.html).  I'll hope that it will go fine enough to go through the usual staging route, without a dedicated jobset.  It's not so new, so patches for anything important should be easy to find.
