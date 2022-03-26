@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-bootstrap-tools-cross: fix typo which prevents hydra eval
-Date: Sat, 26 Mar 2022 11:03:00 +0000
-Message-ID: <165733.merged.1648292580@nixpkgs.nixlore.dev>
-In-Reply-To: <165733@nixpkgs.nixlore.dev>
-References: <165733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyrect: 0.1.4 -> 0.2.0
+Date: Sat, 26 Mar 2022 11:23:23 +0000
+Message-ID: <165805.c1079665829@nixpkgs.nixlore.dev>
+In-Reply-To: <165805@nixpkgs.nixlore.dev>
+References: <165805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165733
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165805#issuecomment-1079665829
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13e63f67ddf3d3ba72b73f85f2d87a3fae847017.
+Did you tested if the dependents and stuff pass the automatic tests?
