@@ -1,69 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.json-data-encoding: 0.10 -> 0.11
-Date: Sat, 26 Mar 2022 10:13:58 +0000
-Message-ID: <165628.c1079655538@nixpkgs.nixlore.dev>
-In-Reply-To: <165628@nixpkgs.nixlore.dev>
-References: <165628@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild --flake <remote-flake-url> doesn't seem to work
+Date: Sat, 26 Mar 2022 10:19:15 +0000
+Message-ID: <165828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165628#issuecomment-1079655538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165828
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+### Steps To Reproduce
+```
+$ nixos-rebuild switch --flake sourcehut:~eliasnaur/cattle
+building the system configuration...
+error: input 'sourcehut:~eliasnaur/cattle#nixosConfigurations."themachine".config.system.build.toplevel' is unsupported
+```
 
-Result of `nixpkgs-review pr 165628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+However,
 
-  4 packages failed to build and are new build failures:
+```
+$ nix flake show sourcehut:~eliasnaur/cattle
+sourcehut:~eliasnaur/cattle/b173e2913820ee767d8cd959bdd82d9275a2dce4
+├───nix: unknown
+└───nixosConfigurations
+    └───themachine: NixOS configuration
+```
 
-- ligo: log was empty
-- ocamlPackages.ezresto: log was empty
-- ocamlPackages.ezresto-directory: log was empty
-- ocamlPackages.resto-json: plain log <https://termbin.com/y2f6>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/7a6810ab7a73e7f496e73a98f769098f/raw/index.html>
+and `nixos-rebuild switch` on a local checkout  does work:
 
-34 packages built:
+```
+$ nixos-rebuild switch --flake ~e/proj/cattle
+building the system configuration...
+activating the configuration...
+setting up /etc...
+reloading user units for e...
+setting up tmpfiles
+```
 
-- ocamlPackages.data-encoding
-- ocamlPackages.json-data-encoding
-- ocamlPackages.json-data-encoding-bson
-- ocamlPackages.tezos-base
-- ocamlPackages.tezos-base-test-helpers
-- ocamlPackages.tezos-clic
-- ocamlPackages.tezos-client-base
-- ocamlPackages.tezos-context
-- ocamlPackages.tezos-crypto
-- ocamlPackages.tezos-error-monad
-- ocamlPackages.tezos-event-logging
-- ocamlPackages.tezos-event-logging-test-helpers
-- ocamlPackages.tezos-micheline
-- ocamlPackages.tezos-mockup-proxy
-- ocamlPackages.tezos-mockup-registration
-- ocamlPackages.tezos-p2p
-- ocamlPackages.tezos-p2p-services
-- ocamlPackages.tezos-protocol-environment
-- ocamlPackages.tezos-protocol-environment-structs
-- ocamlPackages.tezos-proxy
-- ocamlPackages.tezos-requester
-- ocamlPackages.tezos-rpc
-- ocamlPackages.tezos-rpc-http
-- ocamlPackages.tezos-rpc-http-client
-- ocamlPackages.tezos-rpc-http-client-unix
-- ocamlPackages.tezos-sapling
-- ocamlPackages.tezos-shell-context
-- ocamlPackages.tezos-shell-services
-- ocamlPackages.tezos-shell-services-test-helpers
-- ocamlPackages.tezos-signer-backends
-- ocamlPackages.tezos-signer-services
-- ocamlPackages.tezos-stdlib-unix
-- ocamlPackages.tezos-version
-- ocamlPackages.tezos-workers
+### Expected behavior
+I expected all flake URLs to work when passed to `nixos-rebuild switch`. It appears to only work for local flakes.
 
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.10.106, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixos-21.11.336646.d2caa937753, nixos-unstable-22.05pre362644.1ec61dd4167"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
-ocamlPackages.json-data-encoding:
-
-An avoidable string conversion got detected: `    rev = "${version}";`
-Please do not convert variables to a string without modifying them but use them directly instead.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165828
