@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-cli: init at 1.9
-Date: Thu, 24 Mar 2022 18:17:31 +0000
-Message-ID: <163384.r920677193@nixpkgs.nixlore.dev>
-In-Reply-To: <163384@nixpkgs.nixlore.dev>
-References: <163384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbluray: 1.3.0 -> 1.3.1
+Date: Sat, 26 Mar 2022 09:06:21 +0000
+Message-ID: <163393.r922298096@nixpkgs.nixlore.dev>
+In-Reply-To: <163393@nixpkgs.nixlore.dev>
+References: <163393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163384#pullrequestreview-920677193
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163393#pullrequestreview-922298096
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Changes look okay: https://code.videolan.org/videolan/libbluray/-/compare/1.3.0...1.3.1
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
