@@ -1,12 +1,12 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cppcheck: 2.7 -> 2.7.3
-Date: Sat, 26 Mar 2022 13:38:39 +0000
-Message-ID: <165421.rc835766148@nixpkgs.nixlore.dev>
-In-Reply-To: <165421.patch.45ab96dd9c1b@nixpkgs.nixlore.dev>
-References: <165421@nixpkgs.nixlore.dev> <165421.patch.45ab96dd9c1b@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 13:44:29 +0000
+Message-ID: <165421.rc835766670@nixpkgs.nixlore.dev>
+In-Reply-To: <165421.rc835766148@nixpkgs.nixlore.dev>
+References: <165421@nixpkgs.nixlore.dev> <165421.rc835766148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165421#discussion_r835766148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165421#discussion_r835766670
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ pcre
 > +    (python3.withPackages (ps: [ps.pygments]))
 
-Not sure if this construction is totally necessary - doesn't just including `python3.pkgs.pygments` achieve the same thing?
+Ok no, having dug a bit, no it doesn't and I see why you did it this way.
