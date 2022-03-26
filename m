@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pipewire: unbreak mixed Pulse/Pipewire setups
-Date: Sat, 26 Mar 2022 10:42:16 +0000
-Message-ID: <165231.merged.1648291336@nixpkgs.nixlore.dev>
-In-Reply-To: <165231@nixpkgs.nixlore.dev>
-References: <165231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] justify: init at unstable-2022-03-19
+Date: Sat, 26 Mar 2022 10:50:02 +0000
+Message-ID: <165195.merged.1648291802@nixpkgs.nixlore.dev>
+In-Reply-To: <165195@nixpkgs.nixlore.dev>
+References: <165195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165231
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165195
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95968e616c35c23e6807b55c8329a3d548c7c587.
+Merged into master as 66bb9f8373137998ac9a48a3716708eaca519c1b.
