@@ -1,15 +1,22 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add python pandoc-xnos
-Date: Sat, 26 Mar 2022 16:30:44 +0000
-Message-ID: <164328.c1079727731@nixpkgs.nixlore.dev>
-In-Reply-To: <164328@nixpkgs.nixlore.dev>
-References: <164328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.12.6 -> 1.12.7
+Date: Sat, 26 Mar 2022 17:01:37 +0000
+Message-ID: <164214.c1079733303@nixpkgs.nixlore.dev>
+In-Reply-To: <164214@nixpkgs.nixlore.dev>
+References: <164214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164328#issuecomment-1079727731
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164214#issuecomment-1079733303
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, that should be it: `pandoc-{eq,seq,fig,table}nos` moved to `tools/misc` as `pythonApplication`, `pandoc-xnos` remains as `python3Package`.
+No change:
+
+```
+SUMMARY: total=50; passed=47; skipped=0; failed=3; user=1600.2s; system=1043.8s; maxrss=439116
+FAIL: flatpak/test-history.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-prune.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-seccomp.sh.test (Child process exited with code 1)
+```
