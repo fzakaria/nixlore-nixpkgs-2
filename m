@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310 is broken on x86_64-darwin
-Date: Tue, 15 Mar 2022 21:31:02 +0000
-Message-ID: <154120.closed.1647379862@nixpkgs.nixlore.dev>
-In-Reply-To: <154120@nixpkgs.nixlore.dev>
-References: <154120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipykernel: drop unneeded debugpy dependency to reduce closure size
+Date: Sat, 26 Mar 2022 06:51:22 +0000
+Message-ID: <154290.closed.1648277482@nixpkgs.nixlore.dev>
+In-Reply-To: <154290@nixpkgs.nixlore.dev>
+References: <154290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154120
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154290
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
