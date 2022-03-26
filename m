@@ -1,19 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "sioodmy" <sioodmy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: 11.0.5 -> 11.0.6
-Date: Sat, 26 Mar 2022 17:59:29 +0000
-Message-ID: <163729.c1079744289@nixpkgs.nixlore.dev>
-In-Reply-To: <163729@nixpkgs.nixlore.dev>
-References: <163729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] todo: init at 2.4
+Date: Sat, 26 Mar 2022 18:58:33 +0000
+Message-ID: <164045.rc835797831@nixpkgs.nixlore.dev>
+In-Reply-To: <164045.rc833800428@nixpkgs.nixlore.dev>
+References: <164045@nixpkgs.nixlore.dev> <164045.rc833800428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163729#issuecomment-1079744289
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164045#discussion_r835797831
+X-GitHub-Login: sioodmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/todo/default.nix b/pkgs/tools/misc/todo/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ openssl ];
+> +
+> +  meta = with lib; {
+> +    description = "Simple todo cli program written in rust";
+> +    homepage = "https://github.com/sioodmy/todo";
+> +    license = licenses.gpl3;
 
-  1 package built:
-
-- bacula
+Should I open a new pull request or what?
