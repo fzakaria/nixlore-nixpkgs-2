@@ -1,17 +1,16 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.nautilus: remove unused exempi dependency
-Date: Sat, 26 Mar 2022 17:14:20 +0000
-Message-ID: <165856.r922335957@nixpkgs.nixlore.dev>
-In-Reply-To: <165856@nixpkgs.nixlore.dev>
-References: <165856@nixpkgs.nixlore.dev>
+Subject: No users.users.*.hashedPasswordFile option
+Date: Sat, 26 Mar 2022 17:15:40 +0000
+Message-ID: <165858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165856#pullrequestreview-922335957
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165858
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Password hashes, while less sensitive than unhashed passwords, are secrets. We should therefore have a `hashedPasswordFile` option in `users.users` that avoids both placing the hashes in the store world-readable and storing the password unhashed.
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165858
