@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hacking: disable only failing tests
-Date: Sat, 26 Mar 2022 14:31:18 +0000
-Message-ID: <165437.reopened.1648305078@nixpkgs.nixlore.dev>
-In-Reply-To: <165437@nixpkgs.nixlore.dev>
-References: <165437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python39Packages.cryptography: switch to pytestCheckHook, little cleanup, add SuperSandro2000 as maintainer
+Date: Sat, 26 Mar 2022 14:31:33 +0000
+Message-ID: <165381.merged.1648305093@nixpkgs.nixlore.dev>
+In-Reply-To: <165381@nixpkgs.nixlore.dev>
+References: <165381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165437
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as 6ef7b6baf7879d8eca40676d97c9cd7776203301.
