@@ -1,36 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.6.0 -> 4.6.1
-Date: Sat, 26 Mar 2022 22:36:04 +0000
-Message-ID: <165888.patch.e501354c13f8@nixpkgs.nixlore.dev>
-In-Reply-To: <165888@nixpkgs.nixlore.dev>
-References: <165888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotools: 2021-01-13 -> 0.1.10
+Date: Sat, 26 Mar 2022 22:38:43 +0000
+Message-ID: <165885.c1079787834@nixpkgs.nixlore.dev>
+In-Reply-To: <165885@nixpkgs.nixlore.dev>
+References: <165885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165888/commits/e501354c13f89ac0671883ade1459b3353c39121
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165885#issuecomment-1079787834
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> But maybe it's time to ship gotools_1_17, gotools_1_18 and so forth, so that these tools stay more in lockstep with the toolchain? I haven't done this here, because there's no breaking changes, so using bleeding edge gotools should still work fine for users of older Go versions, but I thought I'd bring it up in case that's something we want to do in future.
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index d106e154277a..7b3b81ace277 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.6.0";
-+  version = "4.6.1";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "1wmwkw8x39rall3673cngz0vpgc1z5vx29qy5r6mkg5fk29ma1nz";
-+    sha256 = "1sqwasqxz4svn5rckrwr05gzk7qzdhzzzjr1l2l7xa44if8011bv";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+I doubt I'd be in favour of this even with breaking changes. We should just package the latest version and if people want a older one the can use a pinned `nixpkgs` revision.
+
+> Alternatively, I can make myself the maintainer, if you want to treat this as separate from the mainline toolchain.
+
+Yes, I'd prefer to keep this separate.
