@@ -1,30 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nrfutil: mark broken
-Date: Sat, 26 Mar 2022 12:10:47 +0000
-Message-ID: <165837.patch.8915e6ca95ad@nixpkgs.nixlore.dev>
-In-Reply-To: <165837@nixpkgs.nixlore.dev>
-References: <165837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging-next]_pythonPackages.behave:_1.2.7.dev?= =?utf-8?q?1_=E2=86=92_1.2.7.dev2?=
+Date: Sat, 26 Mar 2022 12:11:11 +0000
+Message-ID: <165803.merged.1648296671@nixpkgs.nixlore.dev>
+In-Reply-To: <165803@nixpkgs.nixlore.dev>
+References: <165803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165837/commits/8915e6ca95ad5d6d251325fdadc4dbfeacb96b27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165803
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/nrfutil/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
-index 848afb5b2ca8..7ffd92451bf5 100644
---- a/pkgs/development/tools/misc/nrfutil/default.nix
-+++ b/pkgs/development/tools/misc/nrfutil/default.nix
-@@ -68,5 +68,7 @@ buildPythonApplication rec {
-     license = licenses.unfreeRedistributable;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ gebner ];
-+    # libusb1 1.9.3 uses setuptools' 2to3 translation feature, which has been removed in setuptools 58
-+    broken = true;
-   };
- }
+Merged into staging-next as 5d50d00307889487136f269cde67032bf9a8312e.
