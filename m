@@ -1,44 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.openapi-core: disable failing tests
-Date: Sat, 26 Mar 2022 21:47:04 +0000
-Message-ID: <165880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pathable: init at 0.4.0
+Date: Sat, 26 Mar 2022 21:47:05 +0000
+Message-ID: <165880.patch.3f484044b0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <165880@nixpkgs.nixlore.dev>
+References: <165880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165880/commits/3f484044b0bb31ff2ca6b7fe3a9b2a8e944112a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-Fix build (https://hydra.nixos.org/build/170869593)
-
-Fixes #165853
-
-The next `openapi-core` release requires `pathable`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165880
-base-commit: df64c2c722322c1dccdfb7c0545ea14117306f54
+ .../python-modules/pathable/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pathable/default.nix
+
+diff --git a/pkgs/development/python-modules/pathable/default.nix b/pkgs/development/python-modules/pathable/default.nix
+new file mode 100644
+index 000000000000..39679fb1f575
+--- /dev/null
++++ b/pkgs/development/python-modules/pathable/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, poetry-core
++}:
++
++buildPythonPackage rec {
++  pname = "pathable";
++  version = "0.4.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "p1c2u";
++    repo = pname;
++    rev = version;
++    hash = "sha256-3qekweG+o7f6nm1cnCEHrWYn/fQ42GZrZkPwGbZcU38=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    sed -i "/--cov/d" pyproject.toml
++  '';
++
++  pythonImportsCheck = [
++    "pathable"
++  ];
++
++  meta = with lib; {
++    description = "Library for object-oriented paths";
++    homepage = "https://github.com/p1c2u/pathable";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0f4a3a9fba58..3e14bd92f8ce 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5974,6 +5974,8 @@ in {
+ 
+   path-and-address = callPackage ../development/python-modules/path-and-address { };
+ 
++  pathable = callPackage ../development/python-modules/pathable { };
++
+   pathlib2 = callPackage ../development/python-modules/pathlib2 { };
+ 
+   pathlib = callPackage ../development/python-modules/pathlib { };
