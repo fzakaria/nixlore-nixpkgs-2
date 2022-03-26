@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trimesh: 3.10.6 -> 3.10.7
-Date: Sat, 26 Mar 2022 08:58:10 +0000
-Message-ID: <165810.merged.1648285090@nixpkgs.nixlore.dev>
-In-Reply-To: <165810@nixpkgs.nixlore.dev>
-References: <165810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.knob: remove patch after 0.2
+Date: Sat, 26 Mar 2022 09:00:07 +0000
+Message-ID: <165822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165822
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c064887f1c4d3379da4f2126f9bd6adb578eefe2.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165822
+base-commit: 372d0a707e13e20443543461ff4f7c00454dea8c
