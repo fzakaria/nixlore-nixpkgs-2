@@ -1,43 +1,84 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/_1password: init
-Date: Sat, 26 Mar 2022 02:24:31 +0000
-Message-ID: <165806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/_1password: init
+Date: Sat, 26 Mar 2022 02:24:32 +0000
+Message-ID: <165806.patch.d1ac88811f02@nixpkgs.nixlore.dev>
+In-Reply-To: <165806@nixpkgs.nixlore.dev>
+References: <165806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165806/commits/d1ac88811f0235f9ba0834ab1ac970e6f4e7ffc0
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Allows 1Password CLI v2 to integrate with 1Password 8.6.0+
-
-Requires #165321
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165806
-base-commit: 7bd96c43cf54088e660967940f6d02056e0c0c8e
+ nixos/modules/module-list.nix         |  1 +
+ nixos/modules/programs/_1password.nix | 46 +++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/programs/_1password.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 71c84fbe6b4b..adeddbf139a3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -118,6 +118,7 @@
+   ./misc/version.nix
+   ./misc/wordlist.nix
+   ./misc/nixops-autoluks.nix
++  ./programs/_1password.nix
+   ./programs/_1password-gui.nix
+   ./programs/adb.nix
+   ./programs/appgate-sdp.nix
+diff --git a/nixos/modules/programs/_1password.nix b/nixos/modules/programs/_1password.nix
+new file mode 100644
+index 000000000000..eae518e61ca7
+--- /dev/null
++++ b/nixos/modules/programs/_1password.nix
+@@ -0,0 +1,46 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.programs._1password;
++in {
++  options = {
++    programs._1password = {
++      enable = mkEnableOption "The 1Password CLI tool with biometric unlock and integration with the 1Password GUI.";
++
++      groupId = mkOption {
++        type = types.int;
++        example = literalExpression "5001";
++        description = ''
++          The GroupID to assign to the onepassword-cli group, which is needed for integration with the 1Password GUI. The group ID must be 1000 or greater.
++        '';
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs._1password;
++        defaultText = literalExpression "pkgs._1password";
++        example = literalExpression "pkgs._1password";
++        description = ''
++          The 1Password CLI derivation to use.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    users.groups.onepassword-cli.gid = cfg.groupId;
++
++    security.wrappers = {
++      "op" = {
++        source = "${cfg.package}/bin/op";
++        owner = "root";
++        group = "onepassword-cli";
++        setuid = false;
++        setgid = true;
++      };
++    };
++  };
++}
