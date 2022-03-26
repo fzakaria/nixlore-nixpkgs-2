@@ -1,19 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbdplus: 0.1.2 -> 0.2.0
-Date: Sat, 26 Mar 2022 16:57:09 +0000
-Message-ID: <163396.c1079732523@nixpkgs.nixlore.dev>
-In-Reply-To: <163396@nixpkgs.nixlore.dev>
-References: <163396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus/exporters/varnish: improve some defaults
+Date: Sat, 26 Mar 2022 17:32:30 +0000
+Message-ID: <163230.merged.1648315950@nixpkgs.nixlore.dev>
+In-Reply-To: <163230@nixpkgs.nixlore.dev>
+References: <163230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163396#issuecomment-1079732523
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163230
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 163396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- libbdplus
+Merged into master as a34c788e30fffdbc808e4706bcf50b625af2686a.
