@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Sat, 26 Mar 2022 12:24:54 +0000
-Message-ID: <164333.rc835759107@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 12:32:13 +0000
+Message-ID: <164333.rc835759814@nixpkgs.nixlore.dev>
 In-Reply-To: <164333.rc832759003@nixpkgs.nixlore.dev>
 References: <164333@nixpkgs.nixlore.dev> <164333.rc832759003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835759107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835759814
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +, nvidia_x11 ? null
 > +, cudatoolkit ? null
 
-Yeah sure but not sure if the config is required. I am guessing not.
+https://github.com/NixOS/nixpkgs/blob/e2f381b2f1879ad6d68be5a9e9e6e3288529bfaf/pkgs/applications/misc/blender/default.nix#L8
+https://github.com/NixOS/nixpkgs/search?q=config.cudasupport
