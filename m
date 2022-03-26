@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm-ostree: 2022.2 -> 2022.3
-Date: Sat, 26 Mar 2022 09:36:19 +0000
-Message-ID: <162380.merged.1648287379@nixpkgs.nixlore.dev>
-In-Reply-To: <162380@nixpkgs.nixlore.dev>
-References: <162380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligo: 0.34.0 -> 0.36.0
+Date: Sat, 26 Mar 2022 09:54:25 +0000
+Message-ID: <162383.c1079652408@nixpkgs.nixlore.dev>
+In-Reply-To: <162383@nixpkgs.nixlore.dev>
+References: <162383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162380
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162383#issuecomment-1079652408
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f477b4be48d2f25a312873d4cede1039015b1522.
+> sha256-C50X2zFMOxCzo7RhJgqIaR9Bo47vL69GvXYomE5UqH8=
+
+`nix-prefetch-url https://github.com/ocaml-ppx/ppx_import/releases/download/1.9.1/ppx_import-1.9.1.tbz`
+Gives the sha used already, not sure what the issue is here :thinking:
