@@ -1,68 +1,77 @@
 From: "Terje Larsen" <terlar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.amazon-ion: init at 0.8.0
-Date: Sat, 26 Mar 2022 19:52:13 +0000
-Message-ID: <165871.patch.98a276576885@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.ionhash: init at 1.2.1
+Date: Sat, 26 Mar 2022 19:52:14 +0000
+Message-ID: <165871.patch.4e2a9675660d@nixpkgs.nixlore.dev>
 In-Reply-To: <165871@nixpkgs.nixlore.dev>
 References: <165871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871/commits/98a276576885a920310d877305901eaba1a79b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871/commits/4e2a9675660d3093c0f69658b97f9dd1966eb03b
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amazon-ion/default.nix     | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/amazon-ion/default.nix
+ .../python-modules/ionhash/default.nix        | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ionhash/default.nix
 
-diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
+diff --git a/pkgs/development/python-modules/ionhash/default.nix b/pkgs/development/python-modules/ionhash/default.nix
 new file mode 100644
-index 000000000000..016fa989a8ab
+index 000000000000..4d90d572876c
 --- /dev/null
-+++ b/pkgs/development/python-modules/amazon-ion/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi, jsonconversion, six, pytestCheckHook }:
++++ b/pkgs/development/python-modules/ionhash/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch, amazon-ion, six, pytestCheckHook }:
 +
 +buildPythonPackage rec {
-+  pname = "amazon-ion";
-+  version = "0.8.0";
++  pname = "ionhash";
++  version = "1.2.1";
 +
-+  src = fetchPypi {
-+    pname = "amazon.ion";
-+    inherit version;
-+    sha256 = "sha256-vtztUHSnGoPYozhwvigxEdieVtbKNfV4B5yZ4MHaWGw=";
++  src = fetchFromGitHub {
++    owner = "amzn";
++    repo = "ion-hash-python";
++    rev = "v${version}";
++    sha256 = "sha256-mXOLKXauWwwIA/LnF4qyZsBiF/QM+rF9MmE2ewmozYo=";
++    fetchSubmodules = true;
 +  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/amzn/ion-hash-python/commit/5cab56d694ecc176e394bb455c2d726ba1514ce0.patch";
++      sha256 = "sha256-P5QByNafgxI//e3m+b0oG00+rVymCsT/J4dOZSk3354=";
++    })
++  ];
 +
 +  postPatch = ''
 +    substituteInPlace setup.py --replace "'pytest-runner'," ""
 +  '';
 +
-+  propagatedBuildInputs = [ jsonconversion six ];
++  propagatedBuildInputs = [ amazon-ion six ];
 +
 +  checkInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "amazon.ion" ];
++  pythonImportsCheck = [ "ionhash" ];
 +
 +  meta = with lib; {
-+    description = "A Python implementation of Amazon Ion";
-+    homepage = "https://github.com/amzn/ion-python";
++    description = "Python implementation of Amazon Ion Hash";
++    homepage = "https://github.com/amzn/ion-hash-python";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.terlar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 379d9938e865..70d177fbe8d0 100644
+index 70d177fbe8d0..4c66f942609a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -470,6 +470,8 @@ in {
+@@ -4090,6 +4090,8 @@ in {
  
-   altair = callPackage ../development/python-modules/altair { };
+   iocapture = callPackage ../development/python-modules/iocapture { };
  
-+  amazon-ion = callPackage ../development/python-modules/amazon-ion { };
++  ionhash = callPackage ../development/python-modules/ionhash { };
 +
-   amazon_kclpy = callPackage ../development/python-modules/amazon_kclpy { };
+   iotawattpy = callPackage ../development/python-modules/iotawattpy { };
  
-   ambee = callPackage ../development/python-modules/ambee { };
+   iowait = callPackage ../development/python-modules/iowait { };
