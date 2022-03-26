@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't build mime-types in stable 21.11
-Date: Sat, 26 Mar 2022 10:48:38 +0000
-Message-ID: <164680.c1079660581@nixpkgs.nixlore.dev>
-In-Reply-To: <164680@nixpkgs.nixlore.dev>
-References: <164680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndio: install systemd service
+Date: Sat, 26 Mar 2022 10:50:29 +0000
+Message-ID: <165040.merged.1648291829@nixpkgs.nixlore.dev>
+In-Reply-To: <165040@nixpkgs.nixlore.dev>
+References: <165040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164680#issuecomment-1079660581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165040
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What would be the preference for fixing this in nixpkgs? Shall I open a PR to swap in that URL?
-
-Sure
+Merged into master as 5d0af57b93f5cea04c40bec367b2a2e9a7fcb5f4.
