@@ -1,100 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.glean-sdk: relax glean_parser constraint
-Date: Sat, 26 Mar 2022 17:29:39 +0000
-Message-ID: <165859.patch.73719073f34c@nixpkgs.nixlore.dev>
-In-Reply-To: <165859@nixpkgs.nixlore.dev>
-References: <165859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] d-spy: init at 1.2.0
+Date: Sat, 26 Mar 2022 17:37:28 +0000
+Message-ID: <165860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165859/commits/73719073f34c7040a4ba422fe2ab9d14361b26be
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165860
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix execution of tests
-- Add missing input
----
- .../python-modules/glean-sdk/default.nix      | 41 ++++++++++++++-----
- 1 file changed, 30 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
-index f2c2f92c9f0d..8bfc7dcafeda 100644
---- a/pkgs/development/python-modules/glean-sdk/default.nix
-+++ b/pkgs/development/python-modules/glean-sdk/default.nix
-@@ -1,22 +1,27 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, rustPlatform
--, rustc
- , cargo
--, setuptools-rust
--# build inputs
- , cffi
-+, fetchPypi
- , glean-parser
-+, iso8601
-+, pytest-localserver
-+, pytestCheckHook
-+, pythonOlder
-+, rustc
-+, rustPlatform
-+, setuptools-rust
- }:
- 
- buildPythonPackage rec {
-   pname = "glean-sdk";
-   version = "44.0.0";
- 
-+  disabled = pythonOlder "3.6";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-gzLsBwq3wrFde5cEb5+oFLW4KrwoiZpr22JbJhNr1yk=";
-+    hash = "sha256-gzLsBwq3wrFde5cEb5+oFLW4KrwoiZpr22JbJhNr1yk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-@@ -26,22 +31,36 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
--    rustc
-     cargo
--    setuptools-rust
-+    rustc
-     rustPlatform.cargoSetupHook
-+    setuptools-rust
-   ];
-+
-   propagatedBuildInputs = [
-     cffi
-     glean-parser
-+    iso8601
-   ];
- 
--  pythonImportsCheck = [ "glean" ];
-+  checkInputs = [
-+    pytest-localserver
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace glean-core/python/setup.py \
-+      --replace "glean_parser==5.0.1" "glean_parser>=5.0.1"
-+  '';
-+
-+  pythonImportsCheck = [
-+    "glean"
-+  ];
- 
-   meta = with lib; {
--    description = "Modern cross-platform telemetry client libraries and are a part of the Glean project";
-+    description = "Telemetry client libraries and are a part of the Glean project";
-     homepage = "https://mozilla.github.io/glean/book/index.html";
-     license = licenses.mpl20;
--    maintainers = [ maintainers.kvark ];
-+    maintainers = with maintainers; [ kvark ];
-   };
- }
+https://gitlab.gnome.org/GNOME/d-spy
+
+GTK4 replacement for d-feet, D-Bus exploration tool.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165860
+base-commit: e194871435cad8ffb1d64b64fb7df3b2b8a10088
