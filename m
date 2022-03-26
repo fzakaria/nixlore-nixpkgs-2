@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: Switch to ManagerEnvironment=
-Date: Sat, 26 Mar 2022 17:48:35 +0000
-Message-ID: <165453.rc835790796@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 18:20:46 +0000
+Message-ID: <165453.rc835794097@nixpkgs.nixlore.dev>
 In-Reply-To: <165453.rc835790378@nixpkgs.nixlore.dev>
 References: <165453@nixpkgs.nixlore.dev> <165453.rc835790378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r835790796
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r835794097
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -# Start systemd.
 > +# Start systemd in a clean environment.
 
-I doubt it since systemd doesn't propagate these variables to processes afaik. I could add an option for additional `ManagerEnvironment=` variables if you like
+Hm. Maybe that would be good, yes. Even if it doesn't get passed on, you know the kinds of setups people have and the features they (ab)use.
+
+Looking at some of [the environment variables systemd apparently understands](https://www.freedesktop.org/software/systemd/man/systemd.html#Environment), I'm sure there's _someone_ out that sets, like… `SYSTEMD_LOG_COLOR`, for _some_ reason.
