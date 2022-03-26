@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gasp: init at 0.6.1
-Date: Sat, 26 Mar 2022 11:20:19 +0000
-Message-ID: <163633.c1079665401@nixpkgs.nixlore.dev>
-In-Reply-To: <163633@nixpkgs.nixlore.dev>
-References: <163633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] remote-ssh: fix Node not patching automatically
+Date: Sat, 26 Mar 2022 11:44:58 +0000
+Message-ID: <163797.c1079668951@nixpkgs.nixlore.dev>
+In-Reply-To: <163797@nixpkgs.nixlore.dev>
+References: <163797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163633#issuecomment-1079665401
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163797#issuecomment-1079668951
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Depends on #165607.
-
-that is merged
+@ofborg eval
