@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mullvad: init at 2022.1
-Date: Sat, 26 Mar 2022 11:37:06 +0000
-Message-ID: <157207.rc835754869@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 13:28:13 +0000
+Message-ID: <157207.rc835765158@nixpkgs.nixlore.dev>
 In-Reply-To: <157207.rc832885594@nixpkgs.nixlore.dev>
 References: <157207@nixpkgs.nixlore.dev> <157207.rc832885594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r835754869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r835765158
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # /var/cache/mullvad-vpn/api-ip-address.txt manually. It is unknown at this
 > +    # time whether the `ca.crt` is also necessary.
 
- > https://github.com/mullvad/openvpn/blob/mullvad-patches
-
-The right link is https://github.com/mullvad/openvpn/tree/mullvad-patches
-
-I think we only need those 7 patches https://github.com/OpenVPN/openvpn/compare/release/2.5...mullvad:mullvad-patches and we could override our openvpn.
-
-Edit: Let me quickly do a PR into your fork.
+Please take a look at https://github.com/cole-h/nixpkgs/pull/3
