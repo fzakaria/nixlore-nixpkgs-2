@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mullvad: init at 2022.1
-Date: Sat, 26 Mar 2022 13:28:13 +0000
-Message-ID: <157207.rc835765158@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 18:33:06 +0000
+Message-ID: <157207.rc835795365@nixpkgs.nixlore.dev>
 In-Reply-To: <157207.rc832885594@nixpkgs.nixlore.dev>
 References: <157207@nixpkgs.nixlore.dev> <157207.rc832885594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r835765158
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157207#discussion_r835795365
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # /var/cache/mullvad-vpn/api-ip-address.txt manually. It is unknown at this
 > +    # time whether the `ca.crt` is also necessary.
 
-Please take a look at https://github.com/cole-h/nixpkgs/pull/3
+Thanks a ton for that help :heart: With that packaged, I'll work on making it actually work :P Should be easier now that the fork is packaged...
