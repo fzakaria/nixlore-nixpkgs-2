@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.afdko: 3.7.1 -> 3.8.0; fonttools: 4.29.0 -> 4.30.0; and related updates
-Date: Sat, 26 Mar 2022 11:16:25 +0000
-Message-ID: <164645.merged.1648293385@nixpkgs.nixlore.dev>
-In-Reply-To: <164645@nixpkgs.nixlore.dev>
-References: <164645@nixpkgs.nixlore.dev>
+Subject: Re: `pkgs.gjs` should be included automatically if screen auto rotation is required
+Date: Sat, 26 Mar 2022 11:54:50 +0000
+Message-ID: <164865.c1079670334@nixpkgs.nixlore.dev>
+In-Reply-To: <164865@nixpkgs.nixlore.dev>
+References: <164865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164645
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164865#issuecomment-1079670334
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 54a0c4b92371a5d1a03f8a6d30fee719a4b990c2.
+As far as I can tell, GNOME does not enable IIO by default. But I would still expect it to work when enabled.
+
+Could you provide the full message (most importantly, what actually requires `gjs`)? I do not have any supported hardware to test.
