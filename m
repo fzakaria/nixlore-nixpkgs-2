@@ -1,36 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] argocd-autopilot: init at 0.2.30
-Date: Fri, 25 Mar 2022 21:47:17 +0000
-Message-ID: <147388.rc835628076@nixpkgs.nixlore.dev>
-In-Reply-To: <147388.patch.ed6c2f9d8489@nixpkgs.nixlore.dev>
-References: <147388@nixpkgs.nixlore.dev> <147388.patch.ed6c2f9d8489@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 10:33:44 +0000
+Message-ID: <147388.c1079658423@nixpkgs.nixlore.dev>
+In-Reply-To: <147388@nixpkgs.nixlore.dev>
+References: <147388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147388#discussion_r835628076
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147388#issuecomment-1079658423
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "argoproj-labs";
-> +    repo = "argocd-autopilot";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-tggE1T+oD/dJS9tD9xOExjhy+T1GDd0vwTerD3P2KvA=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-UqZB3PknZrcgClZjpuFr9iLu1netwauTg/LpWoIVB0I=";
+Unfortunately an empty vendor sha doesn't work.
 
-for some reason, darwin doesn't like this. Generally this is from unicode being in file names or two file paths only differing by capitalizaiton.
-
-```
-installing
-hash mismatch in fixed-output derivation '/nix/store/sfc82855k4qxig2lk20jrvfmmsc6mw6w-argocd-autopilot-0.3.0-go-modules':
-  wanted: sha256:0hh72n15msgjhf9sphddfzbfw8pndghscqsn18hbfri7z7f439jj
-  got:    sha256:13020nyz9jp3hghaziz9sqnvbk6spwm5xmxbhdjyv1sspj4xawsi
-cannot build derivation '/nix/store/hxc62vf7k5l007pfs7y77g9wdyqfg114-argocd-autopilot-0.3.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/hxc62vf7k5l007pfs7y77g9wdyqfg114-argocd-autopilot-0.3.0.drv' failed
-```
+Let me try to find the offending library, maybe we can fix it upstream.
