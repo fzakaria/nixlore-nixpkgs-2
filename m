@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-interfaces: use altered interface name for setting use_tempaddr
-Date: Fri, 25 Mar 2022 20:37:44 +0000
-Message-ID: <158176.c1079416490@nixpkgs.nixlore.dev>
-In-Reply-To: <158176@nixpkgs.nixlore.dev>
-References: <158176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nilearn: reduce test suite significantly
+Date: Sat, 26 Mar 2022 18:22:49 +0000
+Message-ID: <158193.merged.1648318969@nixpkgs.nixlore.dev>
+In-Reply-To: <158193@nixpkgs.nixlore.dev>
+References: <158193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158176#issuecomment-1079416490
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158193
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixed a problem that I had while using links to rename an interface. Thanks!
+Merged into master as e6dbd5e07fd8ea7127734461eae1d5b987474b63.
