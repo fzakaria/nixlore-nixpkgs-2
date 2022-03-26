@@ -1,24 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotools: 2021-01-13 -> 0.1.10
-Date: Sat, 26 Mar 2022 22:39:48 +0000
-Message-ID: <165885.rc835820403@nixpkgs.nixlore.dev>
-In-Reply-To: <165885.patch.fb09c4717c5b@nixpkgs.nixlore.dev>
-References: <165885@nixpkgs.nixlore.dev> <165885.patch.fb09c4717c5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-bootstrap-tools-cross: fix typo which prevents hydra eval
+Date: Sat, 26 Mar 2022 22:40:31 +0000
+Message-ID: <165733.c1079788068@nixpkgs.nixlore.dev>
+In-Reply-To: <165733@nixpkgs.nixlore.dev>
+References: <165733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165885#discussion_r835820403
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165733#issuecomment-1079788068
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
-> @@ -2,13 +2,12 @@
->  
->  buildGoModule rec {
->    pname = "gotools-unstable";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is it `unstable` if we're using a tag?
-```suggestion
-  pname = "gotools";
-```
+https://discourse.nixos.org/t/nixlang-how-do-you-find-all-uses-of-a-declaration/18369/6
