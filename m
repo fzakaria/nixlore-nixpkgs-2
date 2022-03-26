@@ -1,17 +1,15 @@
-From: "maxhbr" <maxhbr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: 1.9.5 -> 1.9.14
-Date: Sat, 26 Mar 2022 09:58:16 +0000
-Message-ID: <165769.c1079653015@nixpkgs.nixlore.dev>
-In-Reply-To: <165769@nixpkgs.nixlore.dev>
-References: <165769@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.11]_pythonPackages.nbxmpp:?= =?utf-8?q?_2.0.4_=E2=86=92_2.0.6?=
+Date: Sat, 26 Mar 2022 09:58:21 +0000
+Message-ID: <165824.merged.1648288701@nixpkgs.nixlore.dev>
+In-Reply-To: <165824@nixpkgs.nixlore.dev>
+References: <165824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165769#issuecomment-1079653015
-X-GitHub-Login: maxhbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165824
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good hint, I extracted it (and other stuff) to the let block.
-
-The upstream project now has a tag for the release, but they tagged something that does compile but contains inconsistencies (see https://github.com/freeplane/freeplane/issues/274#issuecomment-1079651804). They tagged the wrong / a bad commit.
+Merged into release-21.11 as fa8db4ccf5866055e05839f52802558a999c147c.
