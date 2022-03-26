@@ -1,31 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dask-yarn: init at 0.9
-Date: Sat, 26 Mar 2022 14:56:27 +0000
-Message-ID: <165226.rc835773702@nixpkgs.nixlore.dev>
-In-Reply-To: <165226.patch.28994abc0fd7@nixpkgs.nixlore.dev>
-References: <165226@nixpkgs.nixlore.dev> <165226.patch.28994abc0fd7@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 14:57:13 +0000
+Message-ID: <165226.rc835773779@nixpkgs.nixlore.dev>
+In-Reply-To: <165226.patch.66e625348e85@nixpkgs.nixlore.dev>
+References: <165226@nixpkgs.nixlore.dev> <165226.patch.66e625348e85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r835773702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r835773779
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-yarn/default.nix b/pkgs/development/python-modules/dask-yarn/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
+> @@ -2,39 +2,51 @@
 > [...]
-> +    distributed
-> +    dask
-> +    grpcio
-> +    skein
-> +  ];
 > +
-> +  checkInputs = [ pytestCheckHook ];
-> +  preCheck = "export HOME=$TMPDIR";
+>    disabled = isPy27;
+>  
+> -  propagatedBuildInputs = with pythonPackages; [ cryptography grpcio grpcio-tools jupyter pytest pyyaml requests jre ];
+> +  propagatedBuildInputs = [ cryptography grpcio pyyaml ];
+> +  buildInputs = [ pytest jupyter grpcio-tools ];
+> +
+> +  doCheck = true;
 
 ```suggestion
-  preCheck = ''
-    export HOME=$TMPDIR
-  '';
 ```
+
+that is the default, we should not repeat it.
