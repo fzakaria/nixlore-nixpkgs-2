@@ -1,63 +1,29 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix_2_7: init
-Date: Sat, 26 Mar 2022 14:08:59 +0000
-Message-ID: <165847.patch.7dc8b4b813c4@nixpkgs.nixlore.dev>
-In-Reply-To: <165847@nixpkgs.nixlore.dev>
-References: <165847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu.plugins: init at 6.2.0
+Date: Sat, 26 Mar 2022 14:16:06 +0000
+Message-ID: <165762.c1079703197@nixpkgs.nixlore.dev>
+In-Reply-To: <165762@nixpkgs.nixlore.dev>
+References: <165762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165847/commits/7dc8b4b813c4ae6d61b258e5a1a7cb567c33ac43
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165762#issuecomment-1079703197
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 16 +++++++++++++++-
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 16 insertions(+), 1 deletion(-)
+On macos 10.15:
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 4bffa88e4220..c62991642efc 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -59,7 +59,7 @@ common =
- 
-       buildInputs =
-         [ curl libsodium openssl sqlite xz bzip2
--          brotli boost editline
-+          brotli boost editline nlohmann_json
-         ]
-         ++ lib.optionals stdenv.isDarwin [ Security ]
-         ++ lib.optionals is24 [ libarchive gtest lowdown ]
-@@ -273,4 +273,18 @@ in rec {
- 
-   });
- 
-+  nix_2_7 = lib.lowPrio (callPackage common rec {
-+    pname = "nix";
-+    version = "2.7.0";
-+    src = fetchFromGitHub {
-+      owner = "NixOS";
-+      repo = "nix";
-+      rev = version;
-+      sha256 = "sha256-m8tqCS6uHveDon5GSro5yZor9H+sHeh+v/veF1IGw24=";
-+    };
-+
-+    boehmgc = boehmgc_nixUnstable;
-+
-+    inherit storeDir stateDir confDir;
-+  });
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 076eb22f5b86..425f1a4d2b7c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32508,6 +32508,7 @@ with pkgs;
-     nixStable
-     nix_2_3
-     nix_2_4
-+    nix_2_7
-     nixUnstable;
- 
-   nixStatic = pkgsStatic.nix;
+```
+builder for '/nix/store/ajrkvkfwqw6z4nkww2m5c3yxcbx1jwr6-qemu-6.2.0.drv' failed with exit code 2; last 10 log lines:
+  [6737/6738] Linking target tests/qtest/test-x86-cpuid-compat
+  [6738/6738] Linking target tests/qtest/rtas-test
+  /nix/store/8588rrhd0g7r3k7rf2x22m0l0ffg4xkk-ninja-1.10.2/bin/ninja  build.ninja && touch build.ninja.stamp
+  ninja: no work to do.
+  /nix/store/5sr2zsj8gm3a7jigjl0biqs62rsik5jv-meson-0.60.3/bin/meson introspect --targets --tests --benchmarks | /nix/store/3j4k5ja8zpr7v5xiyfgjwjb8qnl4iycv-python3-3.9.10/bin/python3 -B scripts/mtest2make.py > Makefile.mtest
+    BUILD   example plugins
+  ld: unknown option: -soname
+  clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+  make[1]: *** [Makefile:39: libexeclog.so] Error 1
+  make: *** [Makefile:173: plugins] Error 2
+```
