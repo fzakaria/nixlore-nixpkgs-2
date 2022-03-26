@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] justify: init at unstable-2022-03-19
-Date: Sat, 26 Mar 2022 10:50:02 +0000
-Message-ID: <165195.merged.1648291802@nixpkgs.nixlore.dev>
-In-Reply-To: <165195@nixpkgs.nixlore.dev>
-References: <165195@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio doesn't start because of malloc assertion failure after 21.11 update
+Date: Sat, 26 Mar 2022 10:59:55 +0000
+Message-ID: <165418.c1079662227@nixpkgs.nixlore.dev>
+In-Reply-To: <165418@nixpkgs.nixlore.dev>
+References: <165418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165418#issuecomment-1079662227
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66bb9f8373137998ac9a48a3716708eaca519c1b.
+@hqurve Thank you! The following (or a subset of it; the daemon-reload was probably unnecessary) fixed my system:
+
+```
+mv ~/.config/pulse{,.old}
+systemctl --user daemon-reload
+systemctl --user restart pulseaudio
+```
