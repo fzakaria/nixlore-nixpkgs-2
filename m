@@ -1,36 +1,28 @@
-From: "j-steinbach" <j-steinbach@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mediathekview version 13.8.0 -> 13.8.1 (official log4j)
-Date: Sat, 26 Mar 2022 21:53:25 +0000
-Message-ID: <165881@nixpkgs.nixlore.dev>
+Subject: firewalld
+Date: Sat, 26 Mar 2022 21:55:34 +0000
+Message-ID: <165882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165881
-X-GitHub-Login: j-steinbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165882
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+**Project description**
+I'm really just wondering if there's any possibility NixOS will adopt firewalld as a native firewall option?
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+It seems odd that we have similar options like Shorewall packaged up but not firewalld.
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+I see there was an effort to package this previously which was then reverted but haven't seen any lively discussion on the topic so thought I'd kick things off.
 
-###### Project name
-`nix search` name: mediathekview
+**Metadata**
 
-current version: 13.8.0
-desired version: 13.8.1
-
-This update contains the official log4j fix: [changelog](https://mediathekview.de/changelog/13-8-1/)
-
-###### Notify maintainers
-
-maintainers: @Moredread
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+* homepage URL: https://firewalld.org/
+* source URL: https://github.com/firewalld/firewalld
+* license: gpl2
+* platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/165881
+GitHub: https://github.com/NixOS/nixpkgs/issues/165882
