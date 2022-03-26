@@ -1,15 +1,17 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nested-lookup: init at 0.2.23
-Date: Sat, 26 Mar 2022 16:38:07 +0000
-Message-ID: <165286.c1079729056@nixpkgs.nixlore.dev>
-In-Reply-To: <165286@nixpkgs.nixlore.dev>
-References: <165286@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio doesn't start because of malloc assertion failure after 21.11 update
+Date: Sat, 26 Mar 2022 17:03:21 +0000
+Message-ID: <165418.c1079733663@nixpkgs.nixlore.dev>
+In-Reply-To: <165418@nixpkgs.nixlore.dev>
+References: <165418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165286#issuecomment-1079729056
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165418#issuecomment-1079733663
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+I can also confirm that pulseaudio works now after the upgrade from Gnome 41 to Gnome 42.
+
+I propose to close this issue.
