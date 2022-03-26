@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: Switch to ManagerEnvironment=
-Date: Sat, 26 Mar 2022 17:44:20 +0000
-Message-ID: <165453.rc835790378@nixpkgs.nixlore.dev>
-In-Reply-To: <165453.patch.a3e0698bf6fd@nixpkgs.nixlore.dev>
-References: <165453@nixpkgs.nixlore.dev> <165453.patch.a3e0698bf6fd@nixpkgs.nixlore.dev>
+Date: Sat, 26 Mar 2022 17:48:35 +0000
+Message-ID: <165453.rc835790796@nixpkgs.nixlore.dev>
+In-Reply-To: <165453.rc835790378@nixpkgs.nixlore.dev>
+References: <165453@nixpkgs.nixlore.dev> <165453.rc835790378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r835790378
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r835790796
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -# Start systemd.
 > +# Start systemd in a clean environment.
 
-What if somebody was setting some environment variable in `postBootCommands` and expecting that to be there for systemd? Is that a conceivable use case?
+I doubt it since systemd doesn't propagate these variables to processes afaik. I could add an option for additional `ManagerEnvironment=` variables if you like
