@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python39Packages.cryptography: switch to pytestCheckHook, little cleanup, add SuperSandro2000 as maintainer
-Date: Sat, 26 Mar 2022 13:55:09 +0000
-Message-ID: <165381.rc835767741@nixpkgs.nixlore.dev>
-In-Reply-To: <165381.patch.95d7a7bbf1df@nixpkgs.nixlore.dev>
-References: <165381@nixpkgs.nixlore.dev> <165381.patch.95d7a7bbf1df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.cryptography: 36.0.0 -> 36.0.2
+Date: Sat, 26 Mar 2022 13:56:25 +0000
+Message-ID: <165384.merged.1648302985@nixpkgs.nixlore.dev>
+In-Reply-To: <165384@nixpkgs.nixlore.dev>
+References: <165384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165381#discussion_r835767741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165384
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -92,6 +87,6 @@ buildPythonPackage rec {
->      changelog = "https://cryptography.io/en/latest/changelog/#v"
->        + replaceStrings [ "." ] [ "-" ] version;
->      license = with licenses; [ asl20 bsd3 psfl ];
-> -    maintainers = with maintainers; [ primeos ];
-> +    maintainers = with maintainers; [ primeos SuperSandro2000 ];
-
-```suggestion
-    maintainers = with maintainers; [ SuperSandro2000 ];
-```
+Merged into staging as 3bf4b66d7d02eb90a2d61c90709ba1542970fd00.
