@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `linux_zen` & `linux_lqx`: unify, add `updateScript` & `linux_lqx` -> 5.18.7
-Date: Sun, 27 Mar 2022 12:03:38 +0000
-Message-ID: <161773.c1079916119@nixpkgs.nixlore.dev>
-In-Reply-To: <161773@nixpkgs.nixlore.dev>
-References: <161773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost178: init at 1.78.0
+Date: Sun, 27 Mar 2022 13:10:49 +0000
+Message-ID: <161568.c1079929027@nixpkgs.nixlore.dev>
+In-Reply-To: <161568@nixpkgs.nixlore.dev>
+References: <161568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161773#issuecomment-1079916119
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161568#issuecomment-1079929027
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to be rebased onto https://github.com/NixOS/nixpkgs/pull/165524
+> Sorry, do I need to do anything extra to have the merged?
+
+No, we just don't have enough people to merge stuff.
