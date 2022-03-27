@@ -1,27 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
-Date: Sun, 27 Mar 2022 19:10:09 +0000
-Message-ID: <165911.rc835949462@nixpkgs.nixlore.dev>
-In-Reply-To: <165911.rc835888994@nixpkgs.nixlore.dev>
-References: <165911@nixpkgs.nixlore.dev> <165911.rc835888994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reorder-python-imports: init at 3.0.1
+Date: Sun, 27 Mar 2022 19:11:18 +0000
+Message-ID: <165655.merged.1648408278@nixpkgs.nixlore.dev>
+In-Reply-To: <165655@nixpkgs.nixlore.dev>
+References: <165655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835949462
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
-> +      --replace "tabulate==0.7.5" "tabulate"
-> +  '';
-> +
-> +  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
-> +
-> +  # There's an error loading the test suite: https://gist.github.com/samuela/ade41eb30b3029b5f4b706d7c012b2bd.
-> +  doCheck = false;
-
-oh good catch! I forgot the `pythonImportsCheck`s.
+Merged into master as 54c0090c3a977fc404eab6047d3c5db6052712b9.
