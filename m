@@ -1,27 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
-Date: Sun, 27 Mar 2022 20:16:01 +0000
-Message-ID: <165911.rc835956811@nixpkgs.nixlore.dev>
-In-Reply-To: <165911.rc835921461@nixpkgs.nixlore.dev>
-References: <165911@nixpkgs.nixlore.dev> <165911.rc835921461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
+Date: Sun, 27 Mar 2022 20:18:46 +0000
+Message-ID: <165883.rc835957133@nixpkgs.nixlore.dev>
+In-Reply-To: <165883.rc835942187@nixpkgs.nixlore.dev>
+References: <165883@nixpkgs.nixlore.dev> <165883.rc835942187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835956811
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835957133
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+> @@ -0,0 +1,138 @@
 > [...]
-> +      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
-> +      --replace "tabulate==0.7.5" "tabulate"
-> +  '';
+> +        example = "example-user";
+> +        type = types.nullOr types.str;
+> +      };
 > +
-> +  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
-> +
-> +  # There's an error loading the test suite: https://gist.github.com/samuela/ade41eb30b3029b5f4b706d7c012b2bd.
-> +  doCheck = false;
+> +      # Note: It does not make sense to provide a way to declaratively
+> +      # set an authentication cookie, because they have to be requested
+> +      # for every new connection and would only work once.
+> +      password = mkOption {
 
-I'm only seeing one version in the current tree: https://github.com/nixos/nixpkgs/tree/master/pkgs/development/python-modules/pytest.
+Could you provide your reasoning behind this?
