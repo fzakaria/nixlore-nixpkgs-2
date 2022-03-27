@@ -1,34 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 5.16 -> 5.17
-Date: Sun, 27 Mar 2022 14:20:24 +0000
-Message-ID: <165946.c1079941507@nixpkgs.nixlore.dev>
-In-Reply-To: <165946@nixpkgs.nixlore.dev>
-References: <165946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
+Date: Sun, 27 Mar 2022 14:23:21 +0000
+Message-ID: <165883.rc835915130@nixpkgs.nixlore.dev>
+In-Reply-To: <165883.rc835910807@nixpkgs.nixlore.dev>
+References: <165883@nixpkgs.nixlore.dev> <165883.rc835910807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165946#issuecomment-1079941507
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835915130
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +        example = ''
+> +          # Set compression mode
+> +          compression=stateless
+> +
+> +          no-http-keepalive
+> +          no-dtls
+> +        '';
+> +        type = types.str;
 
-  1 package marked as broken and skipped:
-
-- timedoctor
-
-  2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-
-  1 package failed to build:
-
-- gcl_2_6_13_pre
-
-  3 packages built:
-
-- libabigail
-- strace
-- tests.trivial-builders.references
+Yeah, I don't think that non-KV pair options like `no-dtls` could be easily represented by Nix expressions
