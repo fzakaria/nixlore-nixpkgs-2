@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
-Date: Sun, 27 Mar 2022 14:29:04 +0000
-Message-ID: <165846.rc835915867@nixpkgs.nixlore.dev>
-In-Reply-To: <165846.patch.687834f44d67@nixpkgs.nixlore.dev>
-References: <165846@nixpkgs.nixlore.dev> <165846.patch.687834f44d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-21.11] Linux kernels 2022-03-23
+Date: Sun, 27 Mar 2022 14:29:46 +0000
+Message-ID: <165953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r835915867
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165953
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10988,9 +10988,11 @@ with pkgs;
-> [...]
-> -  openconnect_head = callPackage ../tools/networking/openconnect {
-> +  openconnect_head = openconnect_unstable;
-> +
-> +  openconnect_unstable = callPackage ../tools/networking/openconnect {
->      inherit (darwin.apple_sdk.frameworks) PCSC;
-> -    head = true;
-> +    unstable = true;
->      openssl = null;
+Bot-based backport to `release-21.11`, triggered by a label in #165933.
 
-I wouldn't mind if we didn't overwrite packages to null.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165953
+base-commit: 7a3f9d626c8a88141077ab99d8352469aa6feeb7
