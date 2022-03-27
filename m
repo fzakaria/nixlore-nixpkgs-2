@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libgpod: reduce propagated libraries, cleanup
-Date: Sun, 27 Mar 2022 16:06:16 +0000
-Message-ID: <165949.rc835928938@nixpkgs.nixlore.dev>
-In-Reply-To: <165949.rc835914412@nixpkgs.nixlore.dev>
-References: <165949@nixpkgs.nixlore.dev> <165949.rc835914412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmailctl: 0.10.0 -> unstable-2022-03-24
+Date: Sun, 27 Mar 2022 16:07:24 +0000
+Message-ID: <165955.c1079961522@nixpkgs.nixlore.dev>
+In-Reply-To: <165955@nixpkgs.nixlore.dev>
+References: <165955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165949#discussion_r835928938
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165955#issuecomment-1079961522
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgpod/default.nix b/pkgs/development/libraries/libgpod/default.nix
-> @@ -27,20 +40,30 @@ stdenv.mkDerivation rec {
->      "--with-udev-dir=${placeholder "out"}/lib/udev"
->    ] ++ lib.optionals monoSupport [ "--with-mono" ];
->  
-> -  dontStrip = true;
-> -
-> -  propagatedBuildInputs = [ glib libxml2 sqlite zlib sg3_utils
-
-Yeah, gobject and gthread are all part of glib.
+It'd have been nice if you could have waited more then 32 minutes from the time evaluation finished, to the time you merged. Not to mention the fact that there is no explanation either in the commit message or the PR message for why nixpkgs needs the unstable version. Reverting: https://github.com/NixOS/nixpkgs/pull/165965 .
