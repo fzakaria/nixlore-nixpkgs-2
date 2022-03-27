@@ -1,27 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
-Date: Sun, 27 Mar 2022 20:18:46 +0000
-Message-ID: <165883.rc835957133@nixpkgs.nixlore.dev>
-In-Reply-To: <165883.rc835942187@nixpkgs.nixlore.dev>
-References: <165883@nixpkgs.nixlore.dev> <165883.rc835942187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/remove-old-aliases.py: add option to only operate on
+Date: Sun, 27 Mar 2022 20:23:15 +0000
+Message-ID: <165971.merged.1648412595@nixpkgs.nixlore.dev>
+In-Reply-To: <165971@nixpkgs.nixlore.dev>
+References: <165971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835957133
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165971
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +        example = "example-user";
-> +        type = types.nullOr types.str;
-> +      };
-> +
-> +      # Note: It does not make sense to provide a way to declaratively
-> +      # set an authentication cookie, because they have to be requested
-> +      # for every new connection and would only work once.
-> +      password = mkOption {
-
-Could you provide your reasoning behind this?
+Merged into master as 4172832f8229340cb185c42222747a049e909d67.
