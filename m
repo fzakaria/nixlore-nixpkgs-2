@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linode-cli: 5.17.2 -> 5.17.2
-Date: Sun, 27 Mar 2022 15:10:40 +0000
-Message-ID: <165744.merged.1648393840@nixpkgs.nixlore.dev>
-In-Reply-To: <165744@nixpkgs.nixlore.dev>
-References: <165744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.89.0 -> 0.90.0
+Date: Sun, 27 Mar 2022 15:11:43 +0000
+Message-ID: <165916.c1079950732@nixpkgs.nixlore.dev>
+In-Reply-To: <165916@nixpkgs.nixlore.dev>
+References: <165916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165916#issuecomment-1079950732
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffc5d0906e969b2233dd21355fb4425418461377.
+> Perhaps we should wrap the executable with that variable?
+
+Yes, please. You can't do much wrong compiling a go binary.
+
+or we set the variables to suppress the warning https://github.com/planetscale/cli/blob/70602e69214dc22e4a9913b064d73592787a29a6/internal/cmd/root.go#L73-L77
