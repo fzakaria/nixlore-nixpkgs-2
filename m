@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lowdown: 0.10.0 -> 0.11.1
-Date: Sun, 27 Mar 2022 10:58:44 +0000
-Message-ID: <162058.rc835888976@nixpkgs.nixlore.dev>
-In-Reply-To: <162058.patch.684e2a445dd4@nixpkgs.nixlore.dev>
-References: <162058@nixpkgs.nixlore.dev> <162058.patch.684e2a445dd4@nixpkgs.nixlore.dev>
+Date: Sun, 27 Mar 2022 10:59:57 +0000
+Message-ID: <162058.rc835889114@nixpkgs.nixlore.dev>
+In-Reply-To: <162058.rc835888976@nixpkgs.nixlore.dev>
+References: <162058@nixpkgs.nixlore.dev> <162058.rc835888976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162058#discussion_r835888976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162058#discussion_r835889114
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +, enableShared ? !(stdenv.hostPlatform.isStatic)
 > +, enableStatic ? stdenv.hostPlatform.isStatic
 
-Are they exclusive?
+No.
