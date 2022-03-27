@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.add-trailing-comma: init at 2.2.1
-Date: Sun, 27 Mar 2022 14:26:33 +0000
-Message-ID: <165692.c1079942606@nixpkgs.nixlore.dev>
-In-Reply-To: <165692@nixpkgs.nixlore.dev>
-References: <165692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2022.3.1 -> 2022.3.4
+Date: Sun, 27 Mar 2022 14:26:59 +0000
+Message-ID: <165917.r922458894@nixpkgs.nixlore.dev>
+In-Reply-To: <165917@nixpkgs.nixlore.dev>
+References: <165917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165692#issuecomment-1079942606
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165917#pullrequestreview-922458894
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Builds and runs fine, thanks!
 
-- python310Packages.add-trailing-comma
-- python39Packages.add-trailing-comma
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
