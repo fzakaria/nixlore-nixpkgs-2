@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: cleanup old throw aliases
-Date: Sun, 27 Mar 2022 16:49:09 +0000
-Message-ID: <165550.c1079968535@nixpkgs.nixlore.dev>
-In-Reply-To: <165550@nixpkgs.nixlore.dev>
-References: <165550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
+Date: Sun, 27 Mar 2022 17:08:26 +0000
+Message-ID: <165484.c1079972169@nixpkgs.nixlore.dev>
+In-Reply-To: <165484@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165550#issuecomment-1079968535
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#issuecomment-1079972169
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added an only-throws option to the remove-old-aliases script https://github.com/NixOS/nixpkgs/pull/165971
+You could do an interactive rebase:
+
+```shell
+$ git rebase -i master
+```
+
+Then mark all of the commits `edit`. When you save and quit the editor, you’ll get dropped into a shell and git should give you instructions on how to proceed.
