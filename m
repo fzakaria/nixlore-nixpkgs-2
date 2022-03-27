@@ -1,27 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim: init at 4.0.1
-Date: Sun, 27 Mar 2022 12:18:52 +0000
-Message-ID: <165183.rc835898891@nixpkgs.nixlore.dev>
-In-Reply-To: <165183.rc835758773@nixpkgs.nixlore.dev>
-References: <165183@nixpkgs.nixlore.dev> <165183.rc835758773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: add wrapGAppsHook
+Date: Sun, 27 Mar 2022 12:26:41 +0000
+Message-ID: <165440.c1079920863@nixpkgs.nixlore.dev>
+In-Reply-To: <165440@nixpkgs.nixlore.dev>
+References: <165440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165183#discussion_r835898891
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165440#issuecomment-1079920863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nominatim/default.nix b/pkgs/servers/nominatim/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    psycopg2
-> +    psutil
-> +    jinja2
-> +    PyICU
-> +    datrie
-> +  ];
-> +
-> +  patchPhase = ''
-
-Applied in d7e9eb35e20efc5a56a564355e35ac4dbaf5f6d1
+@bjornfor @ckiee @jtojnar could you take a look?
