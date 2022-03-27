@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certigo: 1.15.0 -> 1.15.1
+Subject: Re: [PATCH 0/1] php74Extensions.memcached: 3.1.5 -> 3.2.0
 Date: Sun, 27 Mar 2022 18:34:09 +0000
-Message-ID: <165832.c1079990603@nixpkgs.nixlore.dev>
-In-Reply-To: <165832@nixpkgs.nixlore.dev>
-References: <165832@nixpkgs.nixlore.dev>
+Message-ID: <165981.merged.1648406049@nixpkgs.nixlore.dev>
+In-Reply-To: <165981@nixpkgs.nixlore.dev>
+References: <165981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165832#issuecomment-1079990603
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165981
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalbasit would it be okay if i remove you from https://github.com/NixOS/nixpkgs/blob/836171e89a50c9b80c3b342d32c1bc165a211409/pkgs/development/go-modules/generic/default.nix#L264-L270
+Merged into master as b5152f349757a6f030aa5a1289c38a4287cbe525.
