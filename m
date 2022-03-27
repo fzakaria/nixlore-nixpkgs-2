@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: enable debug info
-Date: Sun, 27 Mar 2022 12:40:24 +0000
-Message-ID: <165613.r922446633@nixpkgs.nixlore.dev>
-In-Reply-To: <165613@nixpkgs.nixlore.dev>
-References: <165613@nixpkgs.nixlore.dev>
+Subject: packaging request: eiciel
+Date: Sun, 27 Mar 2022 12:40:57 +0000
+Message-ID: <165947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165613#pullrequestreview-922446633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165947
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Eiciel is a viewer/editor for ACLs and xattrs. It integrates with Nautilus, but also works standalone.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://rofi.roger-ferrer.org/eiciel/
+* source URL: https://github.com/rofirrim/eiciel
+* license: gpl2+
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/165947
