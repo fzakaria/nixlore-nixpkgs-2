@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.etuples: 0.3.4 -> 0.3.5
-Date: Sun, 27 Mar 2022 10:47:44 +0000
-Message-ID: <165921.r922434212@nixpkgs.nixlore.dev>
-In-Reply-To: <165921@nixpkgs.nixlore.dev>
-References: <165921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluto: init at 5.6.0
+Date: Sun, 27 Mar 2022 10:47:50 +0000
+Message-ID: <165582.merged.1648378070@nixpkgs.nixlore.dev>
+In-Reply-To: <165582@nixpkgs.nixlore.dev>
+References: <165582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165921#pullrequestreview-922434212
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165582
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #165920
+Merged into master as c24680122d496259a6346967c62c7fef35b54919.
