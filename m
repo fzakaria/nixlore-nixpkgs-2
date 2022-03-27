@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python3Packages.hacking: disable only failing tests
-Date: Sun, 27 Mar 2022 18:34:00 +0000
-Message-ID: <165941.merged.1648406040@nixpkgs.nixlore.dev>
-In-Reply-To: <165941@nixpkgs.nixlore.dev>
-References: <165941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certigo: 1.15.0 -> 1.15.1
+Date: Sun, 27 Mar 2022 18:34:09 +0000
+Message-ID: <165832.c1079990603@nixpkgs.nixlore.dev>
+In-Reply-To: <165832@nixpkgs.nixlore.dev>
+References: <165832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165832#issuecomment-1079990603
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.11 as 7010ef05a32b9168b1de79236516adbed682605a.
+@kalbasit would it be okay if i remove you from https://github.com/NixOS/nixpkgs/blob/836171e89a50c9b80c3b342d32c1bc165a211409/pkgs/development/go-modules/generic/default.nix#L264-L270
