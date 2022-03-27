@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: replace defunct git://github.com urls with https://
-Date: Sun, 27 Mar 2022 13:43:45 +0000
-Message-ID: <165691.c1079934842@nixpkgs.nixlore.dev>
-In-Reply-To: <165691@nixpkgs.nixlore.dev>
-References: <165691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
+Date: Sun, 27 Mar 2022 13:43:56 +0000
+Message-ID: <165883.rc835909861@nixpkgs.nixlore.dev>
+In-Reply-To: <165883.patch.e4c93fb04c24@nixpkgs.nixlore.dev>
+References: <165883@nixpkgs.nixlore.dev> <165883.patch.e4c93fb04c24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165691#issuecomment-1079934842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835909861
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucc you can easily revert the onlykey changes and just manually replace line 6351.
+> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +in {
+> +  options.networking.openconnect = {
+> +    package = mkOption {
+> +      description = "The openconnect package to use. Should be compiled with gnutls if you want to use PKCS#11 URLs.";
+> +      default = pkgs.openconnect;
+> +      defaultText = literalExpression "pkgs.openconnect";
+> +      type = types.package;
+> +    };
+
+we have a `mkPackageOption` for this boilerplate now :)
