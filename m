@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: 6.2.0 -> 7.1.1
-Date: Sun, 27 Mar 2022 12:29:39 +0000
-Message-ID: <161145.closed.1648384179@nixpkgs.nixlore.dev>
-In-Reply-To: <161145@nixpkgs.nixlore.dev>
-References: <161145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffpass: init at 0.5.0
+Date: Sun, 27 Mar 2022 13:03:00 +0000
+Message-ID: <161195.rc835904615@nixpkgs.nixlore.dev>
+In-Reply-To: <161195.patch.4bd49fe8f0b4@nixpkgs.nixlore.dev>
+References: <161195@nixpkgs.nixlore.dev> <161195.patch.4bd49fe8f0b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161195#discussion_r835904615
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/security/ffpass/default.nix b/pkgs/tools/security/ffpass/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, python37Packages
+> +}:
+> +
+> +python37Packages.callPackage ({ buildPythonPackage }:
+> +  buildPythonPackage rec {
+
+Why are we doing this dance here? Also please use python3Packages.
