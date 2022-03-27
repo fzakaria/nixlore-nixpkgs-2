@@ -1,19 +1,24 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiciel: init at 0.9.13.1
-Date: Sun, 27 Mar 2022 17:31:08 +0000
-Message-ID: <165970.c1079980378@nixpkgs.nixlore.dev>
-In-Reply-To: <165970@nixpkgs.nixlore.dev>
-References: <165970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmailctl: add comment why unstable is tracked
+Date: Sun, 27 Mar 2022 17:38:27 +0000
+Message-ID: <165976.rc835939509@nixpkgs.nixlore.dev>
+In-Reply-To: <165976.patch.4a1b37d60106@nixpkgs.nixlore.dev>
+References: <165976@nixpkgs.nixlore.dev> <165976.patch.4a1b37d60106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165970#issuecomment-1079980378
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165976#discussion_r835939509
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/gmailctl/default.nix b/pkgs/applications/networking/gmailctl/default.nix
+> @@ -6,6 +6,8 @@
+>  
+>  buildGoModule rec {
+>    pname = "gmailctl";
+> +  # on an unstable version because of https://github.com/mbrt/gmailctl/issues/232
 
-  1 package built:
-
-- eiciel
+```suggestion
+  # on an unstable version because of https://github.com/mbrt/gmailctl/issues/232
+```
