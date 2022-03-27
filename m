@@ -1,39 +1,78 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Elisp updates
-Date: Sun, 27 Mar 2022 02:17:35 +0000
-Message-ID: <165904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nongnu-generated.nix: updated 2022-03-26
+Date: Sun, 27 Mar 2022 02:17:36 +0000
+Message-ID: <165904.patch.b8f0be76d0df@nixpkgs.nixlore.dev>
+In-Reply-To: <165904@nixpkgs.nixlore.dev>
+References: <165904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165904/commits/b8f0be76d0dfddfd3712714caa0bd848e38f6552
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165904
-base-commit: 06da9e07c30eea87141113cf1f8eecf85094d251
+ .../emacs/elisp-packages/nongnu-generated.nix | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+index e385cf63a164..dc2e87c30e60 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+@@ -712,10 +712,10 @@
+       elpaBuild {
+         pname = "geiser";
+         ename = "geiser";
+-        version = "0.23";
++        version = "0.23.2";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/geiser-0.23.tar";
+-          sha256 = "1g82jaldq4rxiyhnzyqf82scys1545djc3y2nn9ih292g8rwqqms";
++          url = "https://elpa.nongnu.org/nongnu/geiser-0.23.2.tar";
++          sha256 = "1rdz13rjfp8j2ik3vbw1jvacjri3abghlq6aqfvkd7vwm21h30ih";
+         };
+         packageRequires = [ emacs project transient ];
+         meta = {
+@@ -802,10 +802,10 @@
+       elpaBuild {
+         pname = "geiser-guile";
+         ename = "geiser-guile";
+-        version = "0.23";
++        version = "0.23.2";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/geiser-guile-0.23.tar";
+-          sha256 = "0fxn15kpljkdj1vvrv51232km49z2sbr6q9ghpvqwkgi0z9khxz6";
++          url = "https://elpa.nongnu.org/nongnu/geiser-guile-0.23.2.tar";
++          sha256 = "1z2khagg425y5cfja694zxrj3lyw3awsmqd86b2hpqhrylrb8jaa";
+         };
+         packageRequires = [ emacs geiser ];
+         meta = {
+@@ -1063,10 +1063,10 @@
+       elpaBuild {
+         pname = "helm";
+         ename = "helm";
+-        version = "3.8.4";
++        version = "3.8.5";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/helm-3.8.4.tar";
+-          sha256 = "0yc7ijap3g68w7npgwymzlp5bcawk3lhnp0004m03zfdbxhmkq0z";
++          url = "https://elpa.nongnu.org/nongnu/helm-3.8.5.tar";
++          sha256 = "1h71qcik375zhkk4rgcxj6ffnzpns2lvzwq82yfhmmhzrrxhds0z";
+         };
+         packageRequires = [ helm-core popup ];
+         meta = {
+@@ -1078,10 +1078,10 @@
+       elpaBuild {
+         pname = "helm-core";
+         ename = "helm-core";
+-        version = "3.8.4";
++        version = "3.8.5";
+         src = fetchurl {
+-          url = "https://elpa.nongnu.org/nongnu/helm-core-3.8.4.tar";
+-          sha256 = "0a1liapy345nlqjgxbzad0mkdbs4g6619cqplwiyh89x0lm0jprx";
++          url = "https://elpa.nongnu.org/nongnu/helm-core-3.8.5.tar";
++          sha256 = "0117y2gazm8h5fxj23166a53w4r68r1mscgardk0y6xd6lz73yz9";
+         };
+         packageRequires = [ async emacs ];
+         meta = {
