@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rbreslow" <rbreslow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ansible-doctor: init at 1.2.1
-Date: Sun, 27 Mar 2022 16:12:48 +0000
-Message-ID: <165289.rc835929753@nixpkgs.nixlore.dev>
-In-Reply-To: <165289.patch.0ef218c4a12d@nixpkgs.nixlore.dev>
-References: <165289@nixpkgs.nixlore.dev> <165289.patch.0ef218c4a12d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flywheel-cli: init at 16.2.0
+Date: Sun, 27 Mar 2022 16:20:09 +0000
+Message-ID: <165458.rc835930628@nixpkgs.nixlore.dev>
+In-Reply-To: <165458.rc835884387@nixpkgs.nixlore.dev>
+References: <165458@nixpkgs.nixlore.dev> <165458.rc835884387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165289#discussion_r835929753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165458#discussion_r835930628
+X-GitHub-Login: rbreslow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-doctor/default.nix b/pkgs/development/python-modules/ansible-doctor/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/applications/science/biology/flywheel-cli/default.nix b/pkgs/applications/science/biology/flywheel-cli/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
+> +    x86_64-darwin = "darwin";
+> +    x86_64-linux = "linux";
+> +  }.${system} or throwSystem;
 > +
-> +# pythonPackages
-> +, anyconfig
-> +, appdirs
-> +, colorama
-> +, environs
-> +, jinja2
-> +, jsonschema
+> +  sha256 = {
+> +    x86_64-darwin = "sha256-OIyEu3Hsobui9s5+T9nC10SxMw0MhgmTA4SN9Ridyzo=";
+> +    x86_64-linux = "sha256-SxBjRd95hoh2zwX6IDnkZnTWVduQafPHvnWw8qTuM78=";
+> +  }.${system} or throwSystem;
 
-```suggestion
-, jsonschema
-, nested-lookup
-```
+If this is in a `let in` expression will you be able to override it with `overrideAttrs`?
