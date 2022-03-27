@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.panel: 0.12.6 -> 0.12.7
-Date: Sun, 27 Mar 2022 20:14:32 +0000
-Message-ID: <165973.merged.1648412072@nixpkgs.nixlore.dev>
-In-Reply-To: <165973@nixpkgs.nixlore.dev>
-References: <165973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
+Date: Sun, 27 Mar 2022 20:16:01 +0000
+Message-ID: <165911.rc835956811@nixpkgs.nixlore.dev>
+In-Reply-To: <165911.rc835921461@nixpkgs.nixlore.dev>
+References: <165911@nixpkgs.nixlore.dev> <165911.rc835921461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835956811
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e280148caf3bb3da2dc75a6a5a4c206daf974d5a.
+> diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
+> +      --replace "tabulate==0.7.5" "tabulate"
+> +  '';
+> +
+> +  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
+> +
+> +  # There's an error loading the test suite: https://gist.github.com/samuela/ade41eb30b3029b5f4b706d7c012b2bd.
+> +  doCheck = false;
+
+I'm only seeing one version in the current tree: https://github.com/nixos/nixpkgs/tree/master/pkgs/development/python-modules/pytest.
