@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ani-cli: init at 1.9
-Date: Sun, 27 Mar 2022 13:38:33 +0000
-Message-ID: <163384.rc835909147@nixpkgs.nixlore.dev>
+Date: Sun, 27 Mar 2022 13:44:52 +0000
+Message-ID: <163384.rc835909980@nixpkgs.nixlore.dev>
 In-Reply-To: <163384.rc825437133@nixpkgs.nixlore.dev>
 References: <163384@nixpkgs.nixlore.dev> <163384.rc825437133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163384#discussion_r835909147
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163384#discussion_r835909980
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dontBuild = true;
 
-We only disable those if they cause problems.
+Source? Pretty sure we can just use them when there's nothing to configure/build.
