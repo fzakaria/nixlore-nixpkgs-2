@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 2.6.0 -> 3.0.0
-Date: Sun, 27 Mar 2022 07:44:27 +0000
-Message-ID: <165919.patch.903c9c09328a@nixpkgs.nixlore.dev>
-In-Reply-To: <165919@nixpkgs.nixlore.dev>
-References: <165919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu.plugins: init at 6.2.0
+Date: Sun, 27 Mar 2022 07:52:45 +0000
+Message-ID: <165762.c1079875551@nixpkgs.nixlore.dev>
+In-Reply-To: <165762@nixpkgs.nixlore.dev>
+References: <165762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165919/commits/903c9c09328a1bc654523280c4f7304fd3d1848c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165762#issuecomment-1079875551
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @risicle  On macos 10.15:
+> 
+> ```
+> builder for '/nix/store/ajrkvkfwqw6z4nkww2m5c3yxcbx1jwr6-qemu-6.2.0.drv' failed with exit code 2; last 10 log lines:
+>   [6737/6738] Linking target tests/qtest/test-x86-cpuid-compat
+>   [6738/6738] Linking target tests/qtest/rtas-test
+>   /nix/store/8588rrhd0g7r3k7rf2x22m0l0ffg4xkk-ninja-1.10.2/bin/ninja  build.ninja && touch build.ninja.stamp
+>   ninja: no work to do.
+>   /nix/store/5sr2zsj8gm3a7jigjl0biqs62rsik5jv-meson-0.60.3/bin/meson introspect --targets --tests --benchmarks | /nix/store/3j4k5ja8zpr7v5xiyfgjwjb8qnl4iycv-python3-3.9.10/bin/python3 -B scripts/mtest2make.py > Makefile.mtest
+>     BUILD   example plugins
+>   ld: unknown option: -soname
+>   clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+>   make[1]: *** [Makefile:39: libexeclog.so] Error 1
+>   make: *** [Makefile:173: plugins] Error 2
+> ```
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 2b9c847bac8f..e83ed045b0dc 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoPackage rec {
-   pname = "mob";
--  version = "2.6.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "remotemobprogramming";
-     repo = pname;
--    sha256 = "sha256-GJ4V4GQRUoXelk0ksHPoFL4iB1W7pe2UydK2AhYjysg=";
-+    sha256 = "sha256-silAgScvhl388Uf6HkWqEkNmr/K6aUt/lj/rxzkk/f0=";
-   };
- 
-   nativeBuildInputs = [
+My bad, I should have realized that QEMU plugins Makefile does not support Darwin. It should now work as I added conditions on `stdenv.isLinux`.
