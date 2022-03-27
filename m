@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fuse2fs is missing from the e2fsprogs package.
-Date: Sun, 27 Mar 2022 14:29:30 +0000
-Message-ID: <163881.closed.1648391370@nixpkgs.nixlore.dev>
-In-Reply-To: <163881@nixpkgs.nixlore.dev>
-References: <163881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.opensfm: refactor after upstreaming cmake patch
+Date: Sun, 27 Mar 2022 16:03:14 +0000
+Message-ID: <163584.rc835928574@nixpkgs.nixlore.dev>
+In-Reply-To: <163584.rc835764931@nixpkgs.nixlore.dev>
+References: <163584@nixpkgs.nixlore.dev> <163584.rc835764931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163881
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163584#discussion_r835928574
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
+> @@ -44,19 +44,15 @@ let
+>  in
+>  buildPythonPackage rec {
+>    pname = "OpenSfM";
+> -  version = "0.5.2";
+> +  version = "0.5.2pre";
+
+✅
