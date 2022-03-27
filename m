@@ -1,46 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: allow RDD sandbox access to gpu drivers
-Date: Sun, 27 Mar 2022 16:02:22 +0000
-Message-ID: <165964.patch.6cdf69546b32@nixpkgs.nixlore.dev>
-In-Reply-To: <165964@nixpkgs.nixlore.dev>
-References: <165964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
+Date: Sun, 27 Mar 2022 16:02:34 +0000
+Message-ID: <165846.rc835928481@nixpkgs.nixlore.dev>
+In-Reply-To: <165846.rc835927951@nixpkgs.nixlore.dev>
+References: <165846@nixpkgs.nixlore.dev> <165846.rc835927951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165964/commits/6cdf69546b32b657fd64e9d2aa48d4a25c809fef
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r835928481
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox uses a sandboxing model that only allows access to paths that
-were previously explicitly granted. We can only add granular permissions
-to a specific sandbox by patching, because setting LD_LIBRARY_PATH would
-affect all of them.
+> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  configureFlags = [
+> +    "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
+> +    "--disable-nls"
+> +    "--without-openssl-version-check"
+> +  ];
+> +
+> +  buildInputs = [ gmp libxml2 stoken zlib (if useOpenSSL then openssl else gnutls) ]
+> +    ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.PCSC;
 
-To use hardware decoding via VA-API with Firefox 98.0.2 one needs to
-head to `about:config` and enable `media.ffmpeg.vaapi.enabled`.
-
-Closes: #157061
----
- pkgs/applications/networking/browsers/firefox/common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 64cba1b52a60..d4bdaaf7f1dc 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -165,6 +165,14 @@ buildStdenv.mkDerivation ({
-   inherit src unpackPhase meta;
- 
-   patches = [
-+    (fetchpatch {
-+      # RDD Sandbox paths for NixOS, remove with Firefox>=100
-+      # https://hg.mozilla.org/integration/autoland/rev/5ac6a69a01f47ca050d90704a9791b8224d30f14
-+      # https://bugzilla.mozilla.org/show_bug.cgi?id=1761692
-+      name = "mozbz-1761692-rdd-sandbox-paths.patch";
-+      url = "https://hg.mozilla.org/integration/autoland/raw-rev/5ac6a69a01f47ca050d90704a9791b8224d30f14";
-+      hash = "sha256-+NGRUxXA7HGvPaAwvDveqRsdXof5nBIc+l4hdf7cC/Y=";
-+    })
-   ]
-   ++ lib.optional (lib.versionAtLeast version "86") ./env_var_for_system_dir-ff86.patch
-   ++ lib.optional (lib.versionAtLeast version "90" && lib.versionOlder version "95") ./no-buildconfig-ffx90.patch
+If I'm not mistaken, this is needed because the attrset passed to the function now is `darwin`, and not `PCSC`
