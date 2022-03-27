@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipecontrol: init at 0.2.2
-Date: Sun, 27 Mar 2022 13:09:11 +0000
-Message-ID: <164808.rc835905392@nixpkgs.nixlore.dev>
-In-Reply-To: <164808.patch.01d5f5c324c8@nixpkgs.nixlore.dev>
-References: <164808@nixpkgs.nixlore.dev> <164808.patch.01d5f5c324c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.eqaf: 0.7 -> 0.8
+Date: Sun, 27 Mar 2022 13:10:20 +0000
+Message-ID: <165053.merged.1648386620@nixpkgs.nixlore.dev>
+In-Reply-To: <165053@nixpkgs.nixlore.dev>
+References: <165053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164808#discussion_r835905392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165053
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pipecontrol/default.nix b/pkgs/applications/audio/pipecontrol/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +  buildInputs = [
-> +    pipewire
-> +    qtbase
-> +    kirigami2
-> +    kcoreaddons
-> +    ki18n
-> +    qttools
-
-Goes into nativeBuildInputs.
+Merged into master as 59ad5c7275222f06cb2258d7d430e70d59c14058.
