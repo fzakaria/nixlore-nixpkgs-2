@@ -1,24 +1,23 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: add pgo support
-Date: Sun, 27 Mar 2022 14:44:42 +0000
-Message-ID: <164646.rc835918009@nixpkgs.nixlore.dev>
-In-Reply-To: <164646.rc835837167@nixpkgs.nixlore.dev>
-References: <164646@nixpkgs.nixlore.dev> <164646.rc835837167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alan: init at 3.0beta8
+Date: Sun, 27 Mar 2022 14:47:21 +0000
+Message-ID: <164982.rc835918371@nixpkgs.nixlore.dev>
+In-Reply-To: <164982.rc835881871@nixpkgs.nixlore.dev>
+References: <164982@nixpkgs.nixlore.dev> <164982.rc835881871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164646#discussion_r835918009
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164982#discussion_r835918371
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -127,6 +128,7 @@
+> diff --git a/pkgs/development/libraries/cgreen/default.nix b/pkgs/development/libraries/cgreen/default.nix
+> @@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-aQrfsiPuNrEMscZrOoONiN665KlNmnOiYj9ZIyzW304=";
+>    };
 >  
->  assert stdenv.cc.libc or null != null;
->  assert pipewireSupport -> !waylandSupport || !webrtcSupport -> throw "pipewireSupport requires both wayland and webrtc support.";
-> +assert pgoSupport -> !ltoSupport -> throw "PGO requires LTO, and currently only works on x86_64-linux.";
+> +  postPatch = ''
+> +    grep -rIl '/usr/bin/nm' . | xargs sed -i 's#/usr/bin/nm#nm#g'
 
-That check was due to the profdata being sourced from upstream. LTO changes stdenv to provide clang, which in turn allowed for the profdata to be reused from upstream. Since profdata is being generate from source the check does not matter here.
-
-The configure error is because stdenv falls back to GCC when LTO is disabled. Ideally clang would be the default for LTO and non-LTO builds.
+It comes from `bintools` which is provided by `stdenv` and therefore is always present when building derivations. In addition, the `nm` that's used needs to be the one that fits with the build tools being used by the derivation that's using the `cgreen` library, and not the tools used to build `cgreen` itself, so I think it would be inappropriate to hardcode the path here.
