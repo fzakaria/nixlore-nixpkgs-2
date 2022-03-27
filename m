@@ -1,47 +1,95 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eiciel: init at 0.9.13.1
-Date: Sun, 27 Mar 2022 16:33:41 +0000
-Message-ID: <165970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eiciel: init at 0.9.13.1
+Date: Sun, 27 Mar 2022 16:33:42 +0000
+Message-ID: <165970.patch.a87f6f9b9091@nixpkgs.nixlore.dev>
+In-Reply-To: <165970@nixpkgs.nixlore.dev>
+References: <165970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165970/commits/a87f6f9b909134e98ebbc324308f5d3afac08490
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Eiciel is a viewer/editor for ACLs and xattrs. It integrates with Nautilus, but also works standalone. https://rofi.roger-ferrer.org/eiciel/
-
-I don't know if the Nautilus integration works; I installed eiciel and nautilus with nix-env and it doesn't seem to work, I don't know if that's because I packaged it wrong or if it's because I would have to install them both system-wide. I copied the method from https://github.com/NixOS/nixpkgs/blob/66be55b715edbc42f879b4bcccafe86d7f6bff10/pkgs/applications/networking/dropbox/cli.nix.
-
-The "help" button doesn't seem to do anything, I don't know why that is – https://github.com/rofirrim/eiciel/commit/96fbd782cdfa4c47d7f6b91789e92a62614f7e6b looks relevant, and isn't included in a release yet, but building from that doesn't seem to fix it, so maybe I don't have some help viewer installed on my system.
-
-Closes #165947
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165970
-base-commit: 893ffcab6c836d58851bd1c8794789ba74545fab
+ pkgs/tools/filesystems/eiciel/default.nix | 56 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/eiciel/default.nix
+
+diff --git a/pkgs/tools/filesystems/eiciel/default.nix b/pkgs/tools/filesystems/eiciel/default.nix
+new file mode 100644
+index 000000000000..1e676dea77c7
+--- /dev/null
++++ b/pkgs/tools/filesystems/eiciel/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, fetchFromGitHub
++, stdenv
++, acl
++, gnome
++, gtkmm3
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "eiciel";
++  version = "0.9.13.1";
++
++  outputs = [ "out" "nautilusExtension" ];
++
++  src = fetchFromGitHub {
++    owner = "rofirrim";
++    repo = "eiciel";
++    rev = version;
++    sha256 = "0rhhw0h1hyg5kvxhjxkdz03vylgax6912mg8j4lvcz6wlsa4wkvj";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    acl
++    gtkmm3
++    gnome.nautilus
++  ];
++
++  mesonFlags = [
++    "-Dnautilus-extension-dir=${placeholder "nautilusExtension"}/lib/nautilus/extensions-3.0"
++  ];
++
++  postPatch = ''
++    substituteInPlace meson.build --replace "compiler.find_library('libacl')" "compiler.find_library('acl')"
++    chmod +x img/install_icons.sh
++    patchShebangs img/install_icons.sh
++  '';
++
++  meta = with lib; {
++    description = "Graphical editor for ACLs and extended attributes";
++    homepage = "https://rofi.roger-ferrer.org/eiciel/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ sersorrel ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d69ddef73cc7..c8f4433669d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33310,6 +33310,8 @@ with pkgs;
+ 
+   dosbox-staging = callPackage ../applications/emulators/dosbox-staging { };
+ 
++  eiciel = callPackage ../tools/filesystems/eiciel { };
++
+   emu2 = callPackage ../applications/emulators/emu2 { };
+ 
+   apt = callPackage ../tools/package-management/apt { };
