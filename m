@@ -1,17 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
-Date: Sun, 27 Mar 2022 08:08:26 +0000
-Message-ID: <160343.c1079878157@nixpkgs.nixlore.dev>
+Date: Sun, 27 Mar 2022 08:58:11 +0000
+Message-ID: <160343.c1079885792@nixpkgs.nixlore.dev>
 In-Reply-To: <160343@nixpkgs.nixlore.dev>
 References: <160343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#issuecomment-1079878157
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#issuecomment-1079885792
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] This PR still broke `inkscape` on *-darwin, in case someone had an idea... I understand it's hard without access to an Apple device.  (maybe it's stricter clang or something)
+That sounds like a GLib bug, opened https://gitlab.gnome.org/GNOME/glib/-/issues/2625. Can someone on Darwin reproduce this with `nix-build -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/6de161729c81dc98e844793cc9c8fda29d5ef62a.tar.gz darwin-atomic-test.nix` with the following file?
+```
+let
+  pkgs = import <nixpkgs> { };
 
-  This is now blocking `nixpkgs-unstable` channel.  x86 log: https://hydra.nixos.org/log/1iwkyrrjm824lxc4jxii4j5i4c9c4ak0-inkscape-1.1.2.drv
+  testSrc = pkgs.writeText "test.c" ''
+    #include <glib.h>
+
+    int main() {
+        g_warning_once("attribute 'clip-path' given as CSS");
+
+        return 0;
+    }
+  '';
+in pkgs.runCommand "glib-collate-test" {
+    buildInputs = with pkgs; [
+      pkg-config
+      glib
+      clang
+    ];
+  } ''
+    mkdir -p $out
+
+    clang \
+      $(pkg-config --cflags glib-2.0 gmodule-2.0) \
+      $(pkg-config --libs glib-2.0 gmodule-2.0) \
+      "${testSrc}" -o "$out/test"
+  ''
+```
