@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audit: Fix python bindings
-Date: Sun, 27 Mar 2022 06:34:05 +0000
-Message-ID: <123342.c1079851238@nixpkgs.nixlore.dev>
-In-Reply-To: <123342@nixpkgs.nixlore.dev>
-References: <123342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] organicmaps: init at 2021-05-15
+Date: Sun, 27 Mar 2022 10:15:15 +0000
+Message-ID: <123259.merged.1648376115@nixpkgs.nixlore.dev>
+In-Reply-To: <123259@nixpkgs.nixlore.dev>
+References: <123259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123342#issuecomment-1079851238
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, mitigated in PR #164622.
-
-(I'm not sure why GitHub doesn't show a back-reference here.)
+Merged into master as 2d67f3ae6b561ed2443acb28efabc8dcf6acfc5d.
