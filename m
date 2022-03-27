@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mepo: 0.3 -> 0.4.1
-Date: Sun, 27 Mar 2022 13:48:34 +0000
-Message-ID: <165600.rc835910538@nixpkgs.nixlore.dev>
-In-Reply-To: <165600.rc834647929@nixpkgs.nixlore.dev>
-References: <165600@nixpkgs.nixlore.dev> <165600.rc834647929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.2.4350 -> 8.2.4609
+Date: Sun, 27 Mar 2022 13:50:11 +0000
+Message-ID: <165807.r922454755@nixpkgs.nixlore.dev>
+In-Reply-To: <165807@nixpkgs.nixlore.dev>
+References: <165807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r835910538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165807#pullrequestreview-922454755
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-> @@ -8,22 +8,32 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [ pkg-config zig ];
->  
-> -  buildInputs = [ curl SDL2 SDL2_gfx SDL2_image SDL2_ttf ];
-> +  buildInputs = [
-> +    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf # linked libraries
-> +    jq ncurses inconsolata-nerdfont # scripts' dependencies
+Approved.
 
-You want to use makeWrapper instead of propagatedBuildInputs.
+@jonringer Can we merge this?
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
