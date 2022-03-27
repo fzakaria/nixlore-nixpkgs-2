@@ -1,12 +1,12 @@
 From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.coc-tailwindcss: init at 2020-08-19
-Date: Sun, 27 Mar 2022 12:49:41 +0000
-Message-ID: <165948.patch.996863b07e7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.coc-svelte: init at 2022-03-14
+Date: Sun, 27 Mar 2022 12:49:42 +0000
+Message-ID: <165948.patch.85f2d57a48fc@nixpkgs.nixlore.dev>
 In-Reply-To: <165948@nixpkgs.nixlore.dev>
 References: <165948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165948/commits/996863b07e7c40ab9cb6a0ef664aa49fd0093f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165948/commits/85f2d57a48fc16bf7811a6c64c9ef5b145884020
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 04f7add8cacc..0e68f869eedb 100644
+index 0e68f869eedb..49b24d8b635c 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
 @@ -963,6 +963,18 @@ final: prev:
      meta.homepage = "https://github.com/iamcco/coc-spell-checker/";
    };
  
-+  coc-tailwindcss = buildVimPluginFrom2Nix {
-+    pname = "coc-tailwindcss";
-+    version = "2020-08-19";
++  coc-svelte = buildVimPluginFrom2Nix {
++    pname = "coc-svelte";
++    version = "2022-03-14";
 +    src = fetchFromGitHub {
-+      owner = "iamcco";
-+      repo = "coc-tailwindcss";
-+      rev = "5f41aa1feb36e39b95ccd83be6a37ee8c475f9fb";
-+      sha256 = "189abl36aj862m5nz8jjdgdfc4s6xbag030hi9m13yd6fbg99f85";
++      owner = "coc-extensions";
++      repo = "coc-svelte";
++      rev = "7dda98527c0831e287ae8cd1c85cfc958c949d4a";
++      sha256 = "0ci35dph7zz53hiw65xp79g6i8h5yk1zlcbinljfcdn5635wsjbn";
 +    };
-+    meta.homepage = "https://github.com/iamcco/coc-tailwindcss/";
++    meta.homepage = "https://github.com/coc-extensions/coc-svelte/";
 +  };
 +
-   coc-nvim = buildVimPluginFrom2Nix {
-     pname = "coc.nvim";
-     version = "2022-03-26";
+   coc-tailwindcss = buildVimPluginFrom2Nix {
+     pname = "coc-tailwindcss";
+     version = "2020-08-19";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c778e8c572c8..046f14a91809 100644
+index 046f14a91809..8f400a4373b0 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -261,6 +261,7 @@ hsitz/VimOrganizer
- https://git.sr.ht/~whynothugo/lsp_lines.nvim
- hura/vim-asymptote
- iamcco/coc-spell-checker
-+iamcco/coc-tailwindcss
- iamcco/markdown-preview.nvim
- ianks/vim-tsx
- idanarye/vim-merginal
+@@ -91,6 +91,7 @@ ckarnell/antonys-macro-repeater
+ clojure-vim/vim-jack-in
+ cloudhead/neovim-fuzzy
+ CoatiSoftware/vim-sourcetrail
++coc-extensions/coc-svelte
+ cocopon/iceberg.vim
+ codota/tabnine-vim
+ cohama/lexima.vim
