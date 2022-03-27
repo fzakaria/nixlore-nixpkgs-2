@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tcpip: 7.0.1 -> 7.1.0
-Date: Sun, 27 Mar 2022 14:02:01 +0000
-Message-ID: <165674.merged.1648389721@nixpkgs.nixlore.dev>
-In-Reply-To: <165674@nixpkgs.nixlore.dev>
-References: <165674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.toml: 6.0.0 -> 7.0.0
+Date: Sun, 27 Mar 2022 14:03:55 +0000
+Message-ID: <165676.c1079938552@nixpkgs.nixlore.dev>
+In-Reply-To: <165676@nixpkgs.nixlore.dev>
+References: <165676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165676#issuecomment-1079938552
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e99f2025fca0803e6dc57e55f2e1d9fb6ef60d1.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 165676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- comby: log was empty
