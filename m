@@ -1,24 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
-Date: Sun, 27 Mar 2022 06:56:25 +0000
-Message-ID: <164333.rc835861073@nixpkgs.nixlore.dev>
-In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
-References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: hasura-graphql-engine: 2.0.10 -> 2.3.1
+Date: Sun, 27 Mar 2022 09:04:28 +0000
+Message-ID: <164253.c1079886886@nixpkgs.nixlore.dev>
+In-Reply-To: <164253@nixpkgs.nixlore.dev>
+References: <164253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835861073
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164253#issuecomment-1079886886
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -103,6 +119,9 @@ in stdenv.mkDerivation {
->      "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
->      # Fix xkeyboard config path for Qt
->      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
-> +  ] ++ lib.optionals cudaSupport [
-> +    "--set CUDA_PATH ${cudaEnv}"
-> +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
-
-Yes I tried setting `CUDA_LIBRARY_PATH`. But I was testing the patch, so my attempt did not involve using drivers from `/run/opengl-driver`, but instead used `nvidia_x11`. That combination failed at `InstallCUDA[]`, even if the driver versions match.
+Remaining problem is that `graphql-engine` itself doesn't build with aeson 2.0 (but all of its dependencies does). Downgrading to aeson 1.5 is work as well, as some dependencies require aeson >= 2.0.
