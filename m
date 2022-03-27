@@ -1,20 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeAmd, microcodeIntel: fix reproducibility
-Date: Sun, 27 Mar 2022 15:17:55 +0000
-Message-ID: <165895.c1079951871@nixpkgs.nixlore.dev>
-In-Reply-To: <165895@nixpkgs.nixlore.dev>
-References: <165895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.11 -> 0.9.12
+Date: Sun, 27 Mar 2022 15:22:16 +0000
+Message-ID: <165830.merged.1648394536@nixpkgs.nixlore.dev>
+In-Reply-To: <165830@nixpkgs.nixlore.dev>
+References: <165830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165895#issuecomment-1079951871
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165830
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- microcodeAmd
-- microcodeIntel
+Merged into master as 71e3a9b62d2d900d3ab0f3a6b08728e0dc135159.
