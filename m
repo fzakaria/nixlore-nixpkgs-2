@@ -1,41 +1,69 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: enable tests
-Date: Sun, 27 Mar 2022 22:47:15 +0000
-Message-ID: <166012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: enable tests
+Date: Sun, 27 Mar 2022 22:47:16 +0000
+Message-ID: <166012.patch.e52d6c1260e3@nixpkgs.nixlore.dev>
+In-Reply-To: <166012@nixpkgs.nixlore.dev>
+References: <166012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166012/commits/e52d6c1260e37aa6b3413f7dfa3846481325342d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Enabled tests. Tests are good.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166012
-base-commit: fe5e27bddb0001606c5a0fd78aa4efc1940a56ce
+ pkgs/development/libraries/gdal/default.nix | 40 +++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index bfa1c75b483f..bec478c66bd9 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -86,6 +86,46 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  doInstallCheck = true;
++  # preCheck rather than preInstallCheck because this is what pytestCheckHook
++  # calls (coming from the python world)
++  preCheck = ''
++    pushd ../autotest
++    # something has made files here read-only by this point
++    chmod -R u+w .
++
++    export HOME=$(mktemp -d)
++    export PYTHONPATH="$out/${pythonPackages.python.sitePackages}:$PYTHONPATH"
++  '';
++  installCheckInputs = with pythonPackages; [
++    pytestCheckHook
++    pytest-env
++    lxml
++  ];
++  disabledTestPaths = [
++    # tests that attempt to make network requests
++    "gcore/vsis3.py"
++    "gdrivers/gdalhttp.py"
++    "gdrivers/wms.py"
++  ];
++  disabledTests = [
++    # tests that attempt to make network requests
++    "test_jp2openjpeg_45"
++    # tests that require the full proj dataset which we don't package yet
++    # https://github.com/OSGeo/gdal/issues/5523
++    "test_transformer_dem_overrride_srs"
++    "test_osr_ct_options_area_of_interest"
++  ] ++ lib.optionals (!stdenv.isx86_64) [
++    # likely precision-related expecting x87 behaviour
++    "test_jp2openjpeg_22"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # flaky on macos
++    "test_rda_download_queue"
++  ];
++  postCheck = ''
++    popd # ../autotest
++  '';
++
+   meta = {
+     description = "Translator library for raster geospatial data formats";
+     homepage = "https://www.gdal.org/";
