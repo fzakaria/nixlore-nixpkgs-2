@@ -1,25 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.89.0 -> 0.90.0
-Date: Sun, 27 Mar 2022 14:18:15 +0000
-Message-ID: <165916.c1079941143@nixpkgs.nixlore.dev>
-In-Reply-To: <165916@nixpkgs.nixlore.dev>
-References: <165916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
+Date: Sun, 27 Mar 2022 14:19:50 +0000
+Message-ID: <165883.rc835914709@nixpkgs.nixlore.dev>
+In-Reply-To: <165883.rc835910447@nixpkgs.nixlore.dev>
+References: <165883@nixpkgs.nixlore.dev> <165883.rc835910447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165916#issuecomment-1079941143
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835914709
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 165916` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +      after = [ "network.target" "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStart = if needsPasswordFile
+> +          then "${pkgs.bash}/bin/sh -c 'cat ${passwordFile} | ${openconnect}/bin/openconnect --config=${generateConfig name icfg} ${icfg.gateway}'"
+> +          else "${openconnect}/bin/openconnect --config='${generateConfig name icfg} ${icfg.gateway}'";
 
-  1 package built:
-
-- pscale
-```
-./results/pscale/bin/pscale
-!! WARNING: You are using a self-compiled binary which is not officially supported.
-!! To dismiss this warning, set PSCALE_DISABLE_DEV_WARNING=true
-```
-Perhaps we should wrap the executable with that variable?
+That's definitely a good idea - this module should also be fairly easy to harden because it is stateless and just needs network access
