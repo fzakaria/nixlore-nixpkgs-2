@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python39Packages.sortedcontainers:_enable_tests?= =?utf-8?q?,_replace_SuperSandro2=E2=80=A6?=
-Date: Sun, 27 Mar 2022 11:41:36 +0000
-Message-ID: <165407.merged.1648381296@nixpkgs.nixlore.dev>
-In-Reply-To: <165407@nixpkgs.nixlore.dev>
-References: <165407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.twisted: don't overwrite patchPhase, fix path to tests, update homepage
+Date: Sun, 27 Mar 2022 11:43:58 +0000
+Message-ID: <165414.merged.1648381438@nixpkgs.nixlore.dev>
+In-Reply-To: <165414@nixpkgs.nixlore.dev>
+References: <165414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165414
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 46d576a08ac6d62d7f39ac9ae08c64c2477b878f.
+Merged into staging as efd297a5c06a1a48aa67ff17e490f91cd0810f1c.
