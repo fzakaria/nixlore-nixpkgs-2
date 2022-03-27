@@ -1,18 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gmailctl: 0.10.0 -> unstable-2022-03-24"
-Date: Sun, 27 Mar 2022 17:18:58 +0000
-Message-ID: <165965.c1079977836@nixpkgs.nixlore.dev>
-In-Reply-To: <165965@nixpkgs.nixlore.dev>
-References: <165965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.freon: package automatically
+Date: Sun, 27 Mar 2022 17:25:13 +0000
+Message-ID: <165977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165965#issuecomment-1079977836
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165977
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure which got you thinking this could be malware.
-> The commit is from [mbrt/gmailctl@484bb68](https://github.com/mbrt/gmailctl/commit/484bb689866987580e0576165180ef06375a543f) which is the tip of master and this is the diff [mbrt/gmailctl@v0.10.0...master](https://github.com/mbrt/gmailctl/compare/v0.10.0...master).
+###### Description of changes
 
-I thought this was malware before you explained why you created the PR - that's the whole point of explaining yourself, especially when a change is not trivial or common.
+As briefly discussed in https://github.com/NixOS/nixpkgs/pull/165469#issuecomment-1077422499, this makes freon utilize the automatic packaging mechanism.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165977
+base-commit: d56076aa39859f675bbdc64ea148664406db3278
