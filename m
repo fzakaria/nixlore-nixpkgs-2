@@ -1,43 +1,96 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argocd-autopilot: use ofborg to test darwin build with proxyvendor
-Date: Sun, 27 Mar 2022 23:57:35 +0000
-Message-ID: <166015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argocd-autopilot: use ofborg to test darwin build with proxyvendor
+Date: Sun, 27 Mar 2022 23:57:36 +0000
+Message-ID: <166015.patch.187cbbf80eaf@nixpkgs.nixlore.dev>
+In-Reply-To: <166015@nixpkgs.nixlore.dev>
+References: <166015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166015/commits/187cbbf80eafae139a6c5d8ce056943acd73b893
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Quick test for https://github.com/NixOS/nixpkgs/pull/147388.
-
-**DO NOT MERGE**.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166015
-base-commit: 390ace73d192d5c2a6d9d3843d683905a3df53e3
+ .../cluster/argocd-autopilot/default.nix      | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+new file mode 100644
+index 000000000000..674db790f223
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+@@ -0,0 +1,55 @@
++{ lib, stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "argocd-autopilot";
++  version = "0.3.0";
++  commit = "c8d17bef976649e4dc2428c14c39e30a0f846552";
++
++  src = fetchFromGitHub {
++    owner = "argoproj-labs";
++    repo = "argocd-autopilot";
++    rev = "v${version}";
++    sha256 = "sha256-tggE1T+oD/dJS9tD9xOExjhy+T1GDd0vwTerD3P2KvA=";
++  };
++
++  vendorSha256 = "sha256-v8UMSObE6w+ULzueEK0UFeebLqoamy/788SQLBmJZ8U=";
++
++  proxyVendor = true;
++
++  ldflags =
++    let package_url = "github.com/argoproj-labs/argocd-autopilot/pkg/store"; in
++    [
++      "-s"
++      "-w"
++      "-X ${package_url}.binaryName=${pname}"
++      "-X ${package_url}.version=${src.rev}"
++      "-X ${package_url}.buildDate=unknown"
++      "-X ${package_url}.gitCommit=${commit}"
++      "-X ${package_url}.installationManifestURL=github.com/argoproj-labs/argocd-autopilot/manifests/base?ref=${src.rev}"
++      "-X ${package_url}.installationManifestsNamespacedURL=github.com/argoproj-labs/argocd-autopilot/manifests/insecure?ref=${src.rev}"
++    ];
++
++  subPackages = [ "cmd" ];
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/argocd-autopilot version | grep ${src.rev} > /dev/null
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    install -Dm755 "$GOPATH/bin/cmd" -T $out/bin/argocd-autopilot
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "ArgoCD Autopilot";
++    downloadPage = "https://github.com/argoproj-labs/argocd-autopilot";
++    homepage = "https://argocd-autopilot.readthedocs.io/en/stable/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ sagikazarmark bryanasdev000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40672ae4dd5b..746540d0efd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24731,6 +24731,10 @@ with pkgs;
+ 
+   argocd = callPackage ../applications/networking/cluster/argocd { };
+ 
++  argocd-autopilot = callPackage ../applications/networking/cluster/argocd-autopilot {
++    buildGoModule = buildGo117Module;
++  };
++
+   argo-rollouts = callPackage ../applications/networking/cluster/argo-rollouts { };
+ 
+   ario = callPackage ../applications/audio/ario { };
