@@ -1,15 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.6.3 -> 0.6.5
-Date: Sun, 27 Mar 2022 10:56:47 +0000
-Message-ID: <165586.merged.1648378607@nixpkgs.nixlore.dev>
-In-Reply-To: <165586@nixpkgs.nixlore.dev>
-References: <165586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
+Date: Sun, 27 Mar 2022 10:58:58 +0000
+Message-ID: <165911.rc835888994@nixpkgs.nixlore.dev>
+In-Reply-To: <165911.patch.5e7bced95e9e@nixpkgs.nixlore.dev>
+References: <165911@nixpkgs.nixlore.dev> <165911.patch.5e7bced95e9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835888994
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42e11bc5e389b8629206c71879bd077da5a09e6f.
+> diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
+> +      --replace "tabulate==0.7.5" "tabulate"
+> +  '';
+> +
+> +  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
+> +
+> +  # There's an error loading the test suite: https://gist.github.com/samuela/ade41eb30b3029b5f4b706d7c012b2bd.
+> +  doCheck = false;
+
+```suggestion
+  doCheck = false;
+
+  pythonImportsCheck = [
+    "invocations"
+  ];
+```
