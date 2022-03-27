@@ -1,27 +1,43 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracker-miners, gnome-music: add some gstreamer plugins
-Date: Sun, 27 Mar 2022 11:26:45 +0000
-Message-ID: <165923.c1079909951@nixpkgs.nixlore.dev>
-In-Reply-To: <165923@nixpkgs.nixlore.dev>
-References: <165923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logiops: init at 0.2.3
+Date: Sun, 27 Mar 2022 11:35:08 +0000
+Message-ID: <165936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165923#issuecomment-1079909951
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165936
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran reset manully and now m4a files are detected. It seems the service has some problems. 
+###### Description of changes
 
-```
-$ systemctl --user status tracker-extract-3.service 
-○ tracker-extract-3.service - Tracker metadata extractor
-     Loaded: loaded (/etc/systemd/user/tracker-extract-3.service; linked-runtim>
-     Active: inactive (dead)
+[Logiops](https://github.com/PixlOne/logiops) will let me configure my new MX Master 3 more to disable the annoying SmartShift feature.
 
- PC systemd[1417]: Starting Tracker metadata extractor...
- PC systemd[1417]: Started Tracker metadata extractor.
-```
+It was pretty easy to package. Opened issue with upstream to get rid of the one patch needed: https://github.com/PixlOne/logiops/issues/307
 
-I'm confused if it always works. The extract command requires this change for m4a files. But I don't know if it's required for index.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165936
+base-commit: 584734ee64e5d08d57736dd4c919c273bfa2d43d
