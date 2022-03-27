@@ -1,36 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-cinderclient: 8.2.0 -> 8.3.0
-Date: Sun, 27 Mar 2022 19:08:39 +0000
-Message-ID: <165991.patch.0a73a2c6508c@nixpkgs.nixlore.dev>
-In-Reply-To: <165991@nixpkgs.nixlore.dev>
-References: <165991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
+Date: Sun, 27 Mar 2022 19:10:09 +0000
+Message-ID: <165911.rc835949462@nixpkgs.nixlore.dev>
+In-Reply-To: <165911.rc835888994@nixpkgs.nixlore.dev>
+References: <165911@nixpkgs.nixlore.dev> <165911.rc835888994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165991/commits/0a73a2c6508c3ee54d5d46e31febecd64dd8bb80
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835949462
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-cinderclient/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
+> +      --replace "tabulate==0.7.5" "tabulate"
+> +  '';
+> +
+> +  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
+> +
+> +  # There's an error loading the test suite: https://gist.github.com/samuela/ade41eb30b3029b5f4b706d7c012b2bd.
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/python-cinderclient/default.nix b/pkgs/development/python-modules/python-cinderclient/default.nix
-index fe421fa55d38..2f08341a2c4f 100644
---- a/pkgs/development/python-modules/python-cinderclient/default.nix
-+++ b/pkgs/development/python-modules/python-cinderclient/default.nix
-@@ -17,11 +17,11 @@
- 
- buildPythonPackage rec {
-   pname = "python-cinderclient";
--  version = "8.2.0";
-+  version = "8.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7b2f08a2d1cc05d2c1f84f02fadb2208678b1acb501acfe2de33720078ec7b9f";
-+    sha256 = "sha256-4AEDh1Ap3IXLtZEx0AzMhTT2kpVqzeMrWjzFr0wkWAs=";
-   };
- 
-   propagatedBuildInputs = [
+oh good catch! I forgot the `pythonImportsCheck`s.
