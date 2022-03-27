@@ -1,43 +1,102 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glib: Add support for GNOME Console
-Date: Sun, 27 Mar 2022 17:14:10 +0000
-Message-ID: <165975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glib: Add support for GNOME Console
+Date: Sun, 27 Mar 2022 17:14:11 +0000
+Message-ID: <165975.patch.cc06fad19dff@nixpkgs.nixlore.dev>
+In-Reply-To: <165975@nixpkgs.nixlore.dev>
+References: <165975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165975/commits/cc06fad19dff4daffe1cac9cdf39744d32aef06c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+GNOME Console (aka King’s Cross) is the default terminal emulator in GNOME 42.
+Let’s make GLib aware of it so that apps relying on it (e.g. GNOME Shell)
+can launch terminal apps like htop.
 
-GNOME Console (aka King’s Cross) is the default terminal emulator in GNOME 42. Let’s make GLib aware of it so that apps relying on it (e.g. GNOME Shell) can launch terminal apps like htop.
-
-This is a downstream patch since GLib does not want to add any more terminal emulators: https://gitlab.gnome.org/GNOME/glib/-/issues/2618
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a downstream patch since GLib does not want to add any more
+terminal emulators: https://gitlab.gnome.org/GNOME/glib/-/issues/2618
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165975
-base-commit: bab86414e82436855389111a07f0455d8a3917c7
+ pkgs/development/libraries/glib/default.nix   |  4 ++
+ .../glib/gnome-console-support.patch          | 55 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/libraries/glib/gnome-console-support.patch
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index ecae47b3d2dd..cde20dfd579c 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
+     ./glib-appinfo-watch.patch
+     ./schema-override-variable.patch
+ 
++    # Add support for the GNOME’s default terminal emulator.
++    # https://gitlab.gnome.org/GNOME/glib/-/issues/2618
++    ./gnome-console-support.patch
++
+     # GLib contains many binaries used for different purposes;
+     # we will install them to different outputs:
+     # 1. Tools for desktop environment ($bin)
+diff --git a/pkgs/development/libraries/glib/gnome-console-support.patch b/pkgs/development/libraries/glib/gnome-console-support.patch
+new file mode 100644
+index 000000000000..7f6894a5cec9
+--- /dev/null
++++ b/pkgs/development/libraries/glib/gnome-console-support.patch
+@@ -0,0 +1,55 @@
++diff --git a/gio/gdesktopappinfo.c b/gio/gdesktopappinfo.c
++index 60d6debb2..a441bfec9 100644
++--- a/gio/gdesktopappinfo.c
+++++ b/gio/gdesktopappinfo.c
++@@ -2627,6 +2627,7 @@ prepend_terminal_to_vector (int    *argc,
++   int i, j;
++   char **term_argv = NULL;
++   int term_argc = 0;
+++  gboolean pass_cmd_as_single_arg = FALSE;
++   char *check;
++   char **the_argv;
++ 
++@@ -2672,6 +2673,11 @@ prepend_terminal_to_vector (int    *argc,
++         }
++       else
++         {
+++          if (check == NULL) {
+++            check = g_find_program_in_path ("kgx");
+++            if (check != NULL)
+++              pass_cmd_as_single_arg = TRUE;
+++          }
++           if (check == NULL)
++             check = g_find_program_in_path ("tilix");
++           if (check == NULL)
++@@ -2697,14 +2703,27 @@ prepend_terminal_to_vector (int    *argc,
++         }
++     }
++ 
++-  real_argc = term_argc + *argc;
+++  real_argc = term_argc + (pass_cmd_as_single_arg ? 1 : *argc);
++   real_argv = g_new (char *, real_argc + 1);
++ 
++   for (i = 0; i < term_argc; i++)
++     real_argv[i] = term_argv[i];
++ 
++-  for (j = 0; j < *argc; j++, i++)
++-    real_argv[i] = (char *)the_argv[j];
+++  if (pass_cmd_as_single_arg) {
+++    char **quoted_argv = g_new (char *, *argc + 1);
+++
+++    for (j = 0; j < *argc; j++) {
+++      quoted_argv[j] = g_shell_quote (the_argv[j]);
+++      g_free (the_argv[j]);
+++    }
+++    quoted_argv[j] = NULL;
+++
+++    real_argv[i++] = g_strjoinv (" ", quoted_argv);
+++    g_strfreev (quoted_argv);
+++  } else {
+++    for (j = 0; j < *argc; j++, i++)
+++      real_argv[i] = (char *)the_argv[j];
+++  }
++ 
++   real_argv[i] = NULL;
++ 
