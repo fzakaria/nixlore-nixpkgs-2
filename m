@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
-Date: Sun, 27 Mar 2022 15:08:59 +0000
-Message-ID: <165911.rc835921347@nixpkgs.nixlore.dev>
-In-Reply-To: <165911.patch.82761fb68837@nixpkgs.nixlore.dev>
-References: <165911@nixpkgs.nixlore.dev> <165911.patch.82761fb68837@nixpkgs.nixlore.dev>
+Date: Sun, 27 Mar 2022 15:09:54 +0000
+Message-ID: <165911.rc835921461@nixpkgs.nixlore.dev>
+In-Reply-To: <165911.patch.5e7bced95e9e@nixpkgs.nixlore.dev>
+References: <165911@nixpkgs.nixlore.dev> <165911.patch.5e7bced95e9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835921347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#discussion_r835921461
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/releases/default.nix b/pkgs/development/python-modules/releases/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py --replace "semantic_version<2.7" "semantic_version"
+> +      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
+> +      --replace "tabulate==0.7.5" "tabulate"
 > +  '';
 > +
-> +  propagatedBuildInputs = [ semantic-version sphinx ];
+> +  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
 > +
-> +  # No tests...
+> +  # There's an error loading the test suite: https://gist.github.com/samuela/ade41eb30b3029b5f4b706d7c012b2bd.
+> +  doCheck = false;
 
-Thats not true https://github.com/bitprophet/releases/tree/master/tests
+Can you try an older pytest version?
