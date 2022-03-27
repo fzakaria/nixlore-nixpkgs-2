@@ -1,17 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Sun, 27 Mar 2022 06:52:52 +0000
-Message-ID: <157907.c1079854208@nixpkgs.nixlore.dev>
-In-Reply-To: <157907@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle: make closer to upstream
+Date: Sun, 27 Mar 2022 11:03:51 +0000
+Message-ID: <157629.c1079906214@nixpkgs.nixlore.dev>
+In-Reply-To: <157629@nixpkgs.nixlore.dev>
+References: <157629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1079854208
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629#issuecomment-1079906214
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> going to attempt to do NixOS/nixpkgs#135024 again, feels more aligned with steam runtime assumptions
-
-@jonringer Are you abandoning this PR for that, or is that just an extra?
+A few of my PRs were merged, so you would have to rebase this
