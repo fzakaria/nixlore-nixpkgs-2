@@ -1,41 +1,43 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libunwind: fix for aarch64 and non-4K pages
-Date: Sun, 27 Mar 2022 21:22:31 +0000
-Message-ID: <166006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libunwind: fix for aarch64 and non-4K pages
+Date: Sun, 27 Mar 2022 21:22:32 +0000
+Message-ID: <166006.patch.54f496db4978@nixpkgs.nixlore.dev>
+In-Reply-To: <166006@nixpkgs.nixlore.dev>
+References: <166006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166006/commits/54f496db4978aa30adb1d41244d299c10010a8ed
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This adds an upstream patch which fixes libunwind for aarch64 systems with 16K or 64K pages. Although such systems are quite rare, the X server crashes on startup without this patch, so adding it is vital to a graphical NixOS experience.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166006
-base-commit: d5849352937a24110c5daa89fa8c062dc231ada0
+ pkgs/development/libraries/libunwind/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+index 4bce1341c7d8..5184bb7edc9e 100644
+--- a/pkgs/development/libraries/libunwind/default.nix
++++ b/pkgs/development/libraries/libunwind/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, autoreconfHook, xz, buildPackages }:
++{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, xz, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libunwind";
+@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-SmrsZmmR+0XQiJxErt6K1usQgHHDVU/N/2cfnJR5SXY=";
+   };
+ 
++  patches = [
++    # Fix for aarch64 and non-4K pages. Remove once upgraded past 1.6.2.
++    (fetchpatch {
++      url = "https://github.com/libunwind/libunwind/commit/e85b65cec757ef589f28957d0c6c21c498a03bdf.patch";
++      sha256 = "sha256-z2Hpg98D4UMmrE/LC596RFcyxRTvDjD4k7llDPfz1NI=";
++    })
++  ];
++
+   postPatch = if stdenv.cc.isClang then ''
+     substituteInPlace configure.ac --replace "-lgcc_s" ""
+   '' else lib.optionalString stdenv.hostPlatform.isMusl ''
