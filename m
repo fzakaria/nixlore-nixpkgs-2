@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
-Date: Sun, 27 Mar 2022 18:08:44 +0000
-Message-ID: <165883.rc835942680@nixpkgs.nixlore.dev>
-In-Reply-To: <165883.patch.e4c93fb04c24@nixpkgs.nixlore.dev>
-References: <165883@nixpkgs.nixlore.dev> <165883.patch.e4c93fb04c24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmailctl: add comment why unstable is tracked
+Date: Sun, 27 Mar 2022 18:09:35 +0000
+Message-ID: <165976.merged.1648404575@nixpkgs.nixlore.dev>
+In-Reply-To: <165976@nixpkgs.nixlore.dev>
+References: <165976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835942680
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165976
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +  options.networking.openconnect = {
-> +    package = mkPackageOption pkgs "openconnect" { };
-> +
-> +    interfaces = mkOption {
-> +      description = "OpenConnect interfaces.";
-> +      default = {};
-> +      example = {
-> +        "openconnect0" = {
-
-Quotes not needed.
+Merged into master as 24454c7f2f1daf0711275f5a3a04a2a973a3f349.
