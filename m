@@ -1,20 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Frequent `Killed: 9` with rust on M1 Mac
-Date: Sun, 27 Mar 2022 00:39:04 +0000
-Message-ID: <162795.c1079802864@nixpkgs.nixlore.dev>
-In-Reply-To: <162795@nixpkgs.nixlore.dev>
-References: <162795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 1.26.0 -> 1.28.0
+Date: Sun, 27 Mar 2022 03:48:21 +0000
+Message-ID: <162847.merged.1648352901@nixpkgs.nixlore.dev>
+In-Reply-To: <162847@nixpkgs.nixlore.dev>
+References: <162847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162795#issuecomment-1079802864
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162847
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@a-h Also -- multi-user install?
-
-```console
-$ nix --version
-nix (Nix) 2.5pre20211007_844dd90
-```
+Merged into master as 12417777b226eff91efee8b03578daa76c8178a3.
