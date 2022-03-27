@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add espeak-ng support to brltty
-Date: Sun, 27 Mar 2022 15:55:49 +0000
-Message-ID: <136046.rc835927703@nixpkgs.nixlore.dev>
+Date: Sun, 27 Mar 2022 16:05:33 +0000
+Message-ID: <136046.rc835928871@nixpkgs.nixlore.dev>
 In-Reply-To: <136046.rc835911080@nixpkgs.nixlore.dev>
 References: <136046@nixpkgs.nixlore.dev> <136046.rc835911080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136046#discussion_r835927703
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136046#discussion_r835928871
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optional espeak-ngSupport espeak-ng;
 > +  buildInputs = [ bluez espeak-ng ]
 
-It is also added in line 22.
+Oh, nice, a triple whammy.
