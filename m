@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
-Date: Sun, 27 Mar 2022 14:28:46 +0000
-Message-ID: <165846.rc835915844@nixpkgs.nixlore.dev>
-In-Reply-To: <165846.patch.687834f44d67@nixpkgs.nixlore.dev>
-References: <165846@nixpkgs.nixlore.dev> <165846.patch.687834f44d67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.9.2 -> 2.9.4
+Date: Sun, 27 Mar 2022 14:28:59 +0000
+Message-ID: <165690.c1079943066@nixpkgs.nixlore.dev>
+In-Reply-To: <165690@nixpkgs.nixlore.dev>
+References: <165690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r835915844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165690#issuecomment-1079943066
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-> @@ -10,27 +10,27 @@
->  , zlib
->  , vpnc-scripts
->  , PCSC
-> -, head ? false
-> -  , fetchFromGitLab
-> -  , autoreconfHook
-> +, unstable ? false
+Result of `nixpkgs-review pr 165690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can we please extract that into an unstable file and keep the shared stuff in a generic or common file?
+  1 package built:
+
+- spicetify-cli
