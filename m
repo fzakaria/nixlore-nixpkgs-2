@@ -1,27 +1,24 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
-Date: Sun, 27 Mar 2022 21:08:12 +0000
-Message-ID: <165883.rc835962673@nixpkgs.nixlore.dev>
-In-Reply-To: <165883.rc835910807@nixpkgs.nixlore.dev>
-References: <165883@nixpkgs.nixlore.dev> <165883.rc835910807@nixpkgs.nixlore.dev>
+Subject: Zecwallet Lite
+Date: Sun, 27 Mar 2022 21:18:20 +0000
+Message-ID: <166005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835962673
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166005
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +        example = ''
-> +          # Set compression mode
-> +          compression=stateless
-> +
-> +          no-http-keepalive
-> +          no-dtls
-> +        '';
-> +        type = types.str;
+**Project description**
+Zecwallet Lite is a fully featured shielded wallet for Zcash.
 
-What do you think of my implementation? I think it makes sense to keep `user`, `password`, `certificate` and `privateKey` as separate options because they probably are the most frequently used ones and we can have type-checking for them this way
+**Metadata**
+
+* homepage URL: https://www.zecwallet.co/
+* source URL: https://github.com/adityapk00/zecwallet-lite
+* license: mit
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166005
