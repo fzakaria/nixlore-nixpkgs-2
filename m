@@ -1,27 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
-Date: Sun, 27 Mar 2022 15:30:04 +0000
-Message-ID: <165883.rc835924302@nixpkgs.nixlore.dev>
-In-Reply-To: <165883.rc835911066@nixpkgs.nixlore.dev>
-References: <165883@nixpkgs.nixlore.dev> <165883.rc835911066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.20.0 -> 0.21.0
+Date: Sun, 27 Mar 2022 15:30:36 +0000
+Message-ID: <165820.merged.1648395036@nixpkgs.nixlore.dev>
+In-Reply-To: <165820@nixpkgs.nixlore.dev>
+References: <165820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835924302
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165820
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      privateKey = mkOption {
-> +        description = ''
-> +          Private key to authenticate with. Either a file name or
-> +          a PKCS#11 URL.
-> +        '';
-> +        example = "/var/lib/secrets/openconnect_private_key.pem";
-> +        default = null;
-> +        type = types.nullOr types.str;
-
-looks good :)
+Merged into staging as 0b1a35a7882d6424e7fbb4000ee740e6006dbdcd.
