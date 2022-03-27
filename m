@@ -1,15 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Extensions.memcached: 3.1.5 -> 3.2.0
-Date: Sun, 27 Mar 2022 18:34:09 +0000
-Message-ID: <165981.merged.1648406049@nixpkgs.nixlore.dev>
-In-Reply-To: <165981@nixpkgs.nixlore.dev>
-References: <165981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.6.0 -> 4.6.1
+Date: Sun, 27 Mar 2022 18:37:50 +0000
+Message-ID: <165888.c1079991141@nixpkgs.nixlore.dev>
+In-Reply-To: <165888@nixpkgs.nixlore.dev>
+References: <165888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165981
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165888#issuecomment-1079991141
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5152f349757a6f030aa5a1289c38a4287cbe525.
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-165888-to-release-21.11 origin/release-21.11
+cd .worktree/backport-165888-to-release-21.11
+git checkout -b backport-165888-to-release-21.11
+ancref=$(git merge-base a9414de1228089d5e95eb478b1bb7d150e65600b e501354c13f89ac0671883ade1459b3353c39121)
+git cherry-pick -x $ancref..e501354c13f89ac0671883ade1459b3353c39121
+```
