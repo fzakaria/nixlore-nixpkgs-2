@@ -1,18 +1,27 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dynablaster-revenge: Init at unstable-2022-04-15
-Date: Sun, 27 Mar 2022 21:06:48 +0000
-Message-ID: <165781.c1080019151@nixpkgs.nixlore.dev>
-In-Reply-To: <165781@nixpkgs.nixlore.dev>
-References: <165781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
+Date: Sun, 27 Mar 2022 21:08:12 +0000
+Message-ID: <165883.rc835962673@nixpkgs.nixlore.dev>
+In-Reply-To: <165883.rc835910807@nixpkgs.nixlore.dev>
+References: <165883@nixpkgs.nixlore.dev> <165883.rc835910807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165781#issuecomment-1080019151
-X-GitHub-Login: Luz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835962673
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi guys, very good inputs, thanks a lot!
+> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +        example = ''
+> +          # Set compression mode
+> +          compression=stateless
+> +
+> +          no-http-keepalive
+> +          no-dtls
+> +        '';
+> +        type = types.str;
 
-Regarding the headless build, are you sure you want to include this? I'd rather omit it, since even the non-server version is able to host games.
-Very nice would have been to include the two binaries (client and server) into one single package, but I could not figure out how the nix syntax should have been for this solution.
+What do you think of my implementation? I think it makes sense to keep `user`, `password`, `certificate` and `privateKey` as separate options because they probably are the most frequently used ones and we can have type-checking for them this way
