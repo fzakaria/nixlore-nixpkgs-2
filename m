@@ -1,76 +1,82 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.releases: init at 1.6.3
-Date: Sun, 27 Mar 2022 04:47:14 +0000
-Message-ID: <165911.patch.82761fb68837@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.invocations: init at 2.6.0
+Date: Sun, 27 Mar 2022 04:47:15 +0000
+Message-ID: <165911.patch.5e7bced95e9e@nixpkgs.nixlore.dev>
 In-Reply-To: <165911@nixpkgs.nixlore.dev>
 References: <165911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911/commits/82761fb688373e2ca6f08b1f4e718a4f5859eaba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911/commits/5e7bced95e9e0114653435528c1cdb8e03d48491
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/releases/default.nix       | 37 +++++++++++++++++++
+ .../python-modules/invocations/default.nix    | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/releases/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/invocations/default.nix
 
-diff --git a/pkgs/development/python-modules/releases/default.nix b/pkgs/development/python-modules/releases/default.nix
+diff --git a/pkgs/development/python-modules/invocations/default.nix b/pkgs/development/python-modules/invocations/default.nix
 new file mode 100644
-index 000000000000..9c1fc34cae46
+index 000000000000..78ace76b762e
 --- /dev/null
-+++ b/pkgs/development/python-modules/releases/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/invocations/default.nix
+@@ -0,0 +1,43 @@
 +{ buildPythonPackage
++, blessings
 +, fetchFromGitHub
++, invoke
 +, lib
++, releases
 +, semantic-version
-+, sphinx
++, tabulate
++, twine
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "releases";
-+  version = "1.6.3";
++  pname = "invocations";
++  version = "2.6.0";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "bitprophet";
++    owner = "pyinvoke";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-XX2e6bjBNMun31h0sNJ9ieZE01U+PhA5JYYNOuMgD20=";
++    hash = "sha256-eyOJKVRfn7elyEkERl7hvRTNFmq7O9Pr03lBS6xp0wE=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace setup.py --replace "semantic_version<2.7" "semantic_version"
++    substituteInPlace setup.py \
++      --replace "semantic_version>=2.4,<2.7" "semantic_version" \
++      --replace "tabulate==0.7.5" "tabulate"
 +  '';
 +
-+  propagatedBuildInputs = [ semantic-version sphinx ];
++  propagatedBuildInputs = [ blessings invoke releases semantic-version tabulate twine ];
 +
-+  # Test suite doesn't run. See https://github.com/bitprophet/releases/issues/95.
++  # There's an error loading the test suite. See https://github.com/pyinvoke/invocations/issues/29.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "releases" ];
++  pythonImportsCheck = [ "invocations" ];
 +
 +  meta = with lib; {
-+    description = "A Sphinx extension for changelog manipulation";
-+    homepage = "https://github.com/bitprophet/releases";
++    description = "Common/best-practice Invoke tasks and collections";
++    homepage = "https://invocations.readthedocs.io/";
 +    license = licenses.bsd2;
 +    maintainers = with maintainers; [ samuela ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 748ad91c9f5c..697cbe95d1a0 100644
+index 697cbe95d1a0..ddd21e4a384f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8698,6 +8698,8 @@ in {
+@@ -4084,6 +4084,8 @@ in {
  
-   relatorio = callPackage ../development/python-modules/relatorio { };
+   intreehooks = callPackage ../development/python-modules/intreehooks { };
  
-+  releases = callPackage ../development/python-modules/releases { };
++  invocations = callPackage ../development/python-modules/invocations { };
 +
-   remarshal = callPackage ../development/python-modules/remarshal { };
+   invoke = callPackage ../development/python-modules/invoke { };
  
-   renault-api = callPackage ../development/python-modules/renault-api { };
+   iodata = callPackage ../development/python-modules/iodata { };
