@@ -1,32 +1,15 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.keepassxc: Simplify OCR test
-Date: Sun, 27 Mar 2022 22:19:49 +0000
-Message-ID: <166010.patch.6423fcedb301@nixpkgs.nixlore.dev>
-In-Reply-To: <166010@nixpkgs.nixlore.dev>
-References: <166010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20220222 -> 20220322
+Date: Sun, 27 Mar 2022 22:23:25 +0000
+Message-ID: <165697.merged.1648419805@nixpkgs.nixlore.dev>
+In-Reply-To: <165697@nixpkgs.nixlore.dev>
+References: <165697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166010/commits/6423fcedb301ebdf02d9e8a8dd2af3dfdcc1455f
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165697
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/keepassxc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/keepassxc.nix b/nixos/tests/keepassxc.nix
-index d0f353c71e0b..303be1330405 100644
---- a/nixos/tests/keepassxc.nix
-+++ b/nixos/tests/keepassxc.nix
-@@ -62,7 +62,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
-         machine.send_key("tab")
-         machine.send_chars("/home/alice/foo.keyfile")
-         machine.send_key("ret")
--        # Passwords folder is displayed
--        machine.wait_for_text("Passwords")
-+        # Database is unlocked (doesn't have "[Locked]" in the title anymore)
-+        machine.wait_for_text("foo.kdbx - KeePassXC")
-   '';
- })
+Merged into master as 32102e667563835d52c7626faa09b0a6f7babe14.
