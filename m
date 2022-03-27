@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.sawja: 1.5.10 -> 1.5.11
-Date: Sun, 27 Mar 2022 17:08:28 +0000
-Message-ID: <165663.merged.1648400908@nixpkgs.nixlore.dev>
-In-Reply-To: <165663@nixpkgs.nixlore.dev>
-References: <165663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] warzone2100: 4.2.6 -> 4.2.7
+Date: Sun, 27 Mar 2022 17:08:51 +0000
+Message-ID: <165929.r922476059@nixpkgs.nixlore.dev>
+In-Reply-To: <165929@nixpkgs.nixlore.dev>
+References: <165929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165929#pullrequestreview-922476059
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90acbe07b16f585b4eec69586111aa4c7289320b.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
