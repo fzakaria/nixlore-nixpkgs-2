@@ -1,19 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "gmailctl: 0.10.0 -> unstable-2022-03-24"
-Date: Sun, 27 Mar 2022 16:46:54 +0000
-Message-ID: <165965.c1079968175@nixpkgs.nixlore.dev>
-In-Reply-To: <165965@nixpkgs.nixlore.dev>
-References: <165965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.caqti: 1.5.1 -> 1.7.0
+Date: Sun, 27 Mar 2022 16:48:05 +0000
+Message-ID: <165614.c1079968361@nixpkgs.nixlore.dev>
+In-Reply-To: <165614@nixpkgs.nixlore.dev>
+References: <165614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165965#issuecomment-1079968175
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165614#issuecomment-1079968361
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No need to revert this.
-> 
-> unstable version is required because of [mbrt/gmailctl#232](https://github.com/mbrt/gmailctl/issues/232) and [mbrt/gmailctl@484bb68](https://github.com/mbrt/gmailctl/commit/484bb689866987580e0576165180ef06375a543f)
+> LGTM, although FWIW, 1.8.0 is already released so maybe we should just skip directly to that version.  This is my first maintainer ping so I'm not familiar with what I'm supposed to do here.
 
-This is still unacceptable that you merge a PR of yours like that without waiting for approval from (active) maintainer, I was about to report you because I suspected it was an attempt to infect all Nixpkgs users of this package with malware coded into gmailctl. Never the less, please create another PR that adds a comment explaining why an unstable version is needed.
+I usually try to run nixpkgs-review and if it passes I find someone with merge priveliges to press the merge button if everything looks OK.
+
+Cc @SuperSandro2000 since you've been on a roll with the other PRs
