@@ -1,31 +1,18 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmailctl: add comment why unstable is tracked
-Date: Sun, 27 Mar 2022 17:18:15 +0000
-Message-ID: <165976.patch.4a1b37d60106@nixpkgs.nixlore.dev>
-In-Reply-To: <165976@nixpkgs.nixlore.dev>
-References: <165976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gmailctl: 0.10.0 -> unstable-2022-03-24"
+Date: Sun, 27 Mar 2022 17:18:58 +0000
+Message-ID: <165965.c1079977836@nixpkgs.nixlore.dev>
+In-Reply-To: <165965@nixpkgs.nixlore.dev>
+References: <165965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165976/commits/4a1b37d60106d9328a3c856fc9116930744dbdae
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165965#issuecomment-1079977836
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gmailctl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> I am not sure which got you thinking this could be malware.
+> The commit is from [mbrt/gmailctl@484bb68](https://github.com/mbrt/gmailctl/commit/484bb689866987580e0576165180ef06375a543f) which is the tip of master and this is the diff [mbrt/gmailctl@v0.10.0...master](https://github.com/mbrt/gmailctl/compare/v0.10.0...master).
 
-diff --git a/pkgs/applications/networking/gmailctl/default.nix b/pkgs/applications/networking/gmailctl/default.nix
-index 579b945ee37e..9fc1e25a92d7 100644
---- a/pkgs/applications/networking/gmailctl/default.nix
-+++ b/pkgs/applications/networking/gmailctl/default.nix
-@@ -6,6 +6,8 @@
- 
- buildGoModule rec {
-   pname = "gmailctl";
-+  # on an unstable version because of https://github.com/mbrt/gmailctl/issues/232
-+  # and https://github.com/mbrt/gmailctl/commit/484bb689866987580e0576165180ef06375a543f
-   version = "unstable-2022-03-24";
- 
-   src = fetchFromGitHub {
+I thought this was malware before you explained why you created the PR - that's the whole point of explaining yourself, especially when a change is not trivial or common.
