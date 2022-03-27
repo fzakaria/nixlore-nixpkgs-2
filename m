@@ -1,40 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deltachat-desktop: update react-string-replace to 1.0.0
-Date: Sun, 27 Mar 2022 20:40:00 +0000
-Message-ID: <166003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deltachat-desktop: fix icon
+Date: Sun, 27 Mar 2022 20:40:01 +0000
+Message-ID: <166003.patch.a87fb1e9e7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <166003@nixpkgs.nixlore.dev>
+References: <166003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166003/commits/a87fb1e9e7e06eb3c1ae42a0b6ba2c404e905fdc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation
-This reduces the closure size by 4.9 MiB.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166003
-base-commit: dc45957373e3eb5d46bc40a98cc8a58d1f79925c
+ .../instant-messengers/deltachat-desktop/default.nix       | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index e4d6f71be7ac..f80d8cab8b11 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -81,6 +81,9 @@ in nodejs-14_x.pkgs.deltachat-desktop.override rec {
+ 
+     npm prune --production
+ 
++    install -D $out/lib/node_modules/deltachat-desktop/build/icon.png \
++      $out/share/icons/hicolor/scalable/apps/deltachat.png
++
+     awk '!/^#/ && NF' build/packageignore_list \
+       | xargs -I {} sh -c "rm -rf {}" || true
+ 
+@@ -91,10 +94,6 @@ in nodejs-14_x.pkgs.deltachat-desktop.override rec {
+         $out/lib/node_modules/deltachat-desktop/html-dist/fonts
+     done
+ 
+-    mkdir -p $out/share/icons/hicolor/scalable/apps
+-    ln -s $out/lib/node_modules/deltachat-desktop/build/icon.png \
+-      $out/share/icons/hicolor/scalable/apps/deltachat.png
+-
+     makeWrapper ${electronExec} $out/bin/deltachat \
+       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher${stdenv.hostPlatform.extensions.sharedLibrary} \
+       --add-flags $out/lib/node_modules/deltachat-desktop
