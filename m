@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gopass:_1.13.1_=E2=86=92_1.14.0?=
-Date: Sun, 27 Mar 2022 12:51:05 +0000
-Message-ID: <164460.merged.1648385465@nixpkgs.nixlore.dev>
-In-Reply-To: <164460@nixpkgs.nixlore.dev>
-References: <164460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: cleanup closure
+Date: Sun, 27 Mar 2022 13:01:55 +0000
+Message-ID: <164165.c1079927113@nixpkgs.nixlore.dev>
+In-Reply-To: <164165@nixpkgs.nixlore.dev>
+References: <164165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164165#issuecomment-1079927113
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c42bc84ecbab6d0da4398a53d1fd6fea59835f68.
+> Is there a blocker?
+
+No, just someone needs to say this a okay.
