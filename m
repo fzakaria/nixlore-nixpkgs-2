@@ -1,27 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openconnect: Add NixOS module for declarative OpenConnect VPNs
-Date: Sun, 27 Mar 2022 13:43:56 +0000
-Message-ID: <165883.rc835909861@nixpkgs.nixlore.dev>
-In-Reply-To: <165883.patch.e4c93fb04c24@nixpkgs.nixlore.dev>
-References: <165883@nixpkgs.nixlore.dev> <165883.patch.e4c93fb04c24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.3 -> 0.4.1
+Date: Sun, 27 Mar 2022 13:47:30 +0000
+Message-ID: <165600.rc835910391@nixpkgs.nixlore.dev>
+In-Reply-To: <165600.patch.b4a661a46740@nixpkgs.nixlore.dev>
+References: <165600@nixpkgs.nixlore.dev> <165600.patch.b4a661a46740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165883#discussion_r835909861
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165600#discussion_r835910391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
-> @@ -0,0 +1,154 @@
+> diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+> @@ -8,22 +8,33 @@
 > [...]
-> +in {
-> +  options.networking.openconnect = {
-> +    package = mkOption {
-> +      description = "The openconnect package to use. Should be compiled with gnutls if you want to use PKCS#11 URLs.";
-> +      default = pkgs.openconnect;
-> +      defaultText = literalExpression "pkgs.openconnect";
-> +      type = types.package;
-> +    };
+>  , SDL2_ttf
+> +, jq
+> +, ncurses
+> +, inconsolata-nerdfont
+> +, dmenu
+> +, xdotool
+> +, bemenu
+> +, withWayland ? false
 
-we have a `mkPackageOption` for this boilerplate now :)
+We want to build with wayland by default...
