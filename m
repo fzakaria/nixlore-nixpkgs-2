@@ -1,22 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: allow sandbox access to graphics drivers
-Date: Sun, 27 Mar 2022 19:43:00 +0000
-Message-ID: <165964.c1080005738@nixpkgs.nixlore.dev>
-In-Reply-To: <165964@nixpkgs.nixlore.dev>
-References: <165964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python39Packages.flit: 3.6.0 -> 3.7.1
+Date: Sun, 27 Mar 2022 19:44:05 +0000
+Message-ID: <165998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165964#issuecomment-1080005738
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165998
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so this is what I have to say in the context of the linked mozbz issue:
+###### Description of changes
 
-- Snapshot of active video content works with this change, verified by drag&drop of tab playing video
-- The `media.ffmpeg.vaapi.enabled` flag is by default disabled on Wayland (https://bugzilla.mozilla.org/show_bug.cgi?id=1751363#c29)
+###### Things done
 
-It doesn't appear to be generally broken and it works on 98.0.2 for me.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-With regards to security, I don't believe we can get any more fine-grained wrt. `/nix/store`, because we have arbitrary links from within `/run/opengl-driver/` into the nix store. There is also precedent in that the content process already had read-only permission to `/nix/store` for the last five years. See https://github.com/mozilla/gecko-dev/commit/5bfd2b1cc1a2ef7100948bfc7f601f58979b6dd7.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/165998
+base-commit: 13403e27a5c0b2f1d4468ec9a37af59ae85d3216
