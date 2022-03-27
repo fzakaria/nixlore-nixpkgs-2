@@ -1,20 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: pythonXPackages point to pythonXXPackages
-Date: Sun, 27 Mar 2022 19:55:46 +0000
-Message-ID: <165994.c1080007577@nixpkgs.nixlore.dev>
-In-Reply-To: <165994@nixpkgs.nixlore.dev>
-References: <165994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.11] zlib: add patches to fix CVE-2018-25032
+Date: Sun, 27 Mar 2022 20:01:01 +0000
+Message-ID: <165951.r922490941@nixpkgs.nixlore.dev>
+In-Reply-To: <165951@nixpkgs.nixlore.dev>
+References: <165951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165994#issuecomment-1080007577
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165951#pullrequestreview-922490941
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it shows that this will have many rebuilds, however this will have 0 rebuilds
+Approved.
 
-it can be confirmed with
-```bash
-nix eval ".#python3Packages.aadict.drvPath" && git apply - <<< $(curl -s https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/165994.patch) && nix eval ".#python3Packages.aadict.drvPath"
-```
+I applied this patch yesterday to `release-21.11` and rebuilt and booted into my 6 x86_64 NixOS 21.11 machines, and did not encounter issues.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>
