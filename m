@@ -1,43 +1,70 @@
-From: "anpryl" <anpryl@users.noreply.github.com>
+From: "Anatolii Prylutskyi" <anpryl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dragon-drop: remove duplicate package
-Date: Sun, 27 Mar 2022 10:33:00 +0000
-Message-ID: <165932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dragon-drop: remove duplicate package
+Date: Sun, 27 Mar 2022 10:33:01 +0000
+Message-ID: <165932.patch.99984987a8c5@nixpkgs.nixlore.dev>
+In-Reply-To: <165932@nixpkgs.nixlore.dev>
+References: <165932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165932/commits/99984987a8c570a0beb26400efe3c7ed2628edc0
 X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Removing package because it is a duplicate package of "dragon".
-Added replacement warning for it.
-Discussion: https://github.com/NixOS/nixpkgs/issues/162874
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Removing package because it is duplicate package of "xdragon".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165932
-base-commit: 6d4b753a1bcb22fa6ef8351cb03c8c9735641ba2
+ pkgs/tools/X11/dragon-drop/default.nix | 28 --------------------------
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/tools/X11/dragon-drop/default.nix
+
+diff --git a/pkgs/tools/X11/dragon-drop/default.nix b/pkgs/tools/X11/dragon-drop/default.nix
+deleted file mode 100644
+index adf43ae8c08d..000000000000
+--- a/pkgs/tools/X11/dragon-drop/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv, gtk, pkg-config, fetchFromGitHub }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "dragon-drop";
+-  version = "1.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "mwh";
+-    repo = "dragon";
+-    rev = "v${version}";
+-    sha256 = "0fgzz39007fdjwq72scp0qygp2v3zc5f1xkm0sxaa8zxm25g1bra";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ gtk ];
+-
+-  installPhase = ''
+-    install -D dragon -t $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    description = "Simple drag-and-drop source/sink for X";
+-    homepage = "https://github.com/mwh/dragon";
+-    maintainers = with maintainers; [ jb55 markus1189 ];
+-    license = licenses.gpl3;
+-    platforms = with platforms; unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69e0f05c77ba..b29994d3a579 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2982,9 +2982,7 @@ with pkgs;
+ 
+   dpic = callPackage ../tools/graphics/dpic { };
+ 
+-  dragon-drop = callPackage ../tools/X11/dragon-drop {
+-    gtk = gtk3;
+-  };
++  dragon-drop = throw "'dragon-drop' has been renamed to/replaced by 'xdragon'"; # Converted to throw 2022-03-27;
+ 
+   dstp = callPackage ../development/tools/dstp { };
+ 
