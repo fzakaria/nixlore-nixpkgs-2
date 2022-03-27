@@ -1,27 +1,24 @@
-From: "rsynnest" <rsynnest@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/unifi-video: add deprecation warning for openFirewall
-Date: Sun, 27 Mar 2022 20:41:44 +0000
-Message-ID: <164377.rc835959883@nixpkgs.nixlore.dev>
-In-Reply-To: <164377.rc835897394@nixpkgs.nixlore.dev>
-References: <164377@nixpkgs.nixlore.dev> <164377.rc835897394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: add CUDALink support
+Date: Sun, 27 Mar 2022 20:46:20 +0000
+Message-ID: <164333.rc835960329@nixpkgs.nixlore.dev>
+In-Reply-To: <164333.rc832495674@nixpkgs.nixlore.dev>
+References: <164333@nixpkgs.nixlore.dev> <164333.rc832495674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164377#discussion_r835959883
-X-GitHub-Login: rsynnest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164333#discussion_r835960329
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/unifi-video.nix b/nixos/modules/services/video/unifi-video.nix
-> @@ -91,98 +91,102 @@ let
-> [...]
->  
-> -config = mkIf cfg.enable {
-> -  users = {
-> -    users.unifi-video = {
-> +    users.users.unifi-video = {
->        description = "UniFi Video controller daemon user";
-> -      home = stateDir;
-> +      home = "${stateDir}";
+> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+> @@ -103,6 +119,9 @@ in stdenv.mkDerivation {
+>      "--set USE_WOLFRAM_LD_LIBRARY_PATH 1"
+>      # Fix xkeyboard config path for Qt
+>      "--set QT_XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
+> +  ] ++ lib.optionals cudaSupport [
+> +    "--set CUDA_PATH ${cudaEnv}"
+> +    "--set NVIDIA_DRIVER_LIBRARY_PATH ${cudaEnv}/lib/libnvidia-tls.so"
 
-ah ok, wasn't sure what the convention is or if previous one was less safe for spaces or something. Changed it back and re-pushed, maybe the manual check will pass this time too.
+oh weird... sounds like it's quite buggy, or at least the docs are not correct
