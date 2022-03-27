@@ -1,40 +1,76 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mr Hedgehog" <hedgehog@mrhedgehog.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins.vim-svelte: init at 2022-02-17, vimPlugins.coc-svelte: init at 2022-03-14, vimPlugins.coc-svelte: init at 2022-03-14
-Date: Sun, 27 Mar 2022 12:49:39 +0000
-Message-ID: <165948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins: update
+Date: Sun, 27 Mar 2022 12:49:40 +0000
+Message-ID: <165948.patch.c8a5b5aa89a2@nixpkgs.nixlore.dev>
+In-Reply-To: <165948@nixpkgs.nixlore.dev>
+References: <165948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165948/commits/c8a5b5aa89a2f8fa8bbe44f51a0e92c13d0e5d35
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes #154289. Also, how can I add myself to be a maintainer for the `vimPlugins` set?
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/165948
-base-commit: 584734ee64e5d08d57736dd4c919c273bfa2d43d
+ .../editors/vim/plugins/generated.nix         | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6ef572dd5a37..04f7add8cacc 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4079,12 +4079,12 @@ final: prev:
+ 
+   neorg = buildVimPluginFrom2Nix {
+     pname = "neorg";
+-    version = "2022-03-27";
++    version = "2022-03-26";
+     src = fetchFromGitHub {
+       owner = "nvim-neorg";
+       repo = "neorg";
+-      rev = "168c17fa9373fe5e4927fe59acf448e2c531132a";
+-      sha256 = "1ad6wx8wi7mc28vbkl1zz72z7yy6x6mk9rfnkxdhwpwddmqpg6v0";
++      rev = "8f8c1ae889ffe666423a89271933272ebffec3ef";
++      sha256 = "10fgkrr9wn6jj35qa42c353k4rnys9a2wrckjk0kwrx6kvx7m6l6";
+     };
+     meta.homepage = "https://github.com/nvim-neorg/neorg/";
+   };
+@@ -4275,8 +4275,8 @@ final: prev:
+     src = fetchFromGitHub {
+       owner = "EdenEast";
+       repo = "nightfox.nvim";
+-      rev = "f9b0f96f61a4aa136f9fd6a04e60829f50eda9b0";
+-      sha256 = "0p28x0xsahr9z1a4zgnjlxrdb7wv8p82gh0gc9rbfprym230k9lg";
++      rev = "2b19e2ad758f078b607408b15bdaf39f3beafac6";
++      sha256 = "0xn78z74wldjq7p5xzlbv4562b6i5nha3lj0bc2hv6w9n3m7q494";
+     };
+     meta.homepage = "https://github.com/EdenEast/nightfox.nvim/";
+   };
+@@ -4935,8 +4935,8 @@ final: prev:
+     src = fetchFromGitHub {
+       owner = "nvim-treesitter";
+       repo = "nvim-treesitter";
+-      rev = "97691940d1c9cdaef2ca73c4fae50987fdcadc6c";
+-      sha256 = "13cz5hjp7w1fmjw35n41gw3yyizs9y3jnbz228j6n8zz3awdin9g";
++      rev = "b995eebe84df88092a41cbfd591bfc1565f70d8e";
++      sha256 = "1738mssq22n1njrpi004apgfv00fxn7yx00r3175qn57bjw9bks9";
+     };
+     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
+   };
+@@ -11724,12 +11724,12 @@ final: prev:
+ 
+   vimtex = buildVimPluginFrom2Nix {
+     pname = "vimtex";
+-    version = "2022-03-27";
++    version = "2022-03-24";
+     src = fetchFromGitHub {
+       owner = "lervag";
+       repo = "vimtex";
+-      rev = "c2cb0ced676fd41ce7f6e33a3f09122cb738436b";
+-      sha256 = "00vzqcw2gygq6rgwjy4dl2m1p6pdkwqpj3j1gbzjg4g6av4q8py1";
++      rev = "4eccec4e9fc46a52ba832ac2f8ab749ea33d6790";
++      sha256 = "07mydwxqhk9l0ciqpczd51x4s58asmqa3f0bznw7cdvp9qa6a6sn";
+     };
+     meta.homepage = "https://github.com/lervag/vimtex/";
+   };
