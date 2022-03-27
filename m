@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: allow disabling
-Date: Sun, 27 Mar 2022 10:25:32 +0000
-Message-ID: <162996.c1079900076@nixpkgs.nixlore.dev>
-In-Reply-To: <162996@nixpkgs.nixlore.dev>
-References: <162996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.desktop-notifier: 3.3.2 -> 3.3.5
+Date: Sun, 27 Mar 2022 10:27:52 +0000
+Message-ID: <162762.rc835885411@nixpkgs.nixlore.dev>
+In-Reply-To: <162762.patch.14ef3003e3d0@nixpkgs.nixlore.dev>
+References: <162762@nixpkgs.nixlore.dev> <162762.patch.14ef3003e3d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162996#issuecomment-1079900076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162762#discussion_r835885411
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can live without a changelog entry :)
+> diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
+> @@ -28,6 +28,8 @@ buildPythonPackage rec {
+>      dbus-next
+>    ];
+>  
+> +  format = "pyproject";
+> +
+
+```suggestion
+```
