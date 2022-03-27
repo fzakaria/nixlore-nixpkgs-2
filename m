@@ -1,23 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Sun, 27 Mar 2022 17:49:38 +0000
-Message-ID: <165303.c1079983218@nixpkgs.nixlore.dev>
-In-Reply-To: <165303@nixpkgs.nixlore.dev>
-References: <165303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.tornado: enable tests, add SuperSandro2000 as maintainer
+Date: Sun, 27 Mar 2022 18:05:48 +0000
+Message-ID: <165408.c1079985941@nixpkgs.nixlore.dev>
+In-Reply-To: <165408@nixpkgs.nixlore.dev>
+References: <165408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165303#issuecomment-1079983218
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165408#issuecomment-1079985941
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/nix/store/rpk8vd0habrxqfj7mg29yk56gsyvg1b1-clion-2021.3.3/clion/plugins/remote-dev-server/bin/launcher.sh: interpreter directive changed from "#!/bin/sh" to "/nix/store/dndi916j6yxzfzzj2sma2llhrlwahq06-bash-5.1-p16/bin/sh"
-checking for references to /build/ in /nix/store/rpk8vd0habrxqfj7mg29yk56gsyvg1b1-clion-2021.3.3...
-patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
-/nix/store/lkk0hf9h4x85mb4lrsf2sh25qm2i4n18-stdenv-linux/setup: line 87: cd: /nix/store/rpk8vd0habrxqfj7mg29yk56gsyvg1b1-clion-2021.3.3/clion-2021.3.3: No such file or directory
-error: builder for '/nix/store/ywqpaza1v0wpgvfhvp8a54y8j24kvnbw-clion-2021.3.3.drv' failed with exit code 1;
-```
+Build locally fine but pycurl is currently broken on staging which causes ofborg to fail and I have no clue why.
+It is unrelated to 9215ee680573f156412189597827fd6e5744a59b because that builds fine on master and pycurl had no other direct changes.
 
-This update broke clion for me. Is anybody testing these changes before they go in? The nixpkgs-review was certainly incomplete.
+Going to merge that now before I forget it.
