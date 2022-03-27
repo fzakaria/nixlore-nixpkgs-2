@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reorder-python-imports: init at 3.0.1
-Date: Sun, 27 Mar 2022 18:12:11 +0000
-Message-ID: <165655.rc835943106@nixpkgs.nixlore.dev>
-In-Reply-To: <165655.patch.c6a3e3722863@nixpkgs.nixlore.dev>
-References: <165655@nixpkgs.nixlore.dev> <165655.patch.c6a3e3722863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fnc: init at 0.10
+Date: Sun, 27 Mar 2022 18:13:28 +0000
+Message-ID: <165667.merged.1648404808@nixpkgs.nixlore.dev>
+In-Reply-To: <165667@nixpkgs.nixlore.dev>
+References: <165667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165655#discussion_r835943106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165667
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reorder-python-imports/default.nix b/pkgs/development/python-modules/reorder-python-imports/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +, aspy-refactor-imports
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "reorder-python-imports";
-> +  version = "3.0.1";
-> +
-> +  disabled = pythonOlder "3.7";
-
-```suggestion
-  disabled = pythonOlder "3.7";
-
-```
+Merged into master as 353d2713512d648f9444ce3eeee678f52b5dfec2.
