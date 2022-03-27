@@ -1,35 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matio: 1.5.21 -> 1.5.22
-Date: Sun, 27 Mar 2022 05:29:14 +0000
-Message-ID: <165913.patch.43a7abb40689@nixpkgs.nixlore.dev>
-In-Reply-To: <165913@nixpkgs.nixlore.dev>
-References: <165913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove Python2 dependencies from nixos/gnome
+Date: Sun, 27 Mar 2022 05:38:25 +0000
+Message-ID: <165868.c1079844705@nixpkgs.nixlore.dev>
+In-Reply-To: <165868@nixpkgs.nixlore.dev>
+References: <165868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165913/commits/43a7abb40689ed1c8b52723fc5411ef20cacee6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165868#issuecomment-1079844705
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/matio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tests do run for gnome-keyring with python3 but there is 1 test failure:
 
-diff --git a/pkgs/development/libraries/matio/default.nix b/pkgs/development/libraries/matio/default.nix
-index e3b3f288cb5d..7a227e57560d 100644
---- a/pkgs/development/libraries/matio/default.nix
-+++ b/pkgs/development/libraries/matio/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl }:
- stdenv.mkDerivation rec {
-   pname = "matio";
--  version = "1.5.21";
-+  version = "1.5.22";
-   src = fetchurl {
-     url = "mirror://sourceforge/matio/${pname}-${version}.tar.gz";
--    sha256 = "sha256-IYCRd+VYOefJTa2nRO5Vwd6n11fdqriWBXdtUBIvsGU=";
-+    sha256 = "sha256-gMPR4iLhFXaLV7feZAo30O58t6O9A52z6pQecfxSBMM=";
-   };
- 
-   meta = with lib; {
+```
+SKIP: test-import Bail out! Gck-FATAL-WARNING: couldn't close session properly: The module has not been initialized
+
+(test-import:58691): Gck-WARNING **: 05:33:39.335: couldn't close session properly: The module has not been initialized
+ERROR: test-import process failed: -5
+gnome-keyring-daemon: no process capabilities, insecure memory might get used
+[..]
+============================================================================
+Testsuite summary for gnome-keyring 40.0
+============================================================================
+# TOTAL: 642
+# PASS:  630
+# SKIP:  11
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 1
+============================================================================
+```
+
+Attached is the complete log. (Built on a branch with staging-next, binutils-2.38 and gcc-11 as stdenv)
+[gnome-keyring-test-run.log](https://github.com/NixOS/nixpkgs/files/8357031/gnome-keyring-test-run.log)
