@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.freezegun: 1.1.0 -> 1.2.1
-Date: Sun, 27 Mar 2022 14:33:22 +0000
-Message-ID: <165504.r922459584@nixpkgs.nixlore.dev>
-In-Reply-To: <165504@nixpkgs.nixlore.dev>
-References: <165504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: mark as high priority for collisions
+Date: Sun, 27 Mar 2022 14:46:18 +0000
+Message-ID: <165064.c1079946157@nixpkgs.nixlore.dev>
+In-Reply-To: <165064@nixpkgs.nixlore.dev>
+References: <165064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165504#pullrequestreview-922459584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165064#issuecomment-1079946157
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Any progress on this PR?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It fixes the problem on my side.
+
+Edit: I might be wrong, I'll need to test again.
