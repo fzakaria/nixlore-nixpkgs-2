@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] nixos/default.nix: Use extendModules
-Date: Mon, 28 Mar 2022 22:21:38 +0000
-Message-ID: <166148.c1081211717@nixpkgs.nixlore.dev>
-In-Reply-To: <166148@nixpkgs.nixlore.dev>
-References: <166148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: add debug output
+Date: Mon, 28 Mar 2022 22:22:40 +0000
+Message-ID: <166103.merged.1648506160@nixpkgs.nixlore.dev>
+In-Reply-To: <166103@nixpkgs.nixlore.dev>
+References: <166103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166148#issuecomment-1081211717
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166103
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
-
-Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+Merged into staging as e30f0f31e8def38a28e8af20ebac0ed607ba2563.
