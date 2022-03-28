@@ -1,17 +1,24 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Misc modifications
-Date: Mon, 28 Mar 2022 01:09:18 +0000
-Message-ID: <165865.c1080075888@nixpkgs.nixlore.dev>
-In-Reply-To: <165865@nixpkgs.nixlore.dev>
-References: <165865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libunwind: fix for aarch64 and non-4K pages
+Date: Mon, 28 Mar 2022 01:11:21 +0000
+Message-ID: <166006.rc835994875@nixpkgs.nixlore.dev>
+In-Reply-To: <166006.rc835984490@nixpkgs.nixlore.dev>
+References: <166006@nixpkgs.nixlore.dev> <166006.rc835984490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165865#issuecomment-1080075888
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166006#discussion_r835994875
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perlPackages.AudioFLACHeader
+> diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-SmrsZmmR+0XQiJxErt6K1usQgHHDVU/N/2cfnJR5SXY=";
+>    };
+>  
+> +  # Fix for aarch64 and non-4K pages. Remove once upgraded past 1.6.2.
+> +  patches = lib.optional stdenv.isAarch64 (fetchpatch {
+> +    url = "https://github.com/libunwind/libunwind/pull/330.patch";
 
-~(Hoping ofborg will build post-merge)~
+Good point. thanks for noticing
