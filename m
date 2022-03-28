@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.awa: 0.0.5 -> 0.1.0
-Date: Mon, 28 Mar 2022 12:26:26 +0000
-Message-ID: <165611.r923064796@nixpkgs.nixlore.dev>
-In-Reply-To: <165611@nixpkgs.nixlore.dev>
-References: <165611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.9.2 -> 2.9.4
+Date: Mon, 28 Mar 2022 12:29:26 +0000
+Message-ID: <165690.merged.1648470566@nixpkgs.nixlore.dev>
+In-Reply-To: <165690@nixpkgs.nixlore.dev>
+References: <165690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165611#pullrequestreview-923064796
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165690
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`awa-mirage` has new dependencies `duration` and `mirage-time`
+Merged into master as a22227520ea58d5b14ea2c2c410e2b34f61ade37.
