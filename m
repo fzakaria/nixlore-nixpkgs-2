@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.buildDunePackage: add support for dune 3 (w/ related additions & updates)
-Date: Mon, 28 Mar 2022 05:08:15 +0000
-Message-ID: <164455.merged.1648444095@nixpkgs.nixlore.dev>
-In-Reply-To: <164455@nixpkgs.nixlore.dev>
-References: <164455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electrum: 4.1.5 -> 4.2.1
+Date: Mon, 28 Mar 2022 08:05:05 +0000
+Message-ID: <164457.c1080325484@nixpkgs.nixlore.dev>
+In-Reply-To: <164457@nixpkgs.nixlore.dev>
+References: <164457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164455
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164457#issuecomment-1080325484
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87c74b8120980461a9d4ce8f341551ce0fb50728.
+@GrahamcOfBorg build electrum
