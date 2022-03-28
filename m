@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.habanero: 1.0.0 -> 1.2.0
-Date: Mon, 28 Mar 2022 10:10:23 +0000
-Message-ID: <166052.r922914353@nixpkgs.nixlore.dev>
-In-Reply-To: <166052@nixpkgs.nixlore.dev>
-References: <166052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: Add support for GNOME Console
+Date: Mon, 28 Mar 2022 10:14:13 +0000
+Message-ID: <165975.c1080462393@nixpkgs.nixlore.dev>
+In-Reply-To: <165975@nixpkgs.nixlore.dev>
+References: <165975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166052#pullrequestreview-922914353
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165975#issuecomment-1080462393
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Interestingly, Tilix supports both `tilix -e test.sh --randomarg` and `tilix -e "test.sh --randomarg"` (I added `test.sh` on `PATH`).
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+~~Though going [through a desktop file](https://github.com/NixOS/nixpkgs/pull/165975#issuecomment-1080438862), it will work only when another Tilix window is running. Otherwise it will just print some startup warning and briefly open a window (immediately destroying it), and then do nothing.~~
