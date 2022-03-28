@@ -1,32 +1,17 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/default.nix: Use extendModules
-Date: Mon, 28 Mar 2022 22:19:45 +0000
-Message-ID: <166148.patch.e613eaa122c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nixos/default.nix: Use extendModules
+Date: Mon, 28 Mar 2022 22:21:38 +0000
+Message-ID: <166148.c1081211717@nixpkgs.nixlore.dev>
 In-Reply-To: <166148@nixpkgs.nixlore.dev>
 References: <166148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166148/commits/e613eaa122c938a7b22174830e6dcd82f0b6b6cf
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166148#issuecomment-1081211717
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fd49c116bcd256263c7aad8ca5d4b7fa10d4ca2)
----
- nixos/lib/eval-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
 
-diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 69e0a2afdba3..878beeea0edf 100644
---- a/nixos/lib/eval-config.nix
-+++ b/nixos/lib/eval-config.nix
-@@ -61,7 +61,7 @@ in rec {
-     args = extraArgs;
-     specialArgs =
-       { modulesPath = builtins.toString ../modules; } // specialArgs;
--  }) config options _module type;
-+  }) config options _module type extendModules;
- 
-   # These are the extra arguments passed to every module.  In
-   # particular, Nixpkgs is passed through the "pkgs" argument.
+Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
