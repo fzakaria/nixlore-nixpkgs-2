@@ -1,29 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.google-auth-oauthlib: 0.4.6 -> 0.5.1
-Date: Mon, 28 Mar 2022 01:30:15 +0000
-Message-ID: <165984.c1080088990@nixpkgs.nixlore.dev>
-In-Reply-To: <165984@nixpkgs.nixlore.dev>
-References: <165984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 4.5.2 -> 4.5.3
+Date: Mon, 28 Mar 2022 01:30:42 +0000
+Message-ID: <165905.merged.1648431042@nixpkgs.nixlore.dev>
+In-Reply-To: <165905@nixpkgs.nixlore.dev>
+References: <165905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165984#issuecomment-1080088990
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165905
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke 
-
-dm-haiku
-optax
-pytorch
-pytorchWithCuda
-tensorflow
-tensorflow-bin
-tensorflow-datasets
-torchvision
-flax
-
-and likely many others as was shown in https://github.com/NixOS/nixpkgs/pull/165984#issuecomment-1080044479. Why was this merged? Can you please revert?
-
-See https://github.com/NixOS/nixpkgs/issues/166020 for more info.
+Merged into master as 329a24aecf79e6901800ac1a80dd7aa91005270e.
