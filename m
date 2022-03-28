@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: replace defunct git://github.com urls with https://
-Date: Mon, 28 Mar 2022 10:25:58 +0000
-Message-ID: <165691.r922931993@nixpkgs.nixlore.dev>
-In-Reply-To: <165691@nixpkgs.nixlore.dev>
-References: <165691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: Add support for GNOME Console
+Date: Mon, 28 Mar 2022 10:26:46 +0000
+Message-ID: <165975.c1080474582@nixpkgs.nixlore.dev>
+In-Reply-To: <165975@nixpkgs.nixlore.dev>
+References: <165975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165691#pullrequestreview-922931993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165975#issuecomment-1080474582
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The window closing immediately might have something to do with the `PATH`, it does the same when running `env PATH=(nix-build -A xfce.xfce4-terminal)/bin result/bin/xfce4-terminal -x ~/.local/bin/test.sh --randomarg` but not when passing it non-existent program, or running it without `PATH` modification `result/bin/xfce4-terminal -x ~/.local/bin/test.sh --randomarg`.
 
-I dropped all changes to nodePackages which means this should be no-opt now.
-
-LGTM, going to merge when ofborg is done since it is only a protocol change and nothing about the hashes should change.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+**Edit:** Turns out I need `(nix-build -A bash)/bin:(nix-build -A coreutils)/bin` (Bash for shebang, coreutils for sleep).
