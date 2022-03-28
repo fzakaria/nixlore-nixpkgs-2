@@ -1,24 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
-Date: Mon, 28 Mar 2022 13:59:07 +0000
-Message-ID: <165978.rc836462603@nixpkgs.nixlore.dev>
-In-Reply-To: <165978.rc836404752@nixpkgs.nixlore.dev>
-References: <165978@nixpkgs.nixlore.dev> <165978.rc836404752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-tui: 1.0.1 -> 1.1.3
+Date: Mon, 28 Mar 2022 14:05:21 +0000
+Message-ID: <165937.c1080696642@nixpkgs.nixlore.dev>
+In-Reply-To: <165937@nixpkgs.nixlore.dev>
+References: <165937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836462603
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165937#issuecomment-1080696642
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -293,6 +540,25 @@ with lib.maintainers; {
->      scope = "Group registration for Serokell employees who collectively maintain packages.";
->    };
->  
-> +  systemd = {
-> +    members = [
-> +      andir
+> `/build/.attr-0: line 1: jq: command not found`
 
-I will remove him
+Oops, thanks. Moved `nativeBuildInputs` to the right place.
