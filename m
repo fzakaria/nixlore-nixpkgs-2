@@ -1,37 +1,76 @@
-From: "Arjan Schrijver" <github@anymore.nl>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add upstream issue link and remove platforms
-Date: Mon, 28 Mar 2022 13:21:38 +0000
-Message-ID: <166075.patch.962bdf1a0f05@nixpkgs.nixlore.dev>
-In-Reply-To: <166075@nixpkgs.nixlore.dev>
-References: <166075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.google-auth-oauthlib: 0.4.6 -> 0.5.1
+Date: Mon, 28 Mar 2022 13:24:31 +0000
+Message-ID: <166062.c1080647323@nixpkgs.nixlore.dev>
+In-Reply-To: <166062@nixpkgs.nixlore.dev>
+References: <166062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166075/commits/962bdf1a0f0571d6d06323c6846e3f1f3324fd9d
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166062#issuecomment-1080647323
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notifymuch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/notifymuch/default.nix b/pkgs/development/python-modules/notifymuch/default.nix
-index 96f060c1db5b..bc1610e2ca94 100644
---- a/pkgs/development/python-modules/notifymuch/default.nix
-+++ b/pkgs/development/python-modules/notifymuch/default.nix
-@@ -18,6 +18,7 @@ buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "kspi";
-     repo = "notifymuch";
-+    # https://github.com/kspi/notifymuch/issues/11
-     rev = "9d4aaf54599282ce80643b38195ff501120807f0";
-     sha256 = "1lssr7iv43mp5v6nzrfbqlfzx8jcc7m636wlfyhhnd8ydd39n6k4";
-   };
-@@ -47,6 +48,5 @@ buildPythonApplication rec {
-     homepage = "https://github.com/kspi/notifymuch";
-     maintainers = with maintainers; [ arjan-s ];
-     license = licenses.gpl3;
--    platforms = with platforms; [ linux ];
-   };
- }
+Result of `nixpkgs-review pr 166062` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+7 packages marked as broken and skipped:
+
+- python39Packages.dm-sonnet
+- python39Packages.graph_nets
+- python39Packages.optuna
+- python39Packages.pywick
+- python39Packages.rl-coach
+- python39Packages.shap
+- python39Packages.skorch
+
+  2 packages failed to build and already failed to build on hydra master:
+
+- python39Packages.elegy: log was empty
+- python39Packages.treex: log was empty
+
+41 packages built:
+
+- beancount (python39Packages.beancount)
+- fava
+- git-annex-remote-googledrive
+- home-assistant-component-tests.nest
+- ledger2beancount
+- python310Packages.beancount
+- python310Packages.beancount_docverif
+- python310Packages.drivelib
+- python310Packages.gcsfs
+- python310Packages.google-auth-oauthlib
+- python310Packages.google-nest-sdm
+- python310Packages.gspread
+- python310Packages.oauthenticator
+- python39Packages.augmax
+- python39Packages.beancount_docverif
+- python39Packages.boxx
+- python39Packages.bpycv
+- python39Packages.dm-haiku
+- python39Packages.drivelib
+- python39Packages.einops
+- python39Packages.ffcv
+- python39Packages.flax
+- python39Packages.gcsfs
+- python39Packages.google-auth-oauthlib
+- python39Packages.google-nest-sdm
+- python39Packages.gspread
+- python39Packages.ignite
+- python39Packages.oauthenticator
+- python39Packages.objax
+- python39Packages.optax
+- python39Packages.qiskit
+- python39Packages.qiskit-machine-learning
+- python39Packages.rising
+- python39Packages.slicer
+- python39Packages.spacy-transformers
+- python39Packages.stanza
+- python39Packages.test-tube
+- python39Packages.torch-tb-profiler
+- python39Packages.torchinfo
+- python39Packages.zcs
+- s3ql
