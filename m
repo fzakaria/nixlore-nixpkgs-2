@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_n8n:_0.169.0_=E2=86=92_0.170.0?=
-Date: Mon, 28 Mar 2022 02:22:41 +0000
-Message-ID: <165950.merged.1648434161@nixpkgs.nixlore.dev>
-In-Reply-To: <165950@nixpkgs.nixlore.dev>
-References: <165950@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.tensorflow-tensorboard` build failure on x86_64-linux as of `390ace73`
+Date: Mon, 28 Mar 2022 02:42:07 +0000
+Message-ID: <166020.c1080121522@nixpkgs.nixlore.dev>
+In-Reply-To: <166020@nixpkgs.nixlore.dev>
+References: <166020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165950
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166020#issuecomment-1080121522
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 609816b0cec57b379c4e72abe0869511cf4fd582.
+https://github.com/NixOS/nixpkgs/pull/165983 also caused a bunch of breakages according to https://github.com/NixOS/nixpkgs/pull/165983#issuecomment-1080033458. So we'll have to see if things are still broken after https://github.com/NixOS/nixpkgs/pull/166027.
