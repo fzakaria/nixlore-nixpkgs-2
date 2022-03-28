@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 2.3.0 -> 3.0.0
-Date: Mon, 28 Mar 2022 01:36:40 +0000
-Message-ID: <165383.merged.1648431400@nixpkgs.nixlore.dev>
-In-Reply-To: <165383@nixpkgs.nixlore.dev>
-References: <165383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.14.10 -> 0.15.1
+Date: Mon, 28 Mar 2022 03:55:20 +0000
+Message-ID: <165533.c1080152885@nixpkgs.nixlore.dev>
+In-Reply-To: <165533@nixpkgs.nixlore.dev>
+References: <165533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165383
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165533#issuecomment-1080152885
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3390840cd3dcd0aa6449567621a1ed23675777a1.
+closing in favor of https://github.com/NixOS/nixpkgs/pull/166024
