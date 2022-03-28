@@ -1,42 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerdns: apply patch for ixfr validation issue
-Date: Mon, 28 Mar 2022 14:13:10 +0000
-Message-ID: <166082.patch.657fc6d5d8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <166082@nixpkgs.nixlore.dev>
-References: <166082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromium: remove unused gnome2 dependencies
+Date: Mon, 28 Mar 2022 14:15:02 +0000
+Message-ID: <166083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166082/commits/657fc6d5d8b6cf4aa11b8647878e395ce7dc0b0a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166083
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PowerDNS version we ship on release-21.11 went EOL in january, so
-there are no explicit patches for 4.3.1, however the patches for 4.4.2
-apply cleanly and the tests are still passing.
+###### Description of changes
 
-https://blog.powerdns.com/2022/03/25/security-advisory-2022-01-for-powerdns-authoritative-server-4-4-2-4-5-3-4-6-0-and-powerdns-recursor-4-4-7-4-5-7-4-6-0/
+- chromium: remove deprecated libgnome-keyring dependency
+- chromium: remove unused GConf dependency
 
-Fixes: CVE-2022-27227
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/dns/powerdns/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-index cc7bb3317fd4..6a6b80bcd6c4 100644
---- a/pkgs/servers/dns/powerdns/default.nix
-+++ b/pkgs/servers/dns/powerdns/default.nix
-@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/PowerDNS/pdns/commit/05c9dd77b28.diff";
-       sha256 = "1m9szbi02h9kcabgw3kb8k9qrb54d34z0qzizrlfiw3hxs6c2zql";
-     })
-+    (fetchurl {
-+      # Fixes incomplete validation of incoming IXFR transfers
-+      name = "CVE-2022-27227.patch";
-+      url = "https://downloads.powerdns.com/patches/2022-01/pdns-4.4.2-xfr.patch";
-+      hash = "sha256-WFycHFmDX6MvbOS9WDv+wx0rog7xkSGe/sxSVMWREOA=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/166083
+base-commit: 247c48bc3afe677ed31e21ab32ee0018f9e70307
