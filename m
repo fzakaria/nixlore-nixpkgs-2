@@ -1,24 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libunwind: fix for aarch64 and non-4K pages
-Date: Mon, 28 Mar 2022 01:11:21 +0000
-Message-ID: <166006.rc835994875@nixpkgs.nixlore.dev>
-In-Reply-To: <166006.rc835984490@nixpkgs.nixlore.dev>
-References: <166006@nixpkgs.nixlore.dev> <166006.rc835984490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
+Date: Mon, 28 Mar 2022 01:11:48 +0000
+Message-ID: <165911.c1080077471@nixpkgs.nixlore.dev>
+In-Reply-To: <165911@nixpkgs.nixlore.dev>
+References: <165911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166006#discussion_r835994875
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#issuecomment-1080077471
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-> @@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-SmrsZmmR+0XQiJxErt6K1usQgHHDVU/N/2cfnJR5SXY=";
->    };
->  
-> +  # Fix for aarch64 and non-4K pages. Remove once upgraded past 1.6.2.
-> +  patches = lib.optional stdenv.isAarch64 (fetchpatch {
-> +    url = "https://github.com/libunwind/libunwind/pull/330.patch";
-
-Good point. thanks for noticing
+Ok, I believe I've addressed all the comments now. I'll go ahead and merge tomorrow unless anyone objects.
