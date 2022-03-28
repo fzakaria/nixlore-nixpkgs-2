@@ -1,12 +1,12 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.google-auth-oauthlib: 0.4.6 -> 0.5.1
-Date: Mon, 28 Mar 2022 01:58:08 +0000
-Message-ID: <165984.c1080100155@nixpkgs.nixlore.dev>
-In-Reply-To: <165984@nixpkgs.nixlore.dev>
-References: <165984@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.tensorflow-tensorboard` build failure on x86_64-linux as of `390ace73`
+Date: Mon, 28 Mar 2022 01:58:29 +0000
+Message-ID: <166020.c1080100277@nixpkgs.nixlore.dev>
+In-Reply-To: <166020@nixpkgs.nixlore.dev>
+References: <166020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165984#issuecomment-1080100155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166020#issuecomment-1080100277
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
