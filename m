@@ -1,28 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] add mechanism for handling `meta.sourceProvenance` attributes
-Date: Mon, 28 Mar 2022 19:44:11 +0000
-Message-ID: <161098.c1081066205@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 22:39:20 +0000
+Message-ID: <161098.c1081222403@nixpkgs.nixlore.dev>
 In-Reply-To: <161098@nixpkgs.nixlore.dev>
 References: <161098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#issuecomment-1081066205
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161098#issuecomment-1081222403
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It really isn't flexible at all. Source code means "[the preferred form in which a programmer would modify the program](https://opensource.org/osd)."
+(This should have been brought up during the RFC discussion; it is too late now)
+> Sure that's what the OSI folks like to think, but as far as how the term actually gets used in the real world
 
-Sure that's what the OSI folks like to think, but as far as how the term actually gets used in the real world, people call all sorts of things "Open Source". Documentation and even encyclopedias that are "Open Source" (guess that means the markdown is available and freely licensed?), icon sets that are "Open Source" (perhaps the SVGs or illustrator files are available and freely licensed?), fonts that are "Open Source". And while some might disapprove of such labelling, it seems far more fitting calling those "Open Source" than calling the products in their final form "binaries". Which we'd effectively be doing if we renamed the attribute to something based on the word "binary".
+The OSI definition is for defining open-source *software*.  None of your counterexamples are software.  Frankly, this is the first time I've encountered anybody who disagreed with their definition of software "source code" -- even though some people disagree with their definition of "open source".
 
-Anyway, I'd really just like to get this to the point where I no longer have to be the implicit umpire of these debates, because there's a limit to how much I care. All I've ever wanted to do is mark packages that just pull in a bunch of `.jar`s from maven or packages that just pull the `.x86_linux.bin` from the web. At every step of the way I've tried to avoid getting sucked into the obscure philosophical corners, but at every step it seemed the only way things were going to move forward is if I:
+> _It's been over a year._
 
- - wrote the RFC (initially very much as a deliberate MVP)
- - adopted a more complex scheme for it
- - wrote the implementation
- - wrote the documentation
+This PR has been open for barely a month.
 
-each of which sucked me deeper into the obscure philosophical corners I don't honestly care that much about, and put me in this weird position of being the tsar over decisions.
+Look I empathize with your urgency, I really do.  Your RFC is awesome and I agree with it 100%.  But this PR to implement the RFC...  I like it, but it creates a lot of confusion, particularly with the undocumented interaction where `meta.license` changes what `sourceProvenance` means.  It also means we've now got "what kind of software is this" (normal/firmware/bytecode) in two different places now: both in `licenses.nix` and `sourceType`.  And neither list of "kinds" is a subset of the other!
 
-It's absolutely fine if people want to have these discussions, but I really don't think I should be the umpire, because really I _just want to be able to mark the obvious cases. It's been over a year._
+If you really want simple and straightforward, just say:
+
+1. `meta.license` is the license of all source code used by the derivation (most people already assume this)
+1. `meta.licenseOfNonSourceCodeBuildInputs` (with a better name) which is a list of `licenses.nix`-elements for all build inputs are software but are not source code.
+   * `null` or undefined means "we haven't checked for these yet"
+   * `[]` means "we checked and found none".
+
+This is simple, straightforward, and unambiguous.  It leverages all the work that has already gone into cases like firmware in `licenses.nix`, it's totally orthogonal to `meta.licenses`, and it accomplishes the goals of the RFC.  There are no "philosophical corners" here; they're all kept in `licenses.nix` and not your problem if you do it this way.  You can immediately "mark the obvious cases" without having to classify them as bytecode or not.  If it is necessary an `unfreeBytecode` can be added to `licenses.nix` later on, mirroring `unfreeFirmware`.
+
+You don't have to credit me in any way for this idea; I'm sure that I am not the first one to come up with it.  I don't want to take any credit away from you, even the slightest bit -- this is the only reason I haven't written up a PR for `meta.licenseOfNonSourceCodeBuildInputs` to show that it is "more M" in the sense of "MVP".
+
+**I just fear that the PR in its current state will create a lot of confusion down the line.**
