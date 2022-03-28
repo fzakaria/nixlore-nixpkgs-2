@@ -1,31 +1,26 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/nar-serve: Fix after nix version bump
-Date: Mon, 28 Mar 2022 17:37:18 +0000
-Message-ID: <166117.patch.13c6b4aee515@nixpkgs.nixlore.dev>
-In-Reply-To: <166117@nixpkgs.nixlore.dev>
-References: <166117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adapt semantics of autopatchelfHook for single files
+Date: Mon, 28 Mar 2022 17:46:02 +0000
+Message-ID: <166118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166117/commits/13c6b4aee5153904b4a158e2f481cc74bf593f87
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166118
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nar-serve.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/tests/nar-serve.nix b/nixos/tests/nar-serve.nix
-index 9ee738ffb170..bb95ccb36911 100644
---- a/nixos/tests/nar-serve.nix
-+++ b/nixos/tests/nar-serve.nix
-@@ -31,7 +31,7 @@ import ./make-test-python.nix (
- 
-       # Create a fake cache with Nginx service the static files
-       server.succeed(
--          "nix copy --to file:///var/www ${pkgs.hello}"
-+          "nix --experimental-features nix-command copy --to file:///var/www ${pkgs.hello}"
-       )
-       server.wait_for_unit("nginx.service")
-       server.wait_for_open_port(80)
+This is a mass rebuild change for binary packages, albeit it will end up in a no-op (wishing for ca-derivations here).
+
+Follow up of https://github.com/NixOS/nixpkgs/pull/149731. I think the fix is sufficiently small and innocuous, but could help a second look.
+
+Fixes #166086.
+
+/cc @Mic92 @aszlig @Ericson2314 @Artturin as a followup of the initial rewrite.
+/cc @felschr for your opinion, and for testing if it indeed works ;-).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166118
+base-commit: 80d8655c15055472f0118a877351085cc22c1e92
