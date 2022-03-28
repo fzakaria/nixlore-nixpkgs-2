@@ -1,50 +1,31 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: breitbandmessung runtime error due to unsupported OS
-Date: Mon, 28 Mar 2022 20:06:20 +0000
-Message-ID: <166132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zpool-auto-expand-partitions: init at 0.1.0, update auto-expand service
+Date: Mon, 28 Mar 2022 20:07:04 +0000
+Message-ID: <166130.rc836804301@nixpkgs.nixlore.dev>
+In-Reply-To: <166130.patch.bd3e9c3d051f@nixpkgs.nixlore.dev>
+References: <166130@nixpkgs.nixlore.dev> <166130.patch.bd3e9c3d051f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166132
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130#discussion_r836804301
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running `breitbandmessung` results in the following error message showing up:
-> Da ist etwas schiefgelaufen...
-> Ihr Betriebssystem wird von dieser Anwendung nicht unterstützt
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -642,41 +642,14 @@ in
+> [...]
+> -          # This UUID has been chosen at random and is to provide a
+> -          # collision-proof, predictable token to search for
+> -          magicIdentifier = "NIXOS-ZFS-ZPOOL-DEVICE-IDENTIFIER-37108bec-aff6-4b58-9e5e-53c7c9766f05";
+> -          zpoolScripts = pkgs.writeShellScriptBin "device-highlighter" ''
+> -            echo "${magicIdentifier}"
+> -          '';
+> -        in ''
+> +        path = [ pkgs.gawk cfgZfs.package pkgs.parted pkgs.cloud-utils pkgs.util-linux ];
 
-which roughly translates to:
-> Something went wrong...
-> Your operating system isn't supported by this application.
+(Missed this earlier)
 
-### Steps To Reproduce
-Run `breitbandmessung`, e.g. via `nix run "nixpkgs#breitbandmessung"`.
+Do we really need `cloud-utils` and `util-linux` in the path if we `substituteInPlace`d them in the actual `zpool-auto-expand-partitions` derivation?
 
-### Expected behavior
-App should run without causing error that prevents usage.
-
-### Additional context
-See previous issue #166086 & #166118.
-
-The runtime error is probably related to:
-https://github.com/NixOS/nixpkgs/blob/e8ed7bf5202d9117a06f8f85844cc3b3c260fc78/pkgs/applications/networking/breitbandmessung/default.nix#L37-L48
-
-https://github.com/NixOS/nixpkgs/blob/e8ed7bf5202d9117a06f8f85844cc3b3c260fc78/pkgs/applications/networking/breitbandmessung/default.nix#L106-L107
-
-### Notify maintainers
-@B4dM4n
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.0, NixOS, 22.05 (Quokka), 22.05.20220323.1d08ea2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0pre20220322_d5d4d98`
- - nixpkgs: `/nix/store/hsff9pi1qinxljahr833z0xivr1apx27-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166132
+Should we also substitute `parted` in that derivation?
