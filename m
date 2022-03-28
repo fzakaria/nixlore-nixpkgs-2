@@ -1,16 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcachefs: EOL kernel, out of date, unstable.
-Date: Sun, 27 Mar 2022 11:50:39 +0000
-Message-ID: <121767.c1079913926@nixpkgs.nixlore.dev>
-In-Reply-To: <121767@nixpkgs.nixlore.dev>
-References: <121767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
+Date: Mon, 28 Mar 2022 11:07:22 +0000
+Message-ID: <121583.c1080510346@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121767#issuecomment-1079913926
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-1080510346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK, the parts of bcachefs that need to be mainlined into the kernel are well on their way.
-Doing some cleanup on bcachefs and related issues, do we still need this open?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/in-tree-or-out-of-tree/18389/1
