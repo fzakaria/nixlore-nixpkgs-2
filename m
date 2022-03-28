@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive segfaults
-Date: Sun, 27 Mar 2022 07:43:19 +0000
-Message-ID: <145198.c1079874228@nixpkgs.nixlore.dev>
-In-Reply-To: <145198@nixpkgs.nixlore.dev>
-References: <145198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patool: fix the non-use of hard-coded binary
+Date: Mon, 28 Mar 2022 08:03:08 +0000
+Message-ID: <145130.c1080323535@nixpkgs.nixlore.dev>
+In-Reply-To: <145130@nixpkgs.nixlore.dev>
+References: <145130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145198#issuecomment-1079874228
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145130#issuecomment-1080323535
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm taking inspiration from https://github.com/NixOS/nixpkgs/issues/163482)
+Rebased again on master. The issue doesn't seems to happen anymore. Should be good to merge.
