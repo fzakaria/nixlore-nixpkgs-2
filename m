@@ -1,44 +1,45 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mate.mate-backgrounds: fix build with meson 0.61
-Date: Mon, 28 Mar 2022 14:56:31 +0000
-Message-ID: <166090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mate.mate-backgrounds: fix build with meson 0.61
+Date: Mon, 28 Mar 2022 14:56:32 +0000
+Message-ID: <166090.patch.bcdb2fdee603@nixpkgs.nixlore.dev>
+In-Reply-To: <166090@nixpkgs.nixlore.dev>
+References: <166090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166090/commits/bcdb2fdee603dd13066f184b0fe6c2b744752428
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-https://hydra.nixos.org/build/170802606/nixlog/1
-```
 abstract/meson.build:3:5: ERROR: Function does not take positional arguments.
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (with and without meson 0.61)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166090
-base-commit: 945fcb5b417908cfeb471f53d11c0d7072ac3a22
+ pkgs/desktops/mate/mate-backgrounds/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/mate/mate-backgrounds/default.nix b/pkgs/desktops/mate/mate-backgrounds/default.nix
+index 9384d49e2a3d..3076a7170cbf 100644
+--- a/pkgs/desktops/mate/mate-backgrounds/default.nix
++++ b/pkgs/desktops/mate/mate-backgrounds/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, meson, ninja, gettext, mateUpdateScript }:
++{ lib, stdenv, fetchurl, fetchpatch, meson, ninja, gettext, mateUpdateScript }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-backgrounds";
+@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0379hngy3ap1r5kmqvmzs9r710k2c9nal2ps3hq765df4ir15j8d";
+   };
+ 
++  patches = [
++    # Fix build with meson 0.61, can be removed on next update.
++    # https://github.com/mate-desktop/mate-backgrounds/pull/39
++    (fetchpatch {
++      url = "https://github.com/mate-desktop/mate-backgrounds/commit/0096e237d420e6247a75a1c6940a818e309ac2a7.patch";
++      sha256 = "HEF8VWunFO+NCG18fZA7lbE2l8pc6Z3jcD+rSZ1Jsqg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     gettext
+     meson
