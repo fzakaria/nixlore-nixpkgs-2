@@ -1,29 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: enable tests
-Date: Mon, 28 Mar 2022 18:24:42 +0000
-Message-ID: <166012.rc836723896@nixpkgs.nixlore.dev>
-In-Reply-To: <166012.rc836507742@nixpkgs.nixlore.dev>
-References: <166012@nixpkgs.nixlore.dev> <166012.rc836507742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
+Date: Mon, 28 Mar 2022 18:50:37 +0000
+Message-ID: <165746.c1081016886@nixpkgs.nixlore.dev>
+In-Reply-To: <165746@nixpkgs.nixlore.dev>
+References: <165746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166012#discussion_r836723896
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#issuecomment-1081016886
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -86,6 +86,41 @@ stdenv.mkDerivation rec {
-> [...]
-> +    pushd ../autotest
-> +    # something has made files here read-only by this point
-> +    chmod -R u+w .
-> +
-> +    export HOME=$(mktemp -d)
-> +    export PYTHONPATH="$out/${pythonPackages.python.sitePackages}:$PYTHONPATH"
-> +  '';
-> +  installCheckInputs = with pythonPackages; [
+> Acutally you don't need to change anything. Just amending without any changes generates a new hash and that is the only thing we need.
 
-No. Not by default and looks like it gets overridden when this is included in a `pythonPackages`.
+Oh right, because of the commit date.  Thanks, I hadn't thought of that.
 
-It's not something I've changed anyway, and not something I particularly want to go screwing with.
+> LGTM but I would like another person to take a look.
+
+Cool; since you know the community better than I do could you suggest somebody to ping?  The package lists @cstrahan as maintainer, so I guess that person is a good start.
+
+Is there some way for me to add people to the "reviews requested from" list?   Or do I need superGithubPowers to do that?
