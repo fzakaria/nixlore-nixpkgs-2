@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.fiat-p256: remove at 0.2.1
-Date: Mon, 28 Mar 2022 12:21:02 +0000
-Message-ID: <166071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.fiat-p256: remove at 0.2.1
+Date: Mon, 28 Mar 2022 12:21:03 +0000
+Message-ID: <166071.patch.17840c9ad309@nixpkgs.nixlore.dev>
+In-Reply-To: <166071@nixpkgs.nixlore.dev>
+References: <166071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166071/commits/17840c9ad309c8e2d27f99c55189a479534cc64d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +16,61 @@ Upstream has deprecated the package and we no longer depend on it for
 anything:
 
 > Archived, now integrated into mirage-crypto-ec (please use that and report issues there)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166071
-base-commit: a63a39e23873d5d72753ff12bb418cb7e470790c
+ .../ocaml-modules/fiat-p256/default.nix       | 33 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/fiat-p256/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/fiat-p256/default.nix b/pkgs/development/ocaml-modules/fiat-p256/default.nix
+deleted file mode 100644
+index c979fe682d3e..000000000000
+--- a/pkgs/development/ocaml-modules/fiat-p256/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, buildDunePackage, fetchurl, alcotest, asn1-combinators, benchmark
+-, bigarray-compat, cstruct, eqaf, hex, ppx_deriving_yojson, rresult
+-, stdlib-shims, yojson, dune-configurator }:
+-
+-buildDunePackage rec {
+-  pname = "fiat-p256";
+-  version = "0.2.1";
+-  useDune2 = true;
+-
+-  src = fetchurl {
+-    url = "https://github.com/mirage/fiat/releases/download/v${version}/${pname}-v${version}.tbz";
+-    sha256 = "0086h9qkvnqfm8acrxqbki54z619nj73x7f0d01v5vg2naznx7w9";
+-  };
+-
+-  # Make tests compatible with alcotest 1.4.0
+-  postPatch = ''
+-    substituteInPlace test/wycheproof/test.ml --replace \
+-      'Printf.ksprintf Alcotest.fail' 'Printf.ksprintf (fun s -> Alcotest.fail s)'
+-  '';
+-
+-  buildInputs = [ dune-configurator ];
+-  propagatedBuildInputs = [ bigarray-compat cstruct eqaf hex ];
+-  checkInputs = [ alcotest asn1-combinators benchmark
+-                  ppx_deriving_yojson rresult stdlib-shims yojson ];
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    description = "Primitives for Elliptic Curve Cryptography taken from Fiat";
+-    homepage = "https://github.com/mirage/fiat";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ sternenseemann ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 08641cc5caa1..880048ebc58e 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -413,8 +413,6 @@ let
+       inherit (pkgs) ffmpeg;
+     };
+ 
+-    fiat-p256 = callPackage ../development/ocaml-modules/fiat-p256 { };
+-
+     fileutils = callPackage ../development/ocaml-modules/fileutils { };
+ 
+     findlib = callPackage ../development/tools/ocaml/findlib { };
