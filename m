@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jan-kouba" <jan-kouba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyroute2-protocols: 0.6.7 -> 0.6.8
-Date: Mon, 28 Mar 2022 19:52:56 +0000
-Message-ID: <163962.closed.1648497176@nixpkgs.nixlore.dev>
-In-Reply-To: <163962@nixpkgs.nixlore.dev>
-References: <163962@nixpkgs.nixlore.dev>
+Subject: Re: Tomcat service does not set user group properly
+Date: Mon, 28 Mar 2022 20:56:10 +0000
+Message-ID: <163682.c1081135118@nixpkgs.nixlore.dev>
+In-Reply-To: <163682@nixpkgs.nixlore.dev>
+References: <163682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163682#issuecomment-1081135118
+X-GitHub-Login: jan-kouba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This seems to be fixed now.
