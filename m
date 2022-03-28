@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pep257: rename to pydocstyle, python3Packages.pytest-pep257: abandoned by upstream
-Date: Mon, 28 Mar 2022 18:32:14 +0000
-Message-ID: <162222.c1081000594@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 18:49:42 +0000
+Message-ID: <162222.c1081016124@nixpkgs.nixlore.dev>
 In-Reply-To: <162222@nixpkgs.nixlore.dev>
 References: <162222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#issuecomment-1081000594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#issuecomment-1081016124
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you not
-
-Doesn't make sense to keep broken and unmaintained packages. `pytest-pep257` can be re-added as soon upstream start supporting `pydocstyle`.
+The comment was I think pointed at you notifying basically all Nixpkgs maintainers for review on this PR which generates a lot of noise
