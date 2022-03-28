@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
-Date: Mon, 28 Mar 2022 11:17:28 +0000
-Message-ID: <165746.r922987060@nixpkgs.nixlore.dev>
-In-Reply-To: <165746@nixpkgs.nixlore.dev>
-References: <165746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.invocations: init at 2.6.0
+Date: Mon, 28 Mar 2022 11:23:16 +0000
+Message-ID: <165911.c1080528848@nixpkgs.nixlore.dev>
+In-Reply-To: <165911@nixpkgs.nixlore.dev>
+References: <165911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#pullrequestreview-922987060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165911#issuecomment-1080528848
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-LGTM but I would like another person to take a look.
+Result of `nixpkgs-review pr 165911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+4 packages built:
+
+- python310Packages.invocations
+- python310Packages.releases
+- python39Packages.invocations
+- python39Packages.releases
