@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.tensorflow-tensorboard` build failure on x86_64-linux as of `390ace73`
-Date: Mon, 28 Mar 2022 07:04:42 +0000
-Message-ID: <166020.c1080274536@nixpkgs.nixlore.dev>
-In-Reply-To: <166020@nixpkgs.nixlore.dev>
-References: <166020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elkm1-lib: 1.2.0 -> 1.2.1
+Date: Mon, 28 Mar 2022 07:07:18 +0000
+Message-ID: <166040.c1080276577@nixpkgs.nixlore.dev>
+In-Reply-To: <166040@nixpkgs.nixlore.dev>
+References: <166040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166020#issuecomment-1080274536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166040#issuecomment-1080276577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #165983 also caused a bunch of breakages according to [#165983 (comment)](https://github.com/NixOS/nixpkgs/pull/165983#issuecomment-1080033458). So we'll have to see if things are still broken after #166027.
+Result of `nixpkgs-review pr 166040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thats also not true. My network flaked again and all the failures in there build manually just fine.
+  3 packages built:
+
+- home-assistant-component-tests.elkm1
+- python310Packages.elkm1-lib
+- python39Packages.elkm1-lib
