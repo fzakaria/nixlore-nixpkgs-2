@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 8.0.0 -> 9.0.2
-Date: Mon, 28 Mar 2022 06:55:18 +0000
-Message-ID: <166039.c1080267720@nixpkgs.nixlore.dev>
-In-Reply-To: <166039@nixpkgs.nixlore.dev>
-References: <166039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_cstubs: 0.6.1.2 -> 0.7.0
+Date: Mon, 28 Mar 2022 06:55:43 +0000
+Message-ID: <165658.c1080267992@nixpkgs.nixlore.dev>
+In-Reply-To: <165658@nixpkgs.nixlore.dev>
+References: <165658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166039#issuecomment-1080267720
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165658#issuecomment-1080267992
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.minecraft_server
-- mcstatus (python39Packages.mcstatus)
-- python310Packages.mcstatus
+@SuperSandro2000 I amended and pushed so now it's triggered (sorry for the ping spam)
