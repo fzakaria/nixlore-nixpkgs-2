@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reicast: remove && flycast: init at 1.2
-Date: Mon, 28 Mar 2022 15:01:31 +0000
-Message-ID: <163209.c1080765572@nixpkgs.nixlore.dev>
-In-Reply-To: <163209@nixpkgs.nixlore.dev>
-References: <163209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-java-format: 1.14.0 -> 1.15.0
+Date: Mon, 28 Mar 2022 15:02:06 +0000
+Message-ID: <163283.merged.1648479726@nixpkgs.nixlore.dev>
+In-Reply-To: <163283@nixpkgs.nixlore.dev>
+References: <163283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163209#issuecomment-1080765572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163283
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 7dc94c53067b0e21a4c2fdb4d91387efae8436c4.
