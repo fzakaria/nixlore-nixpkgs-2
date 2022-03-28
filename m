@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove Python2 dependencies from nixos/gnome
-Date: Mon, 28 Mar 2022 12:38:18 +0000
-Message-ID: <165868.merged.1648471098@nixpkgs.nixlore.dev>
-In-Reply-To: <165868@nixpkgs.nixlore.dev>
-References: <165868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux kernels 2022-03-28
+Date: Mon, 28 Mar 2022 12:43:11 +0000
+Message-ID: <166051.merged.1648471391@nixpkgs.nixlore.dev>
+In-Reply-To: <166051@nixpkgs.nixlore.dev>
+References: <166051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166051
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44fe73efbef1f2e3e2c71632bfe6b39110d3f745.
+Merged into master as a6831e86886bf82a1adb8d5e7bcad39a50fc893a.
