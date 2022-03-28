@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiogithubapi: 22.2.4 -> 22.3.1
+Subject: Re: [PATCH 0/1] [21.11] nixos/default.nix: Use extendModules
 Date: Mon, 28 Mar 2022 22:40:57 +0000
-Message-ID: <166129.merged.1648507257@nixpkgs.nixlore.dev>
-In-Reply-To: <166129@nixpkgs.nixlore.dev>
-References: <166129@nixpkgs.nixlore.dev>
+Message-ID: <166148.r923832961@nixpkgs.nixlore.dev>
+In-Reply-To: <166148@nixpkgs.nixlore.dev>
+References: <166148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166129
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166148#pullrequestreview-923832961
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5454a36f2fedf1e40363f2fba35bdec084df470.
+Approved.
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-166148]$ nix-build ./nixpkgs/nixos/release.nix -A iso_minimal.x86_64-linux
+/nix/store/xqxpngj33zaxd6vcqz8v8pdanx64sz2k-nixos-minimal-21.11beta333507.8bcc413-x86_64-linux.iso
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
