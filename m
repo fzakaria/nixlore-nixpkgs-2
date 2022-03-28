@@ -1,19 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] pdns-recursor: 4.5.7 -> 4.5.8
-Date: Mon, 28 Mar 2022 15:28:56 +0000
-Message-ID: <166095.r923338269@nixpkgs.nixlore.dev>
-In-Reply-To: <166095@nixpkgs.nixlore.dev>
-References: <166095@nixpkgs.nixlore.dev>
+Subject: Package Request: Ada Language Server & Related Tooling
+Date: Mon, 28 Mar 2022 15:35:15 +0000
+Message-ID: <166098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166095#pullrequestreview-923338269
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166098
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+The Ada programming language is severely lacking in packaging for Nix. A good early target is to get the Ada Language Server running, since it allows development in Ada on NixOS and provides a baseline set of things to package (Alire also needs to be packaged at some point, but that’s for a future issue).
 
-Tests are looking fine.
+**Metadata**
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+* homepage URL: https://github.com/AdaCore/ada_language_server
+* source URL: https://github.com/AdaCore/ada_language_server
+* license: GPL 3.0
+* platforms: unix/linux/darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166098
