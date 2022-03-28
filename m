@@ -1,16 +1,27 @@
-From: "SebastienWae" <SebastienWae@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom-sta fails to build
-Date: Mon, 28 Mar 2022 07:21:59 +0000
-Message-ID: <166035.c1080289371@nixpkgs.nixlore.dev>
-In-Reply-To: <166035@nixpkgs.nixlore.dev>
-References: <166035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] nix_2_7: init
+Date: Mon, 28 Mar 2022 07:37:25 +0000
+Message-ID: <165847.rc836133042@nixpkgs.nixlore.dev>
+In-Reply-To: <165847.rc835777797@nixpkgs.nixlore.dev>
+References: <165847@nixpkgs.nixlore.dev> <165847.rc835777797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166035#issuecomment-1080289371
-X-GitHub-Login: SebastienWae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165847#discussion_r836133042
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but I no longer have a machine that uses that driver, but it looks like it's broken with linux 5.17.
-Here is the patch used by Arch: https://github.com/archlinux/svntogit-community/blob/packages/broadcom-wl-dkms/trunk/012-linux517.patch
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -273,4 +273,33 @@ in rec {
+> [...]
+>  
+> +  nix_2_6 = lib.lowPrio (callPackage common rec {
+> +    pname = "nix";
+> +    version = "2.6.1";
+> +    src = fetchFromGitHub {
+> +      owner = "NixOS";
+> +      repo = "nix";
+> +      rev = "2.6.1";
+
+I did, oops...
