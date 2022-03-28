@@ -1,56 +1,29 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
-Date: Mon, 28 Mar 2022 16:10:42 +0000
-Message-ID: <165978.c1080842332@nixpkgs.nixlore.dev>
-In-Reply-To: <165978@nixpkgs.nixlore.dev>
-References: <165978@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 16:17:45 +0000
+Message-ID: <165978.rc836611524@nixpkgs.nixlore.dev>
+In-Reply-To: <165978.patch.ed47d92c53de@nixpkgs.nixlore.dev>
+References: <165978@nixpkgs.nixlore.dev> <165978.patch.ed47d92c53de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#issuecomment-1080842332
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836611524
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I hope this is what you were after.
-Generated list looks like this (let's hope the code block prevents pings):
-```
-$ scripts/feature-freeze-teams.pl
-GitHub username: dasJ
-GitHub personal access token (no echo):
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -3,12 +3,19 @@
+> [...]
+>      };
+>  
+>    where
+>  
+>    - `members` is the list of maintainers belonging to the group,
+>    - `scope` describes the scope of the group.
+> +  - `shortName` short human-readable name
+> +  - `featureFreezePing` will ping this team during the Feature Freeze announcements on releases (requires a `shortName`!)
 
-PostgreSQL: @thoughtpolice
-Cleanup: @ajs124
-C: @matthewbauer @mic92
-Docs: @NixOS/nixos-release-managers
-PHP: @NixOS/php @ma27
-Erlang: @NixOS/beam
-Python: @fridh @mweinelt @jonringer
-Podman: @NixOS/podman
-Coq: @CohenCyril @Zimmi48 @siraben @vbgl
-Darwin: @NixOS/darwin-maintainers
-Go: @c00w @cstrahan @Frostman @kalbasit @mic92 @orivej @rvolosatovs @zowoq
-DockerTools: @roberth @utdemir
-NixOS Modules / internals: @ericson2314 @infinisil @alyssais @roberth
-Rust: @andir @lnl7 @mic92 @zowoq
-Marketing: @garbas @tomberek
-Blockchains: @mmahut @RaghavSood
-Emacs: @adisbladis
-Haskell: @NixOS/haskell
-Everyone else: @NixOS/nixpkgs-committers @NixOS/release-engineers
-NixOS tests: @tfc
-Docs: @ryantm
-gnome: @NixOS/gnome @dasj19 @maxeaubrey
-Perl: @stigtsp
-systemd: @NixOS/systemd
-Mobile: @samueldr
-Pantheon: @NixOS/pantheon
-Vim/Neovim: @jonringer @softinio @teto
-Ruby: @marsam
-Dhall: @Gabriel439 @ehmry
-Cinnamon: @mkg20001
-R: @bcdarwin @jbedo
-Nix/nix-cli ecosystem: @Profpatsch @edolstra @grahamc @nbp
-Qt / KDE: @NixOS/qt-kde
-Bazel: @mboes @marsam @uri-canva @avdv @olebedev @groodt @aherrmann @ylecornec
-```
+> (requires a `shortName`!)
+
+now always required
