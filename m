@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ablog: init at 0.10.23
-Date: Mon, 28 Mar 2022 11:21:52 +0000
-Message-ID: <165187.merged.1648466512@nixpkgs.nixlore.dev>
-In-Reply-To: <165187@nixpkgs.nixlore.dev>
-References: <165187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: cleanup old throw aliases
+Date: Mon, 28 Mar 2022 11:25:48 +0000
+Message-ID: <165550.merged.1648466748@nixpkgs.nixlore.dev>
+In-Reply-To: <165550@nixpkgs.nixlore.dev>
+References: <165550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165550
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 528edfe5ecdad62d302320bd655885de32c38bc6.
+Merged into master as fd79a3b8b83c204fdf0f76e2f82aca8a8fa080da.
