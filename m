@@ -1,43 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gsettings-desktop-schemas: Improve comments
-Date: Mon, 28 Mar 2022 15:06:56 +0000
-Message-ID: <166094.patch.2aaccf832dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <166094@nixpkgs.nixlore.dev>
-References: <166094@nixpkgs.nixlore.dev>
+Subject: Re: breitbandmessung build fails due to missing command: autoPatchelfFile
+Date: Mon, 28 Mar 2022 15:08:49 +0000
+Message-ID: <166086.c1080774376@nixpkgs.nixlore.dev>
+In-Reply-To: <166086@nixpkgs.nixlore.dev>
+References: <166086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166094/commits/2aaccf832dbeb289469313fca8a988b2bec11ef7
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166086#issuecomment-1080774376
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/gsettings-desktop-schemas/default.nix   | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+I'm not entirely sure, but I just replaced `autoPatchelfFile` with `autoPatchelf` without any other changes, and it still seems to build (in an older nixpkgs version before that python rewrite).
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index 415768dfa5b5..acc143cd5566 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -39,12 +39,17 @@ stdenv.mkDerivation rec {
-     patchShebangs build-aux/meson/post-install.py
-   '';
- 
--  # meson installs the schemas to share/glib-2.0/schemas
--  # We add the override file there too so it will be compiled and later moved by
--  # glib's setup hook.
-   preInstall = ''
-+    # Meson installs the schemas to share/glib-2.0/schemas
-+    # We add the override file there too so it will be compiled and later moved by
-+    # glib's setup hook.
-     mkdir -p $out/share/glib-2.0/schemas
-     cat - > $out/share/glib-2.0/schemas/remove-backgrounds.gschema.override <<- EOF
-+      # These paths are supposed to refer to gnome-backgrounds
-+      # but since we do not use FHS, they are broken.
-+      # And we do not want to hardcode the correct paths
-+      # since then every GTK app would pull in gnome-backgrounds.
-+      # Let’s just override the broken paths so that people are not confused.
-       [org.gnome.desktop.background]
-       picture-uri='''
-       picture-uri-dark='''
+On the latest nixpkgs master, I can get the build working with:
+```patch
+- autoPatchelfFile $out/opt/Breitbandmessung/breitbandmessung
++ autoPatchelf $out/opt/Breitbandmessung
+```
+
+Now the GUI shows a curious error, though:
+> Da ist etwas schiefgelaufen...
+> Ihr Betriebssystem wird von dieser Anwendung nicht unterstützt
+
+which roughly translates to:
+> Something went wrong...
+> Your operating system isn't supported by this application.
+
+I get the same error when I try to run `breitbandmessung` from an older nixpkgs state that still has `autoPatchelfFile`, though.
+So, it doesn't seem related to the patchelf change.
