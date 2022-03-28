@@ -1,41 +1,85 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zpool-auto-expand-partitions: init at 0.1.0, update auto-expand service
-Date: Mon, 28 Mar 2022 19:39:59 +0000
-Message-ID: <166130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zpool-auto-expand-partitions: init at 0.1.0
+Date: Mon, 28 Mar 2022 19:40:00 +0000
+Message-ID: <166130.patch.16543b630a58@nixpkgs.nixlore.dev>
+In-Reply-To: <166130@nixpkgs.nixlore.dev>
+References: <166130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130/commits/16543b630a58e4b4c0100d130d72a8c5b25fac8f
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Replace the not-very-good auto expand service we have with zpool-auto-expand-partitions, which will also auto-expand underlying partitions.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166130
-base-commit: edf80030dcc38f0b07db93b9dd6fc6a3d37950fd
+ .../zpool-auto-expand-partitions/default.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix
+
+diff --git a/pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix b/pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix
+new file mode 100644
+index 000000000000..afafbca58baf
+--- /dev/null
++++ b/pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix
+@@ -0,0 +1,46 @@
++{ rustPlatform
++, cloud-utils
++, fetchFromGitHub
++, lib
++, llvmPackages
++, pkg-config
++, util-linux
++, zfs
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "zpool-auto-expand-partitions";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "DeterminateSystems";
++    repo = "zpool-auto-expand-partitions";
++    rev = "v${version}";
++    hash = "sha256-LA6YO6vv7VCXwFfayQVxVR80niSCo89sG0hqh0wDEh8=";
++  };
++
++  cargoHash = "sha256-5v0fqp8aro+QD/f5VudMREc8RvKQapNAoArcCKMN1Sw=";
++
++  preBuild = ''
++    substituteInPlace src/grow.rs \
++      --replace '"growpart"' '"${cloud-utils}/bin/growpart"'
++    substituteInPlace src/lsblk.rs \
++      --replace '"lsblk"' '"${util-linux}/bin/lsblk"'
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    util-linux
++    zfs
++  ];
++
++  meta = with lib; {
++    description = "A tool that aims to expand all partitions in a specified zpool to fill the available space";
++    homepage = "https://github.com/DeterminateSystems/zpool-auto-expand-partitions";
++    license = licenses.asl20;
++    maintainers = teams.determinatesystems.members;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d640c6b1ac2..92ecf9691692 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11619,6 +11619,8 @@ with pkgs;
+ 
+   zfsnap = callPackage ../tools/backup/zfsnap { };
+ 
++  zpool-auto-expand-partitions = callPackage ../tools/filesystems/zpool-auto-expand-partitions { };
++
+   zile = callPackage ../applications/editors/zile { };
+ 
+   zinnia = callPackage ../tools/inputmethods/zinnia { };
