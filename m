@@ -1,21 +1,24 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Hydra updates
-Date: Mon, 28 Mar 2022 20:41:12 +0000
-Message-ID: <160202.c1081120779@nixpkgs.nixlore.dev>
-In-Reply-To: <160202@nixpkgs.nixlore.dev>
-References: <160202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_41_=E2=86=92_42?=
+Date: Mon, 28 Mar 2022 23:21:10 +0000
+Message-ID: <160343.rc836929023@nixpkgs.nixlore.dev>
+In-Reply-To: <160343.patch.7addb1c0ec25@nixpkgs.nixlore.dev>
+References: <160343@nixpkgs.nixlore.dev> <160343.patch.7addb1c0ec25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160202#issuecomment-1081120779
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160343#discussion_r836929023
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally got this building (was having some issues with something nvidia related, not sure why it started building fine all of a sudden).
+> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+> @@ -547,7 +496,6 @@ in
+>        programs.file-roller.enable = notExcluded pkgs.gnome.file-roller;
+>        programs.geary.enable = notExcluded pkgs.gnome.geary;
+>        programs.gnome-disks.enable = notExcluded pkgs.gnome.gnome-disk-utility;
+> -      programs.gnome-terminal.enable = notExcluded pkgs.gnome.gnome-terminal;
 
-Everything seems to be fine on first glance, started a rebuild of something and that seemed to work fine. No obvious issues otherwise. Will keep this running for a while and report back if I see anything problematic.
+This has the side effect of disabling `programs.bash.vteIntegration` and `programs.zsh.vteIntegration`, which should ideally still be enabled for gnome-console.
 
-Thanks for working on this!
-
-Edit: been running this for 6 days now and I haven't seen issues. So LGTM.
+#166156
