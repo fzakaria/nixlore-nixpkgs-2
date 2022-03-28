@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.asyncstdlib: 3.10.3 -> 3.10.4
-Date: Mon, 28 Mar 2022 14:58:36 +0000
-Message-ID: <166091.patch.2f2049b1fd78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.asyncstdlib: update ordering
+Date: Mon, 28 Mar 2022 14:58:37 +0000
+Message-ID: <166091.patch.6d90a2cbf1c5@nixpkgs.nixlore.dev>
 In-Reply-To: <166091@nixpkgs.nixlore.dev>
 References: <166091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166091/commits/2f2049b1fd78bff3395c823baf91da815ddcc116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166091/commits/6d90a2cbf1c500ada84f03f4c3425a8fbfaf3e3f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asyncstdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asyncstdlib/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index ee261946a1ec..5e65dbc02da2 100644
+index 5e65dbc02da2..47cd54405f86 100644
 --- a/pkgs/development/python-modules/asyncstdlib/default.nix
 +++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -8,7 +8,7 @@
- 
+@@ -9,14 +9,15 @@
  buildPythonPackage rec {
    pname = "asyncstdlib";
--  version = "3.10.3";
-+  version = "3.10.4";
-   disabled = pythonOlder "3.7";
+   version = "3.10.4";
+-  disabled = pythonOlder "3.7";
    format = "flit";
  
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
      owner = "maxfischer2781";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-Q547XKsn4/U7XbDhZADF4qPpFxAGPmv9bAXSQZnNUIo=";
-+    sha256 = "sha256-zPWXI5iHMCkSVjyNRcXplTadobYCeMv3Unjt+QVF8D8=";
+-    sha256 = "sha256-zPWXI5iHMCkSVjyNRcXplTadobYCeMv3Unjt+QVF8D8=";
++    hash = "sha256-zPWXI5iHMCkSVjyNRcXplTadobYCeMv3Unjt+QVF8D8=";
    };
  
    propagatedBuildInputs = [
+@@ -27,7 +28,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "asyncstdlib" ];
++  pythonImportsCheck = [
++    "asyncstdlib"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library that extends the Python asyncio standard library";
