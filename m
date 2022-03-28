@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: use system libgit2
-Date: Mon, 28 Mar 2022 15:10:07 +0000
-Message-ID: <165959.merged.1648480207@nixpkgs.nixlore.dev>
-In-Reply-To: <165959@nixpkgs.nixlore.dev>
-References: <165959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
+Date: Mon, 28 Mar 2022 15:16:05 +0000
+Message-ID: <165846.rc836547718@nixpkgs.nixlore.dev>
+In-Reply-To: <165846.rc835927951@nixpkgs.nixlore.dev>
+References: <165846@nixpkgs.nixlore.dev> <165846.rc835927951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r836547718
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e486b7da5a90e58075beab85691209d8312ea46.
+> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  configureFlags = [
+> +    "--with-vpnc-script=${vpnc-scripts}/bin/vpnc-script"
+> +    "--disable-nls"
+> +    "--without-openssl-version-check"
+> +  ];
+> +
+> +  buildInputs = [ gmp libxml2 stoken zlib (if useOpenSSL then openssl else gnutls) ]
+> +    ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.PCSC;
+
+PCSC should be in the inputs and inherited from darwin.
