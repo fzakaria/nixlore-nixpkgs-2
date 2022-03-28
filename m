@@ -1,20 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: breitbandmessung build fails due to missing command: autoPatchelfFile
-Date: Mon, 28 Mar 2022 15:21:10 +0000
-Message-ID: <166086.c1080789511@nixpkgs.nixlore.dev>
-In-Reply-To: <166086@nixpkgs.nixlore.dev>
-References: <166086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.11] pdns-recursor: apply CVE-2022-27227 patch
+Date: Mon, 28 Mar 2022 15:21:56 +0000
+Message-ID: <166077.c1080790475@nixpkgs.nixlore.dev>
+In-Reply-To: <166077@nixpkgs.nixlore.dev>
+References: <166077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166086#issuecomment-1080789511
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166077#issuecomment-1080790475
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The runtime error is probably related to:
-https://github.com/NixOS/nixpkgs/blob/e8ed7bf5202d9117a06f8f85844cc3b3c260fc78/pkgs/applications/networking/breitbandmessung/default.nix#L37-L48
-
-https://github.com/NixOS/nixpkgs/blob/e8ed7bf5202d9117a06f8f85844cc3b3c260fc78/pkgs/applications/networking/breitbandmessung/default.nix#L106-L107
-
-Perhaps @B4dM4n has some insight as to why this stopped working.
+Superseded by #166095.
