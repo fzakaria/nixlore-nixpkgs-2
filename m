@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 98.0b5 -> 99.0b6
-Date: Mon, 28 Mar 2022 01:15:07 +0000
-Message-ID: <165153.merged.1648430107@nixpkgs.nixlore.dev>
-In-Reply-To: <165153@nixpkgs.nixlore.dev>
-References: <165153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 2.3.0 -> 3.0.0
+Date: Mon, 28 Mar 2022 01:36:40 +0000
+Message-ID: <165383.merged.1648431400@nixpkgs.nixlore.dev>
+In-Reply-To: <165383@nixpkgs.nixlore.dev>
+References: <165383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165153
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165383
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61acf3518d197e033a8211234d7aa2a4e826f521.
+Merged into master as 3390840cd3dcd0aa6449567621a1ed23675777a1.
