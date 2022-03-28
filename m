@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glib: Add support for GNOME Console
-Date: Mon, 28 Mar 2022 10:50:06 +0000
-Message-ID: <165975.c1080495390@nixpkgs.nixlore.dev>
-In-Reply-To: <165975@nixpkgs.nixlore.dev>
-References: <165975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-2-init: Clean up legacy commands
+Date: Mon, 28 Mar 2022 10:59:02 +0000
+Message-ID: <165684.rc836303647@nixpkgs.nixlore.dev>
+In-Reply-To: <165684.rc835889757@nixpkgs.nixlore.dev>
+References: <165684@nixpkgs.nixlore.dev> <165684.rc835889757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165975#issuecomment-1080495390
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165684#discussion_r836303647
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with the following fish script and your [desktop file](https://github.com/NixOS/nixpkgs/pull/165975#issuecomment-1080124826), it seems all tested emulators support argument per argument, only KGX needs the whole command as a single argument.
+> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+> @@ -100,5 +100,22 @@ in
+> [...]
+> +      "L  /var/lock                          -    -    -    - ../run/lock"
+> +      # Boot-time cleanup
+> +      "R! /etc/group.lock                    -    -    -    - -"
+> +      "R! /etc/passwd.lock                   -    -    -    - -"
+> +      "R! /etc/shadow.lock                   -    -    -    - -"
+> +      "R! /etc/mtab*                         -    -    -    - -"
+> +      "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
+> +      "R! /nix/var/nix/temproots             -    -    -    - -"
 
-```fish
-for termpkg in gnome.gnome-terminal mate.mate-terminal xfce.xfce4-terminal gnome-console tilix libsForQt5.konsole xterm
-echo Testing $termpkg
-env PATH=(nix-build -A bash)/bin:(nix-build -A coreutils)/bin:(nix-build -A $termpkg)/bin (nix-build https://github.com/jtojnar/nixpkgs/archive/glib-gnome-console.tar.gz -A glib.bin)/bin/gio launch ~/.local/share/applications/test.desktop
-read foo --prompt-str="Enter to continue"
-end
-```
+Okay, and that unit seems to have something preventing it from running twice, even if our activation script would get it right. Brr.
