@@ -1,26 +1,22 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
-Date: Mon, 28 Mar 2022 16:18:57 +0000
-Message-ID: <165978.rc836612591@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 16:19:35 +0000
+Message-ID: <165978.rc836613151@nixpkgs.nixlore.dev>
 In-Reply-To: <165978.patch.ed47d92c53de@nixpkgs.nixlore.dev>
 References: <165978@nixpkgs.nixlore.dev> <165978.patch.ed47d92c53de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836612591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836613151
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -122,7 +258,12 @@ with lib.maintainers; {
->        dasj19
->        maxeaubrey
+> @@ -143,6 +289,7 @@ with lib.maintainers; {
+>        mic92
 >      ];
-> +    githubTeams = [
-> +      "gnome"
-> +    ];
->      scope = "Maintain GNOME desktop environment and platform.";
-> +    shortName = "gnome";
+>      scope = "Maintain the Home Assistant ecosystem";
+> +    shortName = "Homeassistant";
 
-Should be written in all-caps.
+“Home Assistant”?
