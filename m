@@ -1,17 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mautrix: 0.14.10 -> 0.15.5
-Date: Mon, 28 Mar 2022 16:40:43 +0000
-Message-ID: <166099.c1080890023@nixpkgs.nixlore.dev>
-In-Reply-To: <166099@nixpkgs.nixlore.dev>
-References: <166099@nixpkgs.nixlore.dev>
+Subject: pakcs: 2.2.1 -> 3.4.2
+Date: Mon, 28 Mar 2022 16:44:03 +0000
+Message-ID: <166108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166099#issuecomment-1080890023
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166108
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm I guess it's a bug in the bot that https://github.com/NixOS/nixpkgs/pull/166024 (python39Packages.mautrix: 0.14.10 -> 0.15.4) is still open, but these keep getting recreated, right?
+###### Checklist
 
-Anyways, @sumnerevans please don't close that one!
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: pakcs
+
+current version: 2.2.1
+desired version: 3.4.2
+
+When updating, it should also be checked if it builds with GHC 9.0 now.
+
+###### Notify maintainers
+
+`kkallio`, no GitHub username available.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166108
