@@ -1,15 +1,26 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nftables module: absorb into firewall module, rename ruleset options
-Date: Mon, 28 Mar 2022 02:26:00 +0000
-Message-ID: <161428.c1080114460@nixpkgs.nixlore.dev>
-In-Reply-To: <161428@nixpkgs.nixlore.dev>
-References: <161428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffpass: init at 0.5.0
+Date: Mon, 28 Mar 2022 07:15:46 +0000
+Message-ID: <161195.rc836117582@nixpkgs.nixlore.dev>
+In-Reply-To: <161195.rc835904615@nixpkgs.nixlore.dev>
+References: <161195@nixpkgs.nixlore.dev> <161195.rc835904615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161428#issuecomment-1080114460
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161195#discussion_r836117582
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status with this atm? As users do we continue to use `networking.firewall` and expect eventually everything to be moved over? In the mean time, 21.11 exposes `nft` but it still use iptable rules right?
+> diff --git a/pkgs/tools/security/ffpass/default.nix b/pkgs/tools/security/ffpass/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, python37Packages
+> +}:
+> +
+> +python37Packages.callPackage ({ buildPythonPackage }:
+> +  buildPythonPackage rec {
+
+Sorry, I will clean this up.
