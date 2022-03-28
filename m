@@ -1,44 +1,61 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.cmdliner: Use the upstream Makefile build rules
-Date: Mon, 28 Mar 2022 22:38:16 +0000
-Message-ID: <166150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.cmdliner: remove at 1.0.2
+Date: Mon, 28 Mar 2022 22:38:17 +0000
+Message-ID: <166150.patch.4dd1ffb3185b@nixpkgs.nixlore.dev>
+In-Reply-To: <166150@nixpkgs.nixlore.dev>
+References: <166150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166150/commits/4dd1ffb3185bbc5f360c89584adae20afa3cce79
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-According to
-https://github.com/dbuenzli/cmdliner/pull/147#issuecomment-1081168328,
-the topkg build is deprecated.  Switch to the new recommended build instructions.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove a legacy version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166150
-base-commit: d240ca09aa43b3650da8b5b5ebc77053e7ecbaf6
+ .../ocaml-modules/cmdliner/default.nix        | 23 ++++---------------
+ 1 file changed, 4 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+index 9536cc25290e..c110425269c9 100644
+--- a/pkgs/development/ocaml-modules/cmdliner/default.nix
++++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
+@@ -1,33 +1,18 @@
+ { lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
+ 
+-let
+-  pname = "cmdliner";
+-in
+-
+-assert lib.versionAtLeast ocaml.version "4.01.0";
+-
+-let param =
+-  if lib.versionAtLeast ocaml.version "4.03" then {
+-    version = "1.0.4";
+-    sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
+-  } else {
+-    version = "1.0.2";
+-    sha256 = "18jqphjiifljlh9jg8zpl6310p3iwyaqphdkmf89acyaix0s4kj1";
+-  }
+-; in
++assert (lib.versionAtLeast ocaml.version "4.03");
+ 
+ stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-${pname}-${version}";
+-  inherit (param) version;
++  pname = "cmdliner";
++  version = "1.0.4";
+ 
+   src = fetchurl {
+     url = "https://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
+-    inherit (param) sha256;
++    sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
+   };
+ 
+   nativeBuildInputs = [ ocaml ocamlbuild findlib topkg ];
+   buildInputs = [ topkg ];
+-  propagatedBuildInputs = [ result ];
+ 
+   inherit (topkg) buildPhase installPhase;
+ 
