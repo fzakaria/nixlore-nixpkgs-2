@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: add some reverse dependencies to passthru.tests
-Date: Sun, 27 Mar 2022 14:37:21 +0000
-Message-ID: <159900.merged.1648391841@nixpkgs.nixlore.dev>
-In-Reply-To: <159900@nixpkgs.nixlore.dev>
-References: <159900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.pynina: 0.1.4 -> 0.1.6
+Date: Mon, 28 Mar 2022 19:52:11 +0000
+Message-ID: <159935.closed.1648497131@nixpkgs.nixlore.dev>
+In-Reply-To: <159935@nixpkgs.nixlore.dev>
+References: <159935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159935
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3812e3a10c2173c457bae9ee98e8a8cb527077ae.
+Closed without merging.
