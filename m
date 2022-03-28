@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] strace: 5.16 -> 5.17
-Date: Mon, 28 Mar 2022 06:52:05 +0000
-Message-ID: <166042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 5.16 -> 5.17
+Date: Mon, 28 Mar 2022 06:52:06 +0000
+Message-ID: <165946.c1080265758@nixpkgs.nixlore.dev>
+In-Reply-To: <165946@nixpkgs.nixlore.dev>
+References: <165946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165946#issuecomment-1080265758
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #165946.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/166042
-base-commit: d6778e0b5d608eb6738af2a64e26d99cdc5b9e86
+Successfully created backport PR #166042 for `release-21.11`.
