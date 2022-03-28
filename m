@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] steam: many fixes
-Date: Sun, 27 Mar 2022 19:44:36 +0000
-Message-ID: <157907.c1080005973@nixpkgs.nixlore.dev>
-In-Reply-To: <157907@nixpkgs.nixlore.dev>
-References: <157907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isabelle: make closer to upstream
+Date: Mon, 28 Mar 2022 17:17:45 +0000
+Message-ID: <157629.r923485752@nixpkgs.nixlore.dev>
+In-Reply-To: <157629@nixpkgs.nixlore.dev>
+References: <157629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1080005973
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157629#pullrequestreview-923485752
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > going to attempt to do NixOS/nixpkgs#135024 again, feels more aligned with steam runtime assumptions
-> 
-> @jonringer Are you abandoning this PR for that, or is that just an extra?
+Approved.
 
-I've been slowing cherry-picking these commits into master. Most of the lower-hanging obvious wins have already been merged
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
