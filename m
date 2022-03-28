@@ -1,46 +1,47 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "maxice8" <maxice8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs.paramiko: apply patch to fix usage of dsa keys
-Date: Mon, 28 Mar 2022 12:40:45 +0000
-Message-ID: <166073.patch.fd52fa6faf56@nixpkgs.nixlore.dev>
-In-Reply-To: <166073@nixpkgs.nixlore.dev>
-References: <166073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poco: move openssl to propagatedBuildInputs
+Date: Mon, 28 Mar 2022 12:41:25 +0000
+Message-ID: <166074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166073/commits/fd52fa6faf56145b913e3c5eb340106ec76a1b8d
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166074
+X-GitHub-Login: maxice8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/paramiko/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
-index 0c64f6c30852..aef257fcb4ff 100644
---- a/pkgs/development/python-modules/paramiko/default.nix
-+++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -9,6 +9,7 @@
- , pynacl
- , pytest-relaxed
- , pytestCheckHook
-+, fetchpatch
- }:
- 
- buildPythonPackage rec {
-@@ -48,6 +49,15 @@ buildPythonPackage rec {
-     "paramiko"
-   ];
- 
-+  patches = [
-+    # Fix usage of dsa keys
-+    # https://github.com/paramiko/paramiko/pull/1606/
-+    (fetchpatch {
-+      url = "https://github.com/paramiko/paramiko/commit/18e38b99f515056071fb27b9c1a4f472005c324a.patch";
-+      sha256 = "sha256-bPDghPeLo3NiOg+JwD5CJRRLv2VEqmSx1rOF2Tf8ZDA=";
-+    })
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
+this is required if someone is using Poco::Crypto, see the following
+extract from poco's cmake files:
+```cmake
+include(CMakeFindDependencyMacro)
+find_dependency(PocoFoundation)
+find_dependency(OpenSSL REQUIRED COMPONENTS Crypto)
+include("${CMAKE_CURRENT_LIST_DIR}/PocoCryptoTargets.cmake")
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166074
+base-commit: 44fe73efbef1f2e3e2c71632bfe6b39110d3f745
