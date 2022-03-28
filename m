@@ -1,43 +1,47 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "LutzCle" <LutzCle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atomEnv: remove libgnome-keyring dependency
-Date: Mon, 28 Mar 2022 14:25:33 +0000
-Message-ID: <166084.patch.d76f600c92e9@nixpkgs.nixlore.dev>
-In-Reply-To: <166084@nixpkgs.nixlore.dev>
-References: <166084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zoom-us: 5.9.6.2225 -> 5.10.0.2450
+Date: Mon, 28 Mar 2022 14:27:52 +0000
+Message-ID: <166085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166084/commits/d76f600c92e9a0d58f94267d3bd3e9cc77a3b4ab
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166085
+X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libgnome-keyring has been deprecated for a long time.
-It has been superseded by libsecret, which allows access to not only
-GNOME Keyring secret manager but any other service implementing
-the Secret Service D-Bus API.
+###### Description of changes
 
-And libsecret is already in the dependencies so presumably it is supported.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This PR updates Zoom to the latest version, and fixes the missing dependencies.
+
+However, Zoom fails to run with the message:
+```
+No PulseAudio daemon running, or not running as session daemon.
+```
+Note that I'm testing with PipeWire. Am I missing something?
+
 ---
- pkgs/applications/editors/atom/env.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/atom/env.nix b/pkgs/applications/editors/atom/env.nix
-index d0318319caf8..a5ca5775aae3 100644
---- a/pkgs/applications/editors/atom/env.nix
-+++ b/pkgs/applications/editors/atom/env.nix
-@@ -1,12 +1,12 @@
- { stdenv, lib, zlib, glib, alsa-lib, dbus, gtk3, atk, pango, freetype, fontconfig
--, libgnome-keyring3, gdk-pixbuf, cairo, cups, expat, libgpg-error, nspr
-+, gdk-pixbuf, cairo, cups, expat, libgpg-error, nspr
- , nss, xorg, libcap, systemd, libnotify, libsecret, libuuid, at-spi2-atk
- , at-spi2-core, libdbusmenu, libdrm, mesa
- }:
- 
- let
-   packages = [
--    stdenv.cc.cc zlib glib dbus gtk3 atk pango freetype libgnome-keyring3
-+    stdenv.cc.cc zlib glib dbus gtk3 atk pango freetype
-     fontconfig gdk-pixbuf cairo cups expat libgpg-error alsa-lib nspr nss
-     xorg.libXrender xorg.libX11 xorg.libXext xorg.libXdamage xorg.libXtst
-     xorg.libXcomposite xorg.libXi xorg.libXfixes xorg.libXrandr
+GitHub: https://github.com/NixOS/nixpkgs/pull/166085
+base-commit: 14371cd82c212461ebe6bfef1ce501d226ba9e6b
