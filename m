@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parsec: init at ???
-Date: Mon, 28 Mar 2022 10:14:45 +0000
-Message-ID: <165954.rc836269469@nixpkgs.nixlore.dev>
-In-Reply-To: <165954.rc836269192@nixpkgs.nixlore.dev>
-References: <165954@nixpkgs.nixlore.dev> <165954.rc836269192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.11] strace: 5.16 -> 5.17
+Date: Mon, 28 Mar 2022 10:16:43 +0000
+Message-ID: <166042.merged.1648462603@nixpkgs.nixlore.dev>
+In-Reply-To: <166042@nixpkgs.nixlore.dev>
+References: <166042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165954#discussion_r836269469
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166042
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/parsec/default.nix b/pkgs/applications/misc/parsec/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +, fetchurl
-> +}:
-> +
-> +let
-> +  parsecDrvUsed = if parsecDrv != null then parsecDrv else stdenv.mkDerivation rec {
-> +    name = "parsec-extracted";
-> +    src = fetchurl {
-> +      url = "https://builds.parsecgaming.com/package/parsec-linux.deb"; # Can't seem to find a link to a specific version, hopefully this wont change invalidating the derivation.
-
-See also the fixed comment from AUR.
+Merged into release-21.11 as 4ecbe233957a028441267760f9522952a8aea260.
