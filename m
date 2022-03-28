@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bin-paste: init at 2.0.0
-Date: Mon, 28 Mar 2022 14:58:18 +0000
-Message-ID: <165488.c1080761852@nixpkgs.nixlore.dev>
-In-Reply-To: <165488@nixpkgs.nixlore.dev>
-References: <165488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yuzu-{ea,mainline}: {2557,953} -> {2690,992}
+Date: Mon, 28 Mar 2022 15:05:58 +0000
+Message-ID: <165472.c1080770937@nixpkgs.nixlore.dev>
+In-Reply-To: <165472@nixpkgs.nixlore.dev>
+References: <165472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165488#issuecomment-1080761852
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165472#issuecomment-1080770937
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: I've had to revert [the change from `darwin.apple_sdk.frameworks.Security` to `Security`](https://github.com/NixOS/nixpkgs/pull/165488#discussion_r835904230) as it resulted in errors
+I opened an issue upstream (https://github.com/yuzu-emu/yuzu/issues/8102) to ask about the feasibility of snapshots of the game compatibility database, though we can just include it in nixpkgs for the time being.
 
-You need something similar to the following snippet in all-packages.
-
-```
-qtwebview = callPackage ../modules/qtwebview.nix {
-  inherit (darwin.apple_sdk.frameworks) CoreFoundation WebKit;
-};
-```
-
-> I've renamed the top-level package in nixpkgs to bin-paste, I've left the NixOS service as services.bin though, please let me know if that's alright.
-
-Please update that one, too.
+Also, in the time since you opened this PR, upstream [changed the license to gpl3Plus](https://github.com/yuzu-emu/yuzu/commit/284934ebfdf5e530c960cf69969172ff76f40bea), so this should also be reflected in this update.
