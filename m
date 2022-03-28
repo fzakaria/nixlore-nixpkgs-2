@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "barinov274" <barinov274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiowebostv: 0.1.3 -> 0.2.0
-Date: Mon, 28 Mar 2022 13:53:27 +0000
-Message-ID: <166080.patch.e7aa35ccf1d2@nixpkgs.nixlore.dev>
-In-Reply-To: <166080@nixpkgs.nixlore.dev>
-References: <166080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xash3d: init at 0.19.2
+Date: Mon, 28 Mar 2022 13:57:10 +0000
+Message-ID: <166081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166080/commits/e7aa35ccf1d2f864d022da23661c702a1099e050
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166081
+X-GitHub-Login: barinov274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+I want to add a package. It's xash3d. Nixos users will be able to install xash3d and play half-life. This nix script compiles xash3d and put it in $out/bin. You'll need a "valve" directory next to xash3d binaries to play half-life so this script also creates a symlink to the directory. 
+This package doesn't provide a "valve" directory so you should specify it in installation comand. For example if you have the directory in /home/max/valve then installation command will look like this
+`nix-env --argstr valve "/home/max/valve" -iA xash3d`
+You must specify it as string with argstr because if you specify it like a path nix will create non-writeable directory somewhere in /nix/... with files from your "valve" directory and you won't be able to play because the "valve" directory contains all your saves in 'valve/save' and you won't be able to save the game.
+In the end it should look like this in $out/bin
+`lrwxrwxrwx 1 root root   58 jan  1  1970 valve -> /home/max/valve`
+If you want to start playing just write "xash3d" in terminal after installation.
 
-diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
-index db9fbba25b71..17d6d85c3ce2 100644
---- a/pkgs/development/python-modules/aiowebostv/default.nix
-+++ b/pkgs/development/python-modules/aiowebostv/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiowebostv";
--  version = "0.1.3";
-+  version = "0.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UKDcIo0jhI84WDcSK3fciRqzKjHwbZXkqHjdo7Xt4iE=";
-+    hash = "sha256-A7GiAQIuEXmCfo2pDJESCdAEaLumi1ACXnBMdGKwSvE=";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166081
+base-commit: 7aaef4f8365ab5d6d4188937e8fd26d4a9c7907f
