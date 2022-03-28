@@ -1,35 +1,32 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] nixos/default.nix: Use extendModules
-Date: Mon, 28 Mar 2022 22:19:44 +0000
-Message-ID: <166148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/default.nix: Use extendModules
+Date: Mon, 28 Mar 2022 22:19:45 +0000
+Message-ID: <166148.patch.e613eaa122c9@nixpkgs.nixlore.dev>
+In-Reply-To: <166148@nixpkgs.nixlore.dev>
+References: <166148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166148/commits/e613eaa122c938a7b22174830e6dcd82f0b6b6cf
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 8fd49c116bcd256263c7aad8ca5d4b7fa10d4ca2)
-
-**All good after this cherry-pick**
-
-
-**Prior to this cherry-pick**
-```
-❯ nixos-generate --flake .#blacklion -f iso
-warning: Git tree '/home/blaggacao/src/github.com/omegadilebo/config' is dirty
-warning: Git tree '/home/blaggacao/src/github.com/omegadilebo/config' is dirty
-error: attribute 'extendModules' missing
-
-       at /nix/store/1jm8g1vhr2409fm4kl9cfwy93ks8grv5-nixos-generators/share/nixos-generator/nixos-generate.nix:18:5:
-
-           17|   if flakeUri != null then
-           18|     flakeSystem.extendModules {
-             |     ^
-           19|       modules = [ module formatConfig ];
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166148
-base-commit: 3d5a2e94b1f87d0029af31c282c7fda2392975e5
+ nixos/lib/eval-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 69e0a2afdba3..878beeea0edf 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -61,7 +61,7 @@ in rec {
+     args = extraArgs;
+     specialArgs =
+       { modulesPath = builtins.toString ../modules; } // specialArgs;
+-  }) config options _module type;
++  }) config options _module type extendModules;
+ 
+   # These are the extra arguments passed to every module.  In
+   # particular, Nixpkgs is passed through the "pkgs" argument.
