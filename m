@@ -1,24 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.11] pdns-recursor: apply CVE-2022-27227 patch
-Date: Mon, 28 Mar 2022 14:34:23 +0000
-Message-ID: <166077.rc836501889@nixpkgs.nixlore.dev>
-In-Reply-To: <166077.rc836456245@nixpkgs.nixlore.dev>
-References: <166077@nixpkgs.nixlore.dev> <166077.rc836456245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshuttle: 1.0.5 -> 1.1.0, add SuperSandro2000 as maintainer
+Date: Mon, 28 Mar 2022 14:36:10 +0000
+Message-ID: <166061.r923256306@nixpkgs.nixlore.dev>
+In-Reply-To: <166061@nixpkgs.nixlore.dev>
+References: <166061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166077#discussion_r836501889
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166061#pullrequestreview-923256306
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-> @@ -12,6 +13,14 @@ stdenv.mkDerivation rec {
->      sha256 = "1avvs1wpck0rahx80xnnaw94hdrfbhi1jdvgg1zpac26mzab4kdd";
->    };
->  
-> +  patches = [
-> +    # Patch for CVE-2022-27227
-> +    (fetchpatch {
+Approved.
 
-Unlikely. The more likely situation is that you had something cached for the existing hash.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
