@@ -1,27 +1,26 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: Switch to ManagerEnvironment=
-Date: Mon, 28 Mar 2022 12:39:05 +0000
-Message-ID: <165453.rc836383304@nixpkgs.nixlore.dev>
-In-Reply-To: <165453.rc836295656@nixpkgs.nixlore.dev>
-References: <165453@nixpkgs.nixlore.dev> <165453.rc836295656@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 12:39:40 +0000
+Message-ID: <165453.rc836383843@nixpkgs.nixlore.dev>
+In-Reply-To: <165453.rc836299385@nixpkgs.nixlore.dev>
+References: <165453@nixpkgs.nixlore.dev> <165453.rc836299385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r836383304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r836383843
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
-> @@ -78,12 +73,10 @@ in
-> [...]
-> -        default = "systemd";
-> +        default = "/run/current-system/systemd/lib/systemd/systemd";
->          type = types.str;
->          description = ''
-> -          The program to execute to start systemd. Typically
-> -          <literal>systemd</literal>, which will find systemd in the
-> -          PATH.
-> +          The program to execute to start systemd.
+> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+> @@ -167,10 +167,6 @@ exec 1>&$logOutFd 2>&$logErrFd
+>  exec {logOutFd}>&- {logErrFd}>&-
+>  
+>  
+> -# Start systemd.
+> +# Start systemd in a clean environment.
+>  echo "starting systemd..."
+> -
+> -PATH=/run/current-system/systemd/lib/systemd:@fsPackagesPath@ \
 
-We default it to /run now because I wanted to drop $PATH
+No, I ran the test and it seems to use the compiled-in value
