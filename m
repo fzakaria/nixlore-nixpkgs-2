@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nftables module: absorb into firewall module, rename ruleset options
-Date: Mon, 28 Mar 2022 10:05:18 +0000
-Message-ID: <161428.c1080453141@nixpkgs.nixlore.dev>
-In-Reply-To: <161428@nixpkgs.nixlore.dev>
-References: <161428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-vscode-marketplace, nix-prefetch-openvsx: init at 0.1.0
+Date: Mon, 28 Mar 2022 11:07:21 +0000
+Message-ID: <161369.c1080510336@nixpkgs.nixlore.dev>
+In-Reply-To: <161369@nixpkgs.nixlore.dev>
+References: <161369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161428#issuecomment-1080453141
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161369#issuecomment-1080510336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't put any time into this so far. 21.11 moved to using the nftables kernel infrastructure under the hood, by switching to use `iptables-nft` instead of `iptables`. Please see https://github.com/NixOS/nixpkgs/pull/163454/files#diff-1404042f506a34c18654c39bdd712238b5da2cd65493f5cde0a191ca7968a18eR35.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This means, the `nft` NixOS module currently kinda clashes with the `firewall` one, and everything else installing rules via `nft` commands or `iptables` commands.
+https://discourse.nixos.org/t/in-tree-or-out-of-tree/18389/1
