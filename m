@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget-parser: init at 2.0.0
-Date: Mon, 28 Mar 2022 12:31:51 +0000
-Message-ID: <165945.r923071231@nixpkgs.nixlore.dev>
-In-Reply-To: <165945@nixpkgs.nixlore.dev>
-References: <165945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.napalm: 3.3.1 -> 3.4.0
+Date: Mon, 28 Mar 2022 12:31:57 +0000
+Message-ID: <166031.r923071766@nixpkgs.nixlore.dev>
+In-Reply-To: <166031@nixpkgs.nixlore.dev>
+References: <166031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165945#pullrequestreview-923071231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166031#pullrequestreview-923071766
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should put this into nodePackages?
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>
