@@ -1,43 +1,108 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocaml-ng.ocamlPackages_4_02: clean-up
-Date: Mon, 28 Mar 2022 16:28:42 +0000
-Message-ID: <166107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.bolt: remove at 1.4 (broken with OCaml 4.02)
+Date: Mon, 28 Mar 2022 16:28:43 +0000
+Message-ID: <166107.patch.bcb75f050eac@nixpkgs.nixlore.dev>
+In-Reply-To: <166107@nixpkgs.nixlore.dev>
+References: <166107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166107/commits/bcb75f050eac3df12ff2449163d4e583d011ba7d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Disable or remove packages that are broken with OCaml 4.02.
-
-`uutf` has been broken by #165126, `ocplib-endian` by #165063
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166107
-base-commit: e4b25c3f0a8828e39e6194c3f7b142a937a9d51f
+ .../ocaml-modules/bolt/default.nix            | 69 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 2 files changed, 71 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/bolt/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/bolt/default.nix b/pkgs/development/ocaml-modules/bolt/default.nix
+deleted file mode 100644
+index 46e3b6f16cce..000000000000
+--- a/pkgs/development/ocaml-modules/bolt/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchpatch, ocaml, findlib, ocamlbuild, which, camlp4 }:
+-
+-let inherit (lib) getVersion versionAtLeast; in
+-
+-assert versionAtLeast (getVersion ocaml) "4.00.0";
+-assert versionAtLeast (getVersion findlib) "1.3.3";
+-
+-if versionAtLeast ocaml.version "4.06"
+-then throw "bolt is not available for OCaml ${ocaml.version}"
+-else
+-
+-stdenv.mkDerivation rec {
+-  pname = "bolt";
+-  version = "1.4";
+-
+-  src = fetchurl {
+-    url = "https://forge.ocamlcore.org/frs/download.php/1043/bolt-${version}.tar.gz";
+-    sha256 = "1c807wrpxra9sbb34lajhimwra28ldxv04m570567lh2b04n38zy";
+-  };
+-
+-  nativeBuildInputs = [ ocaml findlib ocamlbuild which camlp4 ];
+-
+-  strictDeps = true;
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/bolt/bolt.1.4/files/opam.patch";
+-      sha256 = "08cl39r98w312sw23cskd5wian6zg20isn9ki41hnbcgkazhi7pb";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    patch myocamlbuild.ml <<EOF
+-70,74c70
+-<         let camlp4of =
+-<           try
+-<             let path_bin = Filename.concat (Sys.getenv "PATH_OCAML_PREFIX") "bin" in
+-<             Filename.concat path_bin "camlp4of"
+-<           with _ -> "camlp4of" in
+----
+->         let camlp4of = "camlp4of" in
+-EOF
+-  '';
+-
+-  # The custom `configure` script does not expect the --prefix
+-  # option. Installation is handled by ocamlfind.
+-  dontAddPrefix = true;
+-  dontAddStaticConfigureFlags = true;
+-  configurePlatforms = [ ];
+-
+-  createFindlibDestdir = true;
+-
+-  buildFlags = [ "all" ];
+-
+-  doCheck = true;
+-  checkTarget = "tests";
+-
+-  meta = with lib; {
+-    homepage = "http://bolt.x9c.fr";
+-    description = "A logging tool for the OCaml language";
+-    longDescription = ''
+-      Bolt is a logging tool for the OCaml language. It is inspired by and
+-      modeled after the famous log4j logging framework for Java.
+-    '';
+-    license = licenses.lgpl3;
+-    platforms = ocaml.meta.platforms or [ ];
+-    maintainers = [ maintainers.jirkamarsik ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 08641cc5caa1..dea7e6ddb764 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -83,8 +83,6 @@ let
+     bls12-381-unix = callPackage ../development/ocaml-modules/bls12-381/unix.nix { };
+     bls12-381-legacy = callPackage ../development/ocaml-modules/bls12-381/legacy.nix { };
+ 
+-    bolt = callPackage ../development/ocaml-modules/bolt { };
+-
+     bos = callPackage ../development/ocaml-modules/bos { };
+ 
+     bz2 = callPackage ../development/ocaml-modules/bz2 { };
