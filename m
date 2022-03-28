@@ -1,61 +1,46 @@
 From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.cmdliner: remove at 1.0.2
-Date: Mon, 28 Mar 2022 22:38:17 +0000
-Message-ID: <166150.patch.4dd1ffb3185b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.cmdliner: use the upstream Makefile build rules
+Date: Mon, 28 Mar 2022 22:38:18 +0000
+Message-ID: <166150.patch.75457f3ad9ca@nixpkgs.nixlore.dev>
 In-Reply-To: <166150@nixpkgs.nixlore.dev>
 References: <166150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166150/commits/4dd1ffb3185bbc5f360c89584adae20afa3cce79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166150/commits/75457f3ad9cae666348774a8e59dff10ac469f52
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove a legacy version.
+According to
+https://github.com/dbuenzli/cmdliner/pull/147#issuecomment-1081168328,
+the topkg build is deprecated.  Switch to the new recommended build instructions.
 ---
- .../ocaml-modules/cmdliner/default.nix        | 23 ++++---------------
- 1 file changed, 4 insertions(+), 19 deletions(-)
+ pkgs/development/ocaml-modules/cmdliner/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-index 9536cc25290e..c110425269c9 100644
+index c110425269c9..779705561009 100644
 --- a/pkgs/development/ocaml-modules/cmdliner/default.nix
 +++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
-@@ -1,33 +1,18 @@
- { lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, result }:
- 
--let
--  pname = "cmdliner";
--in
--
--assert lib.versionAtLeast ocaml.version "4.01.0";
--
--let param =
--  if lib.versionAtLeast ocaml.version "4.03" then {
--    version = "1.0.4";
--    sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
--  } else {
--    version = "1.0.2";
--    sha256 = "18jqphjiifljlh9jg8zpl6310p3iwyaqphdkmf89acyaix0s4kj1";
--  }
--; in
-+assert (lib.versionAtLeast ocaml.version "4.03");
- 
- stdenv.mkDerivation rec {
--  name = "ocaml${ocaml.version}-${pname}-${version}";
--  inherit (param) version;
-+  pname = "cmdliner";
-+  version = "1.0.4";
- 
-   src = fetchurl {
-     url = "https://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
--    inherit (param) sha256;
-+    sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
+@@ -11,10 +11,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1h04q0zkasd0mw64ggh4y58lgzkhg6yhzy60lab8k8zq9ba96ajw";
    };
  
-   nativeBuildInputs = [ ocaml ocamlbuild findlib topkg ];
-   buildInputs = [ topkg ];
--  propagatedBuildInputs = [ result ];
+-  nativeBuildInputs = [ ocaml ocamlbuild findlib topkg ];
+-  buildInputs = [ topkg ];
++  nativeBuildInputs = [ ocaml ];
  
-   inherit (topkg) buildPhase installPhase;
+-  inherit (topkg) buildPhase installPhase;
++  makeFlags = [ "PREFIX=$(out)" ];
++  installTargets = "install install-doc";
++  installFlags = [
++    "LIBDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib/${pname}"
++    "DOCDIR=$(out)/share/doc/${pname}"
++  ];
++  postInstall = ''
++    mv $out/lib/ocaml/${ocaml.version}/site-lib/${pname}/{opam,${pname}.opam}
++  '';
  
+   meta = with lib; {
+     homepage = "https://erratique.ch/software/cmdliner";
