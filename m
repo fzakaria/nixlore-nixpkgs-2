@@ -1,24 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dancing-script: init at 2.0
-Date: Mon, 28 Mar 2022 14:45:37 +0000
-Message-ID: <166057.rc836514452@nixpkgs.nixlore.dev>
-In-Reply-To: <166057.patch.c1a3665786ab@nixpkgs.nixlore.dev>
-References: <166057@nixpkgs.nixlore.dev> <166057.patch.c1a3665786ab@nixpkgs.nixlore.dev>
+Subject: Re: breitbandmessung build fails due to missing command: autoPatchelfFile
+Date: Mon, 28 Mar 2022 14:46:08 +0000
+Message-ID: <166086.c1080747768@nixpkgs.nixlore.dev>
+In-Reply-To: <166086@nixpkgs.nixlore.dev>
+References: <166086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166057#discussion_r836514452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166086#issuecomment-1080747768
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2843,6 +2843,8 @@ with pkgs;
->    dale = callPackage ../development/compilers/dale { };
->  
->    damon = callPackage ../tools/admin/damon { };
-> +
-
-```suggestion
-
-```
+`breitbandmessung` is part of nixpkgs, but it also seems to be the only package in here that uses `autoPatchelfFile`:
+https://github.com/NixOS/nixpkgs/blob/ce8cbe3c01fd8ee2de526ccd84bbf9b82397a510/pkgs/applications/networking/breitbandmessung/default.nix#L104
