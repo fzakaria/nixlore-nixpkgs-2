@@ -1,22 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
-Date: Mon, 28 Mar 2022 14:20:36 +0000
-Message-ID: <165978.rc836486210@nixpkgs.nixlore.dev>
-In-Reply-To: <165978.rc836398618@nixpkgs.nixlore.dev>
-References: <165978@nixpkgs.nixlore.dev> <165978.rc836398618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsec: init at ???
+Date: Mon, 28 Mar 2022 14:26:12 +0000
+Message-ID: <165954.rc836492608@nixpkgs.nixlore.dev>
+In-Reply-To: <165954.rc836427414@nixpkgs.nixlore.dev>
+References: <165954@nixpkgs.nixlore.dev> <165954.rc836427414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836486210
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165954#discussion_r836492608
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -41,6 +46,7 @@ with lib.maintainers; {
->        ylecornec
->      ];
->      scope = "Bazel build tool & related tools https://bazel.build/";
-> +    featureFreezeTeamName = "Bazel";
+> diff --git a/pkgs/applications/misc/parsec/default.nix b/pkgs/applications/misc/parsec/default.nix
+> @@ -0,0 +1,64 @@
+> +{ stdenv
+> +, lib
+> +, buildFHSUserEnv
+> +, parsecDrv ? null
 
-I would've just made the human-readable name mandatory. Setting it is a small ask for everyone touching this file.
+> I don't see much value on this, considering that we already have things like `overrideAttrs`.
+
+The problem here is that it has three stages
+
+With overrideAttrs with two stages you can override both stages but with three you can't override the first one
