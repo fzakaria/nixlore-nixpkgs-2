@@ -1,77 +1,77 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/zfs: better support auto-expanding partitioned disks
-Date: Mon, 28 Mar 2022 19:40:01 +0000
-Message-ID: <166130.patch.bd3e9c3d051f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] services.zfs.expandOnBoot: Test that it works
+Date: Mon, 28 Mar 2022 19:40:02 +0000
+Message-ID: <166130.patch.3f992e25f131@nixpkgs.nixlore.dev>
 In-Reply-To: <166130@nixpkgs.nixlore.dev>
 References: <166130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130/commits/bd3e9c3d051f77338b38ea44cc28cfc465923f41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130/commits/3f992e25f131f4a6ce83efddcec6297e683adcc2
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 37 +++----------------------
- 1 file changed, 4 insertions(+), 33 deletions(-)
+ nixos/tests/zfs.nix | 50 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 3bc0dedec00e..fbfc61177d38 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -642,41 +642,14 @@ in
-         };
+diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
+index bf0165b88162..0b44961a3deb 100644
+--- a/nixos/tests/zfs.nix
++++ b/nixos/tests/zfs.nix
+@@ -127,4 +127,54 @@ in {
+   };
  
-         scriptArgs = "%i";
--        path = [ pkgs.gawk cfgZfs.package ];
--
--        # ZFS has no way of enumerating just devices in a pool in a way
--        # that 'zpool online -e' supports. Thus, we've implemented a
--        # bit of a strange approach of highlighting just devices.
--        # See: https://github.com/openzfs/zfs/issues/12505
--        script = let
--          # This UUID has been chosen at random and is to provide a
--          # collision-proof, predictable token to search for
--          magicIdentifier = "NIXOS-ZFS-ZPOOL-DEVICE-IDENTIFIER-37108bec-aff6-4b58-9e5e-53c7c9766f05";
--          zpoolScripts = pkgs.writeShellScriptBin "device-highlighter" ''
--            echo "${magicIdentifier}"
--          '';
--        in ''
-+        path = [ cfgZfs.package ];
+   installer = (import ./installer.nix { }).zfsroot;
 +
-+        script =  ''
-           pool=$1
- 
-           echo "Expanding all devices for $pool."
- 
--          # Put our device-highlighter script it to the PATH
--          export ZPOOL_SCRIPTS_PATH=${zpoolScripts}/bin
--
--          # Enable running our precisely specified zpool script as root
--          export ZPOOL_SCRIPTS_AS_ROOT=1
--
--          devices() (
--            zpool status -c device-highlighter "$pool" \
--             | awk '($2 == "ONLINE" && $6 == "${magicIdentifier}") { print $1; }'
--          )
--
--          for device in $(devices); do
--            echo "Attempting to expand $device of $pool..."
--            if ! zpool online -e "$pool" "$device"; then
--              echo "Failed to expand '$device' of '$pool'."
--            fi
--          done
-+          ${pkgs.zpool-auto-expand-partitions}/bin/zpool_part_disks --automatically-grow "$pool"
-         '';
-       };
- 
-@@ -701,8 +674,6 @@ in
-             RemainAfterExit = true;
-           };
- 
--          path = [ pkgs.gawk cfgZfs.package ];
--
-           script = ''
-             for pool in ${poolListProvider}; do
-               systemctl start --no-block "zpool-expand@$pool"
++  expand-partitions = makeTest {
++    name = "multi-disk-zfs";
++    nodes = {
++      machine = { pkgs, ... }: {
++        environment.systemPackages = [ pkgs.parted ];
++        boot.supportedFilesystems = [ "zfs" ];
++        networking.hostId = "00000000";
++
++        virtualisation = {
++          emptyDiskImages = [ 20480 20480 20480 20480 20480 20480 ];
++        };
++
++        specialisation.resize.configuration = {
++          services.zfs.expandOnBoot = [ "tank" ];
++        };
++      };
++    };
++
++    testScript = { nodes, ... }:
++      ''
++        start_all()
++        machine.wait_for_unit("default.target")
++        print(machine.succeed('mount'))
++
++        print(machine.succeed('parted --script /dev/vdb -- mklabel gpt'))
++        print(machine.succeed('parted --script /dev/vdb -- mkpart primary 1M 70M'))
++
++        print(machine.succeed('parted --script /dev/vdc -- mklabel gpt'))
++        print(machine.succeed('parted --script /dev/vdc -- mkpart primary 1M 70M'))
++
++        print(machine.succeed('zpool create tank mirror /dev/vdb1 /dev/vdc1 mirror /dev/vdd /dev/vde mirror /dev/vdf /dev/vdg'))
++        print(machine.succeed('zpool list -v'))
++        print(machine.succeed('mount'))
++        start_size = int(machine.succeed('df -k --output=size /tank | tail -n1').strip())
++
++        print(machine.succeed("/run/current-system/specialisation/resize/bin/switch-to-configuration test >&2"))
++        machine.wait_for_unit("zpool-expand-pools.service")
++        machine.wait_for_unit("zpool-expand@tank.service")
++
++        print(machine.succeed('zpool list -v'))
++        new_size = int(machine.succeed('df -k --output=size /tank | tail -n1').strip())
++
++        if (new_size - start_size) > 20000000:
++          print("Disk grew appropriately.")
++        else:
++          print(f"Disk went from {start_size} to {new_size}, which doesn't seem right.")
++          exit(1)
++      '';
++  };
+ }
