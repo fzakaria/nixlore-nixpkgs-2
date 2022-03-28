@@ -1,15 +1,21 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk18: init at 18+37
-Date: Mon, 28 Mar 2022 22:57:21 +0000
-Message-ID: <165354.c1081231600@nixpkgs.nixlore.dev>
-In-Reply-To: <165354@nixpkgs.nixlore.dev>
-References: <165354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipfs: use lib.recursiveUpdate instead of // operator
+Date: Mon, 28 Mar 2022 23:05:15 +0000
+Message-ID: <165259.c1081235995@nixpkgs.nixlore.dev>
+In-Reply-To: <165259@nixpkgs.nixlore.dev>
+References: <165259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#issuecomment-1081231600
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165259#issuecomment-1081235995
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
