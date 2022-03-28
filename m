@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] powerdns: 4.3.1 -> 4.6.1
-Date: Mon, 28 Mar 2022 15:30:59 +0000
-Message-ID: <164116.rc836563312@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 15:34:00 +0000
+Message-ID: <164116.rc836566414@nixpkgs.nixlore.dev>
 In-Reply-To: <164116.rc836517994@nixpkgs.nixlore.dev>
 References: <164116@nixpkgs.nixlore.dev> <164116.rc836517994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164116#discussion_r836563312
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164116#discussion_r836566414
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "--with-dynmodules=bind geoip gmysql godbc gpgsql gsqlite3 ldap lmdb lua2 pipe remote tinydns"
 >      )
 
-I'd like to take a try, but I've never personally seen anyone figuring that out in nixpkgs.
+We don't have to try that now, I think this change is a good step forward already.
