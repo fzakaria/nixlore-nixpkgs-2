@@ -1,85 +1,77 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zpool-auto-expand-partitions: init at 0.1.0
-Date: Mon, 28 Mar 2022 19:40:00 +0000
-Message-ID: <166130.patch.16543b630a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/zfs: better support auto-expanding partitioned disks
+Date: Mon, 28 Mar 2022 19:40:01 +0000
+Message-ID: <166130.patch.bd3e9c3d051f@nixpkgs.nixlore.dev>
 In-Reply-To: <166130@nixpkgs.nixlore.dev>
 References: <166130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130/commits/16543b630a58e4b4c0100d130d72a8c5b25fac8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166130/commits/bd3e9c3d051f77338b38ea44cc28cfc465923f41
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../zpool-auto-expand-partitions/default.nix  | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix
+ nixos/modules/tasks/filesystems/zfs.nix | 37 +++----------------------
+ 1 file changed, 4 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix b/pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix
-new file mode 100644
-index 000000000000..afafbca58baf
---- /dev/null
-+++ b/pkgs/tools/filesystems/zpool-auto-expand-partitions/default.nix
-@@ -0,0 +1,46 @@
-+{ rustPlatform
-+, cloud-utils
-+, fetchFromGitHub
-+, lib
-+, llvmPackages
-+, pkg-config
-+, util-linux
-+, zfs
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "zpool-auto-expand-partitions";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "DeterminateSystems";
-+    repo = "zpool-auto-expand-partitions";
-+    rev = "v${version}";
-+    hash = "sha256-LA6YO6vv7VCXwFfayQVxVR80niSCo89sG0hqh0wDEh8=";
-+  };
-+
-+  cargoHash = "sha256-5v0fqp8aro+QD/f5VudMREc8RvKQapNAoArcCKMN1Sw=";
-+
-+  preBuild = ''
-+    substituteInPlace src/grow.rs \
-+      --replace '"growpart"' '"${cloud-utils}/bin/growpart"'
-+    substituteInPlace src/lsblk.rs \
-+      --replace '"lsblk"' '"${util-linux}/bin/lsblk"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    util-linux
-+    zfs
-+  ];
-+
-+  meta = with lib; {
-+    description = "A tool that aims to expand all partitions in a specified zpool to fill the available space";
-+    homepage = "https://github.com/DeterminateSystems/zpool-auto-expand-partitions";
-+    license = licenses.asl20;
-+    maintainers = teams.determinatesystems.members;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d640c6b1ac2..92ecf9691692 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11619,6 +11619,8 @@ with pkgs;
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 3bc0dedec00e..fbfc61177d38 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -642,41 +642,14 @@ in
+         };
  
-   zfsnap = callPackage ../tools/backup/zfsnap { };
- 
-+  zpool-auto-expand-partitions = callPackage ../tools/filesystems/zpool-auto-expand-partitions { };
+         scriptArgs = "%i";
+-        path = [ pkgs.gawk cfgZfs.package ];
+-
+-        # ZFS has no way of enumerating just devices in a pool in a way
+-        # that 'zpool online -e' supports. Thus, we've implemented a
+-        # bit of a strange approach of highlighting just devices.
+-        # See: https://github.com/openzfs/zfs/issues/12505
+-        script = let
+-          # This UUID has been chosen at random and is to provide a
+-          # collision-proof, predictable token to search for
+-          magicIdentifier = "NIXOS-ZFS-ZPOOL-DEVICE-IDENTIFIER-37108bec-aff6-4b58-9e5e-53c7c9766f05";
+-          zpoolScripts = pkgs.writeShellScriptBin "device-highlighter" ''
+-            echo "${magicIdentifier}"
+-          '';
+-        in ''
++        path = [ cfgZfs.package ];
 +
-   zile = callPackage ../applications/editors/zile { };
++        script =  ''
+           pool=$1
  
-   zinnia = callPackage ../tools/inputmethods/zinnia { };
+           echo "Expanding all devices for $pool."
+ 
+-          # Put our device-highlighter script it to the PATH
+-          export ZPOOL_SCRIPTS_PATH=${zpoolScripts}/bin
+-
+-          # Enable running our precisely specified zpool script as root
+-          export ZPOOL_SCRIPTS_AS_ROOT=1
+-
+-          devices() (
+-            zpool status -c device-highlighter "$pool" \
+-             | awk '($2 == "ONLINE" && $6 == "${magicIdentifier}") { print $1; }'
+-          )
+-
+-          for device in $(devices); do
+-            echo "Attempting to expand $device of $pool..."
+-            if ! zpool online -e "$pool" "$device"; then
+-              echo "Failed to expand '$device' of '$pool'."
+-            fi
+-          done
++          ${pkgs.zpool-auto-expand-partitions}/bin/zpool_part_disks --automatically-grow "$pool"
+         '';
+       };
+ 
+@@ -701,8 +674,6 @@ in
+             RemainAfterExit = true;
+           };
+ 
+-          path = [ pkgs.gawk cfgZfs.package ];
+-
+           script = ''
+             for pool in ${poolListProvider}; do
+               systemctl start --no-block "zpool-expand@$pool"
