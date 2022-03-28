@@ -1,53 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-signalr: disable on older Python releases
-Date: Mon, 28 Mar 2022 16:07:08 +0000
-Message-ID: <166106.patch.ffd4e2fe0913@nixpkgs.nixlore.dev>
-In-Reply-To: <166106@nixpkgs.nixlore.dev>
-References: <166106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix drmSupport flag
+Date: Mon, 28 Mar 2022 16:12:32 +0000
+Message-ID: <166078.rc836606574@nixpkgs.nixlore.dev>
+In-Reply-To: <166078.rc836592215@nixpkgs.nixlore.dev>
+References: <166078@nixpkgs.nixlore.dev> <166078.rc836592215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166106/commits/ffd4e2fe0913fe05b092bdeee833fc733dd77c83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166078#discussion_r836606574
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-signalr/default.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -98,10 +98,16 @@
+>  , googleAPISupport ? geolocationSupport
+>  , webrtcSupport ? !privacySupport
+>  
+> +# digital rights managemewnt
+> +
+> +# This flag controls whether Firefox will show the nagbar, that allows
+> +# users at runtime the choice to enable Widevine CDM support when a site
+> +# requests it
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-signalr/default.nix b/pkgs/development/python-modules/azure-mgmt-signalr/default.nix
-index 87da5623e381..baa318bba461 100644
---- a/pkgs/development/python-modules/azure-mgmt-signalr/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-signalr/default.nix
-@@ -5,17 +5,20 @@
- , msrestazure
- , azure-common
- , azure-mgmt-core
--, azure-mgmt-nspkg
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-signalr";
-   version = "1.1.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-lUNIDyP5W+8aIX7manfMqaO2IJJm/+2O+Buv+Bh4EZE=";
-+    hash = "sha256-lUNIDyP5W+8aIX7manfMqaO2IJJm/+2O+Buv+Bh4EZE=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -23,7 +26,6 @@ buildPythonPackage rec {
-     msrestazure
-     azure-common
-     azure-mgmt-core
--    azure-mgmt-nspkg
-   ];
- 
-   # has no tests
+I added these options with neutral wording to `common.nix`, PTAL.
