@@ -1,27 +1,22 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/_1password: init
-Date: Mon, 28 Mar 2022 22:29:56 +0000
-Message-ID: <165806.rc836904208@nixpkgs.nixlore.dev>
-In-Reply-To: <165806.patch.d1ac88811f02@nixpkgs.nixlore.dev>
-References: <165806@nixpkgs.nixlore.dev> <165806.patch.d1ac88811f02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
+Date: Mon, 28 Mar 2022 22:30:30 +0000
+Message-ID: <165871.rc836904520@nixpkgs.nixlore.dev>
+In-Reply-To: <165871.rc835916186@nixpkgs.nixlore.dev>
+References: <165871@nixpkgs.nixlore.dev> <165871.rc835916186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165806#discussion_r836904208
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871#discussion_r836904520
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/_1password.nix b/nixos/modules/programs/_1password.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +in {
-> +  options = {
-> +    programs._1password = {
-> +      enable = mkEnableOption "The 1Password CLI tool with biometric unlock and integration with the 1Password GUI.";
+> diff --git a/pkgs/development/python-modules/ion-python/default.nix b/pkgs/development/python-modules/ion-python/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildPythonPackage, fetchPypi, jsonconversion, six, pytest-runner, pytest }:
 > +
-> +      groupId = mkOption {
-> +        type = types.int;
-> +        example = literalExpression "5001";
+> +buildPythonPackage rec {
+> +  pname = "ion-python";
 
-I'm not super familiar with how these tools work, but is there a reason this needs a distinct group from the one created by `1password-gui`? Though I'm not sure if there is a nice way to ensure its consistent between the two modules, other than maybe turning this into a single module that optionally enables cli/browser integration/both?
+Is this the convention when the published package is named something like `amazon.ion`?
