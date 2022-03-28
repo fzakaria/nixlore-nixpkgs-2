@@ -1,17 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTest: remove `machine` syntax sugar
-Date: Mon, 28 Mar 2022 10:15:44 +0000
-Message-ID: <165035.r922920626@nixpkgs.nixlore.dev>
-In-Reply-To: <165035@nixpkgs.nixlore.dev>
-References: <165035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean2: 2017-07-22 -> 2018-10-01, unbreak
+Date: Mon, 28 Mar 2022 11:21:29 +0000
+Message-ID: <164779.rc836320320@nixpkgs.nixlore.dev>
+In-Reply-To: <164779.rc835880310@nixpkgs.nixlore.dev>
+References: <164779@nixpkgs.nixlore.dev> <164779.rc835880310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165035#pullrequestreview-922920626
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164779#discussion_r836320320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/logic/lean2/default.nix b/pkgs/applications/science/logic/lean2/default.nix
+> @@ -1,19 +1,26 @@
+> [...]
+> +    rev    = "8072fdf9a0b31abb9d43ab894d7a858639e20ed7";
+> +    sha256 = "12bscgihdgvaq5xi0hqf5r4w386zxm3nkx1n150lv5smhg8ga3gg";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "lean2-fix-compilation-error.patch";
+> +      url = "https://github.com/leanprover/lean2/pull/13.patch";
 
-Reviewed-by: talyz <talyz@users.noreply.github.com>
+works for me as long as you keep your fork.
