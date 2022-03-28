@@ -1,63 +1,87 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] formats.javaProperties: Add comment
-Date: Mon, 28 Mar 2022 07:14:49 +0000
-Message-ID: <166044.patch.9a0739cbe2b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] formats.javaProperties: Add documentation
+Date: Mon, 28 Mar 2022 07:14:50 +0000
+Message-ID: <166044.patch.28a227a89093@nixpkgs.nixlore.dev>
 In-Reply-To: <166044@nixpkgs.nixlore.dev>
 References: <166044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166044/commits/9a0739cbe2b3b56dbc923a36f4e204afba917641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166044/commits/28a227a89093d425d93d9b7d373af0634e77a534
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/formats/java-properties/default.nix | 13 +++++++++----
- pkgs/pkgs-lib/tests/formats.nix                   |  2 ++
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ .../development/settings-options.section.md   | 14 ++++++++
+ .../development/settings-options.section.xml  | 32 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
 
-diff --git a/pkgs/pkgs-lib/formats/java-properties/default.nix b/pkgs/pkgs-lib/formats/java-properties/default.nix
-index e4f42a61f5c8..b63b96d32769 100644
---- a/pkgs/pkgs-lib/formats/java-properties/default.nix
-+++ b/pkgs/pkgs-lib/formats/java-properties/default.nix
-@@ -1,6 +1,6 @@
- { lib, pkgs }:
- {
--  javaProperties = {}: {
-+  javaProperties = { comment ? "Generated with Nix" }: {
-     type = lib.types.attrsOf lib.types.str;
+diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+index f9bb6ff9cc41..d569e23adbdc 100644
+--- a/nixos/doc/manual/development/settings-options.section.md
++++ b/nixos/doc/manual/development/settings-options.section.md
+@@ -32,6 +32,20 @@ type of this option should represent the format. The most common formats
+ have a predefined type and string generator already declared under
+ `pkgs.formats`:
  
-     generate = name: value:
-@@ -76,10 +76,15 @@
- 
-           inputEncoding = "UTF-8";
- 
-+          inherit comment;
++`pkgs.formats.javaProperties` { *`comment`* ? `"Generated with Nix"` }
 +
-         } ''
--        jq -r --arg hash '#' "$jqCode" "$valuePath" \
--          | iconv --from-code "$inputEncoding" --to-code JAVA \
--          > "$out"
-+        (
-+          echo "$comment" | while read -r ln; do echo "# $ln"; done
-+          echo
-+          jq -r --arg hash '#' "$jqCode" "$valuePath" \
-+            | iconv --from-code "$inputEncoding" --to-code JAVA \
-+        ) > "$out"
-       '';
-   };
- }
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 71b4a3946a34..1efe9d8686b1 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -179,6 +179,8 @@ in runBuildTests {
-       "الجبر" = "أكثر من مجرد أرقام";
-     };
-     expected = ''
-+      # Generated with Nix
++:   A function taking an attribute set with values
 +
-       1 = 2
-       foo = bar
-       \u00fctf\ 8 = d\u00fbh
++    `comment`
++
++    :   A string to put at the start of the
++        file in a comment. It can have multiple
++        lines.
++
++    It returns the `type`: `attrsOf str` and a function
++    `generate` to build a Java `.properties` file, taking
++    care of the correct escaping, etc.
++
+ `pkgs.formats.json` { }
+ 
+ :   A function taking an empty attribute set (for future extensibility)
+diff --git a/nixos/doc/manual/from_md/development/settings-options.section.xml b/nixos/doc/manual/from_md/development/settings-options.section.xml
+index 746011a2d075..d26dd96243db 100644
+--- a/nixos/doc/manual/from_md/development/settings-options.section.xml
++++ b/nixos/doc/manual/from_md/development/settings-options.section.xml
+@@ -53,6 +53,38 @@
+       <literal>pkgs.formats</literal>:
+     </para>
+     <variablelist>
++      <varlistentry>
++        <term>
++          <literal>pkgs.formats.javaProperties</literal> {
++          <emphasis><literal>comment</literal></emphasis> ?
++          <literal>&quot;Generated with Nix&quot;</literal> }
++        </term>
++        <listitem>
++          <para>
++            A function taking an attribute set with values
++          </para>
++          <variablelist>
++            <varlistentry>
++              <term>
++                <literal>comment</literal>
++              </term>
++              <listitem>
++                <para>
++                  A string to put at the start of the file in a comment.
++                  It can have multiple lines.
++                </para>
++              </listitem>
++            </varlistentry>
++          </variablelist>
++          <para>
++            It returns the <literal>type</literal>:
++            <literal>attrsOf str</literal> and a function
++            <literal>generate</literal> to build a Java
++            <literal>.properties</literal> file, taking care of the
++            correct escaping, etc.
++          </para>
++        </listitem>
++      </varlistentry>
+       <varlistentry>
+         <term>
+           <literal>pkgs.formats.json</literal> { }
