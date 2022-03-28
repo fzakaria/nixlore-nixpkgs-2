@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.napalm: 3.3.1 -> 3.4.0
-Date: Mon, 28 Mar 2022 12:49:25 +0000
-Message-ID: <166031.c1080608879@nixpkgs.nixlore.dev>
-In-Reply-To: <166031@nixpkgs.nixlore.dev>
-References: <166031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux kernels 2022-03-28
+Date: Mon, 28 Mar 2022 12:51:04 +0000
+Message-ID: <166051.c1080610402@nixpkgs.nixlore.dev>
+In-Reply-To: <166051@nixpkgs.nixlore.dev>
+References: <166051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166031#issuecomment-1080608879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166051#issuecomment-1080610402
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@astro
-
-Some packages fail to build. Are you sure this is good to go?
-
-```
-napalm
-python39Packages.napalm-hp-procurve
-```
+Meh. Going to take a look later today if another PR is blocking this or file a backport on my own with the conflicts resolved.
