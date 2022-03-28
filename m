@@ -1,15 +1,49 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.tensorflow-tensorboard` build failure on x86_64-linux as of `390ace73`
-Date: Mon, 28 Mar 2022 02:42:07 +0000
-Message-ID: <166020.c1080121522@nixpkgs.nixlore.dev>
-In-Reply-To: <166020@nixpkgs.nixlore.dev>
-References: <166020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: Add support for GNOME Console
+Date: Mon, 28 Mar 2022 02:51:26 +0000
+Message-ID: <165975.c1080124826@nixpkgs.nixlore.dev>
+In-Reply-To: <165975@nixpkgs.nixlore.dev>
+References: <165975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166020#issuecomment-1080121522
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165975#issuecomment-1080124826
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/165983 also caused a bunch of breakages according to https://github.com/NixOS/nixpkgs/pull/165983#issuecomment-1080033458. So we'll have to see if things are still broken after https://github.com/NixOS/nixpkgs/pull/166027.
+> While at it, should we also add Pantheon Terminal
+
+Personally, this sounds good to me. I think `-x` should be used when calling `io.elementary.terminal`.
+
+---
+
+I actually have a very wired question for gnome-console, if I have a `~/.local/share/applications/test.desktop` file as:
+
+```
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Test
+GenericName=Test
+Comment=Test
+Icon=htop
+Exec=/home/bobby285271/test.sh --randomarg
+Terminal=true
+Categories=System;ConsoleOnly;
+Keywords=system
+```
+
+And a `/home/bobby285271/test.sh` executable file as:
+
+```bash
+#!/usr/bin/env bash
+echo "hello"
+if [[ "${1}" == "--randomarg" ]]
+then
+  echo "world"
+fi
+sleep 10
+```
+
+Can `kgx -e` handle the `--randomarg` arg correctly? I expect a terminal window pop up and say hello world.
