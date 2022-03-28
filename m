@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Mon, 28 Mar 2022 17:31:04 +0000
-Message-ID: <160733.c1080945598@nixpkgs.nixlore.dev>
-In-Reply-To: <160733@nixpkgs.nixlore.dev>
-References: <160733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seatd: honor systemdSupport attr
+Date: Mon, 28 Mar 2022 18:36:58 +0000
+Message-ID: <160967.c1081004841@nixpkgs.nixlore.dev>
+In-Reply-To: <160967@nixpkgs.nixlore.dev>
+References: <160967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1080945598
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160967#issuecomment-1081004841
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just released yarn2nix 0.10.1 https://hackage.haskell.org/package/yarn2nix which has support for aeson-2.0 (it’s been rebased onto this branch).
+> Can you try rebasing your branch on master and try again.
+
+Ah yeah, looks like a2122813921a74f1c6f04f113b07f89484376765 on 21-Feb changed how the meson options work.
