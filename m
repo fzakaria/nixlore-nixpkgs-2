@@ -1,38 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 5.16 -> 5.17
-Date: Mon, 28 Mar 2022 06:52:06 +0000
-Message-ID: <166042.patch.f2ed26ad52fd@nixpkgs.nixlore.dev>
-In-Reply-To: <166042@nixpkgs.nixlore.dev>
-References: <166042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.androidtv: 0.0.65 -> 0.0.66
+Date: Mon, 28 Mar 2022 06:55:06 +0000
+Message-ID: <166041.c1080267607@nixpkgs.nixlore.dev>
+In-Reply-To: <166041@nixpkgs.nixlore.dev>
+References: <166041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166042/commits/f2ed26ad52fd7662d772b5cb219a0de0a1c68a81
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166041#issuecomment-1080267607
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v5.17
-(cherry picked from commit df698858835ebd614d15773267fc4071c8da1139)
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 166041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 865784171786..1fd8db8c6e2e 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "5.16";
-+  version = "5.17";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-3H2yMP8+V8JJgwupSsqyuGLaH8qsVUF+m4UEGoM8ooU=";
-+    sha256 = "sha256-X7KY29EzH9HhvJTFwyOVhg03YQG4fGzT0bqfmqFcFh8=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+  3 packages built:
+
+- home-assistant-component-tests.androidtv
+- python310Packages.androidtv
+- python39Packages.androidtv
