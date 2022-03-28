@@ -1,15 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.77 -> 1.1.91
-Date: Mon, 28 Mar 2022 13:43:13 +0000
-Message-ID: <165756.r923170558@nixpkgs.nixlore.dev>
-In-Reply-To: <165756@nixpkgs.nixlore.dev>
-References: <165756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
+Date: Mon, 28 Mar 2022 13:54:19 +0000
+Message-ID: <165978.rc836457317@nixpkgs.nixlore.dev>
+In-Reply-To: <165978.rc836441626@nixpkgs.nixlore.dev>
+References: <165978@nixpkgs.nixlore.dev> <165978.rc836441626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165756#pullrequestreview-923170558
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836457317
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the efforts! I have just one suggestion :)
+> diff --git a/maintainers/scripts/feature-freeze-teams.pl b/maintainers/scripts/feature-freeze-teams.pl
+> @@ -0,0 +1,94 @@
+> +#!/usr/bin/env nix-shell
+
+Feel free
