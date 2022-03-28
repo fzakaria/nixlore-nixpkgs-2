@@ -1,51 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.asyncstdlib: update ordering
-Date: Mon, 28 Mar 2022 14:58:37 +0000
-Message-ID: <166091.patch.6d90a2cbf1c5@nixpkgs.nixlore.dev>
-In-Reply-To: <166091@nixpkgs.nixlore.dev>
-References: <166091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rl-2205: fix typo in frrrouting announcement
+Date: Mon, 28 Mar 2022 14:58:43 +0000
+Message-ID: <166092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166091/commits/6d90a2cbf1c500ada84f03f4c3425a8fbfaf3e3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166092
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncstdlib/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index 5e65dbc02da2..47cd54405f86 100644
---- a/pkgs/development/python-modules/asyncstdlib/default.nix
-+++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -9,14 +9,15 @@
- buildPythonPackage rec {
-   pname = "asyncstdlib";
-   version = "3.10.4";
--  disabled = pythonOlder "3.7";
-   format = "flit";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "maxfischer2781";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zPWXI5iHMCkSVjyNRcXplTadobYCeMv3Unjt+QVF8D8=";
-+    hash = "sha256-zPWXI5iHMCkSVjyNRcXplTadobYCeMv3Unjt+QVF8D8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -27,7 +28,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "asyncstdlib" ];
-+  pythonImportsCheck = [
-+    "asyncstdlib"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library that extends the Python asyncio standard library";
+Found a typo in the release notes for 22.05, where FRRouting was said to support `VVRP`, when actually `VRRP`, the virtual router redundancy protocol was meant.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166092
+base-commit: 945fcb5b417908cfeb471f53d11c0d7072ac3a22
