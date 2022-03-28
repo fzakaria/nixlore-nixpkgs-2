@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bless: fix build with meson 0.61
-Date: Mon, 28 Mar 2022 15:49:08 +0000
-Message-ID: <166087.r923367490@nixpkgs.nixlore.dev>
-In-Reply-To: <166087@nixpkgs.nixlore.dev>
-References: <166087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: add gnome40Extensions to gnomeExtensions
+Date: Mon, 28 Mar 2022 15:50:27 +0000
+Message-ID: <166089.c1080821056@nixpkgs.nixlore.dev>
+In-Reply-To: <166089@nixpkgs.nixlore.dev>
+References: <166089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166087#pullrequestreview-923367490
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166089#issuecomment-1080821056
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > This should also readd 147 other extensions
+> 
+> The more interesting question is, how many of those still work on GNOME 42?
+> 
+> GNOME 40 is at the very end of its life span right now. Originally, the "we overlay both sets" idea was to ease the transition between the releases. Also, those extensions are not lost, since you can still install them from the `gnome40Extensions` set for as long as they keep working.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I only tested `dynamic-panel-transparency` which works with no issue. Also, this change should cause no issues for users since you need to set `org.gnome.shell disable-extension-version-validation true` for it to work. So the behavior should be the same as when you update Ubuntu or some other distro, uncompatible extensions get disabled.
