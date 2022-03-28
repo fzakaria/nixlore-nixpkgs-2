@@ -1,85 +1,58 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to build dbeaver
-Date: Mon, 28 Mar 2022 08:52:12 +0000
-Message-ID: <166048@nixpkgs.nixlore.dev>
+Subject: Cross compiling Python `libgpiod` for Raspberry Pi fails
+Date: Mon, 28 Mar 2022 08:58:59 +0000
+Message-ID: <166049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166048
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166049
+X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-The dbeaver package does not build on `master`.
+Cross compiling Python `libgpiod` for Raspberry Pi fails with
+```
+checking for a Python interpreter with version >= 3.0... none
+```
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. `nix build .#dbeaver`
+```bash
+# build from current master (Mon Mar 28 08:55:41 AM UTC 2022)
+nix-build https://github.com/NixOS/nixpkgs/archive/e801b16.tar.gz -A pkgsCross.raspberryPi.python3Packages.libgpiod
+```
 
 ### Expected behavior
-Dbeaver should build
+A successful build of the package with Python support.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/30078229/160361899-184963b5-c95a-48a3-b144-88ce6144f7da.png)
 
 ### Additional context
+```bash
+# same problem with 21.11
+nix-build https://github.com/NixOS/nixpkgs/archive/nixos-21.11.tar.gz -A pkgsCross.raspberryPi.python3Packages.libgpiod
+```
 
-Truncated build log
-```
-[[1;31mERROR[m] Internal error: org.eclipse.tycho.core.ee.UnknownEnvironmentException: Unknown OSGi execution environment: 'JavaSE-17' -> [1m[Help 1][m
-[1;31morg.apache.maven.InternalErrorException[m: [1;31mInternal error: org.eclipse.tycho.core.ee.UnknownEnvironmentException: Unknown OSGi execution environment: 'JavaSE-17'[m
-    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:120[m)
-    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:972[m)
-    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
-    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
-    [1mat[m jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 ([1mNative Method[m)
-    [1mat[m jdk.internal.reflect.NativeMethodAccessorImpl.invoke ([1mNativeMethodAccessorImpl.java:77[m)
-    [1mat[m jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke ([1mDelegatingMethodAccessorImpl.java:43[m)
-    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:568[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:282[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:225[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:406[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:347[m)
-[1mCaused by[m: org.eclipse.tycho.core.ee.UnknownEnvironmentException: [1;31mUnknown OSGi execution environment: 'JavaSE-17'[m
-    [1mat[m org.eclipse.tycho.core.ee.ExecutionEnvironmentUtils.getExecutionEnvironment ([1mExecutionEnvironmentUtils.java:95[m)
-    [1mat[m org.eclipse.tycho.core.osgitools.OsgiBundleProject.applyBestOfCurrentOrConfiguredProfile ([1mOsgiBundleProject.java:577[m)
-    [1mat[m org.eclipse.tycho.core.osgitools.OsgiBundleProject.readExecutionEnvironmentConfiguration ([1mOsgiBundleProject.java:547[m)
-    [1mat[m org.eclipse.tycho.core.resolver.DefaultTychoResolver.setupProject ([1mDefaultTychoResolver.java:103[m)
-    [1mat[m org.eclipse.tycho.core.maven.TychoMavenLifecycleParticipant.afterProjectsRead ([1mTychoMavenLifecycleParticipant.java:99[m)
-    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:264[m)
-    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
-    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
-    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:972[m)
-    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
-    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
-    [1mat[m jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 ([1mNative Method[m)
-    [1mat[m jdk.internal.reflect.NativeMethodAccessorImpl.invoke ([1mNativeMethodAccessorImpl.java:77[m)
-    [1mat[m jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke ([1mDelegatingMethodAccessorImpl.java:43[m)
-    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:568[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:282[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:225[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:406[m)
-    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:347[m)
-[[1;31mERROR[m] 
-[[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
-[[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
-[[1;31mERROR[m] 
-[[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
-[[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/InternalErrorException
-[0m[0m
-```
 ### Notify maintainers
-@jojosch @mkg20001
+@expipiplus1
+@ryantm
+@jonringer
 
 ### Metadata
 ```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.15.3-zen1, NixOS, 21.11 (Porcupine)`
+ - host os: `Linux 5.10.106, NixOS, 21.11 (Porcupine)`
  - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-21.11.336344.6f80a5e8ec4"`
- - channels(corin): `"nixos-22.05pre360796.73ad5f9e147"`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(marble): `"nixos-unstable-22.05pre356180.d5f23787297"`
+ - channels(root): `"nixos-21.11.336646.d2caa937753"`
+ - channels(work): `"nixos-unstable-21.11pre328987.c935f5e0add"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166048
+GitHub: https://github.com/NixOS/nixpkgs/issues/166049
