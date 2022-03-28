@@ -1,26 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Switch to ManagerEnvironment=
-Date: Mon, 28 Mar 2022 12:39:40 +0000
-Message-ID: <165453.rc836383843@nixpkgs.nixlore.dev>
-In-Reply-To: <165453.rc836299385@nixpkgs.nixlore.dev>
-References: <165453@nixpkgs.nixlore.dev> <165453.rc836299385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
+Date: Mon, 28 Mar 2022 12:44:46 +0000
+Message-ID: <165484.rc836388369@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.rc836359737@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.rc836359737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r836383843
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r836388369
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -167,10 +167,6 @@ exec 1>&$logOutFd 2>&$logErrFd
->  exec {logOutFd}>&- {logErrFd}>&-
->  
->  
-> -# Start systemd.
-> +# Start systemd in a clean environment.
->  echo "starting systemd..."
-> -
-> -PATH=/run/current-system/systemd/lib/systemd:@fsPackagesPath@ \
+> diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  buildInputs = [ versioneer cython numpy ];
+> +  propagatedBuildInputs = [ contexttimer ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/devitocodes/pyrevolve";
+> +    description = "Python library to manage checkpointing for adjoints";
+> +    license = licenses.epl10;
 
-No, I ran the test and it seems to use the compiled-in value
+Hello Sandro, thx for the review yet again! Yeah, I need to fix that, I'll do it as soon as I can.
