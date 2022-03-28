@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.google-auth-oauthlib: 0.4.6 -> 0.5.1
-Date: Mon, 28 Mar 2022 07:08:32 +0000
-Message-ID: <165984.c1080277513@nixpkgs.nixlore.dev>
-In-Reply-To: <165984@nixpkgs.nixlore.dev>
-References: <165984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncmy: 0.2.3 -> 0.2.4
+Date: Mon, 28 Mar 2022 07:09:06 +0000
+Message-ID: <166043.c1080278009@nixpkgs.nixlore.dev>
+In-Reply-To: <166043@nixpkgs.nixlore.dev>
+References: <166043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165984#issuecomment-1080277513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166043#issuecomment-1080278009
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and likely many others as was shown in [#165984 (comment)](https://github.com/NixOS/nixpkgs/pull/165984#issuecomment-1080044479). Why was this merged? Can you please revert?
+Result of `nixpkgs-review pr 166043` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Because I thought I manually verified locally that this was only a network being flaky. Next time please wait like a day and let me fix the over eagerly version constraints. No need to rush revert this.
+  2 packages built:
+
+- python310Packages.asyncmy
+- python39Packages.asyncmy
