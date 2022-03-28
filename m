@@ -1,12 +1,12 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: Switch to ManagerEnvironment=
-Date: Mon, 28 Mar 2022 12:38:53 +0000
-Message-ID: <165453.rc836383079@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 12:39:05 +0000
+Message-ID: <165453.rc836383304@nixpkgs.nixlore.dev>
 In-Reply-To: <165453.rc836295656@nixpkgs.nixlore.dev>
 References: <165453@nixpkgs.nixlore.dev> <165453.rc836295656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r836383079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165453#discussion_r836383304
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          PATH.
 > +          The program to execute to start systemd.
 
-You can ask @grahamc about that: #93110. It won't work with the new systemd stage 1 anymore anyway because we need to transition to systemd directly
+We default it to /run now because I wanted to drop $PATH
