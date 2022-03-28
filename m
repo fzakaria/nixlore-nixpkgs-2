@@ -1,27 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
-Date: Mon, 28 Mar 2022 21:49:02 +0000
-Message-ID: <165871.rc836878280@nixpkgs.nixlore.dev>
-In-Reply-To: <165871.rc835915994@nixpkgs.nixlore.dev>
-References: <165871@nixpkgs.nixlore.dev> <165871.rc835915994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/_1password: init
+Date: Mon, 28 Mar 2022 22:11:49 +0000
+Message-ID: <165806.r923811142@nixpkgs.nixlore.dev>
+In-Reply-To: <165806@nixpkgs.nixlore.dev>
+References: <165806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871#discussion_r836878280
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165806#pullrequestreview-923811142
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jsonconversion/default.nix b/pkgs/development/python-modules/jsonconversion/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "0.2.13";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-4hMY0N/Px+g5zn3YzNfDWPyi8Pglvd/c2N9SeC4JoZ0=";
-> +  };
-> +
-> +  checkInputs = [ pytest-runner pytest numpy ];
-
-Seems it still requires `pytest-runner`
+Unfortunately I don't know enough about how this module should be setup to provide a useful review, sorry :(
