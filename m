@@ -1,21 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
-Date: Mon, 28 Mar 2022 13:39:19 +0000
-Message-ID: <165978.rc836441626@nixpkgs.nixlore.dev>
-In-Reply-To: <165978.patch.ed47d92c53de@nixpkgs.nixlore.dev>
-References: <165978@nixpkgs.nixlore.dev> <165978.patch.ed47d92c53de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.77 -> 1.1.91
+Date: Mon, 28 Mar 2022 13:42:07 +0000
+Message-ID: <165756.rc836444523@nixpkgs.nixlore.dev>
+In-Reply-To: <165756.patch.0b94920e8985@nixpkgs.nixlore.dev>
+References: <165756@nixpkgs.nixlore.dev> <165756.patch.0b94920e8985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#discussion_r836441626
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165756#discussion_r836444523
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/feature-freeze-teams.pl b/maintainers/scripts/feature-freeze-teams.pl
-> @@ -0,0 +1,94 @@
-> +#!/usr/bin/env nix-shell
+> diff --git a/pkgs/applications/emulators/ryujinx/updater.sh b/pkgs/applications/emulators/ryujinx/updater.sh
+> @@ -1,33 +1,60 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -p coreutils gnused curl common-updater-scripts nuget-to-nix nix-prefetch-git jq dotnet-sdk_6
+> +#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl common-updater-scripts nuget-to-nix nix-prefetch-git jq dotnet-sdk_6
 
-Ugh, perl. Can we write this in something more approachable, like python, so people feel empowered to change this script?
-
-I think this was one of the main reasons on why we switched to using python for the VM test framework.
+I don't think running this from the nixpkgs root will work, since the script writes to paths relative to the packages directory (`deps.nix`) and we read the old version from `./default.nix`. Maybe we could `pushd` into it?
