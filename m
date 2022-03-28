@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonelib-metal: init at 1.1.0
-Date: Mon, 28 Mar 2022 15:12:08 +0000
-Message-ID: <165207.rc836543465@nixpkgs.nixlore.dev>
-In-Reply-To: <165207.rc832824464@nixpkgs.nixlore.dev>
-References: <165207@nixpkgs.nixlore.dev> <165207.rc832824464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
+Date: Mon, 28 Mar 2022 15:13:57 +0000
+Message-ID: <165484.rc836545416@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.rc836360431@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.rc836360431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165207#discussion_r836543465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r836545416
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tonelib-metal/default.nix b/pkgs/applications/audio/tonelib-metal/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +}:
+> +  version = "2.2";
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "tonelib-metal";
-> +  version = "1.1.0";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "b49aea5cd6c520ac5fcd1d25fa23fe2c5502741d2965f3eee10be067e7b0efb4";
+> +  };
 > +
-> +  src = fetchurl {
-> +    url = "https://www.tonelib.net/download/220218/ToneLib-Metal-amd64.deb";
+> +  buildInputs = [ versioneer cython numpy ];
 
-The problem is that we can't auto update the download links and they could get out of sync if you are not careful.
+nativeBuildInputs is everything that is run on the build machine. buildInputs is everything that is linked against and used on the final machine. This is required for cross compiling.
