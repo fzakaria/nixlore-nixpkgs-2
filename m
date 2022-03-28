@@ -1,15 +1,22 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pep257: rename to pydocstyle, python3Packages.pytest-pep257: abandoned by upstream
-Date: Mon, 28 Mar 2022 18:26:50 +0000
-Message-ID: <162222.c1080995899@nixpkgs.nixlore.dev>
-In-Reply-To: <162222@nixpkgs.nixlore.dev>
-References: <162222@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 18:27:30 +0000
+Message-ID: <162222.rc836726088@nixpkgs.nixlore.dev>
+In-Reply-To: <162222.rc836521314@nixpkgs.nixlore.dev>
+References: <162222@nixpkgs.nixlore.dev> <162222.rc836521314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#issuecomment-1080995899
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#discussion_r836726088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you not
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -75,6 +75,7 @@ mapAliases ({
+>    MechanicalSoup = mechanicalsoup; # added 2021-06-01
+>    pam = python-pam; # added 2020-09-07.
+>    PasteDeploy = pastedeploy; # added 2021-10-07
+> +  pep257 = pydocstyle; # added 2022-03-28
+
+Updated
