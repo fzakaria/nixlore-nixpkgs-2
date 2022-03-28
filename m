@@ -1,23 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
-Date: Mon, 28 Mar 2022 18:50:37 +0000
-Message-ID: <165746.c1081016886@nixpkgs.nixlore.dev>
-In-Reply-To: <165746@nixpkgs.nixlore.dev>
-References: <165746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-2-init: Clean up legacy commands
+Date: Mon, 28 Mar 2022 18:55:33 +0000
+Message-ID: <165684.rc836750408@nixpkgs.nixlore.dev>
+In-Reply-To: <165684.rc835889757@nixpkgs.nixlore.dev>
+References: <165684@nixpkgs.nixlore.dev> <165684.rc835889757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#issuecomment-1081016886
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165684#discussion_r836750408
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Acutally you don't need to change anything. Just amending without any changes generates a new hash and that is the only thing we need.
+> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+> @@ -100,5 +100,22 @@ in
+> [...]
+> +      "L  /var/lock                          -    -    -    - ../run/lock"
+> +      # Boot-time cleanup
+> +      "R! /etc/group.lock                    -    -    -    - -"
+> +      "R! /etc/passwd.lock                   -    -    -    - -"
+> +      "R! /etc/shadow.lock                   -    -    -    - -"
+> +      "R! /etc/mtab*                         -    -    -    - -"
+> +      "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
+> +      "R! /nix/var/nix/temproots             -    -    -    - -"
 
-Oh right, because of the commit date.  Thanks, I hadn't thought of that.
-
-> LGTM but I would like another person to take a look.
-
-Cool; since you know the community better than I do could you suggest somebody to ping?  The package lists @cstrahan as maintainer, so I guess that person is a good start.
-
-Is there some way for me to add people to the "reviews requested from" list?   Or do I need superGithubPowers to do that?
+It's not restarted because we skip units with `RefuseManualStop`
