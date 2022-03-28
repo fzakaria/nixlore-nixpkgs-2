@@ -1,27 +1,27 @@
 From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] devito: init at unstable-2022-04-22
-Date: Mon, 28 Mar 2022 12:45:34 +0000
-Message-ID: <165484.rc836389185@nixpkgs.nixlore.dev>
-In-Reply-To: <165484.rc836360640@nixpkgs.nixlore.dev>
-References: <165484@nixpkgs.nixlore.dev> <165484.rc836360640@nixpkgs.nixlore.dev>
+Date: Mon, 28 Mar 2022 12:46:25 +0000
+Message-ID: <165484.rc836390038@nixpkgs.nixlore.dev>
+In-Reply-To: <165484.rc836360733@nixpkgs.nixlore.dev>
+References: <165484@nixpkgs.nixlore.dev> <165484.rc836360733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r836389185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165484#discussion_r836390038
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "b49aea5cd6c520ac5fcd1d25fa23fe2c5502741d2965f3eee10be067e7b0efb4";
-> +  };
+> +    cgen
+> +    click
+> +    scipy
+> +    cached-property
+> +  ];
 > +
-> +  buildInputs = [ versioneer cython numpy ];
-> +  propagatedBuildInputs = [ contexttimer ];
+> +  buildInputs = [ pytest-runner ];
 > +
 
-Indeed.
+Actually, the package complains if pytest-runner is missing during the installation, maybe we could patch it out of the setup.py? Dunno.
