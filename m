@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdog: 0.2.1 -> 0.3.0
-Date: Mon, 28 Mar 2022 12:23:39 +0000
-Message-ID: <166028.merged.1648470219@nixpkgs.nixlore.dev>
-In-Reply-To: <166028@nixpkgs.nixlore.dev>
-References: <166028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a list of subsystem maintainers for release
+Date: Mon, 28 Mar 2022 12:23:45 +0000
+Message-ID: <165978.c1080584994@nixpkgs.nixlore.dev>
+In-Reply-To: <165978@nixpkgs.nixlore.dev>
+References: <165978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166028
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165978#issuecomment-1080584994
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e65a9bd7f2f48113cb54426b37acba5b71ce700e.
+I redid it with the maintainers list. Is this what you were looking for?
