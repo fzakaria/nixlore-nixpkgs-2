@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-filters: 1.28.12 -> 1.28.15
-Date: Tue, 29 Mar 2022 12:46:49 +0000
-Message-ID: <166240.patch.8829416344a8@nixpkgs.nixlore.dev>
-In-Reply-To: <166240@nixpkgs.nixlore.dev>
-References: <166240@nixpkgs.nixlore.dev>
+Subject: File roller can't unzip rar files correctly
+Date: Tue, 29 Mar 2022 12:49:33 +0000
+Message-ID: <166241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166240/commits/8829416344a88de4ab23c79b6daec69ff8c34c13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166241
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/filters.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+File roller can't unzip rar files correctly. The extracted files are very large (more that 900M with a 12K file). I also reported upstream but the developer can't reproduce this problem. See https://gitlab.gnome.org/GNOME/file-roller/-/issues/153
 
-diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index fdf4f163ba85..e44c9634b0f4 100644
---- a/pkgs/misc/cups/filters.nix
-+++ b/pkgs/misc/cups/filters.nix
-@@ -33,11 +33,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cups-filters";
--  version = "1.28.12";
-+  version = "1.28.15";
- 
-   src = fetchurl {
-     url = "https://openprinting.org/download/cups-filters/${pname}-${version}.tar.xz";
--    sha256 = "sha256-RuLqPYhK0iK7hjzmUR5ZzzkO+Og1KVvkSoDlALKjOjo=";
-+    sha256 = "sha256-qQfsdp+7cu+/v5tUCyUKCOM7bjc6inw0P5hA+6TQR4s=";
-   };
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open an rar file created by winrar.
+2. ...
+3. ...
+
+### Expected behavior
+The file should be extracked correctly. Since bsdtar works well there are some problems in file roller..
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+A test file.
+[This is a test file.zip](https://github.com/NixOS/nixpkgs/files/8371508/This.is.a.test.file.zip)
+
+### Notify maintainers
+
+@NixOS/gnome
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.26-hardened1, NixOS, 22.05 (Quokka), 22.05pre364329.ce8cbe3c01f`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166241
