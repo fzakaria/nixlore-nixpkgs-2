@@ -1,63 +1,40 @@
 From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cldr-annotations: init at 40.0
-Date: Tue, 29 Mar 2022 00:08:12 +0000
-Message-ID: <166160.patch.36a2f67a648d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ibus: switch from cldr-emoji-annotation to cldr-annotations
+Date: Tue, 29 Mar 2022 00:08:13 +0000
+Message-ID: <166160.patch.6ae3cfc430bb@nixpkgs.nixlore.dev>
 In-Reply-To: <166160@nixpkgs.nixlore.dev>
 References: <166160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166160/commits/36a2f67a648df7aeedc1f04dc4401b79d493a32d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166160/commits/6ae3cfc430bb416ca59cbff435aeddc2d63289f9
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/cldr-annotations/default.nix | 24 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/data/misc/cldr-annotations/default.nix
+ pkgs/tools/inputmethods/ibus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/cldr-annotations/default.nix b/pkgs/data/misc/cldr-annotations/default.nix
-new file mode 100644
-index 000000000000..14c8d36f28bf
---- /dev/null
-+++ b/pkgs/data/misc/cldr-annotations/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchzip }:
-+
-+let
-+  version = "40.0";
-+in fetchzip rec {
-+  name = "cldr-annotations-${version}";
-+
-+  url = "https://unicode.org/Public/cldr/40/cldr-common-${version}.zip";
-+
-+  postFetch = ''
-+    mkdir -p $out/share/unicode/cldr
-+    unzip -d $out/share/unicode/cldr $downloadedFile 'common/annotations/*' 'common/annotationsDerived/*'
-+  '';
-+
-+  sha256 = "sha256-L4NSMNFYKJWV3qKQhio9eMABtDlLieT9VeMZfzeAkbM=";
-+
-+  meta = with lib; {
-+    description = "Names and keywords for Unicode characters from the Common Locale Data Repository";
-+    homepage = "https://cldr.unicode.org";
-+    license = licenses.unicode-dfs-2016;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ DeeUnderscore ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d13066e27f35..655b03656ae4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23690,6 +23690,8 @@ with pkgs;
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 0f4dde0a4169..4ca1e62bfb8a 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -21,7 +21,7 @@
+ , gtk-doc
+ , runCommand
+ , isocodes
+-, cldr-emoji-annotation
++, cldr-annotations
+ , unicode-character-database
+ , unicode-emoji
+ , python3
+@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
+     "--enable-gtk4"
+     "--enable-install-tests"
+     "--with-unicode-emoji-dir=${unicode-emoji}/share/unicode/emoji"
+-    "--with-emoji-annotation-dir=${cldr-emoji-annotation}/share/unicode/cldr/common/annotations"
++    "--with-emoji-annotation-dir=${cldr-annotations}/share/unicode/cldr/common/annotations"
+     "--with-ucd-dir=${unicode-character-database}/share/unicode"
+   ];
  
-   chonburi-font = callPackage ../data/fonts/chonburi { };
- 
-+  cldr-annotations = callPackage ../data/misc/cldr-annotations { };
-+
-   cldr-emoji-annotation = callPackage ../data/misc/cldr-emoji-annotation { };
- 
-   clearlooks-phenix = callPackage ../data/themes/clearlooks-phenix { };
