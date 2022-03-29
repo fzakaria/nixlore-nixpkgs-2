@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shards: 0.16 -> 0.17
-Date: Tue, 29 Mar 2022 09:28:31 +0000
-Message-ID: <166069.r924313492@nixpkgs.nixlore.dev>
-In-Reply-To: <166069@nixpkgs.nixlore.dev>
-References: <166069@nixpkgs.nixlore.dev>
+Subject: pipewire: error in systemd logs since pactl is missing
+Date: Tue, 29 Mar 2022 09:29:47 +0000
+Message-ID: <166215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166069#pullrequestreview-924313492
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166215
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Just saw this streaming by:
+`Mar 29 01:40:49 porty pipewire-pulse[1247811]: pw.conf: execvp error 'pactl': No such file or directory`
+
+Maybe there's a missing dep somewhere.
+
+nixos-unstable: ce8cbe3c01fd8ee2de526ccd84bbf9b82397a510
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166215
