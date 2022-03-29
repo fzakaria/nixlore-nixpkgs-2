@@ -1,39 +1,51 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nbench: fix darwin build
-Date: Tue, 29 Mar 2022 05:16:21 +0000
-Message-ID: <166188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nbench: fix darwin build
+Date: Tue, 29 Mar 2022 05:16:22 +0000
+Message-ID: <166188.patch.34a36166996f@nixpkgs.nixlore.dev>
+In-Reply-To: <166188@nixpkgs.nixlore.dev>
+References: <166188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166188/commits/34a36166996f33dc74a861377672787f1cf5a64c
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166188
-base-commit: 290c4eaf6c69aa34e81e81b4f9ffcacf8e908fce
+ pkgs/tools/misc/nbench/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/nbench/default.nix b/pkgs/tools/misc/nbench/default.nix
+index dc9dcb1e5bec..16e67b848d65 100644
+--- a/pkgs/tools/misc/nbench/default.nix
++++ b/pkgs/tools/misc/nbench/default.nix
+@@ -9,13 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1b01j7nmm3wd92ngvsmn2sbw43sl9fpx4xxmkrink68fz1rx0gbj";
+   };
+ 
+-  buildInputs = [ stdenv.cc.libc.static ];
+   prePatch = ''
+     substituteInPlace nbench1.h --replace '"NNET.DAT"' "\"$out/NNET.DAT\""
++    substituteInPlace sysspec.h --replace "malloc.h" "stdlib.h"
++  '' + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace Makefile --replace "-static" ""
+   '';
+-  preBuild = ''
+-    makeFlagsArray=(CC=$CC)
+-  '';
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
+   installPhase = ''
+     mkdir -p $out/bin
+     cp nbench $out/bin
+@@ -25,7 +27,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.math.utah.edu/~mayer/linux/bmark.html";
+     description = "A synthetic computing benchmark program";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with lib.maintainers; [ bennofs ];
+   };
+ }
