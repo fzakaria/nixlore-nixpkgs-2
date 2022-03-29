@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tracee: init at 0.7.0
-Date: Tue, 29 Mar 2022 22:00:47 +0000
-Message-ID: <163477.rc837945256@nixpkgs.nixlore.dev>
+Date: Tue, 29 Mar 2022 22:09:55 +0000
+Message-ID: <163477.rc837950306@nixpkgs.nixlore.dev>
 In-Reply-To: <163477.rc837943464@nixpkgs.nixlore.dev>
 References: <163477@nixpkgs.nixlore.dev> <163477.rc837943464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#discussion_r837945256
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163477#discussion_r837950306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    make CMD_CLANG_BPF=clang-bpf VERSION=v${version}
 
-Ive seen some rust builds within stdenv.mkDeriviation before so might be able to do it that way around
+I don't know how easy it is to carry over the go vendor stuff but you should be able to just add ``$makeFlags``.
