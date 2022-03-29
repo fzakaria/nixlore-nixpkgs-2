@@ -1,36 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] chromiumBeta: 100.0.4896.20 -> 100.0.4896.30
-Date: Tue, 29 Mar 2022 19:53:16 +0000
-Message-ID: <166305.patch.381028f44714@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] chromiumDev: 101.0.4919.0 -> 101.0.4929.5
+Date: Tue, 29 Mar 2022 19:53:17 +0000
+Message-ID: <166305.patch.2ec364e0d00a@nixpkgs.nixlore.dev>
 In-Reply-To: <166305@nixpkgs.nixlore.dev>
 References: <166305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166305/commits/381028f447140e87df1520b48e85024ba0023c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166305/commits/2ec364e0d00a0fa3053710c0e0b816369a248f7c
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d5e470e1fdd564d725f1b8db82fe126efcd649f)
+(cherry picked from commit 7d5373b0bab22db3e708fe9dc3cfbdf5d9b0982e)
 ---
  .../networking/browsers/chromium/upstream-info.json         | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3d24db5923de..950c05fff375 100644
+index 950c05fff375..eda6c1a0a680 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
+@@ -32,9 +32,9 @@
      }
    },
-   "beta": {
--    "version": "100.0.4896.20",
--    "sha256": "0g16xzimp39vk5b27bj12rh14520wihj4m4mwxf387rv0yp03cnr",
--    "sha256bin64": "1qkz32xvgbnd7xck0hm2mcrgdawn6xilldjgfckaaavvj4zinnk9",
-+    "version": "100.0.4896.30",
-+    "sha256": "06zfx9f6wv4j4fz7ss8pjlxfcsrwrvwqkmdk5bin7slxg4sq31fl",
-+    "sha256bin64": "06s2p81grqrxl3p9ksy9q7s3s42ijmcw316nb51f7zx4ijk5hzya",
+   "dev": {
+-    "version": "101.0.4919.0",
+-    "sha256": "01dp3pkpf2m6r6vfyqgcg99xcii0qi3qm0g69r3nnj2hrs7ziqv2",
+-    "sha256bin64": "1x7bfcnhrbakcbdyp1sc79jx6qysnnyj1by6qnl7gyffh8xyb95g",
++    "version": "101.0.4929.5",
++    "sha256": "0330vs0np23x390lfnc5gzmbnkdak590rzqpa7abpfx1gzj1rd3s",
++    "sha256bin64": "0670z86sz2wxpfxda32cirara7yg87g67cymh8ik3w99g5q7cb1d",
      "deps": {
        "gn": {
-         "version": "2022-01-21",
+         "version": "2022-03-01",
