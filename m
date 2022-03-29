@@ -1,38 +1,15 @@
-From: "Joel" <joel@joel.tokyo>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.black: 22.1.0 -> 22.3.0
-Date: Tue, 29 Mar 2022 02:22:34 +0000
-Message-ID: <166174.patch.43f3c510fc42@nixpkgs.nixlore.dev>
-In-Reply-To: <166174@nixpkgs.nixlore.dev>
-References: <166174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: move deprecations to alias overlay
+Date: Tue, 29 Mar 2022 02:25:38 +0000
+Message-ID: <166111.c1081333448@nixpkgs.nixlore.dev>
+In-Reply-To: <166111@nixpkgs.nixlore.dev>
+References: <166111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166174/commits/43f3c510fc42ed0f187a493d1d0266493817a8ab
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166111#issuecomment-1081333448
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/black/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 064fe8187edc..884629da0ffe 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -23,13 +23,13 @@
- 
- buildPythonPackage rec {
-   pname = "black";
--  version = "22.1.0";
-+  version = "22.3.0";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-p8AZLTVjX2/BF0vldct5FekuXdYp7nn9rw3PpBqAr7U=";
-+    hash = "sha256-NQILiIbAIs7ZKCtRtah1ttGrDDh7MaBluE23wzCFynk=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+Was trying to review a package and was getting a `linux_4_4` not found, but can't seem to reproduce the problem now...
