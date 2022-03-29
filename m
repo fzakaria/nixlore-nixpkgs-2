@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lvm2: don't use targetPlatform
-Date: Tue, 29 Mar 2022 10:44:56 +0000
-Message-ID: <166223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lvm2: don't use targetPlatform
+Date: Tue, 29 Mar 2022 10:44:57 +0000
+Message-ID: <166223.patch.492f4d36b9bb@nixpkgs.nixlore.dev>
+In-Reply-To: <166223@nixpkgs.nixlore.dev>
+References: <166223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166223/commits/492f4d36b9bb517ad3c7e34cc7f6f03f57ac40a9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 targetPlatform is the platform the current package's programs will
 produce binaries for — only relevant for compilers and
@@ -21,28 +21,64 @@ The incorrect use of targetPlatform meant that anything that tried to
 link to it (like cryptsetup) would fail to build when it was used as a
 native build input for a cross-compiled Musl derivation.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 2cc29125a72 ("lvm2: package 2.02.x for musl")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166223
-base-commit: 705d23909e2496d385ac1e3f785565c452fc5128
+ pkgs/os-specific/linux/lvm2/common.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix        |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
+index 0f2e6efe3a26..07e8c9cb02da 100644
+--- a/pkgs/os-specific/linux/lvm2/common.nix
++++ b/pkgs/os-specific/linux/lvm2/common.nix
+@@ -9,8 +9,8 @@
+ , libaio
+ , enableCmdlib ? false
+ , enableDmeventd ? false
+-, udevSupport ? !stdenv.targetPlatform.isStatic, udev ? null
+-, onlyLib ? stdenv.targetPlatform.isStatic
++, udevSupport ? !stdenv.hostPlatform.isStatic, udev ? null
++, onlyLib ? stdenv.hostPlatform.isStatic
+ , nixosTests
+ }:
+ 
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals udevSupport [
+     "--enable-udev_rules"
+     "--enable-udev_sync"
+-  ] ++ lib.optionals stdenv.targetPlatform.isStatic [
++  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
+     "--enable-static_link"
+   ];
+ 
+@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/aports/plain/main/lvm2/mallinfo.patch?h=3.7-stable&id=31bd4a8c2dc00ae79a821f6fe0ad2f23e1534f50";
+       sha256 = "0g6wlqi215i5s30bnbkn8w7axrs27y3bnygbpbnf64wwx7rxxlj0";
+     })
+-  ] ++ lib.optionals stdenv.targetPlatform.isStatic [
++  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
+     ./no-shared.diff
+   ];
+ 
+@@ -114,7 +114,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   installPhase = lib.optionalString onlyLib ''
+-    install -D -t $out/lib libdm/ioctl/libdevmapper.${if stdenv.targetPlatform.isStatic then "a" else "so"}
++    install -D -t $out/lib libdm/ioctl/libdevmapper.${if stdenv.hostPlatform.isStatic then "a" else "so"}
+     make -C libdm install_include
+     make -C libdm install_pkgconfig
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92494df12f56..bd37cfa10b62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22982,7 +22982,7 @@ with pkgs;
+   lvm2-2_02 = callPackage ../os-specific/linux/lvm2/2_02.nix {
+     udev = systemdMinimal;
+   };
+-  lvm2 = if stdenv.targetPlatform.isMusl then lvm2-2_02 else lvm2-2_03;
++  lvm2 = if stdenv.hostPlatform.isMusl then lvm2-2_02 else lvm2-2_03;
+ 
+   lvm2_dmeventd = lvm2.override {
+     enableDmeventd = true;
