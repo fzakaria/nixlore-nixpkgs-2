@@ -1,27 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver: use overridden maven in javaPackages.mavenfod
-Date: Tue, 29 Mar 2022 17:34:02 +0000
-Message-ID: <166063.r924992721@nixpkgs.nixlore.dev>
-In-Reply-To: <166063@nixpkgs.nixlore.dev>
-References: <166063@nixpkgs.nixlore.dev>
+Subject: Re: File roller can't unzip rar files correctly
+Date: Tue, 29 Mar 2022 17:36:14 +0000
+Message-ID: <166241.c1082179997@nixpkgs.nixlore.dev>
+In-Reply-To: <166241@nixpkgs.nixlore.dev>
+References: <166241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166063#pullrequestreview-924992721
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166241#issuecomment-1082179997
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/166063
-
-1 package built:
-dbeaver
-```
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+I can't reproduce this
