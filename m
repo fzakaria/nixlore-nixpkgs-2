@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-keyvault-administration: 4.0.0 -> 4.1.0
-Date: Tue, 29 Mar 2022 14:33:02 +0000
-Message-ID: <166255.patch.e12e1322c691@nixpkgs.nixlore.dev>
-In-Reply-To: <166255@nixpkgs.nixlore.dev>
-References: <166255@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome.gnome-logs:_3.36.0_=E2=86=92_42.0?=
+Date: Tue, 29 Mar 2022 14:34:22 +0000
+Message-ID: <166254.c1081950137@nixpkgs.nixlore.dev>
+In-Reply-To: <166254@nixpkgs.nixlore.dev>
+References: <166254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166255/commits/e12e1322c691aa08550c74dbc5949c8ea1ab8469
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166254#issuecomment-1081950137
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-keyvault-administration/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I requested a join to https://github.com/orgs/NixOS/teams/gnome, but looks like the team has no (GitHub team) maintainer...
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-administration/default.nix b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-index 788eaf70457d..838572d064ee 100644
---- a/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "azure-keyvault-administration";
--  version = "4.0.0";
-+  version = "4.1.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "b05a0372f35921cedb7a231426077745eee9a65881088de6d4d8b73d9709a6cb";
-+    sha256 = "sha256-V8tppRExyvSt41nN+j2QoxGSund6RKvE4g5p6AWZ3qI=";
-   };
- 
-   propagatedBuildInputs = [
+cc @domenkozar ? :rofl: (I think some other team members are also not part of the GitHub team yet)
