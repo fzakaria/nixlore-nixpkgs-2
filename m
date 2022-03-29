@@ -1,26 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add espeak-ng support to brltty
-Date: Sun, 27 Mar 2022 16:05:33 +0000
-Message-ID: <136046.rc835928871@nixpkgs.nixlore.dev>
-In-Reply-To: <136046.rc835911080@nixpkgs.nixlore.dev>
-References: <136046@nixpkgs.nixlore.dev> <136046.rc835911080@nixpkgs.nixlore.dev>
+Subject: Re: Xow: libusb buggy
+Date: Tue, 29 Mar 2022 16:56:15 +0000
+Message-ID: <135678.c1082127809@nixpkgs.nixlore.dev>
+In-Reply-To: <135678@nixpkgs.nixlore.dev>
+References: <135678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136046#discussion_r835928871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135678#issuecomment-1082127809
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/brltty/default.nix b/pkgs/tools/misc/brltty/default.nix
-> @@ -13,10 +14,12 @@ stdenv.mkDerivation rec {
->      sha256 = "14psxwlvgyi2fj1zh8rfykyjcjaya8xa7yg574bxd8y8n49n8hvb";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config python3.pkgs.cython tcl ];
-> -  buildInputs = [ bluez ]
-> +  nativeBuildInputs = [ pkg-config python3.pkgs.cython tcl ]
-> +    ++ lib.optional espeak-ngSupport espeak-ng;
-> +  buildInputs = [ bluez espeak-ng ]
+https://github.com/NixOS/nixpkgs/pull/160839
 
-Oh, nice, a triple whammy.
+Update was released and packaged. Hopefully this solves your issue and the need to carry your own overlay/patches. Reopen if there's still issues (you may have to wait until it's through staging).
