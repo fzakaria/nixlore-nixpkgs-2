@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/resolvconf: allow different implementations
-Date: Tue, 29 Mar 2022 22:09:04 +0000
-Message-ID: <166308.rc837949894@nixpkgs.nixlore.dev>
-In-Reply-To: <166308.rc837890466@nixpkgs.nixlore.dev>
-References: <166308@nixpkgs.nixlore.dev> <166308.rc837890466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.11] nixos/prometheus-exporters/kea: wait for kea
+Date: Tue, 29 Mar 2022 22:09:26 +0000
+Message-ID: <166322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166308#discussion_r837949894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166322
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
-> @@ -54,6 +54,14 @@ in
->          '';
->        };
->  
-> +      package = mkOption {
-> +        type = types.package;
-> +        internal = true;
+Bot-based backport to `release-21.11`, triggered by a label in #164533.
 
-I don't know. A good description and default value can get you a long way.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166322
+base-commit: e1cfaa50df19fe231b2148183f30944bbee4e903
