@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tmp: fix reboots after 56d7e7492cbf2d61bd570f5b0a8015040e80aae9
-Date: Thu, 17 Feb 2022 15:29:04 +0000
-Message-ID: <108881.c1043072353@nixpkgs.nixlore.dev>
-In-Reply-To: <108881@nixpkgs.nixlore.dev>
-References: <108881@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.python38Packages # Python3x.pkgs vs Python3xFull.pkgs - e.g. pandas
+Date: Tue, 29 Mar 2022 11:54:57 +0000
+Message-ID: <108837.c1081777783@nixpkgs.nixlore.dev>
+In-Reply-To: <108837@nixpkgs.nixlore.dev>
+References: <108837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108881#issuecomment-1043072353
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108837#issuecomment-1081777783
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it didn't: https://github.com/NixOS/nixpkgs/pull/157512
+Yes, the packages using the full interpreter should also pass when the others pass. It's strange that sometimes it does not. However, Full is hardly used and we have no CI set up for it (nor the capacity for it).
+
+I don't see anything we can do here really. Most packages will build just fine. When one doesn't, it's...strange, but then those could be investigated on a case-by-case base.
