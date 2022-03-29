@@ -1,43 +1,54 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] cosmopolitan: refactor
-Date: Tue, 29 Mar 2022 16:09:03 +0000
-Message-ID: <166277@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] cosmopolitan: don't extend include path
+Date: Tue, 29 Mar 2022 16:09:04 +0000
+Message-ID: <166277.patch.3a08f8d91c5c@nixpkgs.nixlore.dev>
+In-Reply-To: <166277@nixpkgs.nixlore.dev>
+References: <166277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166277/commits/3a08f8d91c5c3f81fadc3a8a2ff8361e0966d27b
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As discussed in #165342.
-
-There are other bundled cosmoified programs in upstream but this serves as a proof-of-concept and first step.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The intended idiom according to upstream is to have no `#includes` for
+the libc. This works because the combined header `cosmopolitan.h` has
+always been on the command line.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166277
-base-commit: 6a079dad158f0331e866da8d1da443065deba6fa
+ pkgs/development/libraries/cosmopolitan/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
+index ca303fdeaea3..16a14875d9c8 100644
+--- a/pkgs/development/libraries/cosmopolitan/default.nix
++++ b/pkgs/development/libraries/cosmopolitan/default.nix
+@@ -38,7 +38,6 @@ stdenv.mkDerivation rec {
+       -Wl,--gc-sections -Wl,-z,max-page-size=0x1000 \
+       -fuse-ld=bfd -Wl,-T,$out/lib/ape.lds \
+       -include $out/include/cosmopolitan.h \
+-      -I $out/include \
+       $out/lib/{crt.o,ape.o,cosmopolitan.a}
+     EOF
+     chmod +x $out/bin/cosmoc
+@@ -53,18 +52,17 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests = lib.optionalAttrs (stdenv.buildPlatform == stdenv.hostPlatform) {
+     hello = runCommand "hello-world" { } ''
+-      printf '#include "libc/stdio/stdio.h"\nmain() { printf("hello world\\n"); }\n' >hello.c
++      printf 'main() { printf("hello world\\n"); }\n' >hello.c
+       ${stdenv.cc}/bin/gcc -g -O -static -nostdlib -nostdinc -fno-pie -no-pie -mno-red-zone -o hello.com.dbg hello.c \
+         -fuse-ld=bfd -Wl,-T,${cosmopolitan}/lib/ape.lds \
+         -include ${cosmopolitan}/include/cosmopolitan.h \
+-        -I ${cosmopolitan}/include \
+         ${cosmopolitan}/lib/{crt.o,ape.o,cosmopolitan.a}
+       ${stdenv.cc.bintools.bintools_bin}/bin/objcopy -S -O binary hello.com.dbg hello.com
+       ./hello.com
+       printf "test successful" > $out
+     '';
+     cosmoc = runCommand "cosmoc-hello" { } ''
+-      printf '#include "libc/stdio/stdio.h"\nmain() { printf("hello world\\n"); }\n' >hello.c
++      printf 'main() { printf("hello world\\n"); }\n' >hello.c
+       ${cosmopolitan}/bin/cosmoc hello.c
+       ./a.out
+       printf "test successful" > $out
