@@ -1,15 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyinfra: 1.7 -> 1.7.1
-Date: Tue, 29 Mar 2022 13:45:56 +0000
-Message-ID: <165915.c1081892959@nixpkgs.nixlore.dev>
-In-Reply-To: <165915@nixpkgs.nixlore.dev>
-References: <165915@nixpkgs.nixlore.dev>
+Subject: Re: KeePassXC version 2.6.6 -> 2.7.0
+Date: Tue, 29 Mar 2022 14:13:13 +0000
+Message-ID: <165747.c1081924611@nixpkgs.nixlore.dev>
+In-Reply-To: <165747@nixpkgs.nixlore.dev>
+References: <165747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165915#issuecomment-1081892959
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165747#issuecomment-1081924611
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, didn't catch that
+There's a PR now: #166010
