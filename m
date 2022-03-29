@@ -1,15 +1,19 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-interfaces: use altered interface name for setting use_tempaddr
-Date: Tue, 29 Mar 2022 08:39:46 +0000
-Message-ID: <158176.merged.1648543186@nixpkgs.nixlore.dev>
-In-Reply-To: <158176@nixpkgs.nixlore.dev>
-References: <158176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ventoy-bin: 1.0.56 -> 1.0.72
+Date: Tue, 29 Mar 2022 08:43:03 +0000
+Message-ID: <158365.c1081596144@nixpkgs.nixlore.dev>
+In-Reply-To: <158365@nixpkgs.nixlore.dev>
+References: <158365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158176
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158365#issuecomment-1081596144
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3631db714ce5981d10b545251fef1a267a8fe66e.
+Result of `nixpkgs-review pr 158365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ventoy-bin
