@@ -1,27 +1,25 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/_1password: init
-Date: Tue, 29 Mar 2022 02:48:46 +0000
-Message-ID: <165806.rc837007409@nixpkgs.nixlore.dev>
-In-Reply-To: <165806.rc836904208@nixpkgs.nixlore.dev>
-References: <165806@nixpkgs.nixlore.dev> <165806.rc836904208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 5.1.2567.66-1 -> 5.1.2567.73-1
+Date: Tue, 29 Mar 2022 02:49:16 +0000
+Message-ID: <165928.c1081344306@nixpkgs.nixlore.dev>
+In-Reply-To: <165928@nixpkgs.nixlore.dev>
+References: <165928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165806#discussion_r837007409
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165928#issuecomment-1081344306
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/_1password.nix b/nixos/modules/programs/_1password.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +in {
-> +  options = {
-> +    programs._1password = {
-> +      enable = mkEnableOption "The 1Password CLI tool with biometric unlock and integration with the 1Password GUI.";
-> +
-> +      groupId = mkOption {
-> +        type = types.int;
-> +        example = literalExpression "5001";
+Backport failed for `release-21.11`, because it was unable to cherry-pick the commit(s).
 
-I will research this. I'm not as familiar with this aspect of 1Password as I am with the GUI.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.11
+git worktree add -d .worktree/backport-165928-to-release-21.11 origin/release-21.11
+cd .worktree/backport-165928-to-release-21.11
+git checkout -b backport-165928-to-release-21.11
+ancref=$(git merge-base 2bee9330eec329f7eaf2f76b1a6e631572154546 8b5bf9f26494c87f9c55a889afb91d2e20fb8cfe)
+git cherry-pick -x $ancref..8b5bf9f26494c87f9c55a889afb91d2e20fb8cfe
+```
