@@ -1,32 +1,15 @@
-From: "Max" <max@privatevoid.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/ipfs: Simplify FUSE test
-Date: Tue, 29 Mar 2022 23:44:59 +0000
-Message-ID: <166340.patch.664dab95743b@nixpkgs.nixlore.dev>
-In-Reply-To: <166340@nixpkgs.nixlore.dev>
-References: <166340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.8.14 -> 0.8.16
+Date: Tue, 29 Mar 2022 23:47:43 +0000
+Message-ID: <166293.merged.1648597663@nixpkgs.nixlore.dev>
+In-Reply-To: <166293@nixpkgs.nixlore.dev>
+References: <166293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340/commits/664dab95743b9e11402d41dbedb1c8da6af163f6
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166293
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Luflosi <Luflosi@users.noreply.github.com>
----
- nixos/tests/ipfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/ipfs.nix b/nixos/tests/ipfs.nix
-index 1fd0ef9d8bda..295a7b9c7273 100644
---- a/nixos/tests/ipfs.nix
-+++ b/nixos/tests/ipfs.nix
-@@ -51,7 +51,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
- 
-     # Test FUSE mountpoint
-     ipfs_hash = fuse.succeed(
--        "echo fnord3 | ipfs --api /ip4/127.0.0.1/tcp/2324 add | awk '{ print $2 }'"
-+        "echo fnord3 | ipfs --api /ip4/127.0.0.1/tcp/2324 add --quieter"
-     )
- 
-     fuse.succeed(f"cat /ipfs/{ipfs_hash.strip()} | grep fnord3")
+Merged into master as 4ed3361150df7e5f19a6308335f0a22eae400dc8.
