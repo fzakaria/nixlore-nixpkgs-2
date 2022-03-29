@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: fix cross-compilation
-Date: Tue, 29 Mar 2022 09:01:50 +0000
-Message-ID: <166199.c1081614759@nixpkgs.nixlore.dev>
-In-Reply-To: <166199@nixpkgs.nixlore.dev>
-References: <166199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-keyvault-certificates: 4.3.0 -> 4.4.0
+Date: Tue, 29 Mar 2022 09:02:52 +0000
+Message-ID: <166192.merged.1648544572@nixpkgs.nixlore.dev>
+In-Reply-To: <166192@nixpkgs.nixlore.dev>
+References: <166192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166199#issuecomment-1081614759
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166192
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And, gobject-introspection is not really designed to be used in cross compilations, in short, even if it build, we can not build packages that depends on it. Then what's the point of fixing it in the first place?
+Merged into master as f7d55d391e935b5dc67f2b10003d4947e8f144e7.
