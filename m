@@ -1,50 +1,32 @@
 From: "Max" <max@privatevoid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/ipfs: test FUSE mount
-Date: Tue, 29 Mar 2022 23:44:58 +0000
-Message-ID: <166340.patch.699e389f8343@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/ipfs: Simplify FUSE test
+Date: Tue, 29 Mar 2022 23:44:59 +0000
+Message-ID: <166340.patch.664dab95743b@nixpkgs.nixlore.dev>
 In-Reply-To: <166340@nixpkgs.nixlore.dev>
 References: <166340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340/commits/699e389f8343fb14f7ca3bda09e8871c705c9dde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340/commits/664dab95743b9e11402d41dbedb1c8da6af163f6
 X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Luflosi <Luflosi@users.noreply.github.com>
 ---
- nixos/tests/ipfs.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/tests/ipfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/ipfs.nix b/nixos/tests/ipfs.nix
-index 5e7c967028e4..1fd0ef9d8bda 100644
+index 1fd0ef9d8bda..295a7b9c7273 100644
 --- a/nixos/tests/ipfs.nix
 +++ b/nixos/tests/ipfs.nix
-@@ -14,6 +14,14 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     };
-   };
+@@ -51,7 +51,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
  
-+  nodes.fuse = { ... }: {
-+    services.ipfs = {
-+      enable = true;
-+      apiAddress = "/ip4/127.0.0.1/tcp/2324";
-+      autoMount = true;
-+    };
-+  };
-+
-   testScript = ''
-     start_all()
+     # Test FUSE mountpoint
+     ipfs_hash = fuse.succeed(
+-        "echo fnord3 | ipfs --api /ip4/127.0.0.1/tcp/2324 add | awk '{ print $2 }'"
++        "echo fnord3 | ipfs --api /ip4/127.0.0.1/tcp/2324 add --quieter"
+     )
  
-@@ -40,5 +48,12 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     # Test if setting dataDir works properly with the hardened systemd unit
-     machine.succeed("test -e /mnt/ipfs/config")
-     machine.succeed("test ! -e /var/lib/ipfs/")
-+
-+    # Test FUSE mountpoint
-+    ipfs_hash = fuse.succeed(
-+        "echo fnord3 | ipfs --api /ip4/127.0.0.1/tcp/2324 add | awk '{ print $2 }'"
-+    )
-+
-+    fuse.succeed(f"cat /ipfs/{ipfs_hash.strip()} | grep fnord3")
-   '';
- })
+     fuse.succeed(f"cat /ipfs/{ipfs_hash.strip()} | grep fnord3")
