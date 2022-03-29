@@ -1,27 +1,44 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clojure-lsp fails to build on darwin
-Date: Tue, 29 Mar 2022 15:52:13 +0000
-Message-ID: <166267.c1082052034@nixpkgs.nixlore.dev>
-In-Reply-To: <166267@nixpkgs.nixlore.dev>
-References: <166267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinegrow: bugfix for missing gsettings
+Date: Tue, 29 Mar 2022 15:52:20 +0000
+Message-ID: <166275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166267#issuecomment-1082052034
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166275
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > Ok, it seems that the fixes on #163924 was not sufficient to fix `graalvm-ce`.
-> > > > Let me take a look.
-> > > 
-> > > 
-> > > Forget it, the actual issue is that #163924 was merged in `staging`.
-> > 
-> > 
-> > I tried installing clojure-lsp from my local nixpkgs-repo (including the mentioned PR) and it failed. I don't expect this PR to solve the issue. 🤔
-> 
-> Did you backport the `graalvm11-ce` changes though 🤔 ?
+The switch to makeWrapper was missing the gsettings directory. Pinegrow would start, but opening a project didn't work.
+This fixes it.
 
-Sry, I don't follow? Which changes?
-(Anyway, I understand that graalvm11-ce breaks the whole build and clojure-lsp seems to be fine.)
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166275
+base-commit: d9448bd7d90b956a4f63cdafff7179bbe43f1581
