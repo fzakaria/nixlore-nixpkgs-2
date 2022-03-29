@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click: add downstream tests
-Date: Tue, 29 Mar 2022 18:19:35 +0000
-Message-ID: <166285.merged.1648577975@nixpkgs.nixlore.dev>
-In-Reply-To: <166285@nixpkgs.nixlore.dev>
-References: <166285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpd6: Use fixed-address6 for dhcpd6 address reservations
+Date: Tue, 29 Mar 2022 18:20:16 +0000
+Message-ID: <166189.c1082225558@nixpkgs.nixlore.dev>
+In-Reply-To: <166189@nixpkgs.nixlore.dev>
+References: <166189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166189#issuecomment-1082225558
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aff92401529615db84327c8abb038388827fccd.
+@GrahamcOfBorg test networking.scripted.dhcpSimple systemd-networkd-dhcpserver-static-leases systemd-networkd-ipv6-prefix-delegation
