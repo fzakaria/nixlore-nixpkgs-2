@@ -1,42 +1,55 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add urlview.nvim and pywal
-Date: Tue, 29 Mar 2022 22:54:29 +0000
-Message-ID: <166331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.pywal-nvim: init at 2022-02-20
+Date: Tue, 29 Mar 2022 22:54:30 +0000
+Message-ID: <166331.patch.71f7aca0c236@nixpkgs.nixlore.dev>
+In-Reply-To: <166331@nixpkgs.nixlore.dev>
+References: <166331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166331/commits/71f7aca0c236eb29781aaa099d731167eb4d2966
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- vimPlugins.pywal-nvim: init at 2022-02-20
-- vimPlugins.urlview-nvim: init at 2022-03-29
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166331
-base-commit: 90e8d666335d586506b9ef0394d2723b5f1144cb
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 2df68756b66a..80a8daada9a9 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5531,6 +5531,19 @@ final: prev:
+     meta.homepage = "https://github.com/vim-python/python-syntax/";
+   };
+ 
++  pywal-nvim = buildVimPluginFrom2Nix {
++    pname = "pywal.nvim";
++    version = "2022-02-20";
++    src = fetchFromGitHub {
++      owner = "AlphaTechnolog";
++      repo = "pywal.nvim";
++      rev = "bd58195939d31dd0f15a720fba2956e91598cefe";
++      sha256 = "10fs5assp96rvlcxckd8cwnkfwfckjmf0j8cqq91vb2wx8knxc8g";
++      fetchSubmodules = true;
++    };
++    meta.homepage = "https://github.com/AlphaTechnolog/pywal.nvim/";
++  };
++
+   QFEnter = buildVimPluginFrom2Nix {
+     pname = "QFEnter";
+     version = "2020-10-09";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index dae9ab2aa1de..6338dc8b8ae7 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -13,6 +13,7 @@ akinsho/bufferline.nvim
+ akinsho/toggleterm.nvim
+ aklt/plantuml-syntax
+ allendang/nvim-expand-expr
++AlphaTechnolog/pywal.nvim
+ altercation/vim-colors-solarized
+ alvan/vim-closetag
+ alvarosevilla95/luatab.nvim
