@@ -1,27 +1,29 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] desktopToDarwinBundle: Patch Exec field codes
-Date: Tue, 29 Mar 2022 16:43:35 +0000
-Message-ID: <165112.rc837691605@nixpkgs.nixlore.dev>
-In-Reply-To: <165112.rc833766015@nixpkgs.nixlore.dev>
-References: <165112@nixpkgs.nixlore.dev> <165112.rc833766015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dask-yarn: init at 0.9
+Date: Tue, 29 Mar 2022 16:55:42 +0000
+Message-ID: <165226.rc837702112@nixpkgs.nixlore.dev>
+In-Reply-To: <165226.rc835773809@nixpkgs.nixlore.dev>
+References: <165226@nixpkgs.nixlore.dev> <165226.rc835773809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165112#discussion_r837691605
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r837702112
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-> @@ -150,7 +150,16 @@ convertDesktopFile() {
+> diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
+> @@ -2,39 +2,51 @@
 > [...]
-> +      local -r exec="$macOSExec"
-> +    else
-> +      local -r execRaw=$(getDesktopParam "${file}" "Exec")
-> +      local -r exec="${execRaw// %[fFuUick]}"
-> +      if [[ "$exec" != "$execRaw" ]]; then
-> +        echo "desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed '$execRaw' to '$exec'."
-> +      fi
-> +    fi
+> +  jarHash = "sha256-UGiEoTZ17IhLG72FZ18Zb+Ej4T8z9rMIMDUxzSZGZyY=";
+> +  skeinJar = callPackage ./skeinjar.nix { inherit pname version jarHash; };
+> +
+>    disabled = isPy27;
+>  
+> -  propagatedBuildInputs = with pythonPackages; [ cryptography grpcio grpcio-tools jupyter pytest pyyaml requests jre ];
+> +  propagatedBuildInputs = [ cryptography grpcio pyyaml ];
+> +  buildInputs = [ pytest jupyter grpcio-tools ];
 
-Can you launch a `.app` with arguments though? And does it matter whether the script has `$1/$@` if you do pass arguments?
+Okay... weird.
+
+@jonringer can you help? I am a bit out of ideas without actually debugging this.
