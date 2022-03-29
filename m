@@ -1,27 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sslmate-agent: init at 1.99.11
-Date: Mon, 28 Mar 2022 23:41:41 +0000
-Message-ID: <165788.rc836937306@nixpkgs.nixlore.dev>
-In-Reply-To: <165788.rc835914366@nixpkgs.nixlore.dev>
-References: <165788@nixpkgs.nixlore.dev> <165788.rc835914366@nixpkgs.nixlore.dev>
+Subject: Re: problem when vim plugin repo uri contains `@`
+Date: Tue, 29 Mar 2022 00:16:54 +0000
+Message-ID: <166007.c1081273748@nixpkgs.nixlore.dev>
+In-Reply-To: <166007@nixpkgs.nixlore.dev>
+References: <166007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165788#discussion_r836937306
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166007#issuecomment-1081273748
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sslmate-agent/default.nix b/pkgs/development/tools/sslmate-agent/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    dpkg
-> +    autoPatchelfHook
-> +  ];
-> +
-> +  dontBuild = true;
-> +  dontConfigure = true;
-> +
-
-Ready, just removed them
+nvim-pqf and bqf are not similar after all, I would rather use pqf
