@@ -1,33 +1,19 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/dhcpcd: use `networking.resolvconf.package`
-Date: Tue, 29 Mar 2022 20:06:31 +0000
-Message-ID: <166308.patch.4af5c46faa58@nixpkgs.nixlore.dev>
-In-Reply-To: <166308@nixpkgs.nixlore.dev>
-References: <166308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: fix typo
+Date: Tue, 29 Mar 2022 20:15:01 +0000
+Message-ID: <166309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166308/commits/4af5c46faa589c0fa1142cc59b83fd97a9e5a3ba
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166309
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow using the appropriate resolver implementation to set DNS entries
-(typically systemd-resolved instead of openresolv).
----
- nixos/modules/services/networking/dhcpcd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 3eb7ca99eafd..a4c8608c31db 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -215,7 +215,7 @@ in
-         # dhcpcd.  So do a "systemctl restart" instead.
-         stopIfChanged = false;
- 
--        path = [ dhcpcd pkgs.nettools pkgs.openresolv ];
-+        path = [ dhcpcd pkgs.nettools config.networking.resolvconf.package ];
- 
-         unitConfig.ConditionCapability = "CAP_NET_ADMIN";
- 
+Minor documentation typo fix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166309
+base-commit: 00e27c78d3d2de6964096ceee8d70e5b487365e3
