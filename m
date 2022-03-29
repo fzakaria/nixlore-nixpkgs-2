@@ -1,41 +1,62 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whitesur-cursors: init at unstable-2022-06-17
-Date: Tue, 29 Mar 2022 15:13:18 +0000
-Message-ID: <166264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whitesur-cursors: init at unstable-2022-06-17
+Date: Tue, 29 Mar 2022 15:13:19 +0000
+Message-ID: <166264.patch.3e5788b456e9@nixpkgs.nixlore.dev>
+In-Reply-To: <166264@nixpkgs.nixlore.dev>
+References: <166264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166264/commits/3e5788b456e9d3cd30e6d955344793c424ce4cc6
 X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added [whitesur-cursors](https://github.com/vinceliuice/WhiteSur-cursors).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166264
-base-commit: 8a1c058e42037856cb7084295dac69dd78d502f4
+ pkgs/data/icons/whitesur-cursors/default.nix | 23 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/data/icons/whitesur-cursors/default.nix
+
+diff --git a/pkgs/data/icons/whitesur-cursors/default.nix b/pkgs/data/icons/whitesur-cursors/default.nix
+new file mode 100644
+index 000000000000..1d6b0ad723ce
+--- /dev/null
++++ b/pkgs/data/icons/whitesur-cursors/default.nix
+@@ -0,0 +1,23 @@
++{ fetchFromGitHub, lib }:
++
++fetchFromGitHub {
++  owner = "vinceliuice";
++  repo = "WhiteSur-cursors";
++  rev = "5c94e8c22de067282f4cf6d782afd7b75cdd08c8";
++  hash = "sha256-/eUH6EIWqzwUgHw1ZV8mws9Kip7W4t8RkInd0K22Nv4=";
++
++  extraPostFetch = ''
++    shopt -s extglob
++    mkdir -p $out/share/icons
++    cp -r $out/dist $out/share/icons/WhiteSur-cursors
++    rm -rf $out/!(share)
++  '';
++
++  meta = with lib; {
++    description = "WhiteSur cursors theme for linux desktops";
++    homepage = "https://github.com/vinceliuice/WhiteSur-cursors";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ sei40kr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f00ee1c353ff..32547b5f4a77 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24544,6 +24544,8 @@ with pkgs;
+ 
+   weather-icons = callPackage ../data/fonts/weather-icons { };
+ 
++  whitesur-cursors = callPackage ../data/icons/whitesur-cursors { };
++
+   whitesur-gtk-theme = callPackage ../data/themes/whitesur {
+     inherit (gnome) gnome-shell;
+   };
