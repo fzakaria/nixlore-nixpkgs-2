@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.packaging: add tests, remove unused six
-Date: Tue, 29 Mar 2022 23:30:09 +0000
-Message-ID: <166303.rc837988651@nixpkgs.nixlore.dev>
-In-Reply-To: <166303.patch.64208378a8c3@nixpkgs.nixlore.dev>
-References: <166303@nixpkgs.nixlore.dev> <166303.patch.64208378a8c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Run pytest tests in parallel for dm-haiku, optax, tensorflow-datasets, flax
+Date: Tue, 29 Mar 2022 23:33:01 +0000
+Message-ID: <166163.c1082467378@nixpkgs.nixlore.dev>
+In-Reply-To: <166163@nixpkgs.nixlore.dev>
+References: <166163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166303#discussion_r837988651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166163#issuecomment-1082467378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-> @@ -2,40 +2,44 @@
-> [...]
-> +      homepage = "https://github.com/pypa/packaging";
-> +      license = with licenses; [ bsd2 asl20 ];
-> +      maintainers = with maintainers; [ bennofs ];
-> +    };
->    };
-> -}
-> +in
-> +packaging
+> We may also add a setup hook to pytest-xdist that sets this, as long as it is possible to disable it again as well.
 
-What's the reason for this indirection?
+Yeah, really. This is often done wrong or forgotten.
