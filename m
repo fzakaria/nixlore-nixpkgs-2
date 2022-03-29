@@ -1,45 +1,32 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "Max" <max@privatevoid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ipfs: Only set ReadWritePaths when hardened
-Date: Tue, 29 Mar 2022 23:44:56 +0000
-Message-ID: <166340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/ipfs: Only set ReadWritePaths when hardened
+Date: Tue, 29 Mar 2022 23:44:57 +0000
+Message-ID: <166340.patch.72d6d73e3750@nixpkgs.nixlore.dev>
+In-Reply-To: <166340@nixpkgs.nixlore.dev>
+References: <166340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166340/commits/72d6d73e3750b6ec4dfffeb05eb0688d6358aeab
 X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Setting ReadWritePaths kills mount propagation and unconditionally breaks FUSE.
-
-Workaround:
-```
-systemd.services.ipfs.serviceConfig.ReadWritePaths = lib.mkForce [ ];
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Luflosi <Luflosi@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166340
-base-commit: 685cececc239ea57dfa3e148dd6219269c526299
+ nixos/modules/services/network-filesystems/ipfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+index 7e96179b3cab..f63debe13acd 100644
+--- a/nixos/modules/services/network-filesystems/ipfs.nix
++++ b/nixos/modules/services/network-filesystems/ipfs.nix
+@@ -280,7 +280,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         StateDirectory = "";
+-        ReadWritePaths = [ "" cfg.dataDir ];
++        ReadWritePaths = optionals (!cfg.autoMount) [ "" cfg.dataDir ];
+       } // optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
+     } // optionalAttrs (!cfg.startWhenNeeded) {
+       wantedBy = [ "default.target" ];
