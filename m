@@ -1,30 +1,19 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add myself (bobby285271) to the GNOME team
-Date: Tue, 29 Mar 2022 14:20:47 +0000
-Message-ID: <166254.patch.066634e50998@nixpkgs.nixlore.dev>
-In-Reply-To: <166254@nixpkgs.nixlore.dev>
-References: <166254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add `wait-online` options
+Date: Tue, 29 Mar 2022 14:21:01 +0000
+Message-ID: <166142.r924710930@nixpkgs.nixlore.dev>
+In-Reply-To: <166142@nixpkgs.nixlore.dev>
+References: <166142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166254/commits/066634e509988232b435cf2e64c778ec4508a4b4
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166142#pullrequestreview-924710930
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+I think this is fine.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index bf4fcc6a4a7d..66cba166f2ca 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -117,6 +117,7 @@ with lib.maintainers; {
- 
-   gnome = {
-     members = [
-+      bobby285271
-       hedning
-       jtojnar
-       dasj19
+At least the `--any` part might be useful, in case networkd is used for multiple interfaces, where only one of them being online is sufficient.
+
+As for explicitly specifying a list of interfaces, I personally mark interfaces managed otherwise, or not managed at all as unmanaged for networkd, instead of setting that, but I can understand people just might want to explicitly hardcode a list.
