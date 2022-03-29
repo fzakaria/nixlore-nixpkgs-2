@@ -1,52 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gobject-introspection: fix cross-compilation
-Date: Tue, 29 Mar 2022 07:41:56 +0000
-Message-ID: <166199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gobject-introspection: fix cross-compilation
+Date: Tue, 29 Mar 2022 07:41:57 +0000
+Message-ID: <166199.patch.a8d41e750050@nixpkgs.nixlore.dev>
+In-Reply-To: <166199@nixpkgs.nixlore.dev>
+References: <166199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166199/commits/a8d41e7500500cd00fbfa14c7d1f700084df9c4a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Currently pkgsCross.aarch64-multiplatform.gobject-introspection does
-not build due to breakage in (a) generating the docs and (b)
-generating the introspection data.
-
-There really isn't proper support in gobject-introspection for
-cross-compiles with -Dintrospection=true, just a collection of hacks
-in meson_options.txt that are rumored to be useful somehow.  I  ave
-not been able to find any reports of people actually getting this to
-work.
-
-Let's disable the docs  nd introspection data for cross-compiles,
-since a build without docs or introspection is still very useful, and
-definitely more useful than no build at all.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux cross to aarch64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 Currently pkgsCross.aarch64-multiplatform.gobject-introspection does
 not build due to breakage in (a) generating the docs and (b)
@@ -61,7 +25,52 @@ work.
 Let's disable the docs and introspection data for cross-compiles,
 since a build without docs or introspection is still very useful, and
 definitely more useful than no build at all.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166199
-base-commit: 8d6e10dfb38721622e3092d4ab4e9dafe5eab233
+ .../libraries/gobject-introspection/default.nix     | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index b457331983aa..52b6d5afc7c0 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -4,6 +4,7 @@
+ , glib
+ , flex
+ , bison
++, buildPackages
+ , meson
+ , ninja
+ , gtk-doc
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
+   # by pygobject3 (and maybe others), but it's only searched in $out
+-  outputs = [ "out" "dev" "devdoc" "man" ];
++  outputs = [ "out" "dev" ] ++ lib.optionals (stdenv.hostPlatform==stdenv.buildPlatform) [ "devdoc" ] ++ [ "man" ];
+   outputBin = "dev";
+ 
+   src = fetchurl {
+@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     flex
+     bison
+-    gtk-doc
++    buildPackages.gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_45
+     python3
+@@ -86,7 +87,13 @@ stdenv.mkDerivation rec {
+     "--datadir=${placeholder "dev"}/share"
+     "-Ddoctool=disabled"
+     "-Dcairo=disabled"
+-    "-Dgtk_doc=true"
++    "-Dgtk_doc=${if stdenv.hostPlatform == stdenv.buildPlatform then "true" else "false"}"
++  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    # build_introspection_data is broken for cross-compiles due to use
++    # of run_command(); it fails with "ERROR: An exe_wrapper is needed
++    # but was not found. Please define one in cross file and check the
++    # command and/or add it to PATH."
++    "-Dbuild_introspection_data=false"
+   ];
+ 
+   doCheck = !stdenv.isAarch64;
