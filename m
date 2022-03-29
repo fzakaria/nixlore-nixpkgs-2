@@ -1,20 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
-Date: Tue, 29 Mar 2022 22:18:33 +0000
-Message-ID: <165746.rc837954717@nixpkgs.nixlore.dev>
-In-Reply-To: <165746.rc837338640@nixpkgs.nixlore.dev>
-References: <165746@nixpkgs.nixlore.dev> <165746.rc837338640@nixpkgs.nixlore.dev>
+Date: Tue, 29 Mar 2022 22:19:34 +0000
+Message-ID: <165746.c1082425433@nixpkgs.nixlore.dev>
+In-Reply-To: <165746@nixpkgs.nixlore.dev>
+References: <165746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#discussion_r837954717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#issuecomment-1082425433
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -70,7 +70,11 @@ let
->          x86_64-solaris = "./Configure solaris64-x86_64-gcc";
->          riscv64-linux = "./Configure linux64-riscv64";
-
-Fair enough.
+@ofborg build pkgsCross.mips64el-linux-gnuabi64.openssl pkgsCross.mips64el-linux-gnuabin32.openssl
