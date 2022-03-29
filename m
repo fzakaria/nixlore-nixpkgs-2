@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clojure-lsp fails to build on darwin
-Date: Tue, 29 Mar 2022 15:41:12 +0000
-Message-ID: <166267.c1082038801@nixpkgs.nixlore.dev>
-In-Reply-To: <166267@nixpkgs.nixlore.dev>
-References: <166267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.0.23 -> 7.0.25
+Date: Tue, 29 Mar 2022 15:43:00 +0000
+Message-ID: <166153.merged.1648568580@nixpkgs.nixlore.dev>
+In-Reply-To: <166153@nixpkgs.nixlore.dev>
+References: <166153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166267#issuecomment-1082038801
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166153
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, it seems that the fixes on #163924 was not sufficient to fix `graalvm-ce`.
-> 
-> Let me take a look.
-
-Forget it, the actual issue is that #163924 was merged in `staging`.
+Merged into master as 64ead2ba7da2da3b269cff762c83c705e9dd6f11.
