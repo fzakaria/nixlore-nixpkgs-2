@@ -1,39 +1,74 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onefetch: 2.11.0 -> 2.12.0
-Date: Tue, 29 Mar 2022 23:24:02 +0000
-Message-ID: <166337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onefetch: 2.11.0 -> 2.12.0
+Date: Tue, 29 Mar 2022 23:24:03 +0000
+Message-ID: <166337.patch.8b3e54b48545@nixpkgs.nixlore.dev>
+In-Reply-To: <166337@nixpkgs.nixlore.dev>
+References: <166337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166337/commits/8b3e54b48545d02a3b21581c4a5fb96a0261a79e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166337
-base-commit: 90e8d666335d586506b9ef0394d2723b5f1144cb
+ pkgs/tools/misc/onefetch/default.nix           | 12 +++---------
+ pkgs/tools/misc/onefetch/zstd-pkg-config.patch |  2 +-
+ 2 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+index d5e77d4461d7..18b585482026 100644
+--- a/pkgs/tools/misc/onefetch/default.nix
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -2,7 +2,6 @@
+ , rustPlatform
+ , lib
+ , stdenv
+-, fetchpatch
+ , pkg-config
+ , zstd
+ , CoreFoundation
+@@ -13,26 +12,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "onefetch";
+-  version = "2.11.0";
++  version = "2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "o2sh";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-16oiZAyj6haBk6mgUT25pPDUrCMd7pGo2kAQ0gTe2kM=";
++    sha256 = "sha256-nSvqAXzA/4CSnOMCZri2ks58bW+9v+SoyIIzb+K5S88=";
+   };
+ 
+   cargoPatches = [
+     # enable pkg-config feature of zstd
+     ./zstd-pkg-config.patch
+-    # fix flaky test
+-    (fetchpatch {
+-      url = "https://github.com/o2sh/onefetch/commit/2c1f2f0b2c666f6ce94af0299f88048dd1d83484.patch";
+-      sha256 = "sha256-pI3yCFYkqOmLgKnCwexv1LcCrCkhi44zhEAx0szaMkg=";
+-    })
+   ];
+ 
+-  cargoSha256 = "sha256-6wnfn33mfye5o/vY1JQX1Lc4+jzHiKKgGsSLxeJWyFc=";
++  cargoSha256 = "sha256-uSef6x5QkXKwajglbwyoIsUFGbz0zntVM1ko0FZqnck=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+diff --git a/pkgs/tools/misc/onefetch/zstd-pkg-config.patch b/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
+index 0ad7542bca64..24b95f1ca18b 100644
+--- a/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
++++ b/pkgs/tools/misc/onefetch/zstd-pkg-config.patch
+@@ -23,7 +23,7 @@ index 8e0b5ff..48959b4 100644
+ @@ -57,6 +57,8 @@ libc = "0.2.112"
+  [dev-dependencies]
+  more-asserts = "0.2"
+- paste = "1.0.6"
++ paste = "1.0.7"
+ +# Specify that the indirect dependency ztsd-sys should pick up the system zstd C library
+ +zstd-sys = { version = "1", features = [ "pkg-config" ] }
+  
