@@ -1,40 +1,39 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspino: 2017-03-09 -> 2018-03-24
-Date: Tue, 29 Mar 2022 17:04:05 +0000
-Message-ID: <166281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspino: 2017-03-09 -> 2018-03-24
+Date: Tue, 29 Mar 2022 17:04:06 +0000
+Message-ID: <166281.patch.24c3fa0e2601@nixpkgs.nixlore.dev>
+In-Reply-To: <166281@nixpkgs.nixlore.dev>
+References: <166281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166281/commits/24c3fa0e2601136113084407b760e40f3f476145
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-fix for [hydra-build](https://hydra.nixos.org/build/169473078)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166281
-base-commit: 9cd5fa4f853150b20f506fb2943a0898d1bb9442
+ pkgs/applications/science/logic/aspino/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
+index fc16423b671e..0743d4e84d1f 100644
+--- a/pkgs/applications/science/logic/aspino/default.nix
++++ b/pkgs/applications/science/logic/aspino/default.nix
+@@ -9,13 +9,13 @@ in
+ 
+ stdenv.mkDerivation {
+   pname = "aspino";
+-  version = "unstable-2017-03-09";
++  version = "unstable-2018-03-24";
+ 
+   src = fetchFromGitHub {
+     owner = "alviano";
+     repo = "aspino";
+-    rev = "e31c3b4e5791a454e6602439cb26bd98d23c4e78";
+-    sha256 = "0annsjs2prqmv1lbs0lxr7yclfzh47xg9zyiq6mdxcc02rxsi14f";
++    rev = "4d7483e328bdf9a00ef1eb7f2868e7b0f2a82d56";
++    sha256 = "sha256-R1TpBDGdq+NQQzmzqk0wYaz2Hns3qru0AkAyFPQasPA=";
+   };
+ 
+   buildInputs = [ zlib boost ];
