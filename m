@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Run pytest tests in parallel for dm-haiku, optax, tensorflow-datasets, flax
-Date: Tue, 29 Mar 2022 08:08:42 +0000
-Message-ID: <166163.c1081559579@nixpkgs.nixlore.dev>
-In-Reply-To: <166163@nixpkgs.nixlore.dev>
-References: <166163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bless: fix build with meson 0.61
+Date: Tue, 29 Mar 2022 08:10:35 +0000
+Message-ID: <166087.r924202999@nixpkgs.nixlore.dev>
+In-Reply-To: <166087@nixpkgs.nixlore.dev>
+References: <166087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166163#issuecomment-1081559579
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166087#pullrequestreview-924202999
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should use `$NIX_BUILD_CORES` instead of `auto`.
+Approved.
 
-We may also add a setup hook to pytest-xdist that sets this, as long as it is possible to disable it again as well.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
