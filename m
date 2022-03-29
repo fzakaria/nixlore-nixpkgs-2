@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umockdev: 0.17.7 -> 0.17.8
-Date: Tue, 29 Mar 2022 02:36:03 +0000
-Message-ID: <166176.patch.3fe0dd58201f@nixpkgs.nixlore.dev>
-In-Reply-To: <166176@nixpkgs.nixlore.dev>
-References: <166176@nixpkgs.nixlore.dev>
+Subject: waypipe package doesn't seem to import enough drivers
+Date: Tue, 29 Mar 2022 02:38:03 +0000
+Message-ID: <166177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166176/commits/3fe0dd58201f5ad68cc7462d8a28a8b211ec8c02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166177
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/umockdev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+trying to run the `waypipe` example from upstream repo in nix-shell throws errors related to not being able to find drivers.
 
-diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-index 286f5ccc3fcf..fbf5a71bb4b1 100644
---- a/pkgs/development/libraries/umockdev/default.nix
-+++ b/pkgs/development/libraries/umockdev/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "umockdev";
--  version = "0.17.7";
-+  version = "0.17.8";
- 
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://github.com/martinpitt/umockdev/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-BdZCoW3QHM4Oue4bpuSFsuwIU1vsZ5pjqVv9TfGNC7U=";
-+    sha256 = "sha256-s3zeWJxw5ohUtsv4NZGKcdP8khEYzIXycbBrAzdnVoU=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+```console
+spiral@xps:~$ nix-shell -p waypipe
+
+[nix-shell:~]$ waypipe ssh root@192.168.0.240 weston-terminal
+```
+
+### Expected behavior
+`weston-terminal` app opens GUI on my local machine while running on remote server.
+
+### Screenshots
+```console
+MESA-LOADER: failed to open iris: /run/opengl-driver/lib/dri/iris_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix _dri)
+failed to load driver: iris
+MESA-LOADER: failed to open kms_swrast: /run/opengl-driver/lib/dri/kms_swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix _dri)
+failed to load driver: kms_swrast
+MESA-LOADER: failed to open swrast: /run/opengl-driver/lib/dri/swrast_dri.so: cannot open shared object file: No such file or directory (search paths /run/opengl-driver/lib/dri, suffix _dri)
+failed to load swrast driver
+C375575:  1.260203 [src/dmabuf.c:177] Failed to create gbm device from drm_fd
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+S1063:  1.278067 [src/mainloop.c:875] application has closed
+```
+
+### Notify maintainers
+@primeos
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+spiral@xps:~$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.0-46-generic, KDE neon, 5.23, nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.7.0`
+ - channels(root): `"nixpkgs"`
+ - channels(spiral): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166177
