@@ -1,75 +1,50 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.mock: remove no longer required dependencies, enable and fix tests, update homepage
-Date: Tue, 29 Mar 2022 22:16:00 +0000
-Message-ID: <166324.patch.e823683f731b@nixpkgs.nixlore.dev>
-In-Reply-To: <166324@nixpkgs.nixlore.dev>
-References: <166324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse: fix nix-update/nix-prefetch crashing
+Date: Tue, 29 Mar 2022 22:17:58 +0000
+Message-ID: <166325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166324/commits/e823683f731bf105677ef636ef7eb6a368de1d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166325
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mock/default.nix           | 26 +++++++++----------
- 1 file changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mock/default.nix b/pkgs/development/python-modules/mock/default.nix
-index 72e40d750ed1..464a6ae969d7 100644
---- a/pkgs/development/python-modules/mock/default.nix
-+++ b/pkgs/development/python-modules/mock/default.nix
-@@ -1,31 +1,30 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPy27
--, funcsigs
--, six
--, pbr
-+, fetchpatch
- , python
-+, pythonOlder
- , pytest
- }:
- 
- buildPythonPackage rec {
-   pname = "mock";
-   version = "4.0.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "7d3fbbde18228f4ff2f1f119a45cdffa458b4c0dee32eb4d2bb2f82554bac7bc";
-   };
- 
--  propagatedBuildInputs = [ six pbr ] ++ lib.optionals isPy27 [ funcsigs ];
--
--  # On PyPy for Python 2.7 in particular, Mock's tests have a known failure.
--  # Mock upstream has a decoration to disable the failing test and make
--  # everything pass, but it is not yet released. The commit:
--  # https://github.com/testing-cabal/mock/commit/73bfd51b7185#diff-354f30a63fb0907d4ad57269548329e3L12
--  #doCheck = !(python.isPyPy && python.isPy27);
--  doCheck = false; # Infinite recursion pytest
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/testing-cabal/mock/commit/f3e3d82aab0ede7e25273806dc0505574d85eae2.patch";
-+      sha256 = "sha256-wPrv1/WeICZHn31UqFlICFsny2knvn3+Xg8BZoaGbwQ=";
-+    })
-+  ];
- 
-   checkPhase = ''
-     ${python.interpreter} -m unittest discover
-@@ -37,8 +36,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Mock objects for Python";
--    homepage = "http://python-mock.sourceforge.net/";
-+    homepage = "https://github.com/testing-cabal/mock";
-     license = licenses.bsd2;
-   };
--
- }
+```
+error: attribute 'homepage' missing
+
+       at ~/src/nixpkgs/pkgs/os-specific/linux/fuse/common.nix:91:21:
+
+           90|
+           91|   meta = with lib; {
+             |                     ^
+           92|     description = "Library that allows filesystems to be implemented in user space";
+```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166325
+base-commit: 78e7a97c5e834051ec29cc1bf10ceb91de6c786d
