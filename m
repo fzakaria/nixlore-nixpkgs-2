@@ -1,20 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: adopt a new format for pkgs/misc/vim-plugins/vim-plugin-names and maintainers/scripts/luarocks-packages.csv
-Date: Tue, 29 Mar 2022 00:20:42 +0000
-Message-ID: <136248.c1081275696@nixpkgs.nixlore.dev>
+Date: Tue, 29 Mar 2022 09:29:19 +0000
+Message-ID: <136248.c1081642671@nixpkgs.nixlore.dev>
 In-Reply-To: <136248@nixpkgs.nixlore.dev>
 References: <136248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136248#issuecomment-1081275696
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136248#issuecomment-1081642671
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've hit https://github.com/NixOS/nixpkgs/issues/166007 and would like to change the format. I would vote for a csv file:
-`repo_uri,branch,specific_rev,maintainers`.
-Problem with csv is that adding a column is a pain. I dont like json because no comment/repetitive.
-What about toml ? It forces us to fetch a toml dependency (I hear newer python will have a toml library included in the batteries) but is the best of both worlds, and is used by poetry too.
+Toml is definitely more flexible, though csv is easier (computationally) to parse. That being said, considering the use case is more of for ease of maintenance and readability while maintaining efficient storage, not really making is computationally fast (that's what binary formats are for).
 
-Would also help me prototype https://github.com/NixOS/nixpkgs/pull/160484 that kinda works but I am looking for ways to integrate it more cleanly in the nixpks ecosystem.
+I prefer the look of Toml to other formats myself, but given Nix has a built-in JSON parser (iirc), I'd be inclined to maybe recommend either testing to see if the build time is significantly different between those two, or writing in a format such as TOML that is also converted to JSON by the maintainer via a script (less maintainable, but possibly faster at build time)
