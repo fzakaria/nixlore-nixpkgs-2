@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.azure-keyvault-secrets: 4.3.0 -> 4.4.0
-Date: Tue, 29 Mar 2022 11:41:10 +0000
-Message-ID: <166225.r924474806@nixpkgs.nixlore.dev>
-In-Reply-To: <166225@nixpkgs.nixlore.dev>
-References: <166225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-backgrounds: fix build with meson 0.61
+Date: Tue, 29 Mar 2022 11:42:12 +0000
+Message-ID: <166090.r924475965@nixpkgs.nixlore.dev>
+In-Reply-To: <166090@nixpkgs.nixlore.dev>
+References: <166090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166225#pullrequestreview-924474806
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166090#pullrequestreview-924475965
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: romildo <romildo@users.noreply.github.com>
