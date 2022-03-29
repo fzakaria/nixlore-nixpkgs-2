@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename name to pname&version
-Date: Tue, 29 Mar 2022 21:38:50 +0000
-Message-ID: <165303.c1082398090@nixpkgs.nixlore.dev>
-In-Reply-To: <165303@nixpkgs.nixlore.dev>
-References: <165303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo-rollouts: 1.1.1 -> 1.2.0
+Date: Tue, 29 Mar 2022 22:06:27 +0000
+Message-ID: <165353.merged.1648591587@nixpkgs.nixlore.dev>
+In-Reply-To: <165353@nixpkgs.nixlore.dev>
+References: <165353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165303#issuecomment-1082398090
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165353
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CLion breakage is now tracked in #166216.
+Merged into master as 6ed3716d1c5622468ec69300141f4107e3c3652c.
