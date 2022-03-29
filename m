@@ -1,63 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-keyvault-certificates: disable on older Python releases
-Date: Tue, 29 Mar 2022 06:37:42 +0000
-Message-ID: <166192.patch.90d6045851f2@nixpkgs.nixlore.dev>
-In-Reply-To: <166192@nixpkgs.nixlore.dev>
-References: <166192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sense-energy: 0.10.3 -> 0.10.4
+Date: Tue, 29 Mar 2022 06:42:49 +0000
+Message-ID: <166193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166192/commits/90d6045851f2086701e4dafedd66216e79af3ac9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166193
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-keyvault-certificates/default.nix       | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/scottbonline/sense/releases/tag/0.10.4
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-certificates/default.nix b/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
-index 7e6a39fb3519..4dba9f408b8d 100644
---- a/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-certificates/default.nix
-@@ -5,16 +5,20 @@
- , azure-core
- , msrest
- , msrestazure
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-keyvault-certificates";
-   version = "4.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-DAFU84AbI4Tdf6TtYDZvSwrpERxf/MqHjQU2igBLh88=";
-+    hash = "sha256-DAFU84AbI4Tdf6TtYDZvSwrpERxf/MqHjQU2igBLh88=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -24,11 +28,16 @@ buildPythonPackage rec {
-     msrestazure
-   ];
- 
--  pythonNamespaces = [ "azure.keyvault" ];
-+  pythonNamespaces = [
-+    "azure.keyvault"
-+  ];
- 
-   # has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "azure.keyvault.certificates" ];
-+
-+  pythonImportsCheck = [
-+    "azure.keyvault.certificates"
-+  ];
- 
-   meta = with lib; {
-     description = "Microsoft Azure Key Vault Certificates Client Library for Python";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166193
+base-commit: a785ec661fadba2ded58467f951b51c34631c269
