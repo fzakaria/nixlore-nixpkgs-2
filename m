@@ -1,41 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] carddav-util: switch to fetchFromGitHub
-Date: Tue, 29 Mar 2022 11:09:14 +0000
-Message-ID: <166226.patch.b4c72db1782e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pa_applet: switch to fetchFromGitHub
+Date: Tue, 29 Mar 2022 11:09:15 +0000
+Message-ID: <166226.patch.cdf7d5d62d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <166226@nixpkgs.nixlore.dev>
 References: <166226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166226/commits/b4c72db1782e54fdfce0b500ea0181e6cb8a424b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166226/commits/cdf7d5d62d4de2603b20da14006d082ade5c1048
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/carddav-util/default.nix | 9 +++++----
+ pkgs/tools/audio/pa-applet/default.nix | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/carddav-util/default.nix b/pkgs/tools/networking/carddav-util/default.nix
-index d300fe9f27a5..e788de13df81 100644
---- a/pkgs/tools/networking/carddav-util/default.nix
-+++ b/pkgs/tools/networking/carddav-util/default.nix
+diff --git a/pkgs/tools/audio/pa-applet/default.nix b/pkgs/tools/audio/pa-applet/default.nix
+index 6454a14b4265..4f67c86864d8 100644
+--- a/pkgs/tools/audio/pa-applet/default.nix
++++ b/pkgs/tools/audio/pa-applet/default.nix
 @@ -1,13 +1,14 @@
--{ lib, stdenv, fetchgit, python3Packages, makeWrapper }:
-+{ lib, stdenv, fetchFromGitHub, python3Packages, makeWrapper }:
+-{ lib, stdenv, fetchgit, libpulseaudio, pkg-config, gtk3, glibc, autoconf, automake, libnotify, libX11, xf86inputevdev }:
++{ lib, stdenv, fetchFromGitHub, libpulseaudio, pkg-config, gtk3, glibc, autoconf, automake, libnotify, libX11, xf86inputevdev }:
  
  stdenv.mkDerivation {
-   pname = "carddav";
-   version = "0.1-2014-02-26";
+   pname = "pa-applet";
+   version = "unstable-2012-04-11";
  
 -  src = fetchgit {
--    url = "https://github.com/ljanyst/carddav-util";
+-    url = "https://github.com/fernandotcl/pa-applet.git";
 +  src = fetchFromGitHub {
-+    owner = "ljanyst";
-+    repo = "carddav-util";
-     rev = "53b181faff5f154bcd180467dd04c0ce69405564";
--    sha256 = "0f0raffdy032wlnxfck6ky60r163nhqfbr311y4ry55l60s4497n";
-+    sha256 = "sha256-9iRCNDC0FJ+JD2Hk5TC0w4QMjJ9mMtct5WIA35xTGTg=";
++    owner = "fernandotcl";
++    repo = "pa-applet";
+     rev = "005f192df9ba6d2e6491f9aac650be42906b135a";
+-    sha256 = "1242sdri67wnm1cd0hr40mxarkh7qs7mb9n2m0g9dbz0f4axj6wa";
++    sha256 = "sha256-ihvZFXHgr5YeqMKmVY/GB86segUkQ9BYqJYfE3PTgog=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ pkg-config ];
