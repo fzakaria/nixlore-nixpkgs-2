@@ -2,14 +2,14 @@ From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyinfra: 1.7 -> 1.7.1
 Date: Tue, 29 Mar 2022 13:07:49 +0000
-Message-ID: <165915.c1081849154@nixpkgs.nixlore.dev>
+Message-ID: <165915.closed.1648559269@nixpkgs.nixlore.dev>
 In-Reply-To: <165915@nixpkgs.nixlore.dev>
 References: <165915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165915#issuecomment-1081849154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165915
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-newer version on target branch
+Closed without merging.
