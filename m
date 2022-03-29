@@ -1,17 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: fix cross-compilation
-Date: Tue, 29 Mar 2022 10:17:18 +0000
-Message-ID: <166199.c1081692672@nixpkgs.nixlore.dev>
-In-Reply-To: <166199@nixpkgs.nixlore.dev>
-References: <166199@nixpkgs.nixlore.dev>
+Subject: Allow unfree packages with `nix shell`
+Date: Tue, 29 Mar 2022 10:27:14 +0000
+Message-ID: <166220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166199#issuecomment-1081692672
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166220
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some previous work on cross compiling gtk3 is at #148618, hope it helps.
+## Issue description
 
-Ah crap, I wish I had known about that before I spent a ton of time on #166219
+Currently, it's not possible to use unfree packages with `nix shell`
+
+e.g.
+
+```
+nix shell nixpkgs#python3Packages.cupy
+```
+
+a current workaround is to use `--impure`, but one can want both unfree and not impure.
+
+### Possible fix
+
+My guess is that the `legacyPackages` is loaded with inherited `system`.
+
+https://github.com/NixOS/nixpkgs/blob/c618329a61cd39c2b1d34bdd6e5d7127b1d14e3a/flake.nix#L43
+
+There is no way to provide an argument to flakes (see https://github.com/NixOS/nix/issues/3843#issuecomment-661710951) and pass it to the instanciation, and most likely won't ever be.
+
+Therefore, a suggestion would be to add
+
+```nix
+legacyPackages.withUnfree = forAllSystems (system: import ./. { inherit system; config.allowUnfree = true; });
+```
+
+The downside is that we get all packages twice, e.g. in commands such as `nix search`.
+
+### Note
+
+We could think of being able to pass an argument such as `--allow-unfree` to the Nix command, but in my opinion it is too focused on nixpkgs and most likely to be rejected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166220
