@@ -1,54 +1,63 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] cosmopolitan: don't extend include path
-Date: Tue, 29 Mar 2022 16:09:04 +0000
-Message-ID: <166277.patch.3a08f8d91c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] cosmopolitan: only build libc
+Date: Tue, 29 Mar 2022 16:09:05 +0000
+Message-ID: <166277.patch.961472b74a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <166277@nixpkgs.nixlore.dev>
 References: <166277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166277/commits/3a08f8d91c5c3f81fadc3a8a2ff8361e0966d27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166277/commits/961472b74a1c1873b548075973b4fa592b06ffe8
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The intended idiom according to upstream is to have no `#includes` for
-the libc. This works because the combined header `cosmopolitan.h` has
-always been on the command line.
 ---
- pkgs/development/libraries/cosmopolitan/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/cosmopolitan/default.nix |  7 +++----
+ pkgs/development/libraries/cosmopolitan/ioctl.patch | 12 ------------
+ 2 files changed, 3 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/libraries/cosmopolitan/ioctl.patch
 
 diff --git a/pkgs/development/libraries/cosmopolitan/default.nix b/pkgs/development/libraries/cosmopolitan/default.nix
-index ca303fdeaea3..16a14875d9c8 100644
+index 16a14875d9c8..7e157728a24a 100644
 --- a/pkgs/development/libraries/cosmopolitan/default.nix
 +++ b/pkgs/development/libraries/cosmopolitan/default.nix
-@@ -38,7 +38,6 @@ stdenv.mkDerivation rec {
-       -Wl,--gc-sections -Wl,-z,max-page-size=0x1000 \
-       -fuse-ld=bfd -Wl,-T,$out/lib/ape.lds \
-       -include $out/include/cosmopolitan.h \
--      -I $out/include \
-       $out/lib/{crt.o,ape.o,cosmopolitan.a}
-     EOF
-     chmod +x $out/bin/cosmoc
-@@ -53,18 +52,17 @@ stdenv.mkDerivation rec {
+@@ -11,10 +11,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-UjL4wR5HhuXiQXg6Orcx2fKiVGRPMJk15P779BP1fRA=";
+   };
  
-   passthru.tests = lib.optionalAttrs (stdenv.buildPlatform == stdenv.hostPlatform) {
-     hello = runCommand "hello-world" { } ''
--      printf '#include "libc/stdio/stdio.h"\nmain() { printf("hello world\\n"); }\n' >hello.c
-+      printf 'main() { printf("hello world\\n"); }\n' >hello.c
-       ${stdenv.cc}/bin/gcc -g -O -static -nostdlib -nostdinc -fno-pie -no-pie -mno-red-zone -o hello.com.dbg hello.c \
-         -fuse-ld=bfd -Wl,-T,${cosmopolitan}/lib/ape.lds \
-         -include ${cosmopolitan}/include/cosmopolitan.h \
--        -I ${cosmopolitan}/include \
-         ${cosmopolitan}/lib/{crt.o,ape.o,cosmopolitan.a}
-       ${stdenv.cc.bintools.bintools_bin}/bin/objcopy -S -O binary hello.com.dbg hello.com
-       ./hello.com
-       printf "test successful" > $out
-     '';
-     cosmoc = runCommand "cosmoc-hello" { } ''
--      printf '#include "libc/stdio/stdio.h"\nmain() { printf("hello world\\n"); }\n' >hello.c
-+      printf 'main() { printf("hello world\\n"); }\n' >hello.c
-       ${cosmopolitan}/bin/cosmoc hello.c
-       ./a.out
-       printf "test successful" > $out
+-  patches = [
+-    ./ioctl.patch        # required /dev/tty
+-  ];
+-
+   postPatch = ''
+     patchShebangs build/
+   '';
+@@ -24,6 +20,9 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ bintools-unwrapped unzip ];
+ 
++  # slashes are significant because upstream uses o/$(MODE)/foo.o
++  buildFlags = "o/cosmopolitan.h o//cosmopolitan.a o//libc/crt/crt.o o//ape/ape.o o//ape/ape.lds";
++
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/{bin,include,lib}
+diff --git a/pkgs/development/libraries/cosmopolitan/ioctl.patch b/pkgs/development/libraries/cosmopolitan/ioctl.patch
+deleted file mode 100644
+index e6e7eb4fc7b0..000000000000
+--- a/pkgs/development/libraries/cosmopolitan/ioctl.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/third_party/python/python.mk b/third_party/python/python.mk
+-index f18c15060..b17455bca 100644
+---- a/third_party/python/python.mk
+-+++ b/third_party/python/python.mk
+-@@ -1818,7 +1818,6 @@ THIRD_PARTY_PYTHON_PYTEST_PYMAINS =						\
+- 	third_party/python/Lib/test/test_int_literal.py				\
+- 	third_party/python/Lib/test/test_bisect.py				\
+- 	third_party/python/Lib/test/test_pyexpat.py				\
+--	third_party/python/Lib/test/test_ioctl.py				\
+- 	third_party/python/Lib/test/test_getopt.py				\
+- 	third_party/python/Lib/test/test_sort.py				\
+- 	third_party/python/Lib/test/test_slice.py				\
