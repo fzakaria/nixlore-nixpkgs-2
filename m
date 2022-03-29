@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: switch to `fetchFromGitHub`
-Date: Tue, 29 Mar 2022 14:02:22 +0000
-Message-ID: <166226.merged.1648562542@nixpkgs.nixlore.dev>
-In-Reply-To: <166226@nixpkgs.nixlore.dev>
-References: <166226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove usage pytest black
+Date: Tue, 29 Mar 2022 14:04:27 +0000
+Message-ID: <166246.c1081914099@nixpkgs.nixlore.dev>
+In-Reply-To: <166246@nixpkgs.nixlore.dev>
+References: <166246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166246#issuecomment-1081914099
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be561c7d0b5b2ae945c2cd41bd7fa12717dc0849.
+The "defacto standard" is in short: No linting, no coverage and run tests (incl. `pythonImportsCheck`) :wink:
