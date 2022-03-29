@@ -1,34 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2022.02.23-12.12.12 -> 2022.03.26-18.47.08
-Date: Tue, 29 Mar 2022 02:02:46 +0000
-Message-ID: <166149.c1081321748@nixpkgs.nixlore.dev>
-In-Reply-To: <166149@nixpkgs.nixlore.dev>
-References: <166149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-remote: add meta.mainProgram
+Date: Tue, 29 Mar 2022 02:03:25 +0000
+Message-ID: <166173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166149#issuecomment-1081321748
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166173
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fail log:
+###### Description of changes
 
-```
-$ nix --experimental-features nix-command build --no-link --keep-going -f /Users/gordias/.cache/nixpkgs-review/pr-166149/build.nix
-error: builder for '/nix/store/rim289srkx6476saxl295r4hk9953zyw-graalvm11-ce.drv' failed with exit code 1;
-       last 10 log lines:
-       >     yield ELFFile(stream)
-       >   File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/elf/elffile.py", line 73, in __init__
-       >     self._identify_file()
-       >   File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/elf/elffile.py", line 482, in _identify_file
-       >     elf_assert(magic == b'\x7fELF', 'Magic number does not match')
-       >   File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/common/utils.py", line 77, in elf_assert
-       >     _assert_with_exception(cond, msg, ELFError)
-       >   File "/nix/store/0qmwd1hj38nj7dsnyhn5pxbwqv6f52m1-python3-3.9.10-env/lib/python3.9/site-packages/elftools/common/utils.py", line 114, in _assert_with_exception
-       >     raise exception_type(msg)
-       > elftools.common.exceptions.ELFError: Magic number does not match
-       For full logs, run 'nix log /nix/store/rim289srkx6476saxl295r4hk9953zyw-graalvm11-ce.drv'.
-error: 1 dependencies of derivation '/nix/store/mm8fsnmbsv9jsj1hkzqnvb06wbpwxcrg-clojure-lsp-2022.03.26-18.47.08.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/c0jmpmimnq8ymk5p8y337sgfx9vhdhwr-review-shell.drv' failed to build
-```
+Added `meta.mainProgram` so that this package works with `nix run`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166173
+base-commit: 8c5ec1e5617b1e294b12de38ef4595bb9fd6b3e6
