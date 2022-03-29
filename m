@@ -1,41 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Remove usage pytest black
-Date: Tue, 29 Mar 2022 13:17:33 +0000
-Message-ID: <166246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.backports_functools_lru_cache: switch to pytestCheckHook, remove linters
+Date: Tue, 29 Mar 2022 13:17:34 +0000
+Message-ID: <166246.patch.9dbdba061802@nixpkgs.nixlore.dev>
+In-Reply-To: <166246@nixpkgs.nixlore.dev>
+References: <166246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166246/commits/9dbdba06180218bcfb78dbd1ca9e05a9d19e9aef
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Make updating black less of a mass rebuild.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166246
-base-commit: 24f71c6ea58b916195bdb4efdaea5f2233be58df
+ .../backports_functools_lru_cache/default.nix       | 12 ++----------
+ .../python-modules/portend/black-19.10b0.patch      | 13 -------------
+ 2 files changed, 2 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/portend/black-19.10b0.patch
+
+diff --git a/pkgs/development/python-modules/backports_functools_lru_cache/default.nix b/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
+index 21920c32b4d2..680d23782f56 100644
+--- a/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
++++ b/pkgs/development/python-modules/backports_functools_lru_cache/default.nix
+@@ -3,10 +3,7 @@
+ , fetchPypi
+ , setuptools-scm
+ , isPy3k
+-, pytest
+-, pytest-black
+-, pytest-flake8
+-, pytest-cov
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,12 +17,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+-  checkInputs = [ pytest pytest-flake8 pytest-black pytest-cov ];
+-  # ironically, they fail a linting test, and pytest.ini forces that test suite
+-  checkPhase = ''
+-    rm backports/functools_lru_cache.py
+-    pytest -k 'not format'
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   # Test fail on Python 2
+   doCheck = isPy3k;
+diff --git a/pkgs/development/python-modules/portend/black-19.10b0.patch b/pkgs/development/python-modules/portend/black-19.10b0.patch
+deleted file mode 100644
+index e781139e3192..000000000000
+--- a/pkgs/development/python-modules/portend/black-19.10b0.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/test_portend.py b/test_portend.py
+-index b2de8c2..3f90276 100644
+---- a/test_portend.py
+-+++ b/test_portend.py
+-@@ -21,7 +21,7 @@ def socket_infos():
+- 
+- 
+- def id_for_info(info):
+--    af, = info[:1]
+-+    (af,) = info[:1]
+-     return str(af)
+- 
+- 
+\ No newline at end of file
