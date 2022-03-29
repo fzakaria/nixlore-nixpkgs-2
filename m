@@ -1,31 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dcm2niix: add support for configuring optional compile-time modules
-Date: Tue, 29 Mar 2022 22:07:52 +0000
-Message-ID: <165477.rc837949133@nixpkgs.nixlore.dev>
-In-Reply-To: <165477.rc833582763@nixpkgs.nixlore.dev>
-References: <165477@nixpkgs.nixlore.dev> <165477.rc833582763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.2.0 -> 7.0.0
+Date: Tue, 29 Mar 2022 22:35:30 +0000
+Message-ID: <165291.c1082437011@nixpkgs.nixlore.dev>
+In-Reply-To: <165291@nixpkgs.nixlore.dev>
+References: <165291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165477#discussion_r837949133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165291#issuecomment-1082437011
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/dcm2niix/default.nix b/pkgs/applications/science/biology/dcm2niix/default.nix
-> @@ -17,7 +24,23 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ] ++ lib.optional withJpegLs [
-> +      "-DUSE_JPEGLS=ON"
-> +    ] ++ lib.optional withOpenJpeg [
-> +      "-DUSE_OPENJPEG=ON"
-> +      "-DOpenJPEG_DIR=${openjpeg}/lib/${openjpeg.pname}-${lib.versions.majorMinor openjpeg.version}"
-> +    ] ++ lib.optional withSystemZlib [
-> +      "-DZLIB_IMPLEMENTATION=System"
-> +    ];
+@alyssais while qemu builds using the commit shown above, trying to actually run a known working image with a `q35` machine results in the following error, so my changes should not yet be considered a complete fix for darwin:
 
-Distros almost always devendor libaries because they are more often than not horrible out of date and though miss security patches which you also don't want to apply in several places.
+```
+$ ./start-nixos.sh            
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+Assertion failed: (qemu_in_main_thread()), function blk_all_next, file ../block/block-backend.c, line 552.
+```
 
-> However, there's no Nix package for that.
-
-We can add one for it. As far as I understood it, it should be a drop in replacement hence we also don't need to thorough testing.
+Edit: the failing assertion line in question comes from the following commit: https://gitlab.com/qemu-project/qemu/-/commit/0439c5a4623d674efa0c72abd62ca6e98bb7cf87
+This issue has otherwise been reported as affecting MacOS in general: https://gitlab.com/qemu-project/qemu/-/issues/926
