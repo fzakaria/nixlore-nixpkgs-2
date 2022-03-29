@@ -1,19 +1,27 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/_1password{,-gui}: cleanup
-Date: Tue, 29 Mar 2022 23:25:49 +0000
-Message-ID: <166338.r925340375@nixpkgs.nixlore.dev>
-In-Reply-To: <166338@nixpkgs.nixlore.dev>
-References: <166338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.packaging: add tests, remove unused six
+Date: Tue, 29 Mar 2022 23:30:09 +0000
+Message-ID: <166303.rc837988651@nixpkgs.nixlore.dev>
+In-Reply-To: <166303.patch.64208378a8c3@nixpkgs.nixlore.dev>
+References: <166303@nixpkgs.nixlore.dev> <166303.patch.64208378a8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166338#pullrequestreview-925340375
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166303#discussion_r837988651
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
+> @@ -2,40 +2,44 @@
+> [...]
+> +      homepage = "https://github.com/pypa/packaging";
+> +      license = with licenses; [ bsd2 asl20 ];
+> +      maintainers = with maintainers; [ bennofs ];
+> +    };
+>    };
+> -}
+> +in
+> +packaging
 
-LGTM
-
-Reviewed-by: Enzime <Enzime@users.noreply.github.com>
+What's the reason for this indirection?
