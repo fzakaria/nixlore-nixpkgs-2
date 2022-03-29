@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.11] nixos/prometheus-exporters/kea: wait for kea
-Date: Tue, 29 Mar 2022 22:09:26 +0000
-Message-ID: <166322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-exporters/kea: wait for kea
+Date: Tue, 29 Mar 2022 22:09:27 +0000
+Message-ID: <166322.patch.5b1f7769cc06@nixpkgs.nixlore.dev>
+In-Reply-To: <166322@nixpkgs.nixlore.dev>
+References: <166322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166322/commits/5b1f7769cc068f31ac1906d548eb25210c94448e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.11`, triggered by a label in #164533.
+Fixes race conditions like this:
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+> systemd[1]: Started prometheus-kea-exporter.service.
+> kea-exporter[927]: Listening on http://0.0.0.0:9547
+> kea-exporter[927]: Socket at /run/kea/dhcp4.sock does not exist. Is Kea running?
+> systemd[1]: prometheus-kea-exporter.service: Main process exited, code=exited, status=1/FAILURE
 
+(cherry picked from commit 8b7ca8bdcb949333c5b64839b660d3d0af68565a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166322
-base-commit: e1cfaa50df19fe231b2148183f30944bbee4e903
+ .../modules/services/monitoring/prometheus/exporters/kea.nix  | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/kea.nix b/nixos/modules/services/monitoring/prometheus/exporters/kea.nix
+index 27aeb9096243..e0ee90d9b97d 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/kea.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/kea.nix
+@@ -25,6 +25,10 @@ in {
+     };
+   };
+   serviceOpts = {
++    after = [
++      "kea-dhcp4-server.service"
++      "kea-dhcp6-server.service"
++    ];
+     serviceConfig = {
+       User = "kea";
+       ExecStart = ''
