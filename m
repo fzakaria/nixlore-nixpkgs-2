@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.1.0 -> 1.1.1
-Date: Tue, 29 Mar 2022 08:48:09 +0000
-Message-ID: <166182.merged.1648543689@nixpkgs.nixlore.dev>
-In-Reply-To: <166182@nixpkgs.nixlore.dev>
-References: <166182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python27Packages.pathlib2: fix build
+Date: Tue, 29 Mar 2022 08:51:36 +0000
+Message-ID: <166097.c1081604993@nixpkgs.nixlore.dev>
+In-Reply-To: <166097@nixpkgs.nixlore.dev>
+References: <166097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166182
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166097#issuecomment-1081604993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3491c5ea290bca5437845b6348919fcb23950af9.
+Manually build on my machine and verified that `python27Packages.pathlib2` and `python310Packages.pathlib2` are building.
