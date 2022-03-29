@@ -1,22 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parsec: init at ???
-Date: Tue, 29 Mar 2022 14:48:23 +0000
-Message-ID: <165954.rc837570253@nixpkgs.nixlore.dev>
-In-Reply-To: <165954.rc836427414@nixpkgs.nixlore.dev>
-References: <165954@nixpkgs.nixlore.dev> <165954.rc836427414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
+Date: Tue, 29 Mar 2022 14:52:53 +0000
+Message-ID: <165871.rc837575460@nixpkgs.nixlore.dev>
+In-Reply-To: <165871.rc837481350@nixpkgs.nixlore.dev>
+References: <165871@nixpkgs.nixlore.dev> <165871.rc837481350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165954#discussion_r837570253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871#discussion_r837575460
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/parsec/default.nix b/pkgs/applications/misc/parsec/default.nix
-> @@ -0,0 +1,64 @@
-> +{ stdenv
-> +, lib
-> +, buildFHSUserEnv
-> +, parsecDrv ? null
+> diff --git a/pkgs/development/python-modules/pyqldb/default.nix b/pkgs/development/python-modules/pyqldb/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  propagatedBuildInputs = [ boto3 amazon-ion ionhash ];
+> +
+> +  checkInputs = [ pytestCheckHook ];
+> +
+> +  pytestCheckPhase = ''
+> +    export AWS_DEFAULT_REGION=us-east-1
+> +    pytest tests/unit
+> +  '';
 
-Then this needs an explanation because right now the average person has absolutely no idea what is happening here.
+I think we want to add
+
+```nix
+pytestCheckArgs = [
+  "tests/unit"
+];
+```
