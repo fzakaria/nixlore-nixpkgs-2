@@ -1,48 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python39Packages.ipython: remove optional black depedency, update homepage
-Date: Tue, 29 Mar 2022 14:50:48 +0000
-Message-ID: <166260.patch.fc5af8ec19f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.typer: remove linting programs
+Date: Tue, 29 Mar 2022 14:50:49 +0000
+Message-ID: <166260.patch.503a75749c43@nixpkgs.nixlore.dev>
 In-Reply-To: <166260@nixpkgs.nixlore.dev>
 References: <166260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166260/commits/fc5af8ec19f94c5e76fbeadcea9ea7bc5cfd49fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166260/commits/503a75749c43343fefd4550c6cb64b3fc445f704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Black should be updatable without a mass rebuild
 ---
- pkgs/development/python-modules/ipython/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/typer/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 24fd28a16f7c..de857b6c5a3b 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -10,7 +10,6 @@
- # Runtime dependencies
- , appnope
- , backcall
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 17008eafc1ba..79603b1f3d8d 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -8,9 +8,6 @@
+ , pytest-xdist
+ , pytest-sugar
+ , coverage
+-, mypy
 -, black
- , decorator
- , jedi
- , matplotlib-inline
-@@ -43,7 +42,6 @@ buildPythonPackage rec {
+-, isort
+ , pythonOlder
+ }:
  
-   propagatedBuildInputs = [
-     backcall
+@@ -34,10 +31,7 @@ buildPythonPackage rec {
+     pytest-xdist
+     pytest-sugar
+     shellingham
+-    coverage
+-    mypy
 -    black
-     decorator
-     jedi
-     matplotlib-inline
-@@ -83,7 +81,7 @@ buildPythonPackage rec {
+-    isort
++    coverage # execs coverage in tests
+   ];
  
-   meta = with lib; {
-     description = "IPython: Productive Interactive Computing";
--    homepage = "http://ipython.org/";
-+    homepage = "https://ipython.org/";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ bjornfor fridh ];
-   };
+   preCheck = ''
