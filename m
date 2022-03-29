@@ -1,68 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos manual (`man configuration.nix`) duplicates option names into descriptions
+Subject: [PATCH 00/11] [21.11] Prepare for backporting Chromium M100
 Date: Tue, 29 Mar 2022 19:53:11 +0000
-Message-ID: <166304@nixpkgs.nixlore.dev>
+Message-ID: <166305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166304
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166305
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-In recent nixos-unstable versions, my manual now has a strange formatting error.  The option name, in bold, is repeated within the text describing the option.  For example, first entry (bold formatting lost):
-```
-       appstream.enable
-           appstream.enableWhether to install files to support the AppStream metadata specification.
+###### Things done
 
-           Type: boolean
-
-           Default: true
-
-           Declared by:
-               <nixpkgs/nixos/modules/config/appstream.nix>
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Checkout Nixpkgs and go to 'nixos' subdirectory:
-```console
-$ cd /path/to/nixpkgs/nixos
-```
-2. Build the manpages:
-```console
-$ nix-build release.nix -A manpages.x86_64-linux
-```
-4.  Look at manpage:
-```console
-$ man ./result/share/man/man5/configuration.nix.5
-```
-### Expected behavior
-
-The expected text is that the line "appstream.enableWhether" instead start "Whether".
-
-### Additional context
-
-Originally noticed it with home-manager, with report here: https://github.com/nix-community/home-manager/issues/2820 .
-
-### Notify maintainers
-
-@nbp , maybe?
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.17.0, NixOS, 22.05 (Quokka), 22.05pre364050.a34c788e30f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.0pre20220328_2d572a2`
- - channels(will): `""`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/166304
+GitHub: https://github.com/NixOS/nixpkgs/pull/166305
+base-commit: 9b168e5e62406fa2e55e132f390379a6ba22b402
