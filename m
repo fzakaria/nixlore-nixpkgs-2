@@ -1,92 +1,68 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.packaging: add tests, remove unused six
-Date: Tue, 29 Mar 2022 19:47:55 +0000
-Message-ID: <166303.patch.64208378a8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <166303@nixpkgs.nixlore.dev>
-References: <166303@nixpkgs.nixlore.dev>
+Subject: nixos manual (`man configuration.nix`) duplicates option names into descriptions
+Date: Tue, 29 Mar 2022 19:53:11 +0000
+Message-ID: <166304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166303/commits/64208378a8c3964fb709b3c776124197592de906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166304
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/packaging/default.nix      | 54 ++++++++++---------
- 1 file changed, 29 insertions(+), 25 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
-index 648a548e521b..69457e2a5569 100644
---- a/pkgs/development/python-modules/packaging/default.nix
-+++ b/pkgs/development/python-modules/packaging/default.nix
-@@ -2,40 +2,44 @@
- , buildPythonPackage
- , fetchPypi
- , pyparsing
--, six
- , pytestCheckHook
- , pretend
- , setuptools
- }:
- 
--buildPythonPackage rec {
--  pname = "packaging";
--  version = "21.3";
--  format = "pyproject";
-+let
-+  packaging = buildPythonPackage rec {
-+    pname = "packaging";
-+    version = "21.3";
-+    format = "pyproject";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-3UfEKSfYmrkR5gZRiQfMLTofOLvQJjhZcGQ/nFuOz+s=";
--  };
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "sha256-3UfEKSfYmrkR5gZRiQfMLTofOLvQJjhZcGQ/nFuOz+s=";
-+    };
-+
-+    nativeBuildInputs = [
-+      setuptools
-+    ];
- 
--  nativeBuildInputs = [
--    setuptools
--  ];
-+    propagatedBuildInputs = [ pyparsing ];
- 
--  propagatedBuildInputs = [ pyparsing six ];
-+    checkInputs = [
-+      pytestCheckHook
-+      pretend
-+    ];
- 
--  checkInputs = [
--    pytestCheckHook
--    pretend
--  ];
-+    # Prevent circular dependency
-+    doCheck = false;
- 
--  # Prevent circular dependency
--  doCheck = false;
-+    passthru.tests = packaging.overridePythonAttrs (_: { doCheck = true; });
- 
--  meta = with lib; {
--    description = "Core utilities for Python packages";
--    homepage = "https://github.com/pypa/packaging";
--    license = [ licenses.bsd2 licenses.asl20 ];
--    maintainers = with maintainers; [ bennofs ];
-+    meta = with lib; {
-+      description = "Core utilities for Python packages";
-+      homepage = "https://github.com/pypa/packaging";
-+      license = with licenses; [ bsd2 asl20 ];
-+      maintainers = with maintainers; [ bennofs ];
-+    };
-   };
--}
-+in
-+packaging
+In recent nixos-unstable versions, my manual now has a strange formatting error.  The option name, in bold, is repeated within the text describing the option.  For example, first entry (bold formatting lost):
+```
+       appstream.enable
+           appstream.enableWhether to install files to support the AppStream metadata specification.
+
+           Type: boolean
+
+           Default: true
+
+           Declared by:
+               <nixpkgs/nixos/modules/config/appstream.nix>
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Checkout Nixpkgs and go to 'nixos' subdirectory:
+```console
+$ cd /path/to/nixpkgs/nixos
+```
+2. Build the manpages:
+```console
+$ nix-build release.nix -A manpages.x86_64-linux
+```
+4.  Look at manpage:
+```console
+$ man ./result/share/man/man5/configuration.nix.5
+```
+### Expected behavior
+
+The expected text is that the line "appstream.enableWhether" instead start "Whether".
+
+### Additional context
+
+Originally noticed it with home-manager, with report here: https://github.com/nix-community/home-manager/issues/2820 .
+
+### Notify maintainers
+
+@nbp , maybe?
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.17.0, NixOS, 22.05 (Quokka), 22.05pre364050.a34c788e30f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0pre20220328_2d572a2`
+ - channels(will): `""`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/166304
