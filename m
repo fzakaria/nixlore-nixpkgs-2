@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fuse: fix nix-update/nix-prefetch crashing
-Date: Tue, 29 Mar 2022 22:17:58 +0000
-Message-ID: <166325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fuse: fix nix-update/nix-prefetch crashing
+Date: Tue, 29 Mar 2022 22:17:59 +0000
+Message-ID: <166325.patch.1c0f4cb80963@nixpkgs.nixlore.dev>
+In-Reply-To: <166325@nixpkgs.nixlore.dev>
+References: <166325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166325/commits/1c0f4cb80963872a9133482fa1c7d2c4e2e719e7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-```
 error: attribute 'homepage' missing
 
        at ~/src/nixpkgs/pkgs/os-specific/linux/fuse/common.nix:91:21:
@@ -20,31 +20,20 @@ error: attribute 'homepage' missing
            91|   meta = with lib; {
              |                     ^
            92|     description = "Library that allows filesystems to be implemented in user space";
-```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166325
-base-commit: 78e7a97c5e834051ec29cc1bf10ceb91de6c786d
+ pkgs/os-specific/linux/fuse/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
+index 5adb1b5355ad..7b9b35614a45 100644
+--- a/pkgs/os-specific/linux/fuse/common.nix
++++ b/pkgs/os-specific/linux/fuse/common.nix
+@@ -92,7 +92,7 @@ in stdenv.mkDerivation rec {
+       provides the reference implementation for communicating with the FUSE
+       kernel module.
+     '';
+-    inherit (src.meta) homepage;
++    homepage = "https://github.com/libfuse/libfuse";
+     changelog = "https://github.com/libfuse/libfuse/releases/tag/fuse-${version}";
+     platforms = platforms.linux;
+     license = with licenses; [ gpl2Only lgpl21Only ];
