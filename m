@@ -1,54 +1,49 @@
 From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.einops: 0.3.2 -> 0.4.1
-Date: Tue, 29 Mar 2022 01:20:45 +0000
-Message-ID: <166167.patch.ae8db40906c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.elegy: 0.8.4 -> 0.8.6
+Date: Tue, 29 Mar 2022 01:20:46 +0000
+Message-ID: <166167.patch.cbe8c40565b0@nixpkgs.nixlore.dev>
 In-Reply-To: <166167@nixpkgs.nixlore.dev>
 References: <166167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166167/commits/ae8db40906c8b52158270e9651f1db94101070b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166167/commits/cbe8c40565b03d1b6490a7bb181ef90789218278
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/einops/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/elegy/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
-index 18b8d671c98a..6678ff63efc5 100644
---- a/pkgs/development/python-modules/einops/default.nix
-+++ b/pkgs/development/python-modules/einops/default.nix
-@@ -7,6 +7,7 @@
- , nbconvert
- , jupyter
- , chainer
-+, parameterized
- , pytorch
- , mxnet
- , tensorflow
-@@ -15,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/elegy/default.nix b/pkgs/development/python-modules/elegy/default.nix
+index 5b0cb293c0a3..a4d17a830e4d 100644
+--- a/pkgs/development/python-modules/elegy/default.nix
++++ b/pkgs/development/python-modules/elegy/default.nix
+@@ -22,16 +22,24 @@
  
  buildPythonPackage rec {
-   pname = "einops";
--  version = "0.3.2";
-+  version = "0.4.1";
+   pname = "elegy";
+-  version = "0.8.4";
++  version = "0.8.6";
+   format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "arogozhnikov";
+     owner = "poets-ai";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "0ix094cfh6w4bvx6ymp5dpm35y9nkaibcn1y50g6kwdp4f0473y8";
-+    hash = "sha256-n4R4lcRimuOncisCTs2zJWPlqZ+W2yPkvkWAnx4R91s=";
+     rev = version;
+-    sha256 = "11w8lgl31b52w2qri8j8cgzd30sn8i3769g8nkkshvgkjgca9r4g";
++    hash = "sha256-FZmLriYhsX+zyQKCtCjbOy6MH+AvjzHRNUyaDSXGlLI=";
    };
  
-   checkInputs = [
-@@ -33,6 +34,7 @@ buildPythonPackage rec {
-     jupyter
-     # For backend tests
-     chainer
-+    parameterized
-     pytorch
-     mxnet
-     tensorflow
++  # The cloudpickle constraint is too strict. wandb is marked as an optional
++  # dependency but `buildPythonPackage` doesn't seem to respect that setting.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'cloudpickle = "^1.5.0"' 'cloudpickle = "*"' \
++      --replace 'wandb = { version = "^0.12.10", optional = true }' ""
++  '';
++
+   nativeBuildInputs = [
+     poetry
+   ];
