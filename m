@@ -1,42 +1,54 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] scsh: switch to fetchFromGitHub
-Date: Tue, 29 Mar 2022 11:09:12 +0000
-Message-ID: <166226.patch.35c43df71174@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] nixui: switch to fetchFromGitHub
+Date: Tue, 29 Mar 2022 11:09:13 +0000
+Message-ID: <166226.patch.fa1a23392dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <166226@nixpkgs.nixlore.dev>
 References: <166226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166226/commits/35c43df71174c913245f84f51df1cf4e372add8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166226/commits/fa1a23392dfd62daf816f7be7a52ace62d0de1a2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/scsh/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../tools/package-management/nixui/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/interpreters/scsh/default.nix b/pkgs/development/interpreters/scsh/default.nix
-index cc7caeb02ebc..b57cc64fb8d7 100644
---- a/pkgs/development/interpreters/scsh/default.nix
-+++ b/pkgs/development/interpreters/scsh/default.nix
-@@ -1,14 +1,15 @@
--{ lib, stdenv, fetchgit, autoreconfHook, scheme48 }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, scheme48 }:
- 
- stdenv.mkDerivation {
-   pname = "scsh";
-   version = "0.7pre";
- 
+diff --git a/pkgs/tools/package-management/nixui/default.nix b/pkgs/tools/package-management/nixui/default.nix
+index 47518a3ead01..c5aef5c1754d 100644
+--- a/pkgs/tools/package-management/nixui/default.nix
++++ b/pkgs/tools/package-management/nixui/default.nix
+@@ -1,12 +1,6 @@
+-{ lib, stdenv, pkgs, fetchgit, nix, node_webkit, makeDesktopItem
++{ lib, stdenv, pkgs, fetchFromGitHub, nix, node_webkit, makeDesktopItem
+ , writeScript }:
+ let
+-  version = "0.2.1";
 -  src = fetchgit {
--    url = "https://github.com/scheme/scsh.git";
-+  src = fetchFromGitHub {
-+    owner = "scheme";
-+    repo = "scsh";
-     rev = "f99b8c5293628cfeaeb792019072e3a96841104f";
-+    sha256 = "sha256-vcVtqoUhozdJq1beUN8/rcI2qOJYUN+0CPSiDWGCIjI=";
-     fetchSubmodules = true;
--    sha256 = "0ci2h9hhv8pl12sdyl2qwal3dhmd7zgm1pjnmd4kg8r1hnm6vidx";
+-    url = "https://github.com/matejc/nixui.git";
+-    rev = "845a5f4a33f1d0c509c727c130d0792a5b450a38";
+-    sha256 = "1ay3i4lgzs3axbby06l4vvspxi0aa9pwiil84qj0dqq1jb6isara";
+-  };
+   nixui = (import ./nixui.nix {
+     inherit pkgs;
+     inherit (stdenv.hostPlatform) system;
+@@ -24,9 +18,15 @@ let
+     genericName = "NixUI";
    };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "nixui";
+-  inherit version src;
++  version = "0.2.1";
++  src = fetchFromGitHub {
++    owner = "matejc";
++    repo = "nixui";
++    rev = version;
++    sha256 = "sha256-KisdzZIB4wYkJojGyG9SCsR+9d6EGuDX6mro/yiJw6s=";
++  };
+   installPhase = ''
+     mkdir -p $out/bin
+     ln -s ${script} $out/bin/nixui
