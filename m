@@ -1,23 +1,27 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
-Date: Tue, 29 Mar 2022 10:42:35 +0000
-Message-ID: <165846.rc837327564@nixpkgs.nixlore.dev>
-In-Reply-To: <165846.rc837325128@nixpkgs.nixlore.dev>
-References: <165846@nixpkgs.nixlore.dev> <165846.rc837325128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
+Date: Tue, 29 Mar 2022 10:56:19 +0000
+Message-ID: <165746.rc837338640@nixpkgs.nixlore.dev>
+In-Reply-To: <165746.patch.77d6781cdc7b@nixpkgs.nixlore.dev>
+References: <165746@nixpkgs.nixlore.dev> <165746.patch.77d6781cdc7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r837327564
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#discussion_r837338640
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -841,6 +841,8 @@ mapAliases ({
->    openbazaar-client = throw "openbazzar-client has been removed from nixpkgs as upstream has abandoned the project"; # Added 2022-01-06
->    opencascade_oce = throw "'opencascade_oce' has been renamed to/replaced by 'opencascade'"; # Converted to throw 2022-02-22
->    opencl-icd = throw "'opencl-icd' has been renamed to/replaced by 'ocl-icd'"; # Converted to throw 2022-02-22
-> +  openconnect_head = throw "openconnect_head has been renamed to openconnect_unstable"; # Converted to throw 2022-03-27
-> +  openconnect_gnutls = throw "the 'openconnect_gnutls' alias for 'openconnect' has been removed, use 'openconnect' instead"; # Converted to throw 2022-03-27
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -70,7 +70,11 @@ let
+>          x86_64-solaris = "./Configure solaris64-x86_64-gcc";
+>          riscv64-linux = "./Configure linux64-riscv64";
 
-I suppose that's also sensible
+Let's keep it consistent and add a line in this attribute set instead of adding new `if` branches:
+
+```nix
+        mips64el-linux =
+          if stdenv.hostPlatform.isMips64n64
+          then "./Configure linux64-mips64"
+          else "./Configure linux-mips64";
+```
