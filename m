@@ -1,44 +1,62 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] unicode-emoji: 12.1 -> 14.0; cldr-common: init at 40.0; ibus: update for Emoji 14
-Date: Tue, 29 Mar 2022 00:08:10 +0000
-Message-ID: <166160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unicode-emoji: 12.1 -> 14.0
+Date: Tue, 29 Mar 2022 00:08:11 +0000
+Message-ID: <166160.patch.63c705fda998@nixpkgs.nixlore.dev>
+In-Reply-To: <166160@nixpkgs.nixlore.dev>
+References: <166160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166160/commits/63c705fda998ea99607d8aaa8553c1b4174d5f7d
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The goal of this PR is to get ibus to support Emoji 14 in its emoji picker. To this end, this PR:
-* bumps `unicode-emoji` to 14.0
-* adds `cldr-common`. The ibus package currently uses `cldr-emoji-annotations`, which is no longer maintained (per [the README](https://github.com/fujiwarat/cldr-emoji-annotation/blob/master/README)). As the README suggests, I switched over to upstream CLDR tarballs.
-
-I built the ibus with the changes and tested out its emoji picker, but I didn't rebuild all the packages (~50) dependent on ibus. 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In Unicode 13.0 and later, emoji-data.txt and
+emoji-variation-sequences.txt are part of UCD proper.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166160
-base-commit: 02a48c973268eee9180faa1b2bc8effd7a5c9445
+ pkgs/data/misc/unicode-emoji/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/data/misc/unicode-emoji/default.nix b/pkgs/data/misc/unicode-emoji/default.nix
+index b91afb08f60e..9fe9ff78f804 100644
+--- a/pkgs/data/misc/unicode-emoji/default.nix
++++ b/pkgs/data/misc/unicode-emoji/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ let
+-  version = "12.1";
++  version = "14.0";
+ 
+   fetchData = { file, sha256 }: fetchurl {
+     url = "https://www.unicode.org/Public/emoji/${version}/${file}";
+@@ -19,25 +19,17 @@ let
+   };
+ 
+   srcs = {
+-    emoji-data = fetchData {
+-      file = "emoji-data.txt";
+-      sha256 = "17gfm5a28lsymx36prbjy2g0b27gf3rcgggy0yxdshbxwf6zpf9k";
+-    };
+     emoji-sequences = fetchData {
+       file = "emoji-sequences.txt";
+-      sha256 = "1fckw5hfyvz5jfp2jczzx8qcs79vf0zyq0z2942230j99arq70vc";
++      sha256 = "sha256-4helD/0oe+UmNIuVxPx/P0R9V10EY/RccewdeemeGxE=";
+     };
+     emoji-test = fetchData {
+       file = "emoji-test.txt";
+-      sha256 = "0w29lva7gp9g9lf7bz1i24qdalvf440bcq8npsbwr3cpp7na95kh";
+-    };
+-    emoji-variation-sequences = fetchData {
+-      file = "emoji-variation-sequences.txt";
+-      sha256 = "0akpib3cinr8xcs045hda5wnpfj6qfdjlkzmq5vgdc50gyhrd2z3";
++      sha256 = "sha256-DDOVhnFzfvowINzBZ7dGYMZnL4khyRWVzrLL95djsUg=";
+     };
+     emoji-zwj-sequences = fetchData {
+       file = "emoji-zwj-sequences.txt";
+-      sha256 = "0s2mvy1nr2v1x0rr1fxlsv8ly1vyf9978rb4hwry5vnr678ls522";
++      sha256 = "sha256-owlGLICFkyEsIHz/DUZucxjBmgVO40A69BCJPbIYDA0=";
+     };
+   };
+ in
