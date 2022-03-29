@@ -1,21 +1,19 @@
-From: "lockejan" <lockejan@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clojure-lsp fails to build on darwin
-Date: Tue, 29 Mar 2022 15:44:51 +0000
-Message-ID: <166267.c1082043110@nixpkgs.nixlore.dev>
-In-Reply-To: <166267@nixpkgs.nixlore.dev>
-References: <166267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.PLS: shorten shebang on Darwin
+Date: Tue, 29 Mar 2022 15:45:11 +0000
+Message-ID: <166263.r924849936@nixpkgs.nixlore.dev>
+In-Reply-To: <166263@nixpkgs.nixlore.dev>
+References: <166263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166267#issuecomment-1082043110
-X-GitHub-Login: lockejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166263#pullrequestreview-924849936
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ok, it seems that the fixes on #163924 was not sufficient to fix `graalvm-ce`.
-> > Let me take a look.
-> 
-> Forget it, the actual issue is that #163924 was merged in `staging`.
+Approved.
 
-I tried installing clojure-lsp from my local nixpkgs-repo (including the mentioned PR) and it failed.
-I don't expect this PR to solve the issue. 🤔
+LGTM, thanks!
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
