@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-vscode-marketplace, nix-prefetch-openvsx: init at 0.1.0
-Date: Mon, 28 Mar 2022 11:59:49 +0000
-Message-ID: <161369.r923029990@nixpkgs.nixlore.dev>
-In-Reply-To: <161369@nixpkgs.nixlore.dev>
-References: <161369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/factorio: add bind address option
+Date: Tue, 29 Mar 2022 13:16:54 +0000
+Message-ID: <161226.r924602575@nixpkgs.nixlore.dev>
+In-Reply-To: <161226@nixpkgs.nixlore.dev>
+References: <161226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161369#pullrequestreview-923029990
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161226#pullrequestreview-924602575
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please share the duplicated parts of the code. Maybe we can even combine the scripts?
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
