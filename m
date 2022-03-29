@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ipfs: use lib.recursiveUpdate instead of // operator
-Date: Tue, 29 Mar 2022 13:11:12 +0000
-Message-ID: <165259.r924593820@nixpkgs.nixlore.dev>
-In-Reply-To: <165259@nixpkgs.nixlore.dev>
-References: <165259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dask-yarn: init at 0.9
+Date: Tue, 29 Mar 2022 13:20:11 +0000
+Message-ID: <165226.rc837466535@nixpkgs.nixlore.dev>
+In-Reply-To: <165226.rc835773809@nixpkgs.nixlore.dev>
+References: <165226@nixpkgs.nixlore.dev> <165226.rc835773809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165259#pullrequestreview-924593820
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165226#discussion_r837466535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/skein/default.nix b/pkgs/development/python-modules/skein/default.nix
+> @@ -2,39 +2,51 @@
+> [...]
+> +  jarHash = "sha256-UGiEoTZ17IhLG72FZ18Zb+Ej4T8z9rMIMDUxzSZGZyY=";
+> +  skeinJar = callPackage ./skeinjar.nix { inherit pname version jarHash; };
+> +
+>    disabled = isPy27;
+>  
+> -  propagatedBuildInputs = with pythonPackages; [ cryptography grpcio grpcio-tools jupyter pytest pyyaml requests jre ];
+> +  propagatedBuildInputs = [ cryptography grpcio pyyaml ];
+> +  buildInputs = [ pytest jupyter grpcio-tools ];
 
-It does solve a problem and it does not hinder progress towards implementing more of RFC42. Undraft and ping me if you want to merge it as is.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Thats already in checkPhase. Please try adding pytestCheckHook to checkInputs and then it should work.
