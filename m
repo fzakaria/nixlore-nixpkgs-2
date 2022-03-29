@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.pathlib2: fix build
-Date: Tue, 29 Mar 2022 08:51:36 +0000
-Message-ID: <166097.c1081604993@nixpkgs.nixlore.dev>
-In-Reply-To: <166097@nixpkgs.nixlore.dev>
-References: <166097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: fix cross-compilation
+Date: Tue, 29 Mar 2022 09:01:50 +0000
+Message-ID: <166199.c1081614759@nixpkgs.nixlore.dev>
+In-Reply-To: <166199@nixpkgs.nixlore.dev>
+References: <166199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166097#issuecomment-1081604993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166199#issuecomment-1081614759
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually build on my machine and verified that `python27Packages.pathlib2` and `python310Packages.pathlib2` are building.
+And, gobject-introspection is not really designed to be used in cross compilations, in short, even if it build, we can not build packages that depends on it. Then what's the point of fixing it in the first place?
