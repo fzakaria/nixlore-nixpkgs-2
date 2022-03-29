@@ -1,105 +1,108 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.ansible-compat: init at 0.5.0
-Date: Tue, 29 Mar 2022 17:30:03 +0000
-Message-ID: <166283.patch.3057fe56ebac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.ansible-lint: 5.3.2 -> 6.0.2
+Date: Tue, 29 Mar 2022 17:30:04 +0000
+Message-ID: <166283.patch.9fd8faf82457@nixpkgs.nixlore.dev>
 In-Reply-To: <166283@nixpkgs.nixlore.dev>
 References: <166283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166283/commits/3057fe56ebac9adc98a82bacf6c07840c831ce41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166283/commits/9fd8faf82457445ee3cb86250611551f9ce2a171
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansible-compat/default.nix | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/ansible-compat/default.nix
+ .../python-modules/ansible-lint/default.nix   | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-new file mode 100644
-index 000000000000..97766cdd3aa0
---- /dev/null
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -0,0 +1,66 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, ansible
-+, flaky
-+, pytest-mock
-+, pytestCheckHook
-+, pyyaml
-+, setuptools-scm
-+, subprocess-tee
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ansible-compat";
-+  version = "2.0.2";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-xlGZXcMj7xRbq4V/7mVA/ryIH7cbf+r+gWPUnicxY6U=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pyyaml
-+    subprocess-tee
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    export PATH=$PATH:$out/bin
+diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
+index 0523b775dab3..503247580fb4 100644
+--- a/pkgs/development/python-modules/ansible-lint/default.nix
++++ b/pkgs/development/python-modules/ansible-lint/default.nix
+@@ -1,49 +1,58 @@
+ { lib
+ , buildPythonPackage
+-, isPy27
+ , fetchPypi
+ , setuptools-scm
+-, ansible-base
++, ansible-compat
++, ansible-core
+ , enrich
+ , flaky
+ , pyyaml
+ , rich
+ , ruamel-yaml
+-, tenacity
+ , wcmatch
+ , yamllint
++, pythonOlder
+ , pytest-xdist
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ansible-lint";
+-  version = "5.3.2";
+-  disabled = isPy27;
++  version = "6.0.2";
+   format = "pyproject";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-m6iG20xE5ZNgvI1mjwvq5hk8Ch/LuedhJwAMo6ztfCg=";
++    sha256 = "sha256-tTm8ItE+beDMLiV1jh0osrwBVhpBSuN87aNwi1oqee0=";
+   };
+ 
++  postPatch = ''
++    # it is fine if lint tools are missing
++    substituteInPlace conftest.py \
++      --replace "sys.exit(1)" ""
 +  '';
 +
-+  checkInputs = [
-+    ansible
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
+-    ansible-base
++    ansible-compat
++    ansible-core
+     enrich
+-    flaky
+     pyyaml
+     rich
+     ruamel-yaml
+-    tenacity
+     wcmatch
+     yamllint
+   ];
+ 
++  # tests can't be easily run without installing things from ansible-galaxy
++  doCheck = false;
++
+   checkInputs = [
 +    flaky
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # require network
-+    "test_prepare_environment_with_collections"
-+    "test_prerun_reqs_v1"
-+    "test_prerun_reqs_v2"
-+    "test_require_collection_wrong_version"
-+    "test_require_collection"
-+    "test_install_collection"
-+    "test_install_collection_dest"
-+    "test_upgrade_collection"
-+    "test_require_collection_no_cache_dir"
-+    "test_runtime"
-+  ];
-+
-+  pythonImportsCheck = [ "ansible_compat" ];
-+
-+  meta = with lib; {
-+    description = "A python package containing functions that help interacting with various versions of Ansible";
-+    homepage = "https://github.com/ansible/ansible-compat";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5dae694ebd80..530bf100c6bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -520,6 +520,8 @@ in {
+     pytest-xdist
+     pytestCheckHook
+   ];
+@@ -55,7 +64,7 @@ buildPythonPackage rec {
+   preCheck = ''
+     # ansible wants to write to $HOME and crashes if it can't
+     export HOME=$(mktemp -d)
+-    export PATH=$PATH:${lib.makeBinPath [ ansible-base ]}
++    export PATH=$PATH:${lib.makeBinPath [ ansible-core ]}
  
-   ansible-base = callPackage ../development/python-modules/ansible/base.nix { };
+     # create a working ansible-lint executable
+     export PATH=$PATH:$PWD/src/ansiblelint
+@@ -82,7 +91,7 @@ buildPythonPackage rec {
+     "test_discover_lintables_umlaut"
+   ];
  
-+  ansible-compat = callPackage ../development/python-modules/ansible-compat { };
-+
-   ansible-core = callPackage ../development/python-modules/ansible/core.nix { };
+-  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-base ]}" ];
++  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-core ]}" ];
  
-   ansible-doctor = callPackage ../development/python-modules/ansible-doctor { };
+   meta = with lib; {
+     homepage = "https://github.com/ansible-community/ansible-lint";
