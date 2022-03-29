@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fac-build: fix darwin build
-Date: Tue, 29 Mar 2022 05:43:09 +0000
-Message-ID: <166190.c1081427193@nixpkgs.nixlore.dev>
-In-Reply-To: <166190@nixpkgs.nixlore.dev>
-References: <166190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 1.0.2 -> 1.0.3
+Date: Tue, 29 Mar 2022 05:54:03 +0000
+Message-ID: <166157.merged.1648533243@nixpkgs.nixlore.dev>
+In-Reply-To: <166157@nixpkgs.nixlore.dev>
+References: <166157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166190#issuecomment-1081427193
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166157
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166190` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fac-build
+Merged into master as 0e671e2b2b6e65c5712e0ccd8c2645d47f18f362.
