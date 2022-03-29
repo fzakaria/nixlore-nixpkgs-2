@@ -1,19 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy-bin: 1.0.56 -> 1.0.72
-Date: Tue, 29 Mar 2022 08:43:03 +0000
-Message-ID: <158365.c1081596144@nixpkgs.nixlore.dev>
-In-Reply-To: <158365@nixpkgs.nixlore.dev>
-References: <158365@nixpkgs.nixlore.dev>
+Subject: Re: python: Why is `-lncurses` added to `LIBS` in `python3-config`?
+Date: Tue, 29 Mar 2022 11:39:58 +0000
+Message-ID: <158256.c1081764758@nixpkgs.nixlore.dev>
+In-Reply-To: <158256@nixpkgs.nixlore.dev>
+References: <158256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158365#issuecomment-1081596144
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158256#issuecomment-1081764758
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 158365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ventoy-bin
+https://github.com/NixOS/nixpkgs/pull/164524 is in staging
