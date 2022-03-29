@@ -1,108 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python39Packages.ansible-lint: 5.3.2 -> 6.0.2
-Date: Tue, 29 Mar 2022 17:30:04 +0000
-Message-ID: <166283.patch.9fd8faf82457@nixpkgs.nixlore.dev>
-In-Reply-To: <166283@nixpkgs.nixlore.dev>
-References: <166283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages: little cleanup
+Date: Tue, 29 Mar 2022 17:33:01 +0000
+Message-ID: <166284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166283/commits/9fd8faf82457445ee3cb86250611551f9ce2a171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166284
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ansible-lint/default.nix   | 31 ++++++++++++-------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-index 0523b775dab3..503247580fb4 100644
---- a/pkgs/development/python-modules/ansible-lint/default.nix
-+++ b/pkgs/development/python-modules/ansible-lint/default.nix
-@@ -1,49 +1,58 @@
- { lib
- , buildPythonPackage
--, isPy27
- , fetchPypi
- , setuptools-scm
--, ansible-base
-+, ansible-compat
-+, ansible-core
- , enrich
- , flaky
- , pyyaml
- , rich
- , ruamel-yaml
--, tenacity
- , wcmatch
- , yamllint
-+, pythonOlder
- , pytest-xdist
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "ansible-lint";
--  version = "5.3.2";
--  disabled = isPy27;
-+  version = "6.0.2";
-   format = "pyproject";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-m6iG20xE5ZNgvI1mjwvq5hk8Ch/LuedhJwAMo6ztfCg=";
-+    sha256 = "sha256-tTm8ItE+beDMLiV1jh0osrwBVhpBSuN87aNwi1oqee0=";
-   };
- 
-+  postPatch = ''
-+    # it is fine if lint tools are missing
-+    substituteInPlace conftest.py \
-+      --replace "sys.exit(1)" ""
-+  '';
-+
-   nativeBuildInputs = [
-     setuptools-scm
-   ];
- 
-   propagatedBuildInputs = [
--    ansible-base
-+    ansible-compat
-+    ansible-core
-     enrich
--    flaky
-     pyyaml
-     rich
-     ruamel-yaml
--    tenacity
-     wcmatch
-     yamllint
-   ];
- 
-+  # tests can't be easily run without installing things from ansible-galaxy
-+  doCheck = false;
-+
-   checkInputs = [
-+    flaky
-     pytest-xdist
-     pytestCheckHook
-   ];
-@@ -55,7 +64,7 @@ buildPythonPackage rec {
-   preCheck = ''
-     # ansible wants to write to $HOME and crashes if it can't
-     export HOME=$(mktemp -d)
--    export PATH=$PATH:${lib.makeBinPath [ ansible-base ]}
-+    export PATH=$PATH:${lib.makeBinPath [ ansible-core ]}
- 
-     # create a working ansible-lint executable
-     export PATH=$PATH:$PWD/src/ansiblelint
-@@ -82,7 +91,7 @@ buildPythonPackage rec {
-     "test_discover_lintables_umlaut"
-   ];
- 
--  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-base ]}" ];
-+  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ ansible-core ]}" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/ansible-community/ansible-lint";
+@jonringer can you take a look at this?
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166284
+base-commit: 9cd5fa4f853150b20f506fb2943a0898d1bb9442
