@@ -1,42 +1,48 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.0-rc2_?= =?utf-8?q?=E2=86=92_4.14.0?=
-Date: Tue, 29 Mar 2022 09:06:29 +0000
-Message-ID: <166210@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.0-rc2_?= =?utf-8?q?=E2=86=92_4.14.0?=
+Date: Tue, 29 Mar 2022 09:06:30 +0000
+Message-ID: <166210.patch.88e4f78d4e79@nixpkgs.nixlore.dev>
+In-Reply-To: <166210@nixpkgs.nixlore.dev>
+References: <166210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166210/commits/88e4f78d4e79cbcf0239a518c5a306a7fddb2770
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New release!
-https://inbox.ocaml.org/caml-list/580593532.6350922.1648487333990.JavaMail.zimbra@inria.fr/T/#u
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166210
-base-commit: f7d55d391e935b5dc67f2b10003d4947e8f144e7
+ pkgs/development/compilers/ocaml/4.14.nix | 7 ++-----
+ pkgs/top-level/ocaml-packages.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/4.14.nix b/pkgs/development/compilers/ocaml/4.14.nix
+index 558a1491ca7f..216620d67d60 100644
+--- a/pkgs/development/compilers/ocaml/4.14.nix
++++ b/pkgs/development/compilers/ocaml/4.14.nix
+@@ -1,9 +1,6 @@
+ import ./generic.nix {
+   major_version = "4";
+   minor_version = "14";
+-  patch_version = "0-rc2";
+-  src = fetchTarball {
+-    url = "https://caml.inria.fr/pub/distrib/ocaml-4.14/ocaml-4.14.0~rc2.tar.xz";
+-    sha256 = "sha256:0ch8nyfk2mzwhmlxb434cyamp7n14zxhwsq1h8033g629kw50kb0";
+-  };
++  patch_version = "0";
++  sha256 = "sha256:0axcc7c23pf4qinz4vxgkba6pwziwbp9i2ydwzar7x9zlp6diarn";
+ }
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5a4a03fda066..d562906eb7ee 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1576,7 +1576,7 @@ in let inherit (pkgs) callPackage; in rec
+ 
+   ocamlPackages_4_14 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.14.nix { });
+ 
+-  ocamlPackages_latest = ocamlPackages_4_13;
++  ocamlPackages_latest = ocamlPackages_4_14;
+ 
+   ocamlPackages = ocamlPackages_4_13;
+ }
