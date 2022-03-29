@@ -1,51 +1,213 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] roon-bridge: 1.8-880 -> 1.8-918
-Date: Tue, 29 Mar 2022 19:02:05 +0000
-Message-ID: <166295.patch.b77b6bca3848@nixpkgs.nixlore.dev>
-In-Reply-To: <166295@nixpkgs.nixlore.dev>
-References: <166295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/plasma5: 5.24.3 -> 5.24.4
+Date: Tue, 29 Mar 2022 19:04:48 +0000
+Message-ID: <166266.c1082265107@nixpkgs.nixlore.dev>
+In-Reply-To: <166266@nixpkgs.nixlore.dev>
+References: <166266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166295/commits/b77b6bca3848113a1cd85ed9d04a7f232d088aaf
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166266#issuecomment-1082265107
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roon-bridge/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 166266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/roon-bridge/default.nix b/pkgs/servers/roon-bridge/default.nix
-index 9b896cd2a116..2607ade99310 100644
---- a/pkgs/servers/roon-bridge/default.nix
-+++ b/pkgs/servers/roon-bridge/default.nix
-@@ -11,24 +11,23 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "roon-bridge";
--  version = "1.8-880";
-+  version = "1.8-918";
- 
-   src =
-     let
-       urlVersion = builtins.replaceStrings [ "." "-" ] [ "00" "00" ] version;
-       inherit (stdenv.targetPlatform) system;
--      noSuchSystem = throw "Unsupposed system: ${system}";
-     in
-       {
-         x86_64-linux = fetchurl {
-           url = "http://download.roonlabs.com/builds/RoonBridge_linuxx64_${urlVersion}.tar.bz2";
--          sha256 = "sha256-YTLy3D1CQR1hlsGw2MmZtxHT82T0PCYZxD4adt2m1+o=";
-+          hash = "sha256-Tx8KmGKh6BNoo2RKJm0HfPHRXiFsz+FtX5gQZ1FCEEg=";
-         };
-         aarch64-linux = fetchurl {
-           url = "http://download.roonlabs.com/builds/RoonBridge_linuxarmv8_${urlVersion}.tar.bz2";
--          sha256 = "sha256-aCQtYMUIzwhmYJW4a8cFzIRuxyMVIkeaJH4w1Lasp3M=";
-+          hash = "sha256-UkdAs+/l9c4j8PNlAZfNNCJogjxZItcDikS+tOjYjA0=";
-         };
--      }.${system} or noSuchSystem;
-+      }.${system} or (throw "Unsupposed system: ${system}");
- 
-   dontConfigure = true;
-   dontBuild = true;
+  118 packages marked as broken and skipped:
+
+- libsForQt512.applet-window-buttons
+- libsForQt512.bismuth
+- libsForQt512.bluedevil
+- libsForQt512.breeze-grub
+- libsForQt512.breeze-gtk
+- libsForQt512.breeze-plymouth
+- libsForQt512.breeze-qt5
+- libsForQt512.discover
+- libsForQt512.kactivitymanagerd
+- libsForQt512.kde-cli-tools
+- libsForQt512.kde-gtk-config
+- libsForQt512.kde2-decoration
+- libsForQt512.kdecoration
+- libsForQt512.kdenlive
+- libsForQt512.kdeplasma-addons
+- libsForQt512.kgamma5
+- libsForQt512.khotkeys
+- libsForQt512.kinfocenter
+- libsForQt512.kmenuedit
+- libsForQt512.krohnkite
+- libsForQt512.kscreen
+- libsForQt512.kscreenlocker
+- libsForQt512.ksshaskpass
+- libsForQt512.ksystemstats
+- libsForQt512.kwallet-pam
+- libsForQt512.kwayland-integration
+- libsForQt512.kwayland-server
+- libsForQt512.kwin
+- libsForQt512.kwin-dynamic-workspaces
+- libsForQt512.kwin-tiling
+- libsForQt512.kwrited
+- libsForQt512.layer-shell-qt
+- libsForQt512.libkscreen
+- libsForQt512.libksysguard
+- libsForQt512.lightly
+- libsForQt512.milou
+- libsForQt512.oxygen
+- libsForQt512.parachute
+- libsForQt512.plasma-browser-integration
+- libsForQt512.plasma-desktop
+- libsForQt512.plasma-disks
+- libsForQt512.plasma-integration
+- libsForQt512.plasma-mobile
+- libsForQt512.plasma-nano
+- libsForQt512.plasma-nm
+- libsForQt512.plasma-pa
+- libsForQt512.plasma-sdk
+- libsForQt512.plasma-systemmonitor
+- libsForQt512.plasma-thunderbolt
+- libsForQt512.plasma-vault
+- libsForQt512.plasma-workspace
+- libsForQt512.plasma-workspace-wallpapers
+- libsForQt512.polkit-kde-agent
+- libsForQt512.powerdevil
+- libsForQt512.qqc2-breeze-style
+- libsForQt512.sddm-kcm
+- libsForQt512.spectacle
+- libsForQt512.systemsettings
+- libsForQt512.xdg-desktop-portal-kde
+- libsForQt514.applet-window-buttons
+- libsForQt514.bismuth
+- libsForQt514.bluedevil
+- libsForQt514.breeze-grub
+- libsForQt514.breeze-gtk
+- libsForQt514.breeze-plymouth
+- libsForQt514.breeze-qt5
+- libsForQt514.discover
+- libsForQt514.kactivitymanagerd
+- libsForQt514.kde-cli-tools
+- libsForQt514.kde-gtk-config
+- libsForQt514.kde2-decoration
+- libsForQt514.kdecoration
+- libsForQt514.kdenlive
+- libsForQt514.kdeplasma-addons
+- libsForQt514.kgamma5
+- libsForQt514.khotkeys
+- libsForQt514.kinfocenter
+- libsForQt514.kmenuedit
+- libsForQt514.krohnkite
+- libsForQt514.kscreen
+- libsForQt514.kscreenlocker
+- libsForQt514.ksshaskpass
+- libsForQt514.ksystemstats
+- libsForQt514.kwallet-pam
+- libsForQt514.kwayland-integration
+- libsForQt514.kwayland-server
+- libsForQt514.kwin
+- libsForQt514.kwin-dynamic-workspaces
+- libsForQt514.kwin-tiling
+- libsForQt514.kwrited
+- libsForQt514.layer-shell-qt
+- libsForQt514.libkscreen
+- libsForQt514.libksysguard
+- libsForQt514.lightly
+- libsForQt514.milou
+- libsForQt514.oxygen
+- libsForQt514.parachute
+- libsForQt514.plasma-browser-integration
+- libsForQt514.plasma-desktop
+- libsForQt514.plasma-disks
+- libsForQt514.plasma-integration
+- libsForQt514.plasma-mobile
+- libsForQt514.plasma-nano
+- libsForQt514.plasma-nm
+- libsForQt514.plasma-pa
+- libsForQt514.plasma-sdk
+- libsForQt514.plasma-systemmonitor
+- libsForQt514.plasma-thunderbolt
+- libsForQt514.plasma-vault
+- libsForQt514.plasma-workspace
+- libsForQt514.plasma-workspace-wallpapers
+- libsForQt514.polkit-kde-agent
+- libsForQt514.powerdevil
+- libsForQt514.qqc2-breeze-style
+- libsForQt514.sddm-kcm
+- libsForQt514.spectacle
+- libsForQt514.systemsettings
+- libsForQt514.xdg-desktop-portal-kde
+
+  74 packages built:
+
+- digikam
+- goverlay
+- haruna
+- index-fm
+- kde-rounded-corners
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-unwrapped
+- libsForQt5.applet-window-buttons
+- libsForQt5.bismuth
+- libsForQt5.bluedevil
+- libsForQt5.breeze-grub
+- libsForQt5.breeze-gtk
+- libsForQt5.breeze-plymouth
+- libsForQt5.breeze-qt5
+- libsForQt5.discover
+- libsForQt5.kactivitymanagerd
+- libsForQt5.kde-cli-tools
+- libsForQt5.kde-gtk-config
+- libsForQt5.kde2-decoration
+- libsForQt5.kdecoration
+- libsForQt5.kdenlive
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kgamma5
+- libsForQt5.khotkeys
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.krohnkite
+- libsForQt5.kscreen
+- libsForQt5.kscreenlocker
+- libsForQt5.ksshaskpass
+- libsForQt5.ksystemstats
+- libsForQt5.kwallet-pam
+- libsForQt5.kwayland-integration
+- libsForQt5.kwayland-server
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwrited
+- libsForQt5.layer-shell-qt
+- libsForQt5.libkscreen
+- libsForQt5.libksysguard
+- libsForQt5.lightly
+- libsForQt5.milou
+- libsForQt5.oxygen
+- libsForQt5.parachute
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-integration
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-nano
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-pa
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-thunderbolt
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace-wallpapers
+- libsForQt5.polkit-kde-agent
+- libsForQt5.powerdevil
+- libsForQt5.qqc2-breeze-style
+- libsForQt5.sddm-kcm
+- libsForQt5.spectacle
+- libsForQt5.systemsettings
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-qt
+- lxqt.lxqt-config
+- material-kwin-decoration
+- plasma-applet-volumewin7mixer
+- sierra-breeze-enhanced
+- wacomtablet
