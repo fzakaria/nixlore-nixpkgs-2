@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.11] python3.pkgs.twisted: 21.7.0 -> 22.2.0
-Date: Tue, 29 Mar 2022 11:32:54 +0000
-Message-ID: <165706.c1081756876@nixpkgs.nixlore.dev>
-In-Reply-To: <165706@nixpkgs.nixlore.dev>
-References: <165706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] session-desktop-appimage: refactor - added desktop entry
+Date: Tue, 29 Mar 2022 11:33:08 +0000
+Message-ID: <165848.rc837367694@nixpkgs.nixlore.dev>
+In-Reply-To: <165848.patch.fc5e712dcc2a@nixpkgs.nixlore.dev>
+References: <165848@nixpkgs.nixlore.dev> <165848.patch.fc5e712dcc2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165706#issuecomment-1081756876
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165848#discussion_r837367694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should backport this. Major releases can cause trouble, maybe not necessarily for packages inside Nixpkgs but potentially for users outside Nixpkgs. While this solves a security issue, it is in my opinion more important to provide a stable set that causes no regressions. To resolve the security issue a patch might be made and applied instead.
+> diff --git a/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix
+> @@ -1,15 +1,47 @@
+> [...]
+> +stdenvNoCC.mkDerivation {
+> +  inherit version pname;
+> +  src = appimage;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/applications/
+> +    cp -r bin $out/bin
+> +    cp ${desktop-item}/share/applications/* $out/share/applications/
+
+Please use copyDesktopItems.
