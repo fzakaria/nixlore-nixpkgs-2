@@ -1,19 +1,32 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: fix build
-Date: Tue, 29 Mar 2022 22:10:31 +0000
-Message-ID: <166320.c1082419714@nixpkgs.nixlore.dev>
-In-Reply-To: <166320@nixpkgs.nixlore.dev>
-References: <166320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aesfix: init at 1.0.1
+Date: Tue, 29 Mar 2022 22:10:33 +0000
+Message-ID: <166301.rc837950667@nixpkgs.nixlore.dev>
+In-Reply-To: <166301.patch.32a8f307ac13@nixpkgs.nixlore.dev>
+References: <166301@nixpkgs.nixlore.dev> <166301.patch.32a8f307ac13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166320#issuecomment-1082419714
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166301#discussion_r837950667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/security/aesfix/default.nix b/pkgs/tools/security/aesfix/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Correct bit errors in an AES key schedules";
+> +    homepage = "https://citp.princeton.edu/our-work/memory/code/";
+> +    maintainers = with maintainers; [ fedx-sudo ];
+> +  };
+> +
+> +}
+> +
 
-  1 package built:
+```suggestion
+  };
+}
+```
 
-- jetbrains.clion
+One final new line to much but github can't render that.
