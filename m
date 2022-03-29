@@ -1,27 +1,41 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Elixir and Erlang RELEASE_COOKIE: let's reach consensus on what to do to fix the current mess
-Date: Tue, 29 Mar 2022 13:15:30 +0000
-Message-ID: <166229.c1081857926@nixpkgs.nixlore.dev>
-In-Reply-To: <166229@nixpkgs.nixlore.dev>
-References: <166229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Remove usage pytest black
+Date: Tue, 29 Mar 2022 13:17:33 +0000
+Message-ID: <166246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166229#issuecomment-1081857926
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey, thanks for starting this!
+###### Description of changes
 
-let me try to summarize the problem.
-When we build a mix release, a cookie is created. In nix we remove that cookie in the build script. The fear being that by default all release run in epmd mode and so one person with the cookie for a particular elixir software in nix could connect to all the other nix instances of that software if the person forgot to replace that cookie.
-The problem at present is that with elixir 1.13, a release will just refuse to start if not provided a cookie. Since we remove the default one, if the user packaging software for nix doesn't provide an option to replace the cookie,, then the software won't start at all.
+Make updating black less of a mass rebuild.
 
-I have a couple of questions.
-If we make sure that in the module we make for software, the cookie has to be defined, would that not solve our problem ? Are you saying that each user packaging a software needs to make sure to add that cookie option to the module they create and that it makes it harder ? I'm not sure yet what is the problem with enforcing that the cookie is set in the nixos module.
-To be sure, here is what I am advocating for
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/plausible.nix#L237
-I noticed that you are adding a wrapper for the cookie directly in the package, I think it should be done in the module if possible.
-I understand that the problem with that approach is for other binaries than the service. for example, for your pleroma_ctl you would have to do something like
-`RELEASE_COOKIE=$(cat cookie_path) "${pleroma}"/bin/pleroma_ctl create` if you want to run it from the cli. Are you saying that would be too inconvenient ? (just want to clarify).
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166246
+base-commit: 24f71c6ea58b916195bdb4efdaea5f2233be58df
