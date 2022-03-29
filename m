@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openconnect: 8.10 -> 8.20, unstable-2021-05-05 -> 2022-03-14, cleanup, add myself as maintainer
-Date: Tue, 29 Mar 2022 10:39:44 +0000
-Message-ID: <165846.rc837325128@nixpkgs.nixlore.dev>
-In-Reply-To: <165846.patch.687834f44d67@nixpkgs.nixlore.dev>
-References: <165846@nixpkgs.nixlore.dev> <165846.patch.687834f44d67@nixpkgs.nixlore.dev>
+Date: Tue, 29 Mar 2022 10:42:35 +0000
+Message-ID: <165846.rc837327564@nixpkgs.nixlore.dev>
+In-Reply-To: <165846.rc837325128@nixpkgs.nixlore.dev>
+References: <165846@nixpkgs.nixlore.dev> <165846.rc837325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r837325128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165846#discussion_r837327564
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  openconnect_head = throw "openconnect_head has been renamed to openconnect_unstable"; # Converted to throw 2022-03-27
 > +  openconnect_gnutls = throw "the 'openconnect_gnutls' alias for 'openconnect' has been removed, use 'openconnect' instead"; # Converted to throw 2022-03-27
 
-```suggestion
-  openconnect_head = openconnect_unstable; # Added 2022-03-27
-  openconnect_gnutls = openconnect; # Added 2022-03-27
-```
+I suppose that's also sensible
