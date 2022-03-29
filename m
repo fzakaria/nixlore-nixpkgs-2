@@ -1,20 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pep257: rename to pydocstyle, python3Packages.pytest-pep257: abandoned by upstream
-Date: Tue, 29 Mar 2022 08:15:21 +0000
-Message-ID: <162222.c1081566672@nixpkgs.nixlore.dev>
+Date: Tue, 29 Mar 2022 09:28:17 +0000
+Message-ID: <162222.c1081641629@nixpkgs.nixlore.dev>
 In-Reply-To: <162222@nixpkgs.nixlore.dev>
 References: <162222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#issuecomment-1081566672
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162222#issuecomment-1081641629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I recall it's, when going from master to staging
+I always do the following which seems to work:
+
+Replace X with the number of commits.
+
 ```
-git rebase --onto upstream/staging upstream/master
-git push -f origin HEAD:your_branch
+git fetch --all
+git rebase --onto=$(git merge-base upstream/staging upstream/staging-next) HEAD~X
+git push -f
 ```
-and then change in the github ui the target branch from master to staging.
+
+----
+
+
+@ofborg eval
