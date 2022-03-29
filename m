@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: autoPatchelfHook / fixDarwinDylibNames only on Linux / Darwin
-Date: Tue, 29 Mar 2022 14:42:41 +0000
-Message-ID: <163924.c1081959557@nixpkgs.nixlore.dev>
-In-Reply-To: <163924@nixpkgs.nixlore.dev>
-References: <163924@nixpkgs.nixlore.dev>
+Subject: Re: Enabling joycond forces the use of hid-nintendo dkms module (when it could use new mainline module)
+Date: Tue, 29 Mar 2022 16:53:50 +0000
+Message-ID: <163929.closed.1648572830@nixpkgs.nixlore.dev>
+In-Reply-To: <163929@nixpkgs.nixlore.dev>
+References: <163929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163924#issuecomment-1081959557
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163929
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lovely, thanks. I'm following master in my flakes so that point will be good enough for me :)
+Closed.
