@@ -1,25 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: normcap
-Date: Tue, 29 Mar 2022 11:12:26 +0000
-Message-ID: <166228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.paramiko: apply patch to fix usage of dsa keys
+Date: Tue, 29 Mar 2022 11:18:29 +0000
+Message-ID: <166073.merged.1648552709@nixpkgs.nixlore.dev>
+In-Reply-To: <166073@nixpkgs.nixlore.dev>
+References: <166073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166228
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166073
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-OCR-powered screenshot tool to capture text instead of images. ![](https://dynobo.github.io/normcap/img/normcap.gif)
-
-**Metadata**
-
-* homepage URL: https://dynobo.github.io/normcap/
-* source URL: https://github.com/dynobo/normcap
-* license: GPL3
-* platforms: unix
-* example package: [AUR](https://aur.archlinux.org/packages/normcap) ([PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=normcap))
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/166228
+Merged into master as 3b8a5bfefa327d0163707748c4a9bff678d7e0a3.
