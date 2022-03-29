@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix mips64 abi detection when not cross compiling
-Date: Tue, 29 Mar 2022 10:56:19 +0000
-Message-ID: <165746.rc837338640@nixpkgs.nixlore.dev>
-In-Reply-To: <165746.patch.77d6781cdc7b@nixpkgs.nixlore.dev>
-References: <165746@nixpkgs.nixlore.dev> <165746.patch.77d6781cdc7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pyqldb: init at 3.2.2
+Date: Tue, 29 Mar 2022 11:06:37 +0000
+Message-ID: <165871.c1081733212@nixpkgs.nixlore.dev>
+In-Reply-To: <165871@nixpkgs.nixlore.dev>
+References: <165871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165746#discussion_r837338640
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165871#issuecomment-1081733212
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -70,7 +70,11 @@ let
->          x86_64-solaris = "./Configure solaris64-x86_64-gcc";
->          riscv64-linux = "./Configure linux64-riscv64";
-
-Let's keep it consistent and add a line in this attribute set instead of adding new `if` branches:
-
-```nix
-        mips64el-linux =
-          if stdenv.hostPlatform.isMips64n64
-          then "./Configure linux64-mips64"
-          else "./Configure linux-mips64";
-```
+With the substitutes of the `setup_requires` using `pytest-runner` I managed to get rid of that dependency.
