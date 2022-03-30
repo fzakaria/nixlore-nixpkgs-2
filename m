@@ -1,16 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: Disallow output changes in installCheck
-Date: Thu, 24 Mar 2022 20:43:28 +0000
-Message-ID: <143862.c1078245015@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 19:45:50 +0000
+Message-ID: <143862.c1083555082@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1078245015
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-1083555082
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@roberth how can i test this? I tried:
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+```
+❯ nix build .#tests
+error: flake output attribute 'legacyPackages.x86_64-linux.tests' is not a derivation
+```
+
+There are some ofborg eval failures, any idea why that is?
+
+Sorry that I can't provide any more direct help at the moment.
