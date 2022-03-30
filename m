@@ -1,36 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.metakernel: 0.28.2 -> 0.29.0
-Date: Wed, 30 Mar 2022 21:54:51 +0000
-Message-ID: <166489.patch.fc3ee8a65705@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.moto: 3.0.5 -> 3.1.3
+Date: Wed, 30 Mar 2022 21:54:52 +0000
+Message-ID: <166489.patch.b9045e13bd12@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/fc3ee8a65705404c1ddc0c45494b45cab227930c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/b9045e13bd12ba58480f0a0939fe11f76a9643de
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/metakernel/default.nix | 4 ++--
+ pkgs/development/python-modules/moto/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/metakernel/default.nix b/pkgs/development/python-modules/metakernel/default.nix
-index f94ddb12ac5d..417b4d914e63 100644
---- a/pkgs/development/python-modules/metakernel/default.nix
-+++ b/pkgs/development/python-modules/metakernel/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index f920a06488a3..857b580f980d 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -35,14 +35,14 @@
  
  buildPythonPackage rec {
-   pname = "metakernel";
--  version = "0.28.2";
-+  version = "0.29.0";
+   pname = "moto";
+-  version = "3.0.5";
++  version = "3.1.3";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8811a4497444495639ef000902f4c6e8a7e2c57da1d47a8a24bcc9083548b389";
-+    sha256 = "sha256-+B8ywp7q42g8H+BPFK+D1VyLfyqgnrYIN3ai/mdcwcA=";
+-    sha256 = "sha256-hfLs4K0DBaoTo5E5zmSKs6/hwEyzKsHbjV5ekRfU0Q4=";
++    sha256 = "sha256-+kgVlfVhHZ/r2vCg0Skwe1433mh2w30DXO7+Rs59isA=";
    };
  
-   propagatedBuildInputs = [ ipykernel ];
+   propagatedBuildInputs = [
