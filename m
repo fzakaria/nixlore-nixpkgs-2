@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [21.11] python39: 3.9.6 -> 3.9.11; python310: 3.10.0 -> 3.10.3
-Date: Wed, 30 Mar 2022 14:34:53 +0000
-Message-ID: <164656.merged.1648650893@nixpkgs.nixlore.dev>
-In-Reply-To: <164656@nixpkgs.nixlore.dev>
-References: <164656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F4_?= =?utf-8?q?=E2=86=92_cudatoolkit=5F11=5F6?=
+Date: Wed, 30 Mar 2022 15:00:37 +0000
+Message-ID: <165021.c1083250056@nixpkgs.nixlore.dev>
+In-Reply-To: <165021@nixpkgs.nixlore.dev>
+References: <165021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164656
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165021#issuecomment-1083250056
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.11 as b87551d579e5466162a0be03b6e98f485524e3e1.
+@kevincox in this particular case no special hardware is required, we could have caught the error just by evaluating the out paths, without actually building the packages
