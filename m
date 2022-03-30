@@ -1,40 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.simplisafe-python: 2022.03.1 -> 2022.03.2
-Date: Wed, 30 Mar 2022 20:56:53 +0000
-Message-ID: <166474.patch.8586e4dd9487@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.aioguardian: 2022.03.0 -> 2022.03.1
+Date: Wed, 30 Mar 2022 20:56:54 +0000
+Message-ID: <166474.patch.0ae9d39d53fd@nixpkgs.nixlore.dev>
 In-Reply-To: <166474@nixpkgs.nixlore.dev>
 References: <166474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166474/commits/8586e4dd948777638876b732fc55a61c5b3669b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166474/commits/0ae9d39d53fd5f97cd3cd2a887a55977f0f5faba
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simplisafe-python/default.nix | 4 ++--
+ pkgs/development/python-modules/aioguardian/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simplisafe-python/default.nix b/pkgs/development/python-modules/simplisafe-python/default.nix
-index 6864c23d9c4f..710a24f0ac04 100644
---- a/pkgs/development/python-modules/simplisafe-python/default.nix
-+++ b/pkgs/development/python-modules/simplisafe-python/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
+index 8abf19e2713a..baf84ad89f42 100644
+--- a/pkgs/development/python-modules/aioguardian/default.nix
++++ b/pkgs/development/python-modules/aioguardian/default.nix
+@@ -15,13 +15,13 @@
  
  buildPythonPackage rec {
-   pname = "simplisafe-python";
--  version = "2022.03.1";
-+  version = "2022.03.2";
-   format = "pyproject";
+   pname = "aioguardian";
+-  version = "2022.03.0";
++  version = "2022.03.1";
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "bachya";
      repo = pname;
      rev = version;
--    sha256 = "sha256-VrCVZeE4CDPt6RfckTUC9UJnoxHVeoNAxD67OefSa2o=";
-+    sha256 = "sha256-WWpGRgmjOBCdsxESEpfZEigK7mfutromx6EEr/C/cO0=";
+-    sha256 = "sha256-Dgmef+4KteMMIBqoM+KCosh0yTgaqGHHyO1LguwoDfQ=";
++    sha256 = "sha256-UiRTyUAoTcohRkTBF5Jvd/uY2zAbHV5z4HC8Oc0QNTs=";
    };
  
-   nativeBuildInputs = [
+   format = "pyproject";
