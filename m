@@ -1,20 +1,15 @@
-From: "marcenuc" <marcenuc@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_firefox:_spring_cleaning_=F0=9F=A6=8A?=
-Date: Wed, 30 Mar 2022 13:30:50 +0000
-Message-ID: <165161.c1083144135@nixpkgs.nixlore.dev>
-In-Reply-To: <165161@nixpkgs.nixlore.dev>
-References: <165161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.2.0 -> 7.0.0
+Date: Wed, 30 Mar 2022 13:37:53 +0000
+Message-ID: <165291.c1083152111@nixpkgs.nixlore.dev>
+In-Reply-To: <165291@nixpkgs.nixlore.dev>
+References: <165291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165161#issuecomment-1083144135
-X-GitHub-Login: marcenuc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165291#issuecomment-1083152111
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect this patch is causing problems with the nixpkgs-mozilla firefox overlay. See:
-* mozilla/nixpkgs-mozilla#289
-* mozilla/nixpkgs-mozilla#290
-* mozilla/nixpkgs-mozilla#291
-
-I am too new to Nix to understand which is a proper fix for this. Does anyone have a suggestion?
+Confirming that the latest commit on my branch (https://github.com/willcohen/nixpkgs/commits/qemu-7-darwin) off of this PR results in a successful build and working binary on darwin. It's the same as the commit mentioned above, with the added change of updating to `v7.0.0-rc2`, which incorporates the fix for the issue mentioned above.
