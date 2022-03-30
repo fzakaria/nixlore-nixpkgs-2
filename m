@@ -1,43 +1,53 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.11] hydrus: 474 -> 480
-Date: Wed, 30 Mar 2022 22:30:19 +0000
-Message-ID: <166493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrus: 474 -> 480
+Date: Wed, 30 Mar 2022 22:30:20 +0000
+Message-ID: <166493.patch.923485284188@nixpkgs.nixlore.dev>
+In-Reply-To: <166493@nixpkgs.nixlore.dev>
+References: <166493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166493/commits/9234852841885255d63ece808e7385017545659e
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Since building the docs have changed requirements, this needs to be manually done now.
-
-I've just disabled building the docs for 21.11
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166493
-base-commit: 29abf698b384258b540e39a86b53ea980495ac4c
+ pkgs/applications/graphics/hydrus/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index 12e605f80c4f..8608344af740 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -10,14 +10,14 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "474";
++  version = "480";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "v${version}";
+-    sha256 = "sha256-NeTHq8zlgBajw/eogwpabqeU0b7cp83Frqy6kisrths=";
++    sha256 = "sha256-TZQY9wFXJFJtMAw2N+mlfVymewL96rn0Lza9jnDOGNA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -79,13 +79,10 @@ python3Packages.buildPythonPackage rec {
+     -e TestServer \
+   '';
+ 
+-  outputs = [ "out" "doc" ];
+-
+   installPhase = ''
+     # Move the hydrus module and related directories
+     mkdir -p $out/${python3Packages.python.sitePackages}
+     mv {hydrus,static} $out/${python3Packages.python.sitePackages}
+-    mv help $out/doc/
+ 
+     # install the hydrus binaries
+     mkdir -p $out/bin
