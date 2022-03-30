@@ -1,58 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dhcp: 4.4.2-P1 -> 4.4.3
-Date: Wed, 30 Mar 2022 19:08:47 +0000
-Message-ID: <166456.patch.0881f01c5b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dhcp: make client and relay component optional
+Date: Wed, 30 Mar 2022 19:08:48 +0000
+Message-ID: <166456.patch.a2c379d4b6df@nixpkgs.nixlore.dev>
 In-Reply-To: <166456@nixpkgs.nixlore.dev>
 References: <166456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/0881f01c5b1f1e7fd613b36880f89b379879b856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166456/commits/a2c379d4b6df39bb5a0355bb4bb68cc3f75f4cc7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://downloads.isc.org/isc/dhcp/4.4.3/dhcp-4.4.3-RELNOTES
+and mark the package with knownVulnerabilities when they are enabled.
+
+Closes: #163472
 ---
- pkgs/tools/networking/dhcp/default.nix | 18 ++----------------
- 1 file changed, 2 insertions(+), 16 deletions(-)
+ pkgs/tools/networking/dhcp/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
-index 10418d978105..b2d33d0fe3ee 100644
+index b2d33d0fe3ee..1d1a01d17cfa 100644
 --- a/pkgs/tools/networking/dhcp/default.nix
 +++ b/pkgs/tools/networking/dhcp/default.nix
-@@ -5,11 +5,11 @@
+@@ -1,6 +1,10 @@
+ { stdenv, fetchurl, fetchpatch, perl, file, nettools, iputils, iproute2, makeWrapper
+ , coreutils, gnused, openldap ? null
+ , buildPackages, lib
++
++# client and relay are end of life, remove after 4.4.3
++, withClient ? false
++, withRelay ? false
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "dhcp";
--  version = "4.4.2-P1";
-+  version = "4.4.3";
+@@ -63,6 +67,10 @@ stdenv.mkDerivation rec {
+         --replace /sbin/ip ${iproute2}/sbin/ip
+       wrapProgram "$out/sbin/dhclient-script" --prefix PATH : \
+         "${nettools}/bin:${nettools}/sbin:${iputils}/bin:${coreutils}/bin:${gnused}/bin"
++    '' + lib.optionalString (!withClient) ''
++      rm $out/sbin/{dhclient,dhclient-script,.dhclient-script-wrapped}
++    '' + lib.optionalString (!withRelay) ''
++      rm $out/sbin/dhcrelay
+     '';
  
-   src = fetchurl {
-     url = "https://ftp.isc.org/isc/dhcp/${version}/${pname}-${version}.tar.gz";
--    sha256 = "06jsr0cg5rsmyibshrpcb9za0qgwvqccashdma7mlm1rflrh8pmh";
-+    sha256 = "sha256-Dj7GtMKgXsAUiHS82ZmmbQVRg3jXdCH2B/sLydATWBg=";
+   preConfigure =
+@@ -89,5 +97,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.isc.org/dhcp/";
+     license = licenses.mpl20;
+     platforms = platforms.unix;
++    knownVulnerabilities = lib.optional (withClient || withRelay) "The client and relay component of the dhcp package have reached their end of life";
    };
- 
-   patches =
-@@ -18,20 +18,6 @@ stdenv.mkDerivation rec {
-       # patch, the hostname doesn't get set properly if the old
-       # hostname (i.e. before reboot) is equal to the new hostname.
-       ./set-hostname.patch
--
--      (fetchpatch {
--        # upstream build fix against -fno-common compilers like >=gcc-10
--        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/6c7e61578b1b449272dbb40dd8b98d03dad8a57a.patch";
--        sha256 = "1g37ix0yf9zza8ri8bg438ygcjviniblfyb20y4gzc8lysy28m8b";
--      })
--
--      # Fix parallel build failure, the patch is pending upstream inclusion:
--      #  https://gitlab.isc.org/isc-projects/dhcp/-/merge_requests/76
--      (fetchpatch {
--        name = "parallel-make.patch";
--        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/46d101b97c5a3b19a3f63f7b60e5f88994a64e22.patch";
--        sha256 = "1y3nsmqjzcg4bhp1xmqp47v7rkl3bpcildkx6mlrg255yvxapmdp";
--      })
-     ];
- 
-   nativeBuildInputs = [ perl makeWrapper ];
+ }
