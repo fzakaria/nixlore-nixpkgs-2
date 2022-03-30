@@ -1,57 +1,58 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element{-desktop,}: 1.10.7 -> 1.10.8
-Date: Wed, 30 Mar 2022 02:22:32 +0000
-Message-ID: <166352.patch.727db1366914@nixpkgs.nixlore.dev>
-In-Reply-To: <166352@nixpkgs.nixlore.dev>
-References: <166352@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] chromium: 99.0.4844.51 -> 99.0.4844.74
+Date: Wed, 30 Mar 2022 02:22:33 +0000
+Message-ID: <166351.patch.dacb16be3996@nixpkgs.nixlore.dev>
+In-Reply-To: <166351@nixpkgs.nixlore.dev>
+References: <166351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166352/commits/727db136691473656152836a0b0abd6b314d8afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/dacb16be3996baf7b10d33b57ff25658a88a8b3c
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c223b63439ce7ddb5ac36138c03ba306794a9e1)
----
- .../element/element-desktop-package.json                  | 4 ++--
- .../networking/instant-messengers/element/pin.json        | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+https://chromereleases.googleblog.com/2022/03/stable-channel-update-for-desktop_15.html
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 6d3353c2515f..46ee444c3783 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "lib/electron-main.js",
--  "version": "1.10.6",
-+  "version": "1.10.8",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-@@ -44,7 +44,7 @@
-     "counterpart": "^0.18.6",
-     "electron-store": "^6.0.1",
-     "electron-window-state": "^5.0.3",
--    "minimist": "^1.2.3",
-+    "minimist": "^1.2.6",
-     "png-to-ico": "^2.1.1",
-     "request": "^2.88.2"
-   },
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index d1fb0fe1c622..d487e9ae3160 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,6 +1,6 @@
+This update includes 11 security fixes.
+
+CVEs:
+CVE-2022-0971 CVE-2022-0972 CVE-2022-0973 CVE-2022-0974 CVE-2022-0975
+CVE-2022-0976 CVE-2022-0977 CVE-2022-0978 CVE-2022-0979 CVE-2022-0980
+
+(cherry picked from commit d1f0959dbc85757f31a6c27e6cb85863212e9e0b)
+---
+ .../browsers/chromium/upstream-info.json           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 84b882cf4284..1a7fd5daeada 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
  {
--  "version": "1.10.6",
--  "desktopSrcHash": "TJGYavawLDLbP9Sg7HxIcOkr7hcTfAwk4fyOOEv4KhI=",
--  "desktopYarnHash": "038rqg26dn8chzscck5mlhnw2viy6gr8pjb7zrcmi7ipx9h038a0",
--  "webHash": "1wax4h5gfcq4giyq1igsix748cngky487kwvf69zb1gz95hjds9r"
-+  "version": "1.10.8",
-+  "desktopSrcHash": "S9MQIn773BzCH4dsTkD1DpIThDzoIGr4Heaie2Qs0jY=",
-+  "desktopYarnHash": "1imx43qbpj08l6d0fji31kcxqshcpr0ch8dzfbbgxyjvblq2p8ln",
-+  "webHash": "02i6l3armzr19kki3hgshhzkdpb3001nilh4h10hr3xw5z711ppr"
- }
+   "stable": {
+-    "version": "99.0.4844.51",
+-    "sha256": "1qxsn8zvvvsnn0k7nn606rhaial8ikrlfh175msqpp50xibjxicp",
+-    "sha256bin64": "04kqfppa88g2q54vp53avyyhqzrxljz49p4wqk76kq7fz2rm94x1",
++    "version": "99.0.4844.74",
++    "sha256": "165vzxv3xi4r9ia3qnqsr4p9ai0344w1pnq03c6jdq7x613lcprd",
++    "sha256bin64": "1xzr7qv4rcardl3apr8w22dn81lzqkklhp26qqlbdcylacqqji04",
+     "deps": {
+       "gn": {
+         "version": "2022-01-10",
+@@ -12,10 +12,10 @@
+       }
+     },
+     "chromedriver": {
+-      "version": "99.0.4844.35",
+-      "sha256_linux": "1q10mn34s03zy0nqcgrjd7ry53g4paxpwcki1bgicpcrwnjlzc3y",
+-      "sha256_darwin": "0mcfry8vqqc8n1sgyn2azr8pc4lgjnkpnhz0ggjqm12njq0lfjfx",
+-      "sha256_darwin_aarch64": "19wpqd5mq2vrgma899vbbdqhg660x47v4ppbz1r8dcg5r5y93x3s"
++      "version": "99.0.4844.51",
++      "sha256_linux": "1r5wbcfbj9s216jyjasmiscsrsix9ap3pplp12rznrwn4898p51y",
++      "sha256_darwin": "1nak8p5hdrw94lx73m9c110zrwag4qr6487dhplm3qfrnrkdh8wp",
++      "sha256_darwin_aarch64": "0hkcx6a8bcjlbmp6z3ld23mi1kpyjn2g7m3ns9qw6ns4x3rn5i3r"
+     }
+   },
+   "beta": {
