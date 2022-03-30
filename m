@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.pyfakefs: 4.5.5 -> 4.5.6
-Date: Wed, 30 Mar 2022 21:55:10 +0000
-Message-ID: <166489.patch.721c228dbfd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.pygit2: 1.9.0 -> 1.9.1
+Date: Wed, 30 Mar 2022 21:55:11 +0000
+Message-ID: <166489.patch.5b0c4c40db17@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/721c228dbfd50eac9ca4c11392d4f2b8d97c24fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/5b0c4c40db17261ea547c65749556cf007556bc5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyfakefs/default.nix | 4 ++--
+ pkgs/development/python-modules/pygit2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
-index 63bf4483911a..c3c6513f331c 100644
---- a/pkgs/development/python-modules/pyfakefs/default.nix
-+++ b/pkgs/development/python-modules/pyfakefs/default.nix
-@@ -7,13 +7,13 @@
- }:
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index 47654ff34c6a..2d4deb16276b 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "4.5.5";
-+  version = "4.5.6";
-   pname = "pyfakefs";
-   disabled = pythonOlder "3.5";
+   pname = "pygit2";
+-  version = "1.9.0";
++  version = "1.9.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-iIIe2MJjJxu2alRBmoJZGqEH+yz9pC3I8hWOC+CIWQc=";
-+    sha256 = "sha256-kU17+ZRAbPvv7gtNRZGPYMFbQGr+k/gZSoBNpaRQqCI=";
+-    sha256 = "sha256-xehYisrV4y+gWVWCVxBZ5rkOx8SHxYtOU8KADcveRMg=";
++    sha256 = "sha256-72R5w7YZKCUxawVjNtt36/9ueEmusfu4i3YAGsM3uck=";
    };
  
-   postPatch = ''
+   preConfigure = lib.optionalString stdenv.isDarwin ''
