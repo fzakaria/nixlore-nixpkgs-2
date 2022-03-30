@@ -1,36 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmt: 1.17 -> 1.18
-Date: Wed, 30 Mar 2022 06:05:02 +0000
-Message-ID: <166372.patch.8e01188bdfd8@nixpkgs.nixlore.dev>
-In-Reply-To: <166372@nixpkgs.nixlore.dev>
-References: <166372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Mass expanding of platforms from linux to unix
+Date: Wed, 30 Mar 2022 06:07:37 +0000
+Message-ID: <166371.c1082659300@nixpkgs.nixlore.dev>
+In-Reply-To: <166371@nixpkgs.nixlore.dev>
+References: <166371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166372/commits/8e01188bdfd8bac2c32d7ac6404b9623dea88744
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166371#issuecomment-1082659300
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 166371` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/cmt/default.nix b/pkgs/applications/audio/cmt/default.nix
-index 1062d897c6bd..bf7ed0ee37d4 100644
---- a/pkgs/applications/audio/cmt/default.nix
-+++ b/pkgs/applications/audio/cmt/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cmt";
--  version = "1.17";
-+  version = "1.18";
- 
-   src = fetchurl {
-     url = "http://www.ladspa.org/download/cmt_${version}.tgz";
--    sha256 = "07xd0xmwpa0j12813jpf87fr9hwzihii5l35mp8ady7xxfmxfmpb";
-+    sha256 = "sha256-qC+GNt4fSto4ahmaAXqc13Wkm0nnFrEejdP3I8k99so=";
-   };
- 
-   buildInputs = [ ladspaH ];
+  2 packages marked as broken and skipped:
+
+- chewing-editor
+- lxqt.pcmanfm-qt
+
+  3 packages failed to build:
+
+- fwanalyzer
+- mailcore2
+- ttf2pt1
+
+  82 packages built:
+
+- SkypeExport
+- aardvark-dns
+- acpilight
+- adementary-theme
+- apacheHttpdPackages.mod_fastcgi
+- astrolog
+- at
+- ayatana-ido
+- beecrypt
+- braincurses
+- bviplus
+- bwidget
+- cdk
+- cjdns-tools
+- cm256cc
+- colmena
+- complexity
+- csslint
+- ctpl
+- detox
+- diylc
+- docbook2odf
+- docker-machine-kvm2
+- e2tools
+- fastjar
+- faudio
+- footswitch
+- g203-led
+- ganttproject-bin
+- gitlab-shell
+- gitlab-workhorse
+- gmni
+- gnu-pw-mgr
+- gtkimageview
+- guile-gcrypt
+- guile-git
+- guile-json
+- guile-ssh
+- hammer
+- hcxdumptool
+- hsphfpd
+- icon-slicer
+- iconConvTools
+- idnkit
+- iksemel
+- ispike
+- jackmeter
+- jnetmap
+- khronos-ocl-icd-loader
+- kile-wl
+- ledger-web
+- libchewing
+- libdvdread_4_9_9
+- libetpan
+- libjaylink
+- libmatheval
+- libtelnet
+- libuldaq
+- libuvc
+- libwbxml
+- libzdb
+- lief
+- lingua-franca
+- lsdvd
+- lxmenu-data
+- mailsend
+- matchbox
+- meme-suite
+- miniHttpd
+- mkpasswd
+- mmtf-cpp
+- mod-distortion
+- moon-buggy
+- ossec
+- pakcs
+- pamtester
+- paps
+- pastebinit
+- perl532Packages.Gtk2ImageView
+- perl534Packages.Gtk2ImageView
+- python310Packages.lief
+- python39Packages.lief
