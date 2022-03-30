@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.mailchecker: 4.1.13 -> 4.1.14
-Date: Wed, 30 Mar 2022 21:54:47 +0000
-Message-ID: <166489.patch.69b07e0c00b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.Mako: 1.1.6 -> 1.2.0
+Date: Wed, 30 Mar 2022 21:54:48 +0000
+Message-ID: <166489.patch.02fed6bda5c3@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/69b07e0c00b8fddc274f41f2cd5119fa35371953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/02fed6bda5c37a598f6c70c4c1247d7282a7d165
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
+ pkgs/development/python-modules/Mako/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index ab609b597a4e..c877f528ac97 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/Mako/default.nix b/pkgs/development/python-modules/Mako/default.nix
+index 4c16861823fd..9730ba788711 100644
+--- a/pkgs/development/python-modules/Mako/default.nix
++++ b/pkgs/development/python-modules/Mako/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "4.1.13";
-+  version = "4.1.14";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   pname = "Mako";
+-  version = "1.1.6";
++  version = "1.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-4ez18K9ksVGjzspHHcw/Ja6hxoKTkYLBFn65m7VBWYk=";
-+    hash = "sha256-58LwaVwYzjYlIB3sAkMDat1FX8wA7IiAYBwPZ0hMOdE=";
+-    sha256 = "4e9e345a41924a954251b95b4b28e14a301145b544901332e658907a7464b6b2";
++    sha256 = "sha256-mnx+kiuH2zaGIQz0nV12cDOkHUAQsoTnR2gskr3dizk=";
    };
  
-   # Module has no tests
+   propagatedBuildInputs = [ markupsafe ];
