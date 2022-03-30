@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] haskellPackages.ghc: 8.10.7 -> 9.0.2
-Date: Wed, 30 Mar 2022 11:41:08 +0000
-Message-ID: <160733.c1083033375@nixpkgs.nixlore.dev>
+Date: Wed, 30 Mar 2022 19:33:13 +0000
+Message-ID: <160733.merged.1648668793@nixpkgs.nixlore.dev>
 In-Reply-To: <160733@nixpkgs.nixlore.dev>
 References: <160733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733#issuecomment-1083033375
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160733
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I recall correctly, you didn't alter the 8.10 expression which would explain it?
-
-Oh, you're right. I would change the test case to use GHC 9.0.2, then.
+Merged into master as 3bfa15fe13e46bdf0c3eb4bdd476006424f7a2db.
