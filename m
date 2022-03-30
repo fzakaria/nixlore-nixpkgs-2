@@ -1,19 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuzzel: fixup build after librsvg update
-Date: Wed, 30 Mar 2022 14:36:57 +0000
-Message-ID: <166380.c1083221375@nixpkgs.nixlore.dev>
-In-Reply-To: <166380@nixpkgs.nixlore.dev>
-References: <166380@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia=5Fx11:_470.94_=E2=86=92_470.103.01?=
+Date: Wed, 30 Mar 2022 14:38:33 +0000
+Message-ID: <166065.merged.1648651113@nixpkgs.nixlore.dev>
+In-Reply-To: <166065@nixpkgs.nixlore.dev>
+References: <166065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166380#issuecomment-1083221375
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166065
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 166380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fuzzel
+Merged into master as f2a16c7a7523a2937e0beee4738dbbda58c47788.
