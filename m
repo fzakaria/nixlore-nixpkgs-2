@@ -1,76 +1,109 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.twine: 3.8.0 -> 4.0.0
-Date: Wed, 30 Mar 2022 21:56:16 +0000
-Message-ID: <166489.patch.cd9f0575eb20@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.pytest: prune deps, refactor
+Date: Wed, 30 Mar 2022 21:56:17 +0000
+Message-ID: <166489.patch.c838a3ac1e40@nixpkgs.nixlore.dev>
 In-Reply-To: <166489@nixpkgs.nixlore.dev>
 References: <166489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/cd9f0575eb204d6d91e02bbd0d56811f70e3df57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166489/commits/c838a3ac1e407d6890920f68ec9584abff5d566e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/twine/default.nix          | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ .../python-modules/pytest/default.nix         | 45 +++++++++----------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twine/default.nix b/pkgs/development/python-modules/twine/default.nix
-index d6fea5942117..6cfb7f360476 100644
---- a/pkgs/development/python-modules/twine/default.nix
-+++ b/pkgs/development/python-modules/twine/default.nix
-@@ -1,40 +1,42 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 38b94f270461..8c40c835feb0 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -1,47 +1,48 @@
+-{ lib, buildPythonPackage, pythonOlder, fetchPypi, isPy3k, isPyPy
+-, atomicwrites
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
 +, pythonOlder
- , importlib-metadata
- , keyring
- , pkginfo
--, pyblake2
- , readme_renderer
- , requests
- , requests-toolbelt
--, setuptools-scm
--, tqdm
--, colorama
-+, rich
- , rfc3986
++, fetchPypi
++, isPyPy
++, writeText
++
++# build
 +, setuptools-scm
-+, urllib3
++
++# propagates
+ , attrs
+-, hypothesis
+ , iniconfig
+-, more-itertools
+ , packaging
+-, pathlib2
+ , pluggy
+ , py
+-, pygments
+-, setuptools
+-, setuptools-scm
+-, six
+ , tomli
+-, wcwidth
+-, writeText
++
++# tests
++, hypothesis
++, pygments
  }:
  
  buildPythonPackage rec {
-   pname = "twine";
--  version = "3.8.0";
-+  version = "4.0.0";
-   format = "pyproject";
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
+   pname = "pytest";
+   version = "7.1.1";
+-  disabled = !isPy3k;
++  format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-jvpSZY4K53BoahO2dVaTKPH7qYN+XeGGe/5fRqmu/hk=";
-+    sha256 = "sha256-gXqgwL3AKl6+MgUeFo4jxxoGCDNOYkx5MBHxINu8Bbc=";
+     sha256 = "sha256-hBEyyu9rGtF6mv3kbcT2z6WaBflVWq5RUfc73yggymM=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
-+
-   propagatedBuildInputs = [
-     importlib-metadata
-     keyring
-     pkginfo
--    pyblake2
-     readme_renderer
-     requests
-     requests-toolbelt
--    tqdm
--    colorama
-     rfc3986
-+    rich
-+    urllib3
-   ];
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
  
-   # Requires network
+   propagatedBuildInputs = [
+-    atomicwrites
+     attrs
+     iniconfig
+-    more-itertools
+     packaging
+     pluggy
+     py
+-    setuptools
+-    six
+     tomli
+-    wcwidth
+-  ] ++ lib.optionals (pythonOlder "3.6") [ pathlib2 ];
++  ];
+ 
+   checkInputs = [
+     hypothesis
+@@ -50,17 +51,13 @@ buildPythonPackage rec {
+ 
+   doCheck = !isPyPy; # https://github.com/pytest-dev/pytest/issues/3460
+ 
+-  preCheck = ''
+-    # don't test bash builtins
+-    rm testing/test_argcomplete.py
+-  '';
+-
+   # Ignored file https://github.com/pytest-dev/pytest/pull/5605#issuecomment-522243929
+   # test_missing_required_plugins will emit deprecation warning which is treated as error
+   checkPhase = ''
+     runHook preCheck
+     $out/bin/py.test -x testing/ \
+       --ignore=testing/test_junitxml.py \
++      --ignore=testing/test_argcomplete.py \
+       -k "not test_collect_pyargs_with_testpaths and not test_missing_required_plugins"
+ 
+     # tests leave behind unreproducible pytest binaries in the output directory, remove:
