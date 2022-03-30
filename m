@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: 2022.3.24 -> 2022.3.28
-Date: Wed, 30 Mar 2022 01:14:52 +0000
-Message-ID: <166072.merged.1648602892@nixpkgs.nixlore.dev>
-In-Reply-To: <166072@nixpkgs.nixlore.dev>
-References: <166072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xash3d: init at 0.19.2
+Date: Wed, 30 Mar 2022 01:17:38 +0000
+Message-ID: <166081.rc838029091@nixpkgs.nixlore.dev>
+In-Reply-To: <166081.patch.e02aaed085e0@nixpkgs.nixlore.dev>
+References: <166081@nixpkgs.nixlore.dev> <166081.patch.e02aaed085e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166081#discussion_r838029091
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a51536d2131d6420838d1aab11aa9d18c8f588.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35024,4 +35024,6 @@ with pkgs;
+>    honeytail = callPackage ../servers/tracing/honeycomb/honeytail { };
+>  
+>    honeyvent = callPackage ../servers/tracing/honeycomb/honeyvent { };
+> +
+> +  xash3d = callPackage ../games/xash3d { };
+
+Please sort this entry.
