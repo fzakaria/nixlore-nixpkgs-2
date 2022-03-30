@@ -1,41 +1,59 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "Xinglu Chen" <public@yoctocell.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] b4: 0.6.2 -> 0.8.0
-Date: Wed, 30 Mar 2022 14:10:35 +0000
-Message-ID: <166423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] b4: 0.6.2 -> 0.8.0
+Date: Wed, 30 Mar 2022 14:10:36 +0000
+Message-ID: <166423.patch.848cc20f3a38@nixpkgs.nixlore.dev>
+In-Reply-To: <166423@nixpkgs.nixlore.dev>
+References: <166423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166423/commits/848cc20f3a38aee64029df7afac0b0affaf9381d
 X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update to latest release.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166423
-base-commit: 2337e48adb6dc88bdb2dceb433770180c28bf288
+ pkgs/development/tools/b4/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/b4/default.nix b/pkgs/development/tools/b4/default.nix
+index 30d38aac2ae0..ec5542e8f1a3 100644
+--- a/pkgs/development/tools/b4/default.nix
++++ b/pkgs/development/tools/b4/default.nix
+@@ -1,20 +1,14 @@
+-{ lib, python3Packages }:
++{ lib, python3Packages, patatt }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "b4";
+-  version = "0.6.2";
++  version = "0.8.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1j904dy9cwxl85k2ngc498q5cdnqwsmw3jibjr1m55w8aqdck68z";
++    sha256 = "sha256-fVHW27KIBT/GQ7hOx67qpVlOHLjHwdQcYl2XgCPTvoQ=";
+   };
+ 
+-  preConfigure = ''
+-    substituteInPlace setup.py \
+-      --replace 'requests~=2.24.0' 'requests~=2.25' \
+-      --replace 'dnspython~=2.0.0' 'dnspython~=2.1'
+-  '';
+-
+   # tests make dns requests and fails
+   doCheck = false;
+ 
+@@ -22,10 +16,7 @@ python3Packages.buildPythonApplication rec {
+     requests
+     dnspython
+     dkimpy
+-
+-    # These may be required in the future for other patch attestation features
+-    #pycryptodomex~=3.9.9
+-    #PyNaCl
++    patatt
+   ];
+ 
+   meta = with lib; {
