@@ -1,31 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] testEqualDerivation: Rely on mkDerivation to sanitize name
-Date: Wed, 30 Mar 2022 08:35:55 +0000
-Message-ID: <166383.patch.c39eff52dc64@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/tests/nixops: Remove sanitizeDerivationName
+Date: Wed, 30 Mar 2022 08:35:56 +0000
+Message-ID: <166383.patch.04c9dd89bf24@nixpkgs.nixlore.dev>
 In-Reply-To: <166383@nixpkgs.nixlore.dev>
 References: <166383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166383/commits/c39eff52dc6426db00938a3b3ff372b96f65c802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166383/commits/04c9dd89bf24d9265dc7886ff428a15960dbf3f6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/test-equal-derivation.nix | 2 +-
+ nixos/tests/nixops/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/test-equal-derivation.nix b/pkgs/build-support/test-equal-derivation.nix
-index 5d2185ce1652..652f3716b2a7 100644
---- a/pkgs/build-support/test-equal-derivation.nix
-+++ b/pkgs/build-support/test-equal-derivation.nix
-@@ -23,7 +23,7 @@ let
-   drvB = builtins.unsafeDiscardOutputDependency b.drvPath or (throw "testEqualDerivation third argument must be a package");
-   name =
-     if a?name
--    then lib.strings.sanitizeDerivationName "testEqualDerivation-${a.name}"
-+    then "testEqualDerivation-${a.name}"
-     else "testEqualDerivation";
- in
- if drvA == drvB then
+diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
+index f0834c51f0b4..227b38815073 100644
+--- a/nixos/tests/nixops/default.nix
++++ b/nixos/tests/nixops/default.nix
+@@ -97,7 +97,7 @@ let
+     derivations and all build dependency outputs, all the way down.
+   */
+   allDrvOutputs = pkg:
+-    let name = lib.strings.sanitizeDerivationName "allDrvOutputs-${pkg.pname or pkg.name or "unknown"}";
++    let name = "allDrvOutputs-${pkg.pname or pkg.name or "unknown"}";
+     in
+     pkgs.runCommand name { refs = pkgs.writeReferencesToFile pkg.drvPath; } ''
+       touch $out
