@@ -1,43 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F6_=E2=86=92_cu?= =?utf-8?q?datoolkit=5F11=5F5?=
-Date: Wed, 30 Mar 2022 03:40:23 +0000
-Message-ID: <166359@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_cudatoolkit=5F11:_cudatoolkit=5F11=5F6_=E2=86=92_cu?= =?utf-8?q?datoolkit=5F11=5F5?=
+Date: Wed, 30 Mar 2022 03:40:24 +0000
+Message-ID: <166359.patch.d78f645ea120@nixpkgs.nixlore.dev>
+In-Reply-To: <166359@nixpkgs.nixlore.dev>
+References: <166359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166359/commits/d78f645ea120eb1c2cca3a14b36a9601a186f664
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Partial rollback of #165021 per request of @samuela.
-
-/cc @NixOS/cuda-maintainers
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/166359
-base-commit: a9286c66135309916be0bd74dada4c5171e1c689
+ pkgs/development/compilers/cudatoolkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
+index 97aabf36e263..65e9eb827605 100644
+--- a/pkgs/development/compilers/cudatoolkit/default.nix
++++ b/pkgs/development/compilers/cudatoolkit/default.nix
+@@ -86,5 +86,5 @@ rec {
+     gcc = gcc10; # can bump to 11 along with stdenv.cc
+   };
+ 
+-  cudatoolkit_11 = cudatoolkit_11_6;
++  cudatoolkit_11 = cudatoolkit_11_5;
+ }
