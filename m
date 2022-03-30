@@ -1,74 +1,42 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nheko: 0.9.1 -> 0.9.2
-Date: Wed, 30 Mar 2022 02:22:18 +0000
-Message-ID: <166351.patch.17bb305adf8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] wiki-js: 2.5.274 -> 2.5.276
+Date: Wed, 30 Mar 2022 02:22:19 +0000
+Message-ID: <166351.patch.77e62b875642@nixpkgs.nixlore.dev>
 In-Reply-To: <166351@nixpkgs.nixlore.dev>
 References: <166351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/17bb305adf8c4d9a915b56043acc1ee69c6aa468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166351/commits/77e62b875642f7ed8eedf6cb4ebbc6eab1fd5422
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a8927248984fd57a9540ebb673a851c54f9033e3)
-(integrating 7e2fbbfb2480eb1d40a0e91dd5032ba147cb565c as well)
----
- .../instant-messengers/nheko/default.nix      | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ChangeLog:
+* https://github.com/Requarks/wiki/releases/tag/v2.5.275
+* https://github.com/Requarks/wiki/releases/tag/v2.5.276
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index c3ea872384d2..b1b5cfe103a5 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , fetchpatch
- , cmake
-+, asciidoc
- , cmark
- , lmdb
- , lmdbxx
-@@ -29,26 +30,37 @@
- , libnice
- }:
+(cherry picked from commit 024abf923b256921e47143237f7d73c1e3846911)
+---
+ pkgs/servers/web-apps/wiki-js/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
+index 8eb1a9e7a87f..f4e7775c400f 100644
+--- a/pkgs/servers/web-apps/wiki-js/default.nix
++++ b/pkgs/servers/web-apps/wiki-js/default.nix
+@@ -2,11 +2,11 @@
  
--mkDerivation rec {
-+let mtxclient_0_7 = mtxclient.overrideAttrs (old: rec {
-+  version = "0.7.0";
-+  src = fetchFromGitHub {
-+    owner = "Nheko-Reborn";
-+    repo = "mtxclient";
-+    rev = "v${version}";
-+    sha256 = "sha256-iGw+qdw7heL5q7G0dwtl4PX2UA0Kka0FUmH610dM/00=";
-+  };
-+});
-+
-+in mkDerivation rec {
-   pname = "nheko";
--  version = "0.9.1";
-+  version = "0.9.2";
+ stdenv.mkDerivation rec {
+   pname = "wiki-js";
+-  version = "2.5.274";
++  version = "2.5.276";
  
-   src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "sha256-KnWZ1DSTg8vtNSlpG5LGUG8YDHt25s9pMLpLuj0WLnM=";
-+    sha256 = "sha256-roC1OIq0Vmj5rABNtH4IOMHX9aSlOMFC7ZHueuj/PmE=";
+   src = fetchurl {
+-    url = "https://github.com/Requarks/wiki/releases/download/${version}/${pname}.tar.gz";
+-    sha256 = "sha256-l3mvlC/DIJ2W3xLdwSV2gCRDdNGcg6OUW4e1IOihlyQ=";
++    url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
++    sha256 = "sha256-ulx3/yj5wxmHsep0+93xpy6VeQJkMXRjGd/xx2F1zII=";
    };
  
-   nativeBuildInputs = [
-     lmdbxx
-     cmake
-     pkg-config
-+    asciidoc
-   ];
- 
-   buildInputs = [
-     nlohmann_json
--    mtxclient
-+    mtxclient_0_7
-     olm
-     boost17x
-     libsecret
+   sourceRoot = ".";
