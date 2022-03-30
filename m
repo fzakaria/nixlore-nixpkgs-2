@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vehicle: 0.3.1 -> 0.4.0
-Date: Wed, 30 Mar 2022 12:59:55 +0000
-Message-ID: <166417.patch.5ce35b257769@nixpkgs.nixlore.dev>
-In-Reply-To: <166417@nixpkgs.nixlore.dev>
-References: <166417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyoverkiz: 1.3.12 -> 1.3.13
+Date: Wed, 30 Mar 2022 13:01:17 +0000
+Message-ID: <166361.merged.1648645277@nixpkgs.nixlore.dev>
+In-Reply-To: <166361@nixpkgs.nixlore.dev>
+References: <166361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166417/commits/5ce35b2577695e34c7111630483270382ef1258d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166361
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vehicle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-index a56cc4ca8b43..7328494a61ff 100644
---- a/pkgs/development/python-modules/vehicle/default.nix
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "vehicle";
--  version = "0.3.1";
-+  version = "0.4.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-vehicle";
-     rev = "v${version}";
--    sha256 = "04xcs5bfjd49j870gyyznc8hkaadsa9gm9pz0w9qvzlphnxvv5h4";
-+    sha256 = "sha256-dvSdYrONUEe+bdZ+9nALrOQ6gJwq9e1dLvuq08xP5tQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 03efe8111c2450089759077228b8bcebdb652074.
