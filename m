@@ -1,112 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] join-desktop: init at 1.1.2
-Date: Wed, 30 Mar 2022 13:39:25 +0000
-Message-ID: <166419.patch.1b89d0a9cbc1@nixpkgs.nixlore.dev>
-In-Reply-To: <166419@nixpkgs.nixlore.dev>
-References: <166419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aeskeyfind: init at 1.0
+Date: Wed, 30 Mar 2022 13:41:37 +0000
+Message-ID: <166420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166419/commits/1b89d0a9cbc1e6feffe6c0d3dc976e50cc4603f0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166420
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/join-desktop/default.nix             | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/applications/misc/join-desktop/default.nix
+###### Description of changes
+Init pentesting tool aeskeyfind.
 
-diff --git a/pkgs/applications/misc/join-desktop/default.nix b/pkgs/applications/misc/join-desktop/default.nix
-new file mode 100644
-index 000000000000..0b09911ddb24
---- /dev/null
-+++ b/pkgs/applications/misc/join-desktop/default.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, alsa-lib
-+, autoPatchelfHook
-+, dpkg
-+, gtk3
-+, makeWrapper
-+, mesa
-+, nss
-+, systemd
-+, xorg
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "join-desktop";
-+  version = "1.1.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/joaomgcd/JoinDesktop/releases/download/v${version}/com.joaomgcd.join_${version}_amd64.deb";
-+    sha256 = "sha256-k1LX/HC3tfL4Raipo7wp/LnfrPa38x8NBeKRyHJ72CU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    gtk3
-+    mesa
-+    nss
-+    xorg.libXScrnSaver
-+    xorg.libXtst
-+  ];
-+
-+  unpackPhase = "dpkg-deb -x $src .";
-+
-+  runtimeDependencies = [
-+    (lib.getLib systemd)
-+    # TODO: check if they are required
-+    # libnotify
-+    # libappindicator
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/join-desktop
-+
-+    mv usr/share/* $out/share
-+    mv opt/Join\ Desktop/* $out/share/join-desktop
-+
-+    ln -s $out/share/join-desktop/com.joaomgcd.join $out/bin/
-+
-+    substituteInPlace $out/share/applications/com.joaomgcd.join.desktop \
-+      --replace "/opt/Join Desktop/com.joaomgcd.join" "com.joaomgcd.join"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/joaomgcd/JoinDesktop/";
-+    description = "Desktop app for Join";
-+    # on https://joaoapps.com/join/desktop/ "Join Desktop is an open source app" but no license
-+    license = licenses.free;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b12158d94bc7..44c59788c6c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24863,6 +24863,8 @@ with pkgs;
- 
-   jnetmap = callPackage ../applications/networking/jnetmap {};
- 
-+  join-desktop = callPackage ../applications/misc/join-desktop { };
-+
-   libbitcoin = callPackage ../tools/misc/libbitcoin/libbitcoin.nix {
-     boost = boost175; # fatal error: 'boost/interprocess/detail/posix_time_types_wrk.hpp' file not found
-   };
+###### Things done
+Add aeskeyfind another security tool and recommended to be used with my last PR aeskfix.
+
+Relevant issue: https://github.com/NixOS/nixpkgs/issues/81418
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/166420
+base-commit: 1ddbc47dc7439f50d12e8daabd01efaa78320e39
